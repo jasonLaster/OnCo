@@ -120,7 +120,7 @@ describe("oesophageal and junction cancer", () => {
     ] as const;
     expect(reasoningSlices.find(s => s.slice === "oesophageal-treatment")?.decisionIds).toEqual([model.id]);
     const ids = OES_BATCH_PMIDS
-      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("oes-")).map(r => r.id!))
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("oes-") ? [r.id] : [])))
       .sort();
     expect(ids).toHaveLength(71);
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);

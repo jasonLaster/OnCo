@@ -138,7 +138,7 @@ describe("acute myeloid leukaemia", () => {
     const ids: string[] = [];
     for (const [pmid, resultIds] of Object.entries(AML_BATCH_RESULTS)) {
       for (const id of resultIds) {
-        expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+        expect((paperResults[pmid] ?? []).some(r => "id" in r && r.id === id), `${pmid}:${id}`).toBe(true);
         ids.push(id);
       }
     }

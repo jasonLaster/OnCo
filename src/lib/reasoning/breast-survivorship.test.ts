@@ -121,12 +121,12 @@ describe("breast survivorship", () => {
     ] as const;
     expect(reasoningSlices.find(s => s.slice === "breast-survivorship")?.decisionIds).toEqual([model.id]);
     const bsurvIds = BSURV_BATCH_PMIDS
-      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("bsurv-")).map(r => r.id!))
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("bsurv-") ? [r.id] : [])))
       .sort();
     expect(bsurvIds).toHaveLength(39);
     expect([...graph.bindings.keys()].filter(id => id.startsWith("bsurv-")).sort()).toEqual(bsurvIds);
     for (const id of ["p172-soft-dfs", "p172-soft-her2", "p172-soft-distant"]) {
-      expect(paperResults["29863451"]?.some(r => r.id === id), id).toBe(true);
+      expect(paperResults["29863451"]?.some(r => "id" in r && r.id === id), id).toBe(true);
       expect(graph.bindings.has(id), id).toBe(true);
     }
     // POSITIVE measured live births in a single group. Its no-control objection remains open below.

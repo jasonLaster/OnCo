@@ -48,7 +48,7 @@ describe("Wave 11I breast eval-real-world backfill", () => {
     );
     let totalRows = 0;
     for (const pmid of WAVE11I_RESULT_PMIDS) {
-      const rows = (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("wave11i-"));
+      const rows = (paperResults[pmid] ?? []).filter(r => "id" in r && r.id?.startsWith("wave11i-"));
       expect(rows.length, pmid).toBeGreaterThan(0);
       for (const raw of rows) {
         totalRows++;

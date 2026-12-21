@@ -59,7 +59,7 @@ function lookup(n?: string): { key: string; ids: string[] } {
  * A record the notification's brand names outweighs a generic-name match on another record: the 2024 Lutathera notice
  * went to the generic PNT2003, whose name is the FDA's generic, until the brand was weighted above it (4 November 2026).
  */
-function resolveDrug(d: { generic: string; brand?: string }): string | undefined {
+function resolveDrug(d: { generic?: string; brand?: string }): string | undefined {
   const gen = lookup(d.generic), brand = lookup(d.brand);
   const pool = [...new Set([...gen.ids, ...brand.ids])];
   if (!pool.length) return undefined;
@@ -75,7 +75,7 @@ function resolveDrug(d: { generic: string; brand?: string }): string | undefined
  * before the first bracketed one, without a bracket of its own, wins ("approved atezolizumab in combination with
  * bevacizumab (TECENTRIQ and AVASTIN ...)"); `tests` limits the scan to test records, for companion diagnostic notices.
  */
-function subject(drugs: Array<{ generic: string; brand?: string }>, text: string, tests = false): string | undefined {
+function subject(drugs: Array<{ generic?: string; brand?: string }>, text: string, tests = false): string | undefined {
   const t = ` ${norm(text)} `;
   let pick: string | undefined, at = Infinity;
   if (!tests) for (const d of drugs) {

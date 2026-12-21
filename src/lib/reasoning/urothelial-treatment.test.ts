@@ -107,7 +107,7 @@ describe("urothelial treatment", () => {
     const cancer = graph().get("urothelial")!;
     for (const id of UROTHELIAL_PAPER_IDS) expect(cancer.keyPapers).toContain(id);
     const ids = UROTHELIAL_BATCH_PMIDS
-      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("uro-")).map(r => r.id!))
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("uro-") ? [r.id] : [])))
       .sort();
     expect(ids).toHaveLength(41);
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);

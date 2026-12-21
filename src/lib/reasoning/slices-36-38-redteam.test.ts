@@ -133,7 +133,7 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
       ["40215429", "mcrc-code-os"],
     ];
     for (const [pmid, resultId] of WAVE13B_RESULTS) {
-      const row = (paperResults[pmid] ?? []).find(r => r.id === resultId);
+      const row = (paperResults[pmid] ?? []).find(r => "id" in r && r.id === resultId);
       expect(row, `${pmid}:${resultId}`).toBeDefined();
       expect(unsourcedNumbers(PaperResultSchema.parse(row)), resultId).toEqual([]);
       expect(g.results.get(resultId)?.pmid).toBe(pmid);

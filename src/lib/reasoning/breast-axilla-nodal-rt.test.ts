@@ -30,7 +30,7 @@ describe("Axillary surgery and regional radiotherapy", () => {
       expect(graph().incoming(matches[0].id).size, pmid).toBeGreaterThan(0);
     }
     const batchIds = AXRT_BATCH_PMIDS
-      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("axrt-")).map(r => r.id!))
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("axrt-") ? [r.id] : [])))
       .sort();
     expect(batchIds).toHaveLength(21);
     expect(breastAxillaNodalRt.bindings.map(b => b.result).sort()).toEqual(batchIds);

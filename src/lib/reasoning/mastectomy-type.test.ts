@@ -107,7 +107,10 @@ describe("breast surgery and contralateral prevention", () => {
     }
     let checked = 0;
     for (const pmid of MASTECTOMY_BATCH_PMIDS) {
-      const rows = (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("mst-"));
+      const rows = (paperResults[pmid] ?? []).filter(
+        (r): r is Extract<(typeof paperResults)[string][number], { id?: string }> =>
+          "id" in r && Boolean(r.id?.startsWith("mst-")),
+      );
       expect(rows.length, pmid).toBeGreaterThan(0);
       for (const r of rows) {
         checked++;

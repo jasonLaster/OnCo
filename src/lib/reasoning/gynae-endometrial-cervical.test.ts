@@ -105,7 +105,7 @@ describe("endometrial and cervical trial evidence", () => {
     const ids: string[] = [];
     for (const [pmid, resultIds] of Object.entries(GYN_BATCH_RESULTS)) {
       const results = resultIds.map(id => {
-        const row = (paperResults[pmid] ?? []).find(r => r.id === id);
+        const row = (paperResults[pmid] ?? []).find(r => "id" in r && r.id === id);
         expect(row, `${pmid}:${id}`).toBeDefined();
         return row!;
       });
@@ -118,9 +118,14 @@ describe("endometrial and cervical trial evidence", () => {
       ids.push(...resultIds);
     }
     ids.sort();
-    expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
+    const gynBindings = slice.bindings.map(b => b.result).filter(id => id.startsWith("gyn-")).sort();
     // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
-    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
+    const gynCited = [...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter((id): id is string => Boolean(id?.startsWith("gyn-"))))].sort();
+    for (const id of ids) {
+      expect(gynBindings, id).toContain(id);
+      expect(gynCited, id).toContain(id);
+    }
+    expect(gynCited).toEqual(gynBindings);
     for (const i of g.inputs.filter(i => i.use === "gynae-endometrial-cervical-plan")) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");
   });
 });

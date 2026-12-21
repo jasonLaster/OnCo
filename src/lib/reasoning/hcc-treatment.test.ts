@@ -70,8 +70,8 @@ describe("hepatocellular carcinoma", () => {
 
   it("keeps each failed superiority test separate and preserves the early mortality signal", () => {
     const efficacy = (paperResults["38039993"] ?? []).filter(
-      (row): row is Extract<(typeof paperResults)[string][number], { hypothesisTest?: { pValue?: number; prespecifiedAlpha?: number; testType?: string } }> =>
-        Boolean(row.id?.startsWith("hcc-")) && "hypothesisTest" in row && row.hypothesisTest !== undefined,
+      (row): row is Extract<(typeof paperResults)[string][number], { hypothesisTest?: { pValue?: number; prespecifiedAlpha?: number; testType?: string } }> & { id: string } =>
+        "id" in row && typeof row.id === "string" && row.id.startsWith("hcc-") && "hypothesisTest" in row && row.hypothesisTest !== undefined,
     );
     expect(efficacy.map(row => row.id)).toEqual(["hcc-leap-os", "hcc-leap-pfs"]);
     for (const row of efficacy) {
@@ -110,7 +110,10 @@ describe("hepatocellular carcinoma", () => {
     for (const id of HCC_PAPER_IDS) expect(corpus.must("hcc").keyPapers).toContain(id);
     const ids: string[] = [];
     for (const pmid of HCC_BATCH_PMIDS) {
-      const rows = (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("hcc-"));
+      const rows = (paperResults[pmid] ?? []).filter(
+        (r): r is Extract<(typeof paperResults)[string][number], { id?: string }> =>
+          "id" in r && Boolean(r.id?.startsWith("hcc-")),
+      );
       expect(rows.length, pmid).toBeGreaterThan(0);
       const paper = corpus.kind("paper").find(p => p.pmid === pmid)!;
       const cohort = "cohort" in rows[0] ? rows[0].cohort : undefined;

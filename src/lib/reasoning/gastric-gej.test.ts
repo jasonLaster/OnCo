@@ -123,7 +123,7 @@ describe("gastric and junction adenocarcinoma", () => {
     const ids: string[] = [];
     for (const [pmid, resultIds] of Object.entries(GGE_BATCH_RESULTS)) {
       for (const id of resultIds) {
-        expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+        expect((paperResults[pmid] ?? []).some(r => "id" in r && r.id === id), `${pmid}:${id}`).toBe(true);
         ids.push(id);
       }
     }

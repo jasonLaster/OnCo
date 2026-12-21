@@ -131,7 +131,7 @@ describe("metastatic colorectal treatment", () => {
     const ids = slice.bindings.map(b => b.result).sort();
     expect(slice.claims.flatMap(c => c.evidence?.flatMap(l => l.result ? [l.result] : []) ?? []).sort()).toEqual(ids);
     for (const [pmid, resultIds] of Object.entries(MCRC_BATCH_RESULTS)) for (const id of resultIds) {
-      expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+      expect((paperResults[pmid] ?? []).some(r => "id" in r && r.id === id), `${pmid}:${id}`).toBe(true);
       expect(ids).toContain(id);
       expect(g.results.get(id)?.pmid).toBe(pmid);
     }

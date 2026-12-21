@@ -108,7 +108,7 @@ describe("head and neck squamous cell carcinoma", () => {
     ] as const;
     expect(reasoningSlices.find(s => s.slice === "hnscc-treatment")?.decisionIds).toEqual([model.id]);
     const batchIds = HNSCC_BATCH_PMIDS
-      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("hn-")).map(r => r.id!))
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("hn-") ? [r.id] : [])))
       .sort();
     expect(batchIds).toHaveLength(66);
     expect([...graph.bindings.keys()].filter(id => id.startsWith("hn-")).sort()).toEqual(batchIds);

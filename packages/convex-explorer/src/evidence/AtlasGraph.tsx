@@ -1239,10 +1239,27 @@ export function AtlasGraphView({
                 </>
               ) : (
                 <>
-                  {selection.dossierHref && (
-                    <a className="atlas-dossier-btn" href={selection.dossierHref}>
-                      {selection.dossierLabel || "Open full dossier"} <ArrowRight size={14} />
-                    </a>
+                  {(selection.dossierHref || bPmid) && (
+                    <div className="atlas-meta-actions">
+                      {selection.dossierHref && (
+                        <a className="atlas-dossier-btn" href={selection.dossierHref}>
+                          {selection.dossierLabel || "Open full dossier"} <ArrowRight size={14} />
+                        </a>
+                      )}
+                      {bPmid && (
+                        <a
+                          className="atlas-pub"
+                          href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(bPmid)}/`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {[text(body.journal) || selection.entityDetail?.entity.journal, text(body.year) || selection.entityDetail?.entity.year, `PMID ${bPmid}`]
+                            .filter(Boolean)
+                            .join(" · ")}{" "}
+                          <ArrowUpRight size={13} />
+                        </a>
+                      )}
+                    </div>
                   )}
 
                   {selection.label.type === "result" && (
@@ -1272,20 +1289,6 @@ export function AtlasGraphView({
                         </details>
                       )}
                     </>
-                  )}
-
-                  {bPmid && (
-                    <a
-                      className="atlas-pub"
-                      href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(bPmid)}/`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {[text(body.journal) || selection.entityDetail?.entity.journal, text(body.year) || selection.entityDetail?.entity.year, `PMID ${bPmid}`]
-                        .filter(Boolean)
-                        .join(" · ")}{" "}
-                      <ArrowUpRight size={13} />
-                    </a>
                   )}
 
                   {bNct && (

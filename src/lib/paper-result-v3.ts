@@ -1,7 +1,7 @@
 /** A publication owns its analysis, level and result ids. Only reasoning cohort ids cross papers. */
 import { z } from "zod";
 import {
-  CANONICAL_ENDPOINT_TABLE, DIRECTIONS_OF_BENEFIT, ENDPOINT_FAMILIES, EXPANDED_GROUP_CHARACTERISTICS, canonicalEndpoint,
+  BASELINE_CHARACTERISTICS, CANONICAL_ENDPOINT_TABLE, DIRECTIONS_OF_BENEFIT, ENDPOINT_FAMILIES, EXPANDED_GROUP_CHARACTERISTICS, canonicalEndpoint,
 } from "./canonical-endpoints";
 import { analysisSet, GROUP_BASES, PaperResultSchema, TIME_ORIGINS } from "./paper-result";
 import {
@@ -20,20 +20,34 @@ const regions = z.array(label).min(1).refine(distinct);
 const registry = <T extends z.ZodType>(entry: T) => z.record(key, entry);
 const characteristic = z.enum([...EXPANDED_GROUP_CHARACTERISTICS, "unknown"]);
 
-// Keep canonical/idFrom as the v2 decision. A label rule may now suggest a code
-// outside that vocabulary, even for an endpoint explicitly reviewed as "none".
+// Keep canonical/idFrom as the v2 decision. `code` says what the endpoint is and `codeFrom` says who said so:
+// a reviewer ("review"), version 2's label reading ("label") or a version 3 label rule ("rule"). A rule never
+// overrides a reviewer: for an endpoint reviewed as "none" its match is only `suggestedCode`, for a reviewer to
+// confirm, and it carries no taxonomy. A Table 1 characteristic (`baseline`) is not an outcome and has no code.
+const code = z.enum(CANONICAL_ENDPOINT_TABLE.map(e => e.code));
 export const EndpointV3Schema = EndpointSchema.safeExtend({
-  code: z.enum(CANONICAL_ENDPOINT_TABLE.map(e => e.code)).optional(),
+  code: code.optional(),
+  codeFrom: z.enum(["review", "label", "rule"]).optional(),
+  suggestedCode: code.optional(),
+  baseline: z.enum(BASELINE_CHARACTERISTICS).optional(),
   slug: z.enum(CANONICAL_ENDPOINT_TABLE.map(e => e.slug)).optional(),
   family: z.enum(ENDPOINT_FAMILIES).optional(),
   directionOfBenefit: z.enum(DIRECTIONS_OF_BENEFIT).optional(),
   isSurrogateFor: z.array(label).optional(),
-}).refine(e => {
+}).superRefine((e, ctx) => {
+  const fail = (message: string) => ctx.addIssue({ code: "custom", message });
   const row = e.code && canonicalEndpoint(e.code);
-  return (!e.canonical || e.canonical === e.code) && e.slug === row?.slug &&
-    e.family === row?.family && e.directionOfBenefit === row?.directionOfBenefit &&
-    JSON.stringify(e.isSurrogateFor) === JSON.stringify(row?.isSurrogateFor);
-}, "Inconsistent endpoint taxonomy");
+  const consistent = (!e.canonical || e.canonical === e.code) && e.slug === row?.slug && e.family === row?.family &&
+    e.directionOfBenefit === row?.directionOfBenefit && JSON.stringify(e.isSurrogateFor) === JSON.stringify(row?.isSurrogateFor);
+  if (!consistent) fail("Inconsistent endpoint taxonomy");
+  if (!e.code !== !e.codeFrom) fail("A code says where it came from");
+  // A review or a version 2 label reading is the canonical id itself. A rule fills only what neither decided.
+  if (e.code && e.codeFrom !== "rule" && (e.idFrom !== e.codeFrom || e.canonical !== e.code)) fail("Code provenance differs from the version 2 decision");
+  if (e.codeFrom === "rule" && (e.idFrom || e.canonical)) fail("A label rule cannot override a decided endpoint");
+  // Whether its label was reviewed as "none" is checked against the paper's decisions below.
+  if (e.suggestedCode && (e.code || e.canonical)) fail("A suggestion is only for an endpoint without a code");
+  if (e.baseline && (e.code || e.suggestedCode)) fail("A baseline characteristic is not an outcome");
+});
 
 const timing = z.strictObject({
   at: SubgroupFamilySchema.shape.timing.shape.at.or(z.literal("on-treatment")),
@@ -66,6 +80,8 @@ export const SubgroupFamilyV3Schema = z.strictObject({
   levels: z.array(z.strictObject({
     key, definition: label, threshold: label.optional(), sourceLabel: label.optional(),
     cohort: label.optional(), parentLevel: key.optional(), parentCohort: label.optional(), parentPopulation: key.optional(),
+    /** The paper's group this level is, kept for a link a level cannot hold: a designed arm, a same-as, drugs. */
+    group: key.optional(),
   })),
 });
 export const BaselineV3Schema = BaselineMeasurementSchema.omit({ regions: true }).extend({
@@ -173,9 +189,17 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
     check(d.biomarkers, g.biomarker);
     check(d.groups, g.sameAs);
     if (g.sameAs === id) fail("Self-referencing group " + id);
+    if (g.sameAs) used.add(g.sameAs);
+  }
+  for (const [id, e] of Object.entries(d.endpoints)) {
+    // A label rule never stands in for a reviewer's decision on the same label, whichever endpoint holds it.
+    const decision = d.decisions?.endpoints?.[e.label]?.decision;
+    if (e.codeFrom === "rule" && decision) fail("A label rule overrides a review " + id);
+    if (e.suggestedCode && decision !== "none" && e.idFrom !== "review") fail("A suggestion needs a review of none " + id);
   }
   for (const q of d.review ?? []) for (const k of q.keys ?? []) {
-    if (!Object.hasOwn(d.groups, k)) check(d.endpoints, k);
+    if (Object.hasOwn(d.groups, k)) used.add(k);
+    else check(d.endpoints, k);
   }
   for (const a of Object.values(d.analyses)) {
     check(d.populations, a.population);
@@ -198,6 +222,8 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
       if (levels.has(l.key)) fail("Duplicate level " + l.key);
       levels.set(l.key, id);
       check(d.populations, l.parentPopulation);
+      check(d.groups, l.group);
+      if (l.group) used.add(l.group);
       const seen = new Set([l.key]);
       for (let p = l.parentLevel; p; p = parents.get(p)) {
         if (!parents.has(p) || seen.has(p)) { fail("Invalid parent level " + p); break; }
@@ -205,13 +231,39 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
       }
     }
   }
+  const gaps = new Set<string>();
   for (const gap of d.gaps) {
     check(d.analyses, gap.analysis);
     check(d.endpoints, gap.endpoint);
     check(d.subgroupFamilies, gap.family);
-    for (const k of gap.strata ?? []) if (!levels.has(k)) fail("Unknown gap stratum " + k);
+    const note = gap.note;
+    // A gap names what is missing, inside one analysis, from regions someone inspected.
+    if (!gap.analysis && !gap.endpoint && !gap.family) fail("Gap names nothing " + note);
+    if (gap.kind === "no-interaction-test" && !gap.family) fail("A missing interaction test names its family " + note);
+    if (gap.inspected.some(r => !d.inventory?.inspected.includes(r))) fail("Uninspected gap region " + note);
+    const a = gap.analysis ? d.analyses[gap.analysis] : undefined;
+    if (a && gap.endpoint && a.endpoint && a.endpoint !== gap.endpoint) fail("Gap endpoint differs from its analysis " + note);
+    const f = gap.family ? d.subgroupFamilies[gap.family] : undefined;
+    if (f && gap.analysis && f.analysis && f.analysis !== gap.analysis) fail("Gap family from another analysis " + note);
+    const owners = new Set<string>();
+    for (const k of gap.strata ?? []) {
+      const id = levels.get(k);
+      if (!id) { fail("Unknown gap stratum " + k); continue; }
+      const owner = d.subgroupFamilies[id];
+      if (owners.has(id) || (gap.analysis && owner.analysis && owner.analysis !== gap.analysis)) fail("Invalid gap stratum " + k);
+      owners.add(id);
+    }
+    const key = JSON.stringify([gap.kind, gap.analysis, gap.endpoint, gap.family, gap.strata]);
+    if (gaps.has(key)) fail("Duplicate gap " + note);
+    gaps.add(key);
   }
+  const analysed = new Set([...d.inventory?.analyses ?? [], ...d.gaps.flatMap(g => g.analysis ? [g.analysis] : [])]);
   for (const r of d.results) {
+    // Every result sits in exactly one analysis of this publication.
+    if (!r.analysis) fail("Result without analysis " + r.id);
+    else analysed.add(r.analysis);
+    if (r.strata?.length && d.gaps.some(g => g.analysis === r.analysis && g.strata && same([...g.strata].sort(), [...r.strata!].sort())))
+      fail("A gap contradicts result " + r.id);
     for (const [, name, k] of statisticRefs(r)) {
       check(d[name], k);
       if (name === "groups") used.add(k);
@@ -258,6 +310,7 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
     }
   }
   for (const id of Object.keys(d.groups)) if (!used.has(id)) fail("Unused group " + id);
+  for (const id of Object.keys(d.analyses)) if (!analysed.has(id)) fail("Unused analysis " + id);
   if (d.inventory) checkInventory(d, d.inventory, results, levels, fail);
 });
 

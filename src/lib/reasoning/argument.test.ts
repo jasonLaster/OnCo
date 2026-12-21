@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ArgumentGraph, type CitedResult } from "./argument";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 
@@ -170,5 +170,34 @@ describe("interactionTestsFor", () => {
     expect(fixture(target, false).interactionTestsFor(target)).toEqual([]);
     const override = new ArgumentGraph(data, fixture(target).results, { analysisLinks: new Map([[target, []]]) });
     expect(override.interactionTestsFor(target)).toEqual([]);
+  });
+});
+
+describe("loading", () => {
+  it("reads no corpus or reasoning data when the graph module is imported or a graph is built", async () => {
+    vi.resetModules();
+    const loaded: string[] = [];
+    const refuse = (name: string) => () => { loaded.push(name); throw Error(name + " loaded at import"); };
+    for (const name of ["@/data/paper-results", "@/data/paper-results-v2", "@/data/paper-result-ids-v2", "@/data/reasoning", "@/data/reasoning/cohort-pilot"]) {
+      vi.doMock(name, refuse(name));
+    }
+    const edition = vi.fn(() => { throw Error("convex edition read"); });
+    const site = vi.fn(() => { throw Error("convex site read"); });
+    vi.doMock("@/lib/convex-edition", () => ({ convexEdition: edition }));
+    vi.doMock("@/lib/convex-site", () => ({ siteEnrolmentEnvelopes: site, sitePaperResultReviews: site }));
+    try {
+      const { ArgumentGraph: Fresh } = await import("./argument");
+      const g = new Fresh({ claims: [], bindings: [], cohorts: [], consumers: [], defeaters: [] }, new Map());
+      expect(g.interactionTestsFor("absent")).toEqual([]);
+      g.derive({ claims: [], bindings: [], cohorts: [], consumers: [], defeaters: [] });
+      expect(loaded).toEqual([]);
+      expect(edition).not.toHaveBeenCalled();
+      expect(site).not.toHaveBeenCalled();
+    } finally {
+      vi.doUnmock("@/lib/convex-edition");
+      vi.doUnmock("@/lib/convex-site");
+      for (const name of ["@/data/paper-results", "@/data/paper-results-v2", "@/data/paper-result-ids-v2", "@/data/reasoning", "@/data/reasoning/cohort-pilot"]) vi.doUnmock(name);
+      vi.resetModules();
+    }
   });
 });

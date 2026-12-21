@@ -41,13 +41,13 @@ function publication(): Publication {
 describe("v3 fixtures", () => {
   it("validates each code and its metadata together, retaining the original endpoint fields", () => {
     for (const { code, slug, family, directionOfBenefit, isSurrogateFor } of CANONICAL_ENDPOINT_TABLE) {
-      const entry = { label: "Printed wording", code, slug, family, directionOfBenefit, isSurrogateFor };
+      const entry = { label: "Printed wording", code, codeFrom: "rule", slug, family, directionOfBenefit, isSurrogateFor };
       expect(EndpointV3Schema.parse(entry)).toEqual(entry);
     }
     const d = migratePaperV3("11", [PaperResultSchema.parse({ ...estimate, endpoint: "Progression-free survival" })]);
     const [entry] = Object.values(d.endpoints);
     expect(entry).toMatchObject({ label: "Progression-free survival", canonical: "pfs", idFrom: "label",
-      code: "pfs", slug: "progression-free-survival", family: "event", directionOfBenefit: "higher-is-better", isSurrogateFor: ["os"] });
+      code: "pfs", codeFrom: "label", slug: "progression-free-survival", family: "event", directionOfBenefit: "higher-is-better", isSurrogateFor: ["os"] });
     expect(EndpointV3Schema.safeParse({ ...entry, slug: "overall-survival" }).success).toBe(false);
     expect(EndpointV3Schema.safeParse({ ...entry, isSurrogateFor: [] }).success).toBe(false);
     expect(EndpointV3Schema.safeParse({ ...entry, directionOfBenefit: "neutral" }).success).toBe(false);
@@ -62,11 +62,105 @@ describe("v3 fixtures", () => {
     const d = migratePaperV3("11", rows, { review });
     const endpoints = d.results.map(r => d.endpoints[r.endpoint!]);
     expect(endpoints.map(e => e.label)).toEqual(labels);
-    expect(endpoints.map(e => e.code)).toEqual(["pr", undefined, "ae-death", undefined, undefined]);
-    expect(endpoints[0]).toMatchObject({ slug: "partial-response", idFrom: "review" });
-    expect(endpoints[0].canonical).toBeUndefined();
+    expect(endpoints.map(e => e.code)).toEqual([undefined, undefined, "ae-death", undefined, undefined]);
+    expect(endpoints.map(e => e.codeFrom)).toEqual([undefined, undefined, "rule", undefined, undefined]);
+    // A rule's match for a label reviewed as "none" is a suggestion. It carries no code, taxonomy or review provenance.
+    expect(endpoints[0]).toEqual({ label: "Partial response", idFrom: "review", suggestedCode: "pr" });
+    expect(endpoints[1].suggestedCode).toBeUndefined();
+    // A Table 1 characteristic is routed to a baseline, never coded as an outcome.
+    expect(endpoints[4]).toMatchObject({ baseline: "age" });
     expect(d.decisions).toEqual(review);
     verifyResults(rows, d, { review });
+  });
+
+  it("never reports a heuristic code as a reviewer's decision", () => {
+    const labels = ["Partial response", "Time to response", "Time alive after randomisation"];
+    const rows = labels.map((endpoint, i) => PaperResultSchema.parse({ ...estimate, endpoint, id: "estimate-" + i }));
+    const review = { pmid: "11", reviewedBy: "fixture", endpoints: {
+      "Partial response": { decision: "none" }, "Time to response": { decision: "none" },
+      "Time alive after randomisation": { decision: "canonical", canonical: "os", evidence: "Death from any cause" },
+    } } as const;
+    const d = migratePaperV3("11", rows, { review });
+    for (const e of Object.values(d.endpoints)) {
+      if (e.idFrom === "review" && !e.canonical) expect(e.code, e.label).toBeUndefined();
+      if (e.code) expect(e.codeFrom === "review", e.label).toBe(e.idFrom === "review" && e.canonical === e.code);
+    }
+    const byLabel = Object.fromEntries(Object.values(d.endpoints).map(e => [e.label, e]));
+    expect(byLabel["Time to response"]).toEqual({ label: "Time to response", idFrom: "review", suggestedCode: "time-to-response" });
+    expect(byLabel["Time alive after randomisation"]).toMatchObject({ code: "os", codeFrom: "review", idFrom: "review", canonical: "os" });
+    // Relabelling the suggestion as a code, from a rule or from the review, fails validation.
+    const key = Object.keys(d.endpoints).find(k => d.endpoints[k].label === "Partial response")!;
+    const taxonomy = { slug: "partial-response", family: "response", directionOfBenefit: "higher-is-better" };
+    for (const codeFrom of ["rule", "review", "label"]) {
+      const forged = structuredClone(d);
+      forged.endpoints[key] = { label: "Partial response", idFrom: "review", code: "pr", codeFrom, ...taxonomy } as never;
+      expect(PaperResultsV3Schema.safeParse(forged).success, codeFrom).toBe(false);
+    }
+    // A rule code on an endpoint whose label a reviewer decided fails too, even without idFrom.
+    const forged = structuredClone(d);
+    forged.endpoints[key] = { label: "Partial response", code: "pr", codeFrom: "rule", ...taxonomy } as never;
+    expect(PaperResultsV3Schema.safeParse(forged).success).toBe(false);
+    verifyResults(rows, d, { review });
+  });
+
+  it("routes Table 1 rows to baselines before any outcome vocabulary", () => {
+    const labels = ["Age at diagnosis", "Female sex", "Body mass index", "Overall survival"];
+    const rows = labels.map((endpoint, i) => PaperResultSchema.parse({ ...estimate, endpoint, id: "estimate-" + i }));
+    const d = migratePaperV3("11", rows);
+    const byLabel = Object.fromEntries(Object.values(d.endpoints).map(e => [e.label, e]));
+    expect(byLabel["Age at diagnosis"]).toEqual({ label: "Age at diagnosis", baseline: "age" });
+    expect(byLabel["Female sex"]).toEqual({ label: "Female sex", baseline: "sex" });
+    expect(byLabel["Body mass index"]).toEqual({ label: "Body mass index", baseline: "demographics-social" });
+    expect(byLabel["Overall survival"]).toMatchObject({ code: "os", codeFrom: "label" });
+    const forged = structuredClone(d);
+    Object.assign(Object.values(forged.endpoints)[0], { code: "os", codeFrom: "rule", slug: "overall-survival", family: "death", directionOfBenefit: "higher-is-better" });
+    expect(PaperResultsV3Schema.safeParse(forged).success).toBe(false);
+    verifyResults(rows, d);
+  });
+
+  it("keeps a designed arm that the results name only as a subgroup", () => {
+    const raw = PaperResultSchema.parse({ ...estimate,
+      subgroup: { definition: "Long course", basis: "assigned-treatment", containedIn: "sample" } });
+    const context = { arms: [{ record: "trial", name: "Long course" }, { record: "trial", name: "A" }, { record: "trial", name: "B" }] };
+    const d = migratePaperV3("11", [raw], context);
+    const key = Object.keys(d.groups).find(k => d.groups[k].label === "Long course")!;
+    expect(d.groups[key].arm).toEqual({ record: "trial", name: "Long course", by: "name" });
+    const [level] = Object.values(d.subgroupFamilies)[0].levels;
+    expect(level.group).toBe(key);
+    expect(verifyResults([raw], d, context)).toMatchObject({ armLinks: 3 });
+    // Without the level's link the group is unused, and dropping it loses the arm.
+    const unlinked = structuredClone(d);
+    delete Object.values(unlinked.subgroupFamilies)[0].levels[0].group;
+    expect(() => PaperResultsV3Schema.parse(unlinked)).toThrow(/Unused group/);
+    const dropped = structuredClone(d);
+    delete dropped.groups[key];
+    delete Object.values(dropped.subgroupFamilies)[0].levels[0].group;
+    expect(() => verifyResults([raw], dropped, context)).toThrow(/Lost registry link/);
+  });
+
+  it("requires every result in an analysis, every analysis used, and gaps that fit their analysis", () => {
+    const p = publication();
+    p.rows[1].status = "unreported";
+    p.rows[1].inspected = ["table"];
+    const d = migratePaperV3("11", [estimate, test], context, p);
+    PaperResultsV3Schema.parse(d);
+    const fails = (edit: (x: typeof d) => void, message: RegExp) => {
+      const copy = structuredClone(d);
+      edit(copy);
+      expect(() => PaperResultsV3Schema.parse(copy)).toThrow(message);
+    };
+    fails(x => { delete x.results[0].analysis; }, /Result without analysis/);
+    fails(x => { x.analyses.spare = { ...x.analyses.a }; }, /Unused analysis spare/);
+    fails(x => { x.gaps[0].inspected = ["figure"]; }, /Uninspected gap region/);
+    fails(x => { x.gaps.push({ ...x.gaps[0] }); }, /Duplicate gap/);
+    fails(x => { x.gaps.push({ kind: "figure-only", inspected: ["table"], note: "Nothing named" }); }, /Gap names nothing/);
+    fails(x => { x.gaps.push({ kind: "no-interaction-test", analysis: "a", inspected: ["table"], note: "No family" }); }, /names its family/);
+    fails(x => { x.gaps[0].strata = ["pos"]; }, /A gap contradicts result estimate/);
+    fails(x => {
+      x.analyses.b = { ...x.analyses.a };
+      x.inventory!.analyses.push("b");
+      x.gaps[0].analysis = "b";
+    }, /Invalid gap stratum neg/);
   });
 
   it("refines other without replacing specific decisions or guessing between multiple matches", () => {
@@ -207,7 +301,8 @@ it("proves every live result, review and pilot survives serialized v3 conversion
   const added = new Set<string>(ADDED_GROUP_CHARACTERISTICS);
   const codes = new Set<string>();
   const taxonomy = { endpoints: 0, matched: 0, v2Canonical: 0, surrogateLinks: 0, rowsWithEndpoint: 0, rowsMatched: 0,
-    classifiedFamilies: 0, expandedFamilies: 0, refinedOther: 0 };
+    classifiedFamilies: 0, expandedFamilies: 0, refinedOther: 0, unknownFamilies: 0, families: 0,
+    codeFromReview: 0, codeFromLabel: 0, codeFromRule: 0, suggested: 0, baselineRouted: 0 };
   const report = await migrateCorpus(d => {
     for (const e of Object.values(d.endpoints)) {
       taxonomy.endpoints++;
@@ -215,7 +310,14 @@ it("proves every live result, review and pilot survives serialized v3 conversion
       if (e.code) {
         taxonomy.matched++;
         codes.add(e.code);
+        if (e.codeFrom === "review") taxonomy.codeFromReview++;
+        else if (e.codeFrom === "label") taxonomy.codeFromLabel++;
+        else taxonomy.codeFromRule++;
+        // A heuristic code never sits on an endpoint a reviewer decided.
+        if (e.codeFrom === "rule") expect(e.idFrom).toBeUndefined();
       }
+      if (e.suggestedCode) taxonomy.suggested++;
+      if (e.baseline) taxonomy.baselineRouted++;
       taxonomy.surrogateLinks += e.isSurrogateFor?.length ?? 0;
     }
     for (const r of d.results) {
@@ -224,6 +326,8 @@ it("proves every live result, review and pilot survives serialized v3 conversion
       if (d.endpoints[r.endpoint].code) taxonomy.rowsMatched++;
     }
     for (const f of Object.values(d.subgroupFamilies)) {
+      taxonomy.families++;
+      if (f.characteristic === "unknown") taxonomy.unknownFamilies++;
       if (f.characteristic !== "unknown" && f.characteristic !== "other") taxonomy.classifiedFamilies++;
       if (added.has(f.characteristic)) taxonomy.expandedFamilies++;
       if (f.v2Characteristic === "other") taxonomy.refinedOther++;
@@ -234,6 +338,13 @@ it("proves every live result, review and pilot survives serialized v3 conversion
   expect(taxonomy.expandedFamilies).toBeGreaterThan(0);
   expect(taxonomy.refinedOther).toBeGreaterThan(0);
   expect(report).toMatchObject({ pilots: 9, changedRows: 0, droppedRecords: 0, uncoveredValues: 0, misplacedNumbers: 0 });
+  // verifyResults throws on any lost arm, same-as or drug link or changed review question. These count what it checked
+  // (20 December 2026: 3,115 arm links, 206 same-as links and 304 review questions, one arm previously lost).
+  expect(report.armLinks).toBeGreaterThanOrEqual(3115);
+  expect(report.sameAsLinks).toBeGreaterThanOrEqual(206);
+  expect(report.reviewQuestions).toBeGreaterThanOrEqual(304);
+  // Subgroup families left unknown: 8,357 of 24,002 before disease words stopped competing with a biomarker or subtype.
+  expect(taxonomy.unknownFamilies / taxonomy.families).toBeLessThan(8357 / 24002);
   expect(report.results).toBeGreaterThan(85000);
   expect(report.papers).toBeGreaterThan(2900);
   expect(report.reviews).toBeGreaterThanOrEqual(2769);

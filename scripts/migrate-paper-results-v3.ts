@@ -8,14 +8,13 @@ import { resultNumbersV2, type PaperResultV2 } from "../src/lib/paper-result-v2"
 import { canonicalJson, migratePaper, misplaced, uncovered, type PaperContext } from "../src/lib/paper-result-v2-migrate";
 import { PaperResultsV3Schema, type PaperResultsV3 } from "../src/lib/paper-result-v3";
 import { migratePaperV3, publicationFromV3 } from "../src/lib/paper-result-v3-migrate";
-import { siteEnrolmentEnvelopes } from "../src/lib/convex-site";
-import { compileDepth, type Publication } from "../src/lib/reasoning/cohort-depth";
+import { reviewedInventories } from "../src/lib/paper-results-v3";
+import { compileDepth } from "../src/lib/reasoning/cohort-depth";
 import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
 
-function loadPilotPublications(): Publication[] {
-  return siteEnrolmentEnvelopes()
-    .filter(e => e.wave === "cohort-pilot")
-    .map(e => e.payload as Publication);
+/** The reviewed inventories the reasoner's reader uses, without the site row's own fields. */
+function loadPilotPublications() {
+  return [...reviewedInventories().values()];
 }
 
 /** Compare every normalized field against a fresh v2 conversion. Only the temporary proof
@@ -34,7 +33,20 @@ export function verifyResults(original: PaperResult[], d: PaperResultsV3, contex
     if (expected.groups[k] && g.label !== expected.groups[k].label) throw Error("Changed group " + k);
   }
   const registries = { groups: { ...expected.groups, ...d.groups }, endpoints: d.endpoints, biomarkers: d.biomarkers, populations: d.populations };
-  const counts = { droppedRecords: original.length - d.results.length, uncoveredValues: 0, misplacedNumbers: 0, changedRows: 0 };
+  const counts = { droppedRecords: original.length - d.results.length, uncoveredValues: 0, misplacedNumbers: 0, changedRows: 0,
+    armLinks: 0, sameAsLinks: 0, drugLinks: 0, reviewQuestions: 0 };
+  // Registry preservation: every arm, same-as and drug link survives under its key, and every review question.
+  for (const [k, g] of Object.entries(expected.groups)) {
+    if (!g.arm && !g.sameAs && !g.drugIds) continue;
+    const kept = d.groups[k];
+    if (!kept || canonicalJson(kept.arm) !== canonicalJson(g.arm) || kept.sameAs !== g.sameAs ||
+        canonicalJson(kept.drugIds) !== canonicalJson(g.drugIds)) throw Error("Lost registry link " + k);
+    if (g.arm) counts.armLinks++;
+    if (g.sameAs) counts.sameAsLinks++;
+    if (g.drugIds) counts.drugLinks++;
+  }
+  if (canonicalJson(d.review ?? []) !== canonicalJson(expected.review ?? [])) throw Error("Changed review questions");
+  counts.reviewQuestions = expected.review?.length ?? 0;
   for (const [i, r] of d.results.entries()) {
     const { analysisRole, reportedSubgroup, reportedLevels, ...body } = r;
     for (const k of ["analysis", "strata", "jointSource", "family", "levels", "appliesTo"] as const) delete body[k];
@@ -76,6 +88,7 @@ export async function migrateCorpus(emit?: (doc: PaperResultsV3) => void) {
     papers: 0, results: 0, reviews: 0, pilots: 0, inventoryRows: 0, verifiedRows: 0, baselines: 0, analyses: 0,
     families: 0, subgroups: 0, linkedBiomarkerRows: 0, parentCohorts: 0, parentPopulations: 0, unresolvedParents: 0,
     joint: 0, interactions: 0, claims: 0, targets: 0, changedRows: 0, droppedRecords: 0, uncoveredValues: 0, misplacedNumbers: 0,
+    armLinks: 0, sameAsLinks: 0, drugLinks: 0, reviewQuestions: 0,
   };
   for (const [pmid, input] of Object.entries(raw)) {
     try {
@@ -88,6 +101,10 @@ export async function migrateCorpus(emit?: (doc: PaperResultsV3) => void) {
       report.changedRows += audit.changedRows;
       report.uncoveredValues += audit.uncoveredValues;
       report.misplacedNumbers += audit.misplacedNumbers;
+      report.armLinks += audit.armLinks;
+      report.sameAsLinks += audit.sameAsLinks;
+      report.drugLinks += audit.drugLinks;
+      report.reviewQuestions += audit.reviewQuestions;
       if (canonicalJson(d.decisions) !== canonicalJson(reviews[pmid])) throw Error("Review changed");
       if (d.decisions) report.reviews++;
       const restored = publicationFromV3(d);

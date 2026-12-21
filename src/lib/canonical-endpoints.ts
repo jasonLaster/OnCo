@@ -372,10 +372,12 @@ export const ENDPOINT_LABEL_RULES: readonly { code: CanonicalCode; pattern: RegE
   { code: "stringent-complete-response", pattern: /^stringent complete (response|remission)\b/ },
   { code: "composite-complete-remission", pattern: /^composite complete remission\b/, unless: /\bor partial\b/ },
   { code: "pr", pattern: /^(confirmed |rate of )?partial (response|remission)\b/, unless: /\bor (better|complete|stable|higher)\b|\bcomplete or\b|\b(residual disease|mrd)\b/ },
-  { code: "sd", pattern: /^(confirmed )?stable disease\b/, unless: /\bor (better|partial|complete|progressive)\b|\bresponse or\b/ },
+  // Stable disease held for a stated time is clinical benefit, which version 2 already names (cbr).
+  { code: "sd", pattern: /^(confirmed )?stable disease\b/, unless: /\bor (better|partial|complete|progressive)\b|\bresponse or\b|\b(lasting|durable|sustained|prolonged|at least|longer than|more than)\b|(≥|>=|>) ?\d|\b\d+ ?(weeks?|months?|wks?|mos?)\b/ },
   { code: "pd", pattern: /^progressive disease\b/, unless: /\bfree\b|\btime to\b|\bor stable\b/ },
   { code: "mmr", pattern: /^(rate of |achievement of )?major molecular response\b/, unless: /\b(mr4|mr4\.5|mr5|deep)\b/ },
-  { code: "time-to-response", pattern: /^time to (first |initial )?(objective |overall |complete |partial )?(response|remission)\b/ },
+  // "Time to response or progression" is a composite, not the time to a first response.
+  { code: "time-to-response", pattern: /^time to (first |initial )?(objective |overall |complete |partial )?(response|remission)\b/, unless: /^time to [a-z ]*(response|remission),? (or|and\/or) / },
   { code: "ae-death", pattern: /^(treatment|drug)[- ]related (deaths?|mortality)\b|^(deaths?|mortality) (due to|from|attributed to) (an )?(adverse events?|treatment|toxicity)\b|^fatal (adverse events?|toxicit)|^grade 5 (adverse events?|toxicit)/, unless: /\bor (second|relapse|progression|recurrence)\b/ },
   { code: "pd-discontinuation", pattern: /\bdiscontinu\w*\b.{0,50}\b(for|due to|because of|owing to) (disease )?progression\b|\bprogression\b.*\breason for (treatment )?discontinu/, unless: /\bfree[- ]survival\b/ },
   { code: "local-control", pattern: /^(local|locoregional|loco-regional|local-regional) (tumou?r )?control\b|^freedom from local (failure|progression|recurrence)\b/ },
@@ -535,9 +537,15 @@ export function classifyGroupCharacteristic(label: string): CharacteristicReadin
   const text = normaliseLabel(label);
   if (UNINFORMATIVE.test(text)) return { matched: [], uninformative: true };
   if (DATASET.test(text)) return { matched: [], uninformative: false };
-  const matched: Assignable[] = [];
+  let matched: Assignable[] = [];
   for (const rule of CHARACTERISTIC_RULES) {
     if (rule.pattern.test(text) && !rule.unless?.test(text) && !matched.includes(rule.characteristic)) matched.push(rule.characteristic);
+  }
+  // A biomarker or subtype stratum names its disease too ("Triple-negative breast cancer", "PD-L1-positive tumours").
+  // Those words qualify the stratum. They are not a second characteristic competing with it. "All sites" (the first
+  // rule) still names a cancer-type stratum.
+  if ((matched.includes("biomarker") || matched.includes("subtype")) && !CHARACTERISTIC_RULES[0].pattern.test(text)) {
+    matched = matched.filter(c => c !== "cancer-type");
   }
   return { characteristic: matched[0], matched, uninformative: false };
 }

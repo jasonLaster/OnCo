@@ -1,64 +1,185 @@
-/** Read the same corrected rows, stable IDs and review decisions as the v2 layer.
- * Build and validate only the requested publication, including its reviewed inventory. */
-import { paperResults } from "@/data/paper-results";
-import { paperContexts, paperResultIdsV2 } from "@/data/paper-results-v2";
-import { argumentData } from "@/data/reasoning";
-import { pilotPublications } from "@/data/reasoning/cohort-pilot";
+/** Read the same corrected rows, reviews and reviewed inventories that the v3 migration proof converts.
+ * Build and validate only the requested publication. Nothing loads until first use: the argument graph imports
+ * this module, and importing the graph must not read the corpus (src/lib/reasoning/argument.test.ts).
+ * Only lazy library readers are imported here, never `@/data/*`, which load the corpus when imported. */
+import { z } from "zod";
+import { convexEdition } from "./convex-edition";
+import { siteEnrolmentEnvelopes, sitePaperResultReviews } from "./convex-site";
+import { graph } from "./graph";
+import { PaperResultSchema } from "./paper-result";
+import { PaperReviewSchema, type PaperReview } from "./paper-result-v2";
 import type { PaperResultsV3 } from "./paper-result-v3";
-import { migratePaperV3, type PaperContext } from "./paper-result-v3-migrate";
+import { migratePaperV3, type CohortIds, type PaperContext } from "./paper-result-v3-migrate";
+import type { Publication } from "./reasoning/cohort-depth";
 
-const inventories = new Map(pilotPublications.map(p => [p.pmid, p]));
+/** Reasoning cohort ids. A parent naming one is a cohort. Otherwise it is a population of this paper. */
+export type { CohortIds };
+
+function corpus() {
+  const edition = convexEdition();
+  if (!edition) throw Error("Convex edition is unavailable. Run: bun run convex:materialize");
+  return edition.paperResults;
+}
+
+let inventories: ReadonlyMap<string, Publication> | undefined;
+/** Every reviewed cohort-pilot inventory by PMID, without the site row's own fields (as src/data/reasoning/cohort-pilot.ts). */
+export function reviewedInventories(): ReadonlyMap<string, Publication> {
+  inventories ??= new Map(siteEnrolmentEnvelopes().filter(row => row.wave === "cohort-pilot").map(row => {
+    const publication: Record<string, unknown> = { ...(row.payload as Publication) };
+    for (const field of ["kind", "sourceFile", "source"]) delete publication[field];
+    return [publication.pmid as string, publication as Publication];
+  }));
+  return inventories;
+}
+
+type Arm = { name: string; regimen?: { drugId?: string }[] };
+type PaperRecord = Omit<PaperContext, "arms"> & {
+  pmid?: string; pubmedIndex?: { pmid: string }; trials?: string[]; studyDesign?: { arms?: Arm[] };
+};
+
 let contexts: Record<string, PaperContext> | undefined;
-let cohorts: Set<string> | undefined;
-let documents: Readonly<Record<string, PaperResultsV3>> | undefined;
-
-/** Enumerating PMIDs is cheap. Reading a property converts that paper at most once. */
-export function allPaperResultsV3(): Readonly<Record<string, PaperResultsV3>> {
-  if (!documents) {
-    const out: Record<string, PaperResultsV3> = Object.create(null);
-    for (const pmid of Object.keys(paperResults)) {
-      let doc: PaperResultsV3 | undefined;
-      Object.defineProperty(out, pmid, {
-        enumerable: true,
-        get() {
-          if (doc) return doc;
-          contexts ??= paperContexts();
-          cohorts ??= new Set(argumentData.cohorts.map(c => c.id));
-          doc = migratePaperV3(pmid, paperResults[pmid], contexts[pmid], inventories.get(pmid), cohorts, paperResultIdsV2()[pmid]);
-          return doc;
-        },
-      });
+/** Each paper's arms, trials, endpoints, cohorts, biomarkers and review, as `paperContexts()` in
+ * src/data/paper-results-v2.ts builds them (src/lib/paper-results-v3.test.ts checks they are equal). */
+export function paperContextsV3(): Readonly<Record<string, PaperContext>> {
+  if (!contexts) {
+    const reviews: Record<string, PaperReview> = {};
+    for (const row of sitePaperResultReviews()) {
+      const review = PaperReviewSchema.parse(row.payload);
+      if (review.pmid !== row.pmid) throw Error(`${row.pmid}.json holds the review of ${review.pmid}`);
+      reviews[review.pmid] = review;
     }
-    documents = Object.preventExtensions(out);
+    const out: Record<string, PaperContext> = {};
+    for (const p of graph().kind("paper") as unknown as PaperRecord[]) {
+      const pmid = p.pmid ?? p.pubmedIndex?.pmid;
+      if (!pmid) continue;
+      const arms: NonNullable<PaperContext["arms"]> = (p.studyDesign?.arms ?? []).map(a => ({ record: "paper", name: a.name, regimen: a.regimen }));
+      for (const trialId of p.trials ?? []) {
+        for (const a of (graph().get(trialId) as { arms?: Arm[] } | undefined)?.arms ?? []) arms.push({ record: trialId, name: a.name, regimen: a.regimen });
+      }
+      out[pmid] = { endpoints: p.endpoints, cohorts: p.cohorts, biomarkerDefinitions: p.biomarkerDefinitions, arms, trials: p.trials, review: reviews[pmid] };
+    }
+    contexts = out;
   }
-  return documents;
+  return contexts;
 }
 
-export function paperResultsV3(pmid: string): PaperResultsV3 | undefined {
-  return allPaperResultsV3()[pmid];
+/** What one reader needs from the corpus. Tests substitute their own. */
+export type ReaderSources = {
+  pmids(): readonly string[];
+  results(pmid: string): readonly unknown[] | undefined;
+  context(pmid: string): PaperContext | undefined;
+  inventory(pmid: string): Publication | undefined;
+};
+
+const corpusSources: ReaderSources = {
+  pmids: () => Object.keys(corpus()),
+  results: pmid => Object.hasOwn(corpus(), pmid) ? corpus()[pmid] : undefined,
+  context: pmid => paperContextsV3()[pmid],
+  inventory: pmid => reviewedInventories().get(pmid),
+};
+
+export type PaperResultsV3Reader = {
+  /** Enumerating PMIDs is cheap. Reading a property converts that paper at most once. */
+  all(): Readonly<Record<string, PaperResultsV3>>;
+  get(pmid: string): PaperResultsV3 | undefined;
+  /**
+   * The interaction tests a reviewed inventory applies to a result. `[]` is an answer: the inventory reviewed this
+   * estimate and no test applies. `undefined` means no inventory reviewed it, and only then may a caller guess.
+   */
+  interactionTests(pmid: string, resultId: string): readonly string[] | undefined;
+  /** Papers whose review no longer applies or whose document fails, one line each. */
+  problems(): readonly string[];
+};
+
+const readers = new WeakMap<CohortIds, PaperResultsV3Reader>();
+
+/** One reader per cohort registry, so every graph over the same cohorts shares its documents. */
+export function paperResultsV3Reader(cohorts: CohortIds, sources?: ReaderSources): PaperResultsV3Reader {
+  if (sources) return createReader(cohorts, sources);
+  let reader = readers.get(cohorts);
+  if (!reader) readers.set(cohorts, reader = createReader(cohorts, corpusSources));
+  return reader;
 }
 
-const testsByPaper = new Map<string, Map<string, string[]>>();
+function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV3Reader {
+  const docs = new Map<string, PaperResultsV3>();
+  const problems = new Map<string, string>();
+  const links = new Map<string, Map<string, string[]>>();
+  let all: Readonly<Record<string, PaperResultsV3>> | undefined;
 
-/** Only inventories supply reviewed links. Avoid migrating unlinked papers on graph queries.
- * The v3 validator has checked each target against analysis, family and tested level.
- * An unlinked test or a statement of effect modification never supplies a target. */
-export function interactionTestsV3(pmid: string, resultId: string): readonly string[] | undefined {
-  if (!inventories.has(pmid)) return;
-  let byTarget = testsByPaper.get(pmid);
-  if (!byTarget) {
-    const doc = paperResultsV3(pmid);
-    if (!doc) return;
-    byTarget = new Map<string, string[]>();
-    for (const test of doc.results) {
-      if (test.statistic !== "interaction") continue;
-      for (const id of test.appliesTo ?? []) {
-        const tests = byTarget.get(id);
-        if (tests) tests.push(test.id);
-        else byTarget.set(id, [test.id]);
+  function convert(pmid: string): PaperResultsV3 | undefined {
+    const cached = docs.get(pmid);
+    if (cached) return cached;
+    const input = sources.results(pmid);
+    if (!input) return;
+    // The same parse and default ids as scripts/migrate-paper-results-v3.ts.
+    const results = z.array(PaperResultSchema).parse(input);
+    const context = sources.context(pmid), inventory = sources.inventory(pmid);
+    let doc: PaperResultsV3;
+    try {
+      doc = migratePaperV3(pmid, results, context, inventory, cohorts);
+    } catch (e) {
+      // A review decision that no longer applies does not take the paper down, as in the version 2 reader.
+      if (!context?.review) throw Error(`Results of ${pmid} do not convert to version 3: ${(e as Error).message}`);
+      doc = migratePaperV3(pmid, results, { ...context, review: undefined }, inventory, cohorts);
+      problems.set(pmid, `${pmid}: review set aside: ${(e as Error).message}`);
+    }
+    docs.set(pmid, doc);
+    return doc;
+  }
+
+  /** Every verified estimate of the inventory gets an answer. The validated document supplies the targets. If it
+   * cannot be built, the reviewed inventory's own rows do: a reasoner is never left to guess for a reviewed result. */
+  function linksFor(pmid: string, inventory: Publication) {
+    const byTarget = new Map<string, string[]>();
+    for (const row of inventory.rows) if (row.kind === "estimate" && row.status === "verified" && row.result) byTarget.set(row.result, []);
+    const add = (target: string, test: string) => {
+      const tests = byTarget.get(target);
+      if (tests) tests.push(test);
+      else byTarget.set(target, [test]);
+    };
+    let doc: PaperResultsV3 | undefined;
+    try {
+      doc = convert(pmid);
+    } catch (e) {
+      problems.set(pmid, `${pmid}: interaction links read from the inventory: ${(e as Error).message}`);
+    }
+    if (doc) {
+      // The v3 validator has checked each target against analysis, family and tested level.
+      for (const test of doc.results) {
+        if (test.statistic !== "interaction") continue;
+        for (const id of test.appliesTo ?? []) add(id, test.id);
+      }
+    } else {
+      const rows = new Map(inventory.rows.map(r => [r.id, r]));
+      for (const row of inventory.rows) {
+        if (row.kind !== "test" || row.status !== "verified" || !row.result) continue;
+        for (const id of row.appliesTo) {
+          const target = rows.get(id)?.result;
+          if (target) add(target, row.result);
+        }
       }
     }
-    testsByPaper.set(pmid, byTarget);
+    return byTarget;
   }
-  return byTarget.get(resultId);
+
+  return {
+    all() {
+      if (!all) {
+        const out: Record<string, PaperResultsV3> = Object.create(null);
+        for (const pmid of sources.pmids()) Object.defineProperty(out, pmid, { enumerable: true, get: () => convert(pmid) });
+        all = Object.preventExtensions(out);
+      }
+      return all;
+    },
+    get: pmid => convert(pmid),
+    interactionTests(pmid, resultId) {
+      const inventory = sources.inventory(pmid);
+      if (!inventory) return;
+      let byTarget = links.get(pmid);
+      if (!byTarget) links.set(pmid, byTarget = linksFor(pmid, inventory));
+      return byTarget.get(resultId);
+    },
+    problems: () => [...problems.values()],
+  };
 }

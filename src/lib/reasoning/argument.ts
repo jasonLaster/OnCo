@@ -16,10 +16,9 @@ import {
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
 } from "./situation";
 
-// The reader uses the reasoning cohort registry on first access. Expose the schemas
-// used to build that registry before loading the reader, including under tsx/CJS.
 export * from "./argument-schema";
-import { interactionTestsV3 } from "../paper-results-v3";
+// The reader imports only lazy library readers: importing the graph reads no corpus (argument.test.ts).
+import { paperResultsV3Reader, type PaperResultsV3Reader } from "../paper-results-v3";
 export { INFERENCES };
 export {
   absoluteTransported, allAssumptions, assumptionAudit, assumptionOf, assumptionsUnder, assumptionStatus, componentGaps, composeEstimate,
@@ -75,6 +74,8 @@ export type ArgumentGraphOptions = {
   analysisLinks?: ReadonlyMap<string, string[]>;
   /** Corpus cancer id to its parent (`colon-cancer` -> `colorectal`), so that cancer containment is not a difference. */
   cancerParents?: ReadonlyMap<string, string>;
+  /** The v3 reader for reviewed interaction links. Default: the corpus, read on first use with this graph's cohorts. */
+  paperResults?: PaperResultsV3Reader;
 };
 
 /** The cancer parent map from corpus cancer records. */
@@ -152,9 +153,11 @@ export class ArgumentGraph {
   readonly inputs: ModelInput[];
 
   cancerParents: ReadonlyMap<string, string>;
+  private paperResultsReader?: PaperResultsV3Reader;
 
   constructor(data: ArgumentData, readonly results: Map<string, CitedResult>, options: ArgumentGraphOptions = {}) {
     this.cancerParents = options.cancerParents ?? new Map();
+    this.paperResultsReader = options.paperResults;
     this.inputs = data.inputs ?? [];
     for (const c of data.claims) this.claims.set(c.id, c);
     for (const b of data.bindings) this.bindings.set(b.result, b);
@@ -169,7 +172,14 @@ export class ArgumentGraph {
    * what `whatIfFails` compares against. Bindings and cohorts must be this graph's, since the analysis links are reused.
    */
   derive(data: ArgumentData): ArgumentGraph {
-    return new ArgumentGraph(data, this.results, { cancerParents: this.cancerParents, analysisLinks: this.analysisLinks });
+    return new ArgumentGraph(data, this.results, {
+      cancerParents: this.cancerParents, analysisLinks: this.analysisLinks, paperResults: this.paperResults(),
+    });
+  }
+
+  /** The v3 publication reader: created on first use, so building a graph reads no corpus. */
+  paperResults(): PaperResultsV3Reader {
+    return (this.paperResultsReader ??= paperResultsV3Reader(this.cohorts));
   }
 
   /** All cohorts a cohort lies inside (BFS across multi-parent `containedIn`), itself first. */
@@ -573,17 +583,18 @@ export class ArgumentGraph {
   private interactionByRoot?: Map<string, string[]>;
 
   /**
-   * Respect explicit graph overrides (including empty sets), then publication-local v3 links.
-   * For unlinked estimates, find interaction-test results under the same root
-   * cohort (not the same trial page: ICON7 and GOG-0218 share one), on the same endpoint, whose modifier or strata name
-   * what the line's subgroup is defined by, and that no later cut replaces.
+   * Respect explicit graph overrides (including empty sets), then publication-local v3 links. A reviewed inventory's
+   * answer is final, including that no test applies (`[]`): an IDEA estimate must not borrow a regimen test from
+   * another paper (paper-results-v3.test.ts). Only for an estimate no inventory reviewed, find interaction-test
+   * results under the same root cohort (not the same trial page: ICON7 and GOG-0218 share one), on the same endpoint,
+   * whose modifier or strata name what the line's subgroup is defined by, and that no later cut replaces.
    */
   interactionTestsFor(resultId: string): string[] {
     const explicit = this.analysisLinks.get(resultId);
     if (explicit) return [...explicit].sort();
     const cited = this.results.get(resultId);
     if (!cited) return [];
-    const linked = interactionTestsV3(cited.pmid, resultId);
+    const linked = this.paperResults().interactionTests(cited.pmid, resultId);
     if (linked) return linked.filter(id => {
       const test = this.results.get(id);
       return test?.pmid === cited.pmid && test.result.kind === "interaction-test" && !this.supersededBy(id);

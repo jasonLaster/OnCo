@@ -174,6 +174,14 @@ describe("routeEndpointLabel", () => {
     ["Race: survival by group", { route: "none" }],
     ["Disease progression", { route: "none" }],
     ["Time to best response", { route: "none" }],
+    // A composite of response and progression, and stable disease held for a set time (clinical benefit, a v2 code).
+    ["Time to response or progression", { route: "none" }],
+    ["Time to objective response or progression", { route: "none" }],
+    ["Time to response and/or progression", { route: "none" }],
+    ["Stable disease lasting at least 6 months", { route: "none" }],
+    ["Stable disease for at least 24 weeks", { route: "none" }],
+    ["Stable disease \u2265 6 months", { route: "none" }],
+    ["Stable disease of 16 weeks or longer", { route: "none" }],
     ["Age-adjusted incidence", { route: "none" }],
     ["Age at diagnosis of attention deficit hyperactivity disorder", { route: "none" }],
     ["Stage IV at diagnosis", { route: "none" }],
@@ -229,6 +237,28 @@ describe("expanded group characteristics", () => {
   it("reports every kind a joint stratum names, in rule order", () => {
     expect(classifyGroupCharacteristic("Rectal, female, 2017").matched).toEqual(["cancer-type", "sex", "calendar-period"]);
     expect(classifyGroupCharacteristic("Married").matched).toEqual(["demographics-social"]);
+  });
+
+  it("lets a biomarker or subtype outrank the disease words that qualify it", () => {
+    const cases: [string, string[]][] = [
+      ["Triple-negative breast cancer", ["subtype"]],
+      ["Triple-negative tumours", ["subtype"]],
+      ["HER2-positive breast cancer", ["biomarker"]],
+      ["HER2-positive tumours", ["biomarker"]],
+      ["Luminal A breast cancer", ["subtype"]],
+      ["Luminal B tumours", ["subtype"]],
+      ["PD-L1-positive tumours", ["biomarker"]],
+      ["PD-L1 CPS \u2265 1 tumours", ["biomarker"]],
+      ["Patients with PD-L1-positive gastric cancer", ["biomarker"]],
+    ];
+    for (const [label, matched] of cases) {
+      expect(classifyGroupCharacteristic(label), label).toEqual({ characteristic: matched[0], matched, uninformative: false });
+    }
+    // A cancer type with no biomarker or subtype still names a cancer type, and "all sites" stays one.
+    expect(classifyGroupCharacteristic("Breast cancer").matched).toEqual(["cancer-type"]);
+    expect(classifyGroupCharacteristic("Rectal, female, 2017").matched).toEqual(["cancer-type", "sex", "calendar-period"]);
+    // Two specific readings still compete: neither is a qualifier of the other.
+    expect(classifyGroupCharacteristic("HER2-positive luminal B breast cancer").matched).toEqual(["biomarker", "subtype"]);
   });
 
   it("leaves labels that name no characteristic as other, and says why", () => {

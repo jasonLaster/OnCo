@@ -1,0 +1,70 @@
+{
+  "pmid": "24921915",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "ER-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Oestrogen receptor"
+    },
+    "ER-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Oestrogen receptor"
+    },
+    "PR-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Progesterone receptor"
+    },
+    "PR-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Progesterone receptor"
+    },
+    "Triple-negative (ER-, PR-, Her2-)": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Non-triple-negative": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Grade 1/2": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Grade 3": {
+      "decision": "characteristic",
+      "characteristic": "histology"
+    },
+    "Lymph node negative (N-)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Lymph node positive (N+)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "MYO10 in tumour tissue": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MYO10"
+    },
+    "Adjacent nonmalignant tissue": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Paired nonmalignant reference tissue from the same surgical specimen."
+    }
+  },
+  "endpoints": {
+    "Lymph node metastasis in surgically resected breast cancer": {
+      "decision": "none",
+      "note": "Cross-sectional pathological regional lymph node involvement at surgery; no canonical endpoint ID."
+    },
+    "Pathological regional lymph node metastasis (N+)": {
+      "decision": "none",
+      "note": "Cross-sectional pathological regional lymph node involvement at surgery; no canonical endpoint ID."
+    }
+  }
+}

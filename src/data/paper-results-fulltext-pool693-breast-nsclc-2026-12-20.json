@@ -1,0 +1,1646 @@
+{
+  "24921915": [
+    {
+      "id": "24921915-myo10-mrna-elevated",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "observed-proportion",
+      "endpoint": "Elevated MYO10 mRNA expression in breast tumour tissue versus adjacent nonmalignant tissue",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "qPCR MYO10 mRNA expression in fresh-frozen tumour tissue normalised to paired adjacent nonmalignant tissue (= 1)",
+      "groups": [
+        {
+          "group": "Breast cancer specimens",
+          "numerator": 110,
+          "denominator": 120,
+          "percent": 91.67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Results, MYO10 was associated with aggressive breast cancer subtypes",
+        "text": "Of these, 110 patients (91.67%) exhibited elevated expression of MYO10 in the tumour tissues compared with the adjacent nonmalignant tissues (MYO10 in adjacent tissue was normalised to 1, Supplementary Table S1)."
+      },
+      "context": {
+        "location": "Results, MYO10 was associated with aggressive breast cancer subtypes",
+        "text": "To clarify the association between MYO10 and clinical aggressiveness in breast cancer patients, the MYO10 mRNA profile was then examined in breast cancer specimens from 120 patients."
+      }
+    },
+    {
+      "id": "24921915-myo10-protein-elevated",
+      "cohort": "p693-cao-myo10-wb-24",
+      "kind": "observed-proportion",
+      "endpoint": "Elevated MYO10 protein expression in breast tumour tissue versus paired adjacent nonmalignant tissue",
+      "endpointType": "biomarker",
+      "population": "Additional breast cancer patients with paired adjacent and tumour tissues analysed by western blot (n = 24)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Western blot MYO10 protein expression in paired tumour and adjacent nonmalignant breast tissues",
+      "groups": [
+        {
+          "group": "Paired breast cancer specimens",
+          "numerator": 21,
+          "denominator": 24,
+          "percent": 87
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Results, Elevated expression of MYO10 in breast cancer specimens and cell lines",
+        "text": "The MYO10 expression in these tumours was consistently and dramatically increased in 21 of the 24 patients (87%) (Figure 1B; Supplementary Figure S1B)."
+      }
+    },
+    {
+      "id": "24921915-myo10-er-status",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "continuous-summary",
+      "endpoint": "Fold MYO10 mRNA expression in breast tumour tissue by oestrogen receptor status",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Fold of MYO10 expression over adjacent nonmalignant tissue",
+      "measureUnit": "fold",
+      "groups": [
+        {
+          "group": "ER-positive",
+          "n": 70,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.934,
+            "spread": {
+              "type": "sem",
+              "value": 0.206
+            }
+          }
+        },
+        {
+          "group": "ER-negative",
+          "n": 50,
+          "summary": {
+            "statistic": "mean",
+            "value": 5.608,
+            "spread": {
+              "type": "sem",
+              "value": 0.304
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 1",
+        "text": " | Positive | 70 (58.33) | 2.934±0.206 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Factor | Variable | n (%) | Fold of MYO10 expression (means±s.e.) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": " | Negative | 50 (41.67) | 5.608±0.304 | "
+      }
+    },
+    {
+      "id": "24921915-myo10-pr-status",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "continuous-summary",
+      "endpoint": "Fold MYO10 mRNA expression in breast tumour tissue by progesterone receptor status",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Fold of MYO10 expression over adjacent nonmalignant tissue",
+      "measureUnit": "fold",
+      "groups": [
+        {
+          "group": "PR-positive",
+          "n": 68,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.841,
+            "spread": {
+              "type": "sem",
+              "value": 0.203
+            }
+          }
+        },
+        {
+          "group": "PR-negative",
+          "n": 52,
+          "summary": {
+            "statistic": "mean",
+            "value": 5.628,
+            "spread": {
+              "type": "sem",
+              "value": 0.29
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 1",
+        "text": " | Positive | 68 (56.67) | 2.841±0.203 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Factor | Variable | n (%) | Fold of MYO10 expression (means±s.e.) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": " | Negative | 52 (43.33) | 5.628±0.290 | "
+      }
+    },
+    {
+      "id": "24921915-myo10-tnbc",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "continuous-summary",
+      "endpoint": "Fold MYO10 mRNA expression in triple-negative versus non-triple-negative breast cancer",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Fold of MYO10 expression over adjacent nonmalignant tissue",
+      "measureUnit": "fold",
+      "groups": [
+        {
+          "group": "Triple-negative (ER-, PR-, Her2-)",
+          "n": 20,
+          "summary": {
+            "statistic": "mean",
+            "value": 7.354,
+            "spread": {
+              "type": "sem",
+              "value": 0.35
+            }
+          }
+        },
+        {
+          "group": "Non-triple-negative",
+          "n": 100,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.387,
+            "spread": {
+              "type": "sem",
+              "value": 0.183
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 1",
+        "text": " | Yes | 20 (16.67) | 7.354±0.350 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Factor | Variable | n (%) | Fold of MYO10 expression (means±s.e.) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": " | No | 100 (83.33) | 3.387±0.183 | "
+      }
+    },
+    {
+      "id": "24921915-myo10-grade",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "continuous-summary",
+      "endpoint": "Fold MYO10 mRNA expression by tumour differentiation grade",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Fold of MYO10 expression over adjacent nonmalignant tissue",
+      "measureUnit": "fold",
+      "groups": [
+        {
+          "group": "Grade 1/2",
+          "n": 75,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.883,
+            "spread": {
+              "type": "sem",
+              "value": 0.2
+            }
+          }
+        },
+        {
+          "group": "Grade 3",
+          "n": 45,
+          "summary": {
+            "statistic": "mean",
+            "value": 5.99,
+            "spread": {
+              "type": "sem",
+              "value": 0.271
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 1",
+        "text": " | Grade 1/2 | 75 (62.50) | 2.883±0.200 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Factor | Variable | n (%) | Fold of MYO10 expression (means±s.e.) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": " | Grade 3 | 45 (37.50) | 5.990±0.271 | "
+      }
+    },
+    {
+      "id": "24921915-myo10-ln-metastasis",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "continuous-summary",
+      "endpoint": "Fold MYO10 mRNA expression by lymph node metastasis status",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Fold of MYO10 expression over adjacent nonmalignant tissue",
+      "measureUnit": "fold",
+      "groups": [
+        {
+          "group": "Lymph node negative (N-)",
+          "n": 49,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.255,
+            "spread": {
+              "type": "sem",
+              "value": 0.361
+            }
+          }
+        },
+        {
+          "group": "Lymph node positive (N+)",
+          "n": 71,
+          "summary": {
+            "statistic": "mean",
+            "value": 4.596,
+            "spread": {
+              "type": "sem",
+              "value": 0.238
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 1",
+        "text": " | No (N–) | 49 (40.83) | 3.255±0.361 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Factor | Variable | n (%) | Fold of MYO10 expression (means±s.e.) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": " | Yes (N+) | 71 (59.17) | 4.596±0.238 | "
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MYO10 mRNA expression",
+      "predictionTask": "Lymph node metastasis in surgically resected breast cancer",
+      "evaluationPopulation": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.703,
+      "validation": "apparent",
+      "n": 120,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "biomarker": "MYO10 mRNA expression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Results, MYO10 was associated with breast cancer aggressiveness and metastasis in clinical patients",
+        "text": "The results revealed that the area under the curve of MYO10 in the patients with lymph node metastasis was 0.703 (P<0.001), with a sensitivity of 0.915 and a specificity of 0.551 (Figure 1E), indicating that MYO10 may be an independent factor in predicting lymph node metastasis."
+      },
+      "context": {
+        "location": "Results, MYO10 was associated with breast cancer aggressiveness and metastasis in clinical patients",
+        "text": "Of the 120 breast cancer patients in this study, 45 (37.5%) had grade 3 disease."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "MYO10 mRNA expression",
+      "referenceStandard": "Pathological regional lymph node metastasis (N+)",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "analysisUnit": "patients",
+      "validation": "apparent",
+      "biomarker": "MYO10 mRNA expression",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "proportion": 0.915
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.551
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Results, MYO10 was associated with breast cancer aggressiveness and metastasis in clinical patients",
+        "text": "The results revealed that the area under the curve of MYO10 in the patients with lymph node metastasis was 0.703 (P<0.001), with a sensitivity of 0.915 and a specificity of 0.551 (Figure 1E), indicating that MYO10 may be an independent factor in predicting lymph node metastasis."
+      }
+    },
+    {
+      "id": "24921915-grade-myo10-uni",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Tumour differentiation grade 3 versus grade 1/2",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "group": "MYO10 in tumour tissue",
+      "referenceGroup": "Adjacent nonmalignant tissue",
+      "adjustment": "unadjusted",
+      "estimate": 2.48,
+      "nAnalysed": 120,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "logistic",
+        "name": "Univariate binary logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Results, MYO10 was associated with breast cancer aggressiveness and metastasis in clinical patients",
+        "text": "The results of both the univariate and multivariate analyses revealed significant positive correlations between elevated MYO10 expression and tumour differentiation grade (Table 2, upper part; odds ratio (OR)=2.480 in the univariate and 3.964 in the multivariate analysis, P<0.001) and lymph node metastasis (Table 2, lower part; (OR)=1.324, P=0.003 in the univariate and (OR)=1.286, P=0.009 in the multivariate analysis)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "a Binary logistic regression (backward) in 120 breast cancer specimens. Triple repeated per specimen."
+      }
+    },
+    {
+      "id": "24921915-grade-myo10-multi",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Tumour differentiation grade 3 versus grade 1/2",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "group": "MYO10 in tumour tissue",
+      "referenceGroup": "Adjacent nonmalignant tissue",
+      "adjustment": "adjusted",
+      "estimate": 3.964,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.251,
+        "upper": 6.979
+      },
+      "nAnalysed": 120,
+      "model": {
+        "type": "logistic",
+        "name": "Multivariate backward binary logistic regression",
+        "covariates": [
+          "Age",
+          "Menopause status",
+          "Oestrogen receptor status",
+          "Her2 status",
+          "Ki-67"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 2",
+        "text": "MYO10 in tumour tissue (adjacent tissue as reference) | 2.480 | 0.000 | 3.964 | 2.251 | 6.979 | 0.000"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Odds ratio | P-value | Odds ratio | Lower | Upper | P-value"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "a Binary logistic regression (backward) in 120 breast cancer specimens. Triple repeated per specimen."
+      }
+    },
+    {
+      "id": "24921915-ln-myo10-uni",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Positive regional lymph node metastasis (N+ versus N0)",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "group": "MYO10 in tumour tissue",
+      "referenceGroup": "Adjacent nonmalignant tissue",
+      "adjustment": "unadjusted",
+      "estimate": 1.324,
+      "nAnalysed": 120,
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "logistic",
+        "name": "Univariate binary logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 2",
+        "text": "MYO10 in tumour tissue (adjacent tissue as reference) | 1.324 | 0.003 | 1.286 | 1.065 | 1.553 | 0.009"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Odds ratio | P-value | Odds ratio | Lower | Upper | P-value"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "a Binary logistic regression (backward) in 120 breast cancer specimens. Triple repeated per specimen."
+      }
+    },
+    {
+      "id": "24921915-ln-myo10-multi",
+      "cohort": "p693-cao-myo10-breast-120",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Positive regional lymph node metastasis (N+ versus N0)",
+      "endpointType": "biomarker",
+      "population": "Consecutive breast cancer patients undergoing surgery without neoadjuvant therapy (n = 120)",
+      "groupBasis": "measured-characteristic",
+      "group": "MYO10 in tumour tissue",
+      "referenceGroup": "Adjacent nonmalignant tissue",
+      "adjustment": "adjusted",
+      "estimate": 1.286,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.065,
+        "upper": 1.553
+      },
+      "nAnalysed": 120,
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "logistic",
+        "name": "Multivariate backward binary logistic regression",
+        "covariates": [
+          "T stage",
+          "Ratio of children and pregnancies",
+          "Her2 status"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119973/",
+        "location": "Table 2",
+        "text": "MYO10 in tumour tissue (adjacent tissue as reference) | 1.324 | 0.003 | 1.286 | 1.065 | 1.553 | 0.009"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Odds ratio | P-value | Odds ratio | Lower | Upper | P-value"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "a Binary logistic regression (backward) in 120 breast cancer specimens. Triple repeated per specimen."
+      }
+    }
+  ],
+  "36961981": [
+    {
+      "id": "36961981-pcr-training",
+      "cohort": "p693-krishnamurthy-tnbc-train",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response to neoadjuvant chemotherapy (training cohort)",
+      "endpointType": "surrogate",
+      "population": "Patients with triple-negative breast cancer receiving anthracycline and taxane neoadjuvant chemotherapy followed by surgery, training cohort (n = 165)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Surgical pathology after anthracycline and taxane neoadjuvant chemotherapy (ypT0/Tis and ypN0(i-) or ypN0(i+))",
+      "groups": [
+        {
+          "group": "Training cohort",
+          "numerator": 60,
+          "denominator": 165
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "Abstract, MATERIALS AND METHODS",
+        "text": "Whole-slide images (WSIs) of hematoxylin and eosin–stained core biopsies from 165 (pCR in 60 and non-pCR in 105) and 78 (pCR in 31 and non-pCR in 47) patients with TNBC were used to train and validate the model."
+      }
+    },
+    {
+      "id": "36961981-pcr-testing",
+      "cohort": "p693-krishnamurthy-tnbc-test",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response to neoadjuvant chemotherapy (testing cohort)",
+      "endpointType": "surrogate",
+      "population": "Patients with triple-negative breast cancer receiving anthracycline and taxane neoadjuvant chemotherapy followed by surgery, testing cohort (n = 78)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Surgical pathology after anthracycline and taxane neoadjuvant chemotherapy (ypT0/Tis and ypN0(i-) or ypN0(i+))",
+      "groups": [
+        {
+          "group": "Testing cohort",
+          "numerator": 31,
+          "denominator": 78
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "Abstract, MATERIALS AND METHODS",
+        "text": "Whole-slide images (WSIs) of hematoxylin and eosin–stained core biopsies from 165 (pCR in 60 and non-pCR in 105) and 78 (pCR in 31 and non-pCR in 47) patients with TNBC were used to train and validate the model."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Pathologic complete response to neoadjuvant chemotherapy in TNBC (training 10-fold cross-validation)",
+      "evaluationPopulation": "TNBC patients receiving anthracycline and taxane neoadjuvant chemotherapy, training cohort (n = 165)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "aurocPercent": 73,
+      "validation": "cross-validated",
+      "n": 165,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "The AI model was trained on the training data set (n = 165), and the model performance was a 73% AUC for the ROC curve using 10-fold cross-validation."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Pathologic complete response (ypT0/Tis and ypN0(i-) or ypN0(i+)) to neoadjuvant chemotherapy in TNBC",
+      "evaluationPopulation": "TNBC patients receiving anthracycline and taxane neoadjuvant chemotherapy, held-out testing cohort (n = 78)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.75,
+      "validation": "held-out",
+      "n": 78,
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05,
+        "test": "Bootstrap test against protocol-specific null AUC of 0.60"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "The model was used to measure the accuracy of the test data set (n = 78). The AI prediction scores of 78 patients in the testing cohort ranged from 0 to 1.0. The predictive ability of the AI score for the entire testing cohort ascertained by ROC analysis demonstrated an AUC of 0.75 when ypTis and N0(i+) were included along with ypT0 and ypN0(i−) in the categorization of pCR (Fig 2A). AUC was significantly higher than that of the protocol-specific null hypothesis of 0.60 (P = .016)."
+      },
+      "context": {
+        "location": "MATERIALS AND METHODS, Statistical Analysis",
+        "text": "The AUC was compared with a null value of 0.60 using a one-sided test with a 5% significance level."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Stringent pathologic complete response (ypT0 and ypN0(i-) only) to neoadjuvant chemotherapy in TNBC",
+      "evaluationPopulation": "TNBC patients receiving anthracycline and taxane neoadjuvant chemotherapy, held-out testing cohort (n = 78)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.73,
+      "validation": "held-out",
+      "n": 78,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Using a more stringent definition of pCR, excluding patients with residual in situ disease and/or isolated tumor cells in lymph nodes and including only ypT0 and ypN0 (i−) patients, the AUC was 0.73 (Fig 3A)."
+      },
+      "context": {
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "The model was used to measure the accuracy of the test data set (n = 78)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Deep CNN-based AI prediction score (cutoff <= 0.35 for responder)",
+      "referenceStandard": "Surgical pathology pCR including ypTis and ypN0(i+)",
+      "population": "TNBC patients receiving anthracycline and taxane neoadjuvant chemotherapy, held-out testing cohort (n = 78)",
+      "analysisUnit": "patients",
+      "threshold": "Normalized AI score <= 0.35 for responder versus > 0.35 for nonresponder",
+      "validation": "held-out",
+      "reader": "automated",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 73.7
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 76.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "The predictive power of the AI model using a normalized cutoff value of 0.35 using the two definitions of pCR was nearly similar. When pCR was defined as the presence of no residual invasive tumor and absence of metastatic tumors, including ypTis and ypN0(i+), the PPV and NPV were 73.7% and 76.2%, respectively."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Deep CNN-based AI prediction score (cutoff <= 0.35 for responder)",
+      "referenceStandard": "Stringent surgical pathology pCR (ypT0 and ypN0(i-) only, excluding ypTis and ypN0(i+))",
+      "population": "TNBC patients receiving anthracycline and taxane neoadjuvant chemotherapy, held-out testing cohort (n = 78)",
+      "analysisUnit": "patients",
+      "threshold": "Normalized AI score <= 0.35 for responder versus > 0.35 for nonresponder",
+      "validation": "held-out",
+      "reader": "automated",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 73.7
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 71.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Considering pCR as the absence of in situ and invasive tumors, excluding ypTis and ypN0(i+), the PPV and NPV were 73.7% and 71.4%, respectively."
+      },
+      "context": {
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "The predictive power of the AI model using a normalized cutoff value of 0.35 using the two definitions of pCR was nearly similar."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Pathologic complete response to neoadjuvant chemotherapy in stage I TNBC (both pCR definitions)",
+      "evaluationPopulation": "Stage I TNBC subgroup in held-out testing cohort (n = 13; 6 pCR, 7 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.88,
+      "validation": "held-out",
+      "n": 13,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Of the 13 patients with stage I disease, six experienced pCR and seven did not. The AUC in the ROC analysis was 0.88 for both definitions of pCR (Figs 2B and 3B)"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Standard pathologic complete response (including ypTis and ypN0(i+)) to neoadjuvant chemotherapy in stage II TNBC",
+      "evaluationPopulation": "Stage II TNBC subgroup in held-out testing cohort (n = 45; 18 pCR, 27 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.73,
+      "validation": "held-out",
+      "n": 45,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Of the 45 patients with stage II disease, 18 and 17 experienced pCR and 27 and 28 did not for the two definitions of pCR. The AUC was 0.73 and 0.70 for the patients with stage II disease (Figs 2C and 3C)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Stringent pathologic complete response (ypT0 and ypN0(i-) only) to neoadjuvant chemotherapy in stage II TNBC",
+      "evaluationPopulation": "Stage II TNBC subgroup in held-out testing cohort (n = 45; 17 pCR, 28 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.7,
+      "validation": "held-out",
+      "n": 45,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Of the 45 patients with stage II disease, 18 and 17 experienced pCR and 27 and 28 did not for the two definitions of pCR. The AUC was 0.73 and 0.70 for the patients with stage II disease (Figs 2C and 3C)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Deep CNN-based AI prediction score on H&E core biopsy WSIs",
+      "predictionTask": "Pathologic complete response to neoadjuvant chemotherapy in stage III TNBC (both pCR definitions)",
+      "evaluationPopulation": "Stage III TNBC subgroup in held-out testing cohort (n = 20; 7 pCR, 13 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.74,
+      "validation": "held-out",
+      "n": 20,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530970/",
+        "location": "RESULTS, Training and Validation of AI Prediction Score",
+        "text": "Of the 20 patients with stage III disease, seven experienced pCR and 13 did not for both definitions of pCR. The area under the ROC curve for patients with stage III disease was 0.74 (Figs 2D and 3D)."
+      }
+    }
+  ],
+  "41266347": [
+    {
+      "id": "41266347-pcr-overall",
+      "cohort": "p693-artemis-dcemri-all",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response after neoadjuvant systemic therapy (AC then weekly paclitaxel)",
+      "endpointType": "surrogate",
+      "population": "ARTEMIS prospective trial (NCT02276443), stage I to III TNBC patients undergoing standard neoadjuvant AC and weekly paclitaxel with serial DCE-MRI (n = 287)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology after four cycles of doxorubicin/cyclophosphamide followed by 12 weekly doses of paclitaxel",
+      "groups": [
+        {
+          "group": "All evaluable ARTEMIS DCE-MRI patients",
+          "numerator": 132,
+          "denominator": 287,
+          "percent": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Patients",
+        "text": "Following NAST, 132 patients (132 of 287, 46%) achieved pCR, 64 (44.1%) in the discovery cohort and 68 (47.9%) in the validation cohort (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "41266347-pcr-cohorts",
+      "cohort": "p693-artemis-dcemri-all",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response by discovery and validation cohort",
+      "endpointType": "surrogate",
+      "population": "ARTEMIS prospective trial (NCT02276443), stage I to III TNBC patients split into discovery (n = 145) and validation (n = 142) cohorts",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology after neoadjuvant doxorubicin/cyclophosphamide and weekly paclitaxel",
+      "groups": [
+        {
+          "group": "Discovery cohort",
+          "numerator": 64,
+          "denominator": 145,
+          "percent": 44.1
+        },
+        {
+          "group": "Validation cohort",
+          "numerator": 68,
+          "denominator": 142,
+          "percent": 47.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.524,
+        "relation": "equal",
+        "test": "Chi-squared test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Table 1",
+        "text": "pCR | 64 (44.1%) | 68 (47.9%) | 132 (46.0%) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Discovery Cohort (n = 145) | Validation Cohort (n = 142) | Total (n = 287) | p-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Surgical pathology |  |  |  | 0.524 c"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI percentage tumor volume reduction after two cycles of NAST",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC",
+      "evaluationPopulation": "ARTEMIS discovery cohort (n = 145)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 0.9
+      },
+      "validation": "apparent",
+      "n": 145,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "The AUC for tumor volume reduction to predict pCR after two cycles of NAST was 0.82 (0.74-0.90) in the discovery cohort and 0.81(0.73-0.89) in the validation cohort (p < 0.0001) (Fig. 4a)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "n | 145 | 142 | 287 | "
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI percentage tumor volume reduction after two cycles of NAST",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC",
+      "evaluationPopulation": "ARTEMIS validation cohort (n = 142)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.89
+      },
+      "validation": "held-out",
+      "n": 142,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "The AUC for tumor volume reduction to predict pCR after two cycles of NAST was 0.82 (0.74-0.90) in the discovery cohort and 0.81(0.73-0.89) in the validation cohort (p < 0.0001) (Fig. 4a)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "n | 145 | 142 | 287 | "
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction > 80% after two cycles of NAST",
+      "referenceStandard": "Pathologic complete response at surgery",
+      "population": "ARTEMIS discovery cohort, patients with > 80% tumor volume reduction after two cycles (22 of 145)",
+      "analysisUnit": "patients",
+      "threshold": "> 80% tumor volume reduction after two cycles of NAST",
+      "validation": "apparent",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 82,
+          "numerator": 18,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "In the discovery cohort, tumor volume reduction > 80% after two cycles of NAST predicted pCR with a PPV of 82% (18 of 22 patients had pCR) (Fig. 3a)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction > 80% after two cycles of NAST",
+      "referenceStandard": "Pathologic complete response at surgery",
+      "population": "ARTEMIS validation cohort, patients with > 80% tumor volume reduction after two cycles (35 of 142)",
+      "analysisUnit": "patients",
+      "threshold": "> 80% tumor volume reduction after two cycles of NAST",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 83,
+          "numerator": 29,
+          "denominator": 35
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "The results in the validation cohort confirmed these findings: tumor volume reduction > 80% predicted pCR with a PPV of 83% (29 of 35 patients had pCR) (Fig. 3c)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction < 55% after two cycles of NAST",
+      "referenceStandard": "Residual disease (non-pCR) at surgery",
+      "population": "ARTEMIS discovery cohort, patients with < 55% tumor volume reduction after two cycles (43 of 145)",
+      "analysisUnit": "patients",
+      "threshold": "< 55% tumor volume reduction after two cycles of NAST",
+      "validation": "apparent",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 91,
+          "numerator": 39,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "In the discovery cohort, tumor volume reduction <55% after two cycles of NAST predicted residual disease with an NPV of 91% (39 of 43 patients had residual disease) (Fig. 3b)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction < 55% after two cycles of NAST",
+      "referenceStandard": "Residual disease (non-pCR) at surgery",
+      "population": "ARTEMIS validation cohort, patients with < 55% tumor volume reduction after two cycles (37 of 142)",
+      "analysisUnit": "patients",
+      "threshold": "< 55% tumor volume reduction after two cycles of NAST",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 84,
+          "numerator": 31,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "In the validation cohort, tumor volume reduction < 55% predicted residual disease with an NPV of 84% (31 of 37 patients had residual disease) (Fig. 3d)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI percentage tumor volume reduction after four cycles of NAST",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC",
+      "evaluationPopulation": "ARTEMIS discovery cohort (n = 145)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 0.9
+      },
+      "validation": "apparent",
+      "n": 145,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "The AUC to predict pCR after four cycles of NAST was 0.82 (0.75–0.90) in the discovery cohort and 0.79 (0.71-0.86) in validation cohort (p < 0.0001) (Fig. 4b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "n | 145 | 142 | 287 | "
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI percentage tumor volume reduction after four cycles of NAST",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC",
+      "evaluationPopulation": "ARTEMIS validation cohort (n = 142)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.86
+      },
+      "validation": "held-out",
+      "n": 142,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "The AUC to predict pCR after four cycles of NAST was 0.82 (0.75–0.90) in the discovery cohort and 0.79 (0.71-0.86) in validation cohort (p < 0.0001) (Fig. 4b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "n | 145 | 142 | 287 | "
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction > 90% after four cycles of NAST",
+      "referenceStandard": "Pathologic complete response at surgery",
+      "population": "ARTEMIS discovery cohort, patients with > 90% tumor volume reduction after four cycles (46 of 145)",
+      "analysisUnit": "patients",
+      "threshold": "> 90% tumor volume reduction after four cycles of NAST",
+      "validation": "apparent",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 80,
+          "numerator": 37,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "In the discovery cohort, tumor volume reduction > 90% after four cycles of NAST predicted pCR with a PPV of 80% (37 of 46 patients had pCR) (Fig. 5a)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction > 90% after four cycles of NAST",
+      "referenceStandard": "Pathologic complete response at surgery",
+      "population": "ARTEMIS validation cohort, patients with > 90% tumor volume reduction after four cycles (60 of 142)",
+      "analysisUnit": "patients",
+      "threshold": "> 90% tumor volume reduction after four cycles of NAST",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 75,
+          "numerator": 45,
+          "denominator": 60
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "In the validation cohort, tumor volume reduction > 90% predicted pCR with a PPV of 75% (45 of 60 patients had pCR) (Fig. 5c)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction < 80% after four cycles of NAST",
+      "referenceStandard": "Residual disease (non-pCR) at surgery",
+      "population": "ARTEMIS discovery cohort, patients with < 80% tumor volume reduction after four cycles (55 of 145)",
+      "analysisUnit": "patients",
+      "threshold": "< 80% tumor volume reduction after four cycles of NAST",
+      "validation": "apparent",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 84,
+          "numerator": 46,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "In the discovery cohort, tumor volume reduction <80% after 4 cycles of NAST predicted residual disease with an NPV of 84% (46 of 55 patients had residual disease) (Fig. 5b)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "DCE-MRI tumor volume reduction < 80% after four cycles of NAST",
+      "referenceStandard": "Residual disease (non-pCR) at surgery",
+      "population": "ARTEMIS validation cohort, patients with < 80% tumor volume reduction after four cycles (36 of 142)",
+      "analysisUnit": "patients",
+      "threshold": "< 80% tumor volume reduction after four cycles of NAST",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 81,
+          "numerator": 29,
+          "denominator": 36
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "In the validation cohort, tumor volume reduction < 80% predicted residual disease with an NPV of 81% (29 of 36 patients had residual disease) (Fig. 5d)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI tumor volume reduction after two cycles of NAST (subset comparison with functional tumor volume)",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC (n = 90 subset)",
+      "evaluationPopulation": "ARTEMIS subset overlapping Panthi et al. (n = 90; 45 pCR, 45 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 0.89
+      },
+      "validation": "apparent",
+      "n": 90,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "For a subset of 90 patients, the AUCs for tumor volume reduction and for functional tumor volume reduction after two cycles of NAST were comparable (p = 0.67, Table 2) and were 0.80 (0.70-0.89) and 0.79 (0.69-0.88), respectively."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Functional tumor volume reduction after two cycles of NAST (subset comparison)",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC (n = 90 subset)",
+      "evaluationPopulation": "ARTEMIS subset overlapping Panthi et al. (n = 90; 45 pCR, 45 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.88
+      },
+      "validation": "apparent",
+      "n": 90,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after two cycles of NAST",
+        "text": "For a subset of 90 patients, the AUCs for tumor volume reduction and for functional tumor volume reduction after two cycles of NAST were comparable (p = 0.67, Table 2) and were 0.80 (0.70-0.89) and 0.79 (0.69-0.88), respectively."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manually measured DCE-MRI tumor volume reduction after four cycles of NAST (subset comparison with functional tumor volume)",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC (n = 90 subset)",
+      "evaluationPopulation": "ARTEMIS subset overlapping Panthi et al. (n = 90; 45 pCR, 45 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.9
+      },
+      "validation": "apparent",
+      "n": 90,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "For a subset of 90 patients, the AUCs for tumor volume reduction and for functional tumor reduction after four cycles of NAST were comparable (p = 0.85, Table 2) and were 0.81 (0.73–0.90) and 0.82 (0.73–0.91), respectively."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Functional tumor volume reduction after four cycles of NAST (subset comparison)",
+      "predictionTask": "Pathologic complete response at surgery in stage I to III TNBC (n = 90 subset)",
+      "evaluationPopulation": "ARTEMIS subset overlapping Panthi et al. (n = 90; 45 pCR, 45 non-pCR)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.91
+      },
+      "validation": "apparent",
+      "n": 90,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Tumor volume reduction after four cycles of NAST",
+        "text": "For a subset of 90 patients, the AUCs for tumor volume reduction and for functional tumor reduction after four cycles of NAST were comparable (p = 0.85, Table 2) and were 0.81 (0.73–0.90) and 0.82 (0.73–0.91), respectively."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Reader 1 baseline DCE-MRI tumor volume",
+        "Reader 2 baseline DCE-MRI tumor volume"
+      ],
+      "population": "ARTEMIS DCE-MRI cohort (n = 287)",
+      "analysisUnit": "patients",
+      "coefficient": "intraclass",
+      "value": 0.951,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.939,
+        "upper": 0.961
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Inter-reader variability",
+        "text": "The ICC (95% CI) was 0.951 (0.939–0.961) for baseline measurements, 0.987 (0.983-0.990) for measurements after two cycles, and 0.996 (0.995-0.997) for measurements after four cycles, indicating excellent inter-reader reproducibility."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Reader 1 DCE-MRI tumor volume after two cycles of NAST",
+        "Reader 2 DCE-MRI tumor volume after two cycles of NAST"
+      ],
+      "population": "ARTEMIS DCE-MRI cohort (n = 287)",
+      "analysisUnit": "patients",
+      "coefficient": "intraclass",
+      "value": 0.987,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.983,
+        "upper": 0.99
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Inter-reader variability",
+        "text": "The ICC (95% CI) was 0.951 (0.939–0.961) for baseline measurements, 0.987 (0.983-0.990) for measurements after two cycles, and 0.996 (0.995-0.997) for measurements after four cycles, indicating excellent inter-reader reproducibility."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Reader 1 DCE-MRI tumor volume after four cycles of NAST",
+        "Reader 2 DCE-MRI tumor volume after four cycles of NAST"
+      ],
+      "population": "ARTEMIS DCE-MRI cohort (n = 287)",
+      "analysisUnit": "patients",
+      "coefficient": "intraclass",
+      "value": 0.996,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.995,
+        "upper": 0.997
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635395/",
+        "location": "Results, Inter-reader variability",
+        "text": "The ICC (95% CI) was 0.951 (0.939–0.961) for baseline measurements, 0.987 (0.983-0.990) for measurements after two cycles, and 0.996 (0.995-0.997) for measurements after four cycles, indicating excellent inter-reader reproducibility."
+      }
+    }
+  ],
+  "42056508": [
+    {
+      "id": "42056508-dfs",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "median-time-to-event",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Period from the date of registration to the time of radiological confirmation of recurrence of the primary tumour registered for TRACERx or death by any cause",
+      "population": "TRACERx-PEACE lung cohort, patients with operable stage I to III NSCLC who underwent research autopsy with quality-controlled WES (n = 24)",
+      "groupBasis": "single-group",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "n": 24,
+          "median": 11,
+          "interquartileRange": {
+            "lower": 6,
+            "upper": 18
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "The TRACERx–PEACE cohort",
+        "text": "The clinical characteristics of the patients in this cohort, including age (median [range]: 70 [47–87] years), smoking status (19 ex-smokers, 3 current smokers and 2 never-smokers), disease-free survival (DFS; median [interquartile range; IQR]: 11 [6−18] months) and overall survival (OS; median [IQR]: 29 [16–46] months), were broadly representative of patients with comparable stages of operable NSCLC (TNM version 8: 4 stage I, 8 stage II and 12 stage III)19."
+      },
+      "context": {
+        "location": "Methods, Patient cohort, The TRACERx–PEACE lung cohort",
+        "text": "The final cohort comprised 24 patients."
+      }
+    },
+    {
+      "id": "42056508-os",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Period from the date of registration to the time of death by any cause",
+      "population": "TRACERx-PEACE lung cohort, patients with operable stage I to III NSCLC who underwent research autopsy with quality-controlled WES (n = 24)",
+      "groupBasis": "single-group",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "n": 24,
+          "median": 29,
+          "interquartileRange": {
+            "lower": 16,
+            "upper": 46
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "The TRACERx–PEACE cohort",
+        "text": "The clinical characteristics of the patients in this cohort, including age (median [range]: 70 [47–87] years), smoking status (19 ex-smokers, 3 current smokers and 2 never-smokers), disease-free survival (DFS; median [interquartile range; IQR]: 11 [6−18] months) and overall survival (OS; median [IQR]: 29 [16–46] months), were broadly representative of patients with comparable stages of operable NSCLC (TNM version 8: 4 stage I, 8 stage II and 12 stage III)19."
+      },
+      "context": {
+        "location": "Methods, Patient cohort, The TRACERx–PEACE lung cohort",
+        "text": "The final cohort comprised 24 patients."
+      }
+    },
+    {
+      "id": "42056508-radiological-coverage",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Radiologically detected metastases before death with quality-controlled WES data",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort patients with available radiological imaging before death (n = 23 patients, 160 detected metastases)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of quality-controlled WES metastatic samples against metastases detected on pre-mortem radiological imaging",
+      "groups": [
+        {
+          "group": "Radiologically detected metastases",
+          "numerator": 112,
+          "denominator": 160,
+          "percent": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "The TRACERx–PEACE cohort",
+        "text": "For the 23 patients with available radiological imaging, quality-controlled WES data were available for 70% (112/160) of the metastases that were detected with imaging performed before death (Fig. 1b)."
+      }
+    },
+    {
+      "id": "42056508-met-unique-driver-patients",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Patients with at least one metastasis-unique driver mutation",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, operable stage I to III NSCLC with paired primary and metastatic WES (n = 24)",
+      "groupBasis": "single-group",
+      "assessment": "Multi-region WES annotation of somatic driver mutations detected in metastases but not in the primary tumour",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "numerator": 20,
+          "denominator": 24,
+          "percent": 83
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Putative driver alterations occur in metastases",
+        "text": "Most patients (83%, 20/24) had at least one metastasis-unique driver mutation (median [range]: 2 [0–6] per patient; Fig. 2a)."
+      }
+    },
+    {
+      "id": "42056508-kras-truncal",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Patients with truncal KRAS oncogene mutation",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, operable stage I to III NSCLC with paired primary and metastatic WES (n = 24)",
+      "groupBasis": "single-group",
+      "assessment": "Multi-region WES annotation of KRAS driver mutations",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "numerator": 5,
+          "denominator": 24,
+          "percent": 21
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Putative driver alterations occur in metastases",
+        "text": "KRAS was the most frequently mutated oncogene (21% (5/24) of patients) and was always truncal."
+      }
+    },
+    {
+      "id": "42056508-met-unique-driver-mutations",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Proportion of identified somatic driver mutations that were metastasis-unique",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, all annotated somatic driver mutations across 24 patients (n = 196 mutations)",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Multi-region WES annotation comparing primary tumour and metastatic samples",
+      "groups": [
+        {
+          "group": "Annotated somatic driver mutations",
+          "numerator": 53,
+          "denominator": 196,
+          "percent": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Putative driver alterations occur in metastases",
+        "text": "Of the driver mutations, 27% (53/196) were metastasis-unique (detected in metastases, but not in the primary tumour)."
+      }
+    },
+    {
+      "id": "42056508-truncal-driver-mutations",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Proportion of identified somatic driver mutations that were truncal",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, all annotated somatic driver mutations across 24 patients (n = 196 mutations)",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Multi-region WES annotation of mutations shared across all primary and metastasis regions",
+      "groups": [
+        {
+          "group": "Annotated somatic driver mutations",
+          "numerator": 97,
+          "denominator": 196,
+          "percent": 49
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Putative driver alterations occur in metastases",
+        "text": "Overall, 49% (97/196) were truncal and thus shared between all primary and metastasis regions, consistent with studies in other cancer types23,26–29 (Fig. 2b)."
+      }
+    },
+    {
+      "id": "42056508-met-to-met-seeding-patients",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Patients with both primary-to-metastasis and metastasis-to-metastasis seeding subclones",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, operable stage I to III NSCLC with MACHINA phylogenetic migration inference (n = 24)",
+      "groupBasis": "single-group",
+      "assessment": "MACHINA metastatic migration inference applied to multi-region WES phylogenies",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "numerator": 21,
+          "denominator": 24,
+          "percent": 88
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Pervasive metastasis-to-metastasis seeding",
+        "text": "In the remaining 88% (21/24), seeding subclones were identified in both the primary tumour (mean per patient [range]: 2.8 [1–8]) and one or more metastases (mean per patient [range]: 6.0 [1–16]), herein referred to as primary-to-metastasis seeding subclones and metastasis-to-metastasis seeding subclones, respectively (Fig. 3a)."
+      }
+    },
+    {
+      "id": "42056508-polyclonal-primary-seeding",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "observed-proportion",
+      "endpoint": "Patients with multiple distinct primary-to-metastasis seeding subclones",
+      "endpointType": "biomarker",
+      "population": "TRACERx-PEACE lung cohort, operable stage I to III NSCLC with MACHINA phylogenetic migration inference (n = 24)",
+      "groupBasis": "single-group",
+      "assessment": "MACHINA metastatic migration inference applied to multi-region WES phylogenies",
+      "groups": [
+        {
+          "group": "TRACERx-PEACE lung cohort",
+          "numerator": 15,
+          "denominator": 24,
+          "percent": 62.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Pervasive metastasis-to-metastasis seeding",
+        "text": "In 62.5% (15/24) of patients, these primary-seeded metastases were seeded by distinct primary-to-metastasis seeding subclones, in contrast with previous studies that detected only a single primary seeding subclone in most patients9,11,36."
+      }
+    },
+    {
+      "id": "42056508-detection-time-primary-vs-met",
+      "cohort": "p693-tracerx-peace-nsclc-24",
+      "kind": "continuous-summary",
+      "endpoint": "Time from primary surgery to first radiological detection of metastasis by seeding source",
+      "endpointType": "clinical",
+      "population": "TRACERx-PEACE lung cohort metastases detected on standard-of-care radiological imaging",
+      "analysisUnit": "lesions",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "measure": "Time from surgery to first radiological detection",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Primary-seeded metastases",
+          "summary": {
+            "statistic": "median",
+            "value": 272
+          }
+        },
+        {
+          "group": "Metastasis-seeded metastases",
+          "summary": {
+            "statistic": "median",
+            "value": 745
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0000241,
+        "relation": "equal",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Pervasive metastasis-to-metastasis seeding",
+        "text": "Metastases seeded by the primary were detected earlier than metastases seeded by other metastases (median 272 versus 745 days from surgery, respectively, P = 2.41 × 10−5, Mann–Whitney U test; Extended Data Fig. 5c)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Number of metastasis-unique driver mutations per patient",
+        "Total number of metastasis-unique mutations per patient"
+      ],
+      "population": "TRACERx-PEACE lung cohort (n = 24)",
+      "analysisUnit": "patients",
+      "coefficient": "pearson",
+      "value": 0.8,
+      "hypothesisTest": {
+        "pValue": 0.0000032,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Putative driver alterations occur in metastases",
+        "text": "The number of metastasis-unique drivers per patient correlated with the total number of metastasis-unique mutations (Pearson’s R = 0.8, P = 3.2 × 10−6; Fig. 2c), and both were associated with the duration of chemotherapy treatment (Extended Data Fig. 2a)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Percentage of primary subclones seeding metastases",
+        "Median SCNA burden across primary subclones"
+      ],
+      "population": "TRACERx-PEACE lung cohort (n = 24)",
+      "analysisUnit": "patients",
+      "coefficient": "pearson",
+      "value": 0.62,
+      "hypothesisTest": {
+        "pValue": 0.0013,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Extrathoracic spread tracks chromosomal instability",
+        "text": "In addition, the percentage of primary subclones that seeded metastases was strongly associated with the median SCNA burden (Pearson’s R: 0.62, P = 0.0013) and rate of SCNA acquisition (per mutation) across all primary subclones (Pearson’s R: 0.72, P = 7.5 × 10−5; Fig. 5c), suggesting the degree of CIN in primary subclones correlates with their likelihood to seed."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Percentage of primary subclones seeding metastases",
+        "Rate of SCNA acquisition per mutation across primary subclones"
+      ],
+      "population": "TRACERx-PEACE lung cohort (n = 24)",
+      "analysisUnit": "patients",
+      "coefficient": "pearson",
+      "value": 0.72,
+      "hypothesisTest": {
+        "pValue": 0.000075,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190308/",
+        "location": "Extrathoracic spread tracks chromosomal instability",
+        "text": "In addition, the percentage of primary subclones that seeded metastases was strongly associated with the median SCNA burden (Pearson’s R: 0.62, P = 0.0013) and rate of SCNA acquisition (per mutation) across all primary subclones (Pearson’s R: 0.72, P = 7.5 × 10−5; Fig. 5c), suggesting the degree of CIN in primary subclones correlates with their likelihood to seed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "pmid": "12966422",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "Overall clinical response rate (WHO criteria)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "Response was assessed by bidimensional tumour measurements before each cycle of chemotherapy. Response was defined as per WHO criteria (Miller et al, 1981)."
+    },
+    "Clinical complete remission (cCR)": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "In all, 57 patients (86%) responded to treatment, 16 (25%) achieving a clinical complete remission (cCR) and 41 (63%) a partial response (PR)."
+    },
+    "Clinical partial response (PR)": {
+      "decision": "none",
+      "note": "Partial response rate alone; no canonical endpoint ID."
+    },
+    "Overall progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Overall progression-free survival | n=66"
+    }
+  }
+}

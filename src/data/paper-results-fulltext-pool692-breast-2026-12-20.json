@@ -1,0 +1,1194 @@
+{
+  "15611793": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Three-dimensional ultrasound-guided 14-gauge automated large-core needle biopsy (LCNB)",
+      "referenceStandard": "Open surgical excision histology or clinical/imaging follow-up",
+      "population": "Sauer and colleagues, 962 sonographically detectable breast lesions (BI-RADS III or higher) in 906 patients",
+      "analysisUnit": "lesions",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 96.1
+        },
+        {
+          "measure": "specificity",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "The sensitivity of LCNB under 3D-US guidance to identify infiltrating breast lesions was 96.1% (24/616), the specificity 100%."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "The average of follow-up was 22.2 months (median 21; range 8–36 months)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Breast malignancies were diagnosed by ultrasound-guided LCNB with a sensitivity of 98.2% by performing three cores per lesion.",
+        "note": "Abstract states 98.2% sensitivity for breast malignancies with three cores per lesion, whereas Results states 96.1% sensitivity (printing 24/616) for infiltrating breast lesions and 603 of 616 (97.9%) malignancies identified by LCNB."
+      }
+    },
+    {
+      "id": "15611793-malignancy-detection",
+      "cohort": "p692-sauer-malignancies",
+      "kind": "observed-proportion",
+      "endpoint": "Breast malignancies identified by LCNB and immediately surgically excised",
+      "endpointType": "clinical",
+      "population": "Sauer and colleagues, malignant breast lesions among 962 sonographically detectable lesions analysed by 3D-US-guided LCNB",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Histological diagnosis on 3D-US-guided 14-gauge LCNB compared with surgical excision",
+      "groups": [
+        {
+          "group": "3D-US-guided LCNB",
+          "numerator": 603,
+          "denominator": 616,
+          "percent": 97.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "Among the 962 analysed lesions, almost all (603 of 616; 97.9%) malignancies were identified by LCNB and immediately surgically excised as a consequence."
+      }
+    },
+    {
+      "id": "15611793-surgical-complete-agreement",
+      "cohort": "p692-sauer-surgical",
+      "kind": "reported-percentage",
+      "endpoint": "Complete histological agreement between LCNB and open surgical biopsy",
+      "endpointType": "clinical",
+      "population": "Sauer and colleagues, breast lesions with open surgical excision follow-up after 3D-US-guided LCNB (n = 659)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Comparison of LCNB histology with subsequent open surgical excision specimen",
+      "groups": [
+        {
+          "group": "Excised lesions with surgical follow-up",
+          "numerator": 635,
+          "denominator": 659,
+          "percent": 96.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "Analysis of data from surgical follow-up, performed in 659 of the lesions, revealed complete agreement between histological findings in LCNB and subsequent open surgical biopsies for 635 (96.2%) lesions."
+      }
+    },
+    {
+      "id": "15611793-surgical-partial-agreement",
+      "cohort": "p692-sauer-surgical",
+      "kind": "reported-percentage",
+      "endpoint": "Partial histological agreement between LCNB and open surgical biopsy (DCIS and high-risk underestimates)",
+      "endpointType": "clinical",
+      "population": "Sauer and colleagues, breast lesions with open surgical excision follow-up after 3D-US-guided LCNB (n = 659)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Comparison of LCNB histology with subsequent open surgical excision specimen",
+      "groups": [
+        {
+          "group": "Excised lesions with surgical follow-up",
+          "numerator": 13,
+          "denominator": 659,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "Partial agreement was found in 13 (2%) and clear disagreement only in 11 (1.8%) of the 659 excised lesions (Figure 2)."
+      }
+    },
+    {
+      "id": "15611793-surgical-clear-disagreement",
+      "cohort": "p692-sauer-surgical",
+      "kind": "reported-percentage",
+      "endpoint": "Clear histological disagreement (false-negative biopsy misses) between LCNB and open surgical biopsy",
+      "endpointType": "clinical",
+      "population": "Sauer and colleagues, breast lesions with open surgical excision follow-up after 3D-US-guided LCNB (n = 659)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Comparison of benign LCNB histology with malignant open surgical excision specimen",
+      "groups": [
+        {
+          "group": "Excised lesions with surgical follow-up",
+          "numerator": 11,
+          "denominator": 659,
+          "percent": 1.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "Partial agreement was found in 13 (2%) and clear disagreement only in 11 (1.8%) of the 659 excised lesions (Figure 2). Those 11 malignant lesions that were initially misdiagnosed by LCNB consisted of nine infiltrating carcinoma and two DCIS (Table 1)."
+      }
+    },
+    {
+      "id": "15611793-significant-complications",
+      "cohort": "p692-sauer-patients",
+      "kind": "reported-percentage",
+      "endpoint": "Clinically significant biopsy complications requiring additional medical intervention",
+      "endpointType": "safety",
+      "population": "Sauer and colleagues, patients undergoing 3D-US-guided 14-gauge LCNB of breast lesions (n = 906)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Complications requiring additional medical intervention after 3D-US-guided LCNB",
+      "groups": [
+        {
+          "group": "All biopsied patients",
+          "numerator": 1,
+          "denominator": 906,
+          "percent": 0.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2361842/",
+        "location": "RESULTS",
+        "text": "Clinically significant complications (that required additional medical intervention as a consequence of the biopsy) occurred in one (0.1%) of all biopsied patients: an infection required surgical drainage and antibiotic treatment."
+      },
+      "context": {
+        "location": "MATERIALS AND METHODS › Image-guided large-core needle biopsies of breast lesions",
+        "text": "During a period of 28 months, 3D-US-guided biopsies were taken from 906 patients referred to our clinic with a total of 962 palpable or nonpalpable breast lesions that had been initially detected by palpability, mammography, and/or ultrasound imaging."
+      }
+    }
+  ],
+  "12966422": [
+    {
+      "id": "12966422-orr",
+      "cohort": "p692-archer-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Overall clinical response rate (WHO criteria)",
+      "endpointType": "surrogate",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 65 evaluable for response; 1 of 66 died early)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Bidimensional tumour measurements before each chemotherapy cycle per WHO criteria",
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "numerator": 57,
+          "denominator": 65,
+          "percent": 86
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2",
+        "text": "Overall response rate | 57 (86%)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Response to primary chemotherapy | n=65"
+      }
+    },
+    {
+      "id": "12966422-ccr",
+      "cohort": "p692-archer-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical complete remission (cCR)",
+      "endpointType": "surrogate",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 65 evaluable for response)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Bidimensional tumour measurements per WHO criteria",
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "numerator": 16,
+          "denominator": 65,
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 57 patients (86%) responded to treatment, 16 (25%) achieving a clinical complete remission (cCR) and 41 (63%) a partial response (PR). One patient was not evaluated for response due to death early on treatment."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Response to primary chemotherapy | n=65"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Complete response | 16 (24%)",
+        "note": "Table 2 prints 16 (24%) by dividing by 66 despite the n=65 heading, whereas Results text prints 16 (25%) matching 16/65."
+      }
+    },
+    {
+      "id": "12966422-pr",
+      "cohort": "p692-archer-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical partial response (PR)",
+      "endpointType": "surrogate",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 65 evaluable for response)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Bidimensional tumour measurements per WHO criteria",
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "numerator": 41,
+          "denominator": 65,
+          "percent": 63
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 57 patients (86%) responded to treatment, 16 (25%) achieving a clinical complete remission (cCR) and 41 (63%) a partial response (PR)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Response to primary chemotherapy | n=65"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Partial response | 41 (62%)",
+        "note": "Table 2 prints 41 (62%) by dividing by 66 despite the n=65 heading, whereas Results text prints 41 (63%) matching 41/65."
+      }
+    },
+    {
+      "id": "12966422-pcr",
+      "cohort": "p692-archer-all",
+      "kind": "reported-percentage",
+      "endpoint": "Pathological complete response (pCR: no residual invasive or in situ disease)",
+      "endpointType": "surrogate",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Pathological evaluation of surgical specimen (no residual invasive or in situ disease)",
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "numerator": 5,
+          "denominator": 66,
+          "percent": 7.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2",
+        "text": "Complete pathological response | 5 (7.5%)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Pathological status at surgery | n=66"
+      }
+    },
+    {
+      "id": "12966422-pfs-1y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall progression-free survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 21,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 87,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall progression-free survival",
+        "text": "1 year | 87%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "id": "12966422-pfs-2y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall progression-free survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 21,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 74,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall progression-free survival",
+        "text": "2 years | 74%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "id": "12966422-pfs-3y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall progression-free survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 21,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 65,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall progression-free survival",
+        "text": "3 years | 65%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "id": "12966422-os-1y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 15,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 93,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall survival",
+        "text": "1 year | 93%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "id": "12966422-os-2y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 15,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 83,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall survival",
+        "text": "2 years | 83%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "id": "12966422-os-3y",
+      "cohort": "p692-archer-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 66)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 66,
+      "nEvents": 15,
+      "followUp": {
+        "statistic": "median",
+        "value": 36,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 74
+        }
+      },
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Primary chemotherapy",
+          "percent": 77,
+          "n": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "Table 2, Overall survival",
+        "text": "3 years | 77%"
+      },
+      "context": {
+        "location": "RESULTS › Clinical results",
+        "text": "In all, 66 patients had sufficient invasive tissue in both biopsies to be used for analysis of the biological markers… Median follow-up was 36 months (1–74) and there were 21 relapses and 15 deaths."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pretreatment Ki67 proliferation score",
+        "Pretreatment apoptotic index (AI)"
+      ],
+      "population": "Archer and colleagues, primary breast cancer core biopsies prior to primary chemotherapy",
+      "analysisUnit": "patients",
+      "coefficient": "spearman",
+      "value": 0.6,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Spearman rank correlation"
+      },
+      "biomarker": "Ki67 / apoptotic index",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Biological results › Apoptosis and proliferation",
+        "text": "Prior to treatment there was a highly significant positive correlation between proliferation, as measured by Ki67 and AI samples (rho=0.60, P<0.001)"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pretreatment apoptotic index (AI)",
+        "Overall clinical response to primary chemotherapy"
+      ],
+      "population": "Archer and colleagues, primary breast cancer patients treated with primary chemotherapy",
+      "analysisUnit": "patients",
+      "coefficient": "spearman",
+      "value": -0.04,
+      "biomarker": "apoptotic index",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Relationship of biological indices with clinical response › Pretreatment indices",
+        "text": "There was no relationship between pretreatment AI and overall clinical response, r=−0.04, but higher levels of proliferation pretreatment correlated with increased clinical response, r=−0.31, P<0.025."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pretreatment Ki67 proliferation",
+        "Clinical response to primary chemotherapy"
+      ],
+      "population": "Archer and colleagues, primary breast cancer patients treated with primary chemotherapy",
+      "analysisUnit": "patients",
+      "coefficient": "spearman",
+      "value": -0.31,
+      "direction": "negative",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "less-than",
+        "test": "Spearman rank correlation"
+      },
+      "biomarker": "Ki67",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Relationship of biological indices with clinical response › Pretreatment indices",
+        "text": "There was no relationship between pretreatment AI and overall clinical response, r=−0.04, but higher levels of proliferation pretreatment correlated with increased clinical response, r=−0.31, P<0.025."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "No relationship was seen between pretreatment AI and clinical response, but higher Ki67 and growth index (Ki67/AI ratio, GI) did correlate with clinical response (both r=0.31, P<0.025).",
+        "note": "Results text prints r=-0.31 for pretreatment proliferation versus clinical response while describing higher proliferation as correlating with increased clinical response, whereas the Abstract prints r=0.31."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pretreatment growth index (Ki67/AI ratio, GI)",
+        "Clinical response to primary chemotherapy"
+      ],
+      "population": "Archer and colleagues, primary breast cancer patients treated with primary chemotherapy",
+      "analysisUnit": "patients",
+      "coefficient": "spearman",
+      "value": 0.31,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "less-than",
+        "test": "Spearman rank correlation"
+      },
+      "biomarker": "growth index (Ki67/AI)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+        "location": "RESULTS › Relationship of biological indices with clinical response › Pretreatment indices",
+        "text": "A significant relationship was also seen between the GI pretreatment and the clinical response to treatment, r=0.31, P<0.025."
+      }
+    }
+  ],
+  "38167507": [
+    {
+      "id": "38167507-bcss-pstat1-uni",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "Low pSTAT1 expression",
+      "referenceGroup": "High pSTAT1 expression",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox proportional hazards regression"
+      },
+      "estimate": 0.328,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.145,
+        "upper": 0.745
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "biomarker": "pSTAT1 (Ser727)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "pSTAT1 | Low | 0.328 | 0.145–0.745 | 0.008 | 0.644 | 0.244–1.702 | 0.375"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-pstat1-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "Low pSTAT1 expression",
+      "referenceGroup": "High pSTAT1 expression",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor subtypes",
+          "Tumor grade",
+          "Stage"
+        ]
+      },
+      "estimate": 0.644,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.244,
+        "upper": 1.702
+      },
+      "hypothesisTest": {
+        "pValue": 0.375,
+        "relation": "equal"
+      },
+      "biomarker": "pSTAT1 (Ser727)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "pSTAT1 | Low | 0.328 | 0.145–0.745 | 0.008 | 0.644 | 0.244–1.702 | 0.375"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-tnbc-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "TNBC",
+      "referenceGroup": "ER+/HER2-",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor grade",
+          "Stage",
+          "pSTAT1"
+        ]
+      },
+      "estimate": 4.131,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.089,
+        "upper": 15.676
+      },
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "TNBC | 3.358 | 1.512–7.459 | 0.003 | 4.131 | 1.089–15.676 | 0.037"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-her2-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "HER2+",
+      "referenceGroup": "ER+/HER2-",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor grade",
+          "Stage",
+          "pSTAT1"
+        ]
+      },
+      "estimate": 1.961,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.569,
+        "upper": 6.761
+      },
+      "hypothesisTest": {
+        "pValue": 0.286,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "HER2 + | 0.997 | 0.368–2.703 | 0.995 | 1.961 | 0.569-6.761 | 0.286"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-stage2-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "Stage II",
+      "referenceGroup": "Stage I",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor subtypes",
+          "Tumor grade",
+          "pSTAT1"
+        ]
+      },
+      "estimate": 3.862,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.217,
+        "upper": 12.256
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "II | 1.94 | 0.780–4.824 | 0.154 | 3.862 | 1.217–12.256 | 0.022"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-stage3-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "Stage III",
+      "referenceGroup": "Stage I",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor subtypes",
+          "Tumor grade",
+          "pSTAT1"
+        ]
+      },
+      "estimate": 3.846,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.256,
+        "upper": 11.782
+      },
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "III | 6.268 | 2.560–15.347 | <0.001 | 3.846 | 1.256–11.782 | 0.018"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "id": "38167507-bcss-grade3-multi",
+      "cohort": "p692-chen-umcg-survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-specific survival (BCSS)",
+      "endpointType": "clinical",
+      "population": "Chen and colleagues, UMCG retrospective cohort of primary non-metastatic breast cancer patients included in survival analysis (n = 356)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 356,
+      "followUp": {
+        "statistic": "median",
+        "value": 140.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.7,
+          "upper": 179.2
+        }
+      },
+      "group": "Tumor grade III",
+      "referenceGroup": "Tumor grade I",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariate Cox proportional hazards regression",
+        "covariates": [
+          "Tumor subtypes",
+          "Stage",
+          "pSTAT1"
+        ]
+      },
+      "estimate": 5.225,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.977,
+        "upper": 27.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.053,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 4",
+        "text": "III | 5.117 | 1.2–21.816 | 0.027 | 5.225 | 0.977–27.960 | 0.053"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | HR | 95% CI | P value | HR | 95% CI | P value"
+      },
+      "context": {
+        "location": "Results › Inflammatory signaling and prognosis of breast cancer patients",
+        "text": "356 patients were included for survival analysis (Table 4). The median follow-up time of our cohort was 140.6 months (range: 2.7–179.2 months)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "pSTAT1 expression",
+        "γH2AX expression"
+      ],
+      "population": "Chen and colleagues, UMCG primary breast cancer TMA cohort (n = 380)",
+      "analysisUnit": "tumours",
+      "coefficient": "spearman",
+      "value": 0.326,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Spearman correlation"
+      },
+      "biomarker": "pSTAT1 / γH2AX",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Table 2",
+        "text": "pSTAT1 | correlation | 0.326 | 0.219 | 0.295 | 0.176 | 0.296"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | γH2AX | pRPA | Cyclin E1 (n) | Cyclin E1 (c) | c-Myc"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "P value | <0.0001 | <0.0001 | <0.0001 | 0.001 | <0.0001"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "pSTAT1 expression",
+        "CD4+ immune cell count"
+      ],
+      "population": "Chen and colleagues, UMCG primary breast cancer TMA cohort (n = 380)",
+      "analysisUnit": "tumours",
+      "coefficient": "spearman",
+      "value": 0.369,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Spearman correlation"
+      },
+      "biomarker": "pSTAT1 / CD4",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Results › cGAS-STING signaling is associated with immune cell infiltration",
+        "text": "Notably, we found that in our overall cohort of breast cancers, a positive correlation was found between pSTAT1 expression and the number of all analyzed immune cell populations (CD4+: Spearman r = 0.369, P < 0.001; CD20+: r = 0.326, P < 0.001"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "pSTAT1 expression",
+        "CD20+ immune cell count"
+      ],
+      "population": "Chen and colleagues, UMCG primary breast cancer TMA cohort (n = 380)",
+      "analysisUnit": "tumours",
+      "coefficient": "spearman",
+      "value": 0.326,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Spearman correlation"
+      },
+      "biomarker": "pSTAT1 / CD20",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Results › cGAS-STING signaling is associated with immune cell infiltration",
+        "text": "Notably, we found that in our overall cohort of breast cancers, a positive correlation was found between pSTAT1 expression and the number of all analyzed immune cell populations (CD4+: Spearman r = 0.369, P < 0.001; CD20+: r = 0.326, P < 0.001"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "pSTAT1 expression",
+        "Tumour-infiltrating lymphocytes (TILs)"
+      ],
+      "population": "Chen and colleagues, UMCG primary breast cancer TMA cohort (n = 380)",
+      "analysisUnit": "tumours",
+      "coefficient": "spearman",
+      "value": 0.293,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Spearman correlation"
+      },
+      "biomarker": "pSTAT1 / TILs",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10761738/",
+        "location": "Results › cGAS-STING signaling is associated with immune cell infiltration",
+        "text": "Additionally, the tumor-infiltrating lymphocytes (TILs) levels were positively associated with pSTAT1 (Spearman r = 0.293, P < 0.001) and pTBK1 (Spearman r = 0.117, P < 0.05) expression, but not with pnSTING in our breast cancer cohort (Spearman r = 0.016, P = 0.763) (Fig. 5g, h)."
+      }
+    }
+  ]
+}

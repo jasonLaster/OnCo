@@ -1,0 +1,544 @@
+{
+  "41792156": [
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst (Stacked Ensemble Model, SEM)",
+      "predictionTask": "Distinguish histologically confirmed malignant breast cancer from benign breast lesions using plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Training cohort of women with malignant breast cancer or benign breast lesions in the multicenter Chinese case-control study (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.942,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.918,
+        "upper": 0.967
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "biomarker": "Plasma cfDNA fragmentomic features (repeat element fragmentation, end motifs, breakpoint motifs, fragment-size distributions, TF binding site coverage)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › TuFEst model for BC detection",
+        "text": "In the training cohort (Fig. 3B), both SEM and SVM showed comparable classification accuracies (SEM AUC = 0.942, 95% CI: 0.918-0.967; SVM AUC = 0.944, 95% CI: 0.918-0.969)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      },
+      "sourceConflict": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "The ensemble demonstrated strong discriminative ability (AUC = 0.943), with all predictions and sample information systematically recorded.",
+        "note": "Methods prints SEM training AUC = 0.943 whereas Results and Supplementary Table 2 print 0.942 (95% CI 0.918 to 0.967)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst (Stacked Ensemble Model, SEM) plasma cfDNA fragmentomic classifier",
+      "referenceStandard": "Histological confirmation of malignant breast cancer versus benign breast lesion",
+      "population": "Training cohort of women with malignant breast cancer or benign breast lesions (NCT06016790)",
+      "analysisUnit": "patients",
+      "threshold": "Cancer score cutoff 0.5",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95
+        },
+        {
+          "measure": "specificity",
+          "percent": 78.3
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Abstract",
+        "text": "TuFEst achieves high sensitivity (95%) and specificity (78.3%) for early cancer detection and reliably identifies malignancies missed by conventional imaging."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "In this regard, the TuFEst model achieves a clinically practical balance (specificity: 0.783 in training database; 0.869 in external validation database), enabling flexible integration across diverse healthcare settings and diagnostic workflows."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst (Stacked Ensemble Model, SEM)",
+      "predictionTask": "Distinguish histologically confirmed malignant breast cancer from benign breast lesions using plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Internal validation cohort of women with malignant breast cancer or benign breast lesions (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.937,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.903,
+        "upper": 0.97
+      },
+      "validation": "held-out",
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › TuFEst model for BC detection",
+        "text": "This robust performance persisted in internal validation (Fig. 3C), with SEM (AUC = 0.937, 95% CI: 0.903-0.970) outperforming other models, including GBM (AUC = 0.927) and XGBoost (AUC = 0.928)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst (Stacked Ensemble Model, SEM)",
+      "predictionTask": "Distinguish histologically confirmed malignant breast cancer from benign breast lesions using plasma cfDNA fragmentomics",
+      "evaluationPopulation": "External validation cohort of women with malignant breast cancer or benign breast lesions (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.968,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.941,
+        "upper": 0.995
+      },
+      "validation": "external",
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › TuFEst model for BC detection",
+        "text": "Similarly, SEM maintained superior generalizability in external validation (Fig. 3D), achieving an AUC of 0.968 (95% CI: 0.941-0.995)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst (Stacked Ensemble Model, SEM) plasma cfDNA fragmentomic classifier",
+      "referenceStandard": "Histological confirmation of malignant breast cancer versus benign breast lesion",
+      "population": "External validation cohort of women with malignant breast cancer or benign breast lesions (NCT06016790)",
+      "analysisUnit": "patients",
+      "threshold": "Cancer score cutoff 0.5",
+      "validation": "external",
+      "counts": {
+        "truePositive": 91,
+        "falseNegative": 4,
+        "falsePositive": 8
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.919
+        },
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.93
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.869
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › TuFEst model for BC detection",
+        "text": "The model demonstrated particularly strong performance in external validation, correctly classifying 91 true-positive BC cases while maintaining low misclassification rates (4 false negatives and 8 false positives). These results translated to clinically robust predictive values [positive predictive value (PPV) = 0.919, negative predictive value (NPV) = 0.930], meeting the key thresholds for practical cancer screening applications."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "In this regard, the TuFEst model achieves a clinically practical balance (specificity: 0.783 in training database; 0.869 in external validation database), enabling flexible integration across diverse healthcare settings and diagnostic workflows."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst plasma cfDNA fragmentomic classifier (single-blind validation)",
+      "referenceStandard": "Pathological confirmation of breast carcinoma on subsequent biopsy within 6 months of initial imaging",
+      "population": "26 early-stage breast cancer patients from four hospitals (SAHZU, HZFH, ZJTCM, LHLI) initially classified as BI-RADS 3 on both ultrasound and mammography (DCIS n = 13; pT1a n = 1; pT1b n = 2; pT1c n = 10; all node-negative)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 96.2,
+          "numerator": 25,
+          "denominator": 26
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › TuFEst model for BC detection",
+        "text": "In a single-blind validation using blood samples collected at the time of initial imaging, TuFEst correctly identified 25 of the 26 cases (96.2% sensitivity)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict ER+/PR+HER2- breast cancer molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Training cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.906,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.872,
+        "upper": 0.94
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "The TuFEst-MS model demonstrated robust predictive performance across all subtypes, with training set AUCs of 0.906 (95% CI: 0.872-0.940) for ER+/PR+HER2-, 0.925 (95% CI: 0.890-0.961) for HER2+, and 0.891 (95% CI: 0.820-0.963) for TNBC (Fig. 4B)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict HER2+ (triple-positive and HER2-enriched combined) breast cancer molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Training cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.925,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 0.961
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "The TuFEst-MS model demonstrated robust predictive performance across all subtypes, with training set AUCs of 0.906 (95% CI: 0.872-0.940) for ER+/PR+HER2-, 0.925 (95% CI: 0.890-0.961) for HER2+, and 0.891 (95% CI: 0.820-0.963) for TNBC (Fig. 4B)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict triple-negative breast cancer (TNBC; ER-PR-HER2-) molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Training cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.891,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 0.963
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "The TuFEst-MS model demonstrated robust predictive performance across all subtypes, with training set AUCs of 0.906 (95% CI: 0.872-0.940) for ER+/PR+HER2-, 0.925 (95% CI: 0.890-0.961) for HER2+, and 0.891 (95% CI: 0.820-0.963) for TNBC (Fig. 4B)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict ER+/PR+HER2- breast cancer molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Held-out validation cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.939,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.907,
+        "upper": 0.97
+      },
+      "validation": "held-out",
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "Remarkably, the performance of the validation set showed excellent consistency, achieving AUCs of 0.939 (95% CI: 0.907–0.970), 0.925 (95% CI: 0.887–0.964), and 0.893 (95% CI: 0.813–0.974) for the respective subtypes (Fig. 4C)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict HER2+ (triple-positive and HER2-enriched combined) breast cancer molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Held-out validation cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.925,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.887,
+        "upper": 0.964
+      },
+      "validation": "held-out",
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "Remarkably, the performance of the validation set showed excellent consistency, achieving AUCs of 0.939 (95% CI: 0.907–0.970), 0.925 (95% CI: 0.887–0.964), and 0.893 (95% CI: 0.813–0.974) for the respective subtypes (Fig. 4C)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-MS (GLM)",
+      "predictionTask": "Predict triple-negative breast cancer (TNBC; ER-PR-HER2-) molecular subtype from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Held-out validation cohort of invasive breast cancer patients (excluding DCIS) in the unified training-validation split (NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.893,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.813,
+        "upper": 0.974
+      },
+      "validation": "held-out",
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "Remarkably, the performance of the validation set showed excellent consistency, achieving AUCs of 0.939 (95% CI: 0.907–0.970), 0.925 (95% CI: 0.887–0.964), and 0.893 (95% CI: 0.813–0.974) for the respective subtypes (Fig. 4C)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-MS (GLM) plasma cfDNA molecular subtyping classifier",
+      "referenceStandard": "Biopsy-confirmed metastatic lesion molecular subtype (hormone receptor and HER2 IHC/FISH)",
+      "population": "21 oligometastatic breast cancer patients from two centers (SAHZU and SRRZU)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "percent": 85.7,
+          "numerator": 18,
+          "denominator": 21
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "The model achieved an accuracy of 85.7% (18/21) in predicting metastatic lesion subtypes (Fig. 4D), including an 87.5% accuracy (7/8) in primary-metastatic discordant cases."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-MS (GLM) plasma cfDNA molecular subtyping classifier",
+      "referenceStandard": "Biopsy-confirmed metastatic lesion molecular subtype (hormone receptor and HER2 IHC/FISH)",
+      "population": "Oligometastatic breast cancer patients with primary-metastatic molecular subtype discordance (n = 8 of 21 from SAHZU and SRRZU)",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Primary-metastatic discordant molecular subtype cases",
+        "basis": "measured-characteristic",
+        "containedIn": "21 oligometastatic breast cancer patients from SAHZU and SRRZU"
+      },
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "percent": 87.5,
+          "numerator": 7,
+          "denominator": 8
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics predicts BC molecular subtypes",
+        "text": "The model achieved an accuracy of 85.7% (18/21) in predicting metastatic lesion subtypes (Fig. 4D), including an 87.5% accuracy (7/8) in primary-metastatic discordant cases."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-LN (GLM)",
+      "predictionTask": "Predict axillary lymph node metastasis status in breast cancer from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Training cohort of breast cancer patients for lymph node status prediction (n = 250; NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.856,
+        "upper": 0.945
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "n": 250,
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "In our cohort of 115 mLN BC patients, we developed the TuFEst-LN (TuFEst-Lymph Node) model through comprehensive training (n = 250) and validation (n = 154) analyses (cohort allocation summarized in Fig. 5A). The model demonstrated strong discriminatory performance, achieving AUCs of 0.900 (95% CI: 0.856-0.945) in the training set and 0.874 (95% CI: 0.816-0.931) in the validation (Fig. 5B, C)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-LN (GLM) plasma cfDNA lymph node metastasis classifier",
+      "referenceStandard": "Pathological axillary lymph node status",
+      "population": "Training cohort of breast cancer patients for lymph node status prediction (n = 250; NCT06016790)",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "resamples": 10
+      },
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 95.2
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 51.5
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "Detailed evaluation revealed robust NPV (95.2% in training and 90.3% in validation), although PPV was more moderate (51.5% and 54.9%, respectively), likely due to the relatively low axillary tumor burden in our cohort, as 62.8% of all LN-positive patients were classified as pN1 (Fig. 5D, E)."
+      },
+      "context": {
+        "location": "Methods › Machine learning and deep learning algorithm model",
+        "text": "All models underwent rigorous training using 10-fold cross validation, with prediction scores calculated for each sample."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TuFEst-LN (GLM)",
+      "predictionTask": "Predict axillary lymph node metastasis status in breast cancer from plasma cfDNA fragmentomics",
+      "evaluationPopulation": "Validation cohort of breast cancer patients for lymph node status prediction (n = 154; NCT06016790)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.874,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.816,
+        "upper": 0.931
+      },
+      "validation": "held-out",
+      "n": 154,
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "In our cohort of 115 mLN BC patients, we developed the TuFEst-LN (TuFEst-Lymph Node) model through comprehensive training (n = 250) and validation (n = 154) analyses (cohort allocation summarized in Fig. 5A). The model demonstrated strong discriminatory performance, achieving AUCs of 0.900 (95% CI: 0.856-0.945) in the training set and 0.874 (95% CI: 0.816-0.931) in the validation (Fig. 5B, C)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-LN (GLM) plasma cfDNA lymph node metastasis classifier",
+      "referenceStandard": "Pathological axillary lymph node status",
+      "population": "Validation cohort of breast cancer patients for lymph node status prediction (n = 154; NCT06016790)",
+      "analysisUnit": "patients",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 90.3
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 54.9
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "Detailed evaluation revealed robust NPV (95.2% in training and 90.3% in validation), although PPV was more moderate (51.5% and 54.9%, respectively), likely due to the relatively low axillary tumor burden in our cohort, as 62.8% of all LN-positive patients were classified as pN1 (Fig. 5D, E)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-LN (GLM) plasma cfDNA lymph node metastasis classifier",
+      "referenceStandard": "Pathological confirmation of axillary lymph node metastasis",
+      "population": "Independent imaging-pathology discordant Group A: breast cancer patients with imaging-negative but pathology-confirmed lymph node involvement (n = 40; excluded from training and validation)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 60,
+          "numerator": 24,
+          "denominator": 40
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "Among cases with imaging-negative but pathology-confirmed LN involvement (Group A), the model correctly identified 60% (24/40) as LN-positive."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TuFEst-LN (GLM) plasma cfDNA lymph node metastasis classifier",
+      "referenceStandard": "Pathological confirmation of negative axillary lymph nodes",
+      "endpointDefinition": "Proportion of pathology-confirmed node-negative patients accurately classified as lymph node-negative (specificity; the paper also labels this 97.6% rate as NPV in this pathology-negative cohort).",
+      "population": "Independent imaging-pathology discordant Group B: breast cancer patients with imaging-positive but pathology-negative lymph nodes (n = 85; excluded from training and validation)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 97.6,
+          "numerator": 83,
+          "denominator": 85
+        }
+      ],
+      "biomarker": "Plasma cfDNA fragmentomic features",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966332/",
+        "location": "Results › cfDNA fragmentomics for lymph node metastasis detection",
+        "text": "Conversely, in patients with imaging-positive but pathology-negative results (Group B), 97.6% (83/85) were accurately classified as LN-negative (Fig. 5F). These independent validations confirmed the model’s excellent performance in LN assessment, with particularly high specificity in identifying patients without mLN (NPV = 97.6%), which could potentially support clinical decisions to omit axillary surgery in cN0 patients with negative TuFEst-LN predictions."
+      }
+    }
+  ]
+}

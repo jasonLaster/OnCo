@@ -4,7 +4,6 @@ import Link from "next/link";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
 import { logoSrc } from "@/lib/logos";
-import { sources } from "@/data/sources";
 import { pulseAsOf, pulseItems, pulseThemes } from "@/data/pulse";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { PulseBoard, type PulseSource, type RefLite } from "@/components/PulseBoard";
@@ -21,8 +20,10 @@ export default function PulsePage() {
   // are their own records (kind "journal"), so items that cite one are resolved from the graph as well.
   const srcs: PulseSource[] = [];
   const seen = new Set<string>();
-  for (const s of sources) { seen.add(s.id); const e = g.get(s.id); srcs.push({ id: s.id, name: s.name, url: s.url, type: TYPE_OF(s.tags ?? []), logo: logoSrc(s.id, s.url), route: e ? routeFor(e) : undefined }); }
-  for (const c of g.kind("collection")) if (!seen.has(c.id)) srcs.push({ id: c.id, name: c.name, url: c.url, type: TYPE_OF(c.tags), logo: logoSrc(c.id, c.url), route: routeFor(c) });
+  for (const c of g.kind("collection")) {
+    seen.add(c.id);
+    srcs.push({ id: c.id, name: c.name, url: c.url, type: TYPE_OF(c.tags), logo: logoSrc(c.id, c.url), route: routeFor(c) });
+  }
   const cited = new Set([...pulseItems.map((it) => it.sourceId), ...pulseThemes.flatMap((t) => t.sourceIds)]);
   for (const j of g.kind("journal")) if (cited.has(j.id) && !seen.has(j.id)) { seen.add(j.id); srcs.push({ id: j.id, name: j.name, url: j.url, type: j.scope === "preprints" ? "preprint" : "journal", logo: logoSrc(j.id, j.url), route: routeFor(j) }); }
 

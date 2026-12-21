@@ -1,6 +1,5 @@
 import { convexEdition } from "./convex-edition";
 import { EntitySchema, KINDS, REL_FIELDS, type Entity, type Kind, type RelField } from "./schema";
-import { ALL_INPUTS } from "@/data";
 
 export type Backlink = { from: Entity; via: RelField | "pairing" | "roadmap" | "history" | "pipeline" | "standardOfCare" | "pathway-node" | "investors" | "acquiredBy" | "parent" | "upgrades" | "composition-delivery" | "payload-component" | "payload-class" | "payload-target" | "released-species" | "chemical-species" | "chemical-conjugate" | "regulatory-use" };
 
@@ -167,7 +166,13 @@ export function outgoing(e: Entity): Array<[string, Backlink["via"]]> {
 
 let cached: Graph | undefined;
 export function graph(): Graph {
-  if (!cached) cached = new Graph(convexEdition()?.entities ?? ALL_INPUTS);
+  if (!cached) {
+    const edition = convexEdition();
+    if (!edition) {
+      throw new Error("Convex edition is unavailable. Run: bun run convex:materialize");
+    }
+    cached = new Graph(edition.entities);
+  }
   return cached;
 }
 

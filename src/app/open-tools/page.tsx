@@ -3,7 +3,6 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
-import { sections } from "@/data/sections";
 import { openmedical, OPENMEDICAL_GENERATED, OPENMEDICAL_SITE } from "@/data/openmedical";
 import { openMedicalBySection } from "@/lib/openmedical";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
@@ -14,7 +13,7 @@ export const metadata: Metadata = pageMeta({ title: "Open tools", description: "
 
 export default function OpenToolsPage() {
   const g = graph();
-  const ordered = [...sections].sort((a, b) => a.order - b.order);
+  const ordered = [...g.kind("section")].sort((a, b) => a.order - b.order);
   const groups = openMedicalBySection(ordered.map((s) => s.id));
   const verified = openmedical.filter((e) => e.verified).length;
   return (

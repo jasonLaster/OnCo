@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { graph } from "@/lib/graph";
-import { routeFor } from "@/lib/schema";
+import { routeFor, type Idea } from "@/lib/schema";
 import { Container, GroupKicker, PageHeader, Section } from "@/components/ui";
 import { COST_DRIVERS } from "@/data/cost-levers";
-import { ideasCosts } from "@/data/ideas-waves/wave-costs";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
 
 export const metadata: Metadata = pageMeta({
@@ -34,6 +33,16 @@ const IDEA_COLUMNS: StaticColumn[] = [
 
 export default function CostsPage() {
   const g = graph();
+  const seenIdeas = new Set<string>();
+  const ideasCosts: Idea[] = [];
+  for (const d of COST_DRIVERS) {
+    for (const id of d.ideas) {
+      if (seenIdeas.has(id)) continue;
+      seenIdeas.add(id);
+      const e = g.get(id);
+      if (e?.kind === "idea") ideasCosts.push(e);
+    }
+  }
   const ideaRows: StaticRow[] = [...ideasCosts].sort((a, b) => (a.horizonYears ?? 99) - (b.horizonYears ?? 99) || a.name.localeCompare(b.name)).map((x) => {
     const e = g.get(x.id);
     return {

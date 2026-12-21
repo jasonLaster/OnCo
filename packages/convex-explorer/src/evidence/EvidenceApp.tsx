@@ -7,6 +7,7 @@ import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
 import { DocsPage } from "./DocsPage";
 import { BlogPage } from "./BlogPage";
+import { findBlogPost } from "./blogData";
 import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
@@ -146,7 +147,12 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           ? "Doc not found · OnCo Docs"
           : "Claims engine docs · OnCo";
     } else if (route.view === "blog") {
-      document.title = "Blog · OnCo";
+      const post = route.blogSlug ? findBlogPost(route.blogSlug) : undefined;
+      document.title = post
+        ? `${post.title} · OnCo Blog`
+        : route.blogSlug
+          ? "Post not found · OnCo Blog"
+          : "Blog · OnCo";
     } else if (route.view === "decisions") {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
@@ -162,7 +168,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
         : "Claims & Evidence · OnCo";
     }
-  }, [route.view, route.entityKind, route.entityId, route.docSlug, selectedRow]);
+  }, [route.view, route.entityKind, route.entityId, route.docSlug, route.blogSlug, selectedRow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -347,7 +353,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         {route.view === "home" ? (
           <LandingPage overview={overview} onNavigate={go} />
         ) : route.view === "blog" ? (
-          <BlogPage />
+          <BlogPage slug={route.blogSlug ?? ""} />
         ) : route.view === "docs" ? (
           <DocsPage slug={route.docSlug ?? ""} hash={url.hash} />
         ) : route.view === "entities" ? (

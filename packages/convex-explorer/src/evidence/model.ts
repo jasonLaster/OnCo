@@ -22,6 +22,7 @@ export interface EvidenceRoute {
   entityKind?: string;
   entityId?: string;
   docSlug?: string;
+  blogSlug?: string;
 }
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
@@ -34,7 +35,8 @@ export function parseEvidencePath(pathname: string): EvidenceRoute {
     return { view: "docs", sliceId: "", docSlug: rest ? decodeURIComponent(rest) : "" };
   }
   if (clean === "/blog" || clean.startsWith("/blog/")) {
-    return { view: "blog", sliceId: "" };
+    const rest = clean.replace(/^\/blog\/?/, "");
+    return { view: "blog", sliceId: "", blogSlug: rest ? decodeURIComponent(rest) : "" };
   }
   if (clean === "/claims" || clean.startsWith("/claims/")) {
     return { view: "claims", sliceId: "" };

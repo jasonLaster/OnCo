@@ -1,6 +1,9 @@
+import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
+
 /**
- * Writing published alongside the Explorer. Each entry links to a page that lives elsewhere, either another route
- * of this site (a standalone report under public/reports) or another site. Add new pieces at the top.
+ * Writing published alongside the Explorer. Entries with a `body` render natively at `/blog/<slug>`
+ * with full Markdown and LaTeX math (KaTeX) support; entries without `body` link to another route
+ * (such as a standalone report under public/reports) or another site. Add new pieces at the top.
  */
 export interface BlogPost {
   slug: string;
@@ -15,9 +18,22 @@ export interface BlogPost {
   external?: boolean;
   /** What kind of piece it is, as one short label. */
   kind: string;
+  /** Optional Markdown + LaTeX article body for native `/blog/<slug>` posts. */
+  body?: string;
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "claude-conjecture-lean-refutation-audit",
+    title: "What a Lean 4 Proof of Claude Conjecture 01 Taught Us About OnCo's Argument Graph",
+    summary:
+      "A deep dive into Tuomo Kiiskinen's zero-axiom Lean 4 refutation audit, what applying it to OnCo exposed (83% of assertable effect claims unchallenged), the deterministic refutation audit we shipped, how it connects to Schema V3, and what a next-gen Lean-backed OnCo could verify.",
+    source: "OnCo",
+    date: "2026-12-21",
+    href: "/blog/claude-conjecture-lean-refutation-audit",
+    kind: "Engineering & reasoning",
+    body: CLAUDE_CONJECTURE_LEAN_BODY,
+  },
   {
     slug: "adc-target-design",
     title: "Does better ADC target design lead to better clinical outcomes?",
@@ -29,6 +45,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     kind: "Evidence review",
   },
 ];
+
+export function findBlogPost(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find(post => post.slug === slug);
+}
 
 export function formatBlogDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);

@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import type { ClaimRow, EntityDetail, HistoryData, OverviewData, Row } from "../src/api";
 import { EvidenceApp, ErrorBoundary } from "../src/evidence/EvidenceApp";
+import { findBlogPost } from "../src/evidence/blogData";
 import { findDocPage } from "../src/evidence/docsData";
 import { entityDirectoryQueryArgs } from "../src/evidence/EntitiesDirectory";
 import {
@@ -137,12 +138,31 @@ export async function renderEvidenceSsr(opts: {
       };
     } else if (route.view === "blog") {
       fetchedPrimary = true;
-      meta = {
-        title: "Blog · OnCo",
-        description:
-          "Evidence reviews and other writing from OnCo and the sites around it. Every figure links back to the study it comes from.",
-        canonicalPath: "/blog",
-      };
+      const slug = route.blogSlug ?? "";
+      if (!slug) {
+        meta = {
+          title: "Blog · OnCo",
+          description:
+            "Evidence reviews and other writing from OnCo and the sites around it. Every figure links back to the study it comes from.",
+          canonicalPath: "/blog",
+        };
+      } else {
+        const post = findBlogPost(slug);
+        if (post && post.body) {
+          meta = {
+            title: `${post.title} · OnCo Blog`,
+            description: post.summary,
+            canonicalPath: `/blog/${encodeURIComponent(post.slug)}`,
+          };
+        } else {
+          status = 404;
+          meta = {
+            title: "Post not found · OnCo Blog",
+            description: `Blog post ${slug} was not found in OnCo.`,
+            canonicalPath: url.pathname,
+          };
+        }
+      }
     } else if (route.view === "docs") {
       fetchedPrimary = true;
       const slug = route.docSlug ?? "";

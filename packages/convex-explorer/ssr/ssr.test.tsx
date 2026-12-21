@@ -332,9 +332,41 @@ describe("SSR handler & renderer", () => {
     expect(blog.html).toContain("<title>Blog · OnCo</title>");
     expect(blog.html).toContain('rel="canonical" href="https://onco.jlast.io/blog"');
     expect(blog.html).toContain('href="/reports/targets"');
+    expect(blog.html).toContain('href="/blog/claude-conjecture-lean-refutation-audit"');
     expect(blog.html).toContain("Does better ADC target design lead to better clinical outcomes?");
+    expect(blog.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us");
     // Blog sits after Ops, set off by the same middle dot as the other groups, and is the current page here.
     expect(blog.html).toMatch(/href="\/ops">Ops<\/a><span class="nav-sep" aria-hidden="true">·<\/span><a href="\/blog" aria-current="page">Blog<\/a>/);
+
+    const blogPost = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/blog/claude-conjecture-lean-refutation-audit",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(blogPost.status).toBe(200);
+    expect(blogPost.ssrHit).toBe(true);
+    expect(blogPost.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us About OnCo");
+    expect(blogPost.html).toContain(
+      'rel="canonical" href="https://onco.jlast.io/blog/claude-conjecture-lean-refutation-audit"',
+    );
+    // Inline and display LaTeX math must render via KaTeX with zero parse errors or unrendered delimiters.
+    expect(blogPost.html).toContain('class="katex"');
+    expect(blogPost.html).toContain('class="katex-display"');
+    expect(blogPost.html).not.toContain("katex-error");
+    expect(blogPost.html).not.toContain("$$");
+    // Both architecture SVG diagrams render instead of raw fenced blocks.
+    expect(blogPost.html).toContain('class="blog-diagram"');
+    expect(blogPost.html).not.toContain("language-diagram:");
+
+    const blogMissing = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/blog/does-not-exist",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(blogMissing.status).toBe(404);
+    expect(blogMissing.html).toContain("Post not found");
 
     const docsIndex = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/docs",

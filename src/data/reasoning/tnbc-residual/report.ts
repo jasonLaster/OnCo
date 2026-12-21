@@ -189,3 +189,97 @@ export const report: DecisionReportNarrative = {
   visitPrompt: "“Given my pathology response (pCR or RCB class), germline BRCA result, and whether I received pembrolizumab before surgery, which postoperative options apply to me—and how do we balance their evidence gaps and side effects?”",
   reviewedOn: "2026-12-20",
 };
+
+/**
+ * Authored Decision Report Narrative for Neoadjuvant Chemotherapy Backbone with Pembrolizumab in Stage II–III TNBC.
+ * Covers the KEYNOTE-522 anthracycline backbone alongside the single-arm anthracycline-sparing NeoPACT study.
+ */
+export const neoadjuvantBackboneReport: DecisionReportNarrative = {
+  decisionId: "tnbc-neoadjuvant-backbone-decision",
+  questionTitle: "Which chemotherapy backbone should pair with pembrolizumab before surgery for stage II–III TNBC?",
+  lede: {
+    text: "Before surgery for stage II or III triple-negative breast cancer, KEYNOTE-522 proved a five-year overall survival gain using pembrolizumab on an anthracycline-plus-carboplatin backbone, while the anthracycline-sparing docetaxel-carboplatin-pembrolizumab regimen comes from the single-arm NeoPACT study with a randomized comparison (SCARLET) still recruiting.",
+    claims: [
+      "pembrolizumab-os-5y-whole-trial",
+      "neopact-anthracycline-free",
+      "no-rct-anthracycline-free-pembrolizumab",
+    ],
+  },
+  optionGroups: [
+    {
+      id: "anthracycline-standard",
+      label: "Anthracycline-containing KEYNOTE-522 backbone",
+      summary: "Randomized phase III survival-proving schedule combining paclitaxel, carboplatin, doxorubicin, cyclophosphamide, and pembrolizumab.",
+      options: ["opt-tnbc-neoadjuvant-anthracycline"],
+    },
+    {
+      id: "anthracycline-sparing-option",
+      label: "Anthracycline-sparing alternative (single-arm)",
+      summary: "Docetaxel, carboplatin, and pembrolizumab without an anthracycline while SCARLET remains ongoing.",
+      options: ["opt-tnbc-neoadjuvant-neopact"],
+    },
+  ],
+  comparabilityHeadline: "No randomized trial has yet compared an anthracycline-sparing pembrolizumab regimen directly against the KEYNOTE-522 backbone.",
+  comparabilityNarrative: {
+    text: "KEYNOTE-522 established overall survival benefit for pembrolizumab across all randomized patients (60-month OS 86.6% vs 81.7%) on a paclitaxel-carboplatin followed by doxorubicin-cyclophosphamide backbone, while earlier chemotherapy trials (CALGB-40603, BrighTNess, GeparSixto, NACATRINE) examined carboplatin without immunotherapy. NeoPACT evaluated docetaxel, carboplatin, and pembrolizumab in a single-arm cohort without a control arm, and SCARLET (NCT05929768) is recruiting to test the two backbones directly.",
+    claims: [
+      "pembrolizumab-os-5y-whole-trial",
+      "carboplatin-raises-pcr",
+      "neopact-anthracycline-free",
+      "no-rct-anthracycline-free-pembrolizumab",
+    ],
+  },
+  options: {
+    "opt-tnbc-neoadjuvant-anthracycline": {
+      shortName: "KEYNOTE-522 backbone (with anthracycline)",
+      studyLabel: "KEYNOTE-522 · BrighTNess · CALGB-40603",
+      comparisonLabel: "vs Placebo + same chemotherapy",
+      cardSummary: {
+        text: "Proved 60-month overall survival gain across all randomized patients (86.6% vs 81.7%, P = 0.002), building on carboplatin's pCR gains (58% vs 31% in BrighTNess; 60% vs 44% in CALGB-40603).",
+        claims: ["pembrolizumab-os-5y-whole-trial", "carboplatin-raises-pcr"],
+      },
+      detailNarrative: {
+        text: "KEYNOTE-522 paired pembrolizumab before and after surgery with paclitaxel plus carboplatin followed by doxorubicin and cyclophosphamide, raising estimated 60-month overall survival to 86.6% versus 81.7% with placebo plus chemotherapy. Earlier trials without immunotherapy showed carboplatin raised pCR (BrighTNess, CALGB-40603) and post hoc EFS in BrighTNess (hazard ratio 0.57 for carboplatin alone), while GeparSixto and NACATRINE (overall survival hazard ratio 1.14) did not establish standalone overall survival benefit from carboplatin.",
+        claims: [
+          "pembrolizumab-os-5y-whole-trial",
+          "carboplatin-raises-pcr",
+          "carboplatin-efs-brightness",
+          "geparsixto-carboplatin-os",
+          "p76-na-os",
+        ],
+      },
+      watchFor: {
+        text: "The pembrolizumab label records 1 of 778 patients in KEYNOTE-522 dying of sepsis with multiple organ dysfunction and a heart attack; review baseline heart health before anthracycline exposure.",
+        claims: ["kn522-fatal-sepsis-with-mi"],
+      },
+    },
+    "opt-tnbc-neoadjuvant-neopact": {
+      shortName: "Anthracycline-sparing docetaxel + carboplatin + pembro",
+      studyLabel: "NeoPACT (Phase II) · SCARLET recruiting",
+      comparisonLabel: "Single-arm cohort (no RCT vs KEYNOTE-522)",
+      cardSummary: {
+        text: "Observed 58% complete response and 86% 3-year event-free survival in a single-arm trial, with 1 of 115 dying after a second heart attack and no randomized comparison yet against KEYNOTE-522.",
+        claims: [
+          "neopact-anthracycline-free",
+          "neopact-death-after-mi",
+          "no-rct-anthracycline-free-pembrolizumab",
+        ],
+      },
+      detailNarrative: {
+        text: "NeoPACT tested six cycles of docetaxel, carboplatin, and pembrolizumab without an anthracycline in a 115-patient single-arm study, reporting a 58% pathological complete response rate and 86% 3-year event-free survival. Because NeoPACT had no control group and KEYNOTE-522's survival proof used an anthracycline backbone, equivalence and cardiac safety advantages remain unproven until SCARLET reports.",
+        claims: [
+          "neopact-anthracycline-free",
+          "neopact-death-after-mi",
+          "pembrolizumab-os-5y-whole-trial",
+          "no-rct-anthracycline-free-pembrolizumab",
+        ],
+      },
+      watchFor: {
+        text: "1 of 115 patients in NeoPACT died after a second heart attack 3 weeks after stopping therapy; this single-arm trial cannot prove lower cardiac risk than KEYNOTE-522.",
+        claims: ["neopact-death-after-mi"],
+      },
+    },
+  },
+  visitPrompt: "“Based on my stage, heart health, and prior medical history, should I receive the full anthracycline-containing KEYNOTE-522 schedule—or are there reasons to discuss an anthracycline-sparing regimen or the SCARLET trial?”",
+  reviewedOn: "2026-12-20",
+};

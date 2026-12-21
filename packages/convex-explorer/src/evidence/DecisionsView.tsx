@@ -184,19 +184,14 @@ export function DecisionsContent({
   const authoredSliceSet = useMemo(() => new Set(authoredList.map(d => d.sliceId)), [authoredList]);
   const isActiveAuthored = Boolean(activeSlice && authoredSliceSet.has(activeSlice.id));
 
-  const [railTab, setRailTab] = useState<"authored" | "all">(() =>
-    traceClaimId || (activeSlice && !authoredSliceSet.has(activeSlice.id))
-      ? "all"
-      : authoredList.length > 0
-        ? "authored"
-        : "all",
-  );
+  const totalDecisions = useMemo(() => slices.reduce((n, s) => n + s.decisions, 0), [slices]);
+  const [railTab, setRailTab] = useState<"all" | "flagships">("all");
   const [filter, setFilter] = useState("");
   const [viewMode, setViewMode] = useState<"report" | "evidence" | "model">(traceClaimId ? "model" : "report");
   const [selectedOptionByDec, setSelectedOptionByDec] = useState<Record<string, string | null>>({});
 
   useEffect(() => {
-    if (activeSlice && !authoredSliceSet.has(activeSlice.id) && railTab === "authored") {
+    if (activeSlice && !authoredSliceSet.has(activeSlice.id) && railTab === "flagships") {
       setRailTab("all");
     }
   }, [activeSlice, authoredSliceSet, railTab]);
@@ -207,8 +202,12 @@ export function DecisionsContent({
 
   const rows = decisionRows ?? [];
   const activeFlagship = activeSlice ? FLAGSHIP_BY_SLICE.get(activeSlice.id) : undefined;
+  const firstRowId = rows[0] ? parseDecisionModel(rows[0])?.id || "" : "";
   const effectiveDecisionId =
-    decisionId || (railTab === "authored" && activeFlagship && !traceClaimId ? activeFlagship.decisionId : "");
+    decisionId ||
+    (!traceClaimId
+      ? (activeFlagship?.decisionId || (rows.length > 1 ? firstRowId : ""))
+      : "");
   const selectedRow =
     effectiveDecisionId && activeSlice
       ? rows.find(r => matchesDecision(r, activeSlice.id, effectiveDecisionId))
@@ -258,9 +257,7 @@ export function DecisionsContent({
           <div className="rail-head">
             <div className="kicker">Clinical decisions</div>
             <p className="rail-sub">
-              {authoredList.length > 0
-                ? `${authoredList.length} authored narratives · ${count(slices.length)} total slices`
-                : `${count(slices.length)} slices with structured decision models`}
+              {count(totalDecisions)} authored reports · {count(slices.length)} clinical slices
             </p>
           </div>
 
@@ -269,18 +266,18 @@ export function DecisionsContent({
               <button
                 type="button"
                 className="rail-tab"
-                aria-pressed={railTab === "authored"}
-                onClick={() => setRailTab("authored")}
-              >
-                <Sparkles size={12} /> Authored ({authoredList.length})
-              </button>
-              <button
-                type="button"
-                className="rail-tab"
                 aria-pressed={railTab === "all"}
                 onClick={() => setRailTab("all")}
               >
                 All slices ({slices.length})
+              </button>
+              <button
+                type="button"
+                className="rail-tab"
+                aria-pressed={railTab === "flagships"}
+                onClick={() => setRailTab("flagships")}
+              >
+                <Sparkles size={12} /> Flagships ({authoredList.length})
               </button>
             </div>
           )}
@@ -307,7 +304,7 @@ export function DecisionsContent({
             </div>
           )}
 
-          {railTab === "authored" ? (
+          {railTab === "flagships" ? (
             <div className="ledger is-compact" role="list">
               {authoredList.map((d, i) => {
                 const isSelected = activeSlice?.id === d.sliceId;
@@ -362,7 +359,7 @@ export function DecisionsContent({
                           <span>{s.id}</span>
                           {hasAuthored && (
                             <span className="authored-pill">
-                              <Sparkles size={10} /> Authored
+                              <Sparkles size={10} /> Flagship
                             </span>
                           )}
                         </div>
@@ -482,16 +479,9 @@ export function DecisionsContent({
                 </div>
               )}
 
-              {rows.length > 1 && railTab === "all" && (
+              {rows.length > 1 && (
                 <div className="dossier-tabs" style={{ position: "static", marginTop: 14 }}>
                   <div className="switch" role="group" aria-label="Decision models in this slice">
-                    <a
-                      className="switch-link"
-                      aria-current={!selectedRow ? "page" : undefined}
-                      href={decisionHref(activeSlice.id, undefined, traceClaimId || undefined)}
-                    >
-                      All ({rows.length})
-                    </a>
                     {rows.map(r => {
                       const parsed = parseDecisionModel(r);
                       if (!parsed) return null;
@@ -502,7 +492,7 @@ export function DecisionsContent({
                           aria-current={selectedRow?.key === r.key ? "page" : undefined}
                           href={decisionHref(activeSlice.id, parsed.id, traceClaimId || undefined)}
                         >
-                          {parsed.title.length > 36 ? parsed.title.slice(0, 34) + "…" : parsed.title}
+                          {parsed.title.length > 42 ? parsed.title.slice(0, 40) + "…" : parsed.title}
                         </a>
                       );
                     })}

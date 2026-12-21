@@ -1499,3 +1499,48 @@ awaiting owner).
 
 **Branches and live build.** Local `main`, `fork/main`, and PR 571 are aligned at `1e561a3c5` (0/0). Live build
 `cecf674e8` has 0 `packages/convex-explorer/` changes since; next 2-hour live probe is due at 4:00 PM PT.
+
+
+## Delta, 20 December 4:00 PM PT
+
+The 3:00 PM to 4:00 PM PT hour ran 200 Modal jobs ($1.4024 est, 44 failed) as the Ingestion Queue Manager drained the
+final pre-Schema-v3 batch (Pools 676–681, Audits W90ad–W90af) and Schema v3 dev branches ran checks. Seven of nine
+curves were **ok**. `Failed jobs $` ($0.2426 vs $0.0231 median) and `Failed share` (17.3% vs 7.2% median) remained
+regressed for a **5th hour in a row**, with share ticking up from 13.0% as volume tapered. Two curves rose for **2 runs
+in a row** while remaining well under their 24-hour medians: `Jobs over memory request` (13.7% → 16.6% → 26.9% vs 32.3%
+median, 54/200 jobs: 31 `typecheck`, 17 `gates`, 3 `parity`, 2 `migration`, 1 `corpus`, 0 OOMs) and
+`Tokens per verified result` (95,394 → 103,763 → 115,989 vs 159,645 median).
+
+| Curve | 2 PM PT | 3 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 2.00 | 1.40 | 0.42 | ok (`$ per job` under median) |
+| Modal $ per job | 0.0059 | 0.0070 | 0.0114 | ok |
+| Failed jobs $ | 0.26 | 0.24 | 0.02 | regressed (5th hr; 44 of 200) |
+| Failed share of Modal $ | 13.0% | 17.3% | 7.2% | regressed (5th hr; up from 13.0%) |
+| CPU used of requested | 105.9% | 106.6% | 96.4% | ok |
+| Jobs over memory request | 16.6% | 26.9% | 32.3% | ok (rising 2 runs; 0 OOMs) |
+| Mean job wall seconds | 70.2 | 73.5 | 93.6 | ok |
+| Tokens per verified result | 103,763 | 115,989 | 159,645 | ok (rising 2 runs) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Failure breakdown.** Of the 44 failed jobs ($0.2426), $0.0677 (27.9%) came from 4 Schema v3 dev-branch failures
+(`t3/schema-v3-canonical-endpoints-taxonomies` lint + typecheck, `t3/schema-v3-protocol-spec` parity ×2), $0.0459
+(18.9%) from 2 pool `typecheck` failures (`pool-680`, `pool-679`), $0.0336 (13.8%) from 2 audit `gates` failures
+(`audit-w90af`, `audit-w90ad`), and $0.0954 (39.3%) from 36 cheap Step 1 / pre-check / audit checks ($0.0007–$0.0066
+each). Pool `gates` stayed at **0 failures**.
+
+**Ledger, audits, and budget pace.** Sixteen pools (`666–681`) and three audits (`W90ad`, `W90ae`, `W90af`) landed on
+`main` (`9f7e4a857`); all 16/16 pools carry `assign`/`run`/`merge` and strict `verification` blocks in
+`docs/ingestion/ledger.jsonl` (15/16 carry `usage`; `pool 672` lacks `usage`). Estimated Sunday 20 December PT spend is
+**$8.91** across 1,283 jobs (`typecheck` 158 jobs = $3.28 = 36.8%), above the $8 hold and under the $10 cap; IQM has
+paused ingestion for Schema v3 (0 jobs in the 4:00 PM PT partial hour), and the loop launches no Modal-heavy work until
+midnight PT. Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the largest token opportunity
+(~38.0M uncached tokens/week, 41.7% share); `@typescript/native-preview` (14 to 38 s) remains the largest Modal
+opportunity (`fb-31e9b10077b2327be28c76ae`, awaiting owner).
+
+**Branches and 2-hour live probe.** Local `main`, `fork/main`, and PR 571 are aligned at `9f7e4a857` (0/0). Full 2-hour
+live probe green at 4:00 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HTTP 200 at `57524ea82` (unified OnCo URLs
+& SSR root shell; ancestor of `9f7e4a857`, 0 `packages/convex-explorer/` changes since); hosted Convex `overview`
+(96.5 KB), `searchClaims` (`pembrolizumab`, 164.8 KB), and `searchEntities` (`breast`, 16.9 KB) all 200; five fixed
+`aiSearch` questions 5/5 `ai-gateway` (`google/gemini-2.5-flash`, 2.47–5.73 s, 0/5 fallbacks; HPV no wrong endpoint;
+ctDNA ok). Next 2-hour live probe is due at 6:00 PM PT.

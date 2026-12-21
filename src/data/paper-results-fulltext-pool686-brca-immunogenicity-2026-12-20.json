@@ -1,0 +1,1559 @@
+{
+  "30914433": [
+    {
+      "id": "30914433-tcga-ploidy-hrd",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated tumour ploidy by HRD score",
+      "endpointType": "biomarker",
+      "population": "TCGA BRCA1/2 germline or somatic mutation-associated breast cancers dichotomized by median HRD score (50.65)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Estimated tumour ploidy",
+      "groups": [
+        {
+          "group": "HRD-high BRCA1/2 breast cancers",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.6
+          }
+        },
+        {
+          "group": "HRD-low BRCA1/2 breast cancers",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.1
+          }
+        }
+      ],
+      "referenceGroup": "HRD-low BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.047,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Association of homologous recombination deficiency (HRD) with mutational and neoantigen burden in TCGA breast cancers",
+        "text": "BRCA1/2 cancers with higher HRD tended to exhibit a greater degree of aneuploidy (HRD high mean ploidy = 3.6, HRD low mean ploidy = 3.1, p=0.047) than HRD low cancers."
+      }
+    },
+    {
+      "id": "30914433-tcga-cytolytic-hrd",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "comparison-test",
+      "endpoint": "Cytolytic index by median HRD score",
+      "endpointType": "biomarker",
+      "population": "TCGA BRCA1/2 germline or somatic mutation-associated breast cancers dichotomized by median HRD score (50.65)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HRD-high BRCA1/2 breast cancers",
+        "HRD-low BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "HRD-low BRCA1/2 breast cancers",
+      "direction": "lower in HRD-high BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.043,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "two-sided Student's t-test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "Unexpectedly, when BRCA1/2 mutant breast cancers were dichotomized by median HRD score, higher HRD scores were associated with lower cytolytic index (p=0.043) and immune ESTIMATE score (p=0.002), despite correlating with a higher predicted neoantigen load (Figs. 1E, 1F)."
+      }
+    },
+    {
+      "id": "30914433-tcga-estimate-hrd",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "comparison-test",
+      "endpoint": "Immune ESTIMATE score by median HRD score",
+      "endpointType": "biomarker",
+      "population": "TCGA BRCA1/2 germline or somatic mutation-associated breast cancers dichotomized by median HRD score (50.65)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HRD-high BRCA1/2 breast cancers",
+        "HRD-low BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "HRD-low BRCA1/2 breast cancers",
+      "direction": "lower in HRD-high BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "two-sided Student's t-test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "Unexpectedly, when BRCA1/2 mutant breast cancers were dichotomized by median HRD score, higher HRD scores were associated with lower cytolytic index (p=0.043) and immune ESTIMATE score (p=0.002), despite correlating with a higher predicted neoantigen load (Figs. 1E, 1F)."
+      }
+    },
+    {
+      "id": "30914433-tcga-cytolytic-hrdhigh-vs-wt",
+      "cohort": "p686-kraya-tcga-all",
+      "kind": "continuous-summary",
+      "endpoint": "Cytolytic index in BRCA1/2 HRD-high versus HR wild-type breast cancers",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancers comparing BRCA1/2 HRD-high versus HR wild-type tumours",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Cytolytic index",
+      "groups": [
+        {
+          "group": "BRCA1/2 HRD-high",
+          "summary": {
+            "statistic": "observed",
+            "value": 132.7
+          }
+        },
+        {
+          "group": "HR wild type",
+          "summary": {
+            "statistic": "observed",
+            "value": 118.5
+          }
+        }
+      ],
+      "referenceGroup": "HR wild type",
+      "hypothesisTest": {
+        "pValue": 0.56,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "Importantly, HRD high BRCA1/2 cancers more closely resembled HR wild type cancers (Cytolytic index: BRCA1/2 HRD high – 132.7, HR wild type – 118.5, p=0.56; Immune ESTIMATE score: BRCA1/2 HRD high – −2.7, HR wild type – 191.1, p=0.12)."
+      }
+    },
+    {
+      "id": "30914433-tcga-estimate-hrdhigh-vs-wt",
+      "cohort": "p686-kraya-tcga-all",
+      "kind": "continuous-summary",
+      "endpoint": "Immune ESTIMATE score in BRCA1/2 HRD-high versus HR wild-type breast cancers",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancers comparing BRCA1/2 HRD-high versus HR wild-type tumours",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Immune ESTIMATE score",
+      "groups": [
+        {
+          "group": "BRCA1/2 HRD-high",
+          "summary": {
+            "statistic": "observed",
+            "value": -2.7
+          }
+        },
+        {
+          "group": "HR wild type",
+          "summary": {
+            "statistic": "observed",
+            "value": 191.1
+          }
+        }
+      ],
+      "referenceGroup": "HR wild type",
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "Importantly, HRD high BRCA1/2 cancers more closely resembled HR wild type cancers (Cytolytic index: BRCA1/2 HRD high – 132.7, HR wild type – 118.5, p=0.56; Immune ESTIMATE score: BRCA1/2 HRD high – −2.7, HR wild type – 191.1, p=0.12)."
+      }
+    },
+    {
+      "id": "30914433-tcga-ifn2-hrd",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "comparison-test",
+      "endpoint": "Type II interferon (IFN) metagene GSVA enrichment by HRD level",
+      "endpointType": "biomarker",
+      "population": "TCGA BRCA1/2 mutation-associated breast cancers",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HRD-high BRCA1/2 breast cancers",
+        "HRD-low BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "HRD-low BRCA1/2 breast cancers",
+      "direction": "lower enrichment in HRD-high BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "We also interrogated immune metagenes (13) by gene set variation analysis (GSVA) and found lower enrichment of the type II interferon (IFN) metagene (p=0.002, Fig. 1G) amongst HRD high BRCA1/2 mutation-associated breast cancers, suggesting lower immune effector activity in this tumor subset."
+      }
+    },
+    {
+      "id": "30914433-tcga-os-hrd-cox",
+      "cohort": "p686-kraya-tcga-all",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival (adjusted Cox proportional hazards death risk by HRD level)",
+      "endpointType": "clinical",
+      "timeOrigin": "not-stated",
+      "population": "TCGA breast cancers analysed in Cox proportional hazards model adjusting for stage, mutational burden, node positivity, and oestrogen receptor expression status",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "HRD-low breast cancers",
+        "HRD-high breast cancers"
+      ],
+      "referenceGroup": "HRD-high breast cancers",
+      "direction": "lower death hazard ratio in HRD-low breast cancers",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "stage",
+          "mutational burden",
+          "node positivity",
+          "estrogen receptor expression status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Cox proportional hazards model"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, HRD and immunogenicity in TCGA breast cancers",
+        "text": "HRD low breast cancers were also associated with a significantly lower death hazard ratio from cox proportional hazards analysis (p=0.03, Supplementary Fig. S2E)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Cumulative hazard was compared using a Cox proportional hazards model to determine the effects of HRD level in breast patients, adjusting for stage, mutational burden, node positivity, and estrogen receptor expression status."
+      }
+    },
+    {
+      "id": "30914433-tcga-brca2-loh-cytolytic",
+      "cohort": "p686-kraya-tcga-brca2-germline",
+      "kind": "comparison-test",
+      "endpoint": "Cytolytic index by allele-specific LOH status in germline BRCA2 breast cancers",
+      "endpointType": "biomarker",
+      "population": "TCGA germline BRCA2-mutated breast cancers with (n = 10) and without (n = 7) allele-specific LOH",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Germline BRCA2 with allele-specific LOH",
+        "Germline BRCA2 without allele-specific LOH"
+      ],
+      "referenceGroup": "Germline BRCA2 without allele-specific LOH",
+      "groupSizes": [
+        {
+          "group": "Germline BRCA2 with allele-specific LOH",
+          "n": 10
+        },
+        {
+          "group": "Germline BRCA2 without allele-specific LOH",
+          "n": 7
+        }
+      ],
+      "direction": "lower in germline BRCA2 breast cancers with allele-specific LOH",
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "In the TCGA data set, we examined breast cancers associated with germline mutations in BRCA2 only, including those with (n=10, 59%) and without (n=7, 41%) allele-specific LOH. We found that allele-specific LOH associated with germline mutations in BRCA2 was associated with lower Type II IFN signaling, cytolytic index, and immune ESTIMATE scores (Fig. 2A; p=0.01, p=0.011, p=0.039, respectively)."
+      }
+    },
+    {
+      "id": "30914433-tcga-somatic-clonality-cytolytic",
+      "cohort": "p686-kraya-tcga-brca-somatic",
+      "kind": "comparison-test",
+      "endpoint": "Cytolytic index by somatic BRCA1/2 mutation clonality",
+      "endpointType": "biomarker",
+      "population": "TCGA somatic BRCA1/2-altered breast cancers: clonal (n = 33) versus subclonal (n = 14)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Clonal somatic BRCA1/2 breast cancers",
+        "Subclonal somatic BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "Subclonal somatic BRCA1/2 breast cancers",
+      "groupSizes": [
+        {
+          "group": "Clonal somatic BRCA1/2 breast cancers",
+          "n": 33
+        },
+        {
+          "group": "Subclonal somatic BRCA1/2 breast cancers",
+          "n": 14
+        }
+      ],
+      "direction": "lower in clonal somatic BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.0033,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "We found that cancers with clonal BRCA1/2 mutations had higher mutational burden (p=0.05) and HRD scores (p=2.37E-07; Fig. 2B), but lower cytolytic index (p=0.0033) and immune ESTIMATE scores (p=4.98E-05) than cancers with subclonal BRCA1/2 mutations (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "We categorized all breast cancers with somatic mutations in BRCA1/2 at a purity-adjusted allele frequency of less than 0.50 as subclonal (n=14) to compare to cancers with either clonal mutations (corrected tumor allele frequency [CTAF] >0.50), promoter hypermethylation of BRCA1, and/or low expression (RNAseq z-score <−1.5 of BRCA1 or BRCA2 [referred to collectively as ‘clonal’ BRCA1/2 somatic mutation-associated cancers] (n=33); Supplementary Table S1)."
+      }
+    },
+    {
+      "id": "30914433-tcga-somatic-brca1-cytolytic",
+      "cohort": "p686-kraya-tcga-brca-somatic",
+      "kind": "continuous-summary",
+      "endpoint": "Cytolytic index by somatic BRCA1 clonality",
+      "endpointType": "biomarker",
+      "population": "TCGA somatic BRCA1-altered breast cancers: subclonal (n = 4) versus clonal (n = 4)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Cytolytic index",
+      "groups": [
+        {
+          "group": "Subclonal somatic BRCA1",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 285.18
+          }
+        },
+        {
+          "group": "Clonal somatic BRCA1",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 109.65
+          }
+        }
+      ],
+      "referenceGroup": "Clonal somatic BRCA1",
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "When evaluating BRCA1 cancers alone, we found that subclonal BRCA1 alterations were associated with borderline significantly higher cytolytic index (subclonal – n=4, mean cyt ind = 285.18; clonal – n=4, mean cyt ind = 109.65; p=0.054) and significantly higher immune ESTIMATE scores (subclonal –mean score = 1410.28; clonal –mean score = 71.81; p=0.022)."
+      }
+    },
+    {
+      "id": "30914433-tcga-somatic-brca1-estimate",
+      "cohort": "p686-kraya-tcga-brca-somatic",
+      "kind": "continuous-summary",
+      "endpoint": "Immune ESTIMATE score by somatic BRCA1 clonality",
+      "endpointType": "biomarker",
+      "population": "TCGA somatic BRCA1-altered breast cancers: subclonal (n = 4) versus clonal (n = 4)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Immune ESTIMATE score",
+      "groups": [
+        {
+          "group": "Subclonal somatic BRCA1",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 1410.28
+          }
+        },
+        {
+          "group": "Clonal somatic BRCA1",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 71.81
+          }
+        }
+      ],
+      "referenceGroup": "Clonal somatic BRCA1",
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "When evaluating BRCA1 cancers alone, we found that subclonal BRCA1 alterations were associated with borderline significantly higher cytolytic index (subclonal – n=4, mean cyt ind = 285.18; clonal – n=4, mean cyt ind = 109.65; p=0.054) and significantly higher immune ESTIMATE scores (subclonal –mean score = 1410.28; clonal –mean score = 71.81; p=0.022)."
+      }
+    },
+    {
+      "id": "30914433-tcga-somatic-brca2-cytolytic",
+      "cohort": "p686-kraya-tcga-brca-somatic",
+      "kind": "continuous-summary",
+      "endpoint": "Cytolytic index by somatic BRCA2 clonality",
+      "endpointType": "biomarker",
+      "population": "TCGA somatic BRCA2-altered breast cancers: subclonal (n = 10) versus clonal (n = 12)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Cytolytic index",
+      "groups": [
+        {
+          "group": "Subclonal somatic BRCA2",
+          "n": 10,
+          "summary": {
+            "statistic": "mean",
+            "value": 329.6
+          }
+        },
+        {
+          "group": "Clonal somatic BRCA2",
+          "n": 12,
+          "summary": {
+            "statistic": "mean",
+            "value": 92.41
+          }
+        }
+      ],
+      "referenceGroup": "Clonal somatic BRCA2",
+      "hypothesisTest": {
+        "pValue": 0.067,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+        "text": "BRCA2 cancers with subclonal alterations exhibited borderline significantly higher cytolytic index (subclonal – n=10, mean cyt ind = 329.60; clonal – n=12, mean cyt ind = 92.41; p=0.067), and immune ESTIMATE scores (subclonal –mean score = 484.42; clonal –mean score = −227.48; p=0.079)."
+      }
+    },
+    {
+      "id": "30914433-penn-cd8-hrd",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Total CD8+ T-cell infiltrate by HRD level (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1 (n = 23) or BRCA2 (n = 12) mutation-associated breast cancers (total n = 35)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "compartment": "total-tumour",
+      "groups": [
+        "HRD-high germline BRCA1/2 breast cancers",
+        "HRD-low germline BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "HRD-low germline BRCA1/2 breast cancers",
+      "direction": "lower in HRD-high germline BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+        "text": "Intratumoral, stromal, and total CD8+ (p=0.0018, p=0.041, and p=0.037, respectively) T-cells were lower in BRCA1/2 breast cancers with elevated levels of HRD (Fig. 3A and 3B), consistent with our results from our analysis of TCGA dataset, whereas no differences were observed in other immune markers (Supplementary Fig. S3D)."
+      }
+    },
+    {
+      "id": "30914433-penn-cd8-loh",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Total CD8+ T-cell infiltrate by allele-specific LOH status (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35: 23 LOH-positive, 12 LOH-negative)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "compartment": "total-tumour",
+      "groups": [
+        "BRCA1/2 allele-specific LOH-positive",
+        "BRCA1/2 allele-specific LOH-negative"
+      ],
+      "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+      "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.015,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+        "text": "However, we found those that were BRCA1/2 LOH positive (LOHpos) had a lower number of CD8+ T cells (intratumoral p=0.13, stromal p=0.035, and total p=0.015), CD20+ B cells (intratumoral p=0.043, stromal p=0.223, and total p=0.189), and CD45+ T cells (intratumoral p=0.002, stromal p=0.041, and total p=0.037) (Figs. 3C, 3D)."
+      }
+    },
+    {
+      "id": "30914433-penn-cd45-loh",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Total CD45+ immune cell infiltrate by allele-specific LOH status (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "compartment": "total-tumour",
+      "groups": [
+        "BRCA1/2 allele-specific LOH-positive",
+        "BRCA1/2 allele-specific LOH-negative"
+      ],
+      "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+      "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+        "text": "However, we found those that were BRCA1/2 LOH positive (LOHpos) had a lower number of CD8+ T cells (intratumoral p=0.13, stromal p=0.035, and total p=0.015), CD20+ B cells (intratumoral p=0.043, stromal p=0.223, and total p=0.189), and CD45+ T cells (intratumoral p=0.002, stromal p=0.041, and total p=0.037) (Figs. 3C, 3D)."
+      }
+    },
+    {
+      "id": "30914433-penn-pdl1-loh",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Macrophage plus tumour PD-L1 expression by allele-specific LOH status (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1",
+      "groups": [
+        "BRCA1/2 allele-specific LOH-positive",
+        "BRCA1/2 allele-specific LOH-negative"
+      ],
+      "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+      "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+        "text": "We found lower levels of macrophage membrane (p=0.048) and macrophage + tumor PDL1 (p=0.012) in cancers with allele-specific LOH relative to cancers without allele-specific LOH (Figs. 3E, 3F), indicating lower tumor inflammation (25)."
+      }
+    },
+    {
+      "id": "30914433-tcga-tnbc-hrdlow-vs-recpos-hrdhigh",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "comparison-test",
+      "endpoint": "Cytolytic index and immune ESTIMATE score: TNBC HRD-low versus hormone receptor-positive HRD-high",
+      "endpointType": "biomarker",
+      "population": "TCGA BRCA1/2 breast cancers stratified by hormone receptor and HRD status: TNBC HRD-low (n = 10) versus Rec+ HRD-high (n = 22)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "TNBC HRD-low BRCA1/2 breast cancers",
+        "Rec+ HRD-high BRCA1/2 breast cancers"
+      ],
+      "referenceGroup": "Rec+ HRD-high BRCA1/2 breast cancers",
+      "groupSizes": [
+        {
+          "group": "TNBC HRD-low BRCA1/2 breast cancers",
+          "n": 10
+        },
+        {
+          "group": "Rec+ HRD-high BRCA1/2 breast cancers",
+          "n": 22
+        }
+      ],
+      "direction": "higher in TNBC HRD-low BRCA1/2 breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.0013,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+        "text": "Comparing cytolytic index and immune ESTIMATE in TCGA, we found the greatest difference between TNBC HRD-low (n=10) and Rec+ HRD-high BRCA1/2 breast cancers (n=22, p=0.0013, Figs. 4D, 4E)."
+      }
+    },
+    {
+      "id": "30914433-tcga-hr-loh-cytolytic",
+      "cohort": "p686-kraya-tcga-brca",
+      "kind": "continuous-summary",
+      "endpoint": "Cytolytic index by hormone receptor and allele-specific LOH status",
+      "endpointType": "biomarker",
+      "population": "TCGA germline BRCA1/2 breast cancers stratified by hormone receptor and allele-specific LOH status",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Cytolytic index",
+      "groups": [
+        {
+          "group": "TNBC, LOH-negative",
+          "n": 2,
+          "summary": {
+            "statistic": "mean",
+            "value": 303.1
+          }
+        },
+        {
+          "group": "TNBC, LOH-positive",
+          "summary": {
+            "statistic": "mean",
+            "value": 156.4
+          }
+        },
+        {
+          "group": "Rec+, LOH-negative",
+          "summary": {
+            "statistic": "mean",
+            "value": 143.6
+          }
+        },
+        {
+          "group": "Rec+, LOH-positive",
+          "n": 8,
+          "summary": {
+            "statistic": "mean",
+            "value": 97.7
+          }
+        }
+      ],
+      "referenceGroup": "Rec+, LOH-positive",
+      "hypothesisTest": {
+        "pValue": 0.052,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+        "text": "Similarly, when partitioning by BRCA1/2 allele-specific LOH status and hormone receptor expression, we found that TNBC, LOH-negative cancers had the highest cytolytic index (n=2, mean cytolytic index = 303.1) at a borderline significantly higher level than Rec+, LOH-positive cancers (n=8, mean cytolytic index = 97.7, p=0.052), and Rec+, LOH-negative and TNBC, LOH-positive had middling levels of cytolytic index (mean cytolytic index = 143.6 and 156.4, respectively)."
+      }
+    },
+    {
+      "id": "30914433-penn-tnbc-lohneg-vs-recpos-lohpos-cd8",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Total CD8+ T-cell infiltrate: TNBC LOH-negative versus Rec+ LOH-positive (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1/2 breast cancers: TNBC LOH-negative (n = 4) versus Rec+ LOH-positive (n = 8)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "compartment": "total-tumour",
+      "groups": [
+        "TNBC, LOH-negative",
+        "Rec+, LOH-positive"
+      ],
+      "referenceGroup": "Rec+, LOH-positive",
+      "groupSizes": [
+        {
+          "group": "TNBC, LOH-negative",
+          "n": 4
+        },
+        {
+          "group": "Rec+, LOH-positive",
+          "n": 8
+        }
+      ],
+      "direction": "higher in TNBC, LOH-negative breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.0011,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+        "text": "TNBC, LOH-negative (n=4) cancers had the highest CD8 infiltrate when compared to TNBC, LOH-positive (n=14; intratumoral p=9.22e-5, stromal p=0.0063, total p=0.0023) and Rec+, LOH-positive (n=8; intratumoral p=0.00051, stromal p=0.0016, total p=0.0011) cancers, but non-significantly higher than Rec+, LOH-negative (n=8; intratumoral p=0.13, stromal p=0.088, total p=0.13) cancers (Supplementary Fig. S4D)."
+      }
+    },
+    {
+      "id": "30914433-penn-tnbc-lohneg-vs-recpos-lohpos-prf1",
+      "cohort": "p686-kraya-penn",
+      "kind": "comparison-test",
+      "endpoint": "Perforin 1 (PRF1)-positive cells: TNBC LOH-negative versus Rec+ LOH-positive (IHC)",
+      "endpointType": "biomarker",
+      "population": "Penn Medicine germline BRCA1/2 breast cancers stratified by hormone receptor and LOH status",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "Perforin 1 (PRF1)",
+      "groups": [
+        "TNBC, LOH-negative",
+        "Rec+, LOH-positive"
+      ],
+      "referenceGroup": "Rec+, LOH-positive",
+      "direction": "higher in TNBC, LOH-negative breast cancers",
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+        "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+        "text": "Further, the number of PRF1-positive cells in the tumor microenvironment was highest in TNBC, LOH-negative cancers relative to TNBC, LOH-positive (p=0.024), Rec+, LOH-positive (p=0.014), and Rec+, LOH-negative (p=0.021) cancers (Supplementary Fig. S4G)."
+      }
+    }
+  ],
+  "31022191": [
+    {
+      "id": "31022191-wsi-sig3",
+      "cohort": "p686-wen-wsi-genomic",
+      "kind": "continuous-summary",
+      "endpoint": "Mutational signature 3 proportion by BRCA1/2 deficiency status (WSI)",
+      "endpointType": "biomarker",
+      "population": "Wellcome Sanger Institute (WSI) breast cancer genomic cohort (n = 560: 483 BRCA-proficient, 47 BRCA1-deficient, 30 BRCA2-deficient)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Proportion of mutational signature 3",
+      "groups": [
+        {
+          "group": "BRCA1-deficient",
+          "n": 47,
+          "summary": {
+            "statistic": "median",
+            "value": 0.6
+          },
+          "hypothesisTest": {
+            "pValue": 2.2e-28,
+            "relation": "equal",
+            "sidedness": "two-sided",
+            "test": "Wilcoxon rank sum test"
+          }
+        },
+        {
+          "group": "BRCA2-deficient",
+          "n": 30,
+          "summary": {
+            "statistic": "median",
+            "value": 0.41
+          },
+          "hypothesisTest": {
+            "pValue": 1.9e-16,
+            "relation": "equal",
+            "sidedness": "two-sided",
+            "test": "Wilcoxon rank sum test"
+          }
+        },
+        {
+          "group": "BRCA-proficient",
+          "n": 483,
+          "summary": {
+            "statistic": "median",
+            "value": 0
+          }
+        }
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Homologous recombination repair deficient mutational signature and chromosomal instability in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "BRCA1- and BRCA2-deficient breast cancers from WSI had 0.60 and 0.41 median proportion of signature 3 compared to median of 0 in BRCA-proficient breast cancers (P = 2.2 x 10−28 and 1.9 x 10−16, respectively; Fig 1A)."
+      },
+      "context": {
+        "location": "Materials and methods, Genomic and transcriptomic datasets",
+        "text": "For the genomic analysis, 560 breast cancers (483 BRCA-proficient, 47 BRCA1-deficient, and 30 BRCA2-deficient) from WSI and 858 breast cancers (804 BRCA-proficient, 31 BRCA1-deficient, and 23 BRCA2-deficient) from TCGA with BRCA1 and BRCA2 status and mutation data were included in this study."
+      }
+    },
+    {
+      "id": "31022191-tcga-sig3",
+      "cohort": "p686-wen-tcga-genomic",
+      "kind": "continuous-summary",
+      "endpoint": "Mutational signature 3 proportion by BRCA1/2 deficiency status (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer genomic cohort (n = 858: 804 BRCA-proficient, 31 BRCA1-deficient, 23 BRCA2-deficient)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Proportion of mutational signature 3",
+      "groups": [
+        {
+          "group": "BRCA1-deficient",
+          "n": 31,
+          "summary": {
+            "statistic": "median",
+            "value": 0.31
+          },
+          "hypothesisTest": {
+            "pValue": 3.5e-20,
+            "relation": "equal",
+            "sidedness": "two-sided",
+            "test": "Wilcoxon rank sum test"
+          }
+        },
+        {
+          "group": "BRCA2-deficient",
+          "n": 23,
+          "summary": {
+            "statistic": "median",
+            "value": 0.33
+          },
+          "hypothesisTest": {
+            "pValue": 3.4e-18,
+            "relation": "equal",
+            "sidedness": "two-sided",
+            "test": "Wilcoxon rank sum test"
+          }
+        },
+        {
+          "group": "BRCA-proficient",
+          "n": 804,
+          "summary": {
+            "statistic": "median",
+            "value": 0
+          }
+        }
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Homologous recombination repair deficient mutational signature and chromosomal instability in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Similarly, BRCA1- and BRCA2-deficient breast cancers from TCGA had 0.31 and 0.33 median proportion of signature 3 compared to median of 0 in BRCA-proficient breast cancers (P = 3.5 x 10−20 and 3.4 x 10−18, respectively; Fig 1B)."
+      },
+      "context": {
+        "location": "Materials and methods, Genomic and transcriptomic datasets",
+        "text": "For the genomic analysis, 560 breast cancers (483 BRCA-proficient, 47 BRCA1-deficient, and 30 BRCA2-deficient) from WSI and 858 breast cancers (804 BRCA-proficient, 31 BRCA1-deficient, and 23 BRCA2-deficient) from TCGA with BRCA1 and BRCA2 status and mutation data were included in this study."
+      }
+    },
+    {
+      "id": "31022191-wsi-tmb-brca1",
+      "cohort": "p686-wen-wsi-genomic",
+      "kind": "relative-change",
+      "endpoint": "Overall mutation burden: BRCA1-deficient versus BRCA-proficient (WSI)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer genomic cohort (n = 560)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of reported mutations",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.4,
+      "group": "BRCA1-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 1.1e-12,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "BRCA1- and BRCA2-deficient breast cancers had significantly higher number of reported mutations with the median number of mutations in WSI BRCA1- and BRCA2-deficient breast cancers being 2.4 and 2.6 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 1.1 x 10−12 and 6.4 x 10−8, respectively; Fig 1C)."
+      }
+    },
+    {
+      "id": "31022191-wsi-tmb-brca2",
+      "cohort": "p686-wen-wsi-genomic",
+      "kind": "relative-change",
+      "endpoint": "Overall mutation burden: BRCA2-deficient versus BRCA-proficient (WSI)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer genomic cohort (n = 560)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of reported mutations",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.6,
+      "group": "BRCA2-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 6.4e-08,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "BRCA1- and BRCA2-deficient breast cancers had significantly higher number of reported mutations with the median number of mutations in WSI BRCA1- and BRCA2-deficient breast cancers being 2.4 and 2.6 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 1.1 x 10−12 and 6.4 x 10−8, respectively; Fig 1C)."
+      }
+    },
+    {
+      "id": "31022191-tcga-tmb-brca1",
+      "cohort": "p686-wen-tcga-genomic",
+      "kind": "relative-change",
+      "endpoint": "Overall mutation burden: BRCA1-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer genomic cohort (n = 858)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of reported mutations",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.2,
+      "group": "BRCA1-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 6.6e-09,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "Similarly, the median number of mutations in TCGA BRCA1- and BRCA2-deficient breast cancers being 2.2 and 2.0 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 6.6 x 10−9 and 6.0 x 10−6, respectively; Fig 1D)."
+      }
+    },
+    {
+      "id": "31022191-tcga-tmb-brca2",
+      "cohort": "p686-wen-tcga-genomic",
+      "kind": "relative-change",
+      "endpoint": "Overall mutation burden: BRCA2-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer genomic cohort (n = 858)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of reported mutations",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.0,
+      "group": "BRCA2-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 6e-06,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "Similarly, the median number of mutations in TCGA BRCA1- and BRCA2-deficient breast cancers being 2.2 and 2.0 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 6.6 x 10−9 and 6.0 x 10−6, respectively; Fig 1D)."
+      }
+    },
+    {
+      "id": "31022191-tcga-neoantigen-rooney-brca1",
+      "cohort": "p686-wen-tcga-genomic",
+      "kind": "relative-change",
+      "endpoint": "Predicted neoantigen load (Rooney et al.): BRCA1-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer genomic cohort (n = 858)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of predicted neoantigens",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.3,
+      "group": "BRCA1-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 5.4e-07,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "Furthermore, using neoantigen data reported by Rooney et al. [33], the median number of predicted neoantigens in TCGA BRCA1- and BRCA2-deficient breast cancers were observed to be 2.3 and 2.5 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 5.4 x 10−7 and 3.3 x 10−6, respectively; S4 Fig)."
+      }
+    },
+    {
+      "id": "31022191-tcga-neoantigen-rooney-brca2",
+      "cohort": "p686-wen-tcga-genomic",
+      "kind": "relative-change",
+      "endpoint": "Predicted neoantigen load (Rooney et al.): BRCA2-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer genomic cohort (n = 858)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "measure": "Median number of predicted neoantigens",
+      "scale": "fold-change",
+      "direction": "increase",
+      "value": 2.5,
+      "group": "BRCA2-deficient",
+      "comparator": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 3.3e-06,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Overall mutation burden and neoantigen load in BRCA1- and BRCA2-deficienct breast cancers",
+        "text": "Furthermore, using neoantigen data reported by Rooney et al. [33], the median number of predicted neoantigens in TCGA BRCA1- and BRCA2-deficient breast cancers were observed to be 2.3 and 2.5 fold higher, respectively, compared to BRCA-proficient breast cancers (P = 5.4 x 10−7 and 3.3 x 10−6, respectively; S4 Fig)."
+      }
+    },
+    {
+      "id": "31022191-wsi-pdl1-brca1",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "PD-L1 (CD274) expression: BRCA1-deficient versus BRCA-proficient (WSI)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266: 224 BRCA-proficient, 27 BRCA1-deficient, 15 BRCA2-deficient)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (CD274)",
+      "instrument": "RNA-seq log2(FPKM + 1) expression",
+      "measureUnit": "log2 fold change",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 1.2,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 5.6e-06,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Interestingly, BRCA1-, but not BRCA2-, deficient breast cancer was associated with higher PD-L1 (CD274) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1 = 5.6 x 10−6 and 0.014, respectively. PBRCA2: 0.97 and 0.67, respectively; Fig 2A–2D). Fold changes in log2 of PD-L1 expression for BRCA1-deficient breast cancers compared BRCA-proficient breast cancers from WSI and TCGA were 1.2 and 0.68, respectively."
+      }
+    },
+    {
+      "id": "31022191-tcga-pdl1-brca1",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "PD-L1 (CD274) expression: BRCA1-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927: 872 BRCA-proficient, 31 BRCA1-deficient, 24 BRCA2-deficient)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (CD274)",
+      "instrument": "RNA-seq log2(FPKM + 1) expression",
+      "measureUnit": "log2 fold change",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 0.68,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Interestingly, BRCA1-, but not BRCA2-, deficient breast cancer was associated with higher PD-L1 (CD274) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1 = 5.6 x 10−6 and 0.014, respectively. PBRCA2: 0.97 and 0.67, respectively; Fig 2A–2D). Fold changes in log2 of PD-L1 expression for BRCA1-deficient breast cancers compared BRCA-proficient breast cancers from WSI and TCGA were 1.2 and 0.68, respectively."
+      }
+    },
+    {
+      "id": "31022191-wsi-pdl1-brca2",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "comparison-test",
+      "endpoint": "PD-L1 (CD274) expression: BRCA2-deficient versus BRCA-proficient (WSI)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (CD274)",
+      "groups": [
+        "BRCA2-deficient",
+        "BRCA-proficient"
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 0.97,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Interestingly, BRCA1-, but not BRCA2-, deficient breast cancer was associated with higher PD-L1 (CD274) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1 = 5.6 x 10−6 and 0.014, respectively. PBRCA2: 0.97 and 0.67, respectively; Fig 2A–2D)."
+      }
+    },
+    {
+      "id": "31022191-tcga-pdl1-brca2",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "comparison-test",
+      "endpoint": "PD-L1 (CD274) expression: BRCA2-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (CD274)",
+      "groups": [
+        "BRCA2-deficient",
+        "BRCA-proficient"
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 0.67,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Interestingly, BRCA1-, but not BRCA2-, deficient breast cancer was associated with higher PD-L1 (CD274) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1 = 5.6 x 10−6 and 0.014, respectively. PBRCA2: 0.97 and 0.67, respectively; Fig 2A–2D)."
+      }
+    },
+    {
+      "id": "31022191-wsi-pd1-brca1",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "PD-1 (PDCD1) expression: BRCA1-deficient versus BRCA-proficient (WSI)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-1 (PDCD1)",
+      "instrument": "RNA-seq log2(FPKM + 1) expression",
+      "measureUnit": "log2 fold change",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 2.2,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Similarly, BRCA1-, but not BRCA2-, breast cancers was also associated with higher PD-1 (PDCD1) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1: 0.013 and 7.2 x 10−3, respectively. PBRCA2: 0.54 and 0.96, respectively; Fig 2E–2H). Fold changes in log2 of PD-1 expression for BRCA1-deficient breast cancers compared BRCA-proficient breast cancers from WSI and TCGA were 2.2 and 1.4, respectively."
+      }
+    },
+    {
+      "id": "31022191-tcga-pd1-brca1",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "PD-1 (PDCD1) expression: BRCA1-deficient versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-1 (PDCD1)",
+      "instrument": "RNA-seq log2(FPKM + 1) expression",
+      "measureUnit": "log2 fold change",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 1.4,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.0072,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Expression of PD-L1 and PD-1 in BRCA1- and BRCA2-deficient breast cancers",
+        "text": "Similarly, BRCA1-, but not BRCA2-, breast cancers was also associated with higher PD-1 (PDCD1) expression compared to BRCA-proficient breast cancers in both WSI and TCGA cohorts (PBRCA1: 0.013 and 7.2 x 10−3, respectively. PBRCA2: 0.54 and 0.96, respectively; Fig 2E–2H). Fold changes in log2 of PD-1 expression for BRCA1-deficient breast cancers compared BRCA-proficient breast cancers from WSI and TCGA were 2.2 and 1.4, respectively."
+      }
+    },
+    {
+      "id": "31022191-t1-wsi-brca1",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: BRCA1-deficient versus BRCA-proficient (WSI, univariate)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 0.91,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 1.9e-07,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "BRCA1-deficient a | 0.91 (0.17) | 1.9 x 10^−7 | 0.72 (0.27) | 8.0 x 10^−3"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "a BRCA-proficient breast cancers as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-tcga-brca1",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: BRCA1-deficient versus BRCA-proficient (TCGA, univariate)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "BRCA1-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 0.72,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "BRCA1-deficient a | 0.91 (0.17) | 1.9 x 10^−7 | 0.72 (0.27) | 8.0 x 10^−3"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "a BRCA-proficient breast cancers as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-wsi-brca2",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: BRCA2-deficient versus BRCA-proficient (WSI, univariate)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "BRCA2-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 0.4,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.072,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "BRCA2-deficient a | 0.40 (0.22) | 0.072 | 0.02 (0.30) | 0.95"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "a BRCA-proficient breast cancers as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-tcga-brca2",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: BRCA2-deficient versus BRCA-proficient (TCGA, univariate)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "BRCA2-deficient",
+      "referenceGroup": "BRCA-proficient",
+      "difference": 0.02,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "BRCA2-deficient a | 0.40 (0.22) | 0.072 | 0.02 (0.30) | 0.95"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "a BRCA-proficient breast cancers as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-wsi-tnbc",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: TNBC versus non-TNBC (WSI, univariate)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "TNBC",
+      "referenceGroup": "Non-TNBC",
+      "difference": 0.81,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 4.5e-12,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "TNBC e | 0.81 (0.11) | 4.5 x 10^−12 | 0.83 (0.16) | 7.4 x 10^−7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "e Non-TNBC as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-tcga-tnbc",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: TNBC versus non-TNBC (TCGA, univariate)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "TNBC",
+      "referenceGroup": "Non-TNBC",
+      "difference": 0.83,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 7.4e-07,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "TNBC e | 0.81 (0.11) | 4.5 x 10^−12 | 0.83 (0.16) | 7.4 x 10^−7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "e Non-TNBC as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-wsi-basal",
+      "cohort": "p686-wen-wsi-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: Basal-like versus Luminal A (WSI, univariate)",
+      "endpointType": "biomarker",
+      "population": "WSI breast cancer transcriptomic cohort (n = 266)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "Basal-like",
+      "referenceGroup": "Luminal A",
+      "difference": 1.06,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 1.6e-15,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "Basal-like | 1.06 (0.12) | 1.6 x 10^−15 | 0.87 (0.14) | 4.1 x 10^−10"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "f Luminal A as reference"
+      }
+    },
+    {
+      "id": "31022191-t1-tcga-basal",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "score-difference",
+      "endpoint": "T cell-inflamed signature score: Basal-like versus Luminal A (TCGA, univariate)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancer transcriptomic cohort (n = 927)",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "instrument": "18-gene T cell-inflamed signature score",
+      "measureUnit": "univariate linear regression β",
+      "group": "Basal-like",
+      "referenceGroup": "Luminal A",
+      "difference": 0.87,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 4.1e-10,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "univariate linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Table 1",
+        "text": "Basal-like | 1.06 (0.12) | 1.6 x 10^−15 | 0.87 (0.14) | 4.1 x 10^−10"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "β (S.E.) | P value | β (S.E.) | P value"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "f Luminal A as reference"
+      }
+    },
+    {
+      "id": "31022191-tcga-pten-prevalence",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "reported-percentage",
+      "endpoint": "PTEN mutation (copy number loss or point mutation) prevalence by BRCA1/2 status",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancers stratified by BRCA1/2 deficiency status",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "assessment": "PTEN copy number loss or point mutation in TCGA breast cancers",
+      "groups": [
+        {
+          "group": "BRCA-proficient",
+          "percent": 7.9
+        },
+        {
+          "group": "BRCA1-deficient",
+          "percent": 29
+        },
+        {
+          "group": "BRCA2-deficient",
+          "percent": 5.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0028,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test (BRCA1-deficient vs BRCA-proficient)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Immunophenotype of BRCA1- and BRCA2-deficient breast cancers is related to PTEN mutation",
+        "text": "The proportion of PTEN mutant samples in BRCA-proficient, and in BRCA1- and BRCA2-deficient breast cancers was 7.9%, 29%, and 5.9%, respectively (Fig 4B). PTEN mutant samples were significantly enriched in BRCA1-, but not BRCA2-, deficient breast cancers compared to BRCA-proficient breast cancers (P = 2.8 x 10−3 and >0.99, respectively)."
+      }
+    },
+    {
+      "id": "31022191-tcga-brca1-pten-tis",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "comparison-test",
+      "endpoint": "T cell-inflamed signature score: BRCA1-deficient with PTEN mutation versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancers stratified by BRCA1 deficiency and PTEN mutation status",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "BRCA1-deficient with PTEN mutation",
+        "BRCA-proficient"
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "direction": "higher in BRCA1-deficient breast cancers with PTEN mutation",
+      "hypothesisTest": {
+        "pValue": 0.0093,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Immunophenotype of BRCA1- and BRCA2-deficient breast cancers is related to PTEN mutation",
+        "text": "Notably, BRCA1-deficient breast cancers with PTEN mutation, but not BRCA1-deficient breast cancers without PTEN mutation, had significantly higher T cell-inflamed signature scores compared to BRCA-proficient breast cancers (P = 9.3 x 10−3 and 0.07, respectively; Fig 4G)."
+      }
+    },
+    {
+      "id": "31022191-tcga-brca1-ptenwt-tis",
+      "cohort": "p686-wen-tcga-tx",
+      "kind": "comparison-test",
+      "endpoint": "T cell-inflamed signature score: BRCA1-deficient without PTEN mutation versus BRCA-proficient (TCGA)",
+      "endpointType": "biomarker",
+      "population": "TCGA breast cancers stratified by BRCA1 deficiency and PTEN mutation status",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "BRCA1-deficient without PTEN mutation",
+        "BRCA-proficient"
+      ],
+      "referenceGroup": "BRCA-proficient",
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483182/",
+        "location": "Results, Immunophenotype of BRCA1- and BRCA2-deficient breast cancers is related to PTEN mutation",
+        "text": "Notably, BRCA1-deficient breast cancers with PTEN mutation, but not BRCA1-deficient breast cancers without PTEN mutation, had significantly higher T cell-inflamed signature scores compared to BRCA-proficient breast cancers (P = 9.3 x 10−3 and 0.07, respectively; Fig 4G)."
+      }
+    }
+  ]
+}

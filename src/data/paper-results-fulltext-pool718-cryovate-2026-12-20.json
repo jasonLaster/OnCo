@@ -1,0 +1,654 @@
+{
+  "39624249": [
+    {
+      "id": "39624249-orr",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Objective response rate",
+      "endpointDefinition": "Confirmed complete or partial response per RECIST version 1.1",
+      "endpointType": "surrogate",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Radiographic tumour imaging at baseline and every 8 weeks per RECIST version 1.1",
+      "nAnalysed": 8,
+      "nEvents": 2,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "numerator": 2,
+          "denominator": 8,
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "Two patients had confirmed PR, with an ORR of 25%, thus not meeting the primary end point of the study which was 35% (Table 2)."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-cr",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Complete response rate",
+      "endpointDefinition": "Complete response as best overall response per RECIST version 1.1",
+      "endpointType": "surrogate",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Best overall response per RECIST version 1.1",
+      "nAnalysed": 8,
+      "nEvents": 0,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "numerator": 0,
+          "denominator": 8,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Table 2",
+        "text": "Complete response | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best Overall Response | n (%)"
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-cb",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Clinical benefit rate",
+      "endpointDefinition": "Percentage of patients with complete response, partial response, or stable disease as best response per RECIST version 1.1",
+      "endpointType": "surrogate",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Best overall response per RECIST version 1.1",
+      "nAnalysed": 8,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "Two patients had stable disease as their best response, with a CB of 50%."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-pfs",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from the cryoactivation procedure until progressive disease or death from any cause",
+      "endpointType": "clinical",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 8,
+      "followUp": {
+        "statistic": "median",
+        "value": 30.9,
+        "unit": "months",
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "n": 8,
+          "median": 3.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "With a median follow-up of 30.9 months, the median PFS was 3.8 months and the median OS was 13.0 months (Supplementary Fig. 2A and B)."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-os",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from the cryoactivation procedure until death from any cause",
+      "endpointType": "clinical",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 8,
+      "nEvents": 5,
+      "followUp": {
+        "statistic": "median",
+        "value": 30.9,
+        "unit": "months",
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "n": 8,
+          "median": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "With a median follow-up of 30.9 months, the median PFS was 3.8 months and the median OS was 13.0 months (Supplementary Fig. 2A and B)."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics and Efficacy",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study. … Five deaths were reported on trial, all of which were attributable to cancer progression."
+      }
+    },
+    {
+      "id": "39624249-kras-os-hr",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from the cryoactivation procedure until death from any cause, univariable comparison by KRAS mutation status",
+      "endpointType": "clinical",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher, comparing KRAS-mutant versus KRAS wild-type tumours",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KRAS-mutant NSCLC",
+      "referenceGroup": "KRAS wild-type NSCLC",
+      "estimate": 0.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.1,
+        "upper": 1.4
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 8,
+      "nEvents": 5,
+      "followUp": {
+        "statistic": "median",
+        "value": 30.9,
+        "unit": "months",
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "In univariable analysis, the presence of a KRAS mutation was associated with a trend for improved OS (hazard ratio for mortality = 0.2, 95% confidence interval: 0.1–1.4, p = 0.15)."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics and Efficacy",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study. … With a median follow-up of 30.9 months, the median PFS was 3.8 months and the median OS was 13.0 months (Supplementary Fig. 2A and B). … Five deaths were reported on trial, all of which were attributable to cancer progression."
+      }
+    },
+    {
+      "id": "39624249-time-on-treatment",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Time on treatment",
+      "endpointType": "clinical",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher and no EGFR, ALK, ROS1, or BRAF alterations",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time on treatment",
+      "measureUnit": "months",
+      "nAnalysed": 8,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "n": 8,
+          "summary": {
+            "statistic": "median",
+            "value": 3,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 22
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Efficacy",
+        "text": "In the overall population, the median time on treatment was 3 months (range: 1 to 22 mo) (Fig. 1)."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-ae-g3plus",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher, safety population",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Monitored continuously throughout the treatment period per CTCAE version 4.0",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 8,
+      "nEvents": 0,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "numerator": 0,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Safety",
+        "text": "Treatment-related grade 1 or 2 AEs were reported in six patients (75%). No grade 3 or higher AEs were reported on this trial."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics and Safety",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study. … Any 4 (50) 4 (50) 0 (0) 0 (0) 0 (0)"
+      }
+    },
+    {
+      "id": "39624249-trae-g12",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Treatment-related grade 1 or 2 adverse events",
+      "endpointType": "safety",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher, safety population",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Monitored continuously throughout the treatment period per CTCAE version 4.0",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "nAnalysed": 8,
+      "nEvents": 6,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "numerator": 6,
+          "denominator": 8,
+          "percent": 75
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Safety",
+        "text": "Treatment-related grade 1 or 2 AEs were reported in six patients (75%). No grade 3 or higher AEs were reported on this trial."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-irae-interruption",
+      "cohort": "p718-cryovate-itt",
+      "endpoint": "Pembrolizumab interruption for immune-related adverse events",
+      "endpointType": "safety",
+      "population": "CRYOVATE phase 1 trial, previously untreated unresectable stage II or stage IV NSCLC with PD-L1 TPS of 50% or higher, safety population",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Monitored continuously throughout the treatment period per CTCAE version 4.0",
+      "nAnalysed": 8,
+      "nEvents": 0,
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "numerator": 0,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Safety",
+        "text": "None of the patients required pembrolizumab interruption or systemic corticosteroid treatment for irAEs."
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "CRYOVATE phase 1 trial, patients who completed the cryoactivation procedure",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE version 4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Cryoactivation procedure",
+          "denominator": 8
+        }
+      ],
+      "events": [
+        {
+          "term": "Any procedure-related adverse event",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation procedure",
+              "n": 4,
+              "percent": 50
+            }
+          ]
+        },
+        {
+          "term": "Neck edema",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation procedure",
+              "n": 1,
+              "percent": 13
+            }
+          ]
+        },
+        {
+          "term": "Lymph node pain",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation procedure",
+              "n": 1,
+              "percent": 13
+            }
+          ]
+        },
+        {
+          "term": "Pneumothorax",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation procedure",
+              "n": 1,
+              "percent": 13
+            }
+          ]
+        },
+        {
+          "term": "Pneumoperitoneum",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation procedure",
+              "n": 1,
+              "percent": 13
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Table 3",
+        "text": "Any 4 (50) 4 (50) 0 (0) 0 (0) 0 (0) Neck edema 1 (13) 1 (13) 0 (0) 0 (0) 0 (0) Lymph node pain 1 (13) 1 (13) 0 (0) 0 (0) 0 (0) Pneumothorax 1 (13) 1 (13) 0 (0) 0 (0) 0 (0) Pneumoperitoneum 1 (13) 1 (13) 0 (0) 0 (0) 0 (0)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse Events | Any Grade n (%) | Grade 1 n (%) | Grade 2 n (%) | Grade 3 n (%) | Grade 4 n (%)"
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "CRYOVATE phase 1 trial, patients who completed cryoactivation and received pembrolizumab",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE version 4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Cryoactivation plus pembrolizumab",
+          "denominator": 8
+        }
+      ],
+      "events": [
+        {
+          "term": "Any immune-related adverse event",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 3,
+              "percent": 38
+            }
+          ]
+        },
+        {
+          "term": "Thyroiditis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 2,
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "term": "Skin rash",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 1,
+              "percent": 13
+            }
+          ]
+        },
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Colitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Hepatitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Cryoactivation plus pembrolizumab",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Table 4",
+        "text": "Any 3 (38) 1 (13) 2 (25) 0 (0) 0 (0) Thyroiditis 2 (25) 1 (13) 1 (13) 0 (0) 0 (0) Skin rash 1 (13) 0 (0) 1 (13) 0 (0) 0 (0) Pneumonitis 0 (0) 0 (0) 0 (0) 0 (0) 0 (0) Colitis 0 (0) 0 (0) 0 (0) 0 (0) 0 (0) Hepatitis 0 (0) 0 (0) 0 (0) 0 (0) 0 (0)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Adverse Events | Any Grade n (%) | Grade 1 n (%) | Grade 2 n (%) | Grade 3 n (%) | Grade 4 n (%)"
+      },
+      "context": {
+        "location": "Results › Baseline Characteristics",
+        "text": "From June 2021 to January 2022, nine patients were screened and a total of eight patients were enrolled in the study."
+      }
+    },
+    {
+      "id": "39624249-cd8-cb-pre-post",
+      "cohort": "p718-cryovate-ihc",
+      "endpoint": "CD8-positive T-cell infiltration in paired pre- and post-treatment biopsies by clinical benefit",
+      "endpointType": "biomarker",
+      "population": "CRYOVATE phase 1 trial, patients with paired baseline and 4-week tumour biopsies evaluable for immunohistochemistry, dichotomised by clinical benefit versus no clinical benefit",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "observed-outcome",
+      "kind": "comparison-test",
+      "groups": [
+        "Clinical benefit (PR or SD)",
+        "No clinical benefit (PD)"
+      ],
+      "referenceGroup": "No clinical benefit (PD)",
+      "direction": "Numerical increase in CD8-positive T-cell infiltration in pre- versus post-treatment biopsy in clinical benefit compared with no clinical benefit",
+      "nAnalysed": 5,
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "test": "two-way repeated measures ANOVA",
+        "sidedness": "two-sided"
+      },
+      "biomarker": "CD8+ T-cell infiltration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Immune Cell Infiltration",
+        "text": "First, we observed a numerical increase in CD8+ T cell infiltration in pre- versus post-biopsy in CB compared with NCB (p = 0.09) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results › Immune Cell Infiltration",
+        "text": "A total of five patients (63%) had a 4-week research biopsy performed and were amenable to the differential analysis of immune cell infiltration in IHC (Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "39624249-cd8-cb-upregulation",
+      "cohort": "p718-cryovate-ihc",
+      "endpoint": "CD8-positive T-cell up-regulation in post-treatment biopsies by clinical benefit",
+      "endpointType": "biomarker",
+      "population": "CRYOVATE phase 1 trial, patients with paired baseline and 4-week tumour biopsies evaluable for immunohistochemistry, dichotomised by clinical benefit versus no clinical benefit",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "observed-outcome",
+      "kind": "comparison-test",
+      "groups": [
+        "Clinical benefit (PR or SD)",
+        "No clinical benefit (PD)"
+      ],
+      "referenceGroup": "No clinical benefit (PD)",
+      "direction": "Higher CD8-positive T-cell infiltration in clinical benefit compared with no clinical benefit",
+      "nAnalysed": 5,
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "test": "two-way repeated measures ANOVA",
+        "sidedness": "two-sided"
+      },
+      "biomarker": "CD8+ T-cell infiltration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11609556/",
+        "location": "Results › Immune Cell Infiltration",
+        "text": "Second, when assessing CD8+ T cell infiltration pre- and post-cryoactivation in CB versus NCB, we found a significant up-regulation in CD8+ T cells in CB (p = 0.02)."
+      },
+      "context": {
+        "location": "Results › Immune Cell Infiltration",
+        "text": "A total of five patients (63%) had a 4-week research biopsy performed and were amenable to the differential analysis of immune cell infiltration in IHC (Supplementary Table 1)."
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "an increase in CD8+ T cells in the post-treatment biopsies of CB versus NCB (p = 0.03)",
+        "note": "Abstract reports p = 0.03 for post-treatment CD8+ T-cell increase in CB versus NCB, whereas Results › Immune Cell Infiltration reports p = 0.02."
+      }
+    }
+  ]
+}

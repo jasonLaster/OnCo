@@ -1,0 +1,2723 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "855",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-bosch-ly12-myc-bcl2-haematologica-2018",
+      "kind": "paper",
+      "name": "A bioclinical prognostic model using MYC and BCL2 predicts outcome in relapsed/refractory diffuse large B-cell lymphoma",
+      "aka": [
+        "CCTG LY12 MYC/BCL2 bioclinical model"
+      ],
+      "tldr": "In a correlative study of relapsed or refractory diffuse large B-cell lymphoma from the CCTG LY12 trial, cell-of-origin did not predict survival, whereas a four-factor bioclinical score combining primary refractory disease, elevated serum LDH, and MYC and BCL2 expression stratified 3-year event-free survival (55% vs 16% by immunohistochemistry; 46% vs 5% by digital gene expression).",
+      "summary": "Bosch and colleagues evaluated tumour tissue from relapsed or refractory diffuse large B-cell lymphoma patients enrolled in the prospective CCTG LY12 salvage chemotherapy trial (NCT00078949; 91 cases analysed by immunohistochemistry, 97 by digital gene expression profiling, and 67 by FISH). Cell-of-origin by immunohistochemistry or Lymph2Cx did not associate with event-free or overall survival. Primary refractory disease, elevated serum LDH at relapse, and MYC and BCL2 expression by immunohistochemistry or digital gene expression were independently associated with survival and combined into a four-factor bioclinical risk score.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29097500/"
+        },
+        {
+          "label": "Haematologica 2018",
+          "url": "https://doi.org/10.3324/haematol.2017.179309"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT00078949",
+          "url": "https://clinicaltrials.gov/study/NCT00078949"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "dlbcl"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "gemcitabine",
+        "dexamethasone",
+        "cisplatin",
+        "rituximab",
+        "cytarabine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Haematologica",
+      "year": 2018,
+      "doi": "10.3324/haematol.2017.179309",
+      "pmid": "29097500",
+      "authors": "Bosch M, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC5792273",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "biomarker-substudy",
+      "findings": [
+        "A four-factor bioclinical score (primary refractory disease, elevated serum LDH, MYC expression, BCL2 expression) separated low-risk (0 to 1 factors) from high-risk (2 to 4 factors) patients for 3-year event-free survival (55% vs 16% by immunohistochemistry, log-rank P < 0.0001; 46% vs 5% by digital gene expression, log-rank P < 0.0001) and 3-year overall survival (76% vs 26% by immunohistochemistry, log-rank P < 0.0001; 66% vs 4% by digital gene expression, log-rank P < 0.0001).",
+        "Dual MYC and BCL2 protein expressers (n = 22) had worse 3-year event-free survival (0% vs 40%, log-rank P = 0.001) and 3-year overall survival (20% vs 54%, log-rank P = 0.004) than the remaining 69 patients; dual MYC/BCL2 mRNA expressers (n = 9) similarly had 0% vs 32% 3-year event-free survival (P = 0.007) and 0% vs 45% 3-year overall survival (P = 0.002).",
+        "Cell-of-origin was not associated with event-free or overall survival by Hans immunohistochemistry (P = 0.90 and P = 0.98) or by digital gene expression Lymph2Cx (P = 0.63 and P = 0.25)."
+      ],
+      "whatItMeans": "In relapsed or refractory diffuse large B-cell lymphoma treated with salvage chemotherapy and autologous stem cell transplantation, MYC and BCL2 expression combined with primary refractory status and elevated LDH identified patients with very poor outcomes on conventional salvage therapy. The model was derived within one trial subset and requires external validation.",
+      "caveats": [
+        "Correlative subset of 91 immunohistochemistry, 97 digital gene expression, and 67 FISH cases from 619 patients enrolled in CCTG LY12; external validation in an independent cohort is needed.",
+        "Tables 1 to 3 in the PMC XML are embedded as images without machine-readable cells, so extracted values come from the full-text Results prose.",
+        "Cut-offs for digital gene expression (1.5x median) were pre-specified arbitrarily before analysis, and only three patients had double-hit lymphoma by FISH."
+      ]
+    },
+    {
+      "id": "paper-ek-rasten-enoxaparin-sclc-annonc-2018",
+      "kind": "paper",
+      "name": "Randomized phase III trial of low-molecular-weight heparin enoxaparin in addition to standard treatment in small-cell lung cancer: the RASTEN trial",
+      "aka": [
+        "RASTEN trial"
+      ],
+      "tldr": "In the phase III RASTEN trial of 377 patients with newly diagnosed small-cell lung cancer, adding supraprophylactic enoxaparin (1 mg/kg daily) to standard chemotherapy did not improve overall survival (median 10.6 vs 11.3 months; HR 1.11, P = 0.36) or progression-free survival (HR 1.18, P = 0.14), although it reduced venous thromboembolism (2.7% vs 8.4%, P = 0.02) with more hemorrhagic events.",
+      "summary": "RASTEN (NCT00717938) was an international, open-label, phase III randomised trial in 390 enrolled (377 intention-to-treat: 186 enoxaparin, 191 control) patients with newly diagnosed limited- or extensive-stage small-cell lung cancer. Adding daily subcutaneous enoxaparin (1 mg/kg) during platinum-based chemotherapy did not improve overall survival or progression-free survival, while significantly lowering venous thromboembolism incidence and increasing hemorrhagic events.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29106448/"
+        },
+        {
+          "label": "Annals of Oncology 2018",
+          "url": "https://doi.org/10.1093/annonc/mdx716"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT00717938",
+          "url": "https://clinicaltrials.gov/study/NCT00717938"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "sclc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "enoxaparin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Annals of Oncology",
+      "year": 2018,
+      "doi": "10.1093/annonc/mdx716",
+      "pmid": "29106448",
+      "authors": "Ek L, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC5834130",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "primary-report",
+      "findings": [
+        "Median overall survival was 10.6 months with enoxaparin plus standard therapy versus 11.3 months with standard therapy alone (HR 1.11, 95% CI 0.89 to 1.38; P = 0.36; adjusted HR 1.14, 95% CI 0.91 to 1.45; P = 0.26); 1-year survival was 48% vs 47%.",
+        "Progression-free survival did not differ between arms (HR 1.18, 95% CI 0.95 to 1.46; P = 0.14).",
+        "Venous thromboembolism occurred in 5 of 186 patients (2.7%) in the enoxaparin arm versus 16 of 191 (8.4%) in the control arm (P = 0.02; 6-month cumulative incidence 2.5% vs 8.5%, HR 0.31, 95% CI 0.11 to 0.84).",
+        "Hemorrhagic events occurred in 27 patients in the enoxaparin arm (including 3 fatal pulmonary hemorrhages) versus 8 in the control arm (including 1 fatal hemorrhage)."
+      ],
+      "whatItMeans": "Routine addition of supraprophylactic enoxaparin to standard chemotherapy does not prolong survival in small-cell lung cancer and increases bleeding risk, despite lowering venous thromboembolism incidence.",
+      "caveats": [
+        "Open-label design without placebo injections; low-grade bleeding events may have been reported more vigilantly in the enoxaparin arm.",
+        "Thirteen of 390 enrolled patients were excluded before intention-to-treat analysis (nine for non-SCLC histology and four for other reasons), leaving 377 analysed patients.",
+        "Detailed per-grade hemorrhage and adverse-event tables were published in supplementary DOCX files."
+      ]
+    },
+    {
+      "id": "paper-mueller-ch1418-lti-neuroblastoma-mabs-2018",
+      "kind": "paper",
+      "name": "Tolerability, response and outcome of high-risk neuroblastoma patients treated with long-term infusion of anti-GD2 antibody ch14.18/CHO",
+      "aka": [
+        "ch14.18/CHO LTI compassionate use program"
+      ],
+      "tldr": "In a single-centre compassionate use program of 53 high-risk neuroblastoma patients treated with continuous 10-day long-term infusion of ch14.18/CHO plus subcutaneous IL-2 and isotretinoin, best objective response was 40.5% (15/37 evaluable), grade 3 to 4 neuropathic pain occurred in 37.7% with no grade 5 toxicity, and 4-year overall survival in relapsed patients was 41% versus 15% in matched historical controls (P = 0.002).",
+      "summary": "Mueller and colleagues reported tolerability, objective response, and survival in 53 patients with high-risk neuroblastoma (29 relapsed, 19 primary refractory, 5 front-line post-transplant) treated with up to 6 cycles of 10-day continuous long-term infusion of anti-GD2 antibody ch14.18/CHO (dinutuximab beta) combined with subcutaneous IL-2 and oral 13-cis retinoic acid. Treatment enabled outpatient delivery in 69.4% of evaluable patients during cycle 1 and over 90% in subsequent cycles, achieved a 40.5% best overall response rate in 37 evaluable patients with measurable disease, and was compared against 27 matched historical controls from the AIEOP database.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29120699/"
+        },
+        {
+          "label": "mAbs 2018",
+          "url": "https://doi.org/10.1080/19420862.2017.1402997"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "neuroblastoma-high-risk",
+        "neuroblastoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "dinutuximab",
+        "aldesleukin",
+        "isotretinoin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "mAbs",
+      "year": 2018,
+      "doi": "10.1080/19420862.2017.1402997",
+      "pmid": "29120699",
+      "authors": "Mueller I, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC5800385",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Among 37 evaluable patients with measurable disease at baseline, best overall response rate confirmed by external review was 40.5% (15/37: 5 complete responses [13.5%] and 10 partial responses [27.0%]); end-of-treatment response was 32.4% (11/34).",
+        "In the full cohort (n = 53), progression-free survival was 33.1% at 4.9 years (median 1.6 years) and overall survival was 47.7% at 5.2 years (median 3.5 years).",
+        "Among 29 relapsed patients versus 27 matched AIEOP historical controls, 1-, 2-, 3-, and 4-year overall survival rates were 90%, 69%, 54%, and 41% versus 48%, 30%, 26%, and 15% (P = 0.002).",
+        "Grade 3 to 4 treatment-related neuropathic pain occurred in 20/53 patients (37.7%), pruritus in 8/53 (15.1%), cough in 8/53 (15.1%), and capillary leak syndrome in 7/53 (13.2%); 12/53 patients had serious adverse events and no grade 5 toxicity occurred."
+      ],
+      "whatItMeans": "Long-term continuous infusion of ch14.18/CHO with IL-2 and isotretinoin showed manageable pain toxicity allowing largely outpatient administration and achieved objective responses in relapsed or refractory high-risk neuroblastoma. Survival comparisons rely on a small historical control group rather than randomisation.",
+      "caveats": [
+        "Single-centre compassionate use program without a concurrent randomised control arm; survival comparison used 27 matched historical controls from the AIEOP database with an auxiliary starting point.",
+        "Heterogeneous cohort combining relapsed (n = 29), primary refractory (n = 19), and front-line post-transplant (n = 5) patients.",
+        "The abstract describes the 33.1% PFS and 47.7% OS figures as 4-year rates, whereas the Results text reports them at 4.9 years and 5.2 years respectively."
+      ]
+    },
+    {
+      "id": "paper-de-boer-portec3-pathology-review-annonc-2018",
+      "kind": "paper",
+      "name": "Clinical consequences of upfront pathology review in the randomised PORTEC-3 trial for high-risk endometrial cancer",
+      "aka": [
+        "PORTEC-3 upfront pathology review"
+      ],
+      "tldr": "In 1,226 women with presumed high-risk endometrial cancer screened by upfront central pathology review for the PORTEC-3 trial, at least one pathology item changed in 43% (532/1,226) and 8% (102/1,226) became ineligible for the trial, most often due to changes in histological type (34%), cervical stromal involvement (27%), or histological grade (19%).",
+      "summary": "de Boer and colleagues compared local and expert central pathology reports for 1,226 patients screened for the randomised PORTEC-3 trial (NCT00411138) in the Netherlands (n = 368) and the United Kingdom (n = 858). Across 6,356 evaluable pathology items, 679 (11%) were discrepant between local and central review, leading to a change in at least one item in 532 patients (43%) and trial ineligibility in 102 patients (8%), of whom 83 were reclassified as low risk and 19 as carcinosarcoma.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29190319/"
+        },
+        {
+          "label": "Annals of Oncology 2018",
+          "url": "https://doi.org/10.1093/annonc/mdx753"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT00411138",
+          "url": "https://clinicaltrials.gov/study/NCT00411138"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "endometrial"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "cisplatin",
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "portec-3"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Annals of Oncology",
+      "year": 2018,
+      "doi": "10.1093/annonc/mdx753",
+      "pmid": "29190319",
+      "authors": "de Boer SM, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC5834053",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "secondary-analysis",
+      "findings": [
+        "At least one pathology item changed after central review in 532 of 1,226 patients (43%), and 102 patients (8%) became ineligible for PORTEC-3 (42/368 [11%] in the Netherlands; 60/858 [7%] in the United Kingdom).",
+        "Of the 102 ineligible patients, 83 became low risk and 19 were reclassified as carcinosarcoma; the main drivers of ineligibility were histological type (35/102, 34%), cervical stromal involvement (27/102, 27%), and histological grade (19/102, 19%).",
+        "Across 6,356 evaluable items, 679 (11%) were discrepant, with the highest disagreement for histological grade in endometrioid carcinoma (139/701, 20%; kappa 0.70) and histological type (185/1,217, 15%; kappa 0.72), and the highest agreement for serosal breach (24/1,064 discrepant, 2%) and cervical stromal involvement (69/1,063 discrepant, 6%; kappa 0.87)."
+      ],
+      "whatItMeans": "Upfront central gynaeco-pathology review altered pathology classification in over two-fifths of screened endometrial cancer patients and prevented 8% from enrolling in a trial of toxic adjuvant chemoradiotherapy for which they were ineligible.",
+      "caveats": [
+        "Restricted to the Netherlands and United Kingdom cohorts (representing 48% of the 686 randomised PORTEC-3 participants) because those two countries had central review concentrated at two centres each.",
+        "This analysis reports diagnostic concordance and eligibility impact rather than treatment survival outcomes.",
+        "Immunohistochemistry during central review was performed only incidentally at the discretion of the review pathologist when FFPE blocks were available."
+      ]
+    }
+  ],
+  "paperResults": {
+    "29097500": [
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-ihc-efs-3y",
+        "cohort": "p855-ly12-ihc-bioclinical",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with complete IHC bioclinical score data (n = 87)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (IHC)",
+            "percent": 55,
+            "n": 34
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (IHC)",
+            "percent": 16,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Using IHC to assess MYC and BCL2, ORR was 73.5% vs. 45.3% (P=0.01), CR 41.2% vs. 30.2% (P=0.36), 3-year EFS was 55% vs. 16% (log-rank P<0.0001), and 3-year OS rate was 76% vs. 26% (log-rank P<0.0001) for the 34 patients with 0–1 factor vs. the 53 with 2–4 factors (see Figure 3)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-ihc-os-3y",
+        "cohort": "p855-ly12-ihc-bioclinical",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with complete IHC bioclinical score data (n = 87)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (IHC)",
+            "percent": 76,
+            "n": 34
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (IHC)",
+            "percent": 26,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Using IHC to assess MYC and BCL2, ORR was 73.5% vs. 45.3% (P=0.01), CR 41.2% vs. 30.2% (P=0.36), 3-year EFS was 55% vs. 16% (log-rank P<0.0001), and 3-year OS rate was 76% vs. 26% (log-rank P<0.0001) for the 34 patients with 0–1 factor vs. the 53 with 2–4 factors (see Figure 3)."
+        }
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "29097500-bioclinical-ihc-orr",
+        "cohort": "p855-ly12-ihc-bioclinical",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with complete IHC bioclinical score data (n = 87)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "assessment": "Response to salvage chemotherapy",
+        "hypothesisTest": {
+          "pValue": 0.01,
+          "relation": "equal"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (IHC)",
+            "percent": 73.5,
+            "denominator": 34
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (IHC)",
+            "percent": 45.3,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Using IHC to assess MYC and BCL2, ORR was 73.5% vs. 45.3% (P=0.01), CR 41.2% vs. 30.2% (P=0.36), 3-year EFS was 55% vs. 16% (log-rank P<0.0001), and 3-year OS rate was 76% vs. 26% (log-rank P<0.0001) for the 34 patients with 0–1 factor vs. the 53 with 2–4 factors (see Figure 3)."
+        }
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "29097500-bioclinical-ihc-cr",
+        "cohort": "p855-ly12-ihc-bioclinical",
+        "endpoint": "Complete response",
+        "endpointType": "surrogate",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with complete IHC bioclinical score data (n = 87)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "assessment": "Response to salvage chemotherapy",
+        "hypothesisTest": {
+          "pValue": 0.36,
+          "relation": "equal"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (IHC)",
+            "percent": 41.2,
+            "denominator": 34
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (IHC)",
+            "percent": 30.2,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Using IHC to assess MYC and BCL2, ORR was 73.5% vs. 45.3% (P=0.01), CR 41.2% vs. 30.2% (P=0.36), 3-year EFS was 55% vs. 16% (log-rank P<0.0001), and 3-year OS rate was 76% vs. 26% (log-rank P<0.0001) for the 34 patients with 0–1 factor vs. the 53 with 2–4 factors (see Figure 3)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-gep-efs-3y",
+        "cohort": "p855-ly12-gep-bioclinical",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with digital GEP bioclinical score data (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "nAnalysed": 97,
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (digital GEP)",
+            "percent": 46,
+            "n": 58
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (digital GEP)",
+            "percent": 5,
+            "n": 39
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Similarly, using digital GEP to assess MYC and BCL2 expression, ORR was 74.1% vs. 28.2% (P<0.0001), CR 43.1% vs. 23.1% (P=0.05), 3-year EFS rate was 46% vs. 5% (log-rank P<0.0001), and 3-year OS rate was 66% vs. 4% (log-rank P<0.0001) for the 58 patients with 0–1 factor vs. the 39 with 2–4 factors."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-gep-os-3y",
+        "cohort": "p855-ly12-gep-bioclinical",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with digital GEP bioclinical score data (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "nAnalysed": 97,
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (digital GEP)",
+            "percent": 66,
+            "n": 58
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (digital GEP)",
+            "percent": 4,
+            "n": 39
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Similarly, using digital GEP to assess MYC and BCL2 expression, ORR was 74.1% vs. 28.2% (P<0.0001), CR 43.1% vs. 23.1% (P=0.05), 3-year EFS rate was 46% vs. 5% (log-rank P<0.0001), and 3-year OS rate was 66% vs. 4% (log-rank P<0.0001) for the 58 patients with 0–1 factor vs. the 39 with 2–4 factors."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "29097500-bioclinical-gep-orr",
+        "cohort": "p855-ly12-gep-bioclinical",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with digital GEP bioclinical score data (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 97,
+        "assessment": "Response to salvage chemotherapy",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (digital GEP)",
+            "percent": 74.1,
+            "denominator": 58
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (digital GEP)",
+            "percent": 28.2,
+            "denominator": 39
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Similarly, using digital GEP to assess MYC and BCL2 expression, ORR was 74.1% vs. 28.2% (P<0.0001), CR 43.1% vs. 23.1% (P=0.05), 3-year EFS rate was 46% vs. 5% (log-rank P<0.0001), and 3-year OS rate was 66% vs. 4% (log-rank P<0.0001) for the 58 patients with 0–1 factor vs. the 39 with 2–4 factors."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "29097500-bioclinical-gep-cr",
+        "cohort": "p855-ly12-gep-bioclinical",
+        "endpoint": "Complete response",
+        "endpointType": "surrogate",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with digital GEP bioclinical score data (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 97,
+        "assessment": "Response to salvage chemotherapy",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "equal"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (digital GEP)",
+            "percent": 43.1,
+            "denominator": 58
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (digital GEP)",
+            "percent": 23.1,
+            "denominator": 39
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "Similarly, using digital GEP to assess MYC and BCL2 expression, ORR was 74.1% vs. 28.2% (P<0.0001), CR 43.1% vs. 23.1% (P=0.05), 3-year EFS rate was 46% vs. 5% (log-rank P<0.0001), and 3-year OS rate was 66% vs. 4% (log-rank P<0.0001) for the 58 patients with 0–1 factor vs. the 39 with 2–4 factors."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-ihc-asct-efs-3y",
+        "cohort": "p855-ly12-asct",
+        "timeOrigin": "post-treatment",
+        "endpoint": "Post-transplant event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients who underwent autologous stem cell transplantation (n = 54)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 54,
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.013,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (IHC)",
+            "percent": 68
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (IHC)",
+            "percent": 34
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The same four factor model predicted EFS for the 54 patients who received ASCT. Specifically, the post-transplant 3-year EFS was 68% vs. 34% for 0–1 vs. 2–4 factors, respectively (log-rank P=0.013) assessing MYC and BCL2 by IHC, and 53% vs. 18% for 0=1 vs. 2–4 factors, respectively (log-rank P=0.008) when assessing MYC and BCL2 by digital GEP."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-bioclinical-gep-asct-efs-3y",
+        "cohort": "p855-ly12-asct",
+        "timeOrigin": "post-treatment",
+        "endpoint": "Post-transplant event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients who underwent autologous stem cell transplantation (n = 54)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 54,
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.008,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Bioclinical score 0 to 1 factors (digital GEP)",
+            "percent": 53
+          },
+          {
+            "group": "Bioclinical score 2 to 4 factors (digital GEP)",
+            "percent": 18
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Multivariate analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The same four factor model predicted EFS for the 54 patients who received ASCT. Specifically, the post-transplant 3-year EFS was 68% vs. 34% for 0–1 vs. 2–4 factors, respectively (log-rank P=0.013) assessing MYC and BCL2 by IHC, and 53% vs. 18% for 0=1 vs. 2–4 factors, respectively (log-rank P=0.008) when assessing MYC and BCL2 by digital GEP."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-dpe-ihc-efs-3y",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 91,
+        "biomarker": "MYC/BCL2 dual protein expression",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.001,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Dual protein expresser (MYC+/BCL2+ by IHC)",
+            "percent": 0,
+            "n": 22
+          },
+          {
+            "group": "Non-dual protein expresser (IHC)",
+            "percent": 40,
+            "n": 69
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The 22 patients with DPE lymphomas had significantly worse 3-year EFS (0% vs. 40%, log-rank P=0.001) and OS rates (20% vs. 54%, log-rank P=0.004) relative to the other 69 patients."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-dpe-ihc-os-3y",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 91,
+        "biomarker": "MYC/BCL2 dual protein expression",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.004,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Dual protein expresser (MYC+/BCL2+ by IHC)",
+            "percent": 20,
+            "n": 22
+          },
+          {
+            "group": "Non-dual protein expresser (IHC)",
+            "percent": 54,
+            "n": 69
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The 22 patients with DPE lymphomas had significantly worse 3-year EFS (0% vs. 40%, log-rank P=0.001) and OS rates (20% vs. 54%, log-rank P=0.004) relative to the other 69 patients."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-dpe-gep-efs-3y",
+        "cohort": "p855-ly12-gep",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL digital GEP cohort (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 97,
+        "biomarker": "MYC/BCL2 dual mRNA expression",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.007,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Dual MYC/BCL2 mRNA expresser (digital GEP)",
+            "percent": 0,
+            "n": 9
+          },
+          {
+            "group": "Non-dual MYC/BCL2 mRNA expresser (digital GEP)",
+            "percent": 32,
+            "n": 88
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The nine patients with dual MYC/BCL2 mRNA expressing lymphomas had significantly worse 3-year EFS (0% vs. 32%, log-rank P=0.007) and OS rates (0% vs. 45%, log-rank P=0.002) relative to the 88 other patients."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29097500-dpe-gep-os-3y",
+        "cohort": "p855-ly12-gep",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 3 years",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL digital GEP cohort (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 97,
+        "biomarker": "MYC/BCL2 dual mRNA expression",
+        "hypothesisTest": {
+          "test": "log-rank",
+          "pValue": 0.002,
+          "relation": "equal"
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Dual MYC/BCL2 mRNA expresser (digital GEP)",
+            "percent": 0,
+            "n": 9
+          },
+          {
+            "group": "Non-dual MYC/BCL2 mRNA expresser (digital GEP)",
+            "percent": 45,
+            "n": 88
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "The nine patients with dual MYC/BCL2 mRNA expressing lymphomas had significantly worse 3-year EFS (0% vs. 32%, log-rank P=0.007) and OS rates (0% vs. 45%, log-rank P=0.002) relative to the 88 other patients."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29097500-bcl2-70-efs-hr",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 91,
+        "biomarker": "BCL2 protein (>70% IHC)",
+        "group": "BCL2 >70% by IHC",
+        "referenceGroup": "BCL2 <70% by IHC",
+        "adjustment": "unadjusted",
+        "estimate": 1.764,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.051,
+          "upper": 2.96
+        },
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "This is a very similar result to that which we have reported using the 70% cut-point (Table 2), which demonstrated that the 58 (63.7%) patients who expressed BCL2>70% had inferior EFS (HR 1.764, 95%CI 1.051–2.960, P=0.03) and OS (HR 2.036, 95%CI 1.103–3.757, P=0.02) compared to the 33 (36.3%) patients whose expression of BCL2 was <70%."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29097500-bcl2-70-os-hr",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 91,
+        "biomarker": "BCL2 protein (>70% IHC)",
+        "group": "BCL2 >70% by IHC",
+        "referenceGroup": "BCL2 <70% by IHC",
+        "adjustment": "unadjusted",
+        "estimate": 2.036,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.103,
+          "upper": 3.757
+        },
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "This is a very similar result to that which we have reported using the 70% cut-point (Table 2), which demonstrated that the 58 (63.7%) patients who expressed BCL2>70% had inferior EFS (HR 1.764, 95%CI 1.051–2.960, P=0.03) and OS (HR 2.036, 95%CI 1.103–3.757, P=0.02) compared to the 33 (36.3%) patients whose expression of BCL2 was <70%."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29097500-bcl2-50-efs-hr",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "nAnalysed": 91,
+        "biomarker": "BCL2 protein (>50% IHC)",
+        "group": "BCL2 >50% by IHC",
+        "referenceGroup": "BCL2 <50% by IHC",
+        "adjustment": "unadjusted",
+        "estimate": 1.721,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.011,
+          "upper": 2.933
+        },
+        "hypothesisTest": {
+          "pValue": 0.04,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "We analyzed our data using a 50% cut-point for BCL2 expression by IHC, and found that the 61 (67%) patients who expressed BCL2>50% had inferior EFS (hazard ratio [HR] 1.721, 95% confidence interval [CI] 1.011–2.933, P=0.04) and OS (HR 1.984, 95%CI 1.058–3.717, P=0.03) compared to the 30 (33%) patients whose expression of BCL2 was <50%."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29097500-bcl2-50-os-hr",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "nAnalysed": 91,
+        "biomarker": "BCL2 protein (>50% IHC)",
+        "group": "BCL2 >50% by IHC",
+        "referenceGroup": "BCL2 <50% by IHC",
+        "adjustment": "unadjusted",
+        "estimate": 1.984,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.058,
+          "upper": 3.717
+        },
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "We analyzed our data using a 50% cut-point for BCL2 expression by IHC, and found that the 61 (67%) patients who expressed BCL2>50% had inferior EFS (hazard ratio [HR] 1.721, 95% confidence interval [CI] 1.011–2.933, P=0.04) and OS (HR 1.984, 95%CI 1.058–3.717, P=0.03) compared to the 30 (33%) patients whose expression of BCL2 was <50%."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29097500-fish-myc-rearrangement",
+        "cohort": "p855-ly12-fish-myc",
+        "endpoint": "MYC rearrangement by FISH",
+        "endpointType": "biomarker",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with evaluable MYC FISH (n = 63)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 63,
+        "assessment": "Baseline diagnostic or relapse tumour tissue FISH",
+        "groups": [
+          {
+            "group": "Evaluated for MYC FISH",
+            "numerator": 9,
+            "denominator": 63
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "By FISH, 9/63 (14.3%) patients had MYC rearrangement and 29/64 (45.3%) had BCL2 rearrangement."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29097500-fish-bcl2-rearrangement",
+        "cohort": "p855-ly12-fish-bcl2",
+        "endpoint": "BCL2 rearrangement by FISH",
+        "endpointType": "biomarker",
+        "population": "CCTG LY12 relapsed or refractory DLBCL patients with evaluable BCL2 FISH (n = 64)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 64,
+        "assessment": "Baseline diagnostic or relapse tumour tissue FISH",
+        "groups": [
+          {
+            "group": "Evaluated for BCL2 FISH",
+            "numerator": 29,
+            "denominator": 64
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Biomarker Analysis All patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "By FISH, 9/63 (14.3%) patients had MYC rearrangement and 29/64 (45.3%) had BCL2 rearrangement."
+        }
+      },
+      {
+        "kind": "comparison-test",
+        "id": "29097500-coo-hans-efs",
+        "cohort": "p855-ly12-ihc",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL IHC cohort (n = 91)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 91,
+        "biomarker": "Cell-of-origin (Hans IHC algorithm)",
+        "groups": [
+          "GCB by Hans IHC",
+          "Non-GCB by Hans IHC"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.9,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Cell-of-origin",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "COO was not associated with either EFS or OS, whether determined by any IHC-based algorithm (eg., Hans P=0.90 for EFS and P=0.98 for OS) or by the digital GEP Lymph2Cx assay (EFS P=0.63, OS P=0.25)."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      },
+      {
+        "kind": "comparison-test",
+        "id": "29097500-coo-lymph2cx-os",
+        "cohort": "p855-ly12-gep",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "CCTG LY12 relapsed or refractory DLBCL digital GEP cohort (n = 97)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 97,
+        "biomarker": "Cell-of-origin (Lymph2Cx digital GEP)",
+        "groups": [
+          "GCB by Lymph2Cx",
+          "Non-GCB/ABC by Lymph2Cx"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.25,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Cell-of-origin",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792273/",
+          "text": "COO was not associated with either EFS or OS, whether determined by any IHC-based algorithm (eg., Hans P=0.90 for EFS and P=0.98 for OS) or by the digital GEP Lymph2Cx assay (EFS P=0.63, OS P=0.25)."
+        },
+        "context": {
+          "location": "Results › Patient Characteristics and Outcome",
+          "text": "The 91 patients included in the IHC study, the 97 patients in the digital GEP study, and the 67 patients in the FISH study, were representative of the 554 transformed or de novo DLBCL patients in the LY12 trial (Table 1)."
+        }
+      }
+    ],
+    "29106448": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29106448-os-hr",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Date of randomization to date of death from any cause",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "group": "Enoxaparin plus standard treatment",
+        "referenceGroup": "Standard treatment alone",
+        "adjustment": "unadjusted",
+        "estimate": 1.11,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.89,
+          "upper": 1.38
+        },
+        "hypothesisTest": {
+          "pValue": 0.36,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The primary end point, median OS, was 10.6 months in the LMWH group and 11.3 months in the control group (HR, 1.11; 95% CI 0.89–1.38; P = 0.36) (Figure 2)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "29106448-os-median",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Date of randomization to date of death from any cause",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "median": 10.6,
+            "n": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "median": 11.3,
+            "n": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The primary end point, median OS, was 10.6 months in the LMWH group and 11.3 months in the control group (HR, 1.11; 95% CI 0.89–1.38; P = 0.36) (Figure 2)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29106448-os-hr-adjusted",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "group": "Enoxaparin plus standard treatment",
+        "referenceGroup": "Standard treatment alone",
+        "adjustment": "adjusted",
+        "estimate": 1.14,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.91,
+          "upper": 1.45
+        },
+        "hypothesisTest": {
+          "pValue": 0.26,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "Stratification for study center and adjustment for age, gender, disease stage and performance status gave a HR of 1.14 (95% CI 0.91–1.45; P = 0.26)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29106448-os-1y",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival at 1 year",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "landmark": {
+          "value": 1,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "percent": 48,
+            "n": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "percent": 47,
+            "n": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The 1-year survival rates were 48% and 47% in the LMWH and control groups, respectively (HR, 0.98; 95% CI 0.74–1.30; P = 0.92)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29106448-os-1y-hr",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival at 1 year",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "group": "Enoxaparin plus standard treatment",
+        "referenceGroup": "Standard treatment alone",
+        "adjustment": "unadjusted",
+        "estimate": 0.98,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.74,
+          "upper": 1.3
+        },
+        "hypothesisTest": {
+          "pValue": 0.92,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The 1-year survival rates were 48% and 47% in the LMWH and control groups, respectively (HR, 0.98; 95% CI 0.74–1.30; P = 0.92)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        },
+        "effectTime": {
+          "at": {
+            "value": 1,
+            "unit": "years"
+          }
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "29106448-os-median-stage",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients by disease extent (n = 377)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "groups": [
+          {
+            "group": "Limited disease",
+            "median": 17.8
+          },
+          {
+            "group": "Extensive disease",
+            "median": 8.6
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The median OS was 17.8 and 8.6 months in patients with limited disease (LD) and extensive disease (ED), respectively (P < 0.001)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29106448-pfs-hr",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Date of randomization to objective or clinical progression or death from any cause",
+        "endpointType": "surrogate",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "followUp": {
+          "statistic": "median",
+          "value": 41,
+          "unit": "months"
+        },
+        "group": "Enoxaparin plus standard treatment",
+        "referenceGroup": "Standard treatment alone",
+        "adjustment": "unadjusted",
+        "estimate": 1.18,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.95,
+          "upper": 1.46
+        },
+        "hypothesisTest": {
+          "pValue": 0.14,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Patient outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The addition of LMWH had no significant effect on PFS (HR, 1.18; 95% CI 0.95–1.46; P = 0.14) (supplementary Figure S1, available at Annals of Oncology online)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm. Median follow-up was 41 months (interquartile range, 21–81 months) for patients still alive."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29106448-vte-incidence",
+        "cohort": "p855-rasten-itt",
+        "endpoint": "Venous thromboembolism",
+        "endpointType": "safety",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "assessment": "During study follow-up per routine examination",
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal"
+        },
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "numerator": 5,
+            "denominator": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "numerator": 16,
+            "denominator": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › VTE and hemorrhagic events",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The VTE incidence was significantly higher in the control arm where 16 patients (8.4%) developed a VTE compared with 5 (2.7%) in the LMWH group (P = 0.02)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29106448-vte-6m-ci",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Cumulative incidence of venous thromboembolism at 6 months",
+        "endpointType": "safety",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "estimand": "cumulative-incidence",
+        "competingRisks": "Death without VTE treated as a competing event",
+        "landmark": {
+          "value": 6,
+          "unit": "months"
+        },
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "percent": 2.5,
+            "n": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "percent": 8.5,
+            "n": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › VTE and hemorrhagic events",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The cumulative incidence of VTE at 6 months was 2.5% and 8.5% in the LMWH and control arms, respectively (HR, 0.31; 95% CI 0.11–0.84; P = 0.02) (Figure 4)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "29106448-vte-hr",
+        "cohort": "p855-rasten-itt",
+        "timeOrigin": "randomization",
+        "endpoint": "Venous thromboembolism",
+        "endpointType": "safety",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "group": "Enoxaparin plus standard treatment",
+        "referenceGroup": "Standard treatment alone",
+        "adjustment": "unadjusted",
+        "estimate": 0.31,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.11,
+          "upper": 0.84
+        },
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › VTE and hemorrhagic events",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "The cumulative incidence of VTE at 6 months was 2.5% and 8.5% in the LMWH and control arms, respectively (HR, 0.31; 95% CI 0.11–0.84; P = 0.02) (Figure 4)."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29106448-hemorrhage-any",
+        "cohort": "p855-rasten-itt",
+        "endpoint": "Hemorrhagic events",
+        "endpointType": "safety",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "assessment": "NCI-CTCAE v3.0 during study",
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "numerator": 27,
+            "denominator": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "numerator": 8,
+            "denominator": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › VTE and hemorrhagic events",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "Hemorrhagic events were reported in 27 cases in the LMWH group. However, the majority were considered clinically non-relevant (CTC grades 1–2) [22], whereas three patients suffered fatal pulmonary hemorrhages. In the control group, eight patients experienced hemorrhagic events, including one fatal."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29106448-hemorrhage-fatal",
+        "cohort": "p855-rasten-itt",
+        "endpoint": "Fatal hemorrhagic events",
+        "endpointType": "safety",
+        "population": "RASTEN intention-to-treat newly diagnosed small-cell lung cancer patients (n = 377)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 377,
+        "assessment": "NCI-CTCAE v3.0 during study",
+        "groups": [
+          {
+            "group": "Enoxaparin plus standard treatment",
+            "numerator": 3,
+            "denominator": 186
+          },
+          {
+            "group": "Standard treatment alone",
+            "numerator": 1,
+            "denominator": 191
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › VTE and hemorrhagic events",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834130/",
+          "text": "Hemorrhagic events were reported in 27 cases in the LMWH group. However, the majority were considered clinically non-relevant (CTC grades 1–2) [22], whereas three patients suffered fatal pulmonary hemorrhages. In the control group, eight patients experienced hemorrhagic events, including one fatal."
+        },
+        "context": {
+          "location": "Results › Study population",
+          "text": "A total of 377 patients were included in the ITT population; 186 in the LMWH enoxaparin arm and 191 in the control arm."
+        }
+      }
+    ],
+    "29120699": [
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-orr-best",
+        "cohort": "p855-ch1418-lti-evaluable",
+        "endpoint": "Objective response rate",
+        "endpointDefinition": "Best overall response (CR plus PR) by INRG criteria confirmed by external review",
+        "endpointType": "surrogate",
+        "population": "High-risk neuroblastoma patients with measurable disease at baseline treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 37)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 37,
+        "reader": "central",
+        "assessment": "Best overall response by INRG criteria (mIBG, CT/MRI RECIST v1.1, bone marrow)",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 15,
+            "denominator": 37
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3 footnote",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "‡ Best overall response: 40.5% (15/37) (CR 5/37 = 13.5%; 10/37 PR = 27.0%)"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-cr-best",
+        "cohort": "p855-ch1418-lti-evaluable",
+        "endpoint": "Complete response",
+        "endpointType": "surrogate",
+        "population": "High-risk neuroblastoma patients with measurable disease at baseline treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 37)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 37,
+        "reader": "central",
+        "assessment": "Best overall response by INRG criteria",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 5,
+            "denominator": 37
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3 footnote",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "‡ Best overall response: 40.5% (15/37) (CR 5/37 = 13.5%; 10/37 PR = 27.0%)"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-orr-eot",
+        "cohort": "p855-ch1418-lti-eot",
+        "endpoint": "End-of-treatment objective response rate",
+        "endpointType": "surrogate",
+        "population": "High-risk neuroblastoma patients evaluable at end of treatment after ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 34)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 34,
+        "reader": "central",
+        "assessment": "End of treatment (after 3rd or 5th/6th cycle)",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 11,
+            "denominator": 34
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3 footnote",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "& End of treatment response: 32.4% (11/34) (CR 3/34 = 8.8%; 8/34 PR = 23.5%)"
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29120699-pfs-4-9y-all",
+        "cohort": "p855-ch1418-lti-all",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Progression-free survival at 4.9 years",
+        "endpointDefinition": "Days from starting LTI treatment until relapse or disease progression",
+        "endpointType": "surrogate",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 53,
+        "landmark": {
+          "value": 4.9,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "percent": 33.1,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Progression-free survival (PFS) and overall survival (OS) observed with the LTI treatment regimen was 33.1% at 4.9 y (mean: 2.2 y; median: 1.6 y; range: 0.1- 4.9 y) (Fig. 2A) and 47.7% at 5.2 y (mean: 3.6 y; median: 3.5 y, range: 0.27- 5.20 y) (Fig. 2B), respectively."
+        },
+        "context": {
+          "location": "Patients and methods",
+          "text": "Fifty-three patients with high-risk NB according to the INSS criteria15 were treated by using a 10 d continuous LTI of 100 mg/m2 ch14.18/CHO (d8–17) combined with 6 × 106 IU/m2 s.c. IL-2 (d1–5; 8–12) and 160 mg/m2 oral 13-cis RA (d19–32) (treatment schematic Fig. 1A, patient characteristics Table 1)."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "We observed a best response rate of 40.5% (15/37; 5 CR, 10 PR), 4-year (4 y) PFS of 33.1% (observation 0.1- 4.9 y, mean: 2.2 y) and a 4 y OS of 47.7% (observation 0.27 – 5.20 y, mean: 3.6 y).",
+          "note": "The abstract calls 33.1% a 4-year PFS rate, whereas Results reports 33.1% at 4.9 years."
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "29120699-pfs-median-all",
+        "cohort": "p855-ch1418-lti-all",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Progression-free survival",
+        "endpointType": "surrogate",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 53,
+        "unit": "years",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "median": 1.6,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Progression-free survival (PFS) and overall survival (OS) observed with the LTI treatment regimen was 33.1% at 4.9 y (mean: 2.2 y; median: 1.6 y; range: 0.1- 4.9 y) (Fig. 2A) and 47.7% at 5.2 y (mean: 3.6 y; median: 3.5 y, range: 0.27- 5.20 y) (Fig. 2B), respectively."
+        },
+        "context": {
+          "location": "Patients and methods",
+          "text": "Fifty-three patients with high-risk NB according to the INSS criteria15 were treated by using a 10 d continuous LTI of 100 mg/m2 ch14.18/CHO (d8–17) combined with 6 × 106 IU/m2 s.c. IL-2 (d1–5; 8–12) and 160 mg/m2 oral 13-cis RA (d19–32) (treatment schematic Fig. 1A, patient characteristics Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29120699-os-5-2y-all",
+        "cohort": "p855-ch1418-lti-all",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 5.2 years",
+        "endpointDefinition": "Time from starting LTI treatment until death or last evaluation",
+        "endpointType": "clinical",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 53,
+        "landmark": {
+          "value": 5.2,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "percent": 47.7,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Progression-free survival (PFS) and overall survival (OS) observed with the LTI treatment regimen was 33.1% at 4.9 y (mean: 2.2 y; median: 1.6 y; range: 0.1- 4.9 y) (Fig. 2A) and 47.7% at 5.2 y (mean: 3.6 y; median: 3.5 y, range: 0.27- 5.20 y) (Fig. 2B), respectively."
+        },
+        "context": {
+          "location": "Patients and methods",
+          "text": "Fifty-three patients with high-risk NB according to the INSS criteria15 were treated by using a 10 d continuous LTI of 100 mg/m2 ch14.18/CHO (d8–17) combined with 6 × 106 IU/m2 s.c. IL-2 (d1–5; 8–12) and 160 mg/m2 oral 13-cis RA (d19–32) (treatment schematic Fig. 1A, patient characteristics Table 1)."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "We observed a best response rate of 40.5% (15/37; 5 CR, 10 PR), 4-year (4 y) PFS of 33.1% (observation 0.1- 4.9 y, mean: 2.2 y) and a 4 y OS of 47.7% (observation 0.27 – 5.20 y, mean: 3.6 y).",
+          "note": "The abstract calls 47.7% a 4-year OS rate, whereas Results reports 47.7% at 5.2 years."
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "29120699-os-median-all",
+        "cohort": "p855-ch1418-lti-all",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 53,
+        "unit": "years",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "median": 3.5,
+            "n": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Progression-free survival (PFS) and overall survival (OS) observed with the LTI treatment regimen was 33.1% at 4.9 y (mean: 2.2 y; median: 1.6 y; range: 0.1- 4.9 y) (Fig. 2A) and 47.7% at 5.2 y (mean: 3.6 y; median: 3.5 y, range: 0.27- 5.20 y) (Fig. 2B), respectively."
+        },
+        "context": {
+          "location": "Patients and methods",
+          "text": "Fifty-three patients with high-risk NB according to the INSS criteria15 were treated by using a 10 d continuous LTI of 100 mg/m2 ch14.18/CHO (d8–17) combined with 6 × 106 IU/m2 s.c. IL-2 (d1–5; 8–12) and 160 mg/m2 oral 13-cis RA (d19–32) (treatment schematic Fig. 1A, patient characteristics Table 1)."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29120699-pfs-4-9y-relapsed",
+        "cohort": "p855-ch1418-lti-relapsed",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Progression-free survival at 4.9 years",
+        "endpointType": "surrogate",
+        "population": "Relapsed high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 29)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 29,
+        "landmark": {
+          "value": 4.9,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin (relapsed)",
+            "percent": 18.1,
+            "n": 29
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Within our cohort, all relapsed patients (N = 29) were identified in order to compare them with a matched patient cohort according to stage, age and MYCN amplification available from the AIEOP data base (Table 4). Patients with relapsed disease treated by LTI had lower PFS and OS rates than the entire cohort of 18.1% at 4.9 y (mean: 1.6 y; median: 0.6 y; range: 0.11- 4.92 y) (Fig. 2A) and of 41.2% at 4.9 y (mean: 3.2 y; median: 3.4 y; range: 0.27- 4.92 y) (Fig. 2B), respectively."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "29120699-os-4y-vs-aieop",
+        "cohort": "p855-ch1418-lti-vs-aieop",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival at 4 years",
+        "endpointType": "clinical",
+        "population": "Relapsed high-risk neuroblastoma patients treated with ch14.18/CHO LTI (n = 29) versus matched AIEOP historical controls (n = 27)",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "landmark": {
+          "value": 4,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin (relapsed)",
+            "percent": 41,
+            "n": 29
+          },
+          {
+            "group": "Matched AIEOP historical control",
+            "percent": 15,
+            "n": 27
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Patients (n = 29) with relapsed disease treated by LTI were matched with a control patient population (n = 27) from the AIEOP data base (Fig. 2B). Patients of both groups were not different with regard to demographics and baseline characteristics (Table 4). The OS rate of the control group was 14.8% at 8.2 y (mean: 2.2 y; median: 0.9 y; range: 0.38- 8.27 y). The OS rates at 1-, 2-, 3-, 4 y of the LTI- and the control-group were 90%, 69%, 54%, 41% and 48%, 30%, 26%, 15%, respectively."
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "29120699-os-median-vs-aieop",
+        "cohort": "p855-ch1418-lti-vs-aieop",
+        "timeOrigin": "start-of-treatment",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Relapsed high-risk neuroblastoma patients treated with ch14.18/CHO LTI (n = 29) versus matched AIEOP historical controls (n = 27)",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "unit": "years",
+        "estimator": "kaplan-meier",
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal"
+        },
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin (relapsed)",
+            "median": 3.4,
+            "n": 29
+          },
+          {
+            "group": "Matched AIEOP historical control",
+            "median": 0.9,
+            "n": 27
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Analysis of response and survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "The OS rate of the control group was 14.8% at 8.2 y (mean: 2.2 y; median: 0.9 y; range: 0.38- 8.27 y). The OS rates at 1-, 2-, 3-, 4 y of the LTI- and the control-group were 90%, 69%, 54%, 41% and 48%, 30%, 26%, 15%, respectively. The difference in OS between the groups was statistically significant (P = 0.002)."
+        },
+        "context": {
+          "location": "Results › Analysis of response and survival",
+          "text": "Patients with relapsed disease treated by LTI had lower PFS and OS rates than the entire cohort of 18.1% at 4.9 y (mean: 1.6 y; median: 0.6 y; range: 0.11- 4.92 y) (Fig. 2A) and of 41.2% at 4.9 y (mean: 3.2 y; median: 3.4 y; range: 0.27- 4.92 y) (Fig. 2B), respectively. … Patients (n = 29) with relapsed disease treated by LTI were matched with a control patient population (n = 27) from the AIEOP data base (Fig. 2B)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-outpatient-cycle1",
+        "cohort": "p855-ch1418-lti-pain",
+        "endpoint": "Outpatient infusion during cycle 1",
+        "endpointType": "safety",
+        "population": "High-risk neuroblastoma patients with complete pain and morphine data treated with ch14.18/CHO LTI (n = 49)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 49,
+        "assessment": "Cycle 1 infusion delivery setting",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 34,
+            "denominator": 49
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Evaluation of toxicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "during cycle 1, 34/49 patients (69.4%) received part of the continuous ch14.18/CHO infusion as outpatients and this percentage increased to >90% in subsequent cycles."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-sae-patients",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Serious adverse events",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "CTCAE v4.0 during treatment",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 12,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Evaluation of toxicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "There were in total 16 Serious Treatment Emergent Adverse Events (SAEs) in 12 patients: 6 gastrointestinal disorders, 3 general disorder and administration site condition, 3 infections and infestations, 1 metabolism and nutrition disorder, 2 nervous system disorders, 1 respiratory disorder."
+        },
+        "context": {
+          "location": "Results › Evaluation of toxicity",
+          "text": "For this purpose, the frequency of Grade ≥3 adverse events (AEs) observed in >10% of our 53 patients treated by LTI (10 d; 100 mg/m2/cycle ch14.18/CHO combined with IL-2) was determined (Table 2)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-grade5-toxicity",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Grade 5 treatment-related toxicity",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "CTCAE v4.0 during treatment",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 0,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Evaluation of toxicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "There was no Grade 5 toxicity observed with this treatment."
+        },
+        "context": {
+          "location": "Results › Evaluation of toxicity",
+          "text": "For this purpose, the frequency of Grade ≥3 adverse events (AEs) observed in >10% of our 53 patients treated by LTI (10 d; 100 mg/m2/cycle ch14.18/CHO combined with IL-2) was determined (Table 2)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-ae-g34-neuropathic-pain",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Grade 3 to 4 treatment-related neuropathic pain",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "NCI CTCAE v4.0 treatment-emergent adverse events related to ch14.18/CHO LTI combined with IL-2",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 20,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Neuropathic Pain | 16 | 30,2 | 4 | 7,5 | 20 | 37,7"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Total number of patients | N = 53"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-ae-g34-pruritus",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Grade 3 to 4 treatment-related pruritus",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "NCI CTCAE v4.0 treatment-emergent adverse events related to ch14.18/CHO LTI combined with IL-2",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 8,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Pruritus | 8 | 15,1 | 0 | 0,0 | 8 | 15,1"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Total number of patients | N = 53"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-ae-g34-cough",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Grade 3 to 4 treatment-related cough",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "NCI CTCAE v4.0 treatment-emergent adverse events related to ch14.18/CHO LTI combined with IL-2",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 8,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Cough | 8 | 15,1 | 0 | 0,0 | 8 | 15,1"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Total number of patients | N = 53"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29120699-ae-g34-cls",
+        "cohort": "p855-ch1418-lti-all",
+        "endpoint": "Grade 3 to 4 treatment-related capillary leak syndrome",
+        "endpointType": "safety",
+        "population": "All high-risk neuroblastoma patients treated with ch14.18/CHO LTI plus IL-2 and isotretinoin (n = 53)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "safety",
+        "nAnalysed": 53,
+        "assessment": "NCI CTCAE v4.0 treatment-emergent adverse events related to ch14.18/CHO LTI combined with IL-2",
+        "groups": [
+          {
+            "group": "ch14.18/CHO LTI plus IL-2 and isotretinoin",
+            "numerator": 7,
+            "denominator": 53
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5800385/",
+          "text": "Capillary leak syndrome | 7 | 13,2 | 0 | 0,0 | 7 | 13,2"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Total number of patients | N = 53"
+        }
+      }
+    ],
+    "29190319": [
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-any-discrepancy",
+        "cohort": "p855-portec3-path-review",
+        "endpoint": "Patients with at least one pathology item changed after central review",
+        "endpointType": "clinical",
+        "population": "High-risk endometrial cancer patients eligible by local pathology screened for PORTEC-3 in NL and UK (n = 1226)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "nAnalysed": 1226,
+        "reader": "central",
+        "assessment": "Central expert gynaeco-pathology review compared with local pathology report",
+        "groups": [
+          {
+            "group": "Central pathology review cohort",
+            "numerator": 532,
+            "denominator": 1226
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Discrepancies and inter-observer variability",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "In 532 cases (43%) at least one pathology item changed after review, which led to ineligibility for the PORTEC-3 trial in 8% (n = 102; Table 3)."
+        },
+        "context": {
+          "location": "Results › Population and compliance",
+          "text": "A total of 1226 patients (368 NL, 858 UK) were eligible based on local pathology and were included in this analysis (see Figure 1, Table 1 and supplementary Table S1, available at Annals of Oncology online)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-ineligibility-rate",
+        "cohort": "p855-portec3-path-review",
+        "endpoint": "Trial ineligibility after central pathology review",
+        "endpointType": "clinical",
+        "population": "High-risk endometrial cancer patients eligible by local pathology screened for PORTEC-3 in NL and UK (n = 1226)",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "nAnalysed": 1226,
+        "reader": "central",
+        "assessment": "PORTEC-3 eligibility after upfront central pathology review",
+        "groups": [
+          {
+            "group": "Central pathology review cohort",
+            "numerator": 102,
+            "denominator": 1226
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Discrepancies and inter-observer variability",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "In 532 cases (43%) at least one pathology item changed after review, which led to ineligibility for the PORTEC-3 trial in 8% (n = 102; Table 3)."
+        },
+        "context": {
+          "location": "Results › Population and compliance",
+          "text": "A total of 1226 patients (368 NL, 858 UK) were eligible based on local pathology and were included in this analysis (see Figure 1, Table 1 and supplementary Table S1, available at Annals of Oncology online)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-ineligibility-by-country",
+        "cohort": "p855-portec3-path-review",
+        "endpoint": "Trial ineligibility after central pathology review",
+        "endpointType": "clinical",
+        "population": "High-risk endometrial cancer patients eligible by local pathology screened for PORTEC-3 by country (n = 1226)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "nAnalysed": 1226,
+        "reader": "central",
+        "assessment": "PORTEC-3 eligibility after upfront central pathology review",
+        "groups": [
+          {
+            "group": "Netherlands cohort",
+            "numerator": 42,
+            "denominator": 368
+          },
+          {
+            "group": "United Kingdom cohort",
+            "numerator": 60,
+            "denominator": 858
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Percentage of total cohort | 102 | 8 | 42 | 11 | 60 | 7"
+        },
+        "context": {
+          "location": "Results › Population and compliance",
+          "text": "A total of 1226 patients (368 NL, 858 UK) were eligible based on local pathology and were included in this analysis (see Figure 1, Table 1 and supplementary Table S1, available at Annals of Oncology online)."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-ineligible-low-risk",
+        "cohort": "p855-portec3-ineligible",
+        "endpoint": "Ineligible patients reclassified as low risk",
+        "endpointType": "clinical",
+        "population": "Patients rendered ineligible for PORTEC-3 by central pathology review (n = 102)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 102,
+        "reader": "central",
+        "assessment": "Risk classification after central pathology review",
+        "groups": [
+          {
+            "group": "Ineligible patients after central review",
+            "numerator": 83,
+            "denominator": 102
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Discrepancies and inter-observer variability",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Eighty-three of these 102 became low risk after central pathology review, while in 19 cases the histological type was reclassified as carcinosarcoma; these were therefore still high risk but were not eligible for the PORTEC-3 trial."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-ineligible-carcinosarcoma",
+        "cohort": "p855-portec3-ineligible",
+        "endpoint": "Ineligible patients reclassified as carcinosarcoma",
+        "endpointType": "clinical",
+        "population": "Patients rendered ineligible for PORTEC-3 by central pathology review (n = 102)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 102,
+        "reader": "central",
+        "assessment": "Histological reclassification after central pathology review",
+        "groups": [
+          {
+            "group": "Ineligible patients after central review",
+            "numerator": 19,
+            "denominator": 102
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Discrepancies and inter-observer variability",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Eighty-three of these 102 became low risk after central pathology review, while in 19 cases the histological type was reclassified as carcinosarcoma; these were therefore still high risk but were not eligible for the PORTEC-3 trial."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-item-discrepancy-total",
+        "cohort": "p855-portec3-path-items",
+        "endpoint": "Pathology item discrepancy rate",
+        "endpointType": "clinical",
+        "population": "Evaluable pathology items across 1226 patients screened for PORTEC-3 (6356 items)",
+        "analysisUnit": "features",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "nAnalysed": 6356,
+        "reader": "central",
+        "assessment": "Item-level comparison between local and central pathology reports",
+        "groups": [
+          {
+            "group": "All evaluable pathology items",
+            "numerator": 679,
+            "denominator": 6356
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Total | 6356 | 1702 | 679 | 11% | 92 | 14% | 587 | 86% | NA"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-histologic-type",
+        "cohort": "p855-portec3-path-type",
+        "endpoint": "Discrepancy in histological type",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with evaluable histological type (n = 1217)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 1217,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for histological type",
+            "numerator": 185,
+            "denominator": 1217
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Histological type | 1217 | 9 | 185 | 15% | 35 | 19% | 150 | 81% | 0.72"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-histologic-grade",
+        "cohort": "p855-portec3-path-grade",
+        "endpoint": "Discrepancy in histological grade (endometrioid carcinoma)",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with endometrioid endometrial carcinoma evaluable for grade (n = 701)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 701,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for histological grade (EEC only)",
+            "numerator": 139,
+            "denominator": 701
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Histological grade (EEC only) | 701 | 0 | 139 | 20% | 19 | 14% | 120 | 86% | 0.70"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-myometrial-invasion",
+        "cohort": "p855-portec3-path-myo",
+        "endpoint": "Discrepancy in myometrial invasion",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with evaluable myometrial invasion (n = 923)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 923,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for myometrial invasion",
+            "numerator": 88,
+            "denominator": 923
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Myometrial invasion | 923 | 304 | 88 | 10% | 7 | 8% | 81 | 92% | 0.79"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-cervical-stromal",
+        "cohort": "p855-portec3-path-cervical",
+        "endpoint": "Discrepancy in cervical stromal involvement",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with evaluable cervical stromal involvement (n = 1063)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 1063,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for cervical stromal involvement",
+            "numerator": 69,
+            "denominator": 1063
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Cervical stromal involvement | 1063 | 163 | 69 | 6% | 27 | 39% | 42 | 61% | 0.87"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-lvsi",
+        "cohort": "p855-portec3-path-lvsi",
+        "endpoint": "Discrepancy in lymph-vascular space invasion",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with evaluable LVSI (n = 762)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 762,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for LVSI",
+            "numerator": 101,
+            "denominator": 762
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "LVSI | 762 | 464 | 101 | 13% | 4 | 4% | 97 | 96% | 0.72"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "29190319-discrepancy-serosal-breach",
+        "cohort": "p855-portec3-path-serosa",
+        "endpoint": "Discrepancy in growth through serosa",
+        "endpointType": "clinical",
+        "population": "PORTEC-3 screened patients with evaluable serosal breach (n = 1064)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 1064,
+        "reader": "central",
+        "assessment": "Local versus central pathology report",
+        "groups": [
+          {
+            "group": "Evaluable for growth through serosa",
+            "numerator": 24,
+            "denominator": 1064
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834053/",
+          "text": "Growth through serosa | 1064 | 162 | 24 | 2% | 0 | 0% | 24 | 100% | 0.76"
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "29097500": {
+      "pmid": "29097500",
+      "reviewedBy": "Gemini",
+      "groups": {
+        "Bioclinical score 0 to 1 factors (IHC)": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        },
+        "Bioclinical score 2 to 4 factors (IHC)": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        },
+        "Bioclinical score 0 to 1 factors (digital GEP)": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        },
+        "Bioclinical score 2 to 4 factors (digital GEP)": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        },
+        "Dual protein expresser (MYC+/BCL2+ by IHC)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "MYC/BCL2 dual protein expression"
+        },
+        "Non-dual protein expresser (IHC)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "MYC/BCL2 dual protein expression"
+        },
+        "Dual MYC/BCL2 mRNA expresser (digital GEP)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "MYC/BCL2 dual mRNA expression"
+        },
+        "Non-dual MYC/BCL2 mRNA expresser (digital GEP)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "MYC/BCL2 dual mRNA expression"
+        },
+        "BCL2 >70% by IHC": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "BCL2 protein (>70% IHC)"
+        },
+        "BCL2 <70% by IHC": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "BCL2 protein (>70% IHC)"
+        },
+        "BCL2 >50% by IHC": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "BCL2 protein (>50% IHC)"
+        },
+        "BCL2 <50% by IHC": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "BCL2 protein (>50% IHC)"
+        },
+        "GCB by Hans IHC": {
+          "decision": "characteristic",
+          "characteristic": "subtype"
+        },
+        "Non-GCB by Hans IHC": {
+          "decision": "characteristic",
+          "characteristic": "subtype"
+        },
+        "GCB by Lymph2Cx": {
+          "decision": "characteristic",
+          "characteristic": "subtype"
+        },
+        "Non-GCB/ABC by Lymph2Cx": {
+          "decision": "characteristic",
+          "characteristic": "subtype"
+        }
+      },
+      "endpoints": {
+        "Post-transplant event-free survival at 3 years": {
+          "decision": "canonical",
+          "canonical": "efs",
+          "evidence": "The same four factor model predicted EFS for the 54 patients who received ASCT. Specifically, the post-transplant 3-year EFS was 68% vs. 34% for 0–1 vs. 2–4 factors, respectively (log-rank P=0.013) assessing MYC and BCL2 by IHC, and 53% vs. 18% for 0=1 vs. 2–4 factors, respectively (log-rank P=0.008) when assessing MYC and BCL2 by digital GEP."
+        }
+      }
+    },
+    "29106448": {
+      "pmid": "29106448",
+      "reviewedBy": "Gemini",
+      "groups": {
+        "Enoxaparin plus standard treatment": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Enoxaparin plus standard treatment",
+          "drugIds": [
+            "enoxaparin"
+          ],
+          "evidence": "Patients were randomized 1 : 1 between a control arm receiving standard treatment and an intervention arm receiving standard treatment with the addition of enoxaparin."
+        },
+        "Standard treatment alone": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Standard treatment alone",
+          "evidence": "Patients were randomized 1 : 1 between a control arm receiving standard treatment and an intervention arm receiving standard treatment with the addition of enoxaparin."
+        },
+        "Limited disease": {
+          "decision": "characteristic",
+          "characteristic": "stage"
+        },
+        "Extensive disease": {
+          "decision": "characteristic",
+          "characteristic": "stage"
+        }
+      },
+      "endpoints": {
+        "Venous thromboembolism": {
+          "decision": "none",
+          "note": "Specific thromboembolic adverse event; no canonical endpoint."
+        },
+        "Cumulative incidence of venous thromboembolism at 6 months": {
+          "decision": "none",
+          "note": "Specific thromboembolic adverse event cumulative incidence; no canonical endpoint."
+        },
+        "Hemorrhagic events": {
+          "decision": "none",
+          "note": "Specific hemorrhagic adverse event category; no canonical endpoint."
+        },
+        "Fatal hemorrhagic events": {
+          "decision": "none",
+          "note": "Specific fatal hemorrhagic adverse event category; no canonical endpoint."
+        }
+      }
+    },
+    "29120699": {
+      "pmid": "29120699",
+      "reviewedBy": "Gemini",
+      "groups": {},
+      "endpoints": {
+        "End-of-treatment objective response rate": {
+          "decision": "canonical",
+          "canonical": "orr",
+          "evidence": "Response rate was measured by RECIST Criteria Version 1.1 using CT/MRI after 3 cycles, at end of treatment (after 5th or 6th cycle) and at follow up evaluations."
+        },
+        "Outpatient infusion during cycle 1": {
+          "decision": "none",
+          "note": "Care-delivery setting proportion during cycle 1; no canonical endpoint."
+        },
+        "Grade 3 to 4 treatment-related neuropathic pain": {
+          "decision": "none",
+          "note": "Specific grade 3 to 4 adverse event; no canonical endpoint."
+        },
+        "Grade 3 to 4 treatment-related pruritus": {
+          "decision": "none",
+          "note": "Specific grade 3 to 4 adverse event; no canonical endpoint."
+        },
+        "Grade 3 to 4 treatment-related cough": {
+          "decision": "none",
+          "note": "Specific grade 3 to 4 adverse event; no canonical endpoint."
+        },
+        "Grade 3 to 4 treatment-related capillary leak syndrome": {
+          "decision": "none",
+          "note": "Specific grade 3 to 4 adverse event; no canonical endpoint."
+        }
+      }
+    },
+    "29190319": {
+      "pmid": "29190319",
+      "reviewedBy": "Gemini",
+      "groups": {
+        "Netherlands cohort": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        },
+        "United Kingdom cohort": {
+          "decision": "characteristic",
+          "characteristic": "other"
+        }
+      },
+      "endpoints": {
+        "Patients with at least one pathology item changed after central review": {
+          "decision": "none",
+          "note": "Central pathology review discrepancy rate; no canonical endpoint."
+        },
+        "Trial ineligibility after central pathology review": {
+          "decision": "none",
+          "note": "Trial eligibility change rate after pathology review; no canonical endpoint."
+        },
+        "Ineligible patients reclassified as low risk": {
+          "decision": "none",
+          "note": "Pathology review reclassification proportion; no canonical endpoint."
+        },
+        "Ineligible patients reclassified as carcinosarcoma": {
+          "decision": "none",
+          "note": "Pathology review histological reclassification proportion; no canonical endpoint."
+        },
+        "Pathology item discrepancy rate": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in histological type": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in histological grade (endometrioid carcinoma)": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in myometrial invasion": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in cervical stromal involvement": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in lymph-vascular space invasion": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        },
+        "Discrepancy in growth through serosa": {
+          "decision": "none",
+          "note": "Item-level pathology discrepancy proportion; no canonical endpoint."
+        }
+      }
+    }
+  }
+}

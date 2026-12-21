@@ -16,6 +16,7 @@
  * Only one source:  npm run fetch:universe -- --only=nci-cancer-drugs,ctgov
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { siteAuxData } from "../src/lib/convex-site";
 import { join } from "node:path";
 import { FDA_OCE_URL, decodeEntities, getJson, getText, parseOcePage, sleep, stripTags, today } from "./feed-utils";
 
@@ -42,8 +43,10 @@ function save(name: string, data: Envelope): void {
 
 function previous(name: string): Envelope | null {
   const p = join(OUT_DIR, `${name}.json`);
-  if (!existsSync(p)) return null;
-  try { return JSON.parse(readFileSync(p, "utf8")) as Envelope; } catch { return null; }
+  if (existsSync(p)) {
+    try { return JSON.parse(readFileSync(p, "utf8")) as Envelope; } catch { return null; }
+  }
+  try { return siteAuxData<Envelope>(`universe-lists/${name}`); } catch { return null; }
 }
 
 /** Run one source. On failure keep the previous snapshot and record the error. */

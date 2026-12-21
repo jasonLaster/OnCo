@@ -24,6 +24,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { siteAuxData } from "../src/lib/convex-site";
 
 export const CACHE = join(process.cwd(), "src", "data", "doi-exists.json");
 const DATA = join(process.cwd(), "src", "data");
@@ -83,23 +84,44 @@ function walk(dir: string, files: string[] = []): string[] {
   return files;
 }
 
-/** Every DOI written in src/data, with the places it is written (file:line, relative to the repo). */
+/** Every DOI written in src/data and the materialized Convex edition, with the places it is written. */
 export function corpusDois(): Map<string, string[]> {
   const out = new Map<string, string[]>();
+  const add = (doi: string, loc: string) => {
+    const at = out.get(doi) ?? [];
+    at.push(loc);
+    out.set(doi, at);
+  };
   for (const f of walk(DATA)) {
     const rel = relative(process.cwd(), f);
     for (const { doi, line } of doisInText(readFileSync(f, "utf8"))) {
-      const at = out.get(doi) ?? [];
-      at.push(`${rel}:${line}`);
-      out.set(doi, at);
+      add(doi, `${rel}:${line}`);
+    }
+  }
+  const lockPath = join(process.cwd(), "convex-edition.lock.json");
+  if (existsSync(lockPath)) {
+    const lock = JSON.parse(readFileSync(lockPath, "utf8")) as { manifestSha256?: string };
+    const entitiesPath = lock.manifestSha256 ? join(process.cwd(), ".convex-edition", lock.manifestSha256, "entities.json") : "";
+    if (entitiesPath && existsSync(entitiesPath)) {
+      const entities = JSON.parse(readFileSync(entitiesPath, "utf8")) as Array<{ id?: string; kind?: string }>;
+      for (const entity of entities) {
+        const label = `convex:${entity.kind ?? "entity"}:${entity.id ?? "unknown"}`;
+        for (const { doi } of doisInText(JSON.stringify(entity))) {
+          add(doi, label);
+        }
+      }
     }
   }
   return out;
 }
 
 export function readCache(): DoiCache {
-  if (!existsSync(CACHE)) return { fetched: "", source: "", dois: {} };
-  return JSON.parse(readFileSync(CACHE, "utf8")) as DoiCache;
+  if (existsSync(CACHE)) return JSON.parse(readFileSync(CACHE, "utf8")) as DoiCache;
+  try {
+    return siteAuxData<DoiCache>("doi-exists");
+  } catch {
+    return { fetched: "", source: "", dois: {} };
+  }
 }
 
 let last = 0;

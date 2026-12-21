@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { siteAuxObject } from "../../../src/lib/convex-site";
 import { parseArgs } from "node:util";
 import { buildArticle } from "../convex/lib/jats.js";
 import { createRpcClient, isLoopbackUrl, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
@@ -123,9 +124,18 @@ export function selectPapers(
 
 function readOptionalPaperHints(root = REPO_ROOT): PaperHints {
   const file = join(root, "src", "data", "paper-ids.json");
-  if (!existsSync(file)) return {};
-  const parsed = JSON.parse(readFileSync(file, "utf8")) as { ids?: PaperHints };
-  return parsed.ids ?? {};
+  if (existsSync(file)) {
+    const parsed = JSON.parse(readFileSync(file, "utf8")) as { ids?: PaperHints };
+    return parsed.ids ?? {};
+  }
+  if (root === REPO_ROOT) {
+    try {
+      return siteAuxObject<PaperHints>("paper-ids/ids");
+    } catch {
+      return {};
+    }
+  }
+  return {};
 }
 
 export async function loadPapers(scope: PaperScope = "extracted"): Promise<Paper[]> {

@@ -18,6 +18,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { paperIdsSnapshot } from "../src/data/paper-ids";
 import { graph } from "../src/lib/graph";
 import type { Paper } from "../src/lib/schema";
 import { normaliseDoi } from "./lib/duplicate-records";
@@ -78,7 +79,12 @@ async function crossref(doi: string): Promise<PaperIdEntry | null> {
 }
 
 export function readSnapshot(): PaperIdSnapshot {
-  return existsSync(SNAPSHOT) ? (JSON.parse(readFileSync(SNAPSHOT, "utf8")) as PaperIdSnapshot) : { fetched: "", source: ESUMMARY, ids: {}, dois: {} };
+  if (existsSync(SNAPSHOT)) return JSON.parse(readFileSync(SNAPSHOT, "utf8")) as PaperIdSnapshot;
+  try {
+    return paperIdsSnapshot();
+  } catch {
+    return { fetched: "", source: ESUMMARY, ids: {}, dois: {} };
+  }
 }
 
 async function main() {

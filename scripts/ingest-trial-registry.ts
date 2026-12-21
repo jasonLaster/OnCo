@@ -1,6 +1,6 @@
 /** Offline join of fetch-trial-registry.py's complete projection to the current Git graph.
  * Run on Modal. Only the generated shard files come back. See docs/TRIAL-REGISTRY.md. */
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { graph } from "../src/lib/graph";
 import { norm } from "../src/lib/completeness";
@@ -8,7 +8,7 @@ import { isNotAProductKey } from "./drug-key-guard";
 import { acceptedCrossReferences, assertNoContacts, ownRegistryIds, unexpectedSharedRegistrations,
   type ParticipationStudy } from "./trial-participation";
 import { registryTable, type Measure } from "./registry-measures";
-import { STORE, readShard, shard, shardPath, writeShard } from "./trial-registry-store";
+import { STORE, hasShard, readShard, shard, writeShard } from "./trial-registry-store";
 import type { CtgovStudy } from "./wave6-shared";
 
 type Study = ParticipationStudy & CtgovStudy & {
@@ -106,7 +106,7 @@ export function assemble(input: Input, index: ReturnType<typeof catalogue>) {
   for (const [key, rows] of byShard) {
     rows.sort((a, b) => a.nct.localeCompare(b.nct));
     const included = new Set(rows.map(r => r.nct));
-    if (existsSync(shardPath(STORE, key))) for (const old of readShard(STORE, key)) {
+    if (hasShard(STORE, key)) for (const old of readShard(STORE, key)) {
       if (!included.has(old.nct) && !withdrawn.has(old.nct))
         throw new Error(`Registry scope lost ${old.nct}, review before replacing shard ${key}`);
     }

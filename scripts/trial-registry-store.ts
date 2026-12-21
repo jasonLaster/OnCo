@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { siteAuxData, siteAuxFilesByPrefix, siteContentRow } from "../src/lib/convex-site";
 import type { RegistryRow } from "./ingest-trial-registry";
 
 export const STORE = "src/data/trial-registry";
@@ -17,7 +18,22 @@ export function shardPath(root: string, key: string) {
   return join(root, key.padStart(2, "0"));
 }
 
+export function hasShard(root: string, key: string): boolean {
+  const dir = shardPath(root, key);
+  if (existsSync(dir)) return true;
+  if (root === STORE) {
+    return siteContentRow(`aux/trial-registry/${key.padStart(2, "0")}`) !== undefined;
+  }
+  return false;
+}
+
 export function storeKeys(root: string) {
+  if (root === STORE && !existsSync(root)) {
+    return siteAuxFilesByPrefix("trial-registry").map(({ name }) => {
+      if (!/^(?:[0-2]\d|3[01])$/.test(name)) throw new Error(`Unexpected registry entry ${name}`);
+      return String(Number(name));
+    });
+  }
   return readdirSync(root).sort().map(name => {
     if (!/^(?:[0-2]\d|3[01])$/.test(name)) throw new Error(`Unexpected registry entry ${name}`);
     return String(Number(name));
@@ -59,35 +75,66 @@ export function writeShard(root: string, key: string, rows: RegistryRow[], cap =
   writeFileSync(join(dir, manifest), JSON.stringify(summary) + "\n");
 }
 
-/** Drain the iterator to check the full uncompressed stream, including any missing tail. */
-export function* readShard(root: string, key: string): Generator<RegistryRow> {
-  const dir = shardPath(root, key);
-  const expected = JSON.parse(readFileSync(join(dir, manifest), "utf8"));
-  const names = readdirSync(dir).filter(n => n !== manifest).sort();
-  if (!names.length || names.length !== expected.parts || names.some((n, i) => n !== partName(i)))
-    throw new Error(`Missing or unexpected part in ${dir}`);
+function* verifyAndYieldParts(
+  label: string,
+  key: string,
+  expected: { parts: number; rows: number; sha256: string },
+  parts: Array<{ name: string; bytes: Buffer }>,
+): Generator<RegistryRow> {
+  if (!parts.length || parts.length !== expected.parts || parts.some((p, i) => p.name !== partName(i)))
+    throw new Error(`Missing or unexpected part in ${label}`);
   const hash = createHash("sha256");
   let previous = "", count = 0;
-  for (const name of names) {
-    const path = join(dir, name);
-    if (statSync(path).size > MAX_PART_BYTES) throw new Error(`Oversized registry part ${path}`);
-    const bytes = readFileSync(path);
+  for (const { name, bytes } of parts) {
+    const partLabel = `${label}/${name}`;
+    if (bytes.length > MAX_PART_BYTES) throw new Error(`Oversized registry part ${partLabel}`);
     if (bytes[3] !== 0 || bytes.readUInt32LE(4) !== 0 || bytes[9] !== 255)
-      throw new Error(`Unexpected gzip header in ${path}`);
+      throw new Error(`Unexpected gzip header in ${partLabel}`);
     const raw = gunzipSync(bytes);
     hash.update(raw);
-    if (raw.at(-1) !== 10) throw new Error(`Empty or truncated part ${path}`);
+    if (raw.at(-1) !== 10) throw new Error(`Empty or truncated part ${partLabel}`);
     for (const line of raw.toString("utf8", 0, raw.length - 1).split("\n")) {
       const row: RegistryRow = JSON.parse(line);
       if (!/^NCT\d{8}$/.test(row.nct) || shard(row.nct) !== key || row.nct <= previous)
-        throw new Error(`Wrong range, overlap or unordered NCT ${row.nct} in ${path}`);
+        throw new Error(`Wrong range, overlap or unordered NCT ${row.nct} in ${partLabel}`);
       previous = row.nct;
       count++;
       yield row;
     }
   }
   if (count !== expected.rows || hash.digest("hex") !== expected.sha256)
-    throw new Error(`Registry row count or hash mismatch in ${dir}`);
+    throw new Error(`Registry row count or hash mismatch in ${label}`);
+}
+
+/** Drain the iterator to check the full uncompressed stream, including any missing tail. */
+export function* readShard(root: string, key: string): Generator<RegistryRow> {
+  const dir = shardPath(root, key);
+  if (root === STORE && !existsSync(dir)) {
+    const padded = key.padStart(2, "0");
+    const entry = siteAuxData<{
+      manifest: { parts: number; rows: number; sha256: string };
+      gzipBase64?: string;
+      parts?: Array<{ name: string; gzipBase64: string }>;
+    }>(`trial-registry/${padded}`);
+    const parts = entry.parts
+      ? entry.parts.map(p => ({ name: p.name, bytes: Buffer.from(p.gzipBase64, "base64") }))
+      : entry.gzipBase64 !== undefined
+        ? [{ name: partName(0), bytes: Buffer.from(entry.gzipBase64, "base64") }]
+        : [];
+    yield* verifyAndYieldParts(`aux/trial-registry/${padded}`, key, entry.manifest, parts);
+    return;
+  }
+  const expected = JSON.parse(readFileSync(join(dir, manifest), "utf8"));
+  const names = readdirSync(dir).filter(n => n !== manifest).sort();
+  if (!names.length || names.length !== expected.parts || names.some((n, i) => n !== partName(i)))
+    throw new Error(`Missing or unexpected part in ${dir}`);
+  const parts: Array<{ name: string; bytes: Buffer }> = [];
+  for (const name of names) {
+    const path = join(dir, name);
+    if (statSync(path).size > MAX_PART_BYTES) throw new Error(`Oversized registry part ${path}`);
+    parts.push({ name, bytes: readFileSync(path) });
+  }
+  yield* verifyAndYieldParts(dir, key, expected, parts);
 }
 
 /** Validate the pulled copy on the destination filesystem before replacing any old parts. */

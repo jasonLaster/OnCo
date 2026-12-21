@@ -18,7 +18,9 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import { drugKeys, nameParts, norm } from "../src/lib/completeness";
-import list from "../src/data/universe-lists/fda-oncology-approvals.json";
+import { siteAuxData } from "../src/lib/convex-site";
+
+const list = siteAuxData<{ checked: string; items: Array<{ date: string; title: string; url: string; drugs: Array<{ generic?: string; brand?: string }>; accelerated: boolean; text: string }> }>("universe-lists/fda-oncology-approvals");
 
 const OUT = join(process.cwd(), "src", "data", "fda-oce-events.ts");
 

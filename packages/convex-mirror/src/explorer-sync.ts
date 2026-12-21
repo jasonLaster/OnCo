@@ -12,6 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { siteAuxObject } from "../../../src/lib/convex-site";
 import { parseArgs } from "node:util";
 import { convexEdition } from "../../../src/lib/convex-edition";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
@@ -47,11 +48,20 @@ export function buildSliceEvidenceBody(collections: Record<string, unknown[]>) {
 
 function readOptionalPaperIds(root = REPO_ROOT): Record<string, { title?: string; year?: number }> {
   const file = path.join(root, "src", "data", "paper-ids.json");
-  if (!existsSync(file)) return {};
-  const parsed = JSON.parse(readFileSync(file, "utf8")) as {
-    ids?: Record<string, { title?: string; year?: number }>;
-  };
-  return parsed.ids ?? {};
+  if (existsSync(file)) {
+    const parsed = JSON.parse(readFileSync(file, "utf8")) as {
+      ids?: Record<string, { title?: string; year?: number }>;
+    };
+    return parsed.ids ?? {};
+  }
+  if (root === REPO_ROOT) {
+    try {
+      return siteAuxObject<Record<string, { title?: string; year?: number }>>("paper-ids/ids");
+    } catch {
+      return {};
+    }
+  }
+  return {};
 }
 
 const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max - 1) + "…" : text);

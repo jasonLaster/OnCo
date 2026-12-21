@@ -17,8 +17,9 @@
  *   npx tsx scripts/institution-coverage.ts --json             machine-readable
  */
 import { recordEval } from "./evals/capture";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { siteAuxData } from "../src/lib/convex-site";
 import { graph } from "../src/lib/graph";
 import { host, norm } from "../src/lib/completeness";
 
@@ -69,7 +70,10 @@ type Item = { name: string; aka?: string; website?: string; [k: string]: unknown
 export type Coverage = { list: string; total: number; ours: number; pct: number; held: Array<{ item: Item; id: string }>; missing: Item[] };
 
 export function coverage(list: string): Coverage {
-  const data = JSON.parse(readFileSync(join(process.cwd(), "src", "data", "universe-lists", `${list}.json`), "utf8")) as { items: Item[] };
+  const localPath = join(process.cwd(), "src", "data", "universe-lists", `${list}.json`);
+  const data = existsSync(localPath)
+    ? (JSON.parse(readFileSync(localPath, "utf8")) as { items: Item[] })
+    : structuredClone(siteAuxData<{ items: Item[] }>(`universe-lists/${list}`));
   // The Japanese list carries the ministry's Japanese name, and an English name only where one has been checked.
   for (const it of data.items) if (!it.name && typeof it.ja === "string") it.name = it.ja;
   const g = graph();

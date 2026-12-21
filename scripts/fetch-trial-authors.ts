@@ -40,6 +40,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { siteAuxObject } from "../src/lib/convex-site";
 import { graph } from "../src/lib/graph";
 import type { Entity } from "../src/lib/schema";
 import { personTrialAuthorship, trialReports, type CachedAuthor, type CachedPaperAuthors, type TrialPaperAuthorCache } from "../src/data/person-trial-authorship";
@@ -190,7 +191,9 @@ async function main(): Promise<void> {
   const trials = all.filter((e) => e.kind === "trial");
   const papers = all.filter((e) => e.kind === "paper");
   const paperById = new Map(papers.map((p) => [p.id, p]));
-  const cache: TrialPaperAuthorCache = existsSync(CACHE_FILE) ? (JSON.parse(readFileSync(CACHE_FILE, "utf8")) as TrialPaperAuthorCache) : {};
+  const cache: TrialPaperAuthorCache = existsSync(CACHE_FILE)
+    ? (JSON.parse(readFileSync(CACHE_FILE, "utf8")) as TrialPaperAuthorCache)
+    : structuredClone(siteAuxObject<TrialPaperAuthorCache>("trial-paper-authors"));
 
   const wanted = [...new Set(trialReports(trials, papers).map((r) => r.paperId))].sort(cmp);
   console.log(`${wanted.length} papers report a trial; ${wanted.filter((id) => cache[id]).length} already cached`);

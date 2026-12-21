@@ -25,11 +25,12 @@
  * the spans worth reading again. Any other span not found, a full-text or table span or a context span (which the
  * schema says is often in the methods), is `fulltext-or-table`: this script does not fetch full text.
  */
-import { readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { z } from "zod";
 import { argumentGraph, namedSlices } from "../../src/data/reasoning";
+import { siteAuxData } from "../../src/lib/convex-site";
 import type { ArgumentGraph } from "../../src/lib/reasoning/argument";
 import { hashStatement, normalizeStatement } from "../../src/lib/reasoning/statements";
 import { sha256Hex } from "../../src/lib/reasoning/proof";
@@ -285,7 +286,10 @@ function isCliEntrypoint(metaUrl: string): boolean {
 }
 
 const readLedger = (): Ledger | undefined => {
-  try { return JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as Ledger; } catch { return undefined; }
+  if (existsSync(LEDGER_PATH)) {
+    try { return JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as Ledger; } catch { return undefined; }
+  }
+  try { return siteAuxData<Ledger>("recheck/source-snapshots"); } catch { return undefined; }
 };
 
 async function main() {

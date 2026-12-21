@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dedupeOce, type OceApproval } from "./fetch-universe-regulatory";
-import list from "../src/data/universe-lists/fda-oncology-approvals.json";
+import { siteAuxData } from "../src/lib/convex-site";
+
+const list = siteAuxData<{ total: number; items: OceApproval[] }>("universe-lists/fda-oncology-approvals");
 
 const item = (date: string, title: string, url: string, via: OceApproval["via"] = "live"): OceApproval => ({ date, title, url, drugs: [], accelerated: false, text: "", via });
 const OLD = "https://www.fda.gov/drugs/resources-information-approved-drugs/";

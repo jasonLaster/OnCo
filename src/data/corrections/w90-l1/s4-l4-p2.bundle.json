@@ -1,0 +1,872 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s4-l4-p2",
+  "wave": "90",
+  "paperResults": {
+    "25754329": [
+      {
+        "kind": "event-count",
+        "id": "25754329-high",
+        "cohort": "p694-high",
+        "endpoint": "Complete or partial response among patients with high melanoma cell PD-L1 expression",
+        "endpointType": "surrogate",
+        "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases, high melanoma cell PD-L1 expression on optional biopsy (4 of the 12 patients with a recent biopsy, Extended Data Table 4)",
+        "groupBasis": "single-group",
+        "subgroup": {
+          "definition": "High PD-L1 expression on melanoma cells in a pretreatment biopsy",
+          "basis": "measured-characteristic",
+          "containedIn": "p694-radvax"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "(body)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+          "text": "None of the patients with PD-L1hi on melanoma cells had a CR/PR, and all rapidly progressed and died (Fig. 4f–g)."
+        },
+        "context": {
+          "location": "(body)",
+          "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+        },
+        "groups": [
+          {
+            "group": "Radiotherapy followed by ipilimumab",
+            "events": 0
+          }
+        ]
+      }
+    ],
+    "34385340": [
+      {
+        "kind": "observed-proportion",
+        "id": "34385340-new-g34-lab-ae",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "New grade 3 or 4 laboratory adverse events (CTCAE v5.0)",
+        "endpointDefinition": "Patients developing any new grade 3 or grade 4 laboratory adverse event per CTCAE version 5.0 after onset of 90Y-FAPI-46 treatment, related or unrelated.",
+        "endpointType": "safety",
+        "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+        "groupBasis": "single-group",
+        "analysisSet": "safety",
+        "source": {
+          "section": "abstract",
+          "location": "Abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": "New laboratory G3 or G4 toxicities were noted in 4 patients (44%, n = 2 patients with thrombocytopenia only, n = 2 patients with new onset of thrombocytopenia and anemia)."
+        },
+        "context": {
+          "location": "RESULTS › Patient Characteristics; RESULTS › Adverse Events and Follow-up",
+          "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1). … During follow-up, 4 patients showed new grade 3 or grade 4 laboratory toxicities (Table 3; Fig. 3). These 4 new adverse events were grade 3 thrombocytopenia (n = 4) possibly related to 90Y-FAPI-46 and were also in temporal relation to either tumor progression or initiation of other concomitant systemic therapy (Fig. 3). One patient showed new grade 3 anemia, and 2 patients showed new increases of hepatic or pancreatobiliary serum markers greater than or equal to grade 3 (Table 3)."
+        },
+        "sourceConflict": {
+          "text": "One patient showed new grade 3 anemia, and 2 patients showed new increases of hepatic or pancreatobiliary serum markers greater than or equal to grade 3 (Table 3).",
+          "location": "RESULTS › Adverse Events and Follow-up",
+          "note": "The abstract states n = 2 patients had new onset of thrombocytopenia and anemia, whereas Results and Table 3 report only 1 patient (11%) with new grade 3 anemia (2 other patients already had grade 3 anemia at baseline)."
+        },
+        "assessment": "During follow-up after onset of 90Y-FAPI-46 treatment (median follow-up 44 d, IQR 36–83.5 d), graded per CTCAE v5.0",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 4
+        },
+        "groups": [
+          {
+            "group": "90Y-FAPI-46 radioligand therapy",
+            "numerator": 4,
+            "denominator": 9,
+            "percent": 44
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34385340-new-g3-thrombocytopenia",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "New grade 3 thrombocytopenia (CTCAE v5.0)",
+        "endpointDefinition": "New grade 3 thrombocytopenia (platelets) per CTCAE version 5.0 during follow-up, rated possibly related to 90Y-FAPI-46.",
+        "endpointType": "safety",
+        "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+        "groupBasis": "single-group",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "TABLE 3., Any new G3/G4 AE (%)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": " | Any new G3/G4 AE (%) | — |  | — |  | 1 (11%) |  | 4 (44%) |  | — |  | 1 (11%) |  | 1 (11%) |  | 1 (11%) |  | 2 (22%) |  | — |  | — |  | "
+        },
+        "contextHeader": {
+          "location": "TABLE 3.",
+          "text": " |  | WBCs | ANC | Hb | PLTs | sCr | T Bil | AST | ALT | GGT | ALP | Amylase | New G3/G4 AE (laboratory)"
+        },
+        "context": {
+          "location": "RESULTS › Patient Characteristics; RESULTS › Adverse Events and Follow-up",
+          "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1). … These 4 new adverse events were grade 3 thrombocytopenia (n = 4) possibly related to 90Y-FAPI-46 and were also in temporal relation to either tumor progression or initiation of other concomitant systemic therapy (Fig. 3)."
+        },
+        "assessment": "During follow-up after onset of 90Y-FAPI-46 treatment (median follow-up 44 d, IQR 36–83.5 d), graded per CTCAE v5.0",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 3
+        },
+        "groups": [
+          {
+            "group": "90Y-FAPI-46 radioligand therapy",
+            "numerator": 4,
+            "denominator": 9,
+            "percent": 44
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34385340-uptake-scintigraphy",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "Sufficient focal 90Y-FAPI-46 tumour uptake on posttreatment bremsstrahlung scintigraphy",
+        "endpointType": "biomarker",
+        "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+        "groupBasis": "single-group",
+        "analysisSet": "as-treated",
+        "source": {
+          "section": "abstract",
+          "location": "Abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": "Posttreatment 90Y-FAPI-46 bremsstrahlung scintigraphy demonstrated sufficient 90Y-FAPI-46 uptake in tumor lesions in 7 of 9 patients (78%)."
+        },
+        "assessment": "Posttreatment 90Y-FAPI-46 bremsstrahlung scintigraphy performed approximately 24 h (or 0.5 h) after cycle 1",
+        "groups": [
+          {
+            "group": "90Y-FAPI-46 radioligand therapy",
+            "numerator": 7,
+            "denominator": 9,
+            "percent": 78
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34385340-dosimetry-kidney",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "Renal absorbed radiation dose per cycle",
+        "endpointType": "biomarker",
+        "population": "Ferdinandus and colleagues compassionate-access case series: patients undergoing posttreatment renal PET dosimetry (n = 4)",
+        "groupBasis": "single-group",
+        "analysisSet": "evaluable",
+        "nAnalysed": 4,
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Treatment and Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": "Median renal absorbed dose was 0.52 Gy/GBq (IQR, 0.41–0.65 Gy/GBq; n = 4) per cycle."
+        },
+        "measure": "Renal absorbed radiation dose per cycle",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "90Y-FAPI-46 radioligand therapy (renal dosimetry)",
+            "n": 4,
+            "summary": {
+              "statistic": "median",
+              "value": 0.52,
+              "spread": {
+                "type": "iqr",
+                "lower": 0.41,
+                "upper": 0.65
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34385340-dosimetry-marrow",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "Bone marrow absorbed radiation dose over all cycles",
+        "endpointType": "biomarker",
+        "population": "Ferdinandus and colleagues compassionate-access case series: patients undergoing blood-based bone marrow dosimetry (n = 5)",
+        "groupBasis": "single-group",
+        "analysisSet": "evaluable",
+        "nAnalysed": 5,
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Treatment and Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": "A median bone marrow absorbed dose of 0.04 Gy/GBq (IQR, 0.03–0.06 Gy/GBq; n = 5) was observed over all cycles."
+        },
+        "measure": "Bone marrow absorbed radiation dose over all cycles",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "90Y-FAPI-46 radioligand therapy (bone marrow dosimetry)",
+            "n": 5,
+            "summary": {
+              "statistic": "median",
+              "value": 0.04,
+              "spread": {
+                "type": "iqr",
+                "lower": 0.03,
+                "upper": 0.06
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34385340-dosimetry-tumor",
+        "cohort": "p698-ferdinandus-all",
+        "endpoint": "Target tumour lesion absorbed radiation dose after cycle 1",
+        "endpointType": "biomarker",
+        "population": "Ferdinandus and colleagues compassionate-access case series: target tumour lesions with available PET dosimetry after cycle 1 (9 lesions in 6 patients)",
+        "analysisUnit": "lesions",
+        "groupBasis": "single-group",
+        "analysisSet": "evaluable",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Treatment and Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+          "text": "Lesion dosimetry was available for 9 lesions in 6 patients, exemplarily shown for patient 2 (Fig. 2). Median tumor effective half-life was 8.7 h (range, 5.5−18 h). Median dose absorbed by tumor lesions after the first cycle was 1.28 Gy/GBq (IQR, 0.83–1.71 Gy/GBq) per cycle for target lesions and 0.95 Gy/GBq (IQR, 0.74–1.32 Gy/GBq) for secondary lesions."
+        },
+        "measure": "Target tumour lesion absorbed radiation dose after cycle 1",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "Target tumour lesions (cycle 1)",
+            "summary": {
+              "statistic": "median",
+              "value": 1.28,
+              "spread": {
+                "type": "iqr",
+                "lower": 0.83,
+                "upper": 1.71
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "36709639": [
+      {
+        "kind": "observed-proportion",
+        "id": "36709639-cr",
+        "cohort": "p697-glemarec",
+        "endpoint": "Complete response",
+        "endpointType": "clinical",
+        "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+        "groupBasis": "received-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Tumor assessment and patient survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+          "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+        },
+        "context": {
+          "location": "Results, Tumor assessment and patient survival",
+          "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+        },
+        "assessment": "Best overall response by RECIST. Crude comparison of patients who did and did not receive local ablative treatment, without adjustment. Local treatment began a median of 4.4 months after systemic treatment started (range 0 to 47.1) and 13 patients had it before systemic treatment, so the groups are exposed to time bias; the paper's Cox models use a time-dependent variable to avoid guarantee-time bias.",
+        "groups": [
+          {
+            "group": "Systemic treatment with local ablative treatment",
+            "numerator": 34,
+            "denominator": 40
+          },
+          {
+            "group": "Systemic treatment alone",
+            "numerator": 12,
+            "denominator": 62
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "36709639-progression",
+        "cohort": "p697-glemarec",
+        "endpoint": "Disease progression",
+        "endpointType": "clinical",
+        "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+        "groupBasis": "received-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Tumor assessment and patient survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+          "text": "Fifteen patients (37.5%) in the LAT group and 47 patients (75.8%) in the group without LAT progressed."
+        },
+        "context": {
+          "location": "Results, Tumor assessment and patient survival",
+          "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+        },
+        "assessment": "By the time of analysis. Crude comparison of patients who did and did not receive local ablative treatment, without adjustment. Local treatment began a median of 4.4 months after systemic treatment started (range 0 to 47.1) and 13 patients had it before systemic treatment, so the groups are exposed to time bias; the paper's Cox models use a time-dependent variable to avoid guarantee-time bias.",
+        "groups": [
+          {
+            "group": "Systemic treatment with local ablative treatment",
+            "numerator": 15,
+            "denominator": 40
+          },
+          {
+            "group": "Systemic treatment alone",
+            "numerator": 47,
+            "denominator": 62
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "36709639-death",
+        "cohort": "p697-glemarec",
+        "endpoint": "Death from metastatic disease",
+        "endpointType": "clinical",
+        "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+        "groupBasis": "received-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Tumor assessment and patient survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+          "text": "At the time of analysis, 5 (12.5%) and 22 patients (35.5%) in the LAT and no-LAT group, respectively, died of their metastatic disease."
+        },
+        "context": {
+          "location": "Results, Tumor assessment and patient survival",
+          "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+        },
+        "assessment": "By the time of analysis. Crude comparison of patients who did and did not receive local ablative treatment, without adjustment. Local treatment began a median of 4.4 months after systemic treatment started (range 0 to 47.1) and 13 patients had it before systemic treatment, so the groups are exposed to time bias; the paper's Cox models use a time-dependent variable to avoid guarantee-time bias.",
+        "groups": [
+          {
+            "group": "Systemic treatment with local ablative treatment",
+            "numerator": 5,
+            "denominator": 40
+          },
+          {
+            "group": "Systemic treatment alone",
+            "numerator": 22,
+            "denominator": 62
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36709639-os-0-adj",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p697-glemarec",
+        "endpoint": "Overall survival by time-dependent local treatment",
+        "endpointType": "clinical",
+        "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 50.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+          "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+        },
+        "context": {
+          "location": "Results, Tumor assessment and patient survival",
+          "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+        },
+        "group": "Systemic treatment with local ablative treatment",
+        "referenceGroup": "Systemic treatment alone",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Cox model with time-dependent local treatment",
+          "covariates": [
+            "Local ablative treatment (time-dependent)",
+            "Number of metastases",
+            "Bone metastases only",
+            "Subtype"
+          ]
+        },
+        "estimate": 0.13,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.04,
+          "upper": 0.38
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36709639-pfs-0-adj",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p697-glemarec",
+        "endpoint": "Progression-free survival by time-dependent local treatment",
+        "endpointType": "clinical",
+        "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+        "groupBasis": "received-treatment",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.001
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 50.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+          "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+        },
+        "context": {
+          "location": "Results, Tumor assessment and patient survival",
+          "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+        },
+        "group": "Systemic treatment with local ablative treatment",
+        "referenceGroup": "Systemic treatment alone",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Cox model with time-dependent local treatment",
+          "covariates": [
+            "Local ablative treatment (time-dependent)",
+            "Number of metastases",
+            "Bone metastases only",
+            "Liver metastases",
+            "Subtype"
+          ]
+        },
+        "estimate": 0.35,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.19,
+          "upper": 0.65
+        }
+      }
+    ],
+    "40055382": [
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40055382-cd4-total-pcr-adj",
+        "cohort": "p695-eortc10994-mif",
+        "endpoint": "Pathological complete response (pCR) by total-area CD4+ T-helper density",
+        "endpointDefinition": "ypT0/is ypN0",
+        "endpointType": "surrogate",
+        "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with multiplex immunofluorescence data (n = 478)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.026,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald"
+        },
+        "nAnalysed": 478,
+        "biomarker": "CD4+ T-helper cell density (cells/mm2)",
+        "compartment": "total-tumour",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+          "text": "Among the different cell subpopulations, CD4 + T-helpers in the total area (ORadj = 1.79, 95% CI 1.07–2.97, p = 0.026) and intra-tumoral CD8+ cytotoxic T-cells (ORadj = 1.83, 95% CI 1.05–3.20, p = 0.033) were associated with improved pCR (Fig. 3C, D)."
+        },
+        "context": {
+          "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+          "text": "Upon the application of an established workflow and tissue/staining quality control, immune cell quantification could be performed in a total of 478 patients (n = 468 for tumor area analysis; 10 patients had only stroma area for analysis)."
+        },
+        "perUnit": "continuous cell-density increment (as modeled in logistic regression)",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "tumor size",
+            "nodal status",
+            "treatment"
+          ],
+          "stratifiedBy": [
+            "subtype"
+          ]
+        },
+        "estimate": 1.79,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.07,
+          "upper": 2.97
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40055382-cd8-intratumoral-pcr-adj",
+        "cohort": "p695-eortc10994-mif",
+        "endpoint": "Pathological complete response (pCR) by intra-tumoral CD8+ cytotoxic T-cell density",
+        "endpointDefinition": "ypT0/is ypN0",
+        "endpointType": "surrogate",
+        "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with tumour-area multiplex immunofluorescence data (n = 468)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.033,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald"
+        },
+        "nAnalysed": 468,
+        "biomarker": "CD8+ cytotoxic T-cell density (cells/mm2)",
+        "compartment": "tumour",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+          "text": "Among the different cell subpopulations, CD4 + T-helpers in the total area (ORadj = 1.79, 95% CI 1.07–2.97, p = 0.026) and intra-tumoral CD8+ cytotoxic T-cells (ORadj = 1.83, 95% CI 1.05–3.20, p = 0.033) were associated with improved pCR (Fig. 3C, D)."
+        },
+        "context": {
+          "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+          "text": "Upon the application of an established workflow and tissue/staining quality control, immune cell quantification could be performed in a total of 478 patients (n = 468 for tumor area analysis; 10 patients had only stroma area for analysis)."
+        },
+        "perUnit": "continuous cell-density increment (as modeled in logistic regression)",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "tumor size",
+            "nodal status",
+            "treatment"
+          ],
+          "stratifiedBy": [
+            "subtype"
+          ]
+        },
+        "estimate": 1.83,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.05,
+          "upper": 3.2
+        }
+      }
+    ],
+    "40570257": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40570257-atm-rt-progression-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p695-msk-atm-rt",
+        "endpoint": "Irradiated tumour progression (cumulative incidence)",
+        "endpointDefinition": "Radiographic or pathologically confirmed progression and/or relapse within the radiotherapy planning target volume, with death as competing risk",
+        "endpointType": "clinical",
+        "population": "MSKCC patients with ATM missense mutations who received radiotherapy (168 patients with 343 irradiated lesions across all ATM genotypes; the hazard ratio compares lesions in tumours with new pathogenic against benign ATM missense mutations, and the number of lesions or patients in that contrast is not printed)",
+        "analysisUnit": "lesions",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+          "text": "We found that tumors with new pathogenic ATM missense mutations were significantly associated with improved irradiated tumor control than those with benign missense mutations, according to a multivariable model (hazard ratio, 0.58 [95% CI, 0.35 to 0.95]; P = .03, Fig 4C, Data Supplement, Table S9)."
+        },
+        "context": {
+          "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+          "text": "Next, we evaluated the association between ATM genotypes and irradiated tumor progression among 168 patients with ATM missense mutations who received RT to 343 lesions."
+        },
+        "group": "New pathogenic ATM missense mutations",
+        "referenceGroup": "Benign ATM missense mutations",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "fine-gray",
+          "covariates": [
+            "cancer types",
+            "age",
+            "TP53 mutations",
+            "gross disease",
+            "metastatic status",
+            "biological effect dose",
+            "RT sites"
+          ]
+        },
+        "estimate": 0.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.35,
+          "upper": 0.95
+        }
+      }
+    ],
+    "40952741": [
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40952741-brca1-hispanic-vs-non-hispanic-or",
+        "cohort": "p696-inspire-known-ethnicity",
+        "endpoint": "Pathogenic or likely pathogenic variant in BRCA1",
+        "endpointDefinition": "Unadjusted contingency-table odds ratio of carrying a P/LP BRCA1 germline variant in Hispanic women (22 of 737, 3.0%) versus non-Hispanic women (25 of 1545, 1.6%).",
+        "endpointType": "biomarker",
+        "population": "INSPIRE women with breast cancer and known self-reported ethnicity (Hispanic n = 737; non-Hispanic n = 1545)",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "self-reported",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal"
+        },
+        "biomarker": "BRCA1 germline P/LP variant",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Hispanic (BRCA1)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439053/",
+          "text": "Hispanic | 22 (3.0) | 715 (97.0) | 1.87 (1.04-3.34) | .03 | 16 (2.2) | 721 (97.8) | 0.71 (0.39-1.23) | .24"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Characteristic | BRCA1, No. (%) | OR (95% CI) | P value | BRCA2, No. (%) | OR (95% CI) | P value"
+        },
+        "context": {
+          "location": "Table 2, Non-Hispanic",
+          "text": "Non-Hispanic | 25 (1.6) | 1520 (98.4) | 1 [Reference] | 47 (3.0) | 1498 (97.0) | 1 [Reference]"
+        },
+        "sourceConflict": {
+          "text": "Table 2 reported the prevalence of P/LP variants in BRCA1 that were more likely to be identified in 22 of 737 Hispanic women (3.0%) compared with 25 of 1545 non-Hispanic women (1.6%) (OR, 1.87; 95% CI, 1.04-3.34; P = .02).",
+          "location": "Results",
+          "note": "Abstract and Results print P = .02, whereas Table 2 prints .03; recomputing from the printed 2x2 counts (22/715 vs 25/1520) gives Pearson chi-square P = 0.032 and two-sided Fisher exact P = 0.040."
+        },
+        "group": "Hispanic",
+        "referenceGroup": "Non-Hispanic",
+        "adjustment": "unadjusted",
+        "estimate": 1.87,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.04,
+          "upper": 3.34
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40952741-brca2-hispanic-vs-non-hispanic-or",
+        "cohort": "p696-inspire-known-ethnicity",
+        "endpoint": "Pathogenic or likely pathogenic variant in BRCA2",
+        "endpointDefinition": "Unadjusted contingency-table odds ratio of carrying a P/LP BRCA2 germline variant in Hispanic women (16 of 737, 2.2%) versus non-Hispanic women (47 of 1545, 3.0%).",
+        "endpointType": "biomarker",
+        "population": "INSPIRE women with breast cancer and known self-reported ethnicity (Hispanic n = 737; non-Hispanic n = 1545)",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "self-reported",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.24,
+          "relation": "equal"
+        },
+        "biomarker": "BRCA2 germline P/LP variant",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Hispanic (BRCA2)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439053/",
+          "text": "Hispanic | 22 (3.0) | 715 (97.0) | 1.87 (1.04-3.34) | .03 | 16 (2.2) | 721 (97.8) | 0.71 (0.39-1.23) | .24"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Characteristic | BRCA1, No. (%) | OR (95% CI) | P value | BRCA2, No. (%) | OR (95% CI) | P value"
+        },
+        "context": {
+          "location": "Table 2, Non-Hispanic",
+          "text": "Non-Hispanic | 25 (1.6) | 1520 (98.4) | 1 [Reference] | 47 (3.0) | 1498 (97.0) | 1 [Reference]"
+        },
+        "group": "Hispanic",
+        "referenceGroup": "Non-Hispanic",
+        "adjustment": "unadjusted",
+        "estimate": 0.71,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.39,
+          "upper": 1.23
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40952741-brca1-vs-brca2-hispanic-vs-non-hispanic-or",
+        "cohort": "p696-inspire-carriers-known-ethnicity",
+        "endpoint": "BRCA1 vs BRCA2 pathogenic or likely pathogenic variant among carriers",
+        "endpointDefinition": "Unadjusted contingency-table odds ratio of carrying a P/LP BRCA1 variant rather than a BRCA2 variant among Hispanic carriers (22 BRCA1, 57.9%; 16 BRCA2, 42.1%; 1 Hispanic patient carried both variants) versus non-Hispanic carriers (25 BRCA1, 34.7%; 47 BRCA2, 65.3%).",
+        "endpointType": "biomarker",
+        "population": "INSPIRE women with breast cancer and known ethnicity carrying a P/LP BRCA1 or BRCA2 variant (Hispanic 38 variant counts in 37 women; non-Hispanic 72 women)",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "self-reported",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal"
+        },
+        "biomarker": "BRCA1 vs BRCA2 germline P/LP variant",
+        "source": {
+          "section": "full-text",
+          "location": "Table 3, Hispanic",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439053/",
+          "text": "Hispanic | 22 (57.9) | 16 (42.1) | 2.58 (1.16-5.88) | .02"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Characteristic | No. (%) with P/LP variant | OR (95% CI) | P value"
+        },
+        "context": {
+          "location": "Table 3, Non-Hispanic",
+          "text": "Non-Hispanic | 25 (34.7) | 47 (65.3) | 1 [Reference]"
+        },
+        "group": "Hispanic",
+        "referenceGroup": "Non-Hispanic",
+        "adjustment": "unadjusted",
+        "estimate": 2.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.16,
+          "upper": 5.88
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "40952741-brca1-or-brca2-black-vs-white-or",
+        "cohort": "p696-inspire-black-white",
+        "endpoint": "Pathogenic or likely pathogenic variant in either BRCA1 or BRCA2",
+        "endpointDefinition": "Unadjusted contingency-table odds ratio of carrying a P/LP germline variant in either BRCA1 or BRCA2 among African American or Black women (11 of 136, 8.1%) versus White women (80 of 1666, 4.8%).",
+        "endpointType": "biomarker",
+        "population": "INSPIRE African American or Black (n = 136) and White (n = 1666) women with breast cancer",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "self-reported",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.09,
+          "relation": "equal"
+        },
+        "biomarker": "BRCA1 or BRCA2 germline P/LP variant",
+        "source": {
+          "section": "full-text",
+          "location": "Table 4, African American or Black",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12439053/",
+          "text": "African American or Black | 11 (8.1) | 123 (91.9) | 1.74 (0.91-3.36) | .09"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Characteristic | No. (%) with BRCA1 or BRCA2 | OR (95% CI) | P value"
+        },
+        "context": {
+          "location": "Table 4, White",
+          "text": "White | 80 (4.8) | 1586 (95.2) | 1 [Reference]"
+        },
+        "sourceConflict": {
+          "text": "African American or Black | 136 (5.7) | 7 (5.1) | 4 (2.9) | 11 (8.1) | 125 (91.9)",
+          "location": "Table 1, African American or Black",
+          "note": "Table 4 prints 123 (91.9) VUS or negative for African American or Black women (11 + 123 = 134, which would give OR 1.77), whereas Table 1 prints 125 (91.9) out of 136 (11/125 vs 80/1586 yields the printed OR 1.74 and chi-square P = 0.092)."
+        },
+        "group": "African American or Black",
+        "referenceGroup": "White",
+        "adjustment": "unadjusted",
+        "estimate": 1.74,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.91,
+          "upper": 3.36
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "melanoma-io": {
+      "defeaters": [
+        {
+          "id": "25754329-dlt-claim-no-control",
+          "target": {
+            "claim": "25754329-dlt-claim"
+          },
+          "basis": {
+            "result": "25754329-dlt"
+          },
+          "kind": "undercutting",
+          "status": "open",
+          "statement": "RADVAX had no comparison arm. The protocol counted only specified toxicities during treatment and shortly afterwards. Extended Data Table 2 lists grade 3 toxicities of twelve kinds (including four cases of anaemia) with no grade 4; by the protocol definition none was dose-limiting, so no dose-limiting toxicity does not mean no serious side effects."
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "paper-yazaki-alphamissense-ddr-jcopo-2025",
+      "kind": "paper",
+      "name": "AlphaMissense for Identifying Pathogenic Missense Mutations in DNA Damage Repair Genes in Cancer",
+      "aka": [],
+      "tldr": "Across 56,965 MSK-IMPACT patients and a 2,076-patient TCGA/PCAWG validation cohort, AlphaMissense newly classified 17.5% of unique DNA damage repair (DDR) missense variants as pathogenic; predictions tracked homologous recombination deficiency (Sig3) in core-HR genes and an association with improved irradiated tumour control in ATM (multivariable HR 0.58, 95% CI 0.35 to 0.95; P = 0.03), but failed to identify functional POLE mutations.",
+      "summary": "Yazaki and colleagues evaluated AlphaMissense pathogenicity predictions for missense variants in six commonly mutated DNA damage repair (DDR) genes (ATM, BRCA1, BRCA2, PALB2, RAD51C, and POLE) across 56,965 patients with advanced cancer sequenced by MSK-IMPACT (April 2015 to March 2023) and a validation cohort of 2,076 breast, ovarian, pancreatic, and prostate (BOPP) cancers from TCGA/PCAWG.\n\nOf 6,743 unique DDR missense mutations in MSK-IMPACT, AlphaMissense newly identified 1,182 (17.5%) as pathogenic alongside 148 (2.2%) known pathogenic and 4,757 (70.5%) benign variants. Among MSK-IMPACT BOPP cancers with biallelic core-HR missense mutations (n = 187; 18 newly pathogenic), mutational signature 3 (Sig3) positivity was higher in newly identified pathogenic mutations than in benign mutations (66.7% vs 35.2%, P = 0.021) and did not differ from known pathogenic mutations (66.7% vs 61.9%, P = 0.87). In TCGA/PCAWG BOPP cancers (13 newly pathogenic), Sig3 positivity was higher than in wild-type tumours (46.2% vs 19.2%, P = 0.036) but lower than in known pathogenic tumours (46.2% vs 83.1%, P = 0.004). Conversely, among 937 MSK-IMPACT patients with POLE missense mutations, newly identified pathogenic exonuclease-domain variants did not differ from benign variants in tumour mutation burden (median 12.8 vs 9.7 mut/Mb, P = 0.31) or POLE signature exposure (P = 0.56), and had substantially lower TMB than known pathogenic variants (12.8 vs 124 mut/Mb, P < 0.001). Among 2,153 patients with ATM missense mutations, newly identified pathogenic variants showed lower TP53 comutation rates than benign variants (30.5% vs 54.6%, P < 0.001), comparable to known pathogenic variants (30.5% vs 31.9%, P = 0.72), and in 168 patients receiving radiotherapy to 343 lesions, newly identified pathogenic ATM missense mutations were associated with lower irradiated tumour progression in a multivariable Fine-Gray competing-risk model (HR 0.58, 95% CI 0.35 to 0.95; P = 0.03).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "JCO Precision Oncology",
+          "url": "https://doi.org/10.1200/PO-24-00908"
+        },
+        {
+          "label": "PubMed 40570257",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40570257/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc",
+        "breast-hr-positive",
+        "breast-her2-positive",
+        "ovarian",
+        "pancreatic",
+        "prostate"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [
+        "brca",
+        "tp53"
+      ],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "JCO Precision Oncology",
+      "year": 2025,
+      "doi": "10.1200/PO-24-00908",
+      "pmid": "40570257",
+      "authors": "Yazaki S, Pei X, Powell S, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12203982",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Of 6,743 unique missense mutations across six DDR genes in 56,965 MSK-IMPACT patients, 1,182 (17.5%) were newly classified as pathogenic by AlphaMissense, 148 (2.2%) were known pathogenic, and 4,757 (70.5%) were benign.",
+        "In MSK-IMPACT BOPP cancers with biallelic core-HR missense mutations, Sig3 positivity was higher with newly identified pathogenic variants than benign variants (66.7% vs 35.2%, P = 0.021) and similar to known pathogenic variants (66.7% vs 61.9%, P = 0.87); in TCGA/PCAWG BOPP cancers, Sig3 positivity was higher than wild-type (46.2% vs 19.2%, P = 0.036) but lower than known pathogenic variants (46.2% vs 83.1%, P = 0.004).",
+        "In 937 MSK-IMPACT patients with POLE missense mutations, newly identified pathogenic exonuclease-domain mutations did not increase TMB (12.8 vs 9.7 mut/Mb, P = 0.31) or POLE mutational signature (P = 0.56) compared with benign mutations, and remained far below known pathogenic mutations (12.8 vs 124 mut/Mb, P < 0.001).",
+        "In 2,153 MSK-IMPACT patients with ATM missense mutations, newly identified pathogenic mutations had lower TP53 comutation than benign mutations (30.5% vs 54.6%, P < 0.001; vs known pathogenic 31.9%, P = 0.72), and among 168 patients irradiated across 343 lesions, were associated with improved irradiated tumour control (multivariable Fine-Gray HR 0.58, 95% CI 0.35 to 0.95; P = 0.03)."
+      ],
+      "whatItMeans": "AlphaMissense can flag candidate pathogenic missense variants in core homologous recombination genes and ATM, but its accuracy is strongly gene-dependent (failing for POLE) and requires functional and clinical validation before guiding treatment.",
+      "caveats": [
+        "Retrospective clinicogenomic cohort study; missense variants with ambiguous AlphaMissense predictions were excluded from classification.",
+        "Biallelic newly identified pathogenic core-HR missense sample sizes were small (n = 18 in MSK-IMPACT and n = 13 in TCGA/PCAWG), and PARP inhibitor clinical benefit was anecdotal (3 patients).",
+        "For the radiotherapy progression Fine-Gray model (168 patients, 343 lesions), exact time origin relative to radiotherapy start or completion and event counts were not printed in the main text."
+      ],
+      "participants": 56965
+    }
+  ]
+}

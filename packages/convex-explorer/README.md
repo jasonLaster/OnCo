@@ -9,12 +9,14 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
 1. Choose the [public query endpoint](../../docs/convex/OPERATIONS.md#choose-the-endpoint).
    The default is `http://127.0.0.1:3210`. To use another deployment, set `VITE_CONVEX_URL` to
    its public client origin before starting Vite or building. Keep credentials out of this value.
-2. If the deployment already has Explorer data, skip to step 3. Otherwise, check the
-   [sync settings and destination](../../docs/convex/OPERATIONS.md#sync-the-explorer) first.
-   The following command runs from the repository root. It can retire missing evidence, publish
-   an edition and prune the catalogue. **Write operation, not run here.**
+2. If the deployment already has Explorer data, skip to step 3. Otherwise, set up the published edition with the
+   [edition bootstrap](../../docs/convex/OPERATIONS.md#build-from-an-edition), then check the
+   [sync settings and destination](../../docs/convex/OPERATIONS.md#sync-the-explorer).
+   The following command runs from the repository root, on Node through tsx and never Bun
+   ([why](../../docs/convex/OPERATIONS.md#runtime-for-revision-writers)). The default sync needs the matching published
+   edition and writes derived tables only. **Write operation, not run here.**
    ```bash
-   bun run packages/convex-mirror/src/explorer-sync.ts sync
+   npx tsx packages/convex-mirror/src/explorer-sync.ts sync
    ```
 3. From the repository root, start the client.
    ```bash

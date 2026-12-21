@@ -65,7 +65,7 @@ Never print a key.
 ## Explorer content
 
 Content is deliberately not continuous. An unaudited wave has put a wrong figure live before, so the Explorer
-data sync (`packages/convex-mirror/src/explorer-sync.ts sync --allow-remote`) runs by hand after a wave's
+data sync (`npx tsx packages/convex-mirror/src/explorer-sync.ts sync --allow-remote`, on Node, never Bun) runs by hand after a wave's
 audit lands on `main`. Read the hosted edition and commit from `explorer:overview` before and after the sync.
 
 ## Pull requests

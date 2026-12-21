@@ -44,7 +44,9 @@ identifier (PMID) and use `PMID/id` when a result has an id, otherwise `PMID/~<1
 identity are numbered `.2`, `.3`. The older `PMID/@ordinal` form is read but no longer written as a head by the edition
 cutover, `--promote-evidence`, `plan-assembled`, `plan-pool` or a forward shadow dump; see the next two sections for the
 index and for what a legacy head still means. A slice records its
-position in the registry and its ordered collection names. Each member has a key prefixed by the slice id
+position in the registry and its ordered collection names, plus `_editionOrder`, the field order of the slice as authored (keys with an undefined value
+included). The edition writer and the Explorer sync build that body with the same function, so the index revision of a slice is its head revision. The compressed
+`_editionOrder` depends on the runtime's zlib; see [Runtime for revision writers](OPERATIONS.md#runtime-for-revision-writers). Each member has a key prefixed by the slice id
 and a position in its collection. Bindings use the result id, consumers use `tool#card` and other members
 use their own id. A cohort protocol uses the trial id and the first cohort id.
 
@@ -116,7 +118,7 @@ with a new plan if the result is wrong. The writers are also frozen during the h
   re-read against the store.
 - The generic `stage` path (`evidence-cli.ts stage`, and the stage step of any author that does not set `expectedSeq`):
   it stages and promotes what it is given against revisions only.
-- Bundle promotion (`pool-promote.ts`): it stages a bundle's rows and promotes them without `expectedSeq`.
+- Bundle promotion (`pool-promote.ts --apply`; Node only for plans with entity or slice rows): it stages a bundle's rows and promotes them without `expectedSeq`.
 - C1 `promote-all` (`edition-cutover.ts`): it plans the whole Git edition, stages it and promotes it without `expectedSeq`.
   It is the bootstrap, and is safe only under the enforced writer freeze of the cutover.
 - A stale `plan-shadow` or `shadow-sync sync` plan: it is checked by revision only, so a promotion between planning and

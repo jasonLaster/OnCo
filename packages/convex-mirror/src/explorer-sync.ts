@@ -1,13 +1,15 @@
 /**
- * Single-process, in-memory Bun + TypeScript sync & verification CLI for the Convex-only OnCo Explorer.
+ * Single-process, in-memory sync & verification CLI for the Convex-only OnCo Explorer. Run it from the repository root
+ * on Node through tsx (never Bun for `sync`: the revisions it computes depend on the runtime's zlib, see revision-runtime.ts):
  *
- *   bun run packages/convex-mirror/src/explorer-sync.ts sync [--promote-evidence] [--skip-evidence] [--skip-edges] [--all-edges] [--workers N] [--config FILE] [--allow-remote]
- *   bun run packages/convex-mirror/src/explorer-sync.ts status [--convex-url URL]
- *   bun run packages/convex-mirror/src/explorer-sync.ts verify [--convex-url URL]
+ *   npx tsx packages/convex-mirror/src/explorer-sync.ts sync [--promote-evidence] [--skip-evidence] [--skip-edges] [--all-edges] [--workers N] [--config FILE] [--allow-remote]
+ *   npx tsx packages/convex-mirror/src/explorer-sync.ts status [--convex-url URL]
+ *   npx tsx packages/convex-mirror/src/explorer-sync.ts verify [--convex-url URL]
  *
- * Zero temp files, zero gzip round-trips, zero Python/Node subprocess hops: loads `graph()`, `paperResults`,
- * and `argumentData` once in memory (~1.6s on Bun) and streams idempotent diffs straight to Convex.
- * Evidence promotion is opt-in (`--promote-evidence`) so `edition-cutover.ts` owns the published edition.
+ * Zero temp files, zero gzip round-trips, zero subprocess hops: loads `graph()`, `paperResults`, and `argumentData`
+ * once in memory and streams idempotent diffs straight to Convex. The default sync needs the matching published
+ * edition and writes derived tables only. Evidence promotion is opt-in (`--promote-evidence`) so `edition-cutover.ts`
+ * owns the published edition.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -32,7 +34,8 @@ import {
   sha256Hex,
   type RpcClient,
 } from "./client";
-import { fieldOrder } from "./edition-cutover";
+import { sliceEvidenceBody } from "./edition-cutover";
+import { assertRevisionRuntime, describeRuntime, isEntryPoint } from "./revision-runtime";
 import { contentResultKeys } from "./result-key";
 import { paperResultsV3Reader } from "../../../src/lib/paper-results-v3";
 import { buildProtocolSpecs, cohortProtocolToSpec, type CohortProtocolRow, type ProtocolSpec } from "../../../src/lib/reasoning/protocol-spec";
@@ -46,8 +49,17 @@ export function resolveSyncEvidenceMode(opts: { skipEvidence?: boolean; promoteE
   return !opts.promoteEvidence;
 }
 
-export function buildSliceEvidenceBody(collections: Record<string, unknown[]>) {
-  return { collections: Object.keys(collections), _editionOrder: fieldOrder(collections) };
+/** The slice registry row, built by the same function as the edition writer's (edition-cutover.ts). */
+export const buildSliceEvidenceBody = sliceEvidenceBody;
+
+/**
+ * The registry body for slice `ordinal`, built from the slices as authored. The Explorer corpus also keeps a JSON
+ * projection of the slices for its own use; that projection drops undefined-valued keys, so a revision built from it
+ * differs from the head the edition writer stored.
+ */
+export function authoredSliceBody(authored: ReadonlyArray<readonly [string, Record<string, unknown[]>]>, ordinal: number, sliceId: string) {
+  if (authored[ordinal]?.[0] !== sliceId) throw Error("Slice order differs from the authored slices: " + sliceId);
+  return buildSliceEvidenceBody(authored[ordinal][1]);
 }
 
 function readOptionalPaperIds(root = REPO_ROOT): Record<string, { title?: string; year?: number }> {
@@ -1241,6 +1253,9 @@ export async function buildCorpusInMemory() {
   const rawPaperResults = viaJson(paperResults) as Record<string, Array<Record<string, unknown>>>;
   const paperIdsRaw = readOptionalPaperIds();
   const slices = viaJson(reasoning.namedSlices) as Array<[string, Record<string, unknown[]>]>;
+  // The slice revision records the authored field order, undefined-valued keys included, as the edition writer does.
+  // `slices` above is the JSON projection, which drops them, so it must not feed the revision.
+  const authoredSlices: ReadonlyArray<readonly [string, Record<string, unknown[]>]> = reasoning.namedSlices as unknown as ReadonlyArray<readonly [string, Record<string, unknown[]>]>;
   const rawProtocols =
     (reasoning as { cohortProtocols?: unknown[] }).cohortProtocols ??
     convexEdition()?.graph.cohortProtocols ??
@@ -1647,7 +1662,7 @@ export async function buildCorpusInMemory() {
 
   slices.forEach(([sliceId, collections], sliceOrdinal) => {
     incEvidence("slice");
-    const sliceValue = buildSliceEvidenceBody(collections);
+    const sliceValue = authoredSliceBody(authoredSlices, sliceOrdinal, sliceId);
     const sliceRev = sha256Hex(canonical(sliceValue));
     evidenceRows.push({
       kind: "slice",
@@ -2447,15 +2462,16 @@ async function cmdSync(opts: {
   allEdges: boolean;
   workers: number;
 }) {
+  assertRevisionRuntime("sync");
   const started = performance.now();
   const cfg = loadConfig(opts.config);
   const mirror = createRpcClient(cfg.site, cfg.token, "/mirror", { allowRemote: opts.allowRemote });
   const evidenceClient = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: opts.allowRemote });
 
-  console.log("[bun-sync] loading full OnCo graph + evidence corpus in memory...");
+  console.log("[sync] loading full OnCo graph + evidence corpus in memory...");
   const corpus = await buildCorpusInMemory();
   console.log(
-    `[bun-sync] loaded in ${corpus.loadMs}ms: ${corpus.entities.length} entities, ` +
+    `[sync] loaded in ${corpus.loadMs}ms: ${corpus.entities.length} entities, ` +
       `${corpus.evidenceRows.length} evidence rows, ${corpus.evidenceIndex.length} index rows (commit ${corpus.commit.slice(0, 9)})`,
   );
 
@@ -2673,7 +2689,7 @@ async function cmdSync(opts: {
 
   const receipt = {
     ok: true,
-    runtime: `bun ${typeof Bun !== "undefined" ? Bun.version : "node"}`,
+    runtime: describeRuntime(),
     loadMs: corpus.loadMs,
     seconds: Number(((performance.now() - started) / 1000).toFixed(2)),
     commit: corpus.commit,
@@ -3151,11 +3167,12 @@ async function main() {
   } else if (cmd === "verify") {
     await cmdVerify({ config: values.config, convexUrl: values["convex-url"] });
   } else {
-    console.error("Usage: bun run packages/convex-mirror/src/explorer-sync.ts <sync|status|verify> [options]");
+    console.error("Usage: npx tsx packages/convex-mirror/src/explorer-sync.ts <sync|status|verify> [options]");
     process.exit(2);
   }
 }
 
-if (import.meta.main) {
+// Not `import.meta.main` alone: it is undefined on Node 20, which would skip the command and exit 0.
+if (isEntryPoint(import.meta)) {
   await main();
 }

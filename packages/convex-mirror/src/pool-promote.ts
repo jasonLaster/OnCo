@@ -1,7 +1,7 @@
 /**
  * Promote reviewed `onco-pool-bundle-v1` files (src/lib/pool-bundle.ts) to Convex.
  *
- *   bun run packages/convex-mirror/src/pool-promote.ts --bundle src/data/pool-bundles/pool-901.json [--bundle ...]
+ *   npx tsx packages/convex-mirror/src/pool-promote.ts --bundle src/data/pool-bundles/pool-901.json [--bundle ...]
  *       Dry run (the default). Validates the bundles against the pinned edition, builds the exact changeset rows
  *       `edition-cutover.ts` would write, and prints row counts by kind. It never contacts Convex.
  *   ... --apply [--config FILE] [--allow-remote]
@@ -14,8 +14,6 @@
  * field order covers them.
  */
 import { createHash } from "node:crypto";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { convexEditionBase, type Edition } from "../../../src/lib/convex-edition";
 import {
@@ -24,7 +22,8 @@ import {
 } from "../../../src/lib/pool-bundle";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
-import { fieldOrder } from "./edition-cutover";
+import { fieldOrder, sliceEvidenceBody } from "./edition-cutover";
+import { assertRevisionRuntime, isEntryPoint } from "./revision-runtime";
 
 export type PromoteRow = {
   kind: string; key: string; op: "put"; ordinal: number; group?: string; graphId?: string; json: string; expectedHeadRev?: string | null;
@@ -94,7 +93,7 @@ export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion
   for (const name of new Set(bundles.flatMap(b => Object.keys(b.graphSlices ?? {})))) {
     const i = sliceAt.get(name)!;
     const slice = merged.graph.slices[i][1];
-    add("slice", name, i, { collections: Object.keys(slice), _editionOrder: fieldOrder(slice) });
+    add("slice", name, i, sliceEvidenceBody(slice));
     for (const collection of Object.keys(BUNDLE_COLLECTIONS) as BundleCollection[]) {
       const keys = written.get(name + "\t" + collection);
       if (!keys) continue;
@@ -134,6 +133,8 @@ export const FOLLOW_UP = [
 ];
 
 export async function apply(plan: Promotion, opts: { config?: string; allowRemote?: boolean }) {
+  // Entity and slice rows store `_editionOrder`, whose bytes depend on the runtime's zlib: refuse before any credential is read.
+  if (plan.rows.some(r => r.kind === "entity" || r.kind === "slice")) assertRevisionRuntime("pool-promote --apply");
   const { config, evidenceClient, head } = await import("./evidence-cli");
   const { fetchLiveHeads, stage, promote } = await import("./evidence");
   const { byteBatches, createRpcClient, loadConfig } = await import("./client");
@@ -194,5 +195,4 @@ async function main() {
   return 0;
 }
 
-const isMain = import.meta.main || (Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url));
-if (isMain) main().then(code => { process.exitCode = code; }).catch(error => { console.error(error); process.exitCode = 1; });
+if (isEntryPoint(import.meta)) main().then(code => { process.exitCode = code; }).catch(error => { console.error(error); process.exitCode = 1; });

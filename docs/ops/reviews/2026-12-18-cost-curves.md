@@ -2201,3 +2201,48 @@ remain the largest Modal opportunities.
 `aiSearch:parseClaimQuery` questions returned **0/5 fallbacks** (all `google/gemini-2.5-flash`, 2.32–7.06 s; HPV no
 wrong endpoint, ctDNA `colorectal`/`prognosis`/`resected` ok). Local `main`, `fork/main`, and PR 571 are all equal at
 `7243a6aa3` (0/0). Coordinator asked to land this review delta. Next 2-hour live probe is due at 8:00 AM PT.
+
+## Delta, 21 December 7:00 AM PT
+
+**9 of 9** curves were **ok** in the 6:00 AM to 7:00 AM PT hour (**154** Modal jobs, **$0.9315** est, **23** failed =
+**$0.1149**), with **0 regressions** and **0 curves rising for two consecutive runs**. Every major cost and latency
+metric moved in the right direction: `Estimated Modal $` fell to **$0.9315** (ending the 2-hour volume rise), `Modal $
+per job` fell a second hour to **$0.0060** (below the $0.0070 median), `Failed jobs $` (**$0.1149**) and `Failed share`
+(**12.3%**) both fell below their medians, `Mean job wall seconds` fell a second hour to **91.1 s**, `CPU used %`
+improved a second hour to **77.2%**, `Jobs over memory request` held at **0.0%** (0/154 jobs, 0 OOMs), `Tokens per
+verified result` fell to **192,890** (within the 25% margin of the 177,200 median), and `Full-suite runs` stayed at **0**.
+
+| Curve | 5 AM PT | 6 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.97 | 0.93 | 0.90 | ok (falling; ended 2-hr rise) |
+| Modal $ per job | 0.0068 | 0.0060 | 0.0070 | ok (falling 2nd hr) |
+| Failed jobs $ | 0.130 | 0.115 | 0.130 | ok (falling, below median) |
+| Failed share of Modal $ | 13.4% | 12.3% | 15.2% | ok (falling, below median) |
+| CPU used of requested | 76.3% | 77.2% | 76.3% | ok (improving 2nd hr) |
+| Jobs over memory request | 0.0% | 0.0% | 19.4% | ok (0/154 jobs; 12/12 typecheck <=3.97 GB) |
+| Mean job wall seconds | 96.5 | 91.1 | 89.0 | ok (falling 2nd hr) |
+| Tokens per verified result | 201,339 | 192,890 | 177,200 | ok (falling, within margin) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Clean Step 2 and low-cost Step 1 failures.** Zero `typecheck`, `gates`, `spans`, `eval`, or `audit` jobs failed in the
+6:00 AM PT hour. All 23 failures (**$0.1149**) were cheap Step 1 checks: `reviews` (10/$0.0501), `pre` (5/$0.0266),
+`open` (5/$0.0229), and `validate` (3/$0.0153). All **12/12** `typecheck` jobs passed (at 4,096–5,120 MiB) with peak RSS
+**3,247–3,971 MB** (median **3,350 MB**), median wall **152.5 s**, median cost **$0.0104**, and 0 OOMs.
+
+**Ledger, pools, and token ratio.** Batches 18–19 (`6f6899c1f`, `f1ccf1468`) landed 12 Wave 90 post-cutover pools
+(`832, 835–845`) on `main`; all 12/12 carry complete `assign`/`run`/`merge` events, bare `t3/pool-NNN` branches, full
+usage, full strict verification (100% spans matched), and 3–8 `modalRuns` each. Together they yielded **477** verified
+results (20–62/pool) across 6 Gemini Neon runs (`832, 835, 838, 840, 842, 843`: 72K–160K total tokens/result, 17.0–23.7
+min/pool) and 6 Claude Sonnet 5.5 runs (`836, 837, 839, 841, 844, 845`: 267K–568K total tokens/result, 15.9–24.3
+min/pool) while Codex stays held until tonight at 9:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Monday 21 December PT Modal spend is **$7.01** across 1,070 jobs
+(`typecheck` 98 jobs = **$1.12** = **16.0%** of spend), **$0.99** under the $8 hold and **$2.99** under the $10 daily
+cap. Hosted ops feedback is unchanged (3 open, 4 in-progress; queue pending 0, delivered 4,056). Routing pools to Codex
+after tonight's 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3% share);
+stopping failed jobs ($23.24/week upper bound, 19.4% share) and `@typescript/native-preview`
+(`fb-31e9b10077b2327be28c76ae`, awaiting owner) remain the largest Modal opportunities.
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `f1ccf1468` (0/0), with 0
+`packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8`. Coordinator asked
+to land this review delta. Next 2-hour live probe is due at 8:00 AM PT.

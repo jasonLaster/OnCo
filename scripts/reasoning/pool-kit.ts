@@ -72,7 +72,7 @@ export function exampleRows(dir?: string, top = 8): Row[] {
     for (const rows of Object.values(convexEdition()?.paperResults ?? {})) ingest(rows as unknown as Row[]);
   }
   // Use the lower third by length to keep the repeated prompt compact.
-  function example(rows: Row[]) {
+  function example(rows: Row[]): Row | undefined {
     const sized = rows.map(r => [JSON.stringify(r).length, r] as const).sort((a, b) => a[0] - b[0]);
     // Older rows may parse while lacking the id, cohort or timing required of new batches.
     const start = Math.floor(sized.length / 3);
@@ -81,12 +81,22 @@ export function exampleRows(dir?: string, top = 8): Row[] {
       const parsed = PaperResultSchema.safeParse(row);
       if (parsed.success && !resultProblems(parsed.data).length) return row;
     }
-    throw Error("No batch-ready example of " + pair(rows[0]));
+    return undefined;
   }
-  const pinned = [...tables.values()].filter(rows => rows.length).map(example);
+  const pinned = [...tables.values()]
+    .filter(rows => rows.length)
+    .map(example)
+    .filter((r): r is Row => r !== undefined);
   for (const r of pinned) byKind.delete(pair(r));
   const common = [...byKind.values()].sort((a, b) => b.length - a.length);
-  return [...pinned.slice(0, top), ...common.slice(0, Math.max(0, top - pinned.length)).map(example)];
+  const extras: Row[] = [];
+  const need = Math.max(0, top - pinned.length);
+  for (const rows of common) {
+    if (extras.length >= need) break;
+    const picked = example(rows);
+    if (picked) extras.push(picked);
+  }
+  return [...pinned.slice(0, top), ...extras];
 }
 
 function between(text: string, from: RegExp, to: RegExp) {

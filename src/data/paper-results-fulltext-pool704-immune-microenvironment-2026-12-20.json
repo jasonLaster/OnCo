@@ -1,0 +1,684 @@
+{
+  "32130895": [
+    {
+      "id": "32130895-rs3366-tfh-gwas",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788; 7,070,031 imputed autosomal variants)",
+      "endpoint": "Association of germline SNP rs3366 (3' UTR of SIK1) with bulk-tumour follicular helper T (TFH) cell infiltration",
+      "endpointDefinition": "Genome-wide significant SNP association (p = 2.99 x 10^-9, printed in PMC XML with multiplication sign encoded as '3': 'p = 2.99 3 10−9').",
+      "endpointType": "biomarker",
+      "kind": "score-difference",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "instrument": "Rank-based inverse normal transformed CIBERSORT follicular helper T (TFH) cell fraction",
+      "group": "rs3366 effect allele (3' UTR of SIK1)",
+      "referenceGroup": "rs3366 reference allele",
+      "difference": 0.155,
+      "direction": "higher",
+      "nAnalysed": 5788,
+      "statedSignificance": "significant",
+      "biomarker": "rs3366 (SIK1 3' UTR)",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › SNP-Level Association with Follicular Helper T Cell Phenotype",
+        "text": "GWASs conducted on 17 immune infiltration phenotypes reveal two independent associations at genome-wide significance (p <5 3 10−8). rs3366, a variant in the 3′ untranslated region (UTR) of SIK1 (effect size = 0.155, p = 2.99 3 10−9), is associated with the amount of follicular helper T (TFH) cells in bulk tumor (Figure 1B)."
+      }
+    },
+    {
+      "id": "32130895-rs4819959-th17-gwas",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788; 7,070,031 imputed autosomal variants)",
+      "endpoint": "Association of germline SNP rs4819959 with T helper 17 (Th17) cell signature",
+      "endpointDefinition": "Th17 cell signature defined by expression of three genes including IL17RA; rs4819959 is a known IL17RA eQTL in 31 GTEx tissues.",
+      "endpointType": "biomarker",
+      "kind": "score-difference",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "instrument": "Rank-based inverse normal transformed Th17 cell gene-expression signature",
+      "group": "rs4819959 effect allele",
+      "referenceGroup": "rs4819959 reference allele",
+      "difference": -0.168,
+      "direction": "lower",
+      "nAnalysed": 5788,
+      "hypothesisTest": {
+        "pValue": 2.52e-16,
+        "relation": "equal"
+      },
+      "biomarker": "rs4819959 (IL17RA eQTL)",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › SNP-Level Association with Follicular Helper T Cell Phenotype",
+        "text": "rs4819959 is associated with the T helper 17 (Th17) cell signature (effect size = −0.168, p = 2.52 × 10−16). The Th17 cell signature phenotype is defined by the expression of three genes, including IL17RA."
+      }
+    },
+    {
+      "id": "32130895-ra-prs-cd8-tcells",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788)",
+      "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating CD8+ T cells",
+      "endpointType": "biomarker",
+      "kind": "score-difference",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "secondary",
+      "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised CD8+ T-cell infiltration",
+      "group": "Higher rheumatoid arthritis polygenic risk score",
+      "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+      "difference": 0.0088,
+      "direction": "higher",
+      "nAnalysed": 5788,
+      "hypothesisTest": {
+        "pValue": 0.0029,
+        "relation": "less-than",
+        "prespecifiedAlpha": 0.0029
+      },
+      "biomarker": "Rheumatoid arthritis polygenic risk score",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+        "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+      }
+    },
+    {
+      "id": "32130895-ra-prs-lymphocytes",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788)",
+      "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating lymphocytes",
+      "endpointType": "biomarker",
+      "kind": "score-difference",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "secondary",
+      "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised lymphocyte infiltration",
+      "group": "Higher rheumatoid arthritis polygenic risk score",
+      "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+      "difference": 0.0091,
+      "direction": "higher",
+      "nAnalysed": 5788,
+      "hypothesisTest": {
+        "pValue": 0.0029,
+        "relation": "less-than",
+        "prespecifiedAlpha": 0.0029
+      },
+      "biomarker": "Rheumatoid arthritis polygenic risk score",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+        "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+      }
+    },
+    {
+      "id": "32130895-ra-prs-macrophages",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788)",
+      "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating macrophages",
+      "endpointType": "biomarker",
+      "kind": "score-difference",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "secondary",
+      "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised macrophage infiltration",
+      "group": "Higher rheumatoid arthritis polygenic risk score",
+      "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+      "difference": -0.0073,
+      "direction": "lower",
+      "nAnalysed": 5788,
+      "hypothesisTest": {
+        "pValue": 0.0029,
+        "relation": "less-than",
+        "prespecifiedAlpha": 0.0029
+      },
+      "biomarker": "Rheumatoid arthritis polygenic risk score",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+        "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+      }
+    },
+    {
+      "id": "32130895-ra-prs-lymphocytes-minus-cd8",
+      "cohort": "p704-shahamatdar-tcga-eur-5788",
+      "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788)",
+      "endpoint": "Sensitivity test of rheumatoid arthritis PRS vs lymphocytes after subtracting CD8+ T cells",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "exploratory",
+      "groups": [
+        "Rheumatoid arthritis PRS",
+        "Lymphocytes minus CD8+ T cells"
+      ],
+      "nAnalysed": 5788,
+      "hypothesisTest": {
+        "pValue": 0.0092,
+        "relation": "equal"
+      },
+      "biomarker": "Rheumatoid arthritis polygenic risk score",
+      "context": {
+        "location": "RESULTS › Overview of Association Analyses",
+        "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+        "text": "To test whether the lymphocyte and CD8+ T cell hits were independent, we subtracted the amount of CD8+ T cells from lymphocytes and repeated the analysis. We no longer observed a significant association between this phenotype and PRS of rheumatoid arthritis (p = 0.0092), demonstrating that the association signal of the lymphocytes phenotype is driven by the CD8+ T cells phenotype."
+      }
+    }
+  ],
+  "33268821": [
+    {
+      "id": "33268821-pcr-overall",
+      "cohort": "p704-park-nac-146",
+      "population": "Patients with invasive breast carcinoma treated with neoadjuvant AC-T or AC-TH chemotherapy profiled with WTS and histopathology (n = 146)",
+      "endpoint": "Pathologic complete response (pCR) rate",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+      "nAnalysed": 146,
+      "groups": [
+        {
+          "group": "All profiled breast cancer patients receiving NAC",
+          "numerator": 55,
+          "denominator": 146,
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Overview of study design and data",
+        "text": "We successfully conducted whole transcriptome sequencing (WTS) and histopathology analysis on 281 tumor samples from 146 cases including 110 longitudinal pairs (Fig. 1 and Supplementary Data 1). Of these patients, 55 (38%) achieved pCR while 91 (62%) harbored residual disease (RD)."
+      }
+    },
+    {
+      "id": "33268821-pcr-baseline-rnaseq",
+      "cohort": "p704-park-nac-t1-rnaseq-112",
+      "population": "Breast cancer patients with baseline (T1) RNA-Seq profiling (n = 112)",
+      "endpoint": "Pathologic complete response (pCR) rate in baseline T1 RNA-Seq cohort",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Patients with pre-treatment (T1) RNA-Seq profiling",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "secondary",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+      "nAnalysed": 112,
+      "groups": [
+        {
+          "group": "Baseline T1 RNA-Seq cohort",
+          "numerator": 42,
+          "denominator": 112,
+          "percent": 37.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Overview of study design and data",
+        "text": "T1 baseline samples were profiled for 112 patients consisting of 42 pCR cases (37.5%) and 70 RD cases (62.5%)."
+      }
+    },
+    {
+      "id": "33268821-pcr-paired-t1-t2-rnaseq",
+      "cohort": "p704-park-nac-paired-t1t2-68",
+      "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68)",
+      "endpoint": "Pathologic complete response (pCR) rate in paired T1 and T2 RNA-Seq cohort",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Patients with paired T1 and T2 RNA-Seq profiling",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "secondary",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+      "nAnalysed": 68,
+      "groups": [
+        {
+          "group": "Paired T1 and T2 RNA-Seq cohort",
+          "numerator": 21,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Overview of study design and data",
+        "text": "Paired T1 and T2 samples were profiled for a subset of 68 patients consisting of 21 pCR cases and 47 RD cases."
+      }
+    },
+    {
+      "id": "33268821-til-increase-t1-t2-pcr",
+      "cohort": "p704-park-nac-pcr-tils-36",
+      "population": "Breast cancer patients achieving pCR with paired T1 and T2 H&E TIL density measurements (n = 36)",
+      "endpoint": "Proportion of pCR patients with TIL density increase from T1 to T2",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Patients achieving pCR with paired T1 and T2 H&E TIL measurements",
+        "basis": "observed-outcome",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "assessment": "Digital H&E image analysis of TIL density change from pre-treatment (T1) to 3 weeks after cycle 1 (T2)",
+      "biomarker": "Tumour-infiltrating lymphocytes (TILs)",
+      "reader": "automated",
+      "groups": [
+        {
+          "group": "TNBC achieving pCR",
+          "numerator": 12,
+          "denominator": 15,
+          "percent": 80
+        },
+        {
+          "group": "Non-TNBC achieving pCR",
+          "numerator": 14,
+          "denominator": 21
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › NAC induced dynamic changes in tumor infiltrating lymphocytes (TILs)",
+        "text": "TIL density increases from T1 to T2 were observed in the pCR cohorts across all subtypes, including 80% of cases (12/15) in TN and 64% of cases (14/21) in non-TN subtypes (Fig. 4b, c and Supplementary Table 3)."
+      }
+    },
+    {
+      "id": "33268821-pcr-by-immune-state-transition",
+      "cohort": "p704-park-nac-immune-transition-34",
+      "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24)",
+      "endpoint": "Pathologic complete response (pCR) rate by on-treatment immune state transition",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Patients with paired T1 and T2 immune state transitions",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-paired-t1t2-68"
+      },
+      "analysis": "exploratory",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+      "biomarker": "Tumour immune state transition (cold/warm/hot)",
+      "groups": [
+        {
+          "group": "Remained immune cold at T1 and T2",
+          "numerator": 0,
+          "denominator": 10
+        },
+        {
+          "group": "Changed to a more immune-stimulated state on-treatment",
+          "numerator": 11,
+          "denominator": 24,
+          "percent": 45.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.097,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "Immune state transition is also linked to pathologic response (p = 0.097). None of the ten patients with tumors that remained immune cold at T1 and T2 achieved pCR compared to 45.8% (11/24) of the cases that changed to a more immune stimulated state on-treatment."
+      }
+    },
+    {
+      "id": "33268821-immune-state-w-to-h-t1-t2",
+      "cohort": "p704-park-nac-w-baseline-26",
+      "population": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26)",
+      "endpoint": "Conversion from baseline immune-warm (W) state to immune-hot (H) state at T2",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Baseline immune-warm (W) tumours with paired T2 profiling",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-paired-t1t2-68"
+      },
+      "analysis": "exploratory",
+      "assessment": "Unsupervised integrative clustering of immune signatures and cell fractions at T1 and T2",
+      "biomarker": "Tumour immune state (warm to hot)",
+      "nAnalysed": 26,
+      "groups": [
+        {
+          "group": "Baseline warm (W) tumours converting to hot (H) at T2",
+          "numerator": 20,
+          "denominator": 26,
+          "percent": 77
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "We observed frequent changes in tumor associated immune states during the course of treatment with 77% of baseline tumors (20/26) classified as W turning into H at T2 and 91% of H tumors (10/11) at T2 switching to W or C at T3 (Fig. 5b)."
+      }
+    },
+    {
+      "id": "33268821-immune-state-h-to-wc-t2-t3",
+      "cohort": "p704-park-nac-h-t2-11",
+      "population": "Patients with immune-hot (H) breast tumours at T2 and residual disease profiled at surgery T3 (n = 11)",
+      "endpoint": "Conversion from immune-hot (H) state at T2 to immune-warm (W) or cold (C) state at surgery (T3)",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Immune-hot (H) tumours at T2 with residual disease profiled at surgery T3",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "assessment": "Unsupervised integrative clustering of immune signatures and cell fractions at T2 and T3",
+      "biomarker": "Tumour immune state (hot to warm/cold)",
+      "nAnalysed": 11,
+      "groups": [
+        {
+          "group": "Immune-hot (H) tumours at T2 switching to W or C at T3",
+          "numerator": 10,
+          "denominator": 11,
+          "percent": 91
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "We observed frequent changes in tumor associated immune states during the course of treatment with 77% of baseline tumors (20/26) classified as W turning into H at T2 and 91% of H tumors (10/11) at T2 switching to W or C at T3 (Fig. 5b)."
+      }
+    },
+    {
+      "id": "33268821-cd4-memory-increase-t1-t2",
+      "cohort": "p704-park-nac-paired-t1t2-68",
+      "population": "Breast cancer patients with paired T1 and T2 RNA-Seq profiling",
+      "endpoint": "Change in relative fraction of CD4+ memory T cells after first cycle of NAC (T2 vs T1)",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "repeated-measurement",
+      "analysis": "exploratory",
+      "groups": [
+        "On-treatment (T2)",
+        "Pre-treatment (T1)"
+      ],
+      "referenceGroup": "Pre-treatment (T1)",
+      "direction": "higher at T2",
+      "hypothesisTest": {
+        "pValue": 3.18e-6,
+        "relation": "equal"
+      },
+      "biomarker": "CD4+ memory T-cell fraction",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "There were significant increases in the relative fractions of CD4+ memory T cells (p = 3.18e−06) and CD8+ T cells (p = 0.0072) after the first cycle of NAC (Supplementary Fig. 5b and Supplementary Table 4) followed by a decrease in the fractions of CD4+ memory T cells and M1 macrophages between on-treatment and surgery."
+      }
+    },
+    {
+      "id": "33268821-cd8-increase-t1-t2",
+      "cohort": "p704-park-nac-paired-t1t2-68",
+      "population": "Breast cancer patients with paired T1 and T2 RNA-Seq profiling",
+      "endpoint": "Change in relative fraction of CD8+ T cells after first cycle of NAC (T2 vs T1)",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "repeated-measurement",
+      "analysis": "exploratory",
+      "groups": [
+        "On-treatment (T2)",
+        "Pre-treatment (T1)"
+      ],
+      "referenceGroup": "Pre-treatment (T1)",
+      "direction": "higher at T2",
+      "hypothesisTest": {
+        "pValue": 0.0072,
+        "relation": "equal"
+      },
+      "biomarker": "CD8+ T-cell fraction",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "There were significant increases in the relative fractions of CD4+ memory T cells (p = 3.18e−06) and CD8+ T cells (p = 0.0072) after the first cycle of NAC (Supplementary Fig. 5b and Supplementary Table 4) followed by a decrease in the fractions of CD4+ memory T cells and M1 macrophages between on-treatment and surgery."
+      }
+    },
+    {
+      "id": "33268821-tn-til-t1-pcr",
+      "cohort": "p704-park-nac-tn",
+      "population": "Triple-negative breast cancer patients treated with neoadjuvant chemotherapy",
+      "endpoint": "Association of baseline (T1) TIL level with NAC pathologic response in TNBC",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Triple-negative breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Pathologic complete response (pCR)",
+        "Residual disease (RD)"
+      ],
+      "referenceGroup": "Residual disease (RD)",
+      "hypothesisTest": {
+        "pValue": 0.0071,
+        "relation": "equal"
+      },
+      "biomarker": "Baseline (T1) TIL density",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Immune responses predicts clinical outcome",
+        "text": "In the TN subtype, NAC response was significantly associated with delta TIL density (p = 0.038) as well as TIL levels at both T1 (p = 0.0071) and T2 (p = 0.024) (Supplementary Fig. 11c–e)."
+      }
+    },
+    {
+      "id": "33268821-tn-til-t2-pcr",
+      "cohort": "p704-park-nac-tn",
+      "population": "Triple-negative breast cancer patients treated with neoadjuvant chemotherapy",
+      "endpoint": "Association of on-treatment (T2) TIL level with NAC pathologic response in TNBC",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Triple-negative breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Pathologic complete response (pCR)",
+        "Residual disease (RD)"
+      ],
+      "referenceGroup": "Residual disease (RD)",
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "relation": "equal"
+      },
+      "biomarker": "On-treatment (T2) TIL density",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Immune responses predicts clinical outcome",
+        "text": "In the TN subtype, NAC response was significantly associated with delta TIL density (p = 0.038) as well as TIL levels at both T1 (p = 0.0071) and T2 (p = 0.024) (Supplementary Fig. 11c–e)."
+      }
+    },
+    {
+      "id": "33268821-tn-delta-til-pcr",
+      "cohort": "p704-park-nac-tn",
+      "population": "Triple-negative breast cancer patients treated with neoadjuvant chemotherapy",
+      "endpoint": "Association of T1-to-T2 delta TIL density with NAC pathologic response in TNBC",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Triple-negative breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Pathologic complete response (pCR)",
+        "Residual disease (RD)"
+      ],
+      "referenceGroup": "Residual disease (RD)",
+      "hypothesisTest": {
+        "pValue": 0.038,
+        "relation": "equal"
+      },
+      "biomarker": "Delta TIL density (T2 minus T1)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Immune responses predicts clinical outcome",
+        "text": "In the TN subtype, NAC response was significantly associated with delta TIL density (p = 0.038) as well as TIL levels at both T1 (p = 0.0071) and T2 (p = 0.024) (Supplementary Fig. 11c–e)."
+      }
+    },
+    {
+      "id": "33268821-tn-ie-til-pcr",
+      "cohort": "p704-park-nac-tn",
+      "population": "Triple-negative breast cancer patients assessed by pathologist for intraepithelial TILs at T1 and T2",
+      "endpoint": "Increase in intraepithelial (IE) TILs from T1 to T2 in pCR vs residual disease in TNBC",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Triple-negative breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-146"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Pathologic complete response (pCR)",
+        "Residual disease (RD)"
+      ],
+      "referenceGroup": "Residual disease (RD)",
+      "direction": "increased only in pCR group",
+      "hypothesisTest": {
+        "pValue": 4.06e-5,
+        "relation": "equal"
+      },
+      "biomarker": "Intraepithelial (IE) TILs",
+      "compartment": "tumour",
+      "reader": "local",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Immune responses predicts clinical outcome",
+        "text": "While the stromal TILs increased from T1 to T2 regardless of pCR status, IE TILs increased only in the pCR group, revealing a link between the intratumoral localization of TILs and NAC response (p = 4.06e−05) (Fig. 7d, e)."
+      }
+    },
+    {
+      "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq biopsies",
+      "kind": "correlation",
+      "variables": [
+        "Baseline (T1) CYT score",
+        "On-treatment (T2) CYT score"
+      ],
+      "coefficient": "spearman",
+      "value": 0.59,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 2.8e-7,
+        "relation": "equal"
+      },
+      "biomarker": "Cytolytic activity (CYT) score",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "CYT scores were also significantly correlated between paired on-treatment and baseline samples (rho = 0.59, p = 2.8e−07) (Fig. 6b)."
+      }
+    },
+    {
+      "population": "HER2-positive breast cancer patients with paired T1 and T2 RNA-Seq biopsies",
+      "kind": "correlation",
+      "variables": [
+        "Baseline (T1) CYT score",
+        "On-treatment (T2) CYT score"
+      ],
+      "subgroup": {
+        "definition": "HER2-positive breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-paired-t1t2-68"
+      },
+      "coefficient": "spearman",
+      "value": 0.69,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "biomarker": "Cytolytic activity (CYT) score",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "In addition, CYT scores were positively correlated between T1 and T2 samples in different subtypes with significant correlations in HER2+ (rho=0.69, p = 0.012) and TN (rho = 0.52, p = 0.012) (Fig. 6c)."
+      }
+    },
+    {
+      "population": "Triple-negative breast cancer patients with paired T1 and T2 RNA-Seq biopsies",
+      "kind": "correlation",
+      "variables": [
+        "Baseline (T1) CYT score",
+        "On-treatment (T2) CYT score"
+      ],
+      "subgroup": {
+        "definition": "Triple-negative breast cancer subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "p704-park-nac-paired-t1t2-68"
+      },
+      "coefficient": "spearman",
+      "value": 0.52,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "biomarker": "Cytolytic activity (CYT) score",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "location": "Results › Profound impact of NAC on the immune landscape",
+        "text": "In addition, CYT scores were positively correlated between T1 and T2 samples in different subtypes with significant correlations in HER2+ (rho=0.69, p = 0.012) and TN (rho = 0.52, p = 0.012) (Fig. 6c)."
+      }
+    }
+  ]
+}

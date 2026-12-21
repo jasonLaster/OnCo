@@ -112,6 +112,7 @@ describe("Explorer public reports", () => {
     expect(matches("/reports/targets.html")).toEqual([]);
     expect(matches("/")[0]?.destination).toBe("/api/ssr?__ssr_path=/");
     expect(matches("/claims")[0]?.destination).toBe("/api/ssr?__ssr_path=/claims");
+    expect(matches("/blog")[0]?.destination).toBe("/api/ssr?__ssr_path=/blog");
     expect(matches("/evals")[0]?.destination).toBe("/evals.html");
     expect(matches("/evals/reports")[0]?.destination).toBe("/evals.html");
     expect(matches("/evals/reports/complex-charts-graph-skill")[0]?.destination).toBe("/evals.html");

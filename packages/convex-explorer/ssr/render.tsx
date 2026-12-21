@@ -135,6 +135,14 @@ export async function renderEvidenceSsr(opts: {
           "Every cancer, drug, target, trial, and paper in one linked graph, compiled into source-verified claims. Built to answer what works, for whom, and where the evidence stops.",
         canonicalPath: "/",
       };
+    } else if (route.view === "blog") {
+      fetchedPrimary = true;
+      meta = {
+        title: "Blog · OnCo",
+        description:
+          "Evidence reviews and other writing from OnCo and the sites around it. Every figure links back to the study it comes from.",
+        canonicalPath: "/blog",
+      };
     } else if (route.view === "docs") {
       fetchedPrimary = true;
       const slug = route.docSlug ?? "";

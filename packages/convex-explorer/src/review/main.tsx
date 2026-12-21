@@ -624,6 +624,8 @@ function App() {
               Evals
             </a>
             <a href="/ops">Ops</a>
+            <span className="nav-sep" aria-hidden="true">·</span>
+            <a href="/blog">Blog</a>
           </div>
           <div className="nav-actions">
             <a

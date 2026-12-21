@@ -177,6 +177,8 @@ export function OpsShell({
             <a href="/ops" aria-current="page">
               Ops
             </a>
+            <span className="ops-nav-sep" aria-hidden="true">·</span>
+            <a href="/blog">Blog</a>
           </div>
           <div className="ops-bar-actions">
             <button

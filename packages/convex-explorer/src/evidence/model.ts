@@ -11,7 +11,7 @@ import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "docs";
+export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "docs" | "blog";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -32,6 +32,9 @@ export function parseEvidencePath(pathname: string): EvidenceRoute {
   if (clean === "/docs" || clean.startsWith("/docs/")) {
     const rest = clean.replace(/^\/docs\/?/, "");
     return { view: "docs", sliceId: "", docSlug: rest ? decodeURIComponent(rest) : "" };
+  }
+  if (clean === "/blog" || clean.startsWith("/blog/")) {
+    return { view: "blog", sliceId: "" };
   }
   if (clean === "/claims" || clean.startsWith("/claims/")) {
     return { view: "claims", sliceId: "" };

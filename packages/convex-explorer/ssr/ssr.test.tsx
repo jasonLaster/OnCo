@@ -322,6 +322,20 @@ describe("SSR handler & renderer", () => {
     expect(home.html).toContain("View technical walkthrough");
     expect(home.html).not.toContain('href="/docs" target="_blank"');
 
+    const blog = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/blog",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(blog.status).toBe(200);
+    expect(blog.html).toContain("<title>Blog · OnCo</title>");
+    expect(blog.html).toContain('rel="canonical" href="https://onco.jlast.io/blog"');
+    expect(blog.html).toContain('href="/reports/targets"');
+    expect(blog.html).toContain("Does better ADC target design lead to better clinical outcomes?");
+    // Blog sits after Ops, set off by the same middle dot as the other groups, and is the current page here.
+    expect(blog.html).toMatch(/href="\/ops">Ops<\/a><span class="nav-sep" aria-hidden="true">·<\/span><a href="\/blog" aria-current="page">Blog<\/a>/);
+
     const docsIndex = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/docs",
       template: TEMPLATE,

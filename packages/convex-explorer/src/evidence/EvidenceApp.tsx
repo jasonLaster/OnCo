@@ -6,6 +6,7 @@ import { count } from "../format";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
 import { DocsPage } from "./DocsPage";
+import { BlogPage } from "./BlogPage";
 import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
@@ -144,6 +145,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         : route.docSlug
           ? "Doc not found · OnCo Docs"
           : "Claims engine docs · OnCo";
+    } else if (route.view === "blog") {
+      document.title = "Blog · OnCo";
     } else if (route.view === "decisions") {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
@@ -205,7 +208,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     pathname === "/graph" ||
     pathname.startsWith("/graph/") ||
     pathname === "/entities" ||
-    pathname.startsWith("/entities/");
+    pathname.startsWith("/entities/") ||
+    pathname === "/blog" ||
+    pathname.startsWith("/blog/");
 
   const onNavClick = (e: MouseEvent) => {
     const a = (e.target as Element).closest("a");
@@ -306,6 +311,10 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             </a>
             <a href="/evals">Evals</a>
             <a href="/ops">Ops</a>
+            <span className="nav-sep" aria-hidden="true">·</span>
+            <a href="/blog" aria-current={route.view === "blog" ? "page" : undefined}>
+              Blog
+            </a>
           </div>
           <div className="bar-actions">
             <a
@@ -337,6 +346,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       <main tabIndex={-1}>
         {route.view === "home" ? (
           <LandingPage overview={overview} onNavigate={go} />
+        ) : route.view === "blog" ? (
+          <BlogPage />
         ) : route.view === "docs" ? (
           <DocsPage slug={route.docSlug ?? ""} hash={url.hash} />
         ) : route.view === "entities" ? (

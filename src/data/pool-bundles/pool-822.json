@@ -3253,25 +3253,184 @@
     "32589229": {
       "pmid": "32589229",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "groups": {
+        "Garlic supplementation": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Garlic supplementation",
+          "evidence": "A total of 3365 eligible participants were randomly assigned to 3 interventions, including vitamin and garlic supplementation, H pylori treatment for those with H pylori, or placebo"
+        },
+        "Vitamin supplementation": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Vitamin supplementation",
+          "evidence": "A total of 3365 eligible participants were randomly assigned to 3 interventions, including vitamin and garlic supplementation, H pylori treatment for those with H pylori, or placebo"
+        },
+        "Placebo": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo",
+          "evidence": "A total of 3365 eligible participants were randomly assigned to 3 interventions, including vitamin and garlic supplementation, H pylori treatment for those with H pylori, or placebo"
+        },
+        "Ever smoking": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "note": "Smoking history, ever versus never; not a biomarker the paper defines."
+        },
+        "Never smoking": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "note": "Smoking history, ever versus never; not a biomarker the paper defines."
+        }
+      },
+      "endpoints": {
+        "Gastric cancer cases over 22.3 years": {
+          "decision": "none",
+          "note": "Cumulative gastric cancer incidence over the whole follow-up; no canonical endpoint id names it."
+        },
+        "Gastric cancer deaths over 22.3 years": {
+          "decision": "none",
+          "note": "Gastric cancer mortality over the whole follow-up, not all-cause overall survival."
+        },
+        "Progression of gastric lesions 1995 to 2003": {
+          "decision": "none",
+          "note": "Study-specific precursor lesion progression score between two endoscopies, not a canonical endpoint."
+        },
+        "Progression of gastric lesions 1995 to 2003 (vitamin supplementation vs placebo), total fresh vegetable and fruit intake <81 kg/y": {
+          "decision": "none",
+          "note": "Study-specific precursor lesion progression score between two endoscopies, not a canonical endpoint."
+        },
+        "Progression of gastric lesions 1995 to 2003 (vitamin supplementation vs placebo), total fresh vegetable and fruit intake ≥81 kg/y": {
+          "decision": "none",
+          "note": "Study-specific precursor lesion progression score between two endoscopies, not a canonical endpoint."
+        }
+      }
     },
     "32597691": {
       "pmid": "32597691",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "groups": {
+        "LC09 herbal compound": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "LC09 herbal compound",
+          "evidence": "The treatment group received a total of 110 g per day of Chinese herbal compound LC09"
+        },
+        "Control formula": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Control formula",
+          "evidence": "The control group was treated with a control formula."
+        }
+      },
+      "endpoints": {
+        "HFS effectiveness rate (odds ratio)": {
+          "decision": "none",
+          "note": "Study-defined hand-foot syndrome response (NCI grade falls by one or more), not a canonical endpoint."
+        },
+        "HFS effectiveness rate": {
+          "decision": "none",
+          "note": "Study-defined hand-foot syndrome response (NCI grade falls by one or more), not a canonical endpoint."
+        },
+        "Chemotherapy completion rate": {
+          "decision": "none",
+          "note": "Completion of chemotherapy without dose reduction or termination, not a canonical endpoint."
+        },
+        "NCI grade of hand-foot syndrome after 2 cycles": {
+          "decision": "none",
+          "note": "Toxicity grade of hand-foot syndrome after treatment, not a canonical endpoint."
+        }
+      }
     },
     "32613281": {
       "pmid": "32613281",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "endpoints": {
+        "Thrombocytopenia, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Thrombocytopenia, grade 3 or higher": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Neutropenia, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Nausea, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Diarrhoea, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Vomiting, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Peripheral neuropathy, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Pneumonia, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Herpes zoster, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Venous thromboembolic adverse events, any grade": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Herpes zoster, patients not receiving appropriate antiviral prophylaxis": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        },
+        "Herpes zoster, patients receiving antiviral prophylaxis": {
+          "decision": "none",
+          "note": "Single adverse event term from the study safety table, not a canonical endpoint."
+        }
+      }
     },
     "32615110": {
       "pmid": "32615110",
       "reviewedBy": "Claude",
-      "groups": {},
+      "groups": {
+        "Group 1: three-weekly carboplatin and paclitaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group 1",
+          "evidence": "Group 1=standard three-weekly carboplatin and paclitaxel",
+          "drugIds": [
+            "carboplatin",
+            "paclitaxel"
+          ]
+        },
+        "Group 2: three-weekly carboplatin and weekly paclitaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group 2",
+          "evidence": "Group 2=three-weekly carboplatin and weekly dose-dense paclitaxel",
+          "drugIds": [
+            "carboplatin",
+            "paclitaxel"
+          ]
+        },
+        "Group 3: weekly carboplatin and weekly paclitaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group 3",
+          "evidence": "Group 3=weekly carboplatin and weekly dose-dense paclitaxel",
+          "drugIds": [
+            "carboplatin",
+            "paclitaxel"
+          ]
+        }
+      },
       "endpoints": {}
     }
   }

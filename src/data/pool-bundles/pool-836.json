@@ -1606,25 +1606,237 @@
     "30626425": {
       "pmid": "30626425",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "groups": {
+        "Low risk (FGF-2 and VEGF both low)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Hierarchical clustering analysis (Fig. 3) showed three distinct risk groups of patients, based on the concentrations of two CAF levels (FGF-2 and VEGF).",
+          "biomarker": "FGF-2 and VEGF"
+        },
+        "Intermediate risk (one of FGF-2 or VEGF high)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Hierarchical clustering analysis (Fig. 3) showed three distinct risk groups of patients, based on the concentrations of two CAF levels (FGF-2 and VEGF).",
+          "biomarker": "FGF-2 and VEGF"
+        },
+        "High risk (FGF-2 and VEGF both high)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Hierarchical clustering analysis (Fig. 3) showed three distinct risk groups of patients, based on the concentrations of two CAF levels (FGF-2 and VEGF).",
+          "biomarker": "FGF-2 and VEGF"
+        }
+      },
+      "endpoints": {
+        "Very good partial response or better": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response depth category specific to myeloma, best response of very good partial response or better."
+        }
+      }
     },
     "30636977": {
       "pmid": "30636977",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "groups": {
+        "ASAT at or above 31 IU/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Aspartate transaminase"
+        },
+        "ASAT below 31 IU/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Aspartate transaminase"
+        },
+        "Karnofsky score 80 or less": {
+          "decision": "characteristic",
+          "characteristic": "performance-status",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets)."
+        },
+        "Karnofsky score 90 or more": {
+          "decision": "characteristic",
+          "characteristic": "performance-status",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets)."
+        },
+        "dNLR at or above 2": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Derived neutrophil to lymphocyte ratio"
+        },
+        "dNLR below 2": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Derived neutrophil to lymphocyte ratio"
+        },
+        "CA 19-9 at or above 1000 U/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Carbohydrate Antigen 19-9"
+        },
+        "CA 19-9 below 1000 U/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Carbohydrate Antigen 19-9"
+        },
+        "Haemoglobin below 8.07 mmol/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Haemoglobin"
+        },
+        "Haemoglobin at or above 8.07 mmol/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Haemoglobin"
+        },
+        "Pain present": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "No pain": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "Distant metastases present": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "No distant metastases": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "ALP at or above 123 IU/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Alkaline phosphatase"
+        },
+        "ALP below 123 IU/L": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Alkaline phosphatase"
+        },
+        "White blood cell count at or above 10.8": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "White blood cells"
+        },
+        "White blood cell count below 10.8": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "White blood cells"
+        },
+        "Creatinine clearance below 60 ml/min/1.73 m2": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "Creatinine clearance at or above 60 ml/min/1.73 m2": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "note": "A baseline clinical or laboratory predictor, not an assigned arm."
+        },
+        "Bilirubin at or above 1.3": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Bilirubin"
+        },
+        "Bilirubin below 1.3": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "Patient characteristics assessed for prognostic significance were as follows: age, sex, KPS (60–80 versus 90–100), body mass index, disease status (locally advanced versus metastatic disease), presence of pain, Carbohydrate Antigen 19-9 (CA 19-9) level, liver and renal function (i.e. Aspartate transaminase (ASAT), Alanine transaminase (ALAT), bilirubin, creatinine clearance, protein levels), alkaline phosphatase (ALP), haematological parameters (i.e. haemoglobin, white blood cells [WBC]; neutrophils, platelets).",
+          "biomarker": "Bilirubin"
+        }
+      },
+      "endpoints": {
+        "Grade 3 or 4 haematological adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety event measure specific to this paper."
+        },
+        "Grade 3 or 4 nonhaematological adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety event measure specific to this paper."
+        }
+      }
     },
     "30707761": {
       "pmid": "30707761",
       "reviewedBy": "Claude",
-      "groups": {},
-      "endpoints": {}
+      "groups": {
+        "RZV": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "RZV",
+          "evidence": "Patients with STs were randomized (1:1) using a web‐based central randomization system (SBIR, GSK) to receive 2 doses of RZV or placebo 1‐2 months apart at visits designated M0 and M1."
+        },
+        "Placebo": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo",
+          "evidence": "Patients with STs were randomized (1:1) using a web‐based central randomization system (SBIR, GSK) to receive 2 doses of RZV or placebo 1‐2 months apart at visits designated M0 and M1."
+        },
+        "RZV, both strata pooled": {
+          "decision": "same-as",
+          "sameAs": "RZV",
+          "evidence": "Participants were stratified (4:1) according to the timing of the first RZV or placebo dose with respect to the start of the first (or occasionally second) cycle of a chemotherapy course: first vaccination 8‐30 days before the start of a cycle (RZV‐PreChemo, Placebo‐PreChemo) or first vaccination within 1 day of the start of a cycle (RZV‐OnChemo, Placebo‐OnChemo)"
+        },
+        "RZV, PreChemo stratum": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "RZV‐PreChemo",
+          "evidence": "Participants were stratified (4:1) according to the timing of the first RZV or placebo dose with respect to the start of the first (or occasionally second) cycle of a chemotherapy course: first vaccination 8‐30 days before the start of a cycle (RZV‐PreChemo, Placebo‐PreChemo) or first vaccination within 1 day of the start of a cycle (RZV‐OnChemo, Placebo‐OnChemo)"
+        }
+      },
+      "endpoints": {
+        "Unsolicited adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety event measure specific to this paper."
+        },
+        "Grade 3 unsolicited adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety event measure specific to this paper."
+        },
+        "Fatal serious adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety event measure specific to this paper."
+        }
+      }
     },
     "30736858": {
       "pmid": "30736858",
       "reviewedBy": "Claude",
-      "groups": {},
+      "groups": {
+        "Progressive disease at Week 12": {
+          "decision": "characteristic",
+          "characteristic": "response",
+          "evidence": "RECIST-based trichotomized metric consists of three categories based on RECIST criteria: Partial Response/Complete Response (PR/CR) vs. Stable Disease (SD) vs. PD."
+        },
+        "Partial or complete response at Week 12": {
+          "decision": "characteristic",
+          "characteristic": "response",
+          "evidence": "RECIST-based trichotomized metric consists of three categories based on RECIST criteria: Partial Response/Complete Response (PR/CR) vs. Stable Disease (SD) vs. PD."
+        }
+      },
       "endpoints": {}
     }
   }

@@ -1817,3 +1817,43 @@ ctDNA ok). Coordinator asked to fast-forward local `main` and PR 571 to `29d30ea
 
 
 
+## Delta, 20 December 11:00 PM PT
+
+**5 of 9** curves were **ok** in the 10:00 PM to 11:00 PM PT hour (**32** Modal jobs, **$0.3104** est, **8** failed =
+**$0.0898**), with **1 insufficient** (`Tokens per verified result`, 0 ledger merges in hour) and **3 regressions**:
+`Failed jobs $` (**$0.090** vs $0.055 median, 1st hr after 9:00 PM PT $0), `Failed share of Modal $` (**28.9%** vs
+11.0% median, 1st hr), and `CPU used %` (**56.6%** vs 96.5% median, 4th regressed hr, down from 71.8% on single-threaded
+`tsc` and probe/proof jobs). All 8 failed jobs came from ordinary dev iterations on three Schema v3 / ablation branches
+(`t3/fix-wave-1b-1c-2a-audit` $0.0564, `t3/fix-ablation-protocol-audit` $0.0213, `t3/translation-scaling-20261220`
+$0.0121; 0 ingestion pool jobs). `Modal $ per job` (**$0.0097** vs $0.0092) and `Mean job wall seconds` (**88.1 s** vs
+83.0 s) both cleared their 9:00 PM PT regressions (breaking the 3-hour wall-time rise). `Jobs over memory request`
+dropped sharply from **25.0%** to **3.1%** (1/32 jobs, 0 OOMs): all 6 post-cutover `typecheck` jobs peaked at
+**4,092–4,389 MB** (7 post-cutover runs total; 1/6 on a 4,096 MiB custom request hit 4,383 MB; the other 5 requested
+10,752 MiB and can be resized after ~10 runs). `Full-suite runs` (**0**) stayed at target.
+
+| Curve | 9 PM PT | 10 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.05 | 0.31 | 0.64 | ok |
+| Modal $ per job | 0.0115 | 0.0097 | 0.0092 | ok (cleared) |
+| Failed jobs $ | 0.000 | 0.090 | 0.055 | regressed (1st hr; dev retries on 3 v3/ablation branches) |
+| Failed share of Modal $ | 0.0% | 28.9% | 11.0% | regressed (1st hr; 8/32 dev-branch jobs, 0 pool jobs) |
+| CPU used of requested | 71.8% | 56.6% | 96.5% | regressed (4th hr; single-threaded tsc/probe mix) |
+| Jobs over memory request | 25.0% | 3.1% | 24.1% | ok (post-cutover typecheck 4.1–4.4 GB; 0 OOMs) |
+| Mean job wall seconds | 100.9 | 88.1 | 83.0 | ok (cleared 3-hr rise) |
+| Tokens per verified result | — | — | 119,476 | insufficient (0 merges in hour) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Ledger & pools.** No new pools or audit commits landed since 10:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Estimated Sunday 20 December PT Modal spend reached **$13.28** across
+1,817 jobs (`typecheck` 223 jobs = $4.59 = 34.6%), above the $8 hold and $10 daily cap; no Modal-heavy work is
+dispatched before the midnight PT reset. Hosted ops feedback is unchanged at 3 open and 4 in-progress items (queue
+pending 0, 131 total). Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the largest token
+opportunity (~72.6M uncached tokens/week, 48.3% share); stopping failed jobs ($23.24/week upper bound, 21.6% share) and
+`@typescript/native-preview` (14–38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) remain the largest Modal
+opportunities. Claude Fable 5.2 and `claudeAgent` weekly limits passed their 10:00 PM PT reset.
+
+**Branches and live build.** `fork/main` (`8564606c0`) is **2 commits ahead, 0 behind** local `main` and PR 571
+(`ab0d41690`): `9ee361a6c` (ablation protocol audit fixes) and `8564606c0` (Wave 1B/1C/2A audit fixes), with 0
+`packages/convex-explorer/` changes since live build `98fc0cb50`. Coordinator asked to fast-forward local `main` and
+PR 571 to `8564606c0` and land this review delta. Next 2-hour live probe is due at 12:00 AM PT.

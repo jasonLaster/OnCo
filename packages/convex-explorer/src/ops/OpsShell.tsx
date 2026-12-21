@@ -165,10 +165,12 @@ export function OpsShell({
             OnCo
           </a>
           <div className="ops-nav-links">
+            <a href="/entities">Entities</a>
+            <span className="ops-nav-sep" aria-hidden="true">·</span>
             <a href="/claims">Claims</a>
             <a href="/decisions">Decisions</a>
+            <span className="ops-nav-sep" aria-hidden="true">·</span>
             <a href="/graph">Graph</a>
-            <a href="/entities">Entities</a>
             <a href="/evals">Evals</a>
             <a href="/ops" aria-current="page">
               Ops

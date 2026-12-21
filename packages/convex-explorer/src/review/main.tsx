@@ -586,6 +586,7 @@ function App() {
             <a href="/evals" aria-current="page">
               Evals
             </a>
+            <a href="/ops">Ops</a>
           </div>
           <div className="nav-actions">
             <a

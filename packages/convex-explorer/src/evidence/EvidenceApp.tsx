@@ -318,6 +318,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               Graph
             </a>
             <a href="/evals">Evals</a>
+            <a href="/ops">Ops</a>
           </div>
           <div className="bar-actions">
             <a

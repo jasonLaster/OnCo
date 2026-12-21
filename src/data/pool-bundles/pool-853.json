@@ -1,0 +1,3680 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "853",
+ "wave": "90",
+ "entities": [
+  {
+   "id": "paper-montillo-study115-hrql-hqlo-2019",
+   "kind": "paper",
+   "name": "Idelalisib addition has neutral to beneficial effects on quality of life in bendamustine/rituximab-treated patients: results of a phase 3, randomized, controlled trial",
+   "aka": [
+    "Study 115 HRQL analysis",
+    "Tugela HRQL analysis"
+   ],
+   "tldr": "In a phase 3 trial of relapsed or refractory chronic lymphocytic leukaemia (416 patients), adding idelalisib to bendamustine and rituximab produced neutral to numerically favourable health-related quality-of-life outcomes on FACT-Leu and EQ-5D, with no statistically significant difference in time to symptom improvement across the five FACT-Leu subscales.",
+   "summary": "This prespecified exploratory analysis of a phase 3, randomised, double-blind, placebo-controlled trial (NCT01569295) evaluated health-related quality of life in 416 adults with relapsed or refractory chronic lymphocytic leukaemia randomised to bendamustine plus rituximab with idelalisib 150 mg twice daily (207 patients) or placebo (209 patients) at the 7 October 2015 data cutoff. FACT-Leu and EQ-5D assessments were analysed in the intention-to-treat population using mixed-effects models through week 84 and Kaplan-Meier time-to-improvement analyses, with nominal P values and no multiplicity adjustment.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31729982/"
+    },
+    {
+     "label": "Health and Quality of Life Outcomes 2019",
+     "url": "https://doi.org/10.1186/s12955-019-1232-8"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01569295",
+     "url": "https://clinicaltrials.gov/study/NCT01569295"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "cll",
+    "cll-relapsed"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "idelalisib",
+    "bendamustine",
+    "rituximab"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Health and Quality of Life Outcomes",
+   "year": 2019,
+   "doi": "10.1186/s12955-019-1232-8",
+   "pmid": "31729982",
+   "authors": "Montillo M, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6858733",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "secondary-analysis",
+   "findings": [
+    "Time to first minimally important difference (MID) symptom improvement did not differ significantly between idelalisib plus bendamustine/rituximab and placebo plus bendamustine/rituximab on any FACT-Leu subscale, including leukaemia-specific concerns (LeuS; median 8.4 v 12.3 weeks; hazard ratio 1.22, 95% CI 0.96 to 1.55; P = 0.1134) and physical well-being (PWB; median 12.3 v 20.9 weeks; hazard ratio 1.28, 95% CI 0.96 to 1.70; P = 0.1026).",
+    "Proportions of eligible patients reaching MID improvement were numerically higher with idelalisib for LeuS (74.7% v 68.6%), PWB (69.3% v 61.8%), social/family well-being (59.0% v 52.7%), functional well-being (60.0% v 55.2%) and emotional well-being (62.7% v 61.7%).",
+    "Least-squares mean treatment differences in EQ-5D utility index and EQ-VAS between idelalisib and placebo did not reach statistical significance at any assessed timepoint through week 84 (for example, week 48 EQ-5D utility index difference 0.02, 95% CI -0.04 to 0.07, P = 0.5601; EQ-VAS difference 1.99, 95% CI -2.06 to 6.03, P = 0.3348)."
+   ],
+   "whatItMeans": "Adding idelalisib to bendamustine and rituximab did not worsen patient-reported quality of life and showed numerically favourable trends in leukaemia symptoms, although exploratory time-to-improvement and EQ-5D comparisons did not reach statistical significance.",
+   "caveats": [
+    "All health-related quality-of-life endpoints were prespecified exploratory endpoints analysed with nominal P values and no adjustment for multiplicity.",
+    "Time-to-improvement analyses excluded patients whose baseline scores already exceeded the improvement ceiling (PWB, S/FWB or FWB above 25, EWB above 21, or LeuS above 63).",
+    "Mixed-effects models were restricted to week 84 because fewer than 10% of placebo-arm patients had data available beyond week 84; median study drug exposure was longer in the idelalisib arm (14.8 v 11.1 months)."
+   ]
+  },
+  {
+   "id": "paper-dieci-shorther-ajcc-prognostic-stage-bmc-med-2019",
+   "kind": "paper",
+   "name": "Validation of the AJCC prognostic stage for HER2-positive breast cancer in the ShortHER trial",
+   "aka": [
+    "ShortHER AJCC prognostic stage validation"
+   ],
+   "tldr": "In 1244 patients from the ShortHER trial of early HER2-positive breast cancer, the AJCC 8th edition prognostic stage downstaged 41.6% of patients with similar discrimination to anatomic stage (C index 0.69249 v 0.69209, P = 0.975), while 9 weeks versus 1 year of trastuzumab gave numerically lower 5-year distant disease-free survival in prognostic stage I (93.7% v 96.3%, hazard ratio 1.60, P = 0.083).",
+   "summary": "This secondary analysis of the phase 3 ShortHER trial (NCT00629278; 1253 randomised patients, 1244 with complete staging data, median follow-up 6.1 years) compared AJCC 8th edition anatomic and prognostic staging for 5-year distant disease-free survival (DDFS) and evaluated 9 weeks (short) versus 1 year (long) of adjuvant trastuzumab within stage I subgroups.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31747948/"
+    },
+    {
+     "label": "BMC Medicine 2019",
+     "url": "https://doi.org/10.1186/s12916-019-1445-z"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT00629278",
+     "url": "https://clinicaltrials.gov/study/NCT00629278"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "breast-her2-positive",
+    "her2-positive-early-breast-cancer"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "trastuzumab"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "short-her"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "BMC Medicine",
+   "year": 2019,
+   "doi": "10.1186/s12916-019-1445-z",
+   "pmid": "31747948",
+   "authors": "Dieci MV, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6868696",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "secondary-analysis",
+   "findings": [
+    "Among 1244 staged patients, AJCC 8th edition prognostic stage downstaged 517 patients (41.6%) compared with anatomic stage, classifying 58.9% (733 patients) as prognostic stage IA.",
+    "Both staging systems stratified 5-year distant disease-free survival (log-rank P < 0.001) with nearly identical Harrell C index (0.69209 for anatomic stage v 0.69249 for prognostic stage, P = 0.975).",
+    "In anatomic stage I (509 patients), 5-year distant disease-free survival was 96.2% with 9 weeks and 96.6% with 1 year of trastuzumab; in prognostic stage I (872 patients), it was 93.7% v 96.3% (hazard ratio 1.60, 95% CI 0.94 to 2.73; P = 0.083)."
+   ],
+   "whatItMeans": "AJCC prognostic staging classifies more patients with early HER2-positive breast cancer into stage IA with similar overall prognostic discrimination to anatomic staging, but these data do not support using prognostic stage I alone to de-escalate adjuvant trastuzumab duration.",
+   "caveats": [
+    "Secondary exploratory analysis of ShortHER; hormone receptor status, grade and HER2 status were based on local pathology.",
+    "The abstract prints prognostic stage IIIC as 67.7%, whereas Table 3 and Table 4 assign 57 patients (67.7% 5-year DDFS; hazard ratio 8.8) to prognostic stage IIIB and no patients to prognostic stage IIIC.",
+    "Subgroup comparisons of 9 weeks versus 1 year of trastuzumab in stage I were underpowered and had wide confidence intervals crossing 1."
+   ]
+  },
+  {
+   "id": "paper-feyerabend-latitude-switching-os-target-oncol-2019",
+   "kind": "paper",
+   "name": "Adjusting Overall Survival Estimates for Treatment Switching in Metastatic, Castration-Sensitive Prostate Cancer: Results from the LATITUDE Study",
+   "aka": [
+    "LATITUDE treatment-switching OS analysis"
+   ],
+   "tldr": "In a post hoc analysis of the final overall survival data from LATITUDE (1199 patients, median follow-up 51.8 months), adjusting for 72 placebo-arm patients who switched to abiraterone acetate plus prednisone yielded overall survival hazard ratios of 0.616 (RPSFTM) and 0.629 (IPCW) in the Results text, compared with 0.663 in unadjusted intention-to-treat analysis.",
+   "summary": "This post hoc analysis of the phase 3 LATITUDE trial (NCT01715285; 597 patients randomised to abiraterone acetate plus prednisone plus ADT and 602 to placebos plus ADT) applied rank preserving structural failure time modelling (RPSFTM) and inverse probability of censoring weights (IPCW) to final overall survival data (cutoff 15 August 2018, median follow-up 51.8 months) to adjust for crossover of 72 of 112 eligible placebo-arm patients during the open-label extension.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31754962/"
+    },
+    {
+     "label": "Targeted Oncology 2019",
+     "url": "https://doi.org/10.1007/s11523-019-00685-x"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01715285",
+     "url": "https://clinicaltrials.gov/study/NCT01715285"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "prostate",
+    "prostate-mhspc"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "abiraterone",
+    "prednisone"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "latitude"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Targeted Oncology",
+   "year": 2019,
+   "doi": "10.1007/s11523-019-00685-x",
+   "pmid": "31754962",
+   "authors": "Feyerabend S, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6875513",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "secondary-analysis",
+   "findings": [
+    "Of 112 patients still receiving placebos plus ADT at the first interim analysis, 72 switched to abiraterone acetate plus prednisone plus ADT during the open-label extension after a median of 40.07 months.",
+    "Unadjusted final intention-to-treat median overall survival was 53.3 months (95% CI 48.2 to not reached) with abiraterone acetate plus prednisone plus ADT versus 36.5 months (95% CI 33.5 to 40.0) with placebos plus ADT (hazard ratio 0.663, 95% CI 0.566 to 0.778).",
+    "In the Results text, switching-adjusted median overall survival in the placebos plus ADT arm was 35.1 months by RPSFTM (hazard ratio 0.616, 95% CI 0.524 to 0.724) and 36.0 months by IPCW (hazard ratio 0.629, 95% CI 0.526 to 0.753); the Abstract reverses the RPSFTM and IPCW hazard ratios."
+   ],
+   "whatItMeans": "Adjusting for open-label crossover in LATITUDE modestly strengthened the estimated overall survival benefit of adding abiraterone acetate and prednisone to ADT, consistent with the primary intention-to-treat result.",
+   "caveats": [
+    "Post hoc statistical adjustment relying on untestable modelling assumptions: a common treatment effect for RPSFTM and no unmeasured confounders for IPCW.",
+    "Source conflict within the paper: the Abstract assigns HR 0.629 (95% CI 0.526 to 0.753) to RPSFTM and HR 0.616 (95% CI 0.524 to 0.724) to IPCW, whereas the Results section assigns HR 0.616 to RPSFTM and HR 0.629 to IPCW.",
+    "Unstratified Cox models were used in this switching analysis; relatively few patients switched and post-switch follow-up was short (median 11.78 months)."
+   ]
+  },
+  {
+   "id": "paper-wang-fdrt002-boost-crt-rectal-rad-oncol-2019",
+   "kind": "paper",
+   "name": "Long-course neoadjuvant chemoradiotherapy with versus without a concomitant boost in locally advanced rectal cancer: a randomized, multicenter, phase II trial (FDRT-002)",
+   "aka": [
+    "FDRT-002"
+   ],
+   "tldr": "In the phase 2 FDRT-002 trial of locally advanced rectal cancer (120 patients), adding a 5 Gy concomitant radiotherapy boost plus one XELOX cycle to neoadjuvant chemoradiotherapy gave a pathologic complete response rate of 23.3% versus 13.3% (P = 0.157), increased good pathological response (55.0% v 30.0%, P = 0.006), increased delayed incision healing (13 v 3 patients, P = 0.011), and showed no statistically significant difference in 3-year local-regional failure, disease-free survival or overall survival.",
+   "summary": "FDRT-002 (NCT01064999) was a multicentre randomised phase 2 trial in 120 patients with stage II or III locally advanced rectal adenocarcinoma assigned to 50 Gy/25 fractions pelvic IMRT with concurrent capecitabine and oxaliplatin (Arm A, 60 patients) or 55 Gy/25 fractions concomitant boost IMRT with the same concurrent chemotherapy plus one additional XELOX cycle before surgery (Arm B, 60 patients). The primary endpoint was pathologic complete response (ypCR) in the intention-to-treat population, powered at two-sided alpha 0.20, with secondary endpoints of toxicity, surgical complications, local failure, disease-free survival and overall survival at a median follow-up of 42 months.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31783766/"
+    },
+    {
+     "label": "Radiation Oncology 2019",
+     "url": "https://doi.org/10.1186/s13014-019-1420-z"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01064999",
+     "url": "https://clinicaltrials.gov/study/NCT01064999"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "rectal-cancer"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "capecitabine",
+    "oxaliplatin"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Radiation Oncology",
+   "year": 2019,
+   "doi": "10.1186/s13014-019-1420-z",
+   "pmid": "31783766",
+   "authors": "Wang J, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6883699",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "findings": [
+    "Intention-to-treat pathologic complete response (ypCR) was 14 of 60 (23.3%) in Arm B (concomitant boost plus XELOX) versus 8 of 60 (13.3%) in Arm A (P = 0.157); good pathological response (pCR plus near-pCR) was 55.0% v 30.0% (P = 0.006).",
+    "Postoperative surgical complications were more frequent in Arm B (14 of 57 v 4 of 53, P = 0.016), driven by delayed incision healing (13 of 57 v 3 of 53, P = 0.011); overall acute grade 3 to 4 toxicity was 25.0% v 18.3%.",
+    "At a median follow-up of 42 months, 3-year local-regional failure (9.4% v 10.9%, P = 0.856), 3-year disease-free survival (68.8% v 56.0%, P = 0.349) and 3-year overall survival (88.5% v 75.3%, P = 0.553) did not differ significantly between arms."
+   ],
+   "whatItMeans": "Intensifying neoadjuvant chemoradiotherapy with a 5 Gy concomitant boost and one extra XELOX cycle increased good pathological response but did not clearly improve long-term survival and significantly increased postoperative delayed incision healing.",
+   "caveats": [
+    "Small phase 2 trial (120 patients); sample size was calculated with two-sided alpha = 0.20 for ypCR, while the statistical section specifies P < 0.05 for significance testing.",
+    "Time origin for overall survival, disease-free survival and local-regional failure is not stated in the paper, and Arm B differed from Arm A in both radiotherapy boost dose and an extra pre-surgery XELOX cycle.",
+    "Table 2's printed P values do not match 2x2 comparisons of grade 3 to 4 counts alone (for example, anaemia 0/60 v 0/60 prints P = 0.581 and overall 11/60 v 15/60 prints P = 0.077), so Table 2 P values were omitted from extracted rows.",
+    "Table 7 (multivariate Cox analysis) prints column-shifted HR and 95% CI values and swaps the Overall Survival and Local Control MRF rows relative to Table 6, so Table 7 was excluded from extraction."
+   ]
+  }
+ ],
+ "paperResults": {
+  "31729982": [
+   {
+    "kind": "median-time-to-event",
+    "id": "31729982-ttsi-median-leus",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu leukemia-specific concerns (LeuS)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "unit": "weeks",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "LeuS | 142 (74.7) | 8.4 (6.3,12.7) N = 190 | 168 (81.2) | 133 (68.6) | 12.3 (11, 16.3) N = 194 | 168 (80.4) | 1.22 (0.96,1.55) | 0.1134"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "median": 8.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 6.3,
+       "upper": 12.7
+      },
+      "n": 190
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "median": 12.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 11,
+       "upper": 16.3
+      },
+      "n": 194
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31729982-ttsi-hr-leus",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu leukemia-specific concerns (LeuS)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "adjustment": "unadjusted",
+    "estimate": 1.22,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.96,
+     "upper": 1.55
+    },
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.1134,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "LeuS | 142 (74.7) | 8.4 (6.3,12.7) N = 190 | 168 (81.2) | 133 (68.6) | 12.3 (11, 16.3) N = 194 | 168 (80.4) | 1.22 (0.96,1.55) | 0.1134"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31729982-mid-prop-leus",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "Patients with MID symptom improvement on FACT-Leu leukemia-specific concerns (LeuS)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "assessment": "During the blinded study period through October 7, 2015",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "LeuS | 142 (74.7) | 8.4 (6.3,12.7) N = 190 | 168 (81.2) | 133 (68.6) | 12.3 (11, 16.3) N = 194 | 168 (80.4) | 1.22 (0.96,1.55) | 0.1134"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "percent": 74.7,
+      "numerator": 142,
+      "denominator": 190
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "percent": 68.6,
+      "numerator": 133,
+      "denominator": 194
+     }
+    ]
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31729982-ttsi-median-pwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu physical well-being (PWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "unit": "weeks",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "PWB | 97 (69.3) | 12.3 (9.1,16.1) N = 140 | 139 (67.1) | 89 (61.8) | 20.9 (12.9,30.1) N = 144 | 141 (67.5) | 1.28 (0.96,1.70) | 0.1026"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "median": 12.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 9.1,
+       "upper": 16.1
+      },
+      "n": 140
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "median": 20.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 12.9,
+       "upper": 30.1
+      },
+      "n": 144
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31729982-ttsi-hr-pwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu physical well-being (PWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "adjustment": "unadjusted",
+    "estimate": 1.28,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.96,
+     "upper": 1.7
+    },
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.1026,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "PWB | 97 (69.3) | 12.3 (9.1,16.1) N = 140 | 139 (67.1) | 89 (61.8) | 20.9 (12.9,30.1) N = 144 | 141 (67.5) | 1.28 (0.96,1.70) | 0.1026"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31729982-mid-prop-pwb",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "Patients with MID symptom improvement on FACT-Leu physical well-being (PWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "assessment": "During the blinded study period through October 7, 2015",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "PWB | 97 (69.3) | 12.3 (9.1,16.1) N = 140 | 139 (67.1) | 89 (61.8) | 20.9 (12.9,30.1) N = 144 | 141 (67.5) | 1.28 (0.96,1.70) | 0.1026"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "percent": 69.3,
+      "numerator": 97,
+      "denominator": 140
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "percent": 61.8,
+      "numerator": 89,
+      "denominator": 144
+     }
+    ]
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31729982-ttsi-median-sfwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu social/family well-being (S/FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "unit": "weeks",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "S/FWB | 82 (59.0) | 20.4 (12.1,39.9) N = 139 | 130 (62.8) | 79 (52.7) | 32.4 (16.3,72.7) N = 150 | 139 (66.5) | 1.20 (0.88,1.63) | 0.2663"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "median": 20.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 12.1,
+       "upper": 39.9
+      },
+      "n": 139
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "median": 32.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 16.3,
+       "upper": 72.7
+      },
+      "n": 150
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31729982-ttsi-hr-sfwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu social/family well-being (S/FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "adjustment": "unadjusted",
+    "estimate": 1.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.88,
+     "upper": 1.63
+    },
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.2663,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "S/FWB | 82 (59.0) | 20.4 (12.1,39.9) N = 139 | 130 (62.8) | 79 (52.7) | 32.4 (16.3,72.7) N = 150 | 139 (66.5) | 1.20 (0.88,1.63) | 0.2663"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31729982-mid-prop-sfwb",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "Patients with MID symptom improvement on FACT-Leu social/family well-being (S/FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "assessment": "During the blinded study period through October 7, 2015",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "S/FWB | 82 (59.0) | 20.4 (12.1,39.9) N = 139 | 130 (62.8) | 79 (52.7) | 32.4 (16.3,72.7) N = 150 | 139 (66.5) | 1.20 (0.88,1.63) | 0.2663"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "percent": 59,
+      "numerator": 82,
+      "denominator": 139
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "percent": 52.7,
+      "numerator": 79,
+      "denominator": 150
+     }
+    ]
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31729982-ttsi-median-ewb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu emotional well-being (EWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "unit": "weeks",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "EWB | 99 (62.7) | 16.1 (8.9,23.9) N = 158 | 159 (76.8) | 103 (61.7) | 16.9 (12.4,24.4) N = 167 | 147 (70.3) | 1.04 (0.79,1.37) | 0.8357"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "median": 16.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 8.9,
+       "upper": 23.9
+      },
+      "n": 158
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "median": 16.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 12.4,
+       "upper": 24.4
+      },
+      "n": 167
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31729982-ttsi-hr-ewb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu emotional well-being (EWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "adjustment": "unadjusted",
+    "estimate": 1.04,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.79,
+     "upper": 1.37
+    },
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.8357,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "EWB | 99 (62.7) | 16.1 (8.9,23.9) N = 158 | 159 (76.8) | 103 (61.7) | 16.9 (12.4,24.4) N = 167 | 147 (70.3) | 1.04 (0.79,1.37) | 0.8357"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31729982-mid-prop-ewb",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "Patients with MID symptom improvement on FACT-Leu emotional well-being (EWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "assessment": "During the blinded study period through October 7, 2015",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "EWB | 99 (62.7) | 16.1 (8.9,23.9) N = 158 | 159 (76.8) | 103 (61.7) | 16.9 (12.4,24.4) N = 167 | 147 (70.3) | 1.04 (0.79,1.37) | 0.8357"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "percent": 62.7,
+      "numerator": 99,
+      "denominator": 158
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "percent": 61.7,
+      "numerator": 103,
+      "denominator": 167
+     }
+    ]
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31729982-ttsi-median-fwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu functional well-being (FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "unit": "weeks",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "FWB | 102 (60.0) | 20.9 (12.1,39.9) N = 170 | 142 (68.6) | 100 (55.2) | 24.7 (16.1,44.3) N = 181 | 145 (69.4) | 1.07 (0.81,1.42) | 0.6321"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "median": 20.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 12.1,
+       "upper": 39.9
+      },
+      "n": 170
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "median": 24.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 16.1,
+       "upper": 44.3
+      },
+      "n": 181
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31729982-ttsi-hr-fwb",
+    "cohort": "p853-31729982-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Time to first MID symptom improvement on FACT-Leu functional well-being (FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "adjustment": "unadjusted",
+    "estimate": 1.07,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.81,
+     "upper": 1.42
+    },
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.6321,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "FWB | 102 (60.0) | 20.9 (12.1,39.9) N = 170 | 142 (68.6) | 100 (55.2) | 24.7 (16.1,44.3) N = 181 | 145 (69.4) | 1.07 (0.81,1.42) | 0.6321"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "context": {
+     "location": "Table 2 footnote b",
+     "text": "Time to symptom improvement (weeks) = (date of first symptom improvement − date of randomization + 1)/7"
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31729982-mid-prop-fwb",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "Patients with MID symptom improvement on FACT-Leu functional well-being (FWB)",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295) eligible for baseline MID improvement analysis",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "assessment": "During the blinded study period through October 7, 2015",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "FWB | 102 (60.0) | 20.9 (12.1,39.9) N = 170 | 142 (68.6) | 100 (55.2) | 24.7 (16.1,44.3) N = 181 | 145 (69.4) | 1.07 (0.81,1.42) | 0.6321"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": " | Idelalisib/bendamustine/rituximab, N = 207 | Placebo/bendamustine/rituximab, N = 209"
+    },
+    "groups": [
+     {
+      "group": "Idelalisib plus bendamustine and rituximab",
+      "percent": 60,
+      "numerator": 102,
+      "denominator": 170
+     },
+     {
+      "group": "Placebo plus bendamustine and rituximab",
+      "percent": 55.2,
+      "numerator": 100,
+      "denominator": 181
+     }
+    ]
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-ui-wk24",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-5D utility index change from baseline at week 24",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-5D utility index",
+    "timepoint": "Week 24",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": 0.04,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.01,
+     "upper": 0.08
+    },
+    "hypothesisTest": {
+     "pValue": 0.1433,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 24 | 0.04 (−0.01,0.08) | −0.04 (−3.92,3.85)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.1433 | 0.9851"
+    }
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-vas-wk24",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-VAS change from baseline at week 24",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-VAS",
+    "timepoint": "Week 24",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": -0.04,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -3.92,
+     "upper": 3.85
+    },
+    "hypothesisTest": {
+     "pValue": 0.9851,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 24 | 0.04 (−0.01,0.08) | −0.04 (−3.92,3.85)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.1433 | 0.9851"
+    }
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-ui-wk48",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-5D utility index change from baseline at week 48",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-5D utility index",
+    "timepoint": "Week 48",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": 0.02,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.04,
+     "upper": 0.07
+    },
+    "hypothesisTest": {
+     "pValue": 0.5601,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 48 | 0.02 (−0.04,0.07) | 1.99 (−2.06,6.03)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.5601 | 0.3348"
+    }
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-vas-wk48",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-VAS change from baseline at week 48",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-VAS",
+    "timepoint": "Week 48",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": 1.99,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -2.06,
+     "upper": 6.03
+    },
+    "hypothesisTest": {
+     "pValue": 0.3348,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 48 | 0.02 (−0.04,0.07) | 1.99 (−2.06,6.03)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.5601 | 0.3348"
+    }
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-ui-wk60",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-5D utility index change from baseline at week 60",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-5D utility index",
+    "timepoint": "Week 60",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": 0.03,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.03,
+     "upper": 0.09
+    },
+    "hypothesisTest": {
+     "pValue": 0.2981,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 60 | 0.03 (−0.03,0.09) | 1.53 (−3.05,6.11)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.2981 | 0.5128"
+    }
+   },
+   {
+    "kind": "score-difference",
+    "id": "31729982-eq5d-vas-wk60",
+    "cohort": "p853-31729982-itt",
+    "endpoint": "EQ-VAS change from baseline at week 60",
+    "endpointType": "patient-reported",
+    "population": "Adults with relapsed or refractory CLL in Study 115 (NCT01569295), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "instrument": "EQ-VAS",
+    "timepoint": "Week 60",
+    "group": "Idelalisib plus bendamustine and rituximab",
+    "referenceGroup": "Placebo plus bendamustine and rituximab",
+    "difference": 1.53,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -3.05,
+     "upper": 6.11
+    },
+    "hypothesisTest": {
+     "pValue": 0.5128,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858733/",
+     "text": "Week 60 | 0.03 (−0.03,0.09) | 1.53 (−3.05,6.11)"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | EQ-5D UI | EQ-VAS"
+    },
+    "context": {
+     "location": "Table 4",
+     "text": "P-value | 0.2981 | 0.5128"
+    }
+   }
+  ],
+  "31747948": [
+   {
+    "kind": "reported-percentage",
+    "id": "31747948-downstaged-overall",
+    "cohort": "p853-31747948-staged",
+    "endpoint": "Downstaging by AJCC 8th edition prognostic stage versus anatomic stage",
+    "endpointType": "biomarker",
+    "population": "Patients with early HER2-positive breast cancer in ShortHER with complete staging data (n = 1244)",
+    "groupBasis": "single-group",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "assessment": "At staging classification using AJCC 8th edition criteria",
+    "source": {
+     "section": "full-text",
+     "location": "Results › Stage classification",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "The rate of concordance was 58.4% (n = 727 patients), whereas 517 patients (41.6%) had a discordant stage category assignment."
+    },
+    "context": {
+     "location": "Results › Stage classification",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients."
+    },
+    "groups": [
+     {
+      "group": "Downstaged by AJCC prognostic stage",
+      "percent": 41.6,
+      "numerator": 517,
+      "denominator": 1244
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-ia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IA | 469 (37.7) | 96.6 (95.0–98.3) | 733 (58.9) | 95.7 (94.2–97.3)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IA",
+      "percent": 96.6,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 95,
+       "upper": 98.3
+      },
+      "n": 469
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-ia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IA | 469 (37.7) | 96.6 (95.0–98.3) | 733 (58.9) | 95.7 (94.2–97.3)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IA",
+      "percent": 95.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 94.2,
+       "upper": 97.3
+      },
+      "n": 733
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-ib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IB",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IB",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IB | 40 (3.2) | 94.1 (86.4–100) | 139 (11.2) | 91.4 (86.6–96.4)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IB",
+      "percent": 94.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 86.4,
+       "upper": 100
+      },
+      "n": 40
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-ib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IB",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IB",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IB | 40 (3.2) | 94.1 (86.4–100) | 139 (11.2) | 91.4 (86.6–96.4)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IB",
+      "percent": 91.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 86.6,
+       "upper": 96.4
+      },
+      "n": 139
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-iia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IIA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IIA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIA | 399 (32.1) | 92.4 (89.7–95.2) | 201 (16.2) | 86.9 (82.2–91.9)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IIA",
+      "percent": 92.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 89.7,
+       "upper": 95.2
+      },
+      "n": 399
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-iia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IIA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IIA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIA | 399 (32.1) | 92.4 (89.7–95.2) | 201 (16.2) | 86.9 (82.2–91.9)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IIA",
+      "percent": 86.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 82.2,
+       "upper": 91.9
+      },
+      "n": 201
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-iib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IIB",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IIB",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIB | 149 (12.0) | 87.3 (82.0–93.0) | 55 (4.4) | 85.0 (76.0–95.2)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IIB",
+      "percent": 87.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 82,
+       "upper": 93
+      },
+      "n": 149
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-iib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IIB",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IIB",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIB | 149 (12.0) | 87.3 (82.0–93.0) | 55 (4.4) | 85.0 (76.0–95.2)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IIB",
+      "percent": 85,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 76,
+       "upper": 95.2
+      },
+      "n": 55
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-iiia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IIIA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IIIA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIA | 121 (9.7) | 81.3 (74.5–88.7) | 59 (4.7) | 77.6 (67.6–89.1)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IIIA",
+      "percent": 81.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 74.5,
+       "upper": 88.7
+      },
+      "n": 121
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-iiia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IIIA",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IIIA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIA | 121 (9.7) | 81.3 (74.5–88.7) | 59 (4.7) | 77.6 (67.6–89.1)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IIIA",
+      "percent": 77.6,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 67.6,
+       "upper": 89.1
+      },
+      "n": 59
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-iiib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC prognostic stage IIIB",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IIIB",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "primary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIB | – | – | 57 (4.6) | 67.7 (56.5–81.2)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Prognostic stage IIIB",
+      "percent": 67.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 56.5,
+       "upper": 81.2
+      },
+      "n": 57
+     }
+    ],
+    "sourceConflict": {
+     "location": "Abstract › Results",
+     "text": "Five-year DDFS according to prognostic stage was as follows: IA 95.7%, IB 91.4%, IIA 86.9%, IIB 85.0%, IIIA 77.6%, IIIC 67.7% (P < 0.001).",
+     "note": "Abstract labels the 67.7% prognostic stage group as IIIC, whereas Table 3 and Table 4 assign all 57 patients (67.7%) to prognostic stage IIIB and none to prognostic stage IIIC."
+    }
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-iiic",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, AJCC anatomic stage IIIC",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "AJCC anatomic stage IIIC",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "secondary",
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIC | 66 (5.3) | 70.5 (50.2–82.6) | – | –"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "N (%) | 5-yr DDFS % (95% CI) | N (%) | 5-yr DDFS % (95% CI)"
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "Anatomic stage IIIC",
+      "percent": 70.5,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 50.2,
+       "upper": 82.6
+      },
+      "n": 66
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-anatomic-ib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Anatomic stage IB",
+    "referenceGroup": "Anatomic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 0.93,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.22,
+     "upper": 3.92
+    },
+    "hypothesisTest": {
+     "pValue": 0.917,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IB | 0.93 (0.22–3.92) | 0.917 | 2.02 (1.12–3.64) | 0.020"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-ib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Prognostic stage IB",
+    "referenceGroup": "Prognostic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 2.02,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.12,
+     "upper": 3.64
+    },
+    "hypothesisTest": {
+     "pValue": 0.02,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IB | 0.93 (0.22–3.92) | 0.917 | 2.02 (1.12–3.64) | 0.020"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-anatomic-iia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Anatomic stage IIA",
+    "referenceGroup": "Anatomic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 1.6,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.95,
+     "upper": 2.71
+    },
+    "hypothesisTest": {
+     "pValue": 0.079,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIA | 1.60 (0.95–2.71) | 0.079 | 2.36 (1.45–3.85) | 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-iia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Prognostic stage IIA",
+    "referenceGroup": "Prognostic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 2.36,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.45,
+     "upper": 3.85
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIA | 1.60 (0.95–2.71) | 0.079 | 2.36 (1.45–3.85) | 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-anatomic-iib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Anatomic stage IIB",
+    "referenceGroup": "Anatomic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 3.02,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.68,
+     "upper": 5.42
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIB | 3.02 (1.68–5.42) | < 0.001 | 2.78 (1.31–5.93) | 0.008"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-iib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Prognostic stage IIB",
+    "referenceGroup": "Prognostic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 2.78,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.31,
+     "upper": 5.93
+    },
+    "hypothesisTest": {
+     "pValue": 0.008,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIB | 3.02 (1.68–5.42) | < 0.001 | 2.78 (1.31–5.93) | 0.008"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-anatomic-iiia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Anatomic stage IIIA",
+    "referenceGroup": "Anatomic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 4.14,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.35,
+     "upper": 7.29
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIA | 4.14 (2.35–7.29) | < 0.001 | 4.50 (2.46–8.24) | < 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-iiia",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Prognostic stage IIIA",
+    "referenceGroup": "Prognostic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 4.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.46,
+     "upper": 8.24
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIA | 4.14 (2.35–7.29) | < 0.001 | 4.50 (2.46–8.24) | < 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-iiib",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Prognostic stage IIIB",
+    "referenceGroup": "Prognostic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 8.8,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 5.33,
+     "upper": 14.54
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIB | – | – | 8.8 (5.33–14.54) | < 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-anatomic-iiic",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer (n = 1244)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "nAnalysed": 1244,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "Anatomic stage IIIC",
+    "referenceGroup": "Anatomic stage IA",
+    "adjustment": "unadjusted",
+    "estimate": 8.58,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4.9,
+     "upper": 15.02
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "IIIC | 8.58 (4.90–15.02) | < 0.001 | – | –"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": " | Anatomic stage | Prognostic stage"
+    },
+    "context": {
+     "location": "Results › Stage classification and Survival analysis",
+     "text": "Complete data for classification according to the anatomic and the prognostic stage were available for 1244 patients. … Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-anatomic-stage1-arms",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, anatomic stage I (n = 509)",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "AJCC anatomic stage I",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 509,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "source": {
+     "section": "full-text",
+     "location": "Results › Short vs long trastuzumab in stage I patients",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "The outcome of anatomic stage I patients (n = 509) was excellent irrespectively of trastuzumab duration (5-year DDFS 96.2%, 95%CI 93.8–98.7% in the short arm and 96.6%, 95%CI 94.4–99.0% in the long arm)."
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "9 weeks trastuzumab (short arm)",
+      "percent": 96.2,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 93.8,
+       "upper": 98.7
+      }
+     },
+     {
+      "group": "1 year trastuzumab (long arm)",
+      "percent": 96.6,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 94.4,
+       "upper": 99
+      }
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-stage1-arms",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, prognostic stage I (n = 872)",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "AJCC prognostic stage I",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 872,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.08,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Short vs long trastuzumab in stage I patients",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "Among prognostic stage I patients (n = 872), those who received 9 weeks trastuzumab had a non-significant numerically inferior DDFS (5-year DDFS 93.7%, 95%CI 91.4–96.2% vs 96.3%, 95%CI 94.5–98.2%, log-rank P = 0.080; HR 1.60 95%CI 0.94–2.73, P = 0.083)."
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "9 weeks trastuzumab (short arm)",
+      "percent": 93.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 91.4,
+       "upper": 96.2
+      }
+     },
+     {
+      "group": "1 year trastuzumab (long arm)",
+      "percent": 96.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 94.5,
+       "upper": 98.2
+      }
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-stage1-arms",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, prognostic stage I (n = 872)",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "AJCC prognostic stage I",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 872,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "9 weeks trastuzumab (short arm)",
+    "referenceGroup": "1 year trastuzumab (long arm)",
+    "adjustment": "unadjusted",
+    "estimate": 1.6,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.94,
+     "upper": 2.73
+    },
+    "hypothesisTest": {
+     "pValue": 0.083,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Short vs long trastuzumab in stage I patients",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "Among prognostic stage I patients (n = 872), those who received 9 weeks trastuzumab had a non-significant numerically inferior DDFS (5-year DDFS 93.7%, 95%CI 91.4–96.2% vs 96.3%, 95%CI 94.5–98.2%, log-rank P = 0.080; HR 1.60 95%CI 0.94–2.73, P = 0.083)."
+    },
+    "context": {
+     "location": "Results › Survival analysis",
+     "text": "Median follow-up was 6.1 years."
+    }
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31747948-ddfs-5yr-prognostic-stage1a-arms",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, prognostic stage IA (n = 733)",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 733,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "landmark": {
+     "value": 5,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.408,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Short vs long trastuzumab in stage I patients",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "When limiting the analysis to patients with prognostic stage IA, the absolute difference in 5-year DDFS was reduced to 1.5% (95.0%, 95%CI 92.7–97.3% in the short arm vs 96.5%, 95%CI 94.5–98.5% in the long arm, log-rank P = 0.408; HR 1.29, 95%CI 0.70–2.38, P = 0.409)."
+    },
+    "context": {
+     "location": "Table 3 and Results › Survival analysis",
+     "text": "IA | 469 (37.7) | 96.6 (95.0–98.3) | 733 (58.9) | 95.7 (94.2–97.3) … Median follow-up was 6.1 years."
+    },
+    "groups": [
+     {
+      "group": "9 weeks trastuzumab (short arm)",
+      "percent": 95,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 92.7,
+       "upper": 97.3
+      }
+     },
+     {
+      "group": "1 year trastuzumab (long arm)",
+      "percent": 96.5,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 94.5,
+       "upper": 98.5
+      }
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31747948-ddfs-hr-prognostic-stage1a-arms",
+    "cohort": "p853-31747948-staged",
+    "timeOrigin": "randomization",
+    "endpoint": "Distant disease-free survival",
+    "endpointType": "clinical",
+    "population": "ShortHER early HER2-positive breast cancer, prognostic stage IA (n = 733)",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "AJCC prognostic stage IA",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 733,
+    "followUp": {
+     "statistic": "median",
+     "value": 6.1,
+     "unit": "years"
+    },
+    "group": "9 weeks trastuzumab (short arm)",
+    "referenceGroup": "1 year trastuzumab (long arm)",
+    "adjustment": "unadjusted",
+    "estimate": 1.29,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.7,
+     "upper": 2.38
+    },
+    "hypothesisTest": {
+     "pValue": 0.409,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Short vs long trastuzumab in stage I patients",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6868696/",
+     "text": "When limiting the analysis to patients with prognostic stage IA, the absolute difference in 5-year DDFS was reduced to 1.5% (95.0%, 95%CI 92.7–97.3% in the short arm vs 96.5%, 95%CI 94.5–98.5% in the long arm, log-rank P = 0.408; HR 1.29, 95%CI 0.70–2.38, P = 0.409)."
+    },
+    "context": {
+     "location": "Table 3 and Results › Survival analysis",
+     "text": "IA | 469 (37.7) | 96.6 (95.0–98.3) | 733 (58.9) | 95.7 (94.2–97.3) … Median follow-up was 6.1 years."
+    }
+   }
+  ],
+  "31754962": [
+   {
+    "kind": "median-time-to-event",
+    "id": "31754962-os-median-itt",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "itt",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "In the final unadjusted intent-to-treat analysis, the median OS was 53.3 months (95% CI 48.2–not reached) in the AA + P + ADT arm and 36.5 months (95% CI 33.5–40.0) in the placebos + ADT arm (Fig. 3)."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    },
+    "groups": [
+     {
+      "group": "Abiraterone acetate plus prednisone plus ADT",
+      "median": 53.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 48.2,
+       "upper": "not-reached"
+      },
+      "n": 597
+     },
+     {
+      "group": "Placebos plus ADT",
+      "median": 36.5,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 33.5,
+       "upper": 40
+      },
+      "n": 602
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31754962-os-hr-itt",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "itt",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "group": "Abiraterone acetate plus prednisone plus ADT",
+    "referenceGroup": "Placebos plus ADT",
+    "adjustment": "unadjusted",
+    "estimate": 0.663,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.566,
+     "upper": 0.778
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "This corresponded to a 34% lower risk of death in the AA + P + ADT arm than in the placebos + ADT arm [HR = 0.663 (95% CI 0.566–0.778)]."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    }
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31754962-os-median-rpsftm",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival (RPSFTM switching-adjusted)",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "rpsft",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "When adjusted by RPSFTM, the median OS in the placebos + ADT arm was 35.1 months (95% CI 32.6–38.8), corresponding to a 38% lower risk of death in the AA + P + ADT arm than in the placebos + ADT arm (HR = 0.616 (95% CI, 0.524–0.724))."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    },
+    "groups": [
+     {
+      "group": "Placebos plus ADT",
+      "median": 35.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 32.6,
+       "upper": 38.8
+      },
+      "n": 602
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31754962-os-hr-rpsftm",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival (RPSFTM switching-adjusted)",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "rpsft",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "group": "Abiraterone acetate plus prednisone plus ADT",
+    "referenceGroup": "Placebos plus ADT",
+    "adjustment": "adjusted",
+    "estimate": 0.616,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.524,
+     "upper": 0.724
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "When adjusted by RPSFTM, the median OS in the placebos + ADT arm was 35.1 months (95% CI 32.6–38.8), corresponding to a 38% lower risk of death in the AA + P + ADT arm than in the placebos + ADT arm (HR = 0.616 (95% CI, 0.524–0.724))."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    },
+    "sourceConflict": {
+     "location": "Abstract › Results",
+     "text": "Compared to the placebos + ADT arm, the risk of death in the AA + P + ADT arm was 34% lower [hazard ratio (HR) = 0.663 (95% confidence interval 0.566–0.778)] by unadjusted intent-to-treat analysis, 37% lower [HR = 0.629 (95% confidence interval 0.526–0.753)] by rank preserving structure failure time modeling, and 38% lower [HR = 0.616 (95% confidence interval 0.524–0.724)] by inverse probability of censoring weights.",
+     "note": "Abstract assigns HR 0.629 (0.526–0.753) to RPSFTM and HR 0.616 (0.524–0.724) to IPCW, whereas the Results text assigns HR 0.616 (0.524–0.724) to RPSFTM and HR 0.629 (0.526–0.753) to IPCW."
+    }
+   },
+   {
+    "kind": "median-time-to-event",
+    "id": "31754962-os-median-ipcw",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival (IPCW switching-adjusted)",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "ipcw",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "When adjusted by IPCW, the median OS was 36.0 months (95% CI 33.3–39.6) in the placebos + ADT arm, corresponding to a 37% lower risk of death in the AA + P + ADT arm than in the placebos + ADT arm [HR = 0.629 (95% CI 0.526–0.753)]."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    },
+    "groups": [
+     {
+      "group": "Placebos plus ADT",
+      "median": 36,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 33.3,
+       "upper": 39.6
+      },
+      "n": 602
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31754962-os-hr-ipcw",
+    "cohort": "p853-31754962-itt",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival (IPCW switching-adjusted)",
+    "endpointType": "clinical",
+    "population": "Men with newly diagnosed high-risk metastatic castration-sensitive prostate cancer in LATITUDE (NCT01715285), ITT population",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "analysisMethod": "ipcw",
+    "nAnalysed": 1199,
+    "followUp": {
+     "statistic": "median",
+     "value": 51.8,
+     "unit": "months"
+    },
+    "group": "Abiraterone acetate plus prednisone plus ADT",
+    "referenceGroup": "Placebos plus ADT",
+    "adjustment": "adjusted",
+    "estimate": 0.629,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.526,
+     "upper": 0.753
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "When adjusted by IPCW, the median OS was 36.0 months (95% CI 33.3–39.6) in the placebos + ADT arm, corresponding to a 37% lower risk of death in the AA + P + ADT arm than in the placebos + ADT arm [HR = 0.629 (95% CI 0.526–0.753)]."
+    },
+    "context": {
+     "location": "Results",
+     "text": "The LATITUDE study included 1,199 patients, of whom 597 were randomized to AA + P + ADT and 602 to placebos + ADT [8]. … The final analysis of OS was performed on 15 August 2018, with a median follow-up of 51.8 months [16]."
+    },
+    "sourceConflict": {
+     "location": "Abstract › Results",
+     "text": "Compared to the placebos + ADT arm, the risk of death in the AA + P + ADT arm was 34% lower [hazard ratio (HR) = 0.663 (95% confidence interval 0.566–0.778)] by unadjusted intent-to-treat analysis, 37% lower [HR = 0.629 (95% confidence interval 0.526–0.753)] by rank preserving structure failure time modeling, and 38% lower [HR = 0.616 (95% confidence interval 0.524–0.724)] by inverse probability of censoring weights.",
+     "note": "Abstract assigns HR 0.629 (0.526–0.753) to RPSFTM and HR 0.616 (0.524–0.724) to IPCW, whereas the Results text assigns HR 0.616 (0.524–0.724) to RPSFTM and HR 0.629 (0.526–0.753) to IPCW."
+    }
+   },
+   {
+    "kind": "observed-proportion",
+    "id": "31754962-crossover-rate",
+    "cohort": "p853-31754962-itt",
+    "endpoint": "Treatment switching from placebos plus ADT to abiraterone acetate plus prednisone plus ADT",
+    "endpointType": "clinical",
+    "population": "LATITUDE placebo-arm patients still receiving treatment at the first interim analysis (n = 112)",
+    "groupBasis": "single-group",
+    "analysis": "post-hoc",
+    "nAnalysed": 112,
+    "assessment": "During the open-label extension following the first interim analysis",
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6875513/",
+     "text": "Of the 112 patients still receiving placebos + ADT, 72 switched over to the AA + P + ADT during the open-label extension after a median of 40.07 months (interquartile range 36.98–44.34)."
+    },
+    "groups": [
+     {
+      "group": "Placebos plus ADT ongoing at first interim analysis",
+      "numerator": 72,
+      "denominator": 112
+     }
+    ]
+   }
+  ],
+  "31783766": [
+   {
+    "kind": "reported-percentage",
+    "id": "31783766-pcr-itt",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Pathologic complete response",
+    "endpointType": "surrogate",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "primary",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "assessment": "Pathological assessment of surgical specimen (non-operated patients counted as non-pCR)",
+    "hypothesisTest": {
+     "test": "chi-squared",
+     "pValue": 0.157,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 5",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "pCR | 8 | 13.3% | 14 | 23.3% | 22 | 18.3% | "
+    },
+    "context": {
+     "location": "Results › Baseline characteristics; Table 2; Table 5",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … Arm A (N = 60) | Arm B (N = 60) … non-pCR | 52 | 86.7% | 46 | 76.7% | 98 | 81.7% | .157"
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 13.3,
+      "numerator": 8,
+      "denominator": 60
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 23.3,
+      "numerator": 14,
+      "denominator": 60
+     }
+    ]
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31783766-pcr-resected",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Pathologic complete response",
+    "endpointType": "surrogate",
+    "population": "Patients with locally advanced rectal cancer undergoing radical surgery in FDRT-002 (N = 110)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "per-protocol",
+    "nAnalysed": 110,
+    "assessment": "Pathological assessment of resected specimen",
+    "hypothesisTest": {
+     "test": "chi-squared",
+     "pValue": 0.215,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "pCR | 8 | 15.10% | 14 | 24.60% | 22 | 20.00% | "
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "non-pCR | 45 | 84.90% | 43 | 75.40% | 88 | 80.00% | 0.215 … Total | 53 |  | 57 |  | 110 |  | "
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 15.1,
+      "numerator": 8,
+      "denominator": 53
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 24.6,
+      "numerator": 14,
+      "denominator": 57
+     }
+    ]
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31783766-good-response-itt",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Good pathological response (pCR plus near-pCR)",
+    "endpointType": "surrogate",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "assessment": "Pathological assessment of surgical specimen (non-operated patients counted as poor response)",
+    "hypothesisTest": {
+     "test": "chi-squared",
+     "pValue": 0.006,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 5",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "Good | 18 | 30.0% | 33 | 55.0% | 51 | 42.5% | "
+    },
+    "context": {
+     "location": "Results › Baseline characteristics; Table 2; Table 5",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … Arm A (N = 60) | Arm B (N = 60) … Poor | 42 | 70.0% | 27 | 45.0% | 69 | 57.5% | .006"
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 30,
+      "numerator": 18,
+      "denominator": 60
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 55,
+      "numerator": 33,
+      "denominator": 60
+     }
+    ]
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31783766-anterior-resection",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Anterior resection (sphincter preservation) rate",
+    "endpointType": "clinical",
+    "population": "Patients with locally advanced rectal cancer undergoing radical surgery in FDRT-002 (N = 110)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "per-protocol",
+    "nAnalysed": 110,
+    "assessment": "At radical surgery",
+    "source": {
+     "section": "full-text",
+     "location": "Table 3",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "Anterior resection | 13 | 24.50% | 22 | 38.60% | 35 | 31.80% | "
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "Total | 53 |  | 57 |  | 110 |  | "
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 24.5,
+      "numerator": 13,
+      "denominator": 53
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 38.6,
+      "numerator": 22,
+      "denominator": 57
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31783766-lrf-3yr",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Local-regional failure",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "landmark": {
+     "value": 3,
+     "unit": "years"
+    },
+    "estimand": "cumulative-incidence",
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.856,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Long-term prognosis",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "There were no significant differences in 3-year local-regional failure (10.9% vs. 9.4%, P = 0.856), 3-year DFS (56.0% vs. 68.8%, P = 0.349) and 3-year OS (75.3% vs. 88.5%, P = 0.553) between two groups (Fig. 3)."
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 10.9
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 9.4
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31783766-lc-hr-arm",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Local control",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+    "referenceGroup": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+    "adjustment": "unadjusted",
+    "estimate": 0.892,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.258,
+     "upper": 3.082
+    },
+    "hypothesisTest": {
+     "pValue": 0.856,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "high-dose / low-dose | N/A | N/A | N/A | N/A | N/A | N/A | 0.892 | 0.258–3.082 | 0.856"
+    },
+    "contextHeader": {
+     "location": "Table 6",
+     "text": "Factor | Overall Survival | Disease-free Survival | Local Control"
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    }
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31783766-dfs-3yr",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Disease-free survival",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "landmark": {
+     "value": 3,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.349,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Long-term prognosis",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "There were no significant differences in 3-year local-regional failure (10.9% vs. 9.4%, P = 0.856), 3-year DFS (56.0% vs. 68.8%, P = 0.349) and 3-year OS (75.3% vs. 88.5%, P = 0.553) between two groups (Fig. 3)."
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 56
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 68.8
+     }
+    ]
+   },
+   {
+    "kind": "landmark-rate",
+    "id": "31783766-os-3yr",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Overall survival at 3 years",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "landmark": {
+     "value": 3,
+     "unit": "years"
+    },
+    "estimand": "event-free",
+    "hypothesisTest": {
+     "test": "log-rank",
+     "pValue": 0.553,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Results › Long-term prognosis",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "There were no significant differences in 3-year local-regional failure (10.9% vs. 9.4%, P = 0.856), 3-year DFS (56.0% vs. 68.8%, P = 0.349) and 3-year OS (75.3% vs. 88.5%, P = 0.553) between two groups (Fig. 3)."
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 75.3
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 88.5
+     }
+    ]
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "31783766-acute-g34-overall",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Overall acute grade 3 to 4 toxicity",
+    "endpointType": "safety",
+    "population": "All patients receiving neoadjuvant chemoradiotherapy in FDRT-002 (N = 120)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "During neoadjuvant chemoradiotherapy (CTCAE 4.0)",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "Overall | 40 | 66.7% | 43 | 71.7% | 11 | 18.3% | 15 | 25.0% | 0.077"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Arm A (N = 60) | Arm B (N = 60) | Arm A (N = 60) | Arm B (N = 60)"
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "percent": 18.3,
+      "numerator": 11,
+      "denominator": 60
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "percent": 25,
+      "numerator": 15,
+      "denominator": 60
+     }
+    ]
+   },
+   {
+    "kind": "observed-proportion",
+    "id": "31783766-postop-complications-total",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Postoperative surgical complications",
+    "endpointType": "safety",
+    "population": "Patients with locally advanced rectal cancer undergoing radical surgery in FDRT-002 (N = 110)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Postoperative period among patients undergoing radical surgery",
+    "hypothesisTest": {
+     "test": "chi-squared",
+     "pValue": 0.016,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "Total | 4 | 14 | 0.016"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": "Complications | Arm A (N = 53) | Arm B (N = 57) | P value"
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "numerator": 4,
+      "denominator": 53
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "numerator": 14,
+      "denominator": 57
+     }
+    ]
+   },
+   {
+    "kind": "observed-proportion",
+    "id": "31783766-delayed-incision-healing",
+    "cohort": "p853-31783766-itt",
+    "endpoint": "Delayed incision healing",
+    "endpointType": "safety",
+    "population": "Patients with locally advanced rectal cancer undergoing radical surgery in FDRT-002 (N = 110)",
+    "groupBasis": "assigned-treatment",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Postoperative period among patients undergoing radical surgery",
+    "hypothesisTest": {
+     "test": "chi-squared",
+     "pValue": 0.011,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 4",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "Delayed incision healing | 3 | 13 | 0.011"
+    },
+    "contextHeader": {
+     "location": "Table 4",
+     "text": "Complications | Arm A (N = 53) | Arm B (N = 57) | P value"
+    },
+    "groups": [
+     {
+      "group": "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)",
+      "numerator": 3,
+      "denominator": 53
+     },
+     {
+      "group": "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)",
+      "numerator": 13,
+      "denominator": 57
+     }
+    ]
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31783766-mrf-os-uni",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "group": "Positive mesorectal fascia involvement (MRF+)",
+    "referenceGroup": "Negative mesorectal fascia involvement (MRF-)",
+    "adjustment": "unadjusted",
+    "estimate": 2.971,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.297,
+     "upper": 6.802
+    },
+    "hypothesisTest": {
+     "pValue": 0.01,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "MRF+ / MRF- | 2.971 | 1.297–6.802 | 0.010 | 2.485 | 1.351–4.572 | 0.003 | 4.802 | 1.240–18.590 | 0.023"
+    },
+    "contextHeader": {
+     "location": "Table 6",
+     "text": "Factor | Overall Survival | Disease-free Survival | Local Control"
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31783766-mrf-dfs-uni",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Disease-free survival",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "group": "Positive mesorectal fascia involvement (MRF+)",
+    "referenceGroup": "Negative mesorectal fascia involvement (MRF-)",
+    "adjustment": "unadjusted",
+    "estimate": 2.485,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.351,
+     "upper": 4.572
+    },
+    "hypothesisTest": {
+     "pValue": 0.003,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "MRF+ / MRF- | 2.971 | 1.297–6.802 | 0.010 | 2.485 | 1.351–4.572 | 0.003 | 4.802 | 1.240–18.590 | 0.023"
+    },
+    "contextHeader": {
+     "location": "Table 6",
+     "text": "Factor | Overall Survival | Disease-free Survival | Local Control"
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "31783766-mrf-lc-uni",
+    "cohort": "p853-31783766-itt",
+    "timeOrigin": "not-stated",
+    "endpoint": "Local control",
+    "endpointType": "clinical",
+    "population": "Patients with stage II or III locally advanced rectal cancer in FDRT-002 (NCT01064999), ITT population (N = 120)",
+    "groupBasis": "measured-characteristic",
+    "analysis": "exploratory",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 120,
+    "followUp": {
+     "statistic": "median",
+     "value": 42,
+     "unit": "months"
+    },
+    "group": "Positive mesorectal fascia involvement (MRF+)",
+    "referenceGroup": "Negative mesorectal fascia involvement (MRF-)",
+    "adjustment": "unadjusted",
+    "estimate": 4.802,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.24,
+     "upper": 18.59
+    },
+    "hypothesisTest": {
+     "pValue": 0.023,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6883699/",
+     "text": "MRF+ / MRF- | 2.971 | 1.297–6.802 | 0.010 | 2.485 | 1.351–4.572 | 0.003 | 4.802 | 1.240–18.590 | 0.023"
+    },
+    "contextHeader": {
+     "location": "Table 6",
+     "text": "Factor | Overall Survival | Disease-free Survival | Local Control"
+    },
+    "context": {
+     "location": "Results › Baseline characteristics and Long-term prognosis",
+     "text": "final analysis was performed in ITT set including all 120 cases (Fig. 2). … With a median follow-up of 42 months (range 3.2–80.7 months), ten patients were confirmed with local recurrence and 26 patients were diagnosed with distant metastases."
+    }
+   }
+  ]
+ },
+ "paperResultReviews": {
+  "31729982": {
+   "pmid": "31729982",
+   "reviewedBy": "Antigravity",
+   "groups": {
+    "Idelalisib plus bendamustine and rituximab": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Idelalisib/bendamustine/rituximab",
+     "drugIds": [
+      "idelalisib",
+      "bendamustine",
+      "rituximab"
+     ],
+     "evidence": "From June 15, 2012, to August 21, 2014, 416 patients with R/R CLL were enrolled; 207 patients were randomized to the idelalisib arm and 209 to the placebo arm."
+    },
+    "Placebo plus bendamustine and rituximab": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Placebo/bendamustine/rituximab",
+     "drugIds": [
+      "bendamustine",
+      "rituximab"
+     ],
+     "evidence": "From June 15, 2012, to August 21, 2014, 416 patients with R/R CLL were enrolled; 207 patients were randomized to the idelalisib arm and 209 to the placebo arm."
+    }
+   },
+   "endpoints": {}
+  },
+  "31747948": {
+   "pmid": "31747948",
+   "reviewedBy": "Antigravity",
+   "groups": {
+    "9 weeks trastuzumab (short arm)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "9 weeks (short) trastuzumab",
+     "drugIds": [
+      "trastuzumab"
+     ],
+     "evidence": "The ShortHER trial (NCT00629278) is a phase 3 trial of adjuvant therapy that randomized 1253 patients with HER2-positive early BC to anthracycline and taxane-based chemotherapy combined with 1 year (long) or 9 weeks (short) trastuzumab."
+    },
+    "1 year trastuzumab (long arm)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "1 year (long) trastuzumab",
+     "drugIds": [
+      "trastuzumab"
+     ],
+     "evidence": "The ShortHER trial (NCT00629278) is a phase 3 trial of adjuvant therapy that randomized 1253 patients with HER2-positive early BC to anthracycline and taxane-based chemotherapy combined with 1 year (long) or 9 weeks (short) trastuzumab."
+    },
+    "Anatomic stage IA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Anatomic stage IB": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IB": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Anatomic stage IIA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IIA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Anatomic stage IIB": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IIB": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Anatomic stage IIIA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IIIA": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Prognostic stage IIIB": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    },
+    "Anatomic stage IIIC": {
+     "decision": "characteristic",
+     "characteristic": "stage"
+    }
+   },
+   "endpoints": {}
+  },
+  "31754962": {
+   "pmid": "31754962",
+   "reviewedBy": "Antigravity",
+   "groups": {
+    "Abiraterone acetate plus prednisone plus ADT": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "AA + P + ADT",
+     "drugIds": [
+      "abiraterone",
+      "prednisone"
+     ],
+     "evidence": "Patients were randomized in a 1:1 ratio to receive AA (1000 mg once daily as four 250-mg tablets) and P (5 mg once daily) or placebos in addition to ADT."
+    },
+    "Placebos plus ADT": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Placebos + ADT",
+     "evidence": "Patients were randomized in a 1:1 ratio to receive AA (1000 mg once daily as four 250-mg tablets) and P (5 mg once daily) or placebos in addition to ADT."
+    }
+   },
+   "endpoints": {
+    "Treatment switching from placebos plus ADT to abiraterone acetate plus prednisone plus ADT": {
+     "decision": "none",
+     "note": "Proportion of placebo-arm patients crossing over during the open-label extension; no canonical endpoint."
+    }
+   }
+  },
+  "31783766": {
+   "pmid": "31783766",
+   "reviewedBy": "Antigravity",
+   "groups": {
+    "Arm A (50 Gy IMRT plus capecitabine and oxaliplatin)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Arm A",
+     "drugIds": [
+      "capecitabine",
+      "oxaliplatin"
+     ],
+     "evidence": "For Arm A, the planning dose to the PTV2 (pelvis) were 50 Gy in 25 fractions, five times per week (Monday through Friday) over 5 weeks."
+    },
+    "Arm B (55 Gy boost IMRT plus capecitabine and oxaliplatin plus XELOX)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Arm B",
+     "drugIds": [
+      "capecitabine",
+      "oxaliplatin"
+     ],
+     "evidence": "For Arm B, the planning doses to the PTV1 (primary tumor) and PTV2 were 55 Gy and 50 Gy in 25 fractions."
+    },
+    "Positive mesorectal fascia involvement (MRF+)": {
+     "decision": "characteristic",
+     "characteristic": "other"
+    },
+    "Negative mesorectal fascia involvement (MRF-)": {
+     "decision": "characteristic",
+     "characteristic": "other"
+    }
+   },
+   "endpoints": {
+    "Good pathological response (pCR plus near-pCR)": {
+     "decision": "none",
+     "note": "Composite of pCR plus near-pCR (ypT0N1a or TRG1); no canonical endpoint."
+    },
+    "Anterior resection (sphincter preservation) rate": {
+     "decision": "none",
+     "note": "Surgical sphincter-preservation procedure rate; no canonical endpoint."
+    },
+    "Local-regional failure": {
+     "decision": "canonical",
+     "canonical": "local-recurrence",
+     "evidence": "There were no significant differences in 3-year local-regional failure (10.9% vs. 9.4%, P = 0.856), 3-year DFS (56.0% vs. 68.8%, P = 0.349) and 3-year OS (75.3% vs. 88.5%, P = 0.553) between two groups (Fig. 3)."
+    },
+    "Local control": {
+     "decision": "none",
+     "note": "Time-to-event local control hazard ratio; no distinct canonical endpoint."
+    },
+    "Overall acute grade 3 to 4 toxicity": {
+     "decision": "canonical",
+     "canonical": "adverse-events",
+     "evidence": "The overall acute grade 3–4 toxicities were 18.3 and 25.0% in the two groups, Arm A and Arm B, respectively."
+    },
+    "Postoperative surgical complications": {
+     "decision": "canonical",
+     "canonical": "adverse-events",
+     "evidence": "Table 4 Postoperative surgical complications (N = 110a)"
+    },
+    "Delayed incision healing": {
+     "decision": "canonical",
+     "canonical": "adverse-event-term",
+     "evidence": "Delayed incision healing | 3 | 13 | 0.011"
+    }
+   }
+  }
+ }
+}

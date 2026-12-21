@@ -1,0 +1,493 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "764",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-jafari-egfr-ihc-tnbc-2025",
+      "kind": "paper",
+      "name": "EGFR Status by Immunohistochemistry in Triple-Negative Breast Cancer: An Evaluation of Prevalence and Association with Clinical and Pathological Parameters",
+      "aka": [],
+      "tldr": "In a retrospective cohort of 54 Iranian patients with triple-negative breast cancer, 61.1% (33/54) were EGFR-positive by immunohistochemistry, and EGFR positivity was significantly associated with higher histologic grade (grade III in 69.7% vs 38.1%, P = 0.045) but not with lymph node involvement, vascular invasion, or Ki-67 index.",
+      "summary": "Jafari and colleagues conducted a 10-year retrospective cross-sectional study (2013–2023) at Kerman University of Medical Sciences evaluating immunohistochemical EGFR expression in 54 female patients with triple-negative breast cancer confirmed on core needle biopsy. EGFR positivity was observed in 33 of 54 tumors (61.1%), and EGFR-positive tumors were more frequently histologic grade III than EGFR-negative tumors (69.7% vs 38.1%, P = 0.045). No statistically significant associations were observed between EGFR expression and age, vascular invasion, lymph node involvement, lymphocyte host response, Ki-67 proliferation index, tumor necrosis, DCIS components, or microcalcifications.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41099045/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.30699/ijp.2025.2042447.3363"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Iranian Journal of Pathology",
+      "year": 2025,
+      "doi": "10.30699/ijp.2025.2042447.3363",
+      "pmid": "41099045",
+      "authors": "Jafari E, Bagheri M, Dabiri S, Tirgar A, Moazed V",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12520584",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "EGFR expression by immunohistochemistry (IHC)",
+          "method": "Immunohistochemistry on 2–5 μm FFPE core needle biopsy tissue sections using anti-EGFR antibody (Shanghai Long Island Antibody Diagnostica Inc., catalog no. R-023B, 1:100 dilution), independently scored by two blinded pathologists at ×400 magnification; tumors exhibiting clear membrane and/or cytoplasmic brown staining (score 1+, 2+, or 3+) were classified as EGFR-positive",
+          "specimen": "FFPE invasive tumor tissue from core needle biopsy"
+        }
+      ],
+      "findings": [
+        "Among 54 female patients with triple-negative breast cancer, 33 (61.1%) had EGFR-positive tumors by immunohistochemistry (IHC score 0: 38.9% [21/54], 1+: 38.9% [21/54], 2+: 9.3% [5/54], 3+: 13.0% [7/54]).",
+        "EGFR positivity was significantly associated with higher tumor histologic grade: 69.7% (23/33) of EGFR-positive tumors were grade III compared with 38.1% (8/21) of EGFR-negative tumors (P = 0.045).",
+        "No statistically significant differences were observed between EGFR-positive and EGFR-negative tumors for age ≤ 50 years (69.7% vs 38.1%, P = 0.051), median age (44 vs 52 years, P = 0.157), vascular invasion (87.9% vs 71.4%, P = 0.162), lymph node involvement (21.2% vs 33.3%, P = 0.557), Ki-67 proliferation index (median 60.0% vs 47.5%, P = 0.448), tumor necrosis (60.6% vs 52.4%, P = 0.754), DCIS components (30.3% vs 19.0%, P = 0.547), or microcalcifications (3.0% vs 4.8%, P = 1.000)."
+      ],
+      "whatItMeans": "EGFR overexpression is common in triple-negative breast cancer in this single-center Iranian cohort and correlates with higher histologic grade, but this cross-sectional pathology study reports no treatment response or survival outcomes and cannot establish prognostic or therapeutic utility.",
+      "caveats": [
+        "Small single-center retrospective cross-sectional cohort (n = 54) from Kerman University of Medical Sciences with no clinical follow-up, survival, or treatment-response outcomes.",
+        "The Methods describe categorizing EGFR expression into low (0–10%), intermediate (10–40%), and high (40–90%) percentage groups, whereas the Results and Tables report staining intensity scores (0, 1+, 2+, 3+) and a binary EGFR-positive versus EGFR-negative classification.",
+        "Multiple clinicopathological comparisons were performed without adjustment for multiple testing, and age and lymph node status were unknown in 4 patients (7.4%)."
+      ]
+    }
+  ],
+  "paperResults": {
+    "41099045": [
+      {
+        "id": "41099045-egfr-ihc-prevalence",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "EGFR positivity by immunohistochemistry",
+        "endpointDefinition": "Tumor cells exhibiting clear membrane and/or cytoplasmic brown staining (IHC score 1+, 2+, or 3+)",
+        "endpointType": "biomarker",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Immunohistochemistry on FFPE core needle biopsy tissue scored independently by two blinded pathologists",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "All TNBC patients",
+            "numerator": 33,
+            "denominator": 54,
+            "percent": 61.1
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 1",
+          "tableHeader": "Characteristics | Subgroup | Overall",
+          "text": "EGFR Class, n (%) Negative 21 (38.9) Positive 33 (61.1)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "A total of 54 patients with triple-negative breast cancer (TNBC) were evaluated."
+        }
+      },
+      {
+        "id": "41099045-grade-iii-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Histologic tumor grade III",
+        "endpointDefinition": "Nottingham histologic grade III versus grade II",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histopathological grading on core needle biopsy specimens",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 23,
+            "denominator": 33,
+            "percent": 69.7
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 8,
+            "denominator": 21,
+            "percent": 38.1
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.045,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Tumorgrade, n (%) II 23 (42.6) 13 (61.9) 10 (30.3) 0.045 III 31 (57.4) 8 (38.1) 23 (69.7)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-vascular-invasion-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Lymphovascular invasion",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histopathological assessment on core needle biopsy specimens",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 29,
+            "denominator": 33,
+            "percent": 87.9
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 15,
+            "denominator": 21,
+            "percent": 71.4
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.162,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Vascularinvasion, n (%) No 10 (18.5) 6 (28.6) 4 (12.1) 0.162 Yes 44 (81.5) 15 (71.4) 29 (87.9)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-lymph-node-invasion-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Lymph node involvement",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histopathological assessment of lymph node metastasis",
+        "missingData": "Lymph node status was unknown in 4 patients (1 EGFR-negative, 3 EGFR-positive); percentages use full group denominators (n = 33 and n = 21).",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 7,
+            "denominator": 33,
+            "percent": 21.2
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 7,
+            "denominator": 21,
+            "percent": 33.3
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.557,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Lymph node invasion, n (%) No 36 (66.7) 13 (61.9) 23 (69.7) 0.557 Yes 14 (25.9) 7 (33.3) 7 (21.2)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-ki67-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "continuous-summary",
+        "endpoint": "Ki-67 proliferation index",
+        "endpointType": "biomarker",
+        "measure": "Ki-67 proliferation index",
+        "measureUnit": "percent",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "n": 33,
+            "summary": {
+              "statistic": "median",
+              "value": 60.0,
+              "spread": {
+                "type": "range",
+                "lower": 25.0,
+                "upper": 80.0
+              }
+            }
+          },
+          {
+            "group": "EGFR-negative",
+            "n": 21,
+            "summary": {
+              "statistic": "median",
+              "value": 47.5,
+              "spread": {
+                "type": "range",
+                "lower": 35.0,
+                "upper": 70.0
+              }
+            }
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.448,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Ki-67, median [min,max] |  | 55.0 [25.0,80.0] | 47.5 [35.0,70.0] | 60.0 [25.0,80.0] | 0.448"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-tumor-necrosis-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Tumor necrosis",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histopathological assessment on core needle biopsy specimens",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 20,
+            "denominator": 33,
+            "percent": 60.6
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 11,
+            "denominator": 21,
+            "percent": 52.4
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.754,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Necrosis, n (%) No 23 (42.6) 10 (47.6) 13 (39.4) 0.754 Yes 31 (57.4) 11 (52.4) 20 (60.6)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-dcis-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Ductal carcinoma in situ (DCIS) component",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histopathological assessment on core needle biopsy specimens",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 10,
+            "denominator": 33,
+            "percent": 30.3
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 4,
+            "denominator": 21,
+            "percent": 19.0
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.547,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "DCIS, n (%) No 40 (74.1) 17 (81.0) 23 (69.7) 0.547 Yes 14 (25.9) 4 (19.0) 10 (30.3)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      },
+      {
+        "id": "41099045-age-le50-by-egfr",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "Age 50 years or younger at diagnosis",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Patient age at diagnosis from clinical records",
+        "missingData": "Age was unknown in 4 patients (3 EGFR-negative, 1 EGFR-positive); percentages use full group denominators (n = 33 and n = 21).",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR-positive",
+            "numerator": 23,
+            "denominator": 33,
+            "percent": 69.7
+          },
+          {
+            "group": "EGFR-negative",
+            "numerator": 8,
+            "denominator": 21,
+            "percent": 38.1
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.051,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 2",
+          "tableHeader": "Characteristic | Subgroup | Overall | No | Yes | P-Value",
+          "text": "Agegroup, n (%) | ≤ 50 years | 31 (57.4) | 8 (38.1) | 23 (69.7) | 0.051"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "54 | 21 | 33"
+        }
+      }
+    ]
+  },
+  "graphSlices": {},
+  "paperResultReviews": {
+    "41099045": {
+      "pmid": "41099045",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "All TNBC patients": {
+          "decision": "not-an-arm",
+          "note": "Single retrospective cohort of female patients with triple-negative breast cancer; no treatment arm or biomarker stratum.",
+          "evidence": "A total of 54 patients with triple-negative breast cancer (TNBC) were evaluated."
+        },
+        "EGFR-positive": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "Immunohistochemical (IHC) analysis revealed that 61.1% of tumors were EGFR-positive."
+        },
+        "EGFR-negative": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "When comparing EGFR-positive and EGFR-negative groups, the median age was 44 and 52 years, respectively (P = .157)."
+        }
+      },
+      "endpoints": {
+        "EGFR positivity by immunohistochemistry": {
+          "decision": "none",
+          "note": "Biomarker prevalence readout by IHC, not a canonical clinical outcome endpoint.",
+          "evidence": "Immunohistochemical (IHC) analysis revealed that 61.1% of tumors were EGFR-positive."
+        },
+        "Histologic tumor grade III": {
+          "decision": "none",
+          "note": "Baseline pathological tumor grade feature, not a canonical clinical outcome endpoint.",
+          "evidence": "A statistically significant association was found between EGFR expression and tumor histologic grade (P = .045)."
+        },
+        "Lymphovascular invasion": {
+          "decision": "none",
+          "note": "Baseline pathological feature, not a canonical clinical outcome endpoint.",
+          "evidence": "Vascular invasion was identified in 81.5% of cases."
+        },
+        "Lymph node involvement": {
+          "decision": "none",
+          "note": "Baseline pathological staging feature, not a canonical clinical outcome endpoint.",
+          "evidence": "Lymph node involvement was present in 25.9% of patients, while 66.7% had no lymph node metastasis."
+        },
+        "Ki-67 proliferation index": {
+          "decision": "none",
+          "note": "Immunohistochemical proliferation biomarker readout, not a canonical clinical outcome endpoint.",
+          "evidence": "The mean Ki-67 proliferation index was elevated at 51.7% ± 17.3%."
+        },
+        "Tumor necrosis": {
+          "decision": "none",
+          "note": "Baseline pathological feature, not a canonical clinical outcome endpoint.",
+          "evidence": "Tumor necrosis was observed in 57.4% of cases, ductal carcinoma in situ (DCIS) components in 25.9%, and microcalcifications in 3.7%."
+        },
+        "Ductal carcinoma in situ (DCIS) component": {
+          "decision": "none",
+          "note": "Baseline pathological feature, not a canonical clinical outcome endpoint.",
+          "evidence": "Tumor necrosis was observed in 57.4% of cases, ductal carcinoma in situ (DCIS) components in 25.9%, and microcalcifications in 3.7%."
+        },
+        "Age 50 years or younger at diagnosis": {
+          "decision": "none",
+          "note": "Baseline demographic characteristic, not a canonical clinical outcome endpoint.",
+          "evidence": "A trend toward higher EGFR expression among younger patients was noted: 69.7% of EGFR-positive patients were ≤50 years, compared to 38.1% in the EGFR-negative group."
+        }
+      }
+    }
+  }
+}

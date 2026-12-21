@@ -136,6 +136,7 @@ import { papersPool683 } from "./papers-pool683-pdac-case-2026-12-20";
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
 import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { papersPool679, trialsPool679 } from "./papers-pool679-trials-2026-12-20";
+import { papersPool697, linksPool697 } from "./papers-pool697-breast-2026-12-20";
 import { papersPool687, linksPool687 } from "./papers-pool687-biomarkers-2026-12-20";
 import { papersPool680, trialsPool680 } from "./papers-pool680-trials-2026-12-20";
 import { pool665Papers, hlx04Trial } from "./papers-pool665-2026-12-20";
@@ -921,6 +922,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool675, hd0801,
   ...papersPool678, piscesTrial,
   ...trialsPool679, ...papersPool679,
+  ...papersPool697,
   ...papersPool687,
   ...papersPool680, ...trialsPool680,
   ...pool665Papers, hlx04Trial,
@@ -1386,7 +1388,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = [...(linksPool687[raw.id] ?? []), ...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(linksPool607[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  const cited = [...(linksPool697[raw.id] ?? []), ...(linksPool687[raw.id] ?? []), ...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(linksPool607[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
   let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };

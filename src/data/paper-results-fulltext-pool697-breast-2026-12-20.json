@@ -1,0 +1,1967 @@
+{
+  "38280882": [
+    {
+      "id": "38280882-b7",
+      "cohort": "p697-mei-tnbc",
+      "population": "Mei et al., in-house triple-negative breast cancer tissue microarrays",
+      "endpoint": "High B7-H3 expression",
+      "endpointType": "biomarker",
+      "assessment": "Immunohistochemistry on tissue microarrays",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10821876/",
+        "location": "Results, Characterization of B7-H3 expression in BC",
+        "text": "Tumors with high B7-H3 expression accounted for 70.08% (59/83) in non-TNBC samples, and 70.00% (56/80) in TNBC samples."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Triple-negative breast cancer",
+          "numerator": 56,
+          "denominator": 80
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Characterization of B7-H3 expression in BC",
+        "text": "Given that the proportion of B7-H3 high expression was 7.00% in the in-house TNBC cohort, we set 70.00% as the cut-off value for B7-H3 in public cohorts.",
+        "note": "The later percentage conflicts with the explicit count and percentage in the same section. The count is retained."
+      }
+    },
+    {
+      "id": "38280882-other",
+      "cohort": "p697-mei-other",
+      "population": "Mei et al., in-house non-triple-negative breast cancer tissue microarrays",
+      "endpoint": "High B7-H3 expression",
+      "endpointType": "biomarker",
+      "assessment": "Immunohistochemistry on tissue microarrays",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10821876/",
+        "location": "Results, Characterization of B7-H3 expression in BC",
+        "text": "Tumors with high B7-H3 expression accounted for 70.08% (59/83) in non-TNBC samples, and 70.00% (56/80) in TNBC samples."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Non-triple-negative breast cancer",
+          "numerator": 59,
+          "denominator": 83
+        }
+      ]
+    },
+    {
+      "id": "38280882-pd",
+      "cohort": "p697-mei-tnbc",
+      "population": "Mei et al., in-house triple-negative breast cancer tissue microarrays",
+      "endpoint": "High PD-L1 expression",
+      "endpointType": "biomarker",
+      "assessment": "Immunohistochemistry on tissue microarrays",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10821876/",
+        "location": "Results, Combination of B7-H3 and PD-L1 divides TNBC samples into three subtypes",
+        "text": "Given that the proportion of PD-L1 high expression was 48.75% in the in-house TNBC cohort, we set 50% as cut-off value for PD-L1 in public cohorts."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Triple-negative breast cancer",
+          "percent": 48.75
+        }
+      ]
+    }
+  ],
+  "36709639": [
+    {
+      "id": "36709639-os-0-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by time-dependent local treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.78
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with time-dependent local treatment"
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.01
+      }
+    },
+    {
+      "id": "36709639-os-0-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by time-dependent local treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 0.38
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with time-dependent local treatment"
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36709639-os-1-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by three-month landmark",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Landmark 3 months | 0.39 [0.12; 1.30] | 0.57 [0.28; 1.15] | 0.1 | 0.1 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 1.3
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with three-month landmark"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.1
+      }
+    },
+    {
+      "id": "36709639-os-2-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by six-month landmark",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Landmark 6 months | 0.31 [0.09; 1.05] | 0.50 [0.25; 0.97] | 0.05 | 0.03 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.09,
+        "upper": 1.05
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with six-month landmark"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.05
+      }
+    },
+    {
+      "id": "36709639-os-3-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by bone only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.36 [0.17; 0.79] | 0.49 [0.29; 0.81] | 0.01 | 0.005 | 0.62 [0.26; 1.44] | 0.63 [0.34; 1.17] | 0.3 | 0.14"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bone metastases only",
+      "referenceGroup": "Other metastatic distribution",
+      "estimate": 0.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 0.79
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with bone only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.01
+      }
+    },
+    {
+      "id": "36709639-os-3-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by bone only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.36 [0.17; 0.79] | 0.49 [0.29; 0.81] | 0.01 | 0.005 | 0.62 [0.26; 1.44] | 0.63 [0.34; 1.17] | 0.3 | 0.14"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bone metastases only",
+      "referenceGroup": "Other metastatic distribution",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 1.44
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with bone only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.3
+      }
+    },
+    {
+      "id": "36709639-os-4-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by hormone receptor status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HR + /HER2- | 0.09 [0.04; 0.20] | 0.30 [0.16; 0.55] |  |  | 0.04 [0.02; 0.12] | 0.28 [0.14; 0.56]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HR-positive HER2-negative",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 0.2
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with hormone receptor status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-os-4-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by hormone receptor status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HR + /HER2- | 0.09 [0.04; 0.20] | 0.30 [0.16; 0.55] |  |  | 0.04 [0.02; 0.12] | 0.28 [0.14; 0.56]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HR-positive HER2-negative",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.02,
+        "upper": 0.12
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with hormone receptor status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-os-5-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by HER2 status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HER2+ | 0.12 [0.04; 0.38] | 0.14 [0.05; 0.36] |  |  | 0.05 [0.02; 0.18] | 0.07 [0.03; 0.20]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HER2-positive",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 0.38
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with HER2 status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-os-5-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by HER2 status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HER2+ | 0.12 [0.04; 0.38] | 0.14 [0.05; 0.36] |  |  | 0.05 [0.02; 0.18] | 0.07 [0.03; 0.20]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HER2-positive",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.02,
+        "upper": 0.18
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with HER2 status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-os-6-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by grade",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "III | 2.33 [1.13; 4.81] | 1.65 [1.00; 2.73] | 0.02 | 0.047 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Grade III",
+      "referenceGroup": "Grade I/II",
+      "estimate": 2.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.13,
+        "upper": 4.81
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with grade"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.02
+      }
+    },
+    {
+      "id": "36709639-os-7-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by combination therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.62 [0.12; 3.11] | 0.96 [0.47; 1.95] | 0.5 | 0.9 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Hormone therapy plus CDK inhibitor",
+      "referenceGroup": "No hormone therapy plus CDK inhibitor",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 3.11
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with combination therapy"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.5
+      }
+    },
+    {
+      "id": "36709639-os-8-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by chemotherapy only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 11.53 [5.54; 24.00] | 5.16 [2.88; 9.25] | <0.001 | <0.001 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy only",
+      "referenceGroup": "Other treatment",
+      "estimate": 11.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.54,
+        "upper": 24.0
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with chemotherapy only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36709639-os-9-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by metastasis count",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "≥2 | 1.54 [1.76; 3.13] | 1.32 [0.80; 2.17] |  |  | 0.98 [0.46; 2.10] | 1.08 [0.63; 1.86]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Multiple metastases",
+      "referenceGroup": "One metastasis",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 2.1
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with metastasis count"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-os-10-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by presentation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Oligorecurrent | 1.07 [0.53; 2.17] | 1.33 [0.81; 2.19]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Oligorecurrent",
+      "referenceGroup": "Synchronous",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 2.17
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with presentation"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-os-11-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by performance status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "≥1 | 1.43 [0.70; 2.91] | 1.70 [1.03; 2.82]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ECOG at least one",
+      "referenceGroup": "ECOG zero",
+      "estimate": 1.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 2.91
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with performance status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-os2",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The 2-and 5-year OS rates for our entire population were 86.2% (95% CI [77.80; 91.58]) and 63.2% (95% CI [50.69; 73.37]) respectively."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "percent": 86.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77.8,
+            "upper": 91.58
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-os5",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The 2-and 5-year OS rates for our entire population were 86.2% (95% CI [77.80; 91.58]) and 63.2% (95% CI [50.69; 73.37]) respectively."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "percent": 63.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.69,
+            "upper": 73.37
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-os-median",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The median OS was not reached."
+      },
+      "kind": "median-time-to-event",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "median": "not-reached"
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-pfs-0-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by time-dependent local treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.72
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with time-dependent local treatment"
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "primary",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.002
+      }
+    },
+    {
+      "id": "36709639-pfs-0-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by time-dependent local treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Cox model with time- dependent variable | 0.31 [0.13; 0.78] | 0.39 [0.22; 0.72] | 0.01 | 0.002 | 0.13 [0.04; 0.38] | 0.35 [0.19; 0.65] | <0.001 | 0.001"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.65
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with time-dependent local treatment"
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001
+      }
+    },
+    {
+      "id": "36709639-pfs-1-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by three-month landmark",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Landmark 3 months | 0.39 [0.12; 1.30] | 0.57 [0.28; 1.15] | 0.1 | 0.1 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 1.15
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with three-month landmark"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.1
+      }
+    },
+    {
+      "id": "36709639-pfs-2-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by six-month landmark",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "-Landmark 6 months | 0.31 [0.09; 1.05] | 0.50 [0.25; 0.97] | 0.05 | 0.03 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic treatment with local ablative treatment",
+      "referenceGroup": "Systemic treatment alone",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.97
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with six-month landmark"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.03
+      }
+    },
+    {
+      "id": "36709639-pfs-3-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by bone only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.36 [0.17; 0.79] | 0.49 [0.29; 0.81] | 0.01 | 0.005 | 0.62 [0.26; 1.44] | 0.63 [0.34; 1.17] | 0.3 | 0.14"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bone metastases only",
+      "referenceGroup": "Other metastatic distribution",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 0.81
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with bone only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.005
+      }
+    },
+    {
+      "id": "36709639-pfs-3-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by bone only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.36 [0.17; 0.79] | 0.49 [0.29; 0.81] | 0.01 | 0.005 | 0.62 [0.26; 1.44] | 0.63 [0.34; 1.17] | 0.3 | 0.14"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bone metastases only",
+      "referenceGroup": "Other metastatic distribution",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 1.17
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with bone only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.14
+      }
+    },
+    {
+      "id": "36709639-pfs-4-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by hormone receptor status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HR + /HER2- | 0.09 [0.04; 0.20] | 0.30 [0.16; 0.55] |  |  | 0.04 [0.02; 0.12] | 0.28 [0.14; 0.56]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HR-positive HER2-negative",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.55
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with hormone receptor status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-pfs-4-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by hormone receptor status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HR + /HER2- | 0.09 [0.04; 0.20] | 0.30 [0.16; 0.55] |  |  | 0.04 [0.02; 0.12] | 0.28 [0.14; 0.56]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HR-positive HER2-negative",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 0.56
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with hormone receptor status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-pfs-5-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by HER2 status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HER2+ | 0.12 [0.04; 0.38] | 0.14 [0.05; 0.36] |  |  | 0.05 [0.02; 0.18] | 0.07 [0.03; 0.20]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HER2-positive",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.14,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.05,
+        "upper": 0.36
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with HER2 status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-pfs-5-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by HER2 status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "HER2+ | 0.12 [0.04; 0.38] | 0.14 [0.05; 0.36] |  |  | 0.05 [0.02; 0.18] | 0.07 [0.03; 0.20]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "HER2-positive",
+      "referenceGroup": "Triple-negative",
+      "estimate": 0.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.03,
+        "upper": 0.2
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with HER2 status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-pfs-6-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by grade",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "III | 2.33 [1.13; 4.81] | 1.65 [1.00; 2.73] | 0.02 | 0.047 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Grade III",
+      "referenceGroup": "Grade I/II",
+      "estimate": 1.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.0,
+        "upper": 2.73
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with grade"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      },
+      "hypothesisTest": {
+        "pValue": 0.047
+      }
+    },
+    {
+      "id": "36709639-pfs-7-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by combination therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.62 [0.12; 3.11] | 0.96 [0.47; 1.95] | 0.5 | 0.9 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Hormone therapy plus CDK inhibitor",
+      "referenceGroup": "No hormone therapy plus CDK inhibitor",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.95
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with combination therapy"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.9
+      }
+    },
+    {
+      "id": "36709639-pfs-8-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by chemotherapy only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 11.53 [5.54; 24.00] | 5.16 [2.88; 9.25] | <0.001 | <0.001 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy only",
+      "referenceGroup": "Other treatment",
+      "estimate": 5.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.88,
+        "upper": 9.25
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with chemotherapy only"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36709639-pfs-9-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by metastasis count",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "≥2 | 1.54 [1.76; 3.13] | 1.32 [0.80; 2.17] |  |  | 0.98 [0.46; 2.10] | 1.08 [0.63; 1.86]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Multiple metastases",
+      "referenceGroup": "One metastasis",
+      "estimate": 1.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 2.17
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with metastasis count"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-pfs-9-adj",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by metastasis count",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "≥2 | 1.54 [1.76; 3.13] | 1.32 [0.80; 2.17] |  |  | 0.98 [0.46; 2.10] | 1.08 [0.63; 1.86]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Multiple metastases",
+      "referenceGroup": "One metastasis",
+      "estimate": 1.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.86
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with metastasis count"
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 50.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-pfs-10-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by presentation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Oligorecurrent | 1.07 [0.53; 2.17] | 1.33 [0.81; 2.19]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Oligorecurrent",
+      "referenceGroup": "Synchronous",
+      "estimate": 1.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 2.19
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with presentation"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-pfs-11-uni",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by performance status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "≥1 | 1.43 [0.70; 2.91] | 1.70 [1.03; 2.82]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ECOG at least one",
+      "referenceGroup": "ECOG zero",
+      "estimate": 1.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 2.82
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model with performance status"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 102,
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      }
+    },
+    {
+      "id": "36709639-pfs2",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The 2-and 5-year PFS rates for our entire population were 52.7% (95% CI [42.57; 61.88]) and 34.8% (95% CI [24.42; 45.26]) respectively."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "percent": 52.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.57,
+            "upper": 61.88
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "primary"
+    },
+    {
+      "id": "36709639-pfs5",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The 2-and 5-year PFS rates for our entire population were 52.7% (95% CI [42.57; 61.88]) and 34.8% (95% CI [24.42; 45.26]) respectively."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "percent": 34.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.42,
+            "upper": 45.26
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "primary"
+    },
+    {
+      "id": "36709639-pfs-median",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "The median PFS for the entire population was 27.6 months (95% CI [17.2; 48.4])."
+      },
+      "kind": "median-time-to-event",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Entire cohort",
+          "n": 102,
+          "median": 27.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.2,
+            "upper": 48.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "primary"
+    },
+    {
+      "id": "36709639-cr",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Complete response",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Best overall response by RECIST",
+      "groups": [
+        {
+          "group": "Systemic treatment with local ablative treatment",
+          "numerator": 34,
+          "denominator": 40
+        },
+        {
+          "group": "Systemic treatment alone",
+          "numerator": 12,
+          "denominator": 62
+        }
+      ],
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Median follow-up for the entire population was 50.4 months (95% CI [44.4–53.4])."
+      }
+    },
+    {
+      "id": "36709639-progression",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Disease progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Fifteen patients (37.5%) in the LAT group and 47 patients (75.8%) in the group without LAT progressed."
+      },
+      "kind": "observed-proportion",
+      "assessment": "By the time of analysis",
+      "groups": [
+        {
+          "group": "Systemic treatment with local ablative treatment",
+          "numerator": 15,
+          "denominator": 40
+        },
+        {
+          "group": "Systemic treatment alone",
+          "numerator": 47,
+          "denominator": 62
+        }
+      ],
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+      }
+    },
+    {
+      "id": "36709639-death",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Death from metastatic disease",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "At the time of analysis, 5 (12.5%) and 22 patients (35.5%) in the LAT and no-LAT group, respectively, died of their metastatic disease."
+      },
+      "kind": "observed-proportion",
+      "assessment": "By the time of analysis",
+      "groups": [
+        {
+          "group": "Systemic treatment with local ablative treatment",
+          "numerator": 5,
+          "denominator": 40
+        },
+        {
+          "group": "Systemic treatment alone",
+          "numerator": 22,
+          "denominator": 62
+        }
+      ],
+      "context": {
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "Among patients who were treated by the addition of LAT (n = 40), 34 (85%) achieved a complete overall response (CR), whilst 6 (14.5%) achieved a partial overall response (PR) or had stable disease (SD). Among patients without LAT (n = 62), 12 patients (19.4%) achieved CR whilst 42 patients (67.7%) achieved PR or SD (data not shown)."
+      }
+    },
+    {
+      "id": "36709639-local",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "endpoint": "Progression within the treated site",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Tumor assessment and patient survival",
+        "text": "There was only one progression within the treated site."
+      },
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Systemic treatment with local ablative treatment",
+          "events": 1
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-tox",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 pneumothorax",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Toxicity to anatomic sites of LAT",
+        "text": "Only one patient presented with a grade 3 toxicity (pneumothorax) after PRA."
+      },
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Percutaneous radiofrequency ablation",
+          "events": 1
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-zero",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or higher toxicity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Results, Toxicity to anatomic sites of LAT",
+        "text": "LAT was well tolerated, and no grade ≥3 toxicity was observed in patients with radiotherapy, surgery or cryotherapy."
+      },
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Radiotherapy, surgery or cryotherapy",
+          "events": 0
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "36709639-hormone0",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival by hormone therapy only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.26 [0.12; 0.59] | 0.88 [0.53; 1.44]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Hormone therapy only",
+      "referenceGroup": "No hormone therapy only",
+      "estimate": 0.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 0.59
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "nAnalysed": 102
+    },
+    {
+      "id": "36709639-hormone1",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression-free survival by hormone therapy only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 0.26 [0.12; 0.59] | 0.88 [0.53; 1.44]"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Hormone therapy only",
+      "referenceGroup": "No hormone therapy only",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 1.44
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Population characteristics",
+        "text": "A total of 160 patients with OMBC were consecutively screened between January 2014 and December 2018, with 102 patients finally included in the current analysis."
+      },
+      "nAnalysed": 102
+    },
+    {
+      "id": "36709639-visceral0",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by visceral metastases only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 2.16 | 1.48 | 0.03 | 0.13 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Visceral metastases only",
+      "referenceGroup": "No visceral metastases only",
+      "estimate": 2.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 4.38
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Table 3",
+        "text": "[1.06; 4.38] | [0.88; 2.47]"
+      }
+    },
+    {
+      "id": "36709639-visceral1",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by visceral metastases only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 2.16 | 1.48 | 0.03 | 0.13 | – | – | – | –"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Visceral metastases only",
+      "referenceGroup": "No visceral metastases only",
+      "estimate": 1.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.88,
+        "upper": 2.47
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Table 3",
+        "text": "[1.06; 4.38] | [0.88; 2.47]"
+      }
+    },
+    {
+      "id": "36709639-liver0",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival by liver metastases",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 2.61 | 1.86 | 0.008 | 0.03 | – | 2.13 | – | 0.035"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Liver metastases",
+      "referenceGroup": "No liver metastases",
+      "estimate": 2.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.24,
+        "upper": 5.47
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Table 3",
+        "text": "[1.24; 5.47] | [1.05; 3.30] |  |  |  | [1.05; 4.31]"
+      }
+    },
+    {
+      "id": "36709639-liver1",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by liver metastases",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 2.61 | 1.86 | 0.008 | 0.03 | – | 2.13 | – | 0.035"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Liver metastases",
+      "referenceGroup": "No liver metastases",
+      "estimate": 1.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 3.3
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Table 3",
+        "text": "[1.24; 5.47] | [1.05; 3.30] |  |  |  | [1.05; 4.31]"
+      }
+    },
+    {
+      "id": "36709639-liver2",
+      "cohort": "p697-glemarec",
+      "population": "Glemarec et al., synchronous or recurrent oligometastatic breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival by liver metastases",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982270/",
+        "location": "Table 3",
+        "text": "Yes | 2.61 | 1.86 | 0.008 | 0.03 | – | 2.13 | – | 0.035"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Liver metastases",
+      "referenceGroup": "No liver metastases",
+      "estimate": 2.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 4.31
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Table 3",
+        "text": "[1.24; 5.47] | [1.05; 3.30] |  |  |  | [1.05; 4.31]"
+      }
+    }
+  ]
+}

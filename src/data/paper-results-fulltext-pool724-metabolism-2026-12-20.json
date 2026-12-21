@@ -1,0 +1,325 @@
+{
+  "34136522": [
+    {
+      "id": "34136522-os-from-diagnosis",
+      "cohort": "p724-seyfried-case",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "timeOrigin": "diagnosis",
+      "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) managed with self-administered ketogenic metabolic therapy and delayed awake debulking craniotomy without chemotherapy or radiotherapy",
+      "measure": "Observed survival duration from diagnosis (patient alive at report)",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Ketogenic metabolic therapy plus delayed surgical debulking",
+          "summary": {
+            "statistic": "observed",
+            "value": 80
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+        "location": "Discussion",
+        "text": "Several factors could contribute to the long-term and continued survival of this patient (now at 80 months)."
+      },
+      "context": {
+        "location": "Case Report",
+        "text": "At the time of this report (April 2021), the patient is active with a good quality of life, except for occasional tonic-clonic seizures and no signs of increased intracranial pressure."
+      }
+    },
+    {
+      "id": "34136522-post-resection-os",
+      "cohort": "p724-seyfried-case",
+      "kind": "duration-bound",
+      "groupBasis": "single-group",
+      "endpoint": "Post-resection overall survival",
+      "endpointType": "clinical",
+      "timeOrigin": "surgery",
+      "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) after April 2017 awake debulking craniotomy",
+      "relation": "greater-than",
+      "value": 1400,
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+        "location": "Discussion",
+        "text": "The estimated volume doubling time for the patient's tumor was 432 days and his survival time, after resection, is now over 1,400 days."
+      }
+    },
+    {
+      "id": "34136522-tumour-volume-preop",
+      "cohort": "p724-seyfried-case",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "endpoint": "MRI tumour volume before debulking surgery",
+      "endpointType": "surrogate",
+      "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) on self-administered ketogenic metabolic therapy prior to surgical debulking",
+      "measure": "Tumour volume (ABC/2 formula)",
+      "measureUnit": "mL",
+      "timepoint": "Diagnosis (August 2014) and preoperative scan (April 2017; 32-month interval)",
+      "groups": [
+        {
+          "group": "At diagnosis (August 2014)",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.25
+          }
+        },
+        {
+          "group": "Preoperative scan (April 2017)",
+          "summary": {
+            "statistic": "observed",
+            "value": 5.97
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+        "location": "Discussion",
+        "text": "The patient's tumor measured 1.25 mL at diagnosis (August, 2014) and grew to 5.97 mL at the time of the preoperative scan (April 2017), a 32-month time interval (Figure 5)."
+      }
+    },
+    {
+      "id": "34136522-volume-doubling-time",
+      "cohort": "p724-seyfried-case",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "endpoint": "Estimated tumour volume doubling time",
+      "endpointType": "surrogate",
+      "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) during 32-month pre-resection ketogenic metabolic therapy period",
+      "measure": "Estimated tumour volume doubling time",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Pre-resection period (August 2014 to April 2017)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 432
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+        "location": "Discussion",
+        "text": "The estimated volume doubling time for the patient's tumor was 432 days and his survival time, after resection, is now over 1,400 days."
+      }
+    }
+  ],
+  "26853473": [
+    {
+      "id": "26853473-egfr-mutations",
+      "cohort": "p724-hensley-nsclc",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "endpoint": "EGFR mutation prevalence",
+      "endpointType": "biomarker",
+      "population": "Untreated resectable non-small-cell lung cancer patients enrolled for intraoperative [U-13C]glucose infusion",
+      "assessment": "Bi-directional Sanger sequencing of EGFR exons 18–21 on resected tumour tissue",
+      "groups": [
+        {
+          "group": "Untreated NSCLC cohort",
+          "numerator": 4,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Molecular analysis of EGFR and KRAS revealed EGFR mutations in four patients and KRAS mutations in two; three tumors did not contain mutations in either gene."
+      },
+      "context": {
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Table 1 and Figure S3 contain clinical and histological information from the 9 patients."
+      }
+    },
+    {
+      "id": "26853473-kras-mutations",
+      "cohort": "p724-hensley-nsclc",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "endpoint": "KRAS mutation prevalence",
+      "endpointType": "biomarker",
+      "population": "Untreated resectable non-small-cell lung cancer patients enrolled for intraoperative [U-13C]glucose infusion",
+      "assessment": "Sequenom MassARRAY MALDI-TOF mutation analysis of KRAS codons 12, 13, 61, and 146 on resected tumour tissue",
+      "groups": [
+        {
+          "group": "Untreated NSCLC cohort",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Molecular analysis of EGFR and KRAS revealed EGFR mutations in four patients and KRAS mutations in two; three tumors did not contain mutations in either gene."
+      },
+      "context": {
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Table 1 and Figure S3 contain clinical and histological information from the 9 patients."
+      }
+    },
+    {
+      "id": "26853473-lactate-tca-tumor-vs-lung",
+      "cohort": "p724-hensley-nsclc",
+      "kind": "stated-comparison",
+      "groupBasis": "repeated-measurement",
+      "endpoint": "Intraoperative [U-13C]glucose fractional enrichment in lactate and TCA cycle M+2 isotopologues",
+      "endpointType": "biomarker",
+      "population": "Untreated resectable non-small-cell lung cancer patients with paired tumour and adjacent benign lung fragments",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "NSCLC tumour fragments"
+        },
+        {
+          "group": "Adjacent benign lung fragments"
+        }
+      ],
+      "direction": "Higher 13C fractional enrichment in lactate and TCA cycle M+2 isotopologues (acetyl-CoA, citrate, glutamate, malate) in NSCLC tumour than adjacent benign lung",
+      "numbersIn": "Figure 2A,B and Table S1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Lactate, by contrast, was more enriched in tumor fragments, indicating a greater propensity to convert [U-13C]glucose to [U-13C]lactate than non-cancerous lung. Several metabolites related to the TCA cycle (e.g. M+2 isotopologues of acetyl-CoA, citrate, glutamate and malate) were also more enriched in the tumors (Figure 2A,B)."
+      },
+      "context": {
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Table 1 and Figure S3 contain clinical and histological information from the 9 patients."
+      }
+    },
+    {
+      "id": "26853473-lactate-3pg-ratio",
+      "cohort": "p724-hensley-nsclc",
+      "kind": "stated-comparison",
+      "groupBasis": "repeated-measurement",
+      "endpoint": "Ratio of lactate M+3 to 3-PG or PEP M+3 fractional enrichment",
+      "endpointType": "biomarker",
+      "population": "Untreated resectable non-small-cell lung cancer patients with paired tumour and adjacent benign lung fragments",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "NSCLC tumour fragments"
+        },
+        {
+          "group": "Adjacent benign lung fragments"
+        }
+      ],
+      "direction": "Average lactate M+3 exceeded 3-PG or PEP M+3 by approximately 40% in NSCLC tumour fragments versus a ratio of almost 1.0 in benign lung fragments",
+      "numbersIn": "Figure 4B and Table S1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Evidence for lactate utilization by NSCLC tumors in humans and mice",
+        "text": "In lung fragments, 3-PG and PEP enrichments were similar to lactate enrichment, and the average ratio of lactate M+3 to 3-PG or PEP M+3 was almost exactly 1.0 (Figure 4B). This is expected if lactate arises from glycolysis in the lung. In contrast, lactate enrichment in many tumor fragments exceeded 3PG or PEP enrichment (Table S1), and the average lactate M+3 exceeded 3-PG or PEP M+3 by ~40% (Figure 4B)."
+      },
+      "context": {
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Table 1 and Figure S3 contain clinical and histological information from the 9 patients."
+      }
+    },
+    {
+      "id": "26853473-dce-perfusion-pdh-flux",
+      "cohort": "p724-hensley-nsclc",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Modeled pyruvate dehydrogenase (PDH) and pyruvate carboxylase (PC) flux by preoperative DCE-MRI perfusion (iAUC60)",
+      "endpointType": "biomarker",
+      "population": "Untreated resectable non-small-cell lung cancer patients with preoperative DCE-MRI and intraoperative [U-13C]glucose infusion",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "Tumours with low DCE-MRI contrast enhancement (low iAUC60)"
+        },
+        {
+          "group": "Tumours with high DCE-MRI contrast enhancement (high iAUC60)"
+        }
+      ],
+      "direction": "Approximately threefold higher modeled PDH flux in tumours with low DCE-MRI contrast enhancement; no difference in PC flux between groups",
+      "numbersIn": "Figure 5C,D",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Individual NSCLC tumors display heterogeneous degrees of glucose metabolism predicted by an MRI marker of perfusion",
+        "text": "Analysis of fractional enrichment revealed that metabolites from well-perfused tumors were nearly indistinguishable from adjacent lung, whereas tumors with low iAUC60 values had, on average, higher enrichments compared to either benign lung or tumors with high iAUC60 values (Figure 5C). Modeling 13C enrichment data showed that PDH flux was approximately three times higher in tumors with low contrast enhancement, whereas PC flux was no different between the groups (Figure 5D)."
+      },
+      "context": {
+        "location": "Results, Enhanced anaerobic and aerobic glucose metabolism in NSCLC",
+        "text": "Table 1 and Figure S3 contain clinical and histological information from the 9 patients."
+      }
+    },
+    {
+      "id": "26853473-intratumoral-dce-patient8",
+      "cohort": "p724-hensley-pt8",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "regions",
+      "endpoint": "Intra-tumoral 13C metabolite enrichment by regional DCE-MRI perfusion",
+      "endpointType": "biomarker",
+      "population": "Patient 8, untreated EGFR-mutated lung adenocarcinoma (16.1 cm3) sampled from superior and inferior tumour aspects",
+      "groups": [
+        {
+          "group": "Less well-perfused inferior tumour aspect (Patient 8)"
+        },
+        {
+          "group": "Well-perfused superior tumour aspect (Patient 8)"
+        }
+      ],
+      "direction": "Significantly higher 13C metabolite enrichments in the less well-perfused inferior aspect than in the superior aspect",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 5E,F and Figure S6",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Individual NSCLC tumors display heterogeneous degrees of glucose metabolism predicted by an MRI marker of perfusion",
+        "text": "Fragments obtained from the superior and inferior aspects were sectioned into three smaller fragments, extracted, and analyzed for 13C enrichment. Enrichments in the less well-perfused inferior aspect of the tumor were significantly higher than those in the superior aspect (Figure 5F)."
+      },
+      "context": {
+        "location": "Results, Individual NSCLC tumors display heterogeneous degrees of glucose metabolism predicted by an MRI marker of perfusion",
+        "text": "Patient 8 was a non-smoker with an EGFR-mutated adenocarcinoma measuring 16.1 cm3 and a high SUVmax (Figure 5E, Table 1)."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "RNA-sequencing",
+      "database": "2,756 metabolic genes (Possemato et al., 2011)",
+      "comparison": "Low DCE-MRI signal versus high DCE-MRI signal NSCLC tumour fragments",
+      "population": "Untreated human NSCLC tumour fragments profiled by RNA-sequencing (GSE74484)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "geneSetSize": 2756,
+      "pathways": [
+        {
+          "name": "Glycolysis",
+          "direction": "enriched"
+        },
+        {
+          "name": "Oxidative phosphorylation",
+          "direction": "enriched"
+        },
+        {
+          "name": "TCA cycle",
+          "direction": "enriched"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4752889/",
+        "location": "Results, Individual NSCLC tumors display heterogeneous degrees of glucose metabolism predicted by an MRI marker of perfusion",
+        "text": "However, gene set enrichment analysis (GSEA) revealed enhanced expression of genes related to glycolysis, oxidative phosphorylation and the TCA cycle in fragments with low DCE signal, whereas fragments with high DCE signal were enriched for genes related to other nutrients, with many of the 20 most-enriched gene sets related to the lysosome and amino acid metabolism (Figure 6B,C)."
+      },
+      "context": {
+        "location": "Results, Individual NSCLC tumors display heterogeneous degrees of glucose metabolism predicted by an MRI marker of perfusion",
+        "text": "The fragments were then clustered according to their gene expression signatures, using all detected transcripts or a subset of 2,756 genes related to metabolism (Figure 6A)(Possemato et al., 2011)."
+      }
+    }
+  ]
+}

@@ -38,6 +38,36 @@ export const ENTITY_KINDS: readonly EntityKindMeta[] = [
 export const CORE_ENTITY_KINDS = ENTITY_KINDS.filter(k => k.core);
 export const SECONDARY_ENTITY_KINDS = ENTITY_KINDS.filter(k => !k.core);
 
+export interface EntitySidebarGroup {
+  id: "clinical" | "biology" | "literature" | "ecosystem";
+  label: string;
+  kinds: readonly string[];
+}
+
+/** Logical grouping of all 21 corpus entity kinds plus the cross-kind ADC Payloads lens for the directory sidebar. */
+export const ENTITY_SIDEBAR_GROUPS: readonly EntitySidebarGroup[] = [
+  {
+    id: "clinical",
+    label: "Core Clinical",
+    kinds: ["trial", "drug", "cancer", "protocol", "pairing", "payloads"],
+  },
+  {
+    id: "biology",
+    label: "Biology & Tech",
+    kinds: ["target", "biomarker", "pathway", "technology"],
+  },
+  {
+    id: "literature",
+    label: "Literature & Data",
+    kinds: ["paper", "journal", "collection", "term"],
+  },
+  {
+    id: "ecosystem",
+    label: "Field & Direction",
+    kinds: ["institution", "company", "person", "section", "roadmap", "bottleneck", "idea", "year"],
+  },
+];
+
 const BY_KIND = new Map(ENTITY_KINDS.map(k => [k.kind, k]));
 const BY_SLUG = new Map<string, EntityKindMeta>();
 for (const meta of ENTITY_KINDS) {
@@ -65,33 +95,34 @@ export function kindFromSlug(slug: string): string {
 }
 
 export function kindLabel(kind: string, plural = false): string {
-  if (kind === "payloads") return plural ? "Payloads" : "Payload";
+  if (kind === "payloads") return plural ? "ADC Payloads" : "ADC Payload";
   const m = kindMeta(kind);
   if (m) return plural ? m.plural : m.singular;
   return label(kind);
 }
 
-export const PHASE_OPTIONS: readonly { value: string; label: string }[] = [
+export const PHASE_OPTIONS: readonly { value: string; label: string; shortLabel?: string }[] = [
   { value: "3", label: "Phase 3" },
   { value: "2/3", label: "Phase 2/3" },
   { value: "2", label: "Phase 2" },
   { value: "1/2", label: "Phase 1/2" },
   { value: "1", label: "Phase 1" },
   { value: "4", label: "Phase 4" },
-  { value: "platform", label: "Platform trial" },
+  { value: "platform", label: "Platform trial", shortLabel: "Platform" },
   { value: "observational", label: "Observational" },
 ];
 
-export const PAPER_TYPE_OPTIONS: readonly { value: string; label: string }[] = [
-  { value: "rct", label: "Randomised trial" },
-  { value: "nonrandomized-trial", label: "Non-randomised trial" },
+export const PAPER_TYPE_OPTIONS: readonly { value: string; label: string; shortLabel?: string }[] = [
+  { value: "rct", label: "Randomised trial", shortLabel: "RCT" },
   { value: "meta-analysis", label: "Meta-analysis" },
-  { value: "observational", label: "Observational" },
-  { value: "real-world", label: "Real-world" },
-  { value: "translational", label: "Translational" },
   { value: "guideline", label: "Guideline" },
+  { value: "nonrandomized-trial", label: "Non-randomised trial", shortLabel: "Non-randomised" },
+  { value: "real-world", label: "Real-world" },
+  { value: "observational", label: "Observational" },
+  { value: "translational", label: "Translational" },
   { value: "review", label: "Review" },
-  { value: "basic", label: "Basic science" },
+  { value: "basic", label: "Basic science", shortLabel: "Basic" },
+  { value: "case-report", label: "Case report" },
 ];
 
 export const STATUS_OPTIONS_BY_KIND: Record<string, readonly { value: string; label: string }[]> = {
@@ -102,16 +133,481 @@ export const STATUS_OPTIONS_BY_KIND: Record<string, readonly { value: string; la
     { value: "recruiting", label: "Recruiting" },
     { value: "active", label: "Active" },
     { value: "completed", label: "Completed" },
+    { value: "withdrawn", label: "Withdrawn" },
   ],
   drug: [
     { value: "approved", label: "Approved" },
+    { value: "established", label: "Established" },
     { value: "phase-3", label: "Phase 3" },
     { value: "phase-2", label: "Phase 2" },
     { value: "phase-1", label: "Phase 1" },
     { value: "preclinical", label: "Preclinical" },
     { value: "withdrawn", label: "Withdrawn" },
   ],
+  technology: [
+    { value: "standard-of-care", label: "Standard of care" },
+    { value: "established", label: "Established" },
+    { value: "approved", label: "Approved" },
+    { value: "emerging", label: "Emerging" },
+    { value: "phase-3", label: "Phase 3" },
+    { value: "phase-2", label: "Phase 2" },
+    { value: "phase-1", label: "Phase 1" },
+    { value: "preclinical", label: "Preclinical" },
+    { value: "negative", label: "Negative" },
+  ],
 };
+
+export interface QuickSliceOption {
+  facet: "phase" | "paperType" | "status" | "tag";
+  value: string;
+  label: string;
+}
+
+export interface KindDirectoryConfig {
+  defaultSort: Sort;
+  sortOptions: readonly { value: Sort; label: string }[];
+  searchPlaceholder: string;
+  columns: readonly [string, string];
+  showResultToggles: boolean;
+  quickSlices: readonly QuickSliceOption[];
+  statusOptions: readonly { value: string; label: string }[];
+  tagOptions: readonly { value: string; label: string }[];
+  sliceLabel?: string;
+}
+
+const DEFAULT_EDGE_SORTS: readonly { value: Sort; label: string }[] = [
+  { value: "edges", label: "Most connected" },
+  { value: "name", label: "Name A–Z" },
+];
+
+const TRIAL_SORTS: readonly { value: Sort; label: string }[] = [
+  { value: "results", label: "Most results" },
+  { value: "edges", label: "Most connected" },
+  { value: "conflicts", label: "Most conflicts" },
+  { value: "name", label: "Name A–Z" },
+];
+
+const PAPER_SORTS: readonly { value: Sort; label: string }[] = [
+  { value: "results", label: "Most results" },
+  { value: "year", label: "Newest year" },
+  { value: "conflicts", label: "Most conflicts" },
+  { value: "edges", label: "Most connected" },
+  { value: "name", label: "Title A–Z" },
+];
+
+const YEAR_SORTS: readonly { value: Sort; label: string }[] = [
+  { value: "year", label: "Newest year" },
+  { value: "edges", label: "Most milestones" },
+  { value: "name", label: "Chronological A–Z" },
+];
+
+const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string }[]> = {
+  drug: [
+    { value: "pipeline", label: "Pipeline" },
+    { value: "generic", label: "Generic" },
+    { value: "supportive", label: "Supportive" },
+    { value: "nci-list", label: "NCI list" },
+    { value: "frontier", label: "Frontier" },
+  ],
+  cancer: [
+    { value: "rare", label: "Rare cancers" },
+    { value: "paediatric", label: "Paediatric" },
+    { value: "haematologic", label: "Haematologic" },
+    { value: "breast", label: "Breast" },
+    { value: "lung", label: "Lung" },
+    { value: "gastrointestinal", label: "Gastrointestinal" },
+    { value: "subtype-page", label: "Subtypes" },
+  ],
+  target: [
+    { value: "adc-target", label: "ADC targets" },
+    { value: "car-t-target", label: "CAR-T targets" },
+    { value: "t-cell-engager-target", label: "T-cell engagers" },
+    { value: "immune-marker", label: "Immune markers" },
+    { value: "checkpoint-map", label: "Checkpoints" },
+    { value: "kinase", label: "Kinases" },
+    { value: "driver", label: "Drivers" },
+  ],
+  biomarker: [
+    { value: "surface-antigen", label: "Surface antigens" },
+    { value: "resistance", label: "Resistance" },
+    { value: "fusion", label: "Fusions" },
+    { value: "her2", label: "HER2" },
+    { value: "egfr", label: "EGFR" },
+    { value: "pd-l1", label: "PD-L1" },
+    { value: "lymphoma", label: "Lymphoma" },
+    { value: "no-threshold", label: "No threshold" },
+  ],
+  technology: [
+    { value: "supportive-care", label: "Supportive care" },
+    { value: "complementary", label: "Complementary" },
+    { value: "survivorship", label: "Survivorship" },
+    { value: "frontier", label: "Frontier" },
+    { value: "foundation-model", label: "Foundation models" },
+    { value: "evidence:strong", label: "Strong evidence" },
+    { value: "evidence:moderate", label: "Moderate evidence" },
+    { value: "evidence:insufficient", label: "Insufficient evidence" },
+    { value: "evidence:harm", label: "Evidence of harm" },
+  ],
+  institution: [
+    { value: "oeci-comprehensive-cancer-centre", label: "OECI Comprehensive" },
+    { value: "oeci-accredited", label: "OECI Accredited" },
+    { value: "transplant", label: "Transplant" },
+    { value: "paediatric", label: "Paediatric" },
+    { value: "professional-society", label: "Societies" },
+    { value: "charity", label: "Charities" },
+    { value: "research-funding", label: "Research funders" },
+    { value: "uk", label: "UK" },
+  ],
+  company: [
+    { value: "drug-maker", label: "Drug makers" },
+    { value: "cooperative-group", label: "Cooperative groups" },
+    { value: "ctgov-sponsor", label: "Trial sponsors" },
+    { value: "supporting", label: "Supporting" },
+    { value: "vc", label: "Venture" },
+    { value: "yc", label: "YC" },
+  ],
+  person: [
+    { value: "clinician-scientist", label: "Clinician-scientists" },
+    { value: "trialist", label: "Trialists" },
+    { value: "leadership", label: "Leadership" },
+    { value: "immunotherapy", label: "Immunotherapy" },
+    { value: "radiotherapy", label: "Radiotherapy" },
+    { value: "breast", label: "Breast" },
+    { value: "patient", label: "Patient voices" },
+  ],
+  protocol: [
+    { value: "supportive-care", label: "Supportive care" },
+    { value: "acute-oncology", label: "Acute oncology" },
+    { value: "irae", label: "irAEs" },
+    { value: "oncological-emergency", label: "Emergencies" },
+    { value: "cell-therapy", label: "Cell therapy" },
+    { value: "car-t", label: "CAR-T" },
+    { value: "paediatric", label: "Paediatric" },
+    { value: "survivorship", label: "Survivorship" },
+    { value: "cardio-oncology", label: "Cardio-oncology" },
+  ],
+  collection: [
+    { value: "free", label: "Free access" },
+    { value: "data", label: "Open data" },
+    { value: "source", label: "Primary sources" },
+    { value: "patient-org", label: "Patient orgs" },
+    { value: "helpline", label: "Helplines" },
+    { value: "congress", label: "Congresses" },
+    { value: "news", label: "News" },
+  ],
+  term: [
+    { value: "rare-disease", label: "Rare disease" },
+    { value: "screening-programme", label: "Screening" },
+    { value: "cansim-terms", label: "CanSim AI" },
+    { value: "survivorship", label: "Survivorship" },
+    { value: "law", label: "Law & policy" },
+  ],
+  pathway: [
+    { value: "mechanism", label: "Mechanisms" },
+    { value: "mechanics-atlas", label: "Mechanics atlas" },
+  ],
+  idea: [
+    { value: "protocol-upgrade", label: "Protocol upgrades" },
+    { value: "upgrade:proven-unevenly-used", label: "Proven, unevenly used" },
+    { value: "upgrade:promising", label: "Promising" },
+    { value: "evidence:strong", label: "Strong evidence" },
+    { value: "evidence:moderate", label: "Moderate evidence" },
+    { value: "upgrade:untested", label: "Untested" },
+  ],
+  bottleneck: [
+    { value: "open-problem", label: "Open problems" },
+    { value: "survivorship", label: "Survivorship" },
+    { value: "rejuvenation", label: "Rejuvenation" },
+  ],
+};
+
+const SEARCH_PLACEHOLDERS: Record<string, string> = {
+  trial: "Search trials by name, acronym, NCT ID, or drug…",
+  paper: "Search papers by title, PMID, DOI, journal, or author…",
+  drug: "Search drugs by generic name, brand, modality, or target…",
+  cancer: "Search cancers by tumour type, subtype, or site…",
+  target: "Search targets by gene symbol, antigen, or pathway…",
+  biomarker: "Search biomarkers by assay, mutation, or threshold…",
+  institution: "Search cancer centres, hospitals, and consortia…",
+  company: "Search developers, biotechs, and cooperative groups…",
+  technology: "Search modalities, devices, diagnostics, and supportive tools…",
+  term: "Search glossary concepts, endpoints, and chemistry terms…",
+  person: "Search clinicians, investigators, and researchers…",
+  protocol: "Search care procedures, toxicities, and protocols…",
+  journal: "Search oncology and medical journals…",
+  pathway: "Search signalling pathways and biological mechanisms…",
+  pairing: "Search drug combinations and companion pairings…",
+  collection: "Search registries, open datasets, and patient resources…",
+  idea: "Search research hypotheses and protocol upgrades…",
+  bottleneck: "Search systemic constraints in oncology care and research…",
+  roadmap: "Search technology and clinical roadmaps…",
+  section: "Search major fronts of oncology research…",
+  year: "Search oncology milestones by year or discovery…",
+};
+
+const COLUMNS_BY_KIND: Record<string, readonly [string, string]> = {
+  trial: ["Trial & design summary", "Extracted results"],
+  paper: ["Paper & clinical takeaway", "Extracted evidence"],
+  drug: ["Drug & clinical profile", "Status & graph"],
+  cancer: ["Cancer & disease summary", "Graph connections"],
+  target: ["Target & biology summary", "Graph connections"],
+  biomarker: ["Biomarker & readout", "Graph connections"],
+  institution: ["Institution & focus", "Graph connections"],
+  company: ["Company & role", "Graph connections"],
+  technology: ["Technology & modality", "Status & graph"],
+  term: ["Glossary record & definition", "Graph connections"],
+  person: ["Investigator & contribution", "Graph connections"],
+  protocol: ["Care protocol & scope", "Graph connections"],
+  journal: ["Journal & coverage", "Graph connections"],
+  pathway: ["Pathway & mechanism", "Graph connections"],
+  pairing: ["Combination & rationale", "Graph connections"],
+  collection: ["Dataset, registry or resource", "Graph connections"],
+  idea: ["Hypothesis & clinical question", "Graph connections"],
+  bottleneck: ["Bottleneck & systemic impact", "Graph connections"],
+  roadmap: ["Roadmap & milestones", "Graph connections"],
+  section: ["Research front & scope", "Graph connections"],
+  year: ["Year & oncology milestones", "Graph connections"],
+};
+
+export function kindDirectoryConfig(kind: string): KindDirectoryConfig {
+  const statusOptions = STATUS_OPTIONS_BY_KIND[kind] ?? [];
+  const tagOptions = TAG_SLICES_BY_KIND[kind] ?? [];
+  const columns = COLUMNS_BY_KIND[kind] ?? (["Record & plain-English summary", "Graph coverage"] as const);
+  const searchPlaceholder =
+    SEARCH_PLACEHOLDERS[kind] ?? "Search across all 21 kinds by keyword, PMID, NCT, or ID…";
+
+  if (kind === "trial") {
+    return {
+      defaultSort: "results",
+      sortOptions: TRIAL_SORTS,
+      searchPlaceholder,
+      columns,
+      showResultToggles: true,
+      sliceLabel: "Phase",
+      quickSlices: PHASE_OPTIONS.filter(p => p.value !== "4").map(p => ({
+        facet: "phase",
+        value: p.value,
+        label: p.shortLabel ?? p.label,
+      })),
+      statusOptions,
+      tagOptions: [],
+    };
+  }
+
+  if (kind === "paper") {
+    return {
+      defaultSort: "results",
+      sortOptions: PAPER_SORTS,
+      searchPlaceholder,
+      columns,
+      showResultToggles: true,
+      sliceLabel: "Study type",
+      quickSlices: PAPER_TYPE_OPTIONS.filter(p => p.value !== "case-report").map(p => ({
+        facet: "paperType",
+        value: p.value,
+        label: p.shortLabel ?? p.label,
+      })),
+      statusOptions: [],
+      tagOptions: [],
+    };
+  }
+
+  if (kind === "drug" || kind === "technology") {
+    return {
+      defaultSort: "edges",
+      sortOptions: DEFAULT_EDGE_SORTS,
+      searchPlaceholder,
+      columns,
+      showResultToggles: false,
+      sliceLabel: "Status",
+      quickSlices: statusOptions.slice(0, 7).map(s => ({
+        facet: "status",
+        value: s.value,
+        label: s.label,
+      })),
+      statusOptions,
+      tagOptions,
+    };
+  }
+
+  if (kind === "year") {
+    return {
+      defaultSort: "year",
+      sortOptions: YEAR_SORTS,
+      searchPlaceholder,
+      columns,
+      showResultToggles: false,
+      quickSlices: [],
+      statusOptions: [],
+      tagOptions: [],
+    };
+  }
+
+  if (!kind) {
+    return {
+      defaultSort: "results",
+      sortOptions: [
+        { value: "results", label: "Most results" },
+        { value: "edges", label: "Most connected" },
+        { value: "conflicts", label: "Most conflicts" },
+        { value: "name", label: "Name A–Z" },
+      ],
+      searchPlaceholder,
+      columns: ["Record & plain-English summary", "Evidence & graph"],
+      showResultToggles: true,
+      quickSlices: [],
+      statusOptions: [],
+      tagOptions: [],
+    };
+  }
+
+  return {
+    defaultSort: "edges",
+    sortOptions: DEFAULT_EDGE_SORTS,
+    searchPlaceholder,
+    columns,
+    showResultToggles: false,
+    sliceLabel: tagOptions.length ? "Focus" : undefined,
+    quickSlices: tagOptions.map(t => ({
+      facet: "tag",
+      value: t.value,
+      label: t.label,
+    })),
+    statusOptions,
+    tagOptions,
+  };
+}
+
+const INTERNAL_TAG_EXACT = new Set([
+  "ctgov-ingest",
+  "europepmc-ingest",
+  "gap-fill",
+  "wave4",
+  "wave5-target",
+  "wave5-sponsor",
+  "machines-wave",
+  "machines-wave2",
+  "machines-wave3",
+  "subtype-page",
+  "subtype-drugs-wave",
+  "cancer-genes-wave",
+  "devices-gaps-2026-11",
+  "chembl-universe",
+  "chembl-gap",
+  "fcct-directory",
+  "registry-only",
+  "nci-coverage",
+  "pipeline-gap-target",
+  "radiation-wave5",
+  "spike",
+  "test",
+  "reasoning-pilot",
+  "fulltext-parent-trial",
+  "soc-trials",
+  "subtype-trials",
+]);
+
+const TAG_LABELS: Record<string, string> = {
+  "adc-target": "ADC target",
+  "car-t-target": "CAR-T target",
+  "t-cell-engager-target": "T-cell engager",
+  "pet-target": "PET target",
+  "immune-marker": "Immune marker",
+  "checkpoint-map": "Checkpoint",
+  "surface-antigen": "Surface antigen",
+  "no-threshold": "No threshold",
+  "no-approval": "No approval",
+  "nci-list": "NCI list",
+  "oeci-comprehensive-cancer-centre": "OECI Comprehensive",
+  "oeci-accredited": "OECI Accredited",
+  "oeci-cancer-centre": "OECI Centre",
+  "oeci-representative": "OECI Rep",
+  "ctgov-sponsor": "Trial sponsor",
+  "cooperative-group": "Cooperative group",
+  "drug-maker": "Drug maker",
+  "patient-org": "Patient org",
+  "patient-programme": "Patient programme",
+  "cansim-terms": "CanSim AI",
+  "screening-programme": "Screening",
+  "mechanics-atlas": "Mechanics atlas",
+  "protocol-upgrade": "Protocol upgrade",
+  "open-problem": "Open problem",
+  "acute-oncology": "Acute oncology",
+  "oncological-emergency": "Emergency",
+  "cardio-oncology": "Cardio-oncology",
+  "supportive-care": "Supportive care",
+  "cell-therapy": "Cell therapy",
+  "foundation-model": "Foundation model",
+  "evidence:strong": "Strong evidence",
+  "evidence:moderate": "Moderate evidence",
+  "evidence:insufficient": "Insufficient evidence",
+  "evidence:harm": "Evidence of harm",
+  "upgrade:proven-unevenly-used": "Proven, unevenly used",
+  "upgrade:promising": "Promising",
+  "upgrade:untested": "Untested",
+  irae: "irAE",
+  "car-t": "CAR-T",
+  her2: "HER2",
+  egfr: "EGFR",
+  "pd-l1": "PD-L1",
+  tnbc: "TNBC",
+  gi: "GI",
+  gu: "GU",
+  gyn: "GYN",
+  ent: "ENT",
+  hpb: "HPB",
+  cns: "CNS",
+  aml: "AML",
+  cll: "CLL",
+  cml: "CML",
+  dlbcl: "DLBCL",
+  nsclc: "NSCLC",
+  sclc: "SCLC",
+  hcc: "HCC",
+  rcc: "RCC",
+  crc: "CRC",
+  mrd: "MRD",
+  ctdna: "ctDNA",
+  brca: "BRCA",
+  kras: "KRAS",
+  braf: "BRAF",
+  alk: "ALK",
+  ntrk: "NTRK",
+  fgfr: "FGFR",
+  bcma: "BCMA",
+  uk: "UK",
+  us: "US",
+  nhs: "NHS",
+  vc: "VC",
+  yc: "YC",
+};
+
+export function formatTagLabel(tag: string): string {
+  if (TAG_LABELS[tag]) return TAG_LABELS[tag]!;
+  return label(tag.replace(/:/g, " · "));
+}
+
+/** Return clean, domain-meaningful tags for an entity row (stripping internal ingestion bookkeeping tags). */
+export function displayEntityTags(tags: readonly string[] | undefined, kind: string, max = 3): string[] {
+  if (!tags?.length) return [];
+  const out: string[] = [];
+  for (const raw of tags) {
+    const t = raw.trim();
+    if (!t || t === kind || INTERNAL_TAG_EXACT.has(t) || t.endsWith("-evidence")) continue;
+    out.push(t);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+export function statusTone(status?: string): "positive" | "negative" | "active" | "neutral" {
+  if (!status) return "neutral";
+  const s = status.toLowerCase();
+  if (s === "approved" || s === "standard-of-care" || s === "positive" || s === "established") return "positive";
+  if (s === "negative" || s === "withdrawn") return "negative";
+  if (s === "recruiting" || s === "active" || s === "emerging" || s.startsWith("phase-")) return "active";
+  return "neutral";
+}
 
 export function phaseDisplay(phase?: string): string {
   if (!phase) return "";
@@ -127,10 +623,12 @@ export interface EntitiesQueryState {
   q: string;
   sort?: Sort;
   fullText: boolean;
+  hasResults: boolean;
   conflicts: boolean;
   phase: string;
   paperType: string;
   status: string;
+  tag: string;
   cursor: string;
   tab: string;
   pmid: string;
@@ -139,17 +637,23 @@ export interface EntitiesQueryState {
 export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState {
   const sortRaw = params.get("sort");
   const sort: Sort | undefined =
-    sortRaw === "name" || sortRaw === "results" || sortRaw === "conflicts" || sortRaw === "year"
+    sortRaw === "name" ||
+    sortRaw === "results" ||
+    sortRaw === "conflicts" ||
+    sortRaw === "year" ||
+    sortRaw === "edges"
       ? sortRaw
       : undefined;
   return {
     q: params.get("q") ?? "",
     sort,
     fullText: params.get("full") === "1",
+    hasResults: params.get("results") === "1",
     conflicts: params.get("conflicts") === "1",
     phase: params.get("phase") ?? "",
     paperType: params.get("paperType") ?? "",
     status: params.get("status") ?? "",
+    tag: params.get("tag") ?? "",
     cursor: params.get("cursor") ?? "",
     tab: params.get("tab") ?? "",
     pmid: params.get("pmid") ?? "",

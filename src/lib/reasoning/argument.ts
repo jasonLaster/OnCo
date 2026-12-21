@@ -16,7 +16,10 @@ import {
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
 } from "./situation";
 
+// The reader uses the reasoning cohort registry on first access. Expose the schemas
+// used to build that registry before loading the reader, including under tsx/CJS.
 export * from "./argument-schema";
+import { interactionTestsV3 } from "../paper-results-v3";
 export { INFERENCES };
 export {
   absoluteTransported, allAssumptions, assumptionAudit, assumptionOf, assumptionsUnder, assumptionStatus, componentGaps, composeEstimate,
@@ -570,14 +573,22 @@ export class ArgumentGraph {
   private interactionByRoot?: Map<string, string[]>;
 
   /**
-   * The tests that a subgroup line's effect differs across subgroups: interaction-test results under the same root
+   * Respect explicit graph overrides (including empty sets), then publication-local v3 links.
+   * For unlinked estimates, find interaction-test results under the same root
    * cohort (not the same trial page: ICON7 and GOG-0218 share one), on the same endpoint, whose modifier or strata name
    * what the line's subgroup is defined by, and that no later cut replaces.
    */
   interactionTestsFor(resultId: string): string[] {
     const explicit = this.analysisLinks.get(resultId);
     if (explicit) return [...explicit].sort();
-    const r = clinical(this.results.get(resultId)?.result);
+    const cited = this.results.get(resultId);
+    if (!cited) return [];
+    const linked = interactionTestsV3(cited.pmid, resultId);
+    if (linked) return linked.filter(id => {
+      const test = this.results.get(id);
+      return test?.pmid === cited.pmid && test.result.kind === "interaction-test" && !this.supersededBy(id);
+    }).sort();
+    const r = clinical(cited.result);
     if (!r?.subgroup || !r.cohort) return [];
     if (!this.interactionByRoot) {
       this.interactionByRoot = new Map();

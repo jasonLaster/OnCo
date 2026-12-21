@@ -1,0 +1,66 @@
+{
+  "pmid": "40624052",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "Higher spatial biomarker value": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "evidence": "In the discovery cohort, patients with a higher biomarker value had a significantly worse PFS compared to patients with a lower biomarker value, with a hazard ratio = 3.16 (95% CI 1.83–5.46), P < 0.001 (Fig. 6d)."
+    },
+    "Lower spatial biomarker value": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "evidence": "In the discovery cohort, patients with a higher biomarker value had a significantly worse PFS compared to patients with a lower biomarker value, with a hazard ratio = 3.16 (95% CI 1.83–5.46), P < 0.001 (Fig. 6d)."
+    },
+    "Spatial biomarker positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "evidence": "In the external validation cohort, the spatial biomarker positive population had significantly worse PFS compared to the spatial biomarker negative population, with a hazard ratio = 2.32 (95% CI 1.54-3.49), P < 0.001."
+    },
+    "Spatial biomarker negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "evidence": "In the external validation cohort, the spatial biomarker positive population had significantly worse PFS compared to the spatial biomarker negative population, with a hazard ratio = 2.32 (95% CI 1.54-3.49), P < 0.001."
+    },
+    "Manual annotation high-risk group": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Manual cell annotation spatial PFS biomarker",
+      "evidence": "Manual approach did not stratify patients in the external validation cohort for PFS with a hazard ratio = 1.45 (95% CI 0.98–2.15), P = 0.06."
+    },
+    "Manual annotation low-risk group": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Manual cell annotation spatial PFS biomarker",
+      "evidence": "Manual approach did not stratify patients in the external validation cohort for PFS with a hazard ratio = 1.45 (95% CI 0.98–2.15), P = 0.06."
+    },
+    "High lymphocyte-neutrophil spatial proximity (proposed automated model)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte",
+      "evidence": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+    },
+    "Low lymphocyte-neutrophil spatial proximity (proposed automated model)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte",
+      "evidence": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+    },
+    "High lymphocyte-neutrophil spatial proximity (DINO+ViT model)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte (DINO+ViT)",
+      "evidence": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+    },
+    "Low lymphocyte-neutrophil spatial proximity (DINO+ViT model)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte (DINO+ViT)",
+      "evidence": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+    }
+  }
+}

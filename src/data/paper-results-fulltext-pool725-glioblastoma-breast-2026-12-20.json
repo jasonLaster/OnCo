@@ -1,0 +1,666 @@
+{
+  "24728273": [
+    {
+      "id": "24728273-discontinuation",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, adults with recurrent glioblastoma starting an unrestricted ketogenic diet",
+      "endpoint": "Diet discontinuation due to poor tolerability",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Discontinuation in the absence of progression during the ketogenic diet phase",
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "numerator": 3,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Feasibility",
+        "text": "Three patients discontinued the diet in the absence of progression after 2–3 weeks mainly because they felt that carbohydrate restriction negatively affected their quality of life (Fig. 1B)."
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "Twenty patients were enrolled between December 2007 and March 2010."
+      }
+    },
+    {
+      "id": "24728273-grade3-leukocytopenia",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, adults with recurrent glioblastoma on an unrestricted ketogenic diet",
+      "endpoint": "Grade 3 leukocytopenia at follow-up (pre-existing in 2 patients at baseline; no other grade 3 toxicity observed)",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Safety and tolerability",
+        "text": "At baseline, grade 3 leukocytopenia was present in 2 patients and at follow-up in 1 of these patients. No other grade 3 toxicity was observed during the study period."
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "Twenty patients were enrolled between December 2007 and March 2010."
+      }
+    },
+    {
+      "id": "24728273-ketosis",
+      "cohort": "p725-ergo-ketone-eval",
+      "population": "ERGO pilot trial, patients with regular urine ketone analyses (at least twice weekly) during ketogenic diet",
+      "endpoint": "Urine ketosis detectable at least once",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Self-monitored urine ketone test sticks at least twice weekly during dietary treatment",
+      "groups": [
+        {
+          "group": "Evaluable patients on ketogenic diet",
+          "numerator": 12,
+          "denominator": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Feasibility",
+        "text": "A regular urine ketone analysis (at least twice a week) during the dietary treatment was available in 13 patients, and ketosis was detectable at least once in 12 of these patients (92%)."
+      }
+    },
+    {
+      "id": "24728273-sd-6wk",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, adults with recurrent glioblastoma on ketogenic diet alone",
+      "endpoint": "Stable disease at first follow-up (6 weeks)",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "In 3 patients, stable disease was observed at first follow-up at 6 weeks, and stabilization lasted for 11, 12 and 13 weeks in these patients; one patient achieved a minor response (Fig. 4A and B)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "One patient achieved a minor response and two patients had stable disease after 6 weeks.",
+        "note": "Abstract states 2 patients had stable disease and 1 had a minor response at 6 weeks, whereas Results › Efficacy states 3 patients had stable disease at 6 weeks and 1 achieved a minor response."
+      }
+    },
+    {
+      "id": "24728273-pfs",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, all 20 enrolled adults with recurrent glioblastoma on ketogenic diet alone",
+      "endpoint": "Progression-free survival on ketogenic diet alone",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 20,
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "n": 20,
+          "median": 5,
+          "range": {
+            "lower": 3,
+            "upper": 13
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "Median time to progression on the diet was 5 weeks (range, 3–13 weeks)."
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "Twenty patients were enrolled between December 2007 and March 2010."
+      }
+    },
+    {
+      "id": "24728273-pfs6",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, all 20 enrolled adults with recurrent glioblastoma on ketogenic diet alone",
+      "endpoint": "Progression-free survival at 6 months on ketogenic diet alone",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 20,
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "n": 20,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Discussion",
+        "text": "Although three patients achieved a stable disease at 6 weeks, median PFS was only 5 weeks, and PFS at 6 months was 0%."
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "Twenty patients were enrolled between December 2007 and March 2010."
+      }
+    },
+    {
+      "id": "24728273-os",
+      "cohort": "p725-ergo-enrolled",
+      "population": "ERGO pilot trial, all 20 enrolled adults with recurrent glioblastoma",
+      "endpoint": "Overall survival after start of ketogenic diet",
+      "endpointDefinition": "Paper reports range 6 to 86+ weeks (upper bound censored).",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 20,
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ketogenic diet",
+          "n": 20,
+          "median": 32
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "Median overall survival after start of the diet was 32 weeks (range, 6–86+ weeks)."
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "Twenty patients were enrolled between December 2007 and March 2010."
+      }
+    },
+    {
+      "id": "24728273-pfs-ketosis",
+      "cohort": "p725-ergo-ketone-eval",
+      "population": "ERGO pilot trial, 13 patients with urine ketone monitoring comparing stable ketosis (>50% of measurements) versus no stable ketosis",
+      "endpoint": "Progression-free survival by ketosis stability",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 13,
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Stable ketosis",
+          "n": 8,
+          "median": 6
+        },
+        {
+          "group": "No stable ketosis",
+          "n": 5,
+          "median": 3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.069,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "There was a trend for longer PFS in the group who had stable ketosis compared to the other patients (Fig. 5A) (median PFS stable ketosis (n=8) 6 weeks vs. no stable ketosis (n=5): 3 weeks, p=0.069, log-rank-test)."
+      },
+      "context": {
+        "location": "Results › Feasibility",
+        "text": "A regular urine ketone analysis (at least twice a week) during the dietary treatment was available in 13 patients, and ketosis was detectable at least once in 12 of these patients (92%)."
+      }
+    },
+    {
+      "id": "24728273-bev-orr",
+      "cohort": "p725-ergo-bev-comp",
+      "population": "ERGO patients continuing ketogenic diet with salvage bevacizumab (n = 7) versus concurrent institutional bevacizumab cohort without ketogenic diet (n = 26 evaluable of 28)",
+      "endpoint": "Objective response rate on salvage bevacizumab",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "MRI response using Macdonald criteria (1 complete and 5 partial responses among 7 diet-plus-bevacizumab patients)",
+      "groups": [
+        {
+          "group": "Bevacizumab plus ketogenic diet",
+          "numerator": 6,
+          "denominator": 7
+        },
+        {
+          "group": "Bevacizumab without ketogenic diet (institutional cohort)",
+          "numerator": 17,
+          "denominator": 26
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "Among these 7 patients there were 1 complete response and 5 partial responses (Fig. 4C), for an overall response rate of 85%. Median PFS from bevacizumab was 20.1 weeks (range, 12–124 weeks). PFS at 6 months (PFS-6) was 43%. We compared these results with a cohort of 28 patients who were treated with bevacizumab in the same period in our institution, but who were not on a ketogenic diet. In these, median PFS was 16.1 weeks (range, 4–90+ weeks; 95% CI, 15–17 weeks), p=0.38 (log-rank-test compared to the ketogenic diet + bevacizumab-treated patients) (Fig. 5B), and the response rate was 65% (17/26 evaluable patients), (comparison of the response rates bevacizumab and diet vs. bevacizumab: p=0.4, Fisher’s exact test)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Six of 7 (86%) patients treated with bevacizumab and diet experienced an objective response, and median PFS on bevacizumab was 20.1 (range, 12–124) weeks, for a PFS at 6 months of 43%.",
+        "note": "Abstract prints 86% for 6 of 7 objective responses (exact 85.7%), whereas Results › Efficacy prints 85%."
+      }
+    },
+    {
+      "id": "24728273-bev-pfs",
+      "cohort": "p725-ergo-bev-comp",
+      "population": "ERGO patients continuing ketogenic diet with salvage bevacizumab (n = 7) versus concurrent institutional bevacizumab cohort without ketogenic diet (n = 28)",
+      "endpoint": "Progression-free survival from salvage bevacizumab initiation",
+      "endpointDefinition": "Institutional cohort range reported as 4 to 90+ weeks (upper bound censored).",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Bevacizumab plus ketogenic diet",
+          "n": 7,
+          "median": 20.1,
+          "range": {
+            "lower": 12,
+            "upper": 124
+          }
+        },
+        {
+          "group": "Bevacizumab without ketogenic diet (institutional cohort)",
+          "n": 28,
+          "median": 16.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15,
+            "upper": 17
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS from bevacizumab was 20.1 weeks (range, 12–124 weeks). PFS at 6 months (PFS-6) was 43%. We compared these results with a cohort of 28 patients who were treated with bevacizumab in the same period in our institution, but who were not on a ketogenic diet. In these, median PFS was 16.1 weeks (range, 4–90+ weeks; 95% CI, 15–17 weeks), p=0.38 (log-rank-test compared to the ketogenic diet + bevacizumab-treated patients) (Fig. 5B)"
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "Eight patients continued diet with the salvage treatment consisting of ACNU/teniposide in 1 patient and bevacizumab alone (n=4) or in combination with irinotecan (n=3). Among these 7 patients there were 1 complete response and 5 partial responses (Fig. 4C), for an overall response rate of 85%."
+      }
+    },
+    {
+      "id": "24728273-bev-pfs6",
+      "cohort": "p725-ergo-bev",
+      "population": "ERGO patients continuing ketogenic diet with salvage bevacizumab (n = 7)",
+      "endpoint": "Progression-free survival at 6 months on salvage bevacizumab plus ketogenic diet",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "analysis": "exploratory",
+      "nAnalysed": 7,
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Bevacizumab plus ketogenic diet",
+          "n": 7,
+          "percent": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4063533/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS from bevacizumab was 20.1 weeks (range, 12–124 weeks). PFS at 6 months (PFS-6) was 43%."
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "Among these 7 patients there were 1 complete response and 5 partial responses (Fig. 4C), for an overall response rate of 85%."
+      }
+    }
+  ],
+  "30832597": [
+    {
+      "id": "30832597-her2-tmb-os",
+      "cohort": "p725-tcga-her2-tmb",
+      "population": "TCGA HER2-positive primary breast cancer patients in top versus bottom quartile of total mutation burden",
+      "endpoint": "Overall survival by total mutation burden quartile in HER2-positive breast cancer",
+      "endpointDefinition": "Survival time origin and follow-up duration were not stated in the main article.",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "analysis": "exploratory",
+      "nEvents": 5,
+      "timeOrigin": "not-stated",
+      "groups": [
+        "Low mutation burden (bottom quartile)",
+        "High mutation burden (top quartile)"
+      ],
+      "referenceGroup": "High mutation burden (top quartile)",
+      "groupSizes": [
+        {
+          "group": "Low mutation burden (bottom quartile)",
+          "n": 33
+        },
+        {
+          "group": "High mutation burden (top quartile)",
+          "n": 37
+        }
+      ],
+      "direction": "Low mutation burden was associated with improved overall survival (0 deaths vs 5 deaths)",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Association of total mutation burden with clinical outcome",
+        "text": "However, we noticed low mutation burden was associated with improved overall survival in the HER-2(+) subtype (p = 0.008; Additional file 12: Figure S9B). There were thirty-three patients in the low mutation burden group and thirty-seven subjects in the high mutation burden group; five patients died in the high mutation burden group, compared to none in the low mutation burden group."
+      }
+    },
+    {
+      "id": "30832597-tmb-dfs",
+      "cohort": "p725-tcga-brca",
+      "population": "TCGA invasive breast cancer cohort (n = 870) across ER/PR-positive HER2-negative, HER2-positive, and TNBC subtypes",
+      "endpoint": "Disease-free survival by total mutation burden quartile across breast cancer subtypes",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "High mutation burden (top quartile)"
+        },
+        {
+          "group": "Low mutation burden (bottom quartile)"
+        }
+      ],
+      "direction": "No significant difference in disease-free survival between high and low mutation burden groups in any subtype of breast cancer",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Additional file 12: Figure S9",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Association of total mutation burden with clinical outcome",
+        "text": "No significant difference of disease-free survival was observed between high and low mutation burden groups in any subtype of breast cancer (Additional file 12: Figure S9)."
+      }
+    },
+    {
+      "id": "30832597-nel-survival",
+      "cohort": "p725-tcga-brca",
+      "population": "TCGA invasive breast cancer cohort (n = 870) across ER/PR-positive HER2-negative, HER2-positive, and TNBC subtypes",
+      "endpoint": "Disease-free survival and overall survival by neoepitope load across breast cancer subtypes",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "High neoepitope load"
+        },
+        {
+          "group": "Low neoepitope load"
+        }
+      ],
+      "direction": "Neoepitope load was not associated with disease-free survival or overall survival in the three breast cancer subtypes",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Additional file 13: Figure S10",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Association of total mutation burden with clinical outcome",
+        "text": "We next compared the clinical outcome between high and low neoepitope load in the three subtypes of breast cancer. Neoepitope load was not associated with disease-free survival or overall survival (Additional file 13: Figure S10)."
+      }
+    },
+    {
+      "id": "30832597-ratio-survival",
+      "cohort": "p725-tcga-brca",
+      "population": "TCGA invasive breast cancer cohort (n = 870) across breast cancer subtypes",
+      "endpoint": "Disease-free survival and overall survival by neoepitope load to total mutation burden ratio",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "High NEL/TMB ratio"
+        },
+        {
+          "group": "Low NEL/TMB ratio"
+        }
+      ],
+      "direction": "No association between high or low NEL/TMB ratio and disease-free survival or overall survival across breast cancer subtypes",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Additional file 14: Figure S11",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Association of total mutation burden with clinical outcome",
+        "text": "We did not observe any association between high or low NEL/TMB ratio and prognosis (either disease-free survival or overall survival) across the breast cancer subtypes (Additional file 14: Figure S11)."
+      }
+    },
+    {
+      "id": "30832597-tmb-subtypes",
+      "cohort": "p725-tcga-brca",
+      "population": "TCGA invasive breast cancer cohort (n = 870) stratified by immunohistochemical receptor subtype",
+      "endpoint": "Nonsynonymous tumour mutational burden by breast cancer subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "continuous-summary",
+      "measure": "Nonsynonymous mutations per tumour",
+      "groups": [
+        {
+          "group": "TNBC",
+          "summary": {
+            "statistic": "median",
+            "value": 63,
+            "spread": {
+              "type": "range",
+              "lower": 2,
+              "upper": 765
+            }
+          }
+        },
+        {
+          "group": "HER2-positive",
+          "summary": {
+            "statistic": "median",
+            "value": 39,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 1206
+            }
+          }
+        },
+        {
+          "group": "ER/PR-positive, HER2-negative",
+          "summary": {
+            "statistic": "median",
+            "value": 32,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 2860
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Mutational burden in subtypes of breast cancer",
+        "text": "Overall, we observed the highest median nonsynonymous mutational burden among samples from patients with TNBC (median = 63 nonsynonymous mutations, range: 2–765); followed by HER-2(+) (median = 39 nonsynonymous mutations, range: 1–1206); and the lowest median mutational burden for samples from patients with ER/PR(+)HER-2(−) tumors (median = 32 nonsynonymous mutations, range: 1–2860)."
+      }
+    },
+    {
+      "id": "30832597-expressed-fpkm2-all",
+      "cohort": "p725-tcga-rnaseq",
+      "population": "TCGA invasive breast cancer patients with RNA-seq expression data (n = 815)",
+      "endpoint": "Patients with at least one expressed predicted neoepitope (FPKM >= 2)",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "RNA-seq expression filtering at FPKM >= 2",
+      "groups": [
+        {
+          "group": "All breast cancer subtypes",
+          "numerator": 762,
+          "denominator": 815
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Filtering neoepitopes on the basis of expression",
+        "text": "Similarly 93.5% (762/815) of patients have at least one expressed neoepitope with FPKM≥2: TNBC (n = 90/94, 96%); HER-2(+) (n = 131/138, 95%); and ER/PR(+)HER-2(−) (n = 541/583, 93%; Additional file 9: Figure S7B)."
+      }
+    },
+    {
+      "id": "30832597-expressed-fpkm2-subtypes",
+      "cohort": "p725-tcga-rnaseq",
+      "population": "TCGA invasive breast cancer patients with RNA-seq expression data (n = 815) by receptor subtype",
+      "endpoint": "Patients with at least one expressed predicted neoepitope (FPKM >= 2) by subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "RNA-seq expression filtering at FPKM >= 2",
+      "groups": [
+        {
+          "group": "TNBC",
+          "numerator": 90,
+          "denominator": 94
+        },
+        {
+          "group": "HER2-positive",
+          "numerator": 131,
+          "denominator": 138
+        },
+        {
+          "group": "ER/PR-positive, HER2-negative",
+          "numerator": 541,
+          "denominator": 583
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Filtering neoepitopes on the basis of expression",
+        "text": "Similarly 93.5% (762/815) of patients have at least one expressed neoepitope with FPKM≥2: TNBC (n = 90/94, 96%); HER-2(+) (n = 131/138, 95%); and ER/PR(+)HER-2(−) (n = 541/583, 93%; Additional file 9: Figure S7B)."
+      }
+    },
+    {
+      "id": "30832597-expressed-fpkm5-all",
+      "cohort": "p725-tcga-rnaseq",
+      "population": "TCGA invasive breast cancer patients with RNA-seq expression data (n = 815)",
+      "endpoint": "Patients with at least one expressed predicted neoepitope (FPKM >= 5)",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "RNA-seq expression filtering at FPKM >= 5",
+      "groups": [
+        {
+          "group": "All breast cancer subtypes",
+          "numerator": 709,
+          "denominator": 815
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Filtering neoepitopes on the basis of expression",
+        "text": "Despite most neoepitopes not being expressed, we find that 87% (709/815) of patients have at least one expressed neoepitope (Fig. 4b), with a threshold of expression less than 5 FPKM."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Predicted HLA class I neoepitope load",
+        "Somatic nonsynonymous tumour mutational burden"
+      ],
+      "population": "TCGA invasive breast cancer cohort (n = 870)",
+      "coefficient": "r-squared",
+      "value": 0.86,
+      "direction": "positive",
+      "n": 870,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399957/",
+        "location": "Results › Range of generated neoepitopes in subtypes of breast cancer",
+        "text": "The neoepitope load is highly correlated with the mutational burden in all the breast cancer samples considered together (R2 = 0.86, p < 0.001; Fig. 3a), or when broken up by subtypes (Additional file 5: Figure S3): ER/PR(+)HER-2(−) (R2 = 0.90, p < 0.001), HER-2(+) (R2 = 0.86, p < 0.001), and TNBC (R2 = 0.84, p < 0.001)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics suggest a range of primary breast cancer samples",
+        "text": "A total of 870 breast cancer patient samples from TCGA were included in our study; characteristics of the patients are summarized in Additional file 2: Table S2."
+      }
+    }
+  ]
+}

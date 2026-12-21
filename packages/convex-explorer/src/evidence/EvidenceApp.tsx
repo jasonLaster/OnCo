@@ -11,6 +11,7 @@ import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
 import { LandingPage } from "./LandingPage";
 import { FilterBar, LedgerList } from "./Ledger";
+import { SiteFooter } from "./SiteFooter";
 import {
   buildEvidenceUrl,
   parseEvidenceParams,
@@ -243,7 +244,11 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
-  const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+  const wideBar =
+    showSplit ||
+    route.view === "decisions" ||
+    route.view === "graph" ||
+    (route.view === "entities" && !route.entityId);
   const entitiesState = parseEntitiesParams(url.searchParams);
 
   const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
@@ -482,19 +487,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         )}
       </main>
 
-      {route.view !== "graph" && (
-        <footer>
-          OnCo ·{" "}
-          {route.view === "home"
-            ? "Knowledge graph & claims engine"
-            : route.view === "entities"
-              ? "Entities"
-              : route.view === "decisions"
-                ? "Decisions"
-                : "Claims"}{" "}
-          <span>Cited clinical claims, records &amp; decisions · Research only</span>
-        </footer>
-      )}
+      {route.view !== "graph" && <SiteFooter />}
     </div>
   );
 }

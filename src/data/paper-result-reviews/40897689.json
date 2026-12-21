@@ -1,0 +1,41 @@
+{
+  "pmid": "40897689",
+  "reviewedBy": "Gemini",
+  "endpoints": {
+    "Pancancer survival prognosis in TCGA held-out test sets across 15 cancer types": {
+      "decision": "none",
+      "note": "Model discrimination (mean C-index) across 15 cancer types in TCGA held-out test sets rather than a single canonical survival endpoint."
+    },
+    "Pancancer time-dependent survival AUC in TCGA held-out test sets across 15 cancer types": {
+      "decision": "none",
+      "note": "Model discrimination (mean time-dependent AUC) across 15 cancer types in TCGA held-out test sets rather than a single canonical survival endpoint."
+    },
+    "Disease-specific survival prognosis in external PLCO cohorts (BLCA, BRCA, CRC, LUAD)": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "Among these external cohorts, the PLCO cohorts contain 3804 WSIs across four cancer types—bladder urothelial carcinoma (BLCA, 466 WSIs), BRCA (BRCA, 1893 WSIs), lung adenocarcinoma (LUAD, 176 WSIs), and colorectal carcinoma (CRC, 1269 WSIs)—all with disease-specific survival (DSS) status."
+    },
+    "Survival prognosis across independent clinical validation cohorts (1 public and 7 institutional datasets)": {
+      "decision": "none",
+      "note": "Model discrimination (mean C-index) pooled across independent clinical cohorts with mixed survival endpoints (OS, DSS, and DFI)."
+    },
+    "Survival prognosis in early-stage (stages I to II) cancers in TCGA held-out test sets": {
+      "decision": "none",
+      "note": "Model discrimination (overall C-index) across 12 early-stage cancer types in TCGA held-out test sets rather than a single canonical endpoint."
+    },
+    "Survival prognosis in early-stage (stages I to II) external PLCO cohorts": {
+      "decision": "canonical",
+      "canonical": "css",
+      "evidence": "Among these external cohorts, the PLCO cohorts contain 3804 WSIs across four cancer types—bladder urothelial carcinoma (BLCA, 466 WSIs), BRCA (BRCA, 1893 WSIs), lung adenocarcinoma (LUAD, 176 WSIs), and colorectal carcinoma (CRC, 1269 WSIs)—all with disease-specific survival (DSS) status."
+    },
+    "Survival prognosis in early-stage (stages I to II) external CPTAC cohorts": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The CPTAC cohorts contains 1871 WSIs spanning five cancer types—glioblastoma multiforme (GBM, 244 WSIs), lung squamous cell carcinoma (LUSC, 292 WSIs), pancreatic ductal adenocarcinoma (PAAD, 330 WSIs), renal cell carcinoma (RCC, 459 WSIs), and uterine corpus endometrial carcinoma (UCEC, 546 WSIs)—all of which are annotated with OS status."
+    },
+    "Survival prognosis in early-stage (stages I to II) independent clinical validation cohorts": {
+      "decision": "none",
+      "note": "Model discrimination (C-index) pooled across early-stage independent clinical cohorts with mixed survival endpoints (OS, DSS, and DFI)."
+    }
+  }
+}

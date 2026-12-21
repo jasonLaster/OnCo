@@ -1,0 +1,932 @@
+{
+  "40897689": [
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Pancancer survival prognosis in TCGA held-out test sets across 15 cancer types",
+      "evaluationPopulation": "TCGA held-out test sets across 15 cancer types (6,670 patients, 7,999 WSIs; 5-fold cross-validation)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.731,
+      "validation": "cross-validated",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Integrating histopathology and clinical features enhances prognostic prediction",
+        "text": "In the TCGA held-out test sets (Fig. 2d, Supplementary Table 2), PROGPATH achieved a mean concordance index (C-index) of 0.731, outperforming PROGPATH-H (0.694) and PROGPATH-C (0.683) by 5.3 and 7.0%, respectively."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Pancancer time-dependent survival AUC in TCGA held-out test sets across 15 cancer types",
+      "evaluationPopulation": "TCGA held-out test sets across 15 cancer types (6,670 patients, 7,999 WSIs; 5-fold cross-validation)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.737,
+      "validation": "cross-validated",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Integrating histopathology and clinical features enhances prognostic prediction",
+        "text": "In terms of the mean area under the curve (AUC) metric, PROGPATH reached 0.737, significantly exceeding the performance of PROGPATH-H (0.706) and PROGPATH-C (0.674)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Disease-specific survival prognosis in external PLCO cohorts (BLCA, BRCA, CRC, LUAD)",
+      "evaluationPopulation": "External PLCO cohorts across four cancer types (3,804 WSIs; disease-specific survival)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.727,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Integrating histopathology and clinical features enhances prognostic prediction",
+        "text": "In the PLCO cohorts, PROGPATH achieved a mean C-index of 0.727, whereas it was 0.657 for PROGPATH-H and 0.665 for PROGPATH-C."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Overall survival prognosis in external CPTAC cohorts (GBM, LUSC, PAAD, RCC, UCEC)",
+      "evaluationPopulation": "External CPTAC cohorts across five cancer types (1,871 WSIs; overall survival)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.664,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Integrating histopathology and clinical features enhances prognostic prediction",
+        "text": "In the CPTAC cohorts, PROGPATH achieved a C-index of 0.664, outperforming PROGPATH-H (0.579) and PROGPATH-C (0.652)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Survival prognosis across independent clinical validation cohorts (1 public and 7 institutional datasets)",
+      "evaluationPopulation": "Independent external clinical cohorts (SR, YYH, CCF, UHC, VU, and YU)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.677,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Integrating histopathology and clinical features enhances prognostic prediction",
+        "text": "In the independent clinical cohorts, which include a recently released public dataset along with 7 institutional private datasets, PROGPATH achieved a mean C-index of 0.677, surpassing both PROGPATH-H (0.624) and PROGPATH-C (0.633)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Survival prognosis in early-stage (stages I to II) cancers in TCGA held-out test sets",
+      "evaluationPopulation": "Early-stage (stages I to II) patients across 12 evaluated cancer types in TCGA held-out test sets",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.728,
+      "validation": "cross-validated",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Robust performance across cancer stages",
+        "text": "PROGPATH achieved an overall C-index of 0.728, compared with 0.706 for PROGPATH-H and 0.628 for PROGPATH-C, representing relative gains of 3.1 and 15.9%, respectively."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Survival prognosis in early-stage (stages I to II) external PLCO cohorts",
+      "evaluationPopulation": "Early-stage (stages I to II) patients in external PLCO cohorts",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.643,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Robust performance across cancer stages",
+        "text": "External validation of PROGPATH in the PLCO, CPTAC, and independent clinical cohorts yielded C-indices of 0.643, 0.661, and 0.654, respectively (Supplementary Fig. 3)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Survival prognosis in early-stage (stages I to II) external CPTAC cohorts",
+      "evaluationPopulation": "Early-stage (stages I to II) patients in external CPTAC cohorts",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.661,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Robust performance across cancer stages",
+        "text": "External validation of PROGPATH in the PLCO, CPTAC, and independent clinical cohorts yielded C-indices of 0.643, 0.661, and 0.654, respectively (Supplementary Fig. 3)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PROGPATH (multimodal H&E histopathology plus age, sex, and tumour stage)",
+      "predictionTask": "Survival prognosis in early-stage (stages I to II) independent clinical validation cohorts",
+      "evaluationPopulation": "Early-stage (stages I to II) patients in independent clinical validation cohorts",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.654,
+      "validation": "external",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "location": "Results, Robust performance across cancer stages",
+        "text": "External validation of PROGPATH in the PLCO, CPTAC, and independent clinical cohorts yielded C-indices of 0.643, 0.661, and 0.654, respectively (Supplementary Fig. 3)."
+      }
+    }
+  ],
+  "40624052": [
+    {
+      "kind": "model-discrimination",
+      "model": "H&E single-cell spatial biomarker (4-feature elastic-net logistic regression)",
+      "predictionTask": "Objective response (complete or partial response vs stable or progressive disease) to anti-PD-(L)1 immune checkpoint inhibitors",
+      "evaluationPopulation": "Stanford discovery cohort of advanced gastro-oesophageal cancer treated with anti-PD-(L)1 ICIs (n = 98)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.832,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.724,
+        "upper": 0.94
+      },
+      "validation": "cross-validated",
+      "n": 98,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "The model achieved AUC = 0.832 (95% CI: 0.724–0.940) in the discovery cohort and AUC = 0.817 (95% CI: 0.752–0.881) in the validation cohort, significantly outperforming the clinical biomarker PD-L1 combined positive score (CPS) with AUC = 0.650 (95% CI: 0.578–0.722) in the validation cohort (Fig. 6a, b)."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The discovery cohort includes 98 patients (66 male and 32 female; median [IQR] age: 64 [53–73]) with advanced gastroesophageal cancer (originating from the esophagus, gastroesophageal junction, or stomach) treated with ICIs at Stanford University."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "H&E single-cell spatial biomarker (4-feature elastic-net logistic regression)",
+      "predictionTask": "Objective response (complete or partial response vs stable or progressive disease) to anti-PD-(L)1 immune checkpoint inhibitors",
+      "evaluationPopulation": "Southern Medical University external validation cohort of advanced gastric adenocarcinoma treated with anti-PD-(L)1 ICIs (n = 189)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.817,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.752,
+        "upper": 0.881
+      },
+      "validation": "external",
+      "n": 189,
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "The model achieved AUC = 0.832 (95% CI: 0.724–0.940) in the discovery cohort and AUC = 0.817 (95% CI: 0.752–0.881) in the validation cohort, significantly outperforming the clinical biomarker PD-L1 combined positive score (CPS) with AUC = 0.650 (95% CI: 0.578–0.722) in the validation cohort (Fig. 6a, b)."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The external validation cohort includes 189 patients (108 male and 81 female; median [IQR] age: 56 [48–65]) with advanced gastric adenocarcinoma treated with ICIs at SMU."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PD-L1 combined positive score (CPS)",
+      "predictionTask": "Objective response (complete or partial response vs stable or progressive disease) to anti-PD-(L)1 immune checkpoint inhibitors",
+      "evaluationPopulation": "Southern Medical University external validation cohort of advanced gastric adenocarcinoma treated with anti-PD-(L)1 ICIs (n = 189)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.578,
+        "upper": 0.722
+      },
+      "validation": "external",
+      "n": 189,
+      "biomarker": "PD-L1 CPS",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "The model achieved AUC = 0.832 (95% CI: 0.724–0.940) in the discovery cohort and AUC = 0.817 (95% CI: 0.752–0.881) in the validation cohort, significantly outperforming the clinical biomarker PD-L1 combined positive score (CPS) with AUC = 0.650 (95% CI: 0.578–0.722) in the validation cohort (Fig. 6a, b)."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The external validation cohort includes 189 patients (108 male and 81 female; median [IQR] age: 56 [48–65]) with advanced gastric adenocarcinoma treated with ICIs at SMU."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Manual cell annotation spatial biomarker comparator",
+      "predictionTask": "Objective response to anti-PD-(L)1 immune checkpoint inhibitors",
+      "evaluationPopulation": "Southern Medical University external validation cohort of advanced gastric adenocarcinoma treated with anti-PD-(L)1 ICIs (n = 189)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.692,
+      "validation": "external",
+      "n": 189,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "Similarly, the manual approach showed significantly worse response prediction with an AUC of 0.692 vs. 0.817 (Supplementary Fig. 15)."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The external validation cohort includes 189 patients (108 male and 81 female; median [IQR] age: 56 [48–65]) with advanced gastric adenocarcinoma treated with ICIs at SMU."
+      }
+    },
+    {
+      "id": "40624052-ici-discovery-pfs",
+      "cohort": "p713-li-stanford-ge-ici",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from treatment initiation until progression or death; non-progressing patients censored at last follow-up",
+      "population": "Stanford discovery cohort of advanced gastro-oesophageal cancer treated with anti-PD-(L)1 immune checkpoint inhibitors (n = 98)",
+      "groupBasis": "measured-characteristic",
+      "group": "Higher spatial biomarker value",
+      "referenceGroup": "Lower spatial biomarker value",
+      "estimate": 3.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.83,
+        "upper": 5.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 98,
+      "timeOrigin": "start-of-treatment",
+      "validation": "cross-validated",
+      "reader": "automated",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "In the discovery cohort, patients with a higher biomarker value had a significantly worse PFS compared to patients with a lower biomarker value, with a hazard ratio = 3.16 (95% CI 1.83–5.46), P < 0.001 (Fig. 6d)."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The discovery cohort includes 98 patients (66 male and 32 female; median [IQR] age: 64 [53–73]) with advanced gastroesophageal cancer (originating from the esophagus, gastroesophageal junction, or stomach) treated with ICIs at Stanford University. … PFS was determined from the date of treatment initiation until the date of progression or death; patients who did not progress were censored at the date of the last follow-up."
+      }
+    },
+    {
+      "id": "40624052-ici-validation-pfs",
+      "cohort": "p713-li-smu-gastric-ici",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from treatment initiation until progression or death; non-progressing patients censored at last follow-up",
+      "population": "Southern Medical University external validation cohort of advanced gastric adenocarcinoma treated with anti-PD-(L)1 immune checkpoint inhibitors (n = 189)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial biomarker positive",
+      "referenceGroup": "Spatial biomarker negative",
+      "estimate": 2.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.54,
+        "upper": 3.49
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 189,
+      "timeOrigin": "start-of-treatment",
+      "validation": "external",
+      "reader": "automated",
+      "biomarker": "H&E single-cell spatial PFS biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "In the external validation cohort, the spatial biomarker positive population had significantly worse PFS compared to the spatial biomarker negative population, with a hazard ratio = 2.32 (95% CI 1.54-3.49), P < 0.001."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The external validation cohort includes 189 patients (108 male and 81 female; median [IQR] age: 56 [48–65]) with advanced gastric adenocarcinoma treated with ICIs at SMU. … PFS was determined from the date of treatment initiation until the date of progression or death; patients who did not progress were censored at the date of the last follow-up."
+      }
+    },
+    {
+      "id": "40624052-ici-validation-manual-pfs",
+      "cohort": "p713-li-smu-gastric-ici",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from treatment initiation until progression or death; non-progressing patients censored at last follow-up",
+      "population": "Southern Medical University external validation cohort of advanced gastric adenocarcinoma treated with anti-PD-(L)1 immune checkpoint inhibitors (n = 189)",
+      "groupBasis": "measured-characteristic",
+      "group": "Manual annotation high-risk group",
+      "referenceGroup": "Manual annotation low-risk group",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.98,
+        "upper": 2.15
+      },
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "nAnalysed": 189,
+      "timeOrigin": "start-of-treatment",
+      "validation": "external",
+      "biomarker": "Manual cell annotation spatial PFS biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+        "text": "Manual approach did not stratify patients in the external validation cohort for PFS with a hazard ratio = 1.45 (95% CI 0.98–2.15), P = 0.06."
+      },
+      "context": {
+        "location": "Methods, Immunotherapy cohorts",
+        "text": "The external validation cohort includes 189 patients (108 male and 81 female; median [IQR] age: 56 [48–65]) with advanced gastric adenocarcinoma treated with ICIs at SMU. … PFS was determined from the date of treatment initiation until the date of progression or death; patients who did not progress were censored at the date of the last follow-up."
+      }
+    },
+    {
+      "id": "40624052-tma2-ln-os",
+      "cohort": "p713-li-smu-gastric-tma2",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Southern Medical University 2nd gastric TMA external validation cohort of resected treatment-naive gastric cancer (n = 112)",
+      "groupBasis": "measured-characteristic",
+      "group": "High lymphocyte-neutrophil spatial proximity (proposed automated model)",
+      "referenceGroup": "Low lymphocyte-neutrophil spatial proximity (proposed automated model)",
+      "estimate": 2.69,
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "nAnalysed": 112,
+      "timeOrigin": "not-stated",
+      "validation": "external",
+      "reader": "automated",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Cell-cell spatial proximity measures linked to patient prognosis",
+        "text": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+      },
+      "context": {
+        "location": "Methods, Tissue microarray (TMA) cohorts",
+        "text": "For external validation of the cell classification model, we constructed another set of TMAs with 136 cores using FFPE tumor samples obtained from 112 treatment-naïve patients (80 male and 32 female; median [IQR] age: 61[51–67]) who underwent resection for gastric cancer at SMU (i.e., 2nd TMA)."
+      }
+    },
+    {
+      "id": "40624052-tma2-dinovit-os",
+      "cohort": "p713-li-smu-gastric-tma2",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Southern Medical University 2nd gastric TMA external validation cohort of resected treatment-naive gastric cancer (n = 112)",
+      "groupBasis": "measured-characteristic",
+      "group": "High lymphocyte-neutrophil spatial proximity (DINO+ViT model)",
+      "referenceGroup": "Low lymphocyte-neutrophil spatial proximity (DINO+ViT model)",
+      "estimate": 1.84,
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "nAnalysed": 112,
+      "timeOrigin": "not-stated",
+      "validation": "external",
+      "reader": "automated",
+      "biomarker": "Fraction of neutrophils among 50 nearest neighbouring cells of a lymphocyte (DINO+ViT)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+        "location": "Results, Cell-cell spatial proximity measures linked to patient prognosis",
+        "text": "As a result, we observed a reduction in prognostic performance compared with the original model (HR = 2.69, P = 0.003, vs. HR = 1.84, P = 0.06) in the 2nd TMA (Fig. 5 and Supplementary Fig. 10)."
+      },
+      "context": {
+        "location": "Methods, Tissue microarray (TMA) cohorts",
+        "text": "For external validation of the cell classification model, we constructed another set of TMAs with 136 cores using FFPE tumor samples obtained from 112 treatment-naïve patients (80 male and 32 female; median [IQR] age: 61[51–67]) who underwent resection for gastric cancer at SMU (i.e., 2nd TMA)."
+      }
+    }
+  ],
+  "39592577": [
+    {
+      "id": "39592577-st-distant-relapse",
+      "cohort": "p713-wang-jules-bordet-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "Distant relapse",
+      "endpointType": "clinical",
+      "population": "Institut Jules Bordet early-stage triple-negative breast cancer spatial transcriptomics cohort (N = 92)",
+      "groupBasis": "single-group",
+      "assessment": "Clinical follow-up of approximately 5 years, censored at 10 years, per STEEP v2.0",
+      "groups": [
+        {
+          "group": "Global ST TNBC cohort",
+          "numerator": 13,
+          "denominator": 92,
+          "percent": 14.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 57)",
+        "text": "Yes 13 (14.1%) 4 (23.5%) 1 (4.0%) 5 (45.5%) 2 (7.4%) 1 (8.3%)"
+      },
+      "context": {
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 56)",
+        "text": "Supplementary Table 1: Patients’ clinic-pathological characteristics of the global ST TNBC cohort and across each TNBC molecular subtype. … Total (N = 92)"
+      }
+    },
+    {
+      "id": "39592577-st-death",
+      "cohort": "p713-wang-jules-bordet-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "All-cause death",
+      "endpointType": "clinical",
+      "population": "Institut Jules Bordet early-stage triple-negative breast cancer spatial transcriptomics cohort (N = 92)",
+      "groupBasis": "single-group",
+      "assessment": "Clinical follow-up of approximately 5 years, censored at 10 years, per STEEP v2.0",
+      "groups": [
+        {
+          "group": "Global ST TNBC cohort",
+          "numerator": 21,
+          "denominator": 92,
+          "percent": 22.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 57)",
+        "text": "Yes 21 (22.8%) 7 (41.2%) 2 (8.0%) 5 (45.5%) 5 (18.5%) 2 (16.7%)"
+      },
+      "context": {
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 56)",
+        "text": "Supplementary Table 1: Patients’ clinic-pathological characteristics of the global ST TNBC cohort and across each TNBC molecular subtype. … Total (N = 92)"
+      }
+    },
+    {
+      "id": "39592577-st-locoregional-relapse",
+      "cohort": "p713-wang-jules-bordet-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "Locoregional relapse",
+      "endpointType": "clinical",
+      "population": "Institut Jules Bordet early-stage triple-negative breast cancer spatial transcriptomics cohort (N = 92)",
+      "groupBasis": "single-group",
+      "assessment": "Clinical follow-up of approximately 5 years, censored at 10 years, per STEEP v2.0",
+      "groups": [
+        {
+          "group": "Global ST TNBC cohort",
+          "numerator": 11,
+          "denominator": 92,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 57)",
+        "text": "Yes 11 (12.0%) 1 (5.9%) 2 (8.0%) 2 (18.2%) 4 (14.8%) 2 (16.7%)"
+      },
+      "context": {
+        "location": "Supplementary Table 1 (41467_2024_54145_MOESM1_ESM.pdf, p. 56)",
+        "text": "Supplementary Table 1: Patients’ clinic-pathological characteristics of the global ST TNBC cohort and across each TNBC molecular subtype. … Total (N = 92)"
+      }
+    },
+    {
+      "id": "39592577-ispy2-all-tls-pcr",
+      "cohort": "p713-wang-ispy2-bc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "I-SPY2 neoadjuvant breast cancer cohort across all receptor subtypes and treatment arms",
+      "groupBasis": "measured-characteristic",
+      "perUnit": "Higher 30-gene TLS ST signature score",
+      "estimate": 2.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2,
+        "upper": 3.4
+      },
+      "hypothesisTest": {
+        "pValue": 2.3e-12,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "falseDiscoveryRate": 1e-10
+      },
+      "validation": "external",
+      "biomarker": "30-gene TLS spatial transcriptomics signature",
+      "model": {
+        "type": "logistic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "All 2.6 2 to 3.4 2.3x10−12 1.0x10−10"
+      },
+      "context": {
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "I-SPY2 – All cohorts and arms - pCR prediction … OR CI p FDR"
+      }
+    },
+    {
+      "id": "39592577-ispy2-tnbc-tls-pcr",
+      "cohort": "p713-wang-ispy2-tnbc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "I-SPY2 neoadjuvant triple-negative breast cancer cohort across all treatment arms",
+      "groupBasis": "measured-characteristic",
+      "perUnit": "Higher 30-gene TLS ST signature score",
+      "estimate": 2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 3.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.0016,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "falseDiscoveryRate": 0.023
+      },
+      "validation": "external",
+      "biomarker": "30-gene TLS spatial transcriptomics signature",
+      "model": {
+        "type": "logistic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "TN 2.0 1.3 to 3.1 0.0016 0.023"
+      },
+      "context": {
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "I-SPY2 – All cohorts and arms - pCR prediction … OR CI p FDR"
+      }
+    },
+    {
+      "id": "39592577-ispy2-tnbc-pembro-tls-pcr",
+      "cohort": "p713-wang-ispy2-tnbc-pembro",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "I-SPY2 neoadjuvant triple-negative breast cancer pembrolizumab arm",
+      "groupBasis": "measured-characteristic",
+      "perUnit": "Higher 30-gene TLS ST signature score",
+      "estimate": 6.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 42
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "falseDiscoveryRate": 0.088
+      },
+      "validation": "external",
+      "biomarker": "30-gene TLS spatial transcriptomics signature",
+      "model": {
+        "type": "logistic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "TN Pembro 6.9 1.1 to 42 0.031 0.088"
+      },
+      "context": {
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "I-SPY2 – All cohorts and arms - pCR prediction … OR CI p FDR"
+      }
+    },
+    {
+      "id": "39592577-ispy2-tnbc-ctr-tls-pcr",
+      "cohort": "p713-wang-ispy2-tnbc-ctr",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "I-SPY2 neoadjuvant triple-negative breast cancer control arm",
+      "groupBasis": "measured-characteristic",
+      "perUnit": "Higher 30-gene TLS ST signature score",
+      "estimate": 1.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 5
+      },
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "falseDiscoveryRate": 0.61
+      },
+      "validation": "external",
+      "biomarker": "30-gene TLS spatial transcriptomics signature",
+      "model": {
+        "type": "logistic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "TN Ctr 1.6 0.49 to 5 0.41 0.61"
+      },
+      "context": {
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "I-SPY2 – All cohorts and arms - pCR prediction … OR CI p FDR"
+      }
+    },
+    {
+      "id": "39592577-ispy2-tnbc-vc-tls-pcr",
+      "cohort": "p713-wang-ispy2-tnbc-vc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "I-SPY2 neoadjuvant triple-negative breast cancer veliparib plus carboplatin arm",
+      "groupBasis": "measured-characteristic",
+      "perUnit": "Higher 30-gene TLS ST signature score",
+      "estimate": 5.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 25
+      },
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "falseDiscoveryRate": 0.1
+      },
+      "validation": "external",
+      "biomarker": "30-gene TLS spatial transcriptomics signature",
+      "model": {
+        "type": "logistic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "TN VC 5.2 1.1 to 25 0.045 0.10"
+      },
+      "context": {
+        "location": "Supplementary Figure 7a (41467_2024_54145_MOESM1_ESM.pdf, p. 11)",
+        "text": "I-SPY2 – All cohorts and arms - pCR prediction … OR CI p FDR"
+      }
+    },
+    {
+      "id": "39592577-merged-sa8-drfs-uni",
+      "cohort": "p713-wang-merged-tnbc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "population": "Merged ST TNBC, METABRIC, and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial archetype 8 (SA8)",
+      "referenceGroup": "Other spatial archetypes",
+      "estimate": 1.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 2.6
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.0015,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "likelihood ratio test",
+        "falseDiscoveryRate": 0.013
+      },
+      "nAnalysed": 1101,
+      "timeOrigin": "diagnosis",
+      "validation": "external",
+      "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 33a (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "SA8 1.8 1.3 to 2.6 0.0015 0.013"
+      },
+      "context": {
+        "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. a Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, univariate analysis."
+      }
+    },
+    {
+      "id": "39592577-merged-sa8-os-uni",
+      "cohort": "p713-wang-merged-tnbc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Merged ST TNBC, METABRIC, and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial archetype 8 (SA8)",
+      "referenceGroup": "Other spatial archetypes",
+      "estimate": 1.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.2,
+        "upper": 2.4
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.0023,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "likelihood ratio test",
+        "falseDiscoveryRate": 0.021
+      },
+      "nAnalysed": 1101,
+      "timeOrigin": "diagnosis",
+      "validation": "external",
+      "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 33a (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "SA8 1.7 1.2 to 2.4 0.0023 0.021"
+      },
+      "context": {
+        "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. a Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, univariate analysis."
+      }
+    },
+    {
+      "id": "39592577-merged-sa8-ibcfs-multi",
+      "cohort": "p713-wang-merged-tnbc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Invasive breast cancer-free survival",
+      "endpointType": "clinical",
+      "population": "Merged ST TNBC, METABRIC, and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial archetype 8 (SA8)",
+      "referenceGroup": "Other spatial archetypes",
+      "estimate": 1.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.2,
+        "upper": 2.5
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.0043,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "likelihood ratio test",
+        "falseDiscoveryRate": 0.039
+      },
+      "nAnalysed": 1101,
+      "timeOrigin": "diagnosis",
+      "validation": "external",
+      "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "tumor size", "nodal status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "SA8 1.8 1.2 to 2.5 0.0043 0.039"
+      },
+      "context": {
+        "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+      }
+    },
+    {
+      "id": "39592577-merged-sa8-drfs-multi",
+      "cohort": "p713-wang-merged-tnbc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "population": "Merged ST TNBC, METABRIC, and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial archetype 8 (SA8)",
+      "referenceGroup": "Other spatial archetypes",
+      "estimate": 1.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 2.3
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "likelihood ratio test",
+        "falseDiscoveryRate": 0.11
+      },
+      "nAnalysed": 1101,
+      "timeOrigin": "diagnosis",
+      "validation": "external",
+      "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "tumor size", "nodal status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "SA8 1.6 1.1 to 2.3 0.012 0.11"
+      },
+      "context": {
+        "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+      }
+    },
+    {
+      "id": "39592577-merged-sa8-os-multi",
+      "cohort": "p713-wang-merged-tnbc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Merged ST TNBC, METABRIC, and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+      "groupBasis": "measured-characteristic",
+      "group": "Spatial archetype 8 (SA8)",
+      "referenceGroup": "Other spatial archetypes",
+      "estimate": 1.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 2.2
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "likelihood ratio test",
+        "falseDiscoveryRate": 0.19
+      },
+      "nAnalysed": 1101,
+      "timeOrigin": "diagnosis",
+      "validation": "external",
+      "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "tumor size", "nodal status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "SA8 1.5 1.1 to 2.2 0.022 0.19"
+      },
+      "context": {
+        "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+        "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+      }
+    }
+  ]
+}

@@ -136,6 +136,7 @@ import { papersPool683 } from "./papers-pool683-pdac-case-2026-12-20";
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
 import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { papersPool679, trialsPool679 } from "./papers-pool679-trials-2026-12-20";
+import { papersPool708, linksPool708 } from "./papers-pool708-breast-2026-12-20";
 import { papersPool697, linksPool697 } from "./papers-pool697-breast-2026-12-20";
 import { papersPool687, linksPool687 } from "./papers-pool687-biomarkers-2026-12-20";
 import { papersPool680, trialsPool680 } from "./papers-pool680-trials-2026-12-20";
@@ -163,6 +164,19 @@ import { papersWave90Pool696 } from "./papers-wave90-pool696-2026-12-20";
 import { papersWave90Pool698 } from "./papers-wave90-pool698-2026-12-20";
 import { papersWave90Pool701 } from "./papers-wave90-pool701-2026-12-20";
 import { papersWave90Pool702 } from "./papers-wave90-pool702-2026-12-20";
+import { papersWave90Pool704 } from "./papers-wave90-pool704-2026-12-20";
+import { papersWave90Pool707 } from "./papers-wave90-pool707-2026-12-20";
+import { papersWave90Pool709 } from "./papers-wave90-pool709-2026-12-20";
+import { papersWave90Pool710 } from "./papers-wave90-pool710-2026-12-20";
+import { papersWave90Pool713 } from "./papers-wave90-pool713-2026-12-20";
+import { papersWave90Pool714 } from "./papers-wave90-pool714-2026-12-20";
+import { papersWave90Pool720 } from "./papers-wave90-pool720-2026-12-20";
+import { papersWave90Pool723 } from "./papers-wave90-pool723-2026-12-20";
+import { papersWave90Pool724 } from "./papers-wave90-pool724-2026-12-20";
+import { papersWave90Pool722 } from "./papers-wave90-pool722-2026-12-20";
+import { papersWave90Pool725 } from "./papers-wave90-pool725-2026-12-20";
+import { papersWave90Pool726 } from "./papers-wave90-pool726-2026-12-20";
+import { papersWave90Pool729 } from "./papers-wave90-pool729-2026-12-20";
 import { papersPembroVaccine202612, trialsPembroVaccine202612 } from "./papers-tnbc-pembro-vaccine-2026-12-19";
 import { papersWave84Pool463 } from "./papers-wave84-pool463-2026-12";
 import { papersPool502, trialsPool502 } from "./papers-pool502-trials-2026-12-18";
@@ -750,6 +764,9 @@ import { recordsPool694 } from "./papers-pool694-melanoma-2026-12-20";
 import { papersPool693 } from "./papers-pool693-breast-nsclc-2026-12-20";
 import { papersPool700 } from "./papers-pool700-lung-2026-12-20";
 import { papers705 } from "./papers-pool705-breast-2026-12-20";
+import { papers712 } from "./papers-pool712-tnbc-2026-12-20";
+import { papers717 } from "./papers-pool717-imaging-prognosis-2026-12-20";
+import { papersPool718 } from "./papers-pool718-cryovate-2026-12-20";
 import { papersSocWave } from "./papers-soc-wave";
 import { modelTechnologies } from "./models-wave";
 import { machineTechnologies, machineCompanies } from "./machines-wave";
@@ -892,7 +909,10 @@ const RAW_INPUTS: EntityInput[] = [
   ...recordsPool694,
   ...papersPool693,
   ...papersPool700,
+  ...papersPool718,
   ...papers705,
+  ...papers712,
+  ...papers717,
   ...papersSubtypesWave,
   ...radiationPapersWave5,
   ...papersRareWave,
@@ -929,6 +949,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool675, hd0801,
   ...papersPool678, piscesTrial,
   ...trialsPool679, ...papersPool679,
+  ...papersPool708,
   ...papersPool697,
   ...papersPool687,
   ...papersPool680, ...trialsPool680,
@@ -955,6 +976,19 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersWave90Pool698,
   ...papersWave90Pool701,
   ...papersWave90Pool702,
+  ...papersWave90Pool704,
+  ...papersWave90Pool707,
+  ...papersWave90Pool709,
+  ...papersWave90Pool710,
+  ...papersWave90Pool713,
+  ...papersWave90Pool714,
+  ...papersWave90Pool720,
+  ...papersWave90Pool723,
+  ...papersWave90Pool724,
+  ...papersWave90Pool722,
+  ...papersWave90Pool725,
+  ...papersWave90Pool726,
+  ...papersWave90Pool729,
   ...trialsPembroVaccine202612, ...papersPembroVaccine202612,
   ...papersWave84Pool463,
   ...papersPool495, ...trialsPool495,
@@ -1398,7 +1432,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = [...(linksPool697[raw.id] ?? []), ...(linksPool687[raw.id] ?? []), ...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(linksPool607[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  const cited = [...(linksPool708[raw.id] ?? []), ...(linksPool697[raw.id] ?? []), ...(linksPool687[raw.id] ?? []), ...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(linksPool607[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
   let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };

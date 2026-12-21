@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { ADDED_GROUP_CHARACTERISTICS, CANONICAL_ENDPOINT_TABLE } from "../src/lib/canonical-endpoints";
 import { PaperResultSchema } from "../src/lib/paper-result";
-import { BaselineV3Schema, PaperResultsV3Schema } from "../src/lib/paper-result-v3";
+import { BaselineV3Schema, EndpointV3Schema, PaperResultsV3Schema } from "../src/lib/paper-result-v3";
 import { migratePaperV3, publicationFromV3 } from "../src/lib/paper-result-v3-migrate";
 import type { Publication } from "../src/lib/reasoning/cohort-depth";
 import { migrateCorpus, verifyResults } from "./migrate-paper-results-v3";
@@ -38,6 +39,52 @@ function publication(): Publication {
 }
 
 describe("v3 fixtures", () => {
+  it("validates each code and its metadata together, retaining the original endpoint fields", () => {
+    for (const { code, slug, family, directionOfBenefit, isSurrogateFor } of CANONICAL_ENDPOINT_TABLE) {
+      const entry = { label: "Printed wording", code, slug, family, directionOfBenefit, isSurrogateFor };
+      expect(EndpointV3Schema.parse(entry)).toEqual(entry);
+    }
+    const d = migratePaperV3("11", [PaperResultSchema.parse({ ...estimate, endpoint: "Progression-free survival" })]);
+    const [entry] = Object.values(d.endpoints);
+    expect(entry).toMatchObject({ label: "Progression-free survival", canonical: "pfs", idFrom: "label",
+      code: "pfs", slug: "progression-free-survival", family: "event", directionOfBenefit: "higher-is-better", isSurrogateFor: ["os"] });
+    expect(EndpointV3Schema.safeParse({ ...entry, slug: "overall-survival" }).success).toBe(false);
+    expect(EndpointV3Schema.safeParse({ ...entry, isSurrogateFor: [] }).success).toBe(false);
+    expect(EndpointV3Schema.safeParse({ ...entry, directionOfBenefit: "neutral" }).success).toBe(false);
+  });
+
+  it("keeps review provenance separate from new label matches and preserves unmatched wording", () => {
+    const labels = ["Partial response", "Stable disease", "adverse-event-death", "Unmapped outcome", "Baseline age"];
+    const rows = labels.map((endpoint, i) => PaperResultSchema.parse({ ...estimate, endpoint, id: "estimate-" + i }));
+    const review = { pmid: "11", reviewedBy: "fixture", endpoints: {
+      "Partial response": { decision: "none" }, "Stable disease": { decision: "unsure", note: "Ambiguous" },
+    } } as const;
+    const d = migratePaperV3("11", rows, { review });
+    const endpoints = d.results.map(r => d.endpoints[r.endpoint!]);
+    expect(endpoints.map(e => e.label)).toEqual(labels);
+    expect(endpoints.map(e => e.code)).toEqual(["pr", undefined, "ae-death", undefined, undefined]);
+    expect(endpoints[0]).toMatchObject({ slug: "partial-response", idFrom: "review" });
+    expect(endpoints[0].canonical).toBeUndefined();
+    expect(d.decisions).toEqual(review);
+    verifyResults(rows, d, { review });
+  });
+
+  it("refines other without replacing specific decisions or guessing between multiple matches", () => {
+    const labels = ["Rural", "Urban", "Female, 2017", "Unspecified"];
+    const rows = labels.map((definition, i) => PaperResultSchema.parse({ ...estimate, id: "estimate-" + i,
+      subgroup: { definition, basis: "measured-characteristic" } }));
+    const review = { pmid: "11", reviewedBy: "fixture", groups: {
+      Rural: { decision: "characteristic", characteristic: "other", evidence: "Fixture" },
+      Urban: { decision: "characteristic", characteristic: "stage", evidence: "Fixture" },
+    } } as const;
+    const d = migratePaperV3("11", rows, { review });
+    expect(Object.values(d.subgroupFamilies).map(f => [f.characteristic, f.v2Characteristic])).toEqual([
+      ["geography-region", "other"], ["stage", undefined], ["unknown", undefined], ["unknown", undefined],
+    ]);
+    expect(d.decisions).toEqual(review);
+    verifyResults(rows, d, { review });
+  });
+
   it("classifies subgroup-only markers without treating parents or levels as arms", () => {
     const d = migratePaperV3("11", [estimate, test, claim], context);
     expect(Object.keys(d.groups)).toEqual(["a", "b"]);
@@ -157,8 +204,35 @@ describe("v3 fixtures", () => {
 });
 
 it("proves every live result, review and pilot survives serialized v3 conversion", async () => {
-  const report = await migrateCorpus();
-  console.log(JSON.stringify(report));
+  const added = new Set<string>(ADDED_GROUP_CHARACTERISTICS);
+  const codes = new Set<string>();
+  const taxonomy = { endpoints: 0, matched: 0, v2Canonical: 0, surrogateLinks: 0, rowsWithEndpoint: 0, rowsMatched: 0,
+    classifiedFamilies: 0, expandedFamilies: 0, refinedOther: 0 };
+  const report = await migrateCorpus(d => {
+    for (const e of Object.values(d.endpoints)) {
+      taxonomy.endpoints++;
+      if (e.canonical) taxonomy.v2Canonical++;
+      if (e.code) {
+        taxonomy.matched++;
+        codes.add(e.code);
+      }
+      taxonomy.surrogateLinks += e.isSurrogateFor?.length ?? 0;
+    }
+    for (const r of d.results) {
+      if (!r.endpoint) continue;
+      taxonomy.rowsWithEndpoint++;
+      if (d.endpoints[r.endpoint].code) taxonomy.rowsMatched++;
+    }
+    for (const f of Object.values(d.subgroupFamilies)) {
+      if (f.characteristic !== "unknown" && f.characteristic !== "other") taxonomy.classifiedFamilies++;
+      if (added.has(f.characteristic)) taxonomy.expandedFamilies++;
+      if (f.v2Characteristic === "other") taxonomy.refinedOther++;
+    }
+  });
+  console.log(JSON.stringify({ ...report, taxonomy: { ...taxonomy, distinctCodes: codes.size } }));
+  expect(taxonomy.matched).toBeGreaterThan(taxonomy.v2Canonical);
+  expect(taxonomy.expandedFamilies).toBeGreaterThan(0);
+  expect(taxonomy.refinedOther).toBeGreaterThan(0);
   expect(report).toMatchObject({ pilots: 9, changedRows: 0, droppedRecords: 0, uncoveredValues: 0, misplacedNumbers: 0 });
   expect(report.results).toBeGreaterThan(85000);
   expect(report.papers).toBeGreaterThan(2900);

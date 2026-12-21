@@ -1,0 +1,62 @@
+{
+  "pmid": "27426056",
+  "reviewedBy": "OpenAI Codex",
+  "groups": {
+    "Greater absolute Ki-67 reduction (linear)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67"
+    },
+    "Lower absolute Ki-67 reduction": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67"
+    },
+    "1 to 3 involved nodes": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Residual lymph node involvement at surgery."
+    },
+    "No involved nodes": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Residual lymph node involvement at surgery."
+    },
+    "4+ involved nodes": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Residual lymph node involvement at surgery."
+    }
+  },
+  "endpoints": {
+    "Clinical response, CR": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR, complete response"
+    },
+    "Clinical response, PR": {
+      "decision": "none"
+    },
+    "Clinical response, SD/PD": {
+      "decision": "none"
+    },
+    "Miller-Payne grade 5/4": {
+      "decision": "none"
+    },
+    "Miller-Payne grade 3": {
+      "decision": "none"
+    },
+    "Miller-Payne grade 2/1": {
+      "decision": "none"
+    },
+    "Involved nodes, 0": {
+      "decision": "none"
+    },
+    "Involved nodes, 1−3": {
+      "decision": "none"
+    },
+    "Involved nodes, 4+": {
+      "decision": "none"
+    }
+  }
+}

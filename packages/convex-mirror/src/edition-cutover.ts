@@ -135,6 +135,9 @@ export function rowsFromGit({ entities, paperResults, reasoning, cohortProtocols
 }
 
 type Tip = { seq: number; published: number | null; inFlight: string | null };
+/** One of this module's own cuts: `cs-edition-<ms>-<uuid>`. A pool bundle's `cs-edition-<ms>-pool-...` is not (a UUID cannot start with `p`). */
+export const ownCut = (changeset: string) => /^cs-edition-\d+-(?!pool-)/.test(changeset);
+
 export async function promote(client: RpcClient, rows: Row[], commit: string) {
   const tip = await client<Tip>("tip");
   const live = new Map(await mapPool(kinds, 3, async k => [k, await fetchLiveHeads(client, k)] as const));
@@ -169,7 +172,9 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
     const changeset = tip.inFlight ?? key;
     if (tip.inFlight) {
       const current = await client<{schemaGitSha: string}>("changeset", { key: changeset });
-      if (!changeset.startsWith("cs-edition-") || current.schemaGitSha !== commit) throw Error("Busy: " + changeset);
+      // A pool bundle's changeset (`cs-edition-<ms>-pool-...`, see `poolChangesetKey`) is named so the readers resolve its provenance,
+      // but it is another writer's: a cut never resumes it, whatever commit it was opened at.
+      if (!ownCut(changeset) || current.schemaGitSha !== commit) throw Error("Busy: " + changeset);
     } else {
       // Bound to the sequence the plan was read at: the empty deployment of a rehearsal reads 0, and any other writer's promotion
       // since then conflicts the whole changeset before a row is written.

@@ -350,12 +350,17 @@ export async function promoteRows(plan: Promotion, stager: RpcClient, promoter: 
 }
 
 /**
- * `cs-pool-<pools>-<milliseconds>-<8 hex>`, inside the server's key grammar (`cs-` and at most 96 of lowercase letters, digits,
- * dots and hyphens, 99 in all). Only the pool portion is sanitized and shortened, so the whole timestamp and suffix always fit.
+ * `cs-edition-<milliseconds>-pool-<pools>-<8 hex>`, inside the server's key grammar (`cs-` and at most 96 of lowercase letters,
+ * digits, dots and hyphens, 99 in all). The edition readers (`publicExport:provenance` and `edition-cutover`'s provenance) take an
+ * edition's source commit and cut time from the changeset that created its rows, and recognise a changeset only by the
+ * `cs-edition-<milliseconds>-` prefix: with this shape an edition cut at a pool sequence can be materialized, its source commit
+ * the changeset's `schemaGitSha` and its time the milliseconds here. The word `pool` cannot begin a UUID (`p` is not a hex digit),
+ * so `edition-cutover` tells a pool changeset from one of its own and never resumes it. Only the pool portion is sanitized and
+ * shortened, so the whole prefix, timestamp and suffix always fit.
  */
 export function poolChangesetKey(pools: string[], now = Date.now(), id: string = randomUUID()) {
-  const tail = `-${now}-${id.replace(/[^0-9a-f]/g, "").slice(0, 8)}`;
-  const head = "cs-pool-";
+  const head = `cs-edition-${now}-pool-`;
+  const tail = `-${id.replace(/[^0-9a-f]/g, "").slice(0, 8)}`;
   const room = 99 - head.length - tail.length;
   const middle = pools.join("-").toLowerCase().replace(/[^a-z0-9.-]/g, "-").replace(/-+/g, "-").slice(0, room).replace(/^-+|-+$/g, "") || "x";
   return head + middle + tail;

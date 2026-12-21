@@ -426,7 +426,7 @@ Run the same command with the changed filenames to isolate the batch. Preserve b
   revisions) and that no other paper uses a result id it writes. It refuses with what moved named. Separate invocations proceed only
   if their placements are independent: different PMIDs alone do not ensure that, because new entities and slices share global
   positions and papers can share a slice. Put bundles whose additions overlap in one invocation (several `--bundle` arguments share one
-  placement and one promotion). A second bundle on the same paper needs an edition that already holds the first. `plan-pool`
+  placement and one promotion). A second bundle on the same paper needs an edition that already holds the first: cut and materialize the sequence the first bundle printed (its changeset is named so the edition readers resolve it), then place the next bundle from that edition. `plan-pool`
   refuses a plan that adds a result, and a field it adds to an existing result leaves the whole store unable to reconstruct until
   the owner is rewritten, so route additions and shape changes through bundles. See
   [Applying a pool bundle](convex/OPERATIONS.md#applying-a-pool-bundle).

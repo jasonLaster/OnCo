@@ -1,5 +1,6 @@
 import * as publicExport from "../convex/publicExport.js";
 import { siteTables } from "../convex/siteSchema.js";
+import { poolChangesetKey } from "./pool-promote";
 
 // This directory is also discovered by the root Vitest suite.
 const runner = process.versions.bun ? "bun:test" : "vitest";
@@ -273,6 +274,20 @@ test("provenance requires a recorded edition and returns ONLY sourceCommit and c
   // Unrecorded sequence 35 must not expose changeset provenance
   expect(await handlerOf(publicExport.provenance)(ctx, { seq: 35 })).toBeNull();
   expect(await handlerOf(publicExport.provenance)(ctx, { seq: 0 })).toBeNull();
+});
+
+test("provenance resolves an edition cut at a pool bundle's sequence from the bundle's changeset", async () => {
+  const ts = 1_797_800_000_456;
+  const key = poolChangesetKey(["901"], ts, "abcdef01");
+  const { ctx } = createMockDb({
+    dataEditions: [{ seq: 36, manifestSha256: "a".repeat(64), contentSha256: "b".repeat(64), rows: 10, bytes: 100 }],
+    revisions: [{ kind: "paper-result", key: "9/g2", op: "put", rev: "r1", bytes: 10, createdSeq: 36, changeset: key, author: "pool-promote" }],
+    changesets: [{ key, author: "pool-promote", schemaGitSha: "1234567890abcdef1234567890abcdef12345678", state: "promoted", rows: 1, invalid: 0 }],
+  });
+  expect(await handlerOf(publicExport.provenance)(ctx, { seq: 36 })).toEqual({
+    sourceCommit: "1234567890abcdef1234567890abcdef12345678",
+    cutAt: new Date(ts).toISOString(),
+  });
 });
 
 test("kinds, page, and bodies enforce recorded editions, clamping, and revs <= 800 cap", async () => {

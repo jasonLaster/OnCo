@@ -1,0 +1,506 @@
+{
+ "entity": {
+  "id": "paper-li-salivary-tdm1-2019",
+  "kind": "paper",
+  "name": "Ado-trastuzumab emtansine in patients with HER2 amplified salivary gland cancers (SGCs): Results from a phase II basket trial",
+  "aka": [],
+  "tldr": "The salivary group in a basket trial showed responses to trastuzumab emtansine.",
+  "summary": "Nine of ten people with HER2 amplification responded. The researchers allowed either anatomical or metabolic response criteria.",
+  "asOf": "2026-12-12",
+  "links": [
+   {
+    "label": "Journal of Clinical Oncology",
+    "url": "https://doi.org/10.1200/JCO.2019.37.15_suppl.6001"
+   }
+  ],
+  "tags": [],
+  "related": [],
+  "cancers": [
+   "salivary-gland"
+  ],
+  "sections": [],
+  "technologies": [],
+  "targets": [],
+  "drugs": [
+   "trastuzumab-emtansine"
+  ],
+  "companies": [],
+  "institutions": [],
+  "pathways": [],
+  "terms": [],
+  "trials": [
+   "sgc-tdm1-basket"
+  ],
+  "people": [],
+  "bottlenecks": [],
+  "keyPapers": [],
+  "journals": [],
+  "dependsOn": [],
+  "notes": [],
+  "journal": "Journal of Clinical Oncology",
+  "year": 2019,
+  "doi": "10.1200/JCO.2019.37.15_suppl.6001",
+  "authors": "Li BT, Shen R, Offin M, et al.",
+  "paperType": "nonrandomized-trial",
+  "findings": [],
+  "whatItMeans": "Ask whether testing confirmed extra copies of the gene.",
+  "caveats": [
+   "Small conference cohort without a control group."
+  ],
+  "participants": 10,
+  "pmid": "9"
+ },
+ "slice": {
+  "bindings": [
+   {
+    "result": "gbpolyp-crude",
+    "endpoint": "gallbladder-cancer-detection",
+    "population": {
+     "cancer": "gallbladder"
+    },
+    "comparatorKind": "none"
+   }
+  ],
+  "claims": [
+   {
+    "id": "gbpolyp-ultrasound",
+    "kind": "practice",
+    "situation": {
+     "cancer": "gallbladder"
+    },
+    "statement": "The European panel recommends abdominal ultrasound first and allows specialist imaging for difficult cases (strong recommendation, low to moderate quality, 100% agreement).",
+    "evidence": [
+     {
+      "direction": "supports",
+      "inference": "guideline",
+      "quote": {
+       "label": "Foley et al., recommendation 1",
+       "url": "https://europepmc.org/article/PMC/PMC9038818",
+       "text": "Primary investigation of polypoid lesions of the gallbladder should be with abdominal ultrasound. Routine use of other imaging modalities is not recommended presently, but further research is needed. In centres with appropriate expertise and resources, alternative imaging modalities (such as contrast-enhanced and endoscopic ultrasound) may be useful to aid decision-making in difficult cases.",
+       "checkedOn": "2026-12-11"
+      }
+     },
+     {
+      "direction": "supports",
+      "inference": "guideline",
+      "quote": {
+       "label": "Foley et al., recommendation 1",
+       "url": "https://europepmc.org/article/PMC/PMC9038818",
+       "text": "(Strong recommendation, low–moderate quality evidence, 100% agreement)",
+       "checkedOn": "2026-12-11"
+      }
+     }
+    ]
+   }
+  ],
+  "cohorts": [
+   {
+    "id": "gbpolyp-kaiser",
+    "n": 622227,
+    "description": "Kaiser Permanente Northern California adults with abdominal ultrasound. The polyp analysis excluded reports without a size assessment."
+   }
+  ],
+  "decisions": [
+   {
+    "id": "gallbladder-polyp-decision",
+    "title": "Gallbladder polyp management under the joint European guideline",
+    "situation": {
+     "cancer": "gallbladder"
+    },
+    "options": [
+     {
+      "id": "ultrasound",
+      "label": "Check the ultrasound finding and largest measurement",
+      "appliesTo": {
+       "cancer": "gallbladder"
+      },
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-ultrasound",
+        "summary": "The panel uses abdominal ultrasound first."
+       },
+       {
+        "claim": "gbpolyp-largest",
+        "summary": "Confirm that the finding fits the polyp pathway."
+       }
+      ],
+      "argumentsAgainst": [
+       {
+        "claim": "gbpolyp-scope",
+        "summary": "Check the guideline version and local policy before using its thresholds."
+       }
+      ]
+     },
+     {
+      "id": "cholecystectomy",
+      "label": "Discuss gallbladder removal for size, risk or unexplained symptoms",
+      "appliesTo": [
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "ge10"
+        ],
+        "polypSurgery": [
+         "fit-and-accepts"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years",
+         "stable-at-two-years",
+         "grew-2mm-in-two-years",
+         "reached-10"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "6to9"
+        ],
+        "polypRiskFactors": [
+         "one-or-more"
+        ],
+        "polypSurgery": [
+         "fit-and-accepts"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years",
+         "stable-at-two-years",
+         "grew-2mm-in-two-years",
+         "reached-10"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypSymptoms": [
+         "unexplained-biliary"
+        ],
+        "polypSizeBand": [
+         "le5",
+         "6to9",
+         "ge10"
+        ],
+        "polypSurgery": [
+         "fit-and-accepts"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years",
+         "stable-at-two-years",
+         "grew-2mm-in-two-years",
+         "reached-10"
+        ]
+       }
+      ],
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-operate",
+        "summary": "Size alone can meet the threshold."
+       },
+       {
+        "claim": "gbpolyp-operate-risk",
+        "summary": "A risk factor lowers the size threshold."
+       },
+       {
+        "claim": "gbpolyp-symptoms",
+        "summary": "Unexplained biliary symptoms are a separate reason to discuss surgery."
+       }
+      ],
+      "argumentsAgainst": [
+       {
+        "claim": "gbpolyp-pathology",
+        "summary": "Size discriminates imperfectly."
+       },
+       {
+        "claim": "gbpolyp-pain",
+        "summary": "Symptoms can persist after surgery."
+       }
+      ],
+      "uncertainties": [
+       "gbpolyp-no-trial"
+      ],
+      "conflictsWith": [
+       "surveillance",
+       "discharge"
+      ]
+     },
+     {
+      "id": "reached",
+      "label": "Reassess surgery on newly reaching the size threshold",
+      "appliesTo": {
+       "cancer": "gallbladder",
+       "polypSizeBand": [
+        "ge10"
+       ],
+       "polypGrowth": [
+        "reached-10"
+       ],
+       "polypSurgery": [
+        "fit-and-accepts"
+       ]
+      },
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-reached",
+        "summary": "The panel advises surgery at this point."
+       }
+      ],
+      "argumentsAgainst": [
+       {
+        "claim": "gbpolyp-after-growth",
+        "summary": "The cohort observed no subsequent cancers in this selected group."
+       }
+      ],
+      "conflictsWith": [
+       "surveillance",
+       "discharge"
+      ]
+     },
+     {
+      "id": "review-growth",
+      "label": "Review current size and risk factors after growth",
+      "appliesTo": {
+       "cancer": "gallbladder",
+       "polypSizeBand": [
+        "le5",
+        "6to9"
+       ],
+       "polypGrowth": [
+        "grew-2mm-in-two-years"
+       ]
+      },
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-review",
+        "summary": "A team discussion can help choose between monitoring and surgery."
+       },
+       {
+        "claim": "gbpolyp-growth",
+        "summary": "Growth was common with time."
+       }
+      ]
+     },
+     {
+      "id": "surveillance",
+      "label": "Plan ultrasound surveillance if surgery remains possible",
+      "appliesTo": [
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "6to9"
+        ],
+        "polypRiskFactors": [
+         "none"
+        ],
+        "polypSymptoms": [
+         "absent-or-explained"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years"
+        ],
+        "polypSurgery": [
+         "fit-and-accepts",
+         "fit-undecided"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "le5"
+        ],
+        "polypRiskFactors": [
+         "one-or-more"
+        ],
+        "polypSymptoms": [
+         "absent-or-explained"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years"
+        ],
+        "polypSurgery": [
+         "fit-and-accepts",
+         "fit-undecided"
+        ]
+       }
+      ],
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-watch-mid",
+        "summary": "Intermediate size without risk factors qualifies."
+       },
+       {
+        "claim": "gbpolyp-watch-small",
+        "summary": "A small polyp with a risk factor also qualifies."
+       },
+       {
+        "claim": "gbpolyp-fit",
+        "summary": "Monitoring assumes potential surgical fitness."
+       }
+      ],
+      "argumentsAgainst": [
+       {
+        "claim": "gbpolyp-yield",
+        "summary": "The estimated imaging burden was large in a broader population."
+       },
+       {
+        "claim": "gbpolyp-bridge",
+        "summary": "A direct estimate of benefit is missing."
+       }
+      ],
+      "uncertainties": [
+       "gbpolyp-no-trial"
+      ],
+      "conflictsWith": [
+       "cholecystectomy",
+       "reached",
+       "discharge"
+      ]
+     },
+     {
+      "id": "discharge",
+      "label": "Omit routine surveillance or end it after stability or disappearance",
+      "appliesTo": [
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "le5"
+        ],
+        "polypRiskFactors": [
+         "none"
+        ],
+        "polypSymptoms": [
+         "absent-or-explained"
+        ],
+        "polypGrowth": [
+         "first",
+         "stable-before-two-years",
+         "stable-at-two-years"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypGrowth": [
+         "gone"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "6to9"
+        ],
+        "polypRiskFactors": [
+         "none"
+        ],
+        "polypGrowth": [
+         "stable-at-two-years"
+        ],
+        "polypSymptoms": [
+         "absent-or-explained"
+        ]
+       },
+       {
+        "cancer": "gallbladder",
+        "polypSizeBand": [
+         "le5"
+        ],
+        "polypRiskFactors": [
+         "one-or-more"
+        ],
+        "polypGrowth": [
+         "stable-at-two-years"
+        ],
+        "polypSymptoms": [
+         "absent-or-explained"
+        ]
+       }
+      ],
+      "argumentsFor": [
+       {
+        "claim": "gbpolyp-discharge",
+        "summary": "Small polyps without risk factors need no scheduled scans."
+       },
+       {
+        "claim": "gbpolyp-gone",
+        "summary": "Monitoring can end after disappearance."
+       },
+       {
+        "claim": "gbpolyp-watch-mid",
+        "summary": "End intermediate-size surveillance after the full stable interval."
+       },
+       {
+        "claim": "gbpolyp-watch-small",
+        "summary": "The same stopping rule applies to small monitored polyps."
+       }
+      ],
+      "conflictsWith": [
+       "cholecystectomy",
+       "reached",
+       "surveillance"
+      ]
+     }
+    ]
+   }
+  ],
+  "defeaters": [
+   {
+    "id": "gbpolyp-update-window",
+    "target": {
+     "claim": "gbpolyp-revision"
+    },
+    "kind": "undercutting",
+    "status": "open",
+    "statement": "The note omits the condition on new evidence. The target year has passed. The two dated Europe PMC searches found no replacement joint statement, but publication indexing can lag.",
+    "basis": {
+     "claim": "gbpolyp-update-search"
+    }
+   }
+  ],
+  "inputs": [
+   {
+    "id": "gbpolyp-card-gone",
+    "use": "gallbladder-polyp#gone",
+    "label": "Panel agreement on ending monitoring, percent",
+    "values": [
+     89
+    ],
+    "basis": "claim",
+    "claim": "gbpolyp-gone"
+   }
+  ],
+  "consumers": [
+   {
+    "tool": "gallbladder-polyp",
+    "card": "gone",
+    "claims": [
+     "gbpolyp-gone"
+    ]
+   }
+  ]
+ },
+ "cohortProtocol": {
+  "cohorts": [
+   "brt-calgb"
+  ],
+  "envelope": {
+   "ageMin": 70,
+   "cns": "excluded",
+   "sources": [
+    {
+     "checkedOn": "2026-12-12",
+     "label": "CALGB 9343, eligibility",
+     "text": "Women age ≥ 70 years with clinical stage I, ER-positive breast cancer and no history of cancer other than in situ cervical or nonmelanoma skin cancer within 5 years were eligible.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691356/"
+    },
+    {
+     "checkedOn": "2026-12-12",
+     "label": "CALGB 9343, Patients and Methods",
+     "text": "clinical stage I (T1N0M0 according to TNM classification)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3691356/"
+    }
+   ]
+  },
+  "trial": "calgb-9343"
+ }
+}

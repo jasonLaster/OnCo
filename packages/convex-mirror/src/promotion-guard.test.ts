@@ -2,15 +2,17 @@
 // enforced here the way promotion enforces it, not simulated. Two assembled plans made from one paper must not both land.
 import { expect, test } from "bun:test";
 import { get as changeset, group, heads, identities, live, open, revs, promote as promoteMutation, seal, stage as stageMutation } from "../convex/changesets.js";
+import { bodies as editionBodies, edition as editionAt, kinds as editionKinds, page as editionPage, published as editionPublished, publish as publishEdition, record as recordEdition, tip as editionTip } from "../convex/editions.js";
+import { provenance as editionProvenance } from "../convex/publicExport.js";
 import { canonical } from "../convex/lib/canonical.js";
 import { sha256Hex as sha, type RpcClient } from "./client";
-import { confirmBasis, planAssembled, planOnBasis, planPool, planShadowBound, promote, stage, withHeads, without, type Row } from "./evidence";
-import { promote as cutoverPromote } from "./edition-cutover";
-import type { Edition } from "../../../src/lib/convex-edition";
+import { confirmBasis, cutAndPublishEdition, planAssembled, planOnBasis, planPool, planShadowBound, promote, stage, withHeads, without, type Row } from "./evidence";
+import { materialize, ownCut, promote as cutoverPromote, rowsFromGit, type Corpus } from "./edition-cutover";
+import { loadEdition, type Edition } from "../../../src/lib/convex-edition";
 import { followUp, placementRefusal, planPromotion, poolChangesetKey, promoteRows } from "./pool-promote";
 import { poolRows, refuseAdditions } from "./evidence-cli";
 import { contentId, contentResultKeys } from "./result-key";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -28,23 +30,40 @@ const pr = (endpoint: string, extra: Record<string, unknown> = {}) => ({
 
 type Doc = Record<string, unknown> & { _id: string };
 type Pred = (doc: Doc) => boolean;
+const within = (op: string, have: unknown, want: unknown) => {
+  const x = have as number | string, y = want as number | string;
+  return op === "eq" ? x === y : op === "gt" ? x > y : op === "gte" ? x >= y : op === "lt" ? x < y : x <= y;
+};
+const ordered = (fields: string[] | undefined, a: Doc, b: Doc) => {
+  for (const f of fields ?? []) {
+    const x = a[f] as number | string, y = b[f] as number | string;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return Number(a.ordinal ?? 0) - Number(b.ordinal ?? 0);
+};
+
+// The order an index returns its rows in, for the indexes the edition readers page through.
+const INDEX_ORDER: Record<string, string[]> = { by_kind_seq: ["kind", "createdSeq"], by_seq: ["seq"] };
 
 class Query {
-  private constraints: [string, unknown][] = [];
+  private constraints: [string, string, unknown][] = [];
   private preds: Pred[] = [];
   private descending = false;
+  private index = "";
   constructor(
     private readonly tables: Record<string, Doc[]>,
     private readonly table: string,
   ) {}
-  withIndex(_name: string, build: (q: { eq: (field: string, value: unknown) => unknown }) => unknown) {
-    const bounds = {
-      eq: (field: string, value: unknown) => {
-        this.constraints.push([field, value]);
+  withIndex(name: string, build: (q: Record<"eq" | "gt" | "gte" | "lt" | "lte", (field: string, value: unknown) => unknown>) => unknown) {
+    this.index = name;
+    const bounds: Record<string, (field: string, value: unknown) => unknown> = {};
+    for (const op of ["eq", "gt", "gte", "lt", "lte"]) {
+      bounds[op] = (field: string, value: unknown) => {
+        this.constraints.push([op, field, value]);
         return bounds;
-      },
-    };
-    build(bounds);
+      };
+    }
+    build(bounds as never);
     return this;
   }
   filter(build: (q: { eq: (a: unknown, b: unknown) => Pred; field: (name: string) => (doc: Doc) => unknown }) => Pred) {
@@ -58,8 +77,8 @@ class Query {
   }
   private rows() {
     const found = (this.tables[this.table] ?? [])
-      .filter(doc => this.constraints.every(([field, value]) => doc[field] === value) && this.preds.every(p => p(doc)))
-      .sort((a, b) => Number(a.ordinal ?? 0) - Number(b.ordinal ?? 0));
+      .filter(doc => this.constraints.every(([op, field, value]) => within(op, doc[field], value)) && this.preds.every(p => p(doc)))
+      .sort((a, b) => ordered(INDEX_ORDER[this.index], a, b));
     return this.descending ? found.reverse() : found;
   }
   async unique() {
@@ -117,14 +136,15 @@ function database() {
 type Handler = { _handler: (ctx: unknown, args: never) => unknown };
 const handlers: Record<string, Handler> = {
   open, stage: stageMutation, seal, promote: promoteMutation, live, identities, changeset, heads, group, revs,
+  // The edition readers and writers: what `cut`, `publish` and `materialize` call.
+  tip: editionTip, kinds: editionKinds, page: editionPage, bodies: editionBodies, record: recordEdition, publish: publishEdition,
+  published: editionPublished, edition: editionAt, provenance: editionProvenance,
 } as unknown as Record<string, Handler>;
 
 function deployment() {
   const store = database();
   const counter = () => store.tables.sequences?.find(c => c.name === "promotion");
   const client = (async (op: string, args: unknown) => {
-    // What `editions:tip` reports from the promotion counter (publication is not under test here).
-    if (op === "tip") return { seq: Number(counter()?.value ?? 0), published: null, inFlight: (counter()?.inFlight as string | undefined) ?? null };
     const handler = handlers[op];
     if (!handler) throw Error("Unexpected " + op);
     return handler._handler({ db: store.db }, args as never);
@@ -337,6 +357,8 @@ test("B3: a stage-scoped pool author appends against legacy heads with identitie
 // planning and applying, and checks that the stale plan is refused and nothing of it is written. Staged without the client's
 // early refusal (the helper `land` above), the deployment's own check conflicts the changeset: both layers are tested.
 const changesets = (d: ReturnType<typeof deployment>) => d.store.tables.changesets ?? [];
+// A pool bundle's changeset (`cs-edition-<ms>-pool-<pools>-<8 hex>`), as opposed to one the test opened by hand.
+const isPoolKey = (key: string) => /^cs-edition-\d+-pool-/.test(key);
 const moves = async (d: ReturnType<typeof deployment>, key: string, group = "9", ...bodies: Record<string, unknown>[]) => {
   // Another writer's promotion: a complete paper plan that rewrites the paper, made and landed on the current sequence.
   const plan = await planAssembled(d.client, paper(group, ...bodies));
@@ -499,7 +521,7 @@ test("4C (3) a second bundle on the same paper lands only if it was placed on an
   // Placed on an edition that does not hold the first bundle's D: X would take D's position.
   await expect(promoteRows(bundle("9", [A, B, C], X), d.client, d.client, "s")).rejects.toThrow(/paper 9 moved since the pinned edition.*re-materialize and replan/);
   expect(positions(d)).toEqual([0, 1, 2, 3]);
-  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toHaveLength(1);
+  expect(changesets(d).map(c => String(c.key)).filter(k => isPoolKey(k))).toHaveLength(1);
   // Placed on an edition that already contains it, the same bundle lands after D.
   expect(await promoteRows(bundle("9", [A, B, C, D], X), d.client, d.client, "s")).toMatchObject({ expectedSeq: 2, promotedSeq: 3 });
   expect(positions(d)).toEqual([0, 1, 2, 3, 4]);
@@ -528,26 +550,26 @@ test("4C (3) a row the plan supersedes must be as the pinned edition had it, and
 // Whatever the bundle's read saw, a promotion that lands later changes the sequence, and the server will not apply a changeset bound to
 // a sequence the store has left. Three moments: before the changeset opens, after it is staged, and after the client's own last check.
 test("4C (3) bundle promotion: a writer landing after the live read applies none of the bundle's rows", async () => {
-  const keyOf = (d: ReturnType<typeof deployment>) => changesets(d).map(c => String(c.key)).find(k => k.startsWith("cs-pool"));
+  const keyOf = (d: ReturnType<typeof deployment>) => changesets(d).map(c => String(c.key)).find(k => isPoolKey(k));
   // Before open: the client's early check refuses, and no changeset of the bundle's exists.
   let d = deployment();
   await paperAt(d, "9");
   let view = between("tip", d, () => moves(d, "cs-other-1", "9", A, B, C, X), 3);
-  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/planned at promotion sequence 1 and the store is at 2.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: no record was opened; no evidence rows applied by this bundle/);
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/planned at promotion sequence 1 and the store is at 2.*changeset key cs-edition-\d+-pool-901-[0-9a-f]{8}: no record was opened; no evidence rows applied by this bundle/);
   expect(changesets(d).map(c => c.key)).toEqual(["cs-other-1"]);
   expect(positions(d)).toEqual([0, 1, 2, 3]);
   // Between the early check and open: the bundle is opened and staged, and the client's check before promotion refuses it.
   d = deployment();
   await paperAt(d, "9");
   view = between("open", d, () => moves(d, "cs-other-2", "9", A, B, C, X));
-  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Not promoted: Refusing to promote the bundle: it was planned at sequence 1.*store is at 2.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is sealed; no evidence rows applied by this bundle/);
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Not promoted: Refusing to promote the bundle: it was planned at sequence 1.*store is at 2.*changeset key cs-edition-\d+-pool-901-[0-9a-f]{8}: the record is sealed; no evidence rows applied by this bundle/);
   expect(changesets(d).find(c => c.key === keyOf(d))).toMatchObject({ state: "sealed" });
   expect(liveKeys(d, "9")).not.toContain(paper("9", A, B, C, D)[3].key);
   // After the client's last check, immediately before the promotion mutation: the server conflicts the changeset.
   d = deployment();
   await paperAt(d, "9");
   view = between("promote", d, () => moves(d, "cs-other-3", "9", A, B, C, X));
-  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Promotion conflicted.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is conflicted; no evidence rows applied by this bundle/);
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Promotion conflicted.*changeset key cs-edition-\d+-pool-901-[0-9a-f]{8}: the record is conflicted; no evidence rows applied by this bundle/);
   expect(changesets(d).find(c => c.key === keyOf(d))).toMatchObject({ state: "conflicted" });
   expect(positions(d)).toEqual([0, 1, 2, 3]);
   expect(liveKeys(d, "9")).not.toContain(paper("9", A, B, C, D)[3].key);
@@ -615,7 +637,7 @@ test("4C (3) a result id names one result in the whole graph: two papers cannot 
   const second = planPromotion(ed, [shared("4")]);
   expect(await promoteRows(first, d.client, d.client, "s")).toMatchObject({ promotedSeq: 2 });
   await expect(promoteRows(second, d.client, d.client, "s")).rejects.toThrow(/result id shared is already used by 5\/shared.*a result id names one result in the whole graph/);
-  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toHaveLength(1);
+  expect(changesets(d).map(c => String(c.key)).filter(k => isPoolKey(k))).toHaveLength(1);
   expect(liveKeys(d, "4")).not.toContain("4/shared");
   // One invocation with both: the planner says so, and so does the guard if it is handed such a plan.
   const both = planPromotion(ed, [shared("5"), shared("4")]);
@@ -645,7 +667,7 @@ test("4C (3) a result corrected in place by plan-pool, then a bundle appending f
   expect(await land(d.client, "cs-correction", planned.rows, planned.expectedSeq)).toMatchObject({ ok: true });
   await expect(promoteRows(stale, d.client, d.client, "s")).rejects.toThrow(/paper 8 moved since the pinned edition \(8\/u was changed or moved/);
   expect(liveKeys(d, "8").sort()).toEqual(["8/u", "8/y"]);
-  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toEqual([]);
+  expect(changesets(d).map(c => String(c.key)).filter(k => isPoolKey(k))).toEqual([]);
   // Even placed on an edition that holds the correction, the paper's entity row still records the field order from before it: the guard
   // refuses rather than write over it, until an edition-aware writer rewrites the owner (see Known limits in STORAGE.md).
   const current = planPromotion(edition({ "8": [corrected, y] }), [loaded({ paperResults: { "8": [v] } })]);
@@ -718,12 +740,13 @@ test("4C (3) the generated changeset key stays inside the server's grammar for a
     const key = poolChangesetKey(pools(n), 1797889323692, "9bf8e209-0000");
     expect(key.length).toBeLessThanOrEqual(99);
     expect(key).toMatch(grammar);
-    expect(key.endsWith("-1797889323692-9bf8e209")).toBeTrue();
+    expect(key.startsWith("cs-edition-1797889323692-pool-901")).toBeTrue();
+    expect(key.endsWith("-9bf8e209")).toBeTrue();
   }
   expect(poolChangesetKey(pools(17), 1797889323692, "9bf8e209")).toContain("901-902-903");
   // Anything else in a pool name is sanitized, and an empty name still gives a key.
   expect(poolChangesetKey(["Pool_A/9", "ÅÅ"], 1, "abcdef01")).toMatch(grammar);
-  expect(poolChangesetKey([""], 1, "abcdef01")).toBe("cs-pool-x-1-abcdef01");
+  expect(poolChangesetKey([""], 1, "abcdef01")).toBe("cs-edition-1-pool-x-abcdef01");
 });
 
 test("4C (3) the bundle command says which state the receipt is in: refused while staging, sealed and blocked, or conflicted", async () => {
@@ -731,13 +754,13 @@ test("4C (3) the bundle command says which state the receipt is in: refused whil
   let d = deployment();
   await paperAt(d, "9");
   const bad = { ...bundle("9", [A, B, C], D), rows: [{ kind: "paper-result", key: "9/bad", op: "put", group: "9", ordinal: 3, json: canonical({ bogus: 1 }) }] } as unknown as Parameters<typeof promoteRows>[0];
-  await expect(promoteRows(bad, d.client, d.client, "s")).rejects.toThrow(/Refused while staging.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is open; no evidence rows applied by this bundle/);
+  await expect(promoteRows(bad, d.client, d.client, "s")).rejects.toThrow(/Refused while staging.*changeset key cs-edition-\d+-pool-901-[0-9a-f]{8}: the record is open; no evidence rows applied by this bundle/);
   // Blocked: another promotion started after the client's last check. The bundle is sealed and waiting, not conflicted.
   d = deployment();
   await paperAt(d, "9");
   const blocked = between("promote", d, async () => { d.store.tables.sequences[0].inFlight = "cs-big"; });
-  await expect(promoteRows(bundle("9", [A, B, C], D), blocked, blocked, "s")).rejects.toThrow(/Promotion blocked by "cs-big": the bundle is waiting, not conflicted \(changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is sealed/);
-  expect(changesets(d).find(c => String(c.key).startsWith("cs-pool"))).toMatchObject({ state: "sealed" });
+  await expect(promoteRows(bundle("9", [A, B, C], D), blocked, blocked, "s")).rejects.toThrow(/Promotion blocked by "cs-big": the bundle is waiting, not conflicted \(changeset key cs-edition-\d+-pool-901-[0-9a-f]{8}: the record is sealed/);
+  expect(changesets(d).find(c => isPoolKey(String(c.key)))).toMatchObject({ state: "sealed" });
 });
 
 test("4C (3) what to do after an apply: evidence advice only when the sequence advanced, site advice only for reviews", () => {
@@ -784,4 +807,88 @@ test("4C: confirmBasis passes at rest and names what moved", async () => {
   await paperAt(d, "9");
   await confirmBasis(d.client, { seq: 1, published: null }, "do it");
   await expect(confirmBasis(d.client, { seq: 0, published: null }, "do it")).rejects.toThrow(/Refusing to do it: it was planned at sequence 0/);
+});
+
+// A pool bundle's changeset is named so the edition readers resolve its provenance (`cs-edition-<ms>-` is how they recognise one),
+// and the cutover still tells it from its own cuts. An edition cut at a pool sequence is then materializable, and the next bundle on
+// the same paper is placed from it. One small edition, one entity and one row of every other kind, runs the whole path on the
+// deployment's own handlers: pool-promote, cut and publish, materialize, then a second bundle.
+test("4C (edition keys) a pool changeset's key is one the edition readers recognise and the cutover never resumes", () => {
+  const key = poolChangesetKey(["901", "902"], 1797889323692, "9bf8e209-0000");
+  expect(key).toBe("cs-edition-1797889323692-pool-901-902-9bf8e209");
+  // The patterns publicExport.js (provenance) and edition-cutover.ts (provenance, /evidence path) use.
+  expect(key.match(/^cs-edition-(\d+)-/)?.[1]).toBe("1797889323692");
+  expect(ownCut(key)).toBeFalse();
+  expect(ownCut("cs-edition-1797889323692-9bf8e209-1d3c-4f7a-8c1e-0123456789ab")).toBeTrue();
+  expect(ownCut("cs-pool-901-1")).toBeFalse();
+  // `pool` cannot begin a UUID, so a cut's own key can never be mistaken for a bundle's.
+  expect(/^[0-9a-f]{8}-/.test("pool-901")).toBeFalse();
+});
+
+const fixture = JSON.parse(readFileSync(join(import.meta.dir, "pool-edition.fixture.json"), "utf8")) as { entity: Record<string, unknown>; slice: Record<string, unknown[]>; cohortProtocol: unknown };
+const corpusOf = (results: Record<string, unknown>[]) => ({
+  entities: [{ ...fixture.entity, reportedResults: results }],
+  cohortProtocols: [fixture.cohortProtocol],
+  reasoning: { namedSlices: [["fixture-slice", fixture.slice]] },
+  paperResults: { "9": results },
+}) as unknown as Corpus;
+
+test("4C (edition keys) a bundle that corrects and appends, cut and published, materializes; a second bundle placed from it lands", async () => {
+  const d = deployment();
+  const g1 = { ...pr("OS"), id: "g1" };
+  const unnamed = pr("PFS");
+  // The state before any bundle: an edition cut by the cutover itself, as the pin is.
+  await cutoverPromote(d.client, rowsFromGit(corpusOf([g1, unnamed])), "base-commit");
+  const cutA = await cutAndPublishEdition(d.client);
+  const root = mkdtempSync(join(tmpdir(), "pool-edition-"));
+  const a = await materialize(d.client, cutA.seq, join(root, "a"));
+  expect(a.lock).toMatchObject({ seq: 1, sourceCommit: "base-commit" });
+  const base = loadEdition(a.dir, a.lock);
+  expect(base.paperResults["9"]).toHaveLength(2);
+
+  // Bundle one corrects the named result in place AND appends a result: the owner is rewritten with the new field order.
+  const corrected = { ...g1, population: "Study, corrected" };
+  const g2 = { ...pr("ORR"), id: "g2" };
+  const one = planPromotion(base, [loaded({ paperResults: { "9": [corrected, g2] } })]);
+  expect(one.problems).toEqual([]);
+  expect(one.rows.map(r => r.kind).sort()).toEqual(["entity", "paper-result", "paper-result"]);
+  const landedOne = await promoteRows(one, d.client, d.client, "pool-commit-1");
+  expect(landedOne).toMatchObject({ expectedSeq: 1, promotedSeq: 2 });
+  expect(String(landedOne.changeset)).toMatch(/^cs-edition-\d+-pool-901-[0-9a-f]{8}$/);
+
+  // Cut and publish at the pool sequence, then materialize it: provenance resolves from the pool changeset.
+  const cutB = await cutAndPublishEdition(d.client);
+  expect(cutB.seq).toBe(2);
+  expect(cutB.publication).toMatchObject({ ok: true, published: 2 });
+  const b = await materialize(d.client, 2, join(root, "b"));
+  expect(b.lock.sourceCommit).toBe("pool-commit-1");
+  expect(b.lock.cutAt).toBe(new Date(Number(String(landedOne.changeset).match(/^cs-edition-(\d+)-/)![1])).toISOString());
+  const after = loadEdition(b.dir, b.lock);
+  expect(after.paperResults["9"].map(r => canonical(r))).toEqual([canonical(corrected), canonical(unnamed), canonical(g2)]);
+  // The edition reconstructs exactly what a git corpus with those results would hold, the entity and its field order included.
+  expect(after.entities.map(e => canonical(e))).toEqual(corpusOf([corrected, unnamed, g2]).entities.map(e => canonical(e)));
+
+  // A second bundle on the same paper, placed from the materialized edition, lands.
+  const g3 = { ...pr("TTP"), id: "g3" };
+  const two = planPromotion(after, [loaded({ pool: "902", paperResults: { "9": [g3] } })]);
+  expect(two.problems).toEqual([]);
+  expect(await promoteRows(two, d.client, d.client, "pool-commit-2")).toMatchObject({ expectedSeq: 2, promotedSeq: 3 });
+  const cutC = await cutAndPublishEdition(d.client);
+  const c = await materialize(d.client, cutC.seq, join(root, "c"));
+  expect(c.lock.sourceCommit).toBe("pool-commit-2");
+  expect(loadEdition(c.dir, c.lock).paperResults["9"].map(r => (r as { id?: string }).id)).toEqual(["g1", undefined, "g2", "g3"]);
+
+  // Placed from the edition before bundle one, a bundle on that paper is still refused: the paper moved.
+  const stale = planPromotion(base, [loaded({ pool: "903", paperResults: { "9": [{ ...pr("DFS"), id: "g4" }] } })]);
+  await expect(promoteRows(stale, d.client, d.client, "pool-commit-3")).rejects.toThrow(/paper 9 moved since the pinned edition/);
+});
+
+test("4C (edition keys) a pool changeset in flight is Busy to the cutover, whatever commit it was opened at", async () => {
+  const d = deployment();
+  await cutoverPromote(d.client, rowsFromGit(corpusOf([{ ...pr("OS"), id: "g1" }])), "base-commit");
+  const poolKey = poolChangesetKey(["901"], Date.now(), "abcdef01");
+  await d.client("open", { key: poolKey, author: "pool-promote", schemaGitSha: "same-commit", expectedSeq: 1 });
+  d.store.tables.sequences.find(c => c.name === "promotion")!.inFlight = poolKey;
+  // The same commit as the cut's: before this, a `cs-edition-` key at the cut's commit would have been resumed and promoted.
+  await expect(cutoverPromote(d.client, rowsFromGit(corpusOf([{ ...pr("OS"), id: "g1" }, { ...pr("PFS"), id: "g9" }])), "same-commit")).rejects.toThrow(/^Busy: cs-edition-\d+-pool-901-abcdef01/);
 });

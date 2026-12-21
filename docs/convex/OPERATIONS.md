@@ -345,9 +345,13 @@ is in: open (refused while staging), sealed (staged and not promoted, or blocked
 - **Separate invocations** each place against the pinned edition, so they proceed only if their placements are independent. Different
   PMIDs alone do not make them so: new entities and new slices take global positions, papers can share a slice, and a slice rewrite
   covers all its collections. When they overlap, the second refuses as above.
-- **The same paper** can take a second bundle only if the edition used for placement already holds the first. An edition cut at a
-  pool sequence cannot be materialized yet (the readers recognise only `cs-edition-` changesets), and a later materializable
-  edition that contains the work also suffices: see [Known limits](STORAGE.md#known-limits).
+- **The same paper** can take a second bundle only if the edition used for placement already holds the first. A bundle's changeset is
+  named `cs-edition-<milliseconds>-pool-<pools>-<8 hex>`, so the edition readers resolve its provenance: cut the sequence it
+  printed (`evidence-cli.ts --as export cut --out <empty dir>` with the `export` token, adding `--publish` only when the release is meant to publish it), then
+  `npx tsx packages/convex-mirror/src/edition-cutover.ts materialize --seq N` writes the edition, and the next bundle is placed from
+  it (`materialize --seq N --write-lock` pins it). The edition's source commit is the one the bundle's checkout was at and its cut
+  time is the one in the key. Bundles promoted before this naming (`cs-pool-…`) have no provenance and cannot be materialized
+  at their own sequence: see [Known limits](STORAGE.md#known-limits).
 - `plan-pool` never rewrites a paper's owner, so a result or field it adds to a paper with an entity row leaves the whole store
   non-reconstructible (`Stale edition field order`; `materialize` fails for every paper) until an edition-aware writer rewrites the
   owner. Value-only corrections of existing named results reconstruct. The CLI refuses a plan that adds a result and points here;

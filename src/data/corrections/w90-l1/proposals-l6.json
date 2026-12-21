@@ -1,0 +1,16 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "L6 proposals for unnamed rows and design decisions. Positions are as named by the audit; no IDs invented.",
+  "proposals": [
+    { "pmid": "36074219", "row": "@1-10 (marker rows) and the healthy-donor column", "reason": "No id (T).", "quote": "so that the overall false positive rate in the HD group became lower than 10%", "proposal": "Label the healthy-donor group 'cut-off calibration cohort' on each marker row; drop any specificity wording." },
+    { "pmid": "36074219", "row": "@14-16, @18 (concordance coefficient), @13 population", "reason": "No id (T); prevalence-adjusted bias-adjusted kappa is coded as concordance.", "proposal": "Name the coefficient as prevalence-adjusted bias-adjusted kappa; @13 denominator is the 12 PX6.5-positive samples, not 24." },
+    { "pmid": "38238771", "row": "@2-17 accuracy rows with 95% intervals", "reason": "No id (T).", "proposal": "Keep the point estimates; mark the intervals as method-unstated and not reflecting patient sampling, or add the Wilson interval from the counts (Emory sensitivity 42/51: 0.70 to 0.90; Galway sensitivity 33/41: 0.66 to 0.90; Galway accuracy 64/79: 0.71 to 0.88)." },
+    { "pmid": "38238771", "row": "@10-17 'external' validation", "reason": "No id (T).", "proposal": "Add a sourceConflict: Results describe Galway as analysed with previously trained classifiers, the Table 3 footnote says leave-one-out cross-validation." },
+    { "pmid": "36347854", "row": "@7-8, @13-14, @19-20 (-con subsets)", "reason": "No id (T).", "quote": "the new AUC may be biased because cases removed were only from the low-PS positive group", "proposal": "Add that quote as context and a limit on every -con row; only @7 carries it." },
+    { "pmid": "36347854", "row": "@21 (AUC 0.928, P = 0.006)", "reason": "No id (T). Comparator, test and n are not stated in the paper.", "proposal": "Record the comparison against the AI-only score (AUC 0.915) and say the test and n are not stated, or drop hypothesisTest." },
+    { "pmid": "36347854", "row": "@18 (PD-1 BCCA-test sensitivity)", "reason": "No id (T).", "proposal": "Show 0.931 (27 of 29) with the printed table value 0.913 in the conflict note." },
+    { "pmid": "32790691", "row": "denominators and P placement", "reason": "Source does not state the 28 versus 30 reconciliation (S).", "proposal": "Note that RosetteSep n = 28 reconciles with 30 only if two inconclusive isolations are excluded (inference); P = 0.29 tests mean CTCs/mL, not the detection proportions in the paper tldr." },
+    { "pmid": "32140275", "row": "four single-patient case-report rows", "reason": "Rule decision (D).", "proposal": "Record an inclusion rule for single-patient reports (40852168 excluded, 32140275 included) or drop the rows." },
+    { "pmid": "27426056/32069934", "row": "adjustment set, review decisions, imaging missingData", "reason": "Design decisions (D).", "proposal": "Say the Cox model entered eight univariate-significant variables by forward selection; the 'Clinical response, CR' canonical mapping; move the 14/27 versus 48.1% inconsistency to a sourceConflict quote." }
+  ]
+}

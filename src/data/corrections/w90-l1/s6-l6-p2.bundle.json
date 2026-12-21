@@ -1,0 +1,366 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s6-l6-p2",
+  "wave": "90",
+  "paperResults": {
+    "27426056": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "27426056-ki",
+        "timeOrigin": "surgery",
+        "cohort": "p708-residual",
+        "endpoint": "Relapse-free survival",
+        "endpointDefinition": "Local or distant relapse or death from any cause",
+        "endpointType": "clinical",
+        "population": "Stage II to III triple-negative breast cancer treated with weekly paclitaxel and carboplatin before surgery, residual disease at surgery",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.001
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 39,
+          "unit": "months"
+        },
+        "missingData": "The residual cohort size and recurrence count describe follow-up. The fitted sample size and total including deaths are uncertain.",
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948023/",
+          "text": "Linear | 0.986 | 0.978–0.994 | 0.001"
+        },
+        "context": {
+          "location": "Results, Survival and prognostic factors",
+          "text": "The median follow-up time was 39 months. Among the 95 pCR patients, only 4 developed recurrences. However, 60 of the 185 non-pCR patients had recurrences within the follow-up period."
+        },
+        "adjustment": "adjusted",
+        "estimate": 0.986,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.978,
+          "upper": 0.994
+        },
+        "perUnit": "absolute Ki-67 change as a continuous variable (unit not stated in Table 3)"
+      }
+    ],
+    "32790691": [
+      {
+        "kind": "reported-percentage",
+        "id": "p32790691-ctc-patient-positivity",
+        "cohort": "p707-drucker-mbc-patients",
+        "endpoint": "Patient-level circulating tumour cell detection",
+        "endpointType": "biomarker",
+        "population": "Recurrent or newly diagnosed metastatic breast cancer patients enrolled at the Nova Scotia Cancer Centre",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "biomarker": "Circulating tumour cells (pan-CK/CK-7/vimentin positive, CD45 negative)",
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+          "text": "Yes | 14 (61%)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Characteristics | All patients (n = 23)"
+        },
+        "assessment": "Peripheral blood CTC enrichment by RosetteSep and/or ScreenCell Cyto filtration with immunocytochemistry",
+        "groups": [
+          {
+            "group": "All metastatic breast cancer patients",
+            "percent": 61,
+            "numerator": 14,
+            "denominator": 23
+          }
+        ]
+      }
+    ],
+    "36074219": [
+      {
+        "kind": "reported-percentage",
+        "id": "p36074219-px65-overall",
+        "cohort": "p707-sajdik-bc",
+        "endpoint": "Overall CTC-related gene transcript positivity (at least one marker above threshold) after single-step Parsortix GEN3D6.5 enrichment",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital. The healthy-donor rate is set by construction: each marker's cut-off was calibrated on the same 26 donors so that the overall false positive rate in that group was below 10%, so it is not an independent specificity estimate",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.397,
+          "relation": "equal",
+          "test": "Fisher exact test (early vs metastatic breast cancer)"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+          "text": "Overall | 23 (38.3%) | 14 (34.1%) | 9 (47.4%) | 0.397 | 1 (3.8%)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+        },
+        "context": {
+          "location": "Table 1 footnote",
+          "text": "The Fisher Exact Test was performed to examine the relation between marker positivity and stage of disease at time of blood draw (early vs. metastatic)"
+        },
+        "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by qPCR",
+        "groups": [
+          {
+            "group": "All breast cancer",
+            "percent": 38.3,
+            "numerator": 23,
+            "denominator": 60
+          },
+          {
+            "group": "Early breast cancer (stage I to II)",
+            "percent": 34.1,
+            "numerator": 14,
+            "denominator": 41
+          },
+          {
+            "group": "Metastatic breast cancer (stage IV)",
+            "percent": 47.4,
+            "numerator": 9,
+            "denominator": 19
+          },
+          {
+            "group": "Healthy donors (the cut-off calibration cohort)",
+            "percent": 3.8,
+            "numerator": 1,
+            "denominator": 26
+          }
+        ]
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "paper-sajdik-parsortix-ctc-breast-bcrt-2022",
+      "kind": "paper",
+      "name": "Comparison of microfluidic platforms for the enrichment of circulating tumor cells in breast cancer patients",
+      "aka": [],
+      "tldr": "In 60 treatment-naive breast cancer patients (41 early, 19 metastatic) and 26 healthy female donors, single-step Parsortix GEN3D6.5 microfluidic enrichment with multi-marker qPCR detected at least one circulating tumour cell-related transcript above threshold in 38.3% (23 of 60) of breast cancer samples versus 3.8% (1 of 26) of the healthy donors used to set the cut-offs, with higher EpCAM (31.6% vs 7.3%, P = 0.023) and CK19 (21.1% vs 2.4%, P = 0.031) positivity in metastatic than early disease.",
+      "summary": "Sajdik and colleagues compared three Parsortix microfluidic enrichment workflows for circulating tumour cell (CTC)-related gene expression analysis by qPCR in blood samples from 60 treatment-naive breast cancer patients (41 early stage I to II and 19 metastatic stage IV) and 26 female healthy donors at Vienna General Hospital, Austria: single-step separation with the GEN3D6.5 cassette (PX6.5), two-step density gradient pre-enrichment followed by GEN3D6.5 (DG6.5), and two-step density gradient pre-enrichment followed by GEN3D10 (DG10).\n\nUsing single-step PX6.5, at least one transcript above the healthy-donor-derived cut-off threshold was detected in 23 of 60 (38.3%) breast cancer samples—14 of 41 (34.1%) early and 9 of 19 (47.4%) metastatic (Fisher exact P = 0.397)—compared with 1 of 26 (3.8%) healthy donor samples, the same donors whose results set the cut-offs. Epithelial markers EpCAM (6 of 19 [31.6%] vs 3 of 41 [7.3%], P = 0.023) and TaqMan CK19 (4 of 19 [21.1%] vs 1 of 41 [2.4%], P = 0.031) were more prevalent in metastatic than early breast cancer, whereas CK19 measured by LightCycler FRET probes without pre-amplification was detected in 5 of 60 (8.3%) breast cancer samples (2 of 41 early, 3 of 19 metastatic in Table 1; P = 0.314). TaqMan and LightCycler CK19 assays showed substantial agreement (Cohen's kappa 0.74, 95% CI 0.34 to 1.16), as did CK19 and SCGB2A2 positivity (Cohen's kappa 0.86, 95% CI 0.46 to 1.27).\n\nIn 24 paired breast cancer samples (8 early, 16 metastatic) comparing PX6.5 with two-step DG6.5, 10 of 12 PX6.5-positive samples remained positive after DG6.5 (positive percent agreement 83.3%, negative percent agreement 33.3%, prevalence-adjusted bias-adjusted kappa 0.17, McNemar P = 0.114), while EMP2 (P = 0.008) and SCL6A8 (P = 0.027) were detected more often after DG6.5 because lower leukocyte background lowered detection thresholds. In 24 paired early breast cancer samples comparing PX6.5 with DG10, concordance was low (4 of 24 positive in both workflows, prevalence-adjusted bias-adjusted kappa 0.33, McNemar P = 0.077).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Breast Cancer Research and Treatment",
+          "url": "https://doi.org/10.1007/s10549-022-06717-x"
+        },
+        {
+          "label": "PubMed 36074219",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36074219/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-hr-positive",
+        "breast-her2-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [
+        "parsortix-ctc-harvest",
+        "ctc-capture",
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Breast Cancer Research and Treatment",
+      "year": 2022,
+      "doi": "10.1007/s10549-022-06717-x",
+      "pmid": "36074219",
+      "authors": "Sajdik C, Schuster E, Holzer B, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC9550727",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "With single-step Parsortix GEN3D6.5 (PX6.5), 23 of 60 (38.3%) breast cancer samples had at least one CTC-related transcript above threshold (14 of 41 [34.1%] early, 9 of 19 [47.4%] metastatic; Fisher exact P = 0.397) versus 1 of 26 (3.8%) healthy donors, the same donors that set the cut-offs.",
+        "EpCAM (31.6% vs 7.3%, P = 0.023) and TaqMan CK19 (21.1% vs 2.4%, P = 0.031) positivity were higher in metastatic than early breast cancer; TaqMan and LightCycler CK19 assays agreed substantially (Cohen's kappa 0.74, 95% CI 0.34 to 1.16), as did CK19 and SCGB2A2 (kappa 0.86, 95% CI 0.46 to 1.27).",
+        "In 24 paired breast cancer samples comparing PX6.5 and two-step DG6.5, overall positive percent agreement was 83.3% (10 of 12) and negative percent agreement was 33.3% (kappa 0.17, McNemar P = 0.114), with significantly more EMP2-positive (P = 0.008) and SCL6A8-positive (P = 0.027) calls after DG6.5.",
+        "In 24 paired early breast cancer samples comparing PX6.5 and two-step DG10, only 4 of 24 samples were positive in both workflows (prevalence-adjusted bias-adjusted kappa 0.33, McNemar P = 0.077)."
+      ],
+      "whatItMeans": "Single-step Parsortix GEN3D6.5 enrichment supports multi-marker qPCR detection of breast cancer CTC transcripts (the healthy-donor positivity is not an independent specificity estimate, because the cut-offs were calibrated on the same 26 donors), whereas adding upfront density gradient depletion reduces leukocyte background at the expense of tumour cell loss and shifts cut-off thresholds for leukocyte-expressed genes; no clinical survival or treatment-response outcomes were evaluated.",
+      "caveats": [
+        "Single-centre observational technical biomarker study of 60 breast cancer patients and 26 healthy donors, with small paired method-comparison subsets (n = 24 each) and no clinical outcome or longitudinal follow-up.",
+        "Internal reporting discrepancies exist between text and Table 1: text prints metastatic EpCAM prevalence as 31.3% whereas Table 1 prints 6 of 19 (31.6%), and text prints LightCycler CK19-FRET as 5 of 60 (4 of 19 [21.1%] metastatic and 2 of 41 [4.9%] early, which sums to 6) whereas Table 1 prints 5 of 60 (3 of 19 [15.8%] metastatic and 2 of 41 [4.8%] early, matching the reported Fisher exact P = 0.314).",
+        "In Table 3, the EMP2 contingency cells (3, 6, 2, 14) sum to 25 rather than the 24 paired early breast cancer samples stated in the table caption.",
+        "Each marker's cut-off was calculated from the 26 healthy donors so that their overall false positive rate was below 10% (Methods), so the healthy-donor positivity (1 of 26) is a calibration product, not an independent specificity estimate. The paper's 'indicating a high specificity' is circular."
+      ],
+      "participants": 60
+    },
+    {
+      "id": "paper-fisher-ml-wsi-nac-response-tnbc-bcr-2024",
+      "kind": "paper",
+      "name": "Digital image analysis and machine learning-assisted prediction of neoadjuvant chemotherapy response in triple-negative breast cancer",
+      "aka": [],
+      "tldr": "In two retrospective cohorts of treatment-naive triple-negative breast cancer (Emory Hospital development cohort, n = 85; University of Galway validation cohort, n = 79), a two-step machine-learning pipeline using spatial tumour microenvironment graph features from H&E biopsy whole-slide images predicted pathological complete response with an RBF SVM accuracy of 0.835 (AUC 0.827) in leave-one-out cross-validation and 0.810 (AUC 0.832) in external validation.",
+      "summary": "Fisher and colleagues developed and externally validated a two-step supervised machine-learning pipeline on haematoxylin and eosin (H&E)-stained whole-slide images of treatment-naive core needle biopsies from patients with triple-negative breast cancer (TNBC) treated with neoadjuvant chemotherapy (NAC). After excluding slides with insufficient tissue area, staining issues, or plating artifacts, the Emory Hospital (Decatur Hospital, Georgia, USA) development cohort included 85 patients (51 with pathological complete response [pCR] and 34 with residual disease [RD]) and the independent University of Galway (Ireland) validation cohort included 79 patients (41 with pCR and 38 with RD).\n\nIn the first step, four classifiers were trained on 55 tile texture features to assign 468,043 image tiles to 16 histological classes using stratified eightfold cross-validation; radial basis function support vector machine (RBF SVM) performed best, achieving 86.72% testing accuracy in Emory and 83.59% validation accuracy in Galway. In the second step, spatial tumour microenvironment (TME) graph features were computed for paired histology classes and ranked with ReliefF. The strongest predictive pairs were tumour cells with tumour-infiltrating lymphocytes (tTILs) for pCR and microvessel density with polyploid giant cancer cells (PGCCs) for RD.\n\nAt the patient level, RBF SVM outperformed 1NN, linear SVM, and EnsembleTree RUSBoost in both cohorts. In the Emory development cohort (leave-one-out cross-validation), RBF SVM achieved accuracy 0.835 (95% CI 0.808 to 0.862; 42 of 51 pCR and 29 of 34 RD correctly classified), AUC 0.827 (95% CI 0.786 to 0.868), sensitivity 0.824 (95% CI 0.768 to 0.879), specificity 0.853 (95% CI 0.818 to 0.887), and precision 0.894 (95% CI 0.849 to 0.938). In the Galway external validation cohort, RBF SVM achieved accuracy 0.810 (95% CI 0.783 to 0.837; 33 of 41 pCR and 31 of 38 RD correctly classified), AUC 0.832 (95% CI 0.792 to 0.873), sensitivity 0.805 (95% CI 0.749 to 0.860), specificity 0.816 (95% CI 0.779 to 0.853), and precision 0.825 (95% CI 0.787 to 0.863).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Breast Cancer Research",
+          "url": "https://doi.org/10.1186/s13058-023-01752-y"
+        },
+        {
+          "label": "PubMed 38238771",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38238771/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [
+        "digital-pathology-ai",
+        "histopathology-ihc"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Breast Cancer Research",
+      "year": 2024,
+      "doi": "10.1186/s13058-023-01752-y",
+      "pmid": "38238771",
+      "authors": "Fisher TB, Saini G, Rekha TS, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10797728",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In the Emory Hospital development cohort (n = 85: 51 pCR, 34 RD), RBF SVM achieved leave-one-out cross-validation accuracy 0.835 (95% CI 0.808 to 0.862), AUC 0.827 (95% CI 0.786 to 0.868), sensitivity 0.824 (42 of 51 pCR), specificity 0.853 (29 of 34 RD), and precision 0.894.",
+        "In the University of Galway independent validation cohort (n = 79: 41 pCR, 38 RD), RBF SVM achieved accuracy 0.810 (95% CI 0.783 to 0.837), AUC 0.832 (95% CI 0.792 to 0.873), sensitivity 0.805 (33 of 41 pCR), specificity 0.816 (31 of 38 RD), and precision 0.825.",
+        "Comparator classifiers (1NN, linear SVM, and EnsembleTree RUSBoost) showed lower external validation accuracy (0.608 to 0.684) and AUC (0.617 to 0.691) in the Galway cohort.",
+        "Among 120 paired histological classes, ReliefF ranked tumour cells with tumour-infiltrating lymphocytes (tTILs) as most strongly associated with pCR, and microvessel density with polyploid giant cancer cells (PGCCs) as most strongly associated with residual disease."
+      ],
+      "whatItMeans": "This two-institution retrospective study suggests that spatial tumour microenvironment patterns on routine pre-treatment H&E biopsies carry predictive signal for neoadjuvant chemotherapy response in triple-negative breast cancer, but small cohorts, slide-quality exclusions, and unspecified chemotherapy regimens mean prospective validation is needed before clinical use.",
+      "caveats": [
+        "Retrospective two-institution study with modest sample sizes after slide-quality exclusions (85 development patients and 79 external validation patients); the number of screened slides excluded for tissue area, staining issues, or plating artifacts is not reported.",
+        "Exact neoadjuvant chemotherapy regimens, clinical stages, and whether patients received platinum or immunotherapy are not reported; observed pCR rates (51 of 85 [60.0%] in Emory and 41 of 79 [51.9%] in Galway) are higher than the 30% to 40% historical TNBC pCR rate cited in the paper.",
+        "Minor reporting inconsistencies in the published tables: Table 1 histologic grade counts for the Emory cohort sum to 87 (3 grade 1, 18 grade 2, 66 grade 3) despite n = 85, and the Table 3 footnote refers to leave-one-out cross-validation even though the Results describe Galway as an independent validation cohort evaluated with the previously trained classifiers.",
+        "The pipeline requires manual expert annotations for training the tile classifier and is not validated against prospective clinical decision-making or survival outcomes.",
+        "The 95% intervals printed for accuracy, sensitivity, specificity and precision are narrower than the counts allow (for example Emory sensitivity 42/51 is printed 0.768 to 0.879, where a Wilson interval is about 0.70 to 0.90) and their method is not stated beyond 'average and 95% confidence interval by a leave-one-out cross-validation strategy'. They do not reflect sampling over 85 and 79 patients."
+      ],
+      "participants": 164
+    },
+    {
+      "id": "paper-shamai-he-pdl1-breast-2022",
+      "kind": "paper",
+      "name": "Deep learning-based image analysis predicts PD-L1 status from H&E-stained histopathology images in breast cancer",
+      "aka": [],
+      "tldr": "In a retrospective diagnostic study of breast cancer tissue microarrays from 3376 evaluable patients in the BCCA cohort (2516 training, 860 held-out test) and 275 evaluable patients from the external MA31 HER2-positive metastatic breast cancer trial, a convolutional neural network predicted Ventana SP142 PD-L1 status from H&E-stained images alone with an AUC of 0.915 on the BCCA test set, 0.854 on uncalibrated MA31, and 0.886 after transfer-learning calibration (0.919 after excluding 10 pathologist-discordant cases), with a negative predictive value of 0.983 on the BCCA test set; the figures up to 1.000 come from subsets after pathologist-discordant cases were removed.",
+      "summary": "Shamai and colleagues developed and validated a convolutional neural network to predict PD-L1 (Ventana SP142, positive defined as at least 1% tumor-infiltrating immune cells) and PD-1 (Ventana NAT105, positive defined as combined positive score at least 1%) immunohistochemistry status directly from routine hematoxylin and eosin (H&E) stained breast cancer tissue microarray (TMA) images. Two cohorts totaling 5596 patients were assembled: 4944 women with newly diagnosed invasive breast cancer in the British Columbia Cancer Agency (BCCA) cohort (specimens processed between 1986 and 1992) and 652 patients with ERBB2-positive metastatic breast cancer from the Canadian Cancer Trials Group MA31 trial (2008 to 2011). After excluding samples without usable TMAs, tissue, tumor, staining, or focus, 3376 BCCA patients (557 PD-L1 positive, 16.5%), 3495 BCCA patients for PD-1 (107 positive, 3.1%), and 275 MA31 patients (23 PD-L1 positive, 8.4%) were analysed.\n\nFor PD-L1 prediction, five-fold cross-validation on 2516 BCCA training patients yielded an AUC of 0.911 (95% CI 0.891 to 0.925), and evaluation on the 860-patient held-out BCCA test set yielded an AUC of 0.915 (95% CI 0.883 to 0.937; NPV 0.983, sensitivity 0.943, specificity 0.646, accuracy 0.900). On the external MA31 cohort, the uncalibrated model achieved an AUC of 0.854 (95% CI 0.771 to 0.908; NPV 0.993, sensitivity 0.957, specificity 0.563), which increased to 0.886 (95% CI 0.805 to 0.934; NPV 0.989, sensitivity 0.913, specificity 0.747; n = 268) after fine-tuning the last network layer on excluded MA31 cases. Combining the AI score with 19 molecular biomarkers in multivariate logistic regression on BCCA-test modestly increased AUC to 0.928 (95% CI 0.897 to 0.946; one-sided P = 0.006).\n\nIndependent re-annotation of all 275 MA31 cases by a second blinded expert pathologist showed Cohen's kappa of 0.772 (82.6% agreement on first-pathologist positives, 19 of 23; 97.6% on negatives, 246 of 252). Removing the 10 pathologist-discordant MA31 cases increased calibrated MA31 AUC to 0.919 (95% CI 0.864 to 0.952; n = 258) with NPV and sensitivity both 1.000. For PD-1 on BCCA, AUC was 0.848 in cross-validation (n = 2618) and 0.825 on the held-out test set (n = 877), rising to 0.875 (n = 875) after removing 2 discordant low-prediction-score cases.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Nature Communications",
+          "url": "https://doi.org/10.1038/s41467-022-34275-9"
+        },
+        {
+          "label": "PubMed 36347854",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36347854/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-her2-positive",
+        "breast-hr-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2022,
+      "doi": "10.1038/s41467-022-34275-9",
+      "pmid": "36347854",
+      "authors": "Shamai G, Livne A, Polónia A, Sabo E, Cretu A, Bar-Sela G, Kimmel R",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC9643479",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "PD-L1 prediction from H&E-stained TMAs achieved AUC 0.911 (95% CI 0.891 to 0.925) in BCCA 5-fold cross-validation (n = 2516) and AUC 0.915 (95% CI 0.883 to 0.937; NPV 0.983, sensitivity 0.943, specificity 0.646) in the held-out BCCA test set (n = 860).",
+        "On the independent external MA31 ERBB2-positive metastatic breast cancer cohort, uncalibrated PD-L1 prediction achieved AUC 0.854 (95% CI 0.771 to 0.908; n = 275; NPV 0.993, sensitivity 0.957) and transfer-learning calibration achieved AUC 0.886 (95% CI 0.805 to 0.934; n = 268; NPV 0.989, sensitivity 0.913, specificity 0.747).",
+        "Two expert pathologists annotating MA31 PD-L1 independently had Cohen's kappa 0.772 (19 of 23 positives and 246 of 252 negatives concordant); after excluding discordant cases, calibrated MA31 AUC was 0.919 (n = 258; NPV 1.000, sensitivity 1.000) and BCCA-test AUC was 0.928 (n = 856).",
+        "On BCCA, PD-1 prediction from H&E achieved AUC 0.848 (95% CI 0.807 to 0.883; n = 2618) in cross-validation and AUC 0.825 (95% CI 0.697 to 0.890; n = 877) in the held-out test set."
+      ],
+      "whatItMeans": "Routine H&E histopathology images contain morphological features strongly associated with PD-L1 and PD-1 status in breast cancer, suggesting deep-learning screening could flag likely PD-L1-negative tumors or discordant immunohistochemistry reads, though prospective validation on clinical whole-slide images is required before clinical adoption.",
+      "caveats": [
+        "All training and validation used 0.6-mm tissue microarray cores rather than clinical whole-slide images, and BCCA specimens were archived from 1986 to 1992.",
+        "High exclusion rates occurred during quality filtering: 31.7% of BCCA patients (1568 of 4944) and 57.8% of MA31 patients (377 of 652) were excluded from PD-L1 analysis due to missing TMAs, absent tissue or tumor, deficient staining, or out-of-focus images.",
+        "On BCCA-test-con (n = 856), only 4 cases in the low-prediction-score positive group were re-reviewed and removed, which the authors note may bias the resulting AUC (0.928) upward.",
+        "Published Table 2 contains two typographical discrepancies: for PD-1 BCCA-test, Table 2 lists sensitivity as 0.913 whereas the Results prose states 0.931 (27 of 29); for PD-1 BCCA-CV (n = 2618), Table 2 prints 1074 (41.0%) in both the Low-PS and High-PS columns.",
+        "The 'concordant' subsets (-con) report sensitivity and NPV of 0.971 to 1.000 after discordant cases were removed. In BCCA the second pathologist re-read only the cases the first called positive and the system scored low, so those subsets are biased upward by construction (the paper says the new AUC 'may be biased because cases removed were only from the low-PS positive group'); in MA31 the two system misses were among the four removed."
+      ],
+      "participants": 5596
+    }
+  ]
+}

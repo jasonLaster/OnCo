@@ -1,0 +1,97 @@
+{
+  "format": "onco-correction-guards-v1",
+  "label": "s6-l6-p2",
+  "bundle": "s6-l6-p2.bundle.json",
+  "removals": [],
+  "guards": [
+    {
+      "kind": "paper-result",
+      "key": "p36074219-px65-overall",
+      "pmid": "36074219",
+      "oldSha256": "9e2216a467cb430e946257c031cd3217245766810423258b5a2f521a171c5647",
+      "newSha256": "a3db83e5fa018290a89539b37ff2cea3fc3f43b85f719ba29d8a318ba36132b9"
+    },
+    {
+      "kind": "paper-result",
+      "key": "p32790691-ctc-patient-positivity",
+      "pmid": "32790691",
+      "oldSha256": "fe5d80d5619de6fae60729661854fbd999e1540a065be7266f257c9224e2f197",
+      "newSha256": "9153180595567c5b027a51b0bad0198d2b3c0351247bb9514980d114a3932af6"
+    },
+    {
+      "kind": "paper-result",
+      "key": "27426056-ki",
+      "pmid": "27426056",
+      "oldSha256": "c9921a08837f7aa092b239681eefa74cf7137a24affe468ef623c8f00fde9045",
+      "newSha256": "eda69c1bbfbe743daae990cfa921daa2047645129139a7a027d256733f23df8f"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-sajdik-parsortix-ctc-breast-bcrt-2022",
+      "oldSha256": "568829a1fce3a986c2d1f505299807e53e98a268b023562ddb0167f4d5301124",
+      "newSha256": "ca6c169545e3d601c0b171f199d83413a03511e2c8cf508659324802386d3e0b"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-fisher-ml-wsi-nac-response-tnbc-bcr-2024",
+      "oldSha256": "7fb236e3d6c7870aaa256ef2e6e41fefd619f22e1a1a4e01eb97dfec4859245a",
+      "newSha256": "e65a1b3da43541e7f075e2dd3780c721d43c033585cdb9a50a3fb562b4304c4d"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-shamai-he-pdl1-breast-2022",
+      "oldSha256": "df518b05a1e5e24ff428011e10e1055e16ce7d41aa7760b609dc1f234e630b5f",
+      "newSha256": "4a9e03f8d2447c2e3a1345e9a70e28221e55f5ad304b711d03552d1c06a0e2aa"
+    }
+  ],
+  "changes": [
+    {
+      "id": "p36074219-px65-overall",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Methods, Calculation of cut-off threshold values (PMC9550727): 'a cut-off value was calculated by adding the x-fold standard deviation (SD) to the mean of the positive HD samples, so that the overall false positive rate in the HD group became lower than 10%'; for markers undetected in donors, 'any mean Ct-value in patient samples < 35.0 was assigned as positive'",
+      "before": "{\"analysis\":\"primary\",\"group\":\"Healthy donors\",\"population\":\"Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital\"}",
+      "after": "{\"analysis\":\"removed\",\"group\":\"Healthy donors (the cut-off calibration cohort)\",\"population\":\"Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital. The healthy-donor rate is set by construction: each marker's cut-off was calibrated on the same 26 donors so that the overall false positive rate in that group was below 10%, so it is not an independent specificity estimate\"}"
+    },
+    {
+      "id": "paper-sajdik-parsortix-ctc-breast-bcrt-2022",
+      "kind": "entity",
+      "severity": "P2",
+      "source": "Methods, Calculation of cut-off threshold values (PMC9550727)",
+      "before": "{\"tldr\":\"In 60 treatment-naive breast cancer patients (41 early, 19 metastatic) and 26 healthy female donors, single-step Parsortix GEN3D6.5 microfluidic enrichment with multi-marker qPCR detected at least one circulating tumour cell-related transcript above threshold in 38.3% (23 of 60) of breast cancer samples versus 3.8% (1 of 26) of healthy donors, with higher EpCAM (31.6% vs 7.3%, P = 0.023) and CK19 (21.1% vs 2.4%, P = 0.031) positivity in metastatic than early disease.\",\"whatItMeans\":\"Single-step Parsortix GEN3D6.5 enrichment supports multi-marker qPCR detection of breast cancer CTC transcripts with high specificity against healthy donors, whereas adding upfront density gradient depletion reduces leukocyte background at the expense of tumour cell loss and shifts cut-off thresholds for leukocyte-expressed genes; no clinical survival or treatment-response outcomes were evaluated.\",\"caveats\":3,\"findings\":4,\"summary\":\"Sajdik and colleagues compared three Parsortix microfluidic enrichment workflows for circulating tumour cell (CTC)-related gene expression analysis by qPCR in blood samples from 60 treatment-naive breast cancer patients (41 early stage I to II and 19 metastatic stage IV) and 26 female healthy donors at Vienna General Hospital, Austria: single-step separation with the GEN3D6.5 cassette (PX6.5), two-step density gradient pre-enrichment followed by GEN3D6.5 (DG6.5), and two-step density gradient pre-enrichment followed by GEN3D10 (DG10).\\n\\nUsing single-step PX6.5, at least one transcript above the healthy-donor-derived cut-off threshold was detected in 23 of 60 (38.3%) breast cancer samples—14 of 41 (34.1%) early and 9 of 19 (47.4%) metastatic (Fisher exact P = 0.397)—compared with 1 of 26 (3.8%) healthy donor samples. Epithelial markers EpCAM (6 of 19 [31.6%] vs 3 of 41 [7.3%], P = 0.023) and TaqMan CK19 (4 of 19 [21.1%] vs 1 of 41 [2.4%], P = 0.031) were more prevalent in metastatic than early breast cancer, whereas CK19 measured by LightCycler FRET probes without pre-amplification was detected in 5 of 60 (8.3%) breast cancer samples (2 of 41 early, 3 of 19 metastatic in Table 1; P = 0.314). TaqMan and LightCycler CK19 assays showed substantial agreement (Cohen's kappa 0.74, 95% CI 0.34 to 1.16), as did CK19 and SCGB2A2 positivity (Cohen's kappa 0.86, 95% CI 0.46 to 1.27).\\n\\nIn 24 paired breast cancer samples (8 early, 16 metastatic) comparing PX6.5 with two-step DG6.5, 10 of 12 PX6.5-positive samples remained positive after DG6.5 (positive percent agreement 83.3%, negative percent agreement 33.3%, prevalence-adjusted bias-adjusted kappa 0.17, McNemar P = 0.114), while EMP2 (P = 0.008) and SCL6A8 (P = 0.027) were detected more often after DG6.5 because lower leukocyte background lowered detection thresholds. In 24 paired early breast cancer samples comparing PX6.5 with DG10, concordance was low (4 of 24 positive in both workflows, prevalence-adjusted bias-adjusted kappa 0.33, McNemar P = 0.077).\"}",
+      "after": "{\"tldr\":\"In 60 treatment-naive breast cancer patients (41 early, 19 metastatic) and 26 healthy female donors, single-step Parsortix GEN3D6.5 microfluidic enrichment with multi-marker qPCR detected at least one circulating tumour cell-related transcript above threshold in 38.3% (23 of 60) of breast cancer samples versus 3.8% (1 of 26) of the healthy donors used to set the cut-offs, with higher EpCAM (31.6% vs 7.3%, P = 0.023) and CK19 (21.1% vs 2.4%, P = 0.031) positivity in metastatic than early disease.\",\"whatItMeans\":\"Single-step Parsortix GEN3D6.5 enrichment supports multi-marker qPCR detection of breast cancer CTC transcripts (the healthy-donor positivity is not an independent specificity estimate, because the cut-offs were calibrated on the same 26 donors), whereas adding upfront density gradient depletion reduces leukocyte background at the expense of tumour cell loss and shifts cut-off thresholds for leukocyte-expressed genes; no clinical survival or treatment-response outcomes were evaluated.\",\"caveats\":4,\"findings\":4}"
+    },
+    {
+      "id": "p32790691-ctc-patient-positivity",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Audit L6: no primary endpoint is named in the paper",
+      "before": "primary",
+      "after": "analysis removed"
+    },
+    {
+      "id": "27426056-ki",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Table 3 (PMC4948023): row 'Change in Ki-67 | Linear | 0.986 | 0.978-0.994 | 0.001' is a per-unit effect of a continuous variable, not a two-group contrast",
+      "before": "{\"group\":\"Greater absolute Ki-67 reduction (linear)\",\"referenceGroup\":\"Lower absolute Ki-67 reduction\"}",
+      "after": "{\"perUnit\":\"absolute Ki-67 change as a continuous variable (unit not stated in Table 3)\"}"
+    },
+    {
+      "id": "paper-fisher-ml-wsi-nac-response-tnbc-bcr-2024",
+      "kind": "entity",
+      "severity": "P2",
+      "source": "Tables 2 and 3 (PMC10797728); Wilson interval computed from the printed confusion counts",
+      "before": "{\"caveats\":4}",
+      "after": "{\"caveats\":5}"
+    },
+    {
+      "id": "paper-shamai-he-pdl1-breast-2022",
+      "kind": "entity",
+      "severity": "P2",
+      "source": "Results (PMC9643479): second-pathologist re-reading and removal of discordant cases",
+      "before": "{\"tldr\":\"In a retrospective diagnostic study of breast cancer tissue microarrays from 3376 evaluable patients in the BCCA cohort (2516 training, 860 held-out test) and 275 evaluable patients from the external MA31 HER2-positive metastatic breast cancer trial, a convolutional neural network predicted Ventana SP142 PD-L1 status from H&E-stained images alone with an AUC of 0.915 on the BCCA test set, 0.854 on uncalibrated MA31, and 0.886 after transfer-learning calibration (0.919 after excluding 10 pathologist-discordant cases), achieving negative predictive values of 0.983 to 1.000.\",\"caveats\":4}",
+      "after": "{\"tldr\":\"In a retrospective diagnostic study of breast cancer tissue microarrays from 3376 evaluable patients in the BCCA cohort (2516 training, 860 held-out test) and 275 evaluable patients from the external MA31 HER2-positive metastatic breast cancer trial, a convolutional neural network predicted Ventana SP142 PD-L1 status from H&E-stained images alone with an AUC of 0.915 on the BCCA test set, 0.854 on uncalibrated MA31, and 0.886 after transfer-learning calibration (0.919 after excluding 10 pathologist-discordant cases), with a negative predictive value of 0.983 on the BCCA test set; the figures up to 1.000 come from subsets after pathologist-discordant cases were removed.\",\"caveats\":5}"
+    }
+  ]
+}

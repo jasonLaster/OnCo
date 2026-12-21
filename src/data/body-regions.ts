@@ -35,8 +35,11 @@ const _data = _raw as unknown as {
   FIGURE: { outlineLeft: string; head: string; ears: string[]; hairline: string; collarbones: string[]; ribs: string[]; heart: string; hips: string[]; knees: string[]; hands: string[]; mirror: (d: string) => string; };
 };
 
+const mirror = (d: string) => d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (_, x, y) => `${(400 - parseFloat(x)).toFixed(1).replace(/\.0$/, "")} ${y}`);
+
 export const BODY_REGIONS: BodyRegion[] = _data.BODY_REGIONS;
 /** Figure line art (not clickable): the outline, face hints, ribs, heart, hips, and hands. */
-export const FIGURE: { outlineLeft: string; head: string; ears: string[]; hairline: string; collarbones: string[]; ribs: string[]; heart: string; hips: string[]; knees: string[]; hands: string[]; mirror: (d: string) => string; } = _data.FIGURE;
-
-const mirror = (d: string) => d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (_, x, y) => `${(400 - parseFloat(x)).toFixed(1).replace(/\.0$/, "")} ${y}`);
+export const FIGURE: { outlineLeft: string; head: string; ears: string[]; hairline: string; collarbones: string[]; ribs: string[]; heart: string; hips: string[]; knees: string[]; hands: string[]; mirror: (d: string) => string; } = {
+  ..._data.FIGURE,
+  mirror,
+};

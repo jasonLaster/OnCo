@@ -1,0 +1,715 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "739",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-ciccioli-parsortix-ang008-ctc-mbc-jeccr-2024",
+      "kind": "paper",
+      "name": "Identification of circulating tumor cells captured by the FDA-cleared Parsortix PC1 system from the peripheral blood of metastatic breast cancer patients using immunofluorescence and cytopathological evaluations",
+      "aka": [
+        "ANG-008"
+      ],
+      "tldr": "In the prospective ANG-008 study supporting FDA De Novo clearance (DEN200062) of the Parsortix PC1 system, immunofluorescence identified 1 or more epithelial circulating tumour cells in 34 of 75 (45.3%) evaluable metastatic breast cancer patients versus 5 of 72 (6.9%) female healthy volunteers, and Wright-Giemsa cytology identified 1 or more malignant cells in 30 of 70 (42.9%) patients versus 3 of 69 (4.3%) volunteers, with 70.6% of CTC-positive patients having only EpCAM-negative cells.",
+      "summary": "Ciccioli and colleagues reported the primary results of ANG-008, a prospective observational clinical study conducted at the University of Rochester Medical Center (July to November 2019) and sponsored by ANGLE Europe Ltd that supported FDA De Novo clearance (DEN200062, granted 24 May 2022) of the Parsortix PC1 microfluidic system for epitope-independent capture and harvest of circulating tumour cells (CTCs) in metastatic breast cancer (MBC). A total of 85 female MBC patients and 76 self-declared female healthy volunteers (HVs) aged 22 years or older were enrolled; 9 MBC patients were ineligible, leaving 76 eligible MBC patients and 76 eligible HVs. All laboratory testing was performed by operators blinded to clinical status.\n\nAmong 75 MBC patients and 72 HVs with evaluable immunofluorescence (IF) slides (DAPI+, CK8/18/19+ and/or EpCAM+, CD45/CD16/CD11b/CD61-), 34 of 75 (45.3%, Wilson 95% CI 34.5% to 56.6%) MBC patients had 1 or more epithelial CTCs and 18 of 75 (24.0%, 95% CI 15.8% to 34.8%) had 5 or more CTCs, compared with 5 of 72 (6.9%, 95% CI 3.5% to 15.2%) and 2 of 72 (2.8%) HVs. Among the 34 CTC-positive MBC patients, 70.6% had only CK+, EpCAM-negative CTCs, 29.4% had at least 1 CK+, EpCAM+ cell, none had EpCAM+, CK-negative cells, and 19 of 34 (56%) had CTC clusters (11 of 19 [58%] with heterogeneous CTC-leukocyte clusters). On re-stained Wright-Giemsa (WG) slides evaluated by a blinded pathologist, 30 of 70 (42.9%, 95% CI 31.9% to 54.5%) MBC patients had 1 or more malignant cells and 15 of 70 (21.4%, 95% CI 13.4% to 32.3%) had 5 or more, compared with 3 of 69 (4.3%, 95% CI 1.5% to 11.9%) and 2 of 69 (2.9%, 95% CI 0.9% to 9.9%) HVs.\n\nIn exploratory subgroup comparisons within MBC patients, port-collected blood had higher CTC detection than venipuncture on both IF (1 or more CTCs: 60.5% vs 25.0%, Fisher exact p = 0.003; 5 or more CTCs: 34.9% vs 9.4%, p = 0.014) and WG (1 or more CTCs: 66.7% vs 12.9%, p < 0.001; 5 or more CTCs: 38.5% vs 0.0%, p < 0.001). IF positivity at 1 or more CTCs was higher in MBC patients taking pain medications (56.3% vs 25.9%, p = 0.016) but not at 5 or more CTCs (p = 0.089), whereas WG positivity was higher in patients receiving cytotoxic therapy (1 or more CTCs: 63.3% vs 27.5%, p = 0.004; 5 or more CTCs: 40.0% vs 7.5%, p = 0.002).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Journal of Experimental & Clinical Cancer Research",
+          "url": "https://doi.org/10.1186/s13046-024-03149-x"
+        },
+        {
+          "label": "PubMed 39169412",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39169412/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive",
+        "breast-her2-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [
+        "parsortix-ctc-harvest",
+        "ctc-capture",
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [
+        "angle-plc"
+      ],
+      "institutions": [
+        "wilmot"
+      ],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [
+        "journal-of-experimental-and-clinical-cancer-research"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Journal of Experimental & Clinical Cancer Research",
+      "year": 2024,
+      "doi": "10.1186/s13046-024-03149-x",
+      "pmid": "39169412",
+      "authors": "Ciccioli M, Kim K, Khazan N, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11337573",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "sampleFlow": [
+        {
+          "stage": "Enrolled metastatic breast cancer patients",
+          "n": 85,
+          "excluded": [
+            {
+              "reason": "Ineligible or not usable for study",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "stage": "Eligible metastatic breast cancer patients",
+          "n": 76,
+          "excluded": [
+            {
+              "reason": "Non-evaluable immunofluorescence sample",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "stage": "Metastatic breast cancer patients evaluable by immunofluorescence",
+          "n": 75
+        },
+        {
+          "stage": "Metastatic breast cancer patients evaluable by Wright-Giemsa cytology",
+          "n": 70
+        },
+        {
+          "stage": "Enrolled and eligible female healthy volunteers",
+          "n": 76,
+          "excluded": [
+            {
+              "reason": "Non-evaluable immunofluorescence sample",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "stage": "Female healthy volunteers evaluable by immunofluorescence",
+          "n": 72
+        },
+        {
+          "stage": "Female healthy volunteers evaluable by Wright-Giemsa cytology",
+          "n": 69
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "ANG-008 metastatic breast cancer cohort",
+          "role": "study-cohort",
+          "n": 76,
+          "description": "Eligible female patients aged 22 years or older with documented metastatic breast cancer enrolled at University of Rochester Medical Center (July to November 2019); 75 evaluable by immunofluorescence and 70 by Wright-Giemsa cytology."
+        },
+        {
+          "name": "ANG-008 female healthy volunteer cohort",
+          "role": "comparison",
+          "n": 76,
+          "description": "Self-declared female healthy volunteers aged 22 years or older with no known history of malignancy excluding non-melanoma skin cancer; 72 evaluable by immunofluorescence and 69 by Wright-Giemsa cytology."
+        }
+      ],
+      "biomarkerDefinitions": [
+        {
+          "name": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+          "method": "Parsortix PC1 microfluidic capture followed by immunofluorescence staining (DAPI+, CK8/18/19+ and/or EpCAM+, CD45/CD16/CD11b/CD61-)"
+        },
+        {
+          "name": "Wright-Giemsa malignant cells (Parsortix PC1)",
+          "method": "Parsortix PC1 microfluidic capture followed by Wright-Giemsa re-staining of immunofluorescence slides and blinded pathologist cytopathological evaluation"
+        }
+      ],
+      "findings": [
+        "Immunofluorescence detected 1 or more epithelial CTCs in 34 of 75 (45.3%, Wilson 95% CI 34.5% to 56.6%) evaluable MBC patients versus 5 of 72 (6.9%, 95% CI 3.5% to 15.2%) female healthy volunteers, and 5 or more CTCs in 18 of 75 (24.0%, 95% CI 15.8% to 34.8%) MBC patients versus 2 of 72 (2.8%) healthy volunteers.",
+        "Among the 34 IF CTC-positive MBC patients, 70.6% had only CK+, EpCAM-negative CTCs, none had EpCAM+, CK-negative CTCs, and 19 of 34 (56%) had CTC clusters.",
+        "Wright-Giemsa cytopathology detected 1 or more malignant cells in 30 of 70 (42.9%, Wilson 95% CI 31.9% to 54.5%) evaluable MBC patients versus 3 of 69 (4.3%, 95% CI 1.5% to 11.9%) healthy volunteers, and 5 or more malignant cells in 15 of 70 (21.4%, 95% CI 13.4% to 32.3%) versus 2 of 69 (2.9%, 95% CI 0.9% to 9.9%).",
+        "Within MBC patients, port-collected blood showed higher CTC positivity than venipuncture on both IF (60.5% vs 25.0%, p = 0.003 for 1 or more CTCs) and WG (66.7% vs 12.9%, p < 0.001 for 1 or more CTCs)."
+      ],
+      "whatItMeans": "ANG-008 established the analytical and clinical capture performance that led to FDA De Novo clearance of the Parsortix PC1 system in metastatic breast cancer, showing that epitope-independent microfluidic enrichment recovers EpCAM-negative CTCs and CTC clusters that EpCAM-based assays miss. Because the study did not report survival or treatment-response outcomes, clinical utility depends on downstream user-validated assays and prospective outcome studies.",
+      "caveats": [
+        "Single-centre observational diagnostic study sponsored by ANGLE Europe Ltd (device manufacturer); results were not used for patient care and no clinical survival or treatment-response outcomes were reported.",
+        "Healthy volunteers were significantly younger than MBC patients with fewer comorbidities and self-reported clinical history without medical record verification; one CTC-positive healthy volunteer with 28 CTCs was pregnant at blood collection.",
+        "Wright-Giemsa evaluation was performed on re-stained immunofluorescence slides, and the pathologist noted significant cellular damage on the majority of slides.",
+        "Exact Fisher exact p-values comparing MBC patients versus healthy volunteers across CTC cutoffs are printed inside Figure 4C and Figure 6B images rather than in the article text or XML tables, and exploratory clinical subgroup comparisons in Tables 2 and 3 were not adjusted for multiplicity."
+      ],
+      "participants": 152
+    }
+  ],
+  "paperResults": {
+    "39169412": [
+      {
+        "kind": "observed-proportion",
+        "id": "p39169412-if-ctc-ge1",
+        "cohort": "p739-ang008-if",
+        "endpoint": "Epithelial CTC positivity (>= 1 CTC) by immunofluorescence after Parsortix PC1 capture",
+        "endpointType": "biomarker",
+        "population": "Evaluable female metastatic breast cancer patients (n = 75) and female healthy volunteers (n = 72) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "statedSignificance": "significant",
+        "assessment": "Immunofluorescence staining (DAPI+, CK+ and/or EpCAM+, CD-) of Parsortix PC1 harvested blood slides by blinded operators",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "Out of the 75 MBC patients with evaluable IF results, 41 (54.7%, Wilson 95% CI = 43.5% – 65.6%) had no cells classified as being epithelial CTCs, whereas 34 (45.3%, Wilson 95% CI = 34.5% – 56.6%) had one or more cells observed on their IF slides that were DAPI + , EpCAM + and/or CK + , and CD-, while 18 (24.0%, Wilson 95% CI = 15.8% – 34.8%) had five or more cells observed on their IF slides that were DAPI + , EpCAM + and/or CK + , and CD-."
+        },
+        "context": {
+          "location": "Results",
+          "text": "In the 72 HV subjects with evaluable IF results, 67 (93.1%, Wilson 95% CI = 84.9% – 97.1%) had no cells classified as being CTCs whereas 5 (6.9%, Wilson 95% CI = 3.5% – 15.2%) had one or more cells observed on their IF slides that were DAPI + , EpCAM + and/or CK + , and CD-."
+        },
+        "groups": [
+          {
+            "group": "Metastatic breast cancer patients",
+            "numerator": 34,
+            "denominator": 75,
+            "percent": 45.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 34.5,
+              "upper": 56.6
+            }
+          },
+          {
+            "group": "Female healthy volunteers",
+            "numerator": 5,
+            "denominator": 72,
+            "percent": 6.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 3.5,
+              "upper": 15.2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p39169412-if-ctc-ge5",
+        "cohort": "p739-ang008-if",
+        "endpoint": "Epithelial CTC positivity (>= 5 CTCs) by immunofluorescence after Parsortix PC1 capture",
+        "endpointType": "biomarker",
+        "population": "Evaluable female metastatic breast cancer patients (n = 75) and female healthy volunteers (n = 72) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "statedSignificance": "significant",
+        "assessment": "Immunofluorescence staining (DAPI+, CK+ and/or EpCAM+, CD-) of Parsortix PC1 harvested blood slides by blinded operators",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "All Patients | 72 | 5 (6.9%) | 2 (2.8%) | 75 | 34 (45.3%) | 18 (24.0%)"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "N | >  = 1 CTC | >  = 5 CTC | N | >  = 1 CTC | >  = 5 CTC"
+        },
+        "context": {
+          "location": "Results",
+          "text": "while 18 (24.0%, Wilson 95% CI = 15.8% – 34.8%) had five or more cells observed on their IF slides that were DAPI + , EpCAM + and/or CK + , and CD-."
+        },
+        "groups": [
+          {
+            "group": "Metastatic breast cancer patients",
+            "numerator": 18,
+            "denominator": 75,
+            "percent": 24,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 15.8,
+              "upper": 34.8
+            }
+          },
+          {
+            "group": "Female healthy volunteers",
+            "numerator": 2,
+            "denominator": 72,
+            "percent": 2.8
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-if-epcam-negative",
+        "cohort": "p739-ang008-if-ctc-pos",
+        "endpoint": "Proportion of IF CTC-positive MBC patients with only CK+, EpCAM-negative CTCs",
+        "endpointType": "biomarker",
+        "population": "IF CTC-positive metastatic breast cancer patients (n = 34) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "assessment": "Immunofluorescence staining of Parsortix PC1 harvested blood slides",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "In the 34 MBC patients with one or more epithelial CTCs observed, 70.6% had only CK + , EpCAM- cells while the remaining 29.4% had ≥ 1 CK + , EpCAM + cell."
+        },
+        "groups": [
+          {
+            "group": "IF CTC-positive metastatic breast cancer patients",
+            "percent": 70.6,
+            "denominator": 34
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p39169412-if-ctc-clusters",
+        "cohort": "p739-ang008-if-ctc-pos",
+        "endpoint": "Presence of CTC clusters (>= 2 co-aggregating CTCs) among IF CTC-positive MBC patients",
+        "endpointType": "biomarker",
+        "population": "IF CTC-positive metastatic breast cancer patients (n = 34) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "assessment": "Immunofluorescence staining of Parsortix PC1 harvested blood slides",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "Among the CTC-positive MBC patients, clusters of CTCs, defined as two or more individual CTCs co-aggregating with or without the presence of leukocytes, were identified in 19 MBC patients (56%), with a range of 1-8 clusters per patient and a range of 2-44 CTCs per cluster."
+        },
+        "context": {
+          "location": "Results",
+          "text": "In the 34 MBC patients with one or more epithelial CTCs observed, 70.6% had only CK + , EpCAM- cells while the remaining 29.4% had ≥ 1 CK + , EpCAM + cell."
+        },
+        "groups": [
+          {
+            "group": "IF CTC-positive metastatic breast cancer patients",
+            "numerator": 19,
+            "denominator": 34,
+            "percent": 56
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p39169412-wg-ctc-ge1",
+        "cohort": "p739-ang008-wg",
+        "endpoint": "Malignant cell (CTC) positivity (>= 1 cell) by Wright-Giemsa cytopathology after Parsortix PC1 capture",
+        "endpointType": "biomarker",
+        "population": "Evaluable female metastatic breast cancer patients (n = 70) and female healthy volunteers (n = 69) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "statedSignificance": "significant",
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "In the 70 MBC patients with evaluable results from the review of their WG-stained slide, 40 (57.1%, Wilson 95% CI = 45.4% – 68.0%) had no cells classified as being CTCs whereas 30 (42.9%, Wilson 95% CI = 31.9% – 54.5%) had one or more cells observed that were classified as malignant, including 15 (21.4%, Wilson 95% CI = 13.4% – 32.3%) with five or more cells observed that were classified as malignant."
+        },
+        "context": {
+          "location": "Results",
+          "text": "In the 69 HV subjects with evaluable results from the review of their WG-stained IF cytology slides, 66 (95.7%, Wilson 95% CI = 88.1% – 98.5%) had no cells classified as being malignant whereas 3 (4.3%, Wilson 95% CI = 1.5% – 11.9%) had one or more cells observed that were classified by the pathologist as being malignant and 2 (2.9%, Wilson 95% CI = 0.9% – 9.9%) had five or more cells observed that were classified as malignant."
+        },
+        "groups": [
+          {
+            "group": "Metastatic breast cancer patients",
+            "numerator": 30,
+            "denominator": 70,
+            "percent": 42.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 31.9,
+              "upper": 54.5
+            }
+          },
+          {
+            "group": "Female healthy volunteers",
+            "numerator": 3,
+            "denominator": 69,
+            "percent": 4.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1.5,
+              "upper": 11.9
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p39169412-wg-ctc-ge5",
+        "cohort": "p739-ang008-wg",
+        "endpoint": "Malignant cell (CTC) positivity (>= 5 cells) by Wright-Giemsa cytopathology after Parsortix PC1 capture",
+        "endpointType": "biomarker",
+        "population": "Evaluable female metastatic breast cancer patients (n = 70) and female healthy volunteers (n = 69) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "statedSignificance": "significant",
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "In the 70 MBC patients with evaluable results from the review of their WG-stained slide, 40 (57.1%, Wilson 95% CI = 45.4% – 68.0%) had no cells classified as being CTCs whereas 30 (42.9%, Wilson 95% CI = 31.9% – 54.5%) had one or more cells observed that were classified as malignant, including 15 (21.4%, Wilson 95% CI = 13.4% – 32.3%) with five or more cells observed that were classified as malignant."
+        },
+        "context": {
+          "location": "Results",
+          "text": "In the 69 HV subjects with evaluable results from the review of their WG-stained IF cytology slides, 66 (95.7%, Wilson 95% CI = 88.1% – 98.5%) had no cells classified as being malignant whereas 3 (4.3%, Wilson 95% CI = 1.5% – 11.9%) had one or more cells observed that were classified by the pathologist as being malignant and 2 (2.9%, Wilson 95% CI = 0.9% – 9.9%) had five or more cells observed that were classified as malignant."
+        },
+        "groups": [
+          {
+            "group": "Metastatic breast cancer patients",
+            "numerator": 15,
+            "denominator": 70,
+            "percent": 21.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 13.4,
+              "upper": 32.3
+            }
+          },
+          {
+            "group": "Female healthy volunteers",
+            "numerator": 2,
+            "denominator": 69,
+            "percent": 2.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.9,
+              "upper": 9.9
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-if-port-vs-venous-ge1",
+        "cohort": "p739-ang008-if-mbc",
+        "endpoint": "Epithelial CTC positivity (>= 1 CTC) by immunofluorescence in MBC patients by blood collection method",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 75) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.003,
+          "relation": "equal",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Immunofluorescence staining of Parsortix PC1 harvested blood slides",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "A significantly increased proportion of MBC patients had one or more cells classified as epithelial CTCs in port collected blood samples compared to venous collected blood samples (≥ 1 CTC: 60.5% vs. 25.0%, respectively, p-value = 0.003; ≥ 5 CTC: 34.9% vs. 9.4%, respectively, p-value = 0.014)."
+        },
+        "groups": [
+          {
+            "group": "Port-collected blood",
+            "percent": 60.5
+          },
+          {
+            "group": "Venipuncture-collected blood",
+            "percent": 25
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-if-port-vs-venous-ge5",
+        "cohort": "p739-ang008-if-mbc",
+        "endpoint": "Epithelial CTC positivity (>= 5 CTCs) by immunofluorescence in MBC patients by blood collection method",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 75) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.014,
+          "relation": "equal",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Immunofluorescence staining of Parsortix PC1 harvested blood slides",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "A significantly increased proportion of MBC patients had one or more cells classified as epithelial CTCs in port collected blood samples compared to venous collected blood samples (≥ 1 CTC: 60.5% vs. 25.0%, respectively, p-value = 0.003; ≥ 5 CTC: 34.9% vs. 9.4%, respectively, p-value = 0.014)."
+        },
+        "groups": [
+          {
+            "group": "Port-collected blood",
+            "percent": 34.9
+          },
+          {
+            "group": "Venipuncture-collected blood",
+            "percent": 9.4
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-if-pain-meds-ge1",
+        "cohort": "p739-ang008-if-mbc",
+        "endpoint": "Epithelial CTC positivity (>= 1 CTC) by immunofluorescence in MBC patients by pain medication use",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 75) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Immunofluorescence epithelial CTCs (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.016,
+          "relation": "equal",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Immunofluorescence staining of Parsortix PC1 harvested blood slides",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "A significantly increased proportion of MBC patients taking pain medications had one or more cells classified as epithelial CTCs compared to those not taking pain medications (≥ 1 CTC: 56.3% vs. 25.9%, respectively, p-value = 0.016), however this observation was not statistically significant when using a CTC positivity cut off of ≥ 5 CTCs (p-value = 0.089)."
+        },
+        "groups": [
+          {
+            "group": "Taking pain medications",
+            "percent": 56.3
+          },
+          {
+            "group": "Not taking pain medications",
+            "percent": 25.9
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-wg-port-vs-venous-ge1",
+        "cohort": "p739-ang008-wg-mbc",
+        "endpoint": "Malignant cell (CTC) positivity (>= 1 cell) by Wright-Giemsa cytopathology in MBC patients by blood collection method",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 70) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "Similar to what was observed in the by IF analysis, a significantly higher proportion of MBC patients with one or more cells classified as malignant was observed in the port collected blood samples compared to the venous blood samples (≥ 1 CTC: 66.7% vs. 12.9%, respectively, p-value < 0.001; ≥ 5 CTC: 38.5% vs. 0.0%, respectively, p-value < 0.001)."
+        },
+        "groups": [
+          {
+            "group": "Port-collected blood",
+            "percent": 66.7
+          },
+          {
+            "group": "Venipuncture-collected blood",
+            "percent": 12.9
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-wg-port-vs-venous-ge5",
+        "cohort": "p739-ang008-wg-mbc",
+        "endpoint": "Malignant cell (CTC) positivity (>= 5 cells) by Wright-Giemsa cytopathology in MBC patients by blood collection method",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 70) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "Similar to what was observed in the by IF analysis, a significantly higher proportion of MBC patients with one or more cells classified as malignant was observed in the port collected blood samples compared to the venous blood samples (≥ 1 CTC: 66.7% vs. 12.9%, respectively, p-value < 0.001; ≥ 5 CTC: 38.5% vs. 0.0%, respectively, p-value < 0.001)."
+        },
+        "groups": [
+          {
+            "group": "Port-collected blood",
+            "percent": 38.5
+          },
+          {
+            "group": "Venipuncture-collected blood",
+            "percent": 0
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-wg-cytotoxic-ge1",
+        "cohort": "p739-ang008-wg-mbc",
+        "endpoint": "Malignant cell (CTC) positivity (>= 1 cell) by Wright-Giemsa cytopathology in MBC patients by cytotoxic therapy",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 70) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "It was also found that a significantly greater proportion of MBC patients who reported being on a cytotoxic therapy had one or more cells classified as malignant compared to those not on a cytotoxic therapy (≥ 1 CTC: 63.3% vs. 27.5%, respectively, p-value = 0.004; ≥ 5 CTC: 40.0% vs. 7.5%, respectively, p-value = 0.002)."
+        },
+        "groups": [
+          {
+            "group": "On cytotoxic therapy",
+            "percent": 63.3
+          },
+          {
+            "group": "Not on cytotoxic therapy",
+            "percent": 27.5
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p39169412-wg-cytotoxic-ge5",
+        "cohort": "p739-ang008-wg-mbc",
+        "endpoint": "Malignant cell (CTC) positivity (>= 5 cells) by Wright-Giemsa cytopathology in MBC patients by cytotoxic therapy",
+        "endpointType": "biomarker",
+        "population": "Evaluable metastatic breast cancer patients (n = 70) in ANG-008",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Wright-Giemsa malignant cells (Parsortix PC1)",
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal",
+          "test": "Fisher exact test"
+        },
+        "assessment": "Wright-Giemsa re-staining of Parsortix PC1 immunofluorescence cytology slides evaluated by a blinded pathologist",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11337573/",
+          "text": "It was also found that a significantly greater proportion of MBC patients who reported being on a cytotoxic therapy had one or more cells classified as malignant compared to those not on a cytotoxic therapy (≥ 1 CTC: 63.3% vs. 27.5%, respectively, p-value = 0.004; ≥ 5 CTC: 40.0% vs. 7.5%, respectively, p-value = 0.002)."
+        },
+        "groups": [
+          {
+            "group": "On cytotoxic therapy",
+            "percent": 40
+          },
+          {
+            "group": "Not on cytotoxic therapy",
+            "percent": 7.5
+          }
+        ]
+      }
+    ]
+  },
+  "graphSlices": {},
+  "paperResultReviews": {
+    "39169412": {
+      "pmid": "39169412",
+      "reviewedBy": "Antigravity (pool 739)",
+      "groups": {
+        "Metastatic breast cancer patients": {
+          "decision": "characteristic",
+          "characteristic": "stage",
+          "evidence": "Inclusion criteria for the MBC patients were as follows: Female ≥ 22 years of age; Documented evidence of metastatic breast cancer (i.e. primary tumor histopathology of breast cancer and documented evidence of distant sites of metastasis by imaging, biopsy, and/or other means); Willing and able to provide informed consent and agree to complete all aspects of the study.",
+          "note": "Metastatic breast cancer patient cohort compared against healthy volunteers, not a randomized treatment arm."
+        },
+        "Female healthy volunteers": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "The ANG-008 study was sponsored by ANGLE Europe Ltd (ANGLE) and involved the collection of whole blood samples from healthy women as well as from women with metastatic breast cancer.",
+          "note": "Non-cancer control donor cohort, not a treatment arm."
+        },
+        "IF CTC-positive metastatic breast cancer patients": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "In the 34 MBC patients with one or more epithelial CTCs observed, 70.6% had only CK + , EpCAM- cells while the remaining 29.4% had ≥ 1 CK + , EpCAM + cell.",
+          "note": "Biomarker-defined subset of MBC patients with 1 or more epithelial CTCs on immunofluorescence."
+        },
+        "Port-collected blood": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "A significantly increased proportion of MBC patients had one or more cells classified as epithelial CTCs in port collected blood samples compared to venous collected blood samples (≥ 1 CTC: 60.5% vs. 25.0%, respectively, p-value = 0.003; ≥ 5 CTC: 34.9% vs. 9.4%, respectively, p-value = 0.014).",
+          "note": "Blood draw route subgroup within MBC patients, not a treatment arm."
+        },
+        "Venipuncture-collected blood": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "A significantly increased proportion of MBC patients had one or more cells classified as epithelial CTCs in port collected blood samples compared to venous collected blood samples (≥ 1 CTC: 60.5% vs. 25.0%, respectively, p-value = 0.003; ≥ 5 CTC: 34.9% vs. 9.4%, respectively, p-value = 0.014).",
+          "note": "Blood draw route subgroup within MBC patients, not a treatment arm."
+        },
+        "Taking pain medications": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "A significantly increased proportion of MBC patients taking pain medications had one or more cells classified as epithelial CTCs compared to those not taking pain medications (≥ 1 CTC: 56.3% vs. 25.9%, respectively, p-value = 0.016), however this observation was not statistically significant when using a CTC positivity cut off of ≥ 5 CTCs (p-value = 0.089).",
+          "note": "Concomitant medication subgroup within MBC patients, not a trial treatment arm."
+        },
+        "Not taking pain medications": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "A significantly increased proportion of MBC patients taking pain medications had one or more cells classified as epithelial CTCs compared to those not taking pain medications (≥ 1 CTC: 56.3% vs. 25.9%, respectively, p-value = 0.016), however this observation was not statistically significant when using a CTC positivity cut off of ≥ 5 CTCs (p-value = 0.089).",
+          "note": "Concomitant medication subgroup within MBC patients, not a trial treatment arm."
+        },
+        "On cytotoxic therapy": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "It was also found that a significantly greater proportion of MBC patients who reported being on a cytotoxic therapy had one or more cells classified as malignant compared to those not on a cytotoxic therapy (≥ 1 CTC: 63.3% vs. 27.5%, respectively, p-value = 0.004; ≥ 5 CTC: 40.0% vs. 7.5%, respectively, p-value = 0.002).",
+          "note": "Self-reported current therapy subgroup within observational MBC cohort, not a randomized treatment arm."
+        },
+        "Not on cytotoxic therapy": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "It was also found that a significantly greater proportion of MBC patients who reported being on a cytotoxic therapy had one or more cells classified as malignant compared to those not on a cytotoxic therapy (≥ 1 CTC: 63.3% vs. 27.5%, respectively, p-value = 0.004; ≥ 5 CTC: 40.0% vs. 7.5%, respectively, p-value = 0.002).",
+          "note": "Self-reported current therapy subgroup within observational MBC cohort, not a randomized treatment arm."
+        }
+      },
+      "endpoints": {}
+    }
+  }
+}

@@ -4,6 +4,7 @@ import {
   boundedEditDistance,
   buildPrefetchEntityIdBatches,
   canonicalConvexQuery,
+  highlightQuerySegments,
   isDirectIdentifierQuery,
   normalizeSearchText,
   rankArgumentGraphResults,
@@ -185,6 +186,15 @@ describe("landingSearch fuzzy matching & normalization", () => {
         id: "esophageal",
       }),
     ).toBeGreaterThan(700);
+  });
+
+  it("supports instant 1-char leading prefix matching and safe query match highlighting", () => {
+    expect(scoreFuzzyMatch("t", { title: "Triple-negative breast cancer (TNBC)", id: "tnbc" })).toBeGreaterThan(700);
+    expect(scoreFuzzyMatch("t", { title: "Melanoma", id: "melanoma" })).toBe(0);
+
+    const segs = highlightQuerySegments("Triple-negative breast cancer (TNBC)", "triple neg");
+    expect(segs.filter(s => s.match).map(s => s.text)).toEqual(["Triple", "neg"]);
+    expect(segs.map(s => s.text).join("")).toBe("Triple-negative breast cancer (TNBC)");
   });
 });
 

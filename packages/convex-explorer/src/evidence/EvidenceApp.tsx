@@ -191,7 +191,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           target.tagName === "SELECT" ||
           target.isContentEditable);
       if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        const search = document.querySelector<HTMLInputElement>(
+          'input[data-search-input="true"], input[type="search"]',
+        );
         if (search) {
           e.preventDefault();
           search.focus();

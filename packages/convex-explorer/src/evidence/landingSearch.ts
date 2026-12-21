@@ -30,9 +30,17 @@ export type ArgumentIconKind =
 
 export type SearchBadgeTone = "neutral" | "blue" | "green" | "amber" | "rust";
 
+export type SearchBadgeIcon = "check" | "conflict" | "shield" | "branch" | "flask" | "layers" | "doc";
+
 export interface SearchBadge {
   label: string;
   tone: SearchBadgeTone;
+  icon?: SearchBadgeIcon;
+}
+
+export interface HighlightSegment {
+  text: string;
+  match: boolean;
 }
 
 export interface EntitySearchHit {
@@ -198,6 +206,66 @@ export function expandQueryVariants(rawQuery: string): string[] {
   return [...variants];
 }
 
+/**
+ * Split a display title into safe `{ text, match }` segments for real-time query highlighting
+ * as the user types (word-prefix / substring matching, case-insensitive, handles hyphenated terms).
+ */
+export function highlightQuerySegments(displayText: string, rawQuery: string): HighlightSegment[] {
+  if (!displayText) return [];
+  const trimmed = rawQuery.trim();
+  if (!trimmed) return [{ text: displayText, match: false }];
+
+  const tokens = [
+    ...new Set(
+      trimmed
+        .toLowerCase()
+        .split(/[^a-z0-9+]+/)
+        .filter(t => t.length >= (trimmed.length === 1 ? 1 : 2)),
+    ),
+  ].sort((a, b) => b.length - a.length);
+
+  if (tokens.length === 0) return [{ text: displayText, match: false }];
+
+  const lower = displayText.toLowerCase();
+  const ranges: [number, number][] = [];
+
+  for (const tok of tokens) {
+    let idx = 0;
+    while (idx < lower.length) {
+      const found = lower.indexOf(tok, idx);
+      if (found === -1) break;
+      const atBoundary = found === 0 || !/[a-z0-9]/.test(lower[found - 1]!);
+      if (atBoundary || tok.length >= 3) {
+        ranges.push([found, found + tok.length]);
+      }
+      idx = found + tok.length;
+    }
+  }
+
+  if (ranges.length === 0) return [{ text: displayText, match: false }];
+
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged: [number, number][] = [];
+  for (const [start, end] of ranges) {
+    const prev = merged[merged.length - 1];
+    if (prev && start <= prev[1]) {
+      prev[1] = Math.max(prev[1], end);
+    } else {
+      merged.push([start, end]);
+    }
+  }
+
+  const out: HighlightSegment[] = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    if (start > cursor) out.push({ text: displayText.slice(cursor, start), match: false });
+    out.push({ text: displayText.slice(start, end), match: true });
+    cursor = end;
+  }
+  if (cursor < displayText.length) out.push({ text: displayText.slice(cursor), match: false });
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Fast bounded Damerau-Levenshtein & subsequence fuzzy token matcher
 // ---------------------------------------------------------------------------
@@ -347,6 +415,13 @@ export function scoreFuzzyMatch(rawQuery: string, candidate: FuzzyCandidateText)
   const titleTokens = titleNorm ? titleNorm.split(" ") : [];
   const idNorm = candidate.id ? normalizeSearchText(candidate.id) : "";
   const idCompact = candidate.id ? compactSearchId(candidate.id) : "";
+
+  // Single-character instant typing: match only clean leading prefixes of title or title words
+  if (primaryQuery.length === 1) {
+    if (titleNorm.startsWith(primaryQuery)) return 760;
+    if (titleTokens.some(t => t.startsWith(primaryQuery))) return 560;
+    return 0;
+  }
 
   // Extract parenthetical acronyms like "(TNBC)", "(LAR)", "(T-DM1)" as first-class title aliases
   // on concise canonical titles (never on long paper/trial titles that mention an acronym in passing).
@@ -620,7 +695,7 @@ export function formatEntityMeta(e: Entity): { meta: string[]; badges: SearchBad
   const badges: SearchBadge[] = [];
 
   if (e.phase) {
-    badges.push({ label: phaseDisplay(e.phase), tone: "blue" });
+    badges.push({ label: phaseDisplay(e.phase), tone: "blue", icon: "flask" });
   }
   if (e.status && (e.kind === "drug" || e.kind === "trial")) {
     const tone: SearchBadgeTone =
@@ -629,15 +704,20 @@ export function formatEntityMeta(e: Entity): { meta: string[]; badges: SearchBad
         : e.status === "negative" || e.status === "withdrawn"
           ? "rust"
           : "neutral";
-    badges.push({ label: label(e.status), tone });
+    badges.push({
+      label: label(e.status),
+      tone,
+      icon: tone === "green" ? "check" : tone === "rust" ? "conflict" : undefined,
+    });
   }
   if (e.paperType && e.kind === "paper") {
-    badges.push({ label: paperTypeDisplay(e.paperType), tone: "neutral" });
+    badges.push({ label: paperTypeDisplay(e.paperType), tone: "neutral", icon: "doc" });
   }
   if (e.conflictCount > 0) {
     badges.push({
       label: `${count(e.conflictCount)} ${e.conflictCount === 1 ? "conflict" : "conflicts"}`,
       tone: "rust",
+      icon: "conflict",
     });
   }
 
@@ -843,8 +923,9 @@ function formatSliceHit(slice: Slice, score: number): ArgumentSearchHit {
     {
       label: `${count(slice.decisions)} ${slice.decisions === 1 ? "model" : "models"}`,
       tone: "green",
+      icon: "branch",
     },
-    { label: `${count(slice.claims)} claims`, tone: "neutral" },
+    { label: `${count(slice.claims)} claims`, tone: "neutral", icon: "layers" },
   ];
 
   return {
@@ -877,14 +958,14 @@ function formatClaimHit(row: ClaimRow, facets: ClaimFacets | null | undefined, s
   const badges: SearchBadge[] = [];
 
   if (row.inDecision || row.decisions.length > 0) {
-    badges.push({ label: "In decision", tone: "green" });
+    badges.push({ label: "In decision", tone: "green", icon: "check" });
   }
   if (standing.tone === "contested") {
-    badges.push({ label: standing.label, tone: "rust" });
+    badges.push({ label: standing.label, tone: "rust", icon: "conflict" });
   } else if (standing.tone === "conditional") {
-    badges.push({ label: standing.label, tone: "amber" });
+    badges.push({ label: standing.label, tone: "amber", icon: "branch" });
   } else if (standing.tone === "supported") {
-    badges.push({ label: standing.label, tone: "blue" });
+    badges.push({ label: standing.label, tone: "blue", icon: "shield" });
   } else {
     badges.push({ label: standing.label, tone: "neutral" });
   }
@@ -926,10 +1007,10 @@ function formatEvidenceHit(ev: Evidence, activeQuery: string, score: number): Ar
 
   const badges: SearchBadge[] = [];
   if (ev.hasConflict) {
-    badges.push({ label: "Source conflict", tone: "rust" });
+    badges.push({ label: "Source conflict", tone: "rust", icon: "conflict" });
   }
   if (ev.resultKind) {
-    badges.push({ label: label(ev.resultKind), tone: "neutral" });
+    badges.push({ label: label(ev.resultKind), tone: "neutral", icon: "doc" });
   }
 
   const href =
@@ -1072,7 +1153,7 @@ export function rankArgumentGraphResults(input: ArgumentGraphRankInput): Argumen
         tone: "facet",
         title: spec.option.label,
         description: `Browse ${count(spec.option.count)} structured ${spec.option.count === 1 ? "claim" : "claims"} in the ledger`,
-        badges: [{ label: `${count(spec.option.count)} claims`, tone: "blue" }],
+        badges: [{ label: `${count(spec.option.count)} claims`, tone: "blue", icon: "layers" }],
         href: filterClaimsHref({ [spec.dimension]: spec.option.value }),
         score: total,
       });

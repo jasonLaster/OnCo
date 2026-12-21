@@ -1,0 +1,2937 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "854",
+ "wave": "90",
+ "entities": [
+  {
+   "kind": "paper",
+   "aka": [
+    "KBC trial"
+   ],
+   "asOf": "2026-12-21",
+   "tags": [],
+   "related": [],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "id": "paper-forget-ketorolac-kbc-plos-one-2019",
+   "name": "Intraoperative ketorolac in high-risk breast cancer patients: a prospective, randomized, placebo-controlled clinical trial (KBC)",
+   "tldr": "In the KBC trial, a single 30 mg dose of ketorolac before surgery did not improve disease-free survival compared with placebo in 203 patients with high-risk breast cancer (hazard ratio 1.23, 95% CI 0.65 to 2.31); the authors say the trial was underpowered because fewer recurrences occurred than expected.",
+   "summary": "KBC (NCT01806259) was a multicentre, placebo-controlled, randomised phase III trial in Belgium. Between 2013 and 2015, 203 patients with breast cancer at high risk of recurrence (a neutrophil-to-lymphocyte ratio of 4 or more, node-positive disease or a triple-negative phenotype) who were planned for curative surgery received ketorolac (96) or placebo (107) before incision. The primary endpoint was disease-free survival at two years. Median follow-up for the primary analysis was 26.9 months.",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31800611/"
+    },
+    {
+     "label": "PLOS ONE 2019",
+     "url": "https://doi.org/10.1371/journal.pone.0225748"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01806259",
+     "url": "https://clinicaltrials.gov/study/NCT01806259"
+    }
+   ],
+   "cancers": [
+    "breast-cancer"
+   ],
+   "journal": "PLOS ONE",
+   "year": 2019,
+   "doi": "10.1371/journal.pone.0225748",
+   "pmid": "31800611",
+   "authors": "Forget P, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6892544",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "participants": 203,
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT01806259",
+     "url": "https://clinicaltrials.gov/study/NCT01806259",
+     "relation": "primary-study",
+     "statedIn": "abstract"
+    }
+   ],
+   "findings": [
+    "At two years, 83.1% of patients given ketorolac and 89.7% given placebo were alive and disease free (hazard ratio for disease-free survival 1.23, 95% CI 0.65 to 2.31, p = 0.517).",
+    "Overall survival at two years was 96.8% with ketorolac and 98.1% with placebo (hazard ratio 1.09, 95% CI 0.34 to 3.51, p = 0.884).",
+    "One patient given ketorolac had a postoperative major bleed that needed surgical re-intervention and no transfusion; serious adverse events occurred in 8 of 96 given ketorolac and 7 of 107 given placebo."
+   ],
+   "whatItMeans": "This trial gives no sign that one pre-incision dose of ketorolac lengthens disease-free survival in high-risk breast cancer, but it was too small and saw too few recurrences to rule out a benefit or a harm. It does not support using ketorolac to lower recurrence.",
+   "caveats": [
+    "The authors state that the trial was underpowered because recurrence was lower than initially anticipated; the design assumed 100 patients per group would detect a rise in two-year disease-free survival from 40% to 60%.",
+    "Median follow-up for the primary analysis was 26.9 months, so later differences cannot be excluded.",
+    "The text prints a distant-metastasis recurrence-free survival hazard ratio of 0.26 with a 95% confidence interval of 0.74 to 3.01, which does not contain its own point estimate; that result is not extracted.",
+    "One patient with metastatic disease at diagnosis, and one male patient, were included in the intention-to-treat analysis.",
+    "Only ketorolac 30 mg given once before incision was tested; the results do not apply to other doses or timing."
+   ]
+  },
+  {
+   "kind": "paper",
+   "aka": [
+    "FIRE-3 consensus molecular subgroup analysis"
+   ],
+   "asOf": "2026-12-21",
+   "tags": [],
+   "related": [],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "cetuximab",
+    "bevacizumab",
+    "folfiri"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "crystal-fire3"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [
+    "annals-of-oncology"
+   ],
+   "dependsOn": [],
+   "notes": [],
+   "id": "paper-stintzing-cms-fire3-ann-oncol-2019",
+   "name": "Consensus molecular subgroups (CMS) of colorectal cancer and first-line efficacy of FOLFIRI plus cetuximab or bevacizumab in the FIRE-3 (AIO KRK-0306) trial",
+   "tldr": "In an exploratory analysis of FIRE-3, consensus molecular subgroup (CMS) strongly predicted survival in 438 patients with metastatic colorectal cancer, but it added little for choosing cetuximab or bevacizumab: among RAS wild-type tumours only CMS4 showed a significant survival difference favouring cetuximab (hazard ratio 0.57, p = 0.008), and interaction tests for response and progression-free survival were not significant.",
+   "summary": "This retrospective, exploratory analysis of the phase III FIRE-3 trial (NCT00433927) of first-line FOLFIRI plus cetuximab or bevacizumab in KRAS exon 2 wild-type metastatic colorectal cancer classified tumours into consensus molecular subgroups CMS1 to CMS4. A subgroup could be assigned for 438 of 514 available specimens from the 592 randomised patients, including 315 RAS wild-type tumours. The analysis compared response, progression-free survival and overall survival across subgroups and between the two treatment arms.",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31868905/"
+    },
+    {
+     "label": "Annals of Oncology 2019",
+     "url": "https://doi.org/10.1093/annonc/mdz387"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT00433927",
+     "url": "https://clinicaltrials.gov/study/NCT00433927"
+    }
+   ],
+   "cancers": [
+    "colorectal"
+   ],
+   "journal": "Annals of Oncology",
+   "year": 2019,
+   "doi": "10.1093/annonc/mdz387",
+   "pmid": "31868905",
+   "authors": "Stintzing S, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6927316",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "biomarker-substudy",
+   "participants": 438,
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT00433927",
+     "url": "https://clinicaltrials.gov/study/NCT00433927",
+     "relation": "parent-trial",
+     "statedIn": "abstract"
+    }
+   ],
+   "findings": [
+    "Median overall survival by subgroup, both arms pooled, was 15.9 months in CMS1, 29.0 in CMS2, 18.6 in CMS3 and 24.8 in CMS4; the prognostic differences had p < 0.001 for both overall and progression-free survival.",
+    "Among RAS wild-type tumours, response was higher with cetuximab than bevacizumab in CMS2 (88% versus 71%, p = 0.043) and CMS4 (76% versus 55%, p = 0.049) but not significantly so in CMS1 or CMS3.",
+    "In RAS wild-type CMS4 tumours the hazard ratios for cetuximab versus bevacizumab were 0.67 for progression-free survival (p = 0.048) and 0.57 for overall survival (p = 0.008); interaction p values for response and progression-free survival ranged from 0.07 to 0.91."
+   ],
+   "whatItMeans": "CMS identifies who is likely to live longer on first-line treatment, but this analysis does not show that it should choose between cetuximab and bevacizumab. The authors conclude that CMS has no direct impact on clinical decision-making at present.",
+   "caveats": [
+    "FIRE-3 was an open-label trial. This is a retrospective, exploratory and post hoc analysis, with subgroup comparisons that were not adjusted for multiplicity.",
+    "Subgroup treatment comparisons are not backed by significant interaction tests: p was 0.09 (unadjusted) and 0.91 (adjusted) for response and 0.07 and 0.18 for progression-free survival in RAS wild-type tumours.",
+    "The sentence that gives the survival interaction tests (p = 0.05 unadjusted, 0.13 adjusted) does not name its endpoint, so they are not extracted.",
+    "Confidence intervals for the per-subgroup hazard ratios appear only in forest plots (Figures 2 and 3), so they are not extracted.",
+    "Although response was significantly higher with cetuximab in CMS2, the authors state that this did not translate into a difference in progression-free or overall survival.",
+    "Table 1 prints the CMS4 count among RAS wild-type tumours as 103 (3); the text gives 34%.",
+    "A subgroup was assigned for 438 of 514 specimens, which were themselves a subset of the 592 randomised patients."
+   ]
+  },
+  {
+   "kind": "paper",
+   "aka": [
+    "RADIANT-4 lung subgroup"
+   ],
+   "asOf": "2026-12-21",
+   "tags": [],
+   "related": [],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "everolimus"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "nct01524783"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [
+    "cancer-science"
+   ],
+   "dependsOn": [],
+   "notes": [],
+   "id": "paper-fazio-radiant-4-lung-subgroup-cancer-sci-2018",
+   "name": "Everolimus in advanced, progressive, well-differentiated, non-functional neuroendocrine tumors: RADIANT-4 lung subgroup analysis",
+   "tldr": "In a post hoc lung subgroup of RADIANT-4 (90 patients), median progression-free survival by central review was 9.2 months with everolimus and 3.6 months with placebo (hazard ratio 0.50, 95% CI 0.28 to 0.88); the analysis was not powered to compare arms.",
+   "summary": "RADIANT-4 (NCT01524783) randomised 302 patients with advanced, progressive, well-differentiated, non-functional lung or gastrointestinal neuroendocrine tumours 2:1 to everolimus 10 mg a day or placebo, each with best supportive care. This exploratory post hoc analysis covers the 90 patients with a lung primary (63 everolimus, 27 placebo) and reports progression-free survival by central radiology review, tumour response and drug-related adverse events.",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29055056/"
+    },
+    {
+     "label": "Cancer Science 2018",
+     "url": "https://doi.org/10.1111/cas.13427"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01524783",
+     "url": "https://clinicaltrials.gov/study/NCT01524783"
+    }
+   ],
+   "cancers": [
+    "lung-net"
+   ],
+   "journal": "Cancer Science",
+   "year": 2018,
+   "doi": "10.1111/cas.13427",
+   "pmid": "29055056",
+   "authors": "Fazio N, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC5765303",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "secondary-analysis",
+   "participants": 90,
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT01524783",
+     "url": "https://clinicaltrials.gov/study/NCT01524783",
+     "relation": "parent-trial",
+     "statedIn": "abstract"
+    }
+   ],
+   "findings": [
+    "Median progression-free survival by central review was 9.2 months (95% CI 6.8 to 10.9) with everolimus and 3.6 months (1.9 to 5.1) with placebo; hazard ratio 0.50 (95% CI 0.28 to 0.88).",
+    "By local investigator assessment the medians were 13.8 months with everolimus and 3.5 months with placebo (hazard ratio 0.23, 95% CI 0.13 to 0.41).",
+    "Tumour shrinkage occurred in 57.9% given everolimus and 13.0% given placebo; drug-related stomatitis of any grade affected 38 of 62 treated with everolimus and 7 of 27 given placebo."
+   ],
+   "whatItMeans": "In this small post hoc lung subgroup, progression-free survival was longer with everolimus than placebo, in line with the main RADIANT-4 result, but the subgroup was not sized for treatment comparisons and the interval is wide.",
+   "caveats": [
+    "Post hoc, exploratory subgroup; the authors state that no sample size calculation was made for it and that it was not powered to compare the arms.",
+    "Hazard ratios come from an unstratified Cox model.",
+    "Central and local assessment differ widely (hazard ratios 0.50 and 0.23).",
+    "Moderately differentiated tumours were allowed, and three patients given everolimus had a Ki-67 index above 20% (30%, 50% and 60%).",
+    "Table 3 prints grade 3 or 4 hyperglycemia as 6 (9.8%) and infections as 5 (7.1%) among 62 treated with everolimus; 62 patients give 9.7% and 8.1%, so those two rows are not extracted.",
+    "Prior-therapy subgroup medians come from groups of 12 to 78 patients."
+   ]
+  },
+  {
+   "kind": "paper",
+   "aka": [
+    "BFORE 12-month results"
+   ],
+   "asOf": "2026-12-21",
+   "tags": [],
+   "related": [],
+   "sections": [],
+   "technologies": [],
+   "targets": [
+    "bcr-abl"
+   ],
+   "drugs": [
+    "bosutinib",
+    "imatinib"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "cml-bfore"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [
+    "jco"
+   ],
+   "dependsOn": [],
+   "notes": [],
+   "id": "paper-cortes-bfore-jco-2018",
+   "name": "Bosutinib versus imatinib for newly diagnosed chronic myeloid leukemia: results from the randomized BFORE trial",
+   "tldr": "In BFORE, adults with newly diagnosed chronic-phase CML had a higher 12-month major molecular response rate with bosutinib than imatinib (47.2% versus 36.9%, p = 0.02), with more diarrhoea and transaminase rises on bosutinib.",
+   "summary": "BFORE randomised 536 adults with newly diagnosed chronic-phase chronic myeloid leukaemia 1:1 to 400 mg of bosutinib once daily (268) or imatinib (268). The primary endpoint was major molecular response at 12 months in the modified intent-to-treat population: Philadelphia chromosome-positive patients with typical transcripts, 246 on bosutinib and 241 on imatinib. All patients had at least 12 months of follow-up at the August 2016 data cutoff.",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29091516/"
+    },
+    {
+     "label": "Journal of Clinical Oncology 2018",
+     "url": "https://doi.org/10.1200/JCO.2017.74.7162"
+    }
+   ],
+   "cancers": [
+    "cml",
+    "cml-chronic-phase"
+   ],
+   "journal": "Journal of Clinical Oncology",
+   "year": 2018,
+   "doi": "10.1200/JCO.2017.74.7162",
+   "pmid": "29091516",
+   "authors": "Cortes JE, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC5966023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "participants": 536,
+   "findings": [
+    "Major molecular response at 12 months was 47.2% with bosutinib and 36.9% with imatinib (p = 0.02); complete cytogenetic response by 12 months was 77.2% and 66.4% (p = 0.0075).",
+    "Disease progression to accelerated or blast phase occurred in 4 of 246 patients on bosutinib and 6 of 241 on imatinib.",
+    "Grade 3 or higher adverse events were reported in 56.3% on bosutinib and 42.6% on imatinib; grade 3 or higher diarrhoea (7.8% versus 0.8%) and raised ALT (19.0% versus 1.5%) were more common with bosutinib."
+   ],
+   "whatItMeans": "At one year, more patients on bosutinib reached a deep molecular response and they got there faster, at the cost of more diarrhoea and liver enzyme rises. One year of follow-up says little about long-term survival or later progression.",
+   "caveats": [
+    "Efficacy was assessed in a modified intent-to-treat population of 487 patients; patients who were Philadelphia chromosome-negative, had atypical transcripts or had unknown status were excluded. The intent-to-treat major molecular response rates were 46.6% and 36.2%.",
+    "Only the 12-month analysis is reported; the cached full text prints Tables 1 to 5 as empty, so figures here come from the text and abstract.",
+    "Safety percentages are given in the text without denominators.",
+    "Median treatment duration was 14.1 months with bosutinib and 13.8 months with imatinib, so long-term toxicity is not described."
+   ]
+  }
+ ],
+ "paperResults": {
+  "31800611": [
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 203,
+    "context": {
+     "location": "Results",
+     "text": "203 patients from 4 sites in Belgium were randomly assigned to ketorolac (n = 96) or placebo (n = 107)"
+    },
+    "id": "31800611-dfs-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Disease-free survival",
+    "endpointType": "clinical",
+    "analysis": "primary",
+    "timeOrigin": "randomization",
+    "followUp": {
+     "statistic": "median",
+     "value": 26.9,
+     "unit": "months"
+    },
+    "group": "Ketorolac",
+    "referenceGroup": "Placebo",
+    "estimate": 1.23,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.65,
+     "upper": 2.31
+    },
+    "hypothesisTest": {
+     "pValue": 0.517,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Results › Efficacy",
+     "text": "After a median follow-up of 26.9 months, there was no difference in DFS (Fig 2) between groups (HR, 1.23 with reference to Placebo; 95% CI, 0.65 to 2.31; p = 0.517)."
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 203,
+    "context": {
+     "location": "Results",
+     "text": "203 patients from 4 sites in Belgium were randomly assigned to ketorolac (n = 96) or placebo (n = 107)"
+    },
+    "id": "31800611-dfs-2y",
+    "kind": "landmark-rate",
+    "endpoint": "Disease-free survival at 2 years",
+    "endpointType": "clinical",
+    "analysis": "primary",
+    "timeOrigin": "randomization",
+    "landmark": {
+     "value": 2,
+     "unit": "years"
+    },
+    "groups": [
+     {
+      "group": "Ketorolac",
+      "percent": 83.1,
+      "n": 96
+     },
+     {
+      "group": "Placebo",
+      "percent": 89.7,
+      "n": 107
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Results › Efficacy",
+     "text": "At two years, 83.1% of the patients were alive and disease free in the ketorolac group compared with 89.7% in the placebo arm."
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 203,
+    "context": {
+     "location": "Results",
+     "text": "203 patients from 4 sites in Belgium were randomly assigned to ketorolac (n = 96) or placebo (n = 107)"
+    },
+    "id": "31800611-os-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "timeOrigin": "not-stated",
+    "group": "Ketorolac",
+    "referenceGroup": "Placebo",
+    "estimate": 1.09,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.34,
+     "upper": 3.51
+    },
+    "hypothesisTest": {
+     "pValue": 0.884,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Results › Efficacy",
+     "text": "There was also no difference in OS (HR, 1.09; 95% CI, 0.34 to 3.51; p = 0.884), with 96.8% of the patients who were alive after two years in the ketorolac vs. 98.1% in the placebo arm (Fig 3)."
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 203,
+    "context": {
+     "location": "Results",
+     "text": "203 patients from 4 sites in Belgium were randomly assigned to ketorolac (n = 96) or placebo (n = 107)"
+    },
+    "id": "31800611-os-2y",
+    "kind": "landmark-rate",
+    "endpoint": "Overall survival at 2 years",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "timeOrigin": "not-stated",
+    "landmark": {
+     "value": 2,
+     "unit": "years"
+    },
+    "groups": [
+     {
+      "group": "Ketorolac",
+      "percent": 96.8,
+      "n": 96
+     },
+     {
+      "group": "Placebo",
+      "percent": 98.1,
+      "n": 107
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Results › Efficacy",
+     "text": "There was also no difference in OS (HR, 1.09; 95% CI, 0.34 to 3.51; p = 0.884), with 96.8% of the patients who were alive after two years in the ketorolac vs. 98.1% in the placebo arm (Fig 3)."
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 203,
+    "context": {
+     "location": "Results",
+     "text": "203 patients from 4 sites in Belgium were randomly assigned to ketorolac (n = 96) or placebo (n = 107)"
+    },
+    "id": "31800611-lrrfs-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Locoregional recurrence-free survival",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "timeOrigin": "not-stated",
+    "group": "Ketorolac",
+    "referenceGroup": "Placebo",
+    "estimate": 1.1,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.51,
+     "upper": 2.37
+    },
+    "hypothesisTest": {
+     "pValue": 0.816,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Results › Efficacy",
+     "text": "Similarly, no difference was observed for LR-RFS (HR, 1.10; 95% CI,0.51 to 2.37; p = 0.816)"
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Characteristics | Ketorolac N = 96 | Placebo N = 107 | p-value"
+    },
+    "id": "31800611-major-bleeding",
+    "kind": "observed-proportion",
+    "endpoint": "Postoperative major bleeding",
+    "assessment": "Perioperative, after a single pre-incision dose",
+    "groups": [
+     {
+      "group": "Ketorolac",
+      "numerator": 1,
+      "denominator": 96,
+      "percent": 1
+     },
+     {
+      "group": "Placebo",
+      "numerator": 0,
+      "denominator": 107,
+      "percent": 0
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.473,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Table 2",
+     "text": "Postoperative major bleeding, N (%) | 1 (1%) * | 0 (0%) | 0.473"
+    }
+   },
+   {
+    "cohort": "p854-kbc-itt",
+    "population": "Patients with high-risk breast cancer (node-positive, triple-negative or neutrophil-to-lymphocyte ratio of 4 or more) planned for curative surgery in the KBC trial",
+    "groupBasis": "assigned-treatment",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Characteristics | Ketorolac N = 96 | Placebo N = 107 | p-value"
+    },
+    "id": "31800611-sae",
+    "kind": "observed-proportion",
+    "endpoint": "Serious adverse events",
+    "assessment": "Perioperative and follow-up serious adverse events",
+    "groups": [
+     {
+      "group": "Ketorolac",
+      "numerator": 8,
+      "denominator": 96,
+      "percent": 8
+     },
+     {
+      "group": "Placebo",
+      "numerator": 7,
+      "denominator": 107,
+      "percent": 7
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.789,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6892544/",
+     "location": "Table 2",
+     "text": "Any serious adverse event | 8 | (8%) | 7 | (7%) | 0.789"
+    }
+   }
+  ],
+  "31868905": [
+   {
+    "id": "31868905-os-by-cms",
+    "cohort": "p854-fire3-cms-all",
+    "kind": "median-time-to-event",
+    "endpoint": "Overall survival by consensus molecular subgroup",
+    "endpointType": "clinical",
+    "population": "Patients with KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumours could be assigned a consensus molecular subgroup, both treatment arms pooled",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "timeOrigin": "randomization",
+    "nAnalysed": 438,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "CMS1",
+      "n": 61,
+      "median": 15.9,
+      "confidenceInterval": {
+       "lower": 11.0,
+       "upper": 20.8
+      }
+     },
+     {
+      "group": "CMS2",
+      "n": 164,
+      "median": 29.0,
+      "confidenceInterval": {
+       "lower": 26.7,
+       "upper": 31.4
+      }
+     },
+     {
+      "group": "CMS3",
+      "n": 65,
+      "median": 18.6,
+      "confidenceInterval": {
+       "lower": 15.4,
+       "upper": 21.7
+      }
+     },
+     {
+      "group": "CMS4",
+      "n": 148,
+      "median": 24.8,
+      "confidenceInterval": {
+       "lower": 22.6,
+       "upper": 27.1
+      }
+     }
+    ],
+    "contextHeader": {
+     "location": "Table 1",
+     "text": "Population | CMS1 | CMS2 | CMS3 | CMS4"
+    },
+    "context": {
+     "location": "Table 1",
+     "text": "CMS population (n = 438), n (%) | 61 (14) | 164 (37) | 65 (15) | 148 (34)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Longest median OS was observed in CMS2 [OS 29.0 months (95% confidence interval [CI] 26.7–31.4 months)], followed by CMS4 [OS 24.8 months (95% CI 22.6–27.1 months)], CMS3 [18.6 months (95% CI 15.4–21.7 months)], and CMS1 [15.9 months (95% CI 11.0–20.8 months)]."
+    }
+   },
+   {
+    "id": "31868905-os-cms-prognostic-test",
+    "cohort": "p854-fire3-cms-all",
+    "kind": "comparison-test",
+    "endpoint": "Overall survival across consensus molecular subgroups",
+    "endpointType": "clinical",
+    "population": "Patients with KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumours could be assigned a consensus molecular subgroup, both treatment arms pooled",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 438,
+    "groups": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "contextHeader": {
+     "location": "Table 1",
+     "text": "Population | CMS1 | CMS2 | CMS3 | CMS4"
+    },
+    "context": {
+     "location": "Table 1",
+     "text": "CMS population (n = 438), n (%) | 61 (14) | 164 (37) | 65 (15) | 148 (34)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Within the study population of analyzable patients, CMS classification had a significant prognostic value between all groups (P values for both, PFS and OS <0.001)."
+    }
+   },
+   {
+    "id": "31868905-pfs-cms-prognostic-test",
+    "cohort": "p854-fire3-cms-all",
+    "kind": "comparison-test",
+    "endpoint": "Progression-free survival across consensus molecular subgroups",
+    "endpointType": "clinical",
+    "population": "Patients with KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumours could be assigned a consensus molecular subgroup, both treatment arms pooled",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 438,
+    "groups": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "contextHeader": {
+     "location": "Table 1",
+     "text": "Population | CMS1 | CMS2 | CMS3 | CMS4"
+    },
+    "context": {
+     "location": "Table 1",
+     "text": "CMS population (n = 438), n (%) | 61 (14) | 164 (37) | 65 (15) | 148 (34)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Within the study population of analyzable patients, CMS classification had a significant prognostic value between all groups (P values for both, PFS and OS <0.001)."
+    }
+   },
+   {
+    "cohort": "p854-fire3-raswt-cms4",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was consensus molecular subgroup CMS4",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS4 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 103,
+    "contextHeader": {
+     "location": "Table 1",
+     "text": "Population | CMS1 | CMS2 | CMS3 | CMS4"
+    },
+    "context": {
+     "location": "Table 1",
+     "text": "RAS wild-type (n = 315), n (%) | 46 (15) | 130 (41) | 36 (11) | 103 (3)"
+    },
+    "timeOrigin": "randomization",
+    "id": "31868905-cms4-raswt-pfs-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Progression-free survival",
+    "endpointType": "surrogate",
+    "group": "FOLFIRI plus cetuximab",
+    "referenceGroup": "FOLFIRI plus bevacizumab",
+    "estimate": 0.67,
+    "hypothesisTest": {
+     "pValue": 0.048,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "This effect reached, however, statistical significance only in CMS4 with regard to PFS (HR 0.67, P = 0.048) and OS (HR 0.57, P = 0.008) (Figure 2)."
+    }
+   },
+   {
+    "cohort": "p854-fire3-raswt-cms4",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was consensus molecular subgroup CMS4",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS4 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "nAnalysed": 103,
+    "contextHeader": {
+     "location": "Table 1",
+     "text": "Population | CMS1 | CMS2 | CMS3 | CMS4"
+    },
+    "context": {
+     "location": "Table 1",
+     "text": "RAS wild-type (n = 315), n (%) | 46 (15) | 130 (41) | 36 (11) | 103 (3)"
+    },
+    "timeOrigin": "randomization",
+    "id": "31868905-cms4-raswt-os-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "group": "FOLFIRI plus cetuximab",
+    "referenceGroup": "FOLFIRI plus bevacizumab",
+    "estimate": 0.57,
+    "hypothesisTest": {
+     "pValue": 0.008,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "This effect reached, however, statistical significance only in CMS4 with regard to PFS (HR 0.67, P = 0.048) and OS (HR 0.57, P = 0.008) (Figure 2)."
+    }
+   },
+   {
+    "id": "31868905-orr-raswt-cms1",
+    "cohort": "p854-fire3-raswt-cms1",
+    "kind": "reported-percentage",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was CMS1",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS1 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "assessment": "Objective response rate, the primary endpoint of FIRE-3",
+    "groups": [
+     {
+      "group": "FOLFIRI plus cetuximab",
+      "percent": 61
+     },
+     {
+      "group": "FOLFIRI plus bevacizumab",
+      "percent": 50
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.54,
+     "relation": "equal",
+     "test": "two-sided Fisher's exact test"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "RASwt | CMS1 | P* | CMS2 | P* | CMS3 | P* | CMS4 | P* | Chi-square P | CMS 1–4 | P* | CMS 1–4 left-sided | P* | CMS 1–4 right-sided | P*"
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "FOLFIRI Bev | 50% | 71% | 42% | 55%"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Table 3",
+     "text": "FOLFIRI Cet | 61% | 0.54 | 88% | 0.043 | 74% | 0.13 | 76% | 0.049"
+    }
+   },
+   {
+    "id": "31868905-orr-raswt-cms2",
+    "cohort": "p854-fire3-raswt-cms2",
+    "kind": "reported-percentage",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was CMS2",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS2 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "assessment": "Objective response rate, the primary endpoint of FIRE-3",
+    "groups": [
+     {
+      "group": "FOLFIRI plus cetuximab",
+      "percent": 88
+     },
+     {
+      "group": "FOLFIRI plus bevacizumab",
+      "percent": 71
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.043,
+     "relation": "equal",
+     "test": "two-sided Fisher's exact test"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "RASwt | CMS1 | P* | CMS2 | P* | CMS3 | P* | CMS4 | P* | Chi-square P | CMS 1–4 | P* | CMS 1–4 left-sided | P* | CMS 1–4 right-sided | P*"
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "FOLFIRI Bev | 50% | 71% | 42% | 55%"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Table 3",
+     "text": "FOLFIRI Cet | 61% | 0.54 | 88% | 0.043 | 74% | 0.13 | 76% | 0.049"
+    }
+   },
+   {
+    "id": "31868905-orr-raswt-cms3",
+    "cohort": "p854-fire3-raswt-cms3",
+    "kind": "reported-percentage",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was CMS3",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS3 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "assessment": "Objective response rate, the primary endpoint of FIRE-3",
+    "groups": [
+     {
+      "group": "FOLFIRI plus cetuximab",
+      "percent": 74
+     },
+     {
+      "group": "FOLFIRI plus bevacizumab",
+      "percent": 42
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.13,
+     "relation": "equal",
+     "test": "two-sided Fisher's exact test"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "RASwt | CMS1 | P* | CMS2 | P* | CMS3 | P* | CMS4 | P* | Chi-square P | CMS 1–4 | P* | CMS 1–4 left-sided | P* | CMS 1–4 right-sided | P*"
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "FOLFIRI Bev | 50% | 71% | 42% | 55%"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Table 3",
+     "text": "FOLFIRI Cet | 61% | 0.54 | 88% | 0.043 | 74% | 0.13 | 76% | 0.049"
+    }
+   },
+   {
+    "id": "31868905-orr-raswt-cms4",
+    "cohort": "p854-fire3-raswt-cms4",
+    "kind": "reported-percentage",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 whose tumour was CMS4",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup CMS4 among RAS wild-type tumours",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "FIRE-3 RAS wild-type patients with a consensus molecular subgroup (n = 315)"
+    },
+    "analysis": "exploratory",
+    "assessment": "Objective response rate, the primary endpoint of FIRE-3",
+    "groups": [
+     {
+      "group": "FOLFIRI plus cetuximab",
+      "percent": 76
+     },
+     {
+      "group": "FOLFIRI plus bevacizumab",
+      "percent": 55
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.049,
+     "relation": "equal",
+     "test": "two-sided Fisher's exact test"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "RASwt | CMS1 | P* | CMS2 | P* | CMS3 | P* | CMS4 | P* | Chi-square P | CMS 1–4 | P* | CMS 1–4 left-sided | P* | CMS 1–4 right-sided | P*"
+    },
+    "context": {
+     "location": "Table 3",
+     "text": "FOLFIRI Bev | 50% | 71% | 42% | 55%"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Table 3",
+     "text": "FOLFIRI Cet | 61% | 0.54 | 88% | 0.043 | 74% | 0.13 | 76% | 0.049"
+    }
+   },
+   {
+    "id": "31868905-orr-cms-interaction-uni",
+    "cohort": "p854-fire3-raswt-cms",
+    "kind": "interaction-test",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 with a consensus molecular subgroup",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "contrast": "FOLFIRI plus cetuximab versus FOLFIRI plus bevacizumab",
+    "modifier": "Consensus molecular subgroup",
+    "strata": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "adjustment": "unadjusted",
+    "hypothesisTest": {
+     "pValue": 0.09,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Interaction test P-value, using logistic regression was 0.09 for the univariate and 0.91 for the multivariate model within the RASwt population."
+    }
+   },
+   {
+    "id": "31868905-orr-cms-interaction-multi",
+    "cohort": "p854-fire3-raswt-cms",
+    "kind": "interaction-test",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 with a consensus molecular subgroup",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "contrast": "FOLFIRI plus cetuximab versus FOLFIRI plus bevacizumab",
+    "modifier": "Consensus molecular subgroup",
+    "strata": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "adjustment": "adjusted",
+    "hypothesisTest": {
+     "pValue": 0.91,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Interaction test P-value, using logistic regression was 0.09 for the univariate and 0.91 for the multivariate model within the RASwt population."
+    }
+   },
+   {
+    "id": "31868905-pfs-cms-interaction-uni",
+    "cohort": "p854-fire3-raswt-cms",
+    "kind": "interaction-test",
+    "endpoint": "Progression-free survival",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 with a consensus molecular subgroup",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "contrast": "FOLFIRI plus cetuximab versus FOLFIRI plus bevacizumab",
+    "modifier": "Consensus molecular subgroup",
+    "strata": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "adjustment": "unadjusted",
+    "hypothesisTest": {
+     "pValue": 0.07,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Interaction P value for PFS within the RASwt population was 0.07 using a univariate COX regression model and 0.18 for the multivariate model."
+    }
+   },
+   {
+    "id": "31868905-pfs-cms-interaction-multi",
+    "cohort": "p854-fire3-raswt-cms",
+    "kind": "interaction-test",
+    "endpoint": "Progression-free survival",
+    "endpointType": "surrogate",
+    "population": "Patients with RAS wild-type, KRAS exon 2 wild-type metastatic colorectal cancer in FIRE-3 with a consensus molecular subgroup",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Consensus molecular subgroup (CMS1 to CMS4) from tumour gene-expression signature",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "contrast": "FOLFIRI plus cetuximab versus FOLFIRI plus bevacizumab",
+    "modifier": "Consensus molecular subgroup",
+    "strata": [
+     "CMS1",
+     "CMS2",
+     "CMS3",
+     "CMS4"
+    ],
+    "adjustment": "adjusted",
+    "hypothesisTest": {
+     "pValue": 0.18,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927316/",
+     "location": "Results",
+     "text": "Interaction P value for PFS within the RASwt population was 0.07 using a univariate COX regression model and 0.18 for the multivariate model."
+    }
+   }
+  ],
+  "29055056": [
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-pfs-central-median",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "timeOrigin": "not-stated",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "n": 63,
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 6.8,
+       "upper": 10.9
+      }
+     },
+     {
+      "group": "Placebo",
+      "n": 27,
+      "median": 3.6,
+      "confidenceInterval": {
+       "lower": 1.9,
+       "upper": 5.1
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "The median PFS, by central review, was 9.2 months (95% CI, 6.8‐10.9) for patients receiving everolimus compared with 3.6 months (95% CI, 1.9‐5.1) for those receiving placebo."
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-pfs-central-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "timeOrigin": "not-stated",
+    "group": "Everolimus",
+    "referenceGroup": "Placebo",
+    "estimate": 0.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.28,
+     "upper": 0.88
+    },
+    "adjustment": "unadjusted",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "Everolimus improved the median PFS by 5.6 months and was associated with a 50% reduction in the risk of disease progression or death (HR, 0.50; 95% CI, 0.28‐0.88)"
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-pfs-local-median",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by local investigator assessment",
+    "endpointType": "surrogate",
+    "timeOrigin": "not-stated",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "n": 63,
+      "median": 13.8,
+      "confidenceInterval": {
+       "lower": 9.3,
+       "upper": 22.2
+      }
+     },
+     {
+      "group": "Placebo",
+      "n": 27,
+      "median": 3.5,
+      "confidenceInterval": {
+       "lower": 1.9,
+       "upper": 5.6
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "By local investigator assessment (Figure 1B), median PFS was 13.8 months (95% CI, 9.3‐22.2) for patients receiving everolimus compared with 3.5 months (95% CI, 1.9‐5.6) for those receiving placebo"
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-pfs-local-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Progression-free survival by local investigator assessment",
+    "endpointType": "surrogate",
+    "timeOrigin": "not-stated",
+    "group": "Everolimus",
+    "referenceGroup": "Placebo",
+    "estimate": 0.23,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.13,
+     "upper": 0.41
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "By local investigator assessment (Figure 1B), median PFS was 13.8 months (95% CI, 9.3‐22.2) for patients receiving everolimus compared with 3.5 months (95% CI, 1.9‐5.6) for those receiving placebo (HR, 0.23; 95% CI, 0.13‐0.41)."
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-tumour-shrinkage",
+    "kind": "reported-percentage",
+    "endpoint": "Tumour shrinkage",
+    "endpointType": "surrogate",
+    "assessment": "Best percentage change in target lesions from baseline",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "percent": 57.9,
+      "denominator": 63
+     },
+     {
+      "group": "Placebo",
+      "percent": 13.0,
+      "denominator": 27
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "In addition, more patients who received everolimus (57.9%) experienced tumor shrinkage compared to those receiving placebo (13.0%)."
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-orr",
+    "kind": "observed-proportion",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "assessment": "Best overall response",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "numerator": 1,
+      "denominator": 63
+     },
+     {
+      "group": "Placebo",
+      "numerator": 1,
+      "denominator": 27
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "Partial response was observed in one patient in each treatment arm; no patients in either arm showed complete response."
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-stable-disease",
+    "kind": "observed-proportion",
+    "endpoint": "Stable disease as best response",
+    "endpointType": "surrogate",
+    "assessment": "Best overall response",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "numerator": 50,
+      "denominator": 63,
+      "percent": 79.4
+     },
+     {
+      "group": "Placebo",
+      "numerator": 15,
+      "denominator": 27,
+      "percent": 55.6
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "Stable disease as best response was observed in 50 patients (79.4%) in the everolimus arm and 15 patients (55.6%) in the placebo arm."
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 90,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
+    },
+    "id": "29055056-dcr",
+    "kind": "reported-percentage",
+    "endpoint": "Disease control rate",
+    "endpointType": "surrogate",
+    "assessment": "Complete response, partial response or stable disease as best response",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "percent": 81.0,
+      "denominator": 63
+     },
+     {
+      "group": "Placebo",
+      "percent": 59.3,
+      "denominator": 27
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Results › Efficacy",
+     "text": "Disease control rate in the everolimus arm was 81.0% compared with 59.3% in the placebo arm."
+    }
+   },
+   {
+    "id": "29055056-pfs-central-prior-chemotherapy",
+    "cohort": "p854-radiant4-lung-prior-chemotherapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, prior chemotherapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Prior chemotherapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 38,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 8.5,
+      "confidenceInterval": {
+       "lower": 5.6,
+       "upper": 11.7
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 2.9,
+      "confidenceInterval": {
+       "lower": 1.8,
+       "upper": 3.7
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "Prior chemotherapy (n = 38) | 8.5 (5.6‐11.7) | 2.9 (1.8‐3.7)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-no-prior-chemotherapy",
+    "cohort": "p854-radiant4-lung-no-prior-chemotherapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, no prior chemotherapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "No prior chemotherapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 52,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 6.0,
+       "upper": "not-estimable"
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.7,
+      "confidenceInterval": {
+       "lower": 1.7,
+       "upper": "not-estimable"
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "No prior chemotherapy (n = 52) | 9.2 (6.0‐NE) | 3.7 (1.7‐NE)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-prior-ssa",
+    "cohort": "p854-radiant4-lung-prior-ssa",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, prior somatostatin analogue",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Prior somatostatin analogue",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 38,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.5,
+      "confidenceInterval": {
+       "lower": 6.0,
+       "upper": 11.7
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.7,
+      "confidenceInterval": {
+       "lower": 1.0,
+       "upper": 11.2
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "Prior SSA (n = 38) | 9.5 (6.0‐11.7) | 3.7 (1.0‐11.2)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-no-prior-ssa",
+    "cohort": "p854-radiant4-lung-no-prior-ssa",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, no prior somatostatin analogue",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "No prior somatostatin analogue",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 52,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 5.6,
+       "upper": 11.0
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.6,
+      "confidenceInterval": {
+       "lower": 1.9,
+       "upper": 5.6
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "No prior SSA (n = 52) | 9.2 (5.6‐11.0) | 3.6 (1.9‐5.6)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-prior-radiotherapy",
+    "cohort": "p854-radiant4-lung-prior-radiotherapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, prior radiotherapy, including peptide receptor radionuclide therapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Prior radiotherapy, including peptide receptor radionuclide therapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 38,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 5.7,
+       "upper": "not-estimable"
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.0,
+      "confidenceInterval": {
+       "lower": 1.9,
+       "upper": 5.1
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "Prior radiotherapy a (n = 38) | 9.2 (5.7‐NE) | 3.0 (1.9‐5.1)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-no-prior-radiotherapy",
+    "cohort": "p854-radiant4-lung-no-prior-radiotherapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, no prior radiotherapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "No prior radiotherapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 52,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 6.0,
+       "upper": 9.9
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.7,
+      "confidenceInterval": {
+       "lower": 1.7,
+       "upper": "not-estimable"
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "No prior radiotherapy (n = 52) | 9.2 (6.0‐9.9) | 3.7 (1.7‐NE)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-any-prior-therapy",
+    "cohort": "p854-radiant4-lung-any-prior-therapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, any prior therapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Any prior therapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 78,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.2,
+      "confidenceInterval": {
+       "lower": 6.0,
+       "upper": 11.0
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.4,
+      "confidenceInterval": {
+       "lower": 1.9,
+       "upper": 5.1
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "Any prior therapy (n = 78) | 9.2 (6.0‐11.0) | 3.4 (1.9‐5.1)"
+    }
+   },
+   {
+    "id": "29055056-pfs-central-no-prior-therapy",
+    "cohort": "p854-radiant4-lung-no-prior-therapy",
+    "kind": "median-time-to-event",
+    "endpoint": "Progression-free survival by central review",
+    "endpointType": "surrogate",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, no prior therapy",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "No prior therapy",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 lung subgroup of 90 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "not-stated",
+    "nAnalysed": 12,
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "median": 9.7,
+      "confidenceInterval": {
+       "lower": 0.9,
+       "upper": "not-estimable"
+      }
+     },
+     {
+      "group": "Placebo",
+      "median": 3.6,
+      "confidenceInterval": {
+       "lower": 1.7,
+       "upper": "not-estimable"
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 2",
+     "text": "No prior therapy (n = 12) | 9.7 (0.9‐NE) | 3.6 (1.7‐NE)"
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung-safety",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, safety cohort",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo. In the everolimus arm, one patient was not treated due to withdrawal of consent. Therefore, the safety cohort in the everolimus arm was comprised of 62 patients."
+    },
+    "id": "29055056-stomatitis-any",
+    "kind": "observed-proportion",
+    "endpoint": "Drug-related stomatitis, any grade",
+    "assessment": "Drug-related adverse events with at least 10% incidence in either arm; stomatitis includes aphthous stomatitis, mouth ulceration and glossitis",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "numerator": 38,
+      "denominator": 62,
+      "percent": 61.3
+     },
+     {
+      "group": "Placebo",
+      "numerator": 7,
+      "denominator": 27,
+      "percent": 25.9
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 3",
+     "text": "Total c , d | 38 (61.3) | 7 (11.3) | 7 (25.9) | 0 (0.0)"
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung-safety",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, safety cohort",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo. In the everolimus arm, one patient was not treated due to withdrawal of consent. Therefore, the safety cohort in the everolimus arm was comprised of 62 patients."
+    },
+    "id": "29055056-stomatitis-g34",
+    "kind": "observed-proportion",
+    "endpoint": "Drug-related stomatitis, grade 3 or 4",
+    "assessment": "Drug-related adverse events with at least 10% incidence in either arm; stomatitis includes aphthous stomatitis, mouth ulceration and glossitis",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Everolimus",
+      "numerator": 7,
+      "denominator": 62,
+      "percent": 11.3
+     },
+     {
+      "group": "Placebo",
+      "numerator": 0,
+      "denominator": 27,
+      "percent": 0.0
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 3",
+     "text": "Total c , d | 38 (61.3) | 7 (11.3) | 7 (25.9) | 0 (0.0)"
+    }
+   },
+   {
+    "cohort": "p854-radiant4-lung-safety",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial, safety cohort",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Primary tumour of lung origin",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "RADIANT-4 randomised population of 302 patients"
+    },
+    "analysis": "post-hoc",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo. In the everolimus arm, one patient was not treated due to withdrawal of consent. Therefore, the safety cohort in the everolimus arm was comprised of 62 patients."
+    },
+    "id": "29055056-pneumonitis-any",
+    "kind": "observed-proportion",
+    "endpoint": "Drug-related non-infectious pneumonitis, any grade",
+    "assessment": "Drug-related adverse events with at least 10% incidence in either arm",
+    "groups": [
+     {
+      "group": "Everolimus",
+      "numerator": 8,
+      "denominator": 62,
+      "percent": 12.9
+     },
+     {
+      "group": "Placebo",
+      "numerator": 1,
+      "denominator": 27,
+      "percent": 3.7
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765303/",
+     "location": "Table 3",
+     "text": "Non‐infectious pneumonitis | 8 (12.9) | 1 (1.6) | 1 (3.7) | 0 (0.0)"
+    }
+   }
+  ],
+  "29091516": [
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-mmr-12m",
+    "kind": "reported-percentage",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "primary",
+    "assessment": "Major molecular response at 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 47.2,
+      "denominator": 246
+     },
+     {
+      "group": "Imatinib",
+      "percent": 36.9,
+      "denominator": 241
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.02,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "The MMR rate at 12 months (primary end point) was significantly higher among patients receiving bosutinib versus imatinib (47.2% v 36.9%; P = .0200; Table 3)."
+    }
+   },
+   {
+    "cohort": "p854-bfore-itt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "536 patients were randomly assigned to receive bosutinib (n = 268) or imatinib (n = 268)"
+    },
+    "id": "29091516-mmr-12m-itt",
+    "kind": "reported-percentage",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "secondary",
+    "assessment": "Major molecular response at 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 46.6,
+      "denominator": 268,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 40.7,
+       "upper": 52.6
+      }
+     },
+     {
+      "group": "Imatinib",
+      "percent": 36.2,
+      "denominator": 268,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 30.4,
+       "upper": 41.9
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "MMR rates at 12 months in the ITT population were similar to the mITT population: 46.6% (95% CI, 40.7% to 52.6%) with bosutinib and 36.2% (95% CI, 30.4% to 41.9%) with imatinib (odds ratio, 1.57 [95% CI, 1.10 to 2.22]; P = .0126)."
+    }
+   },
+   {
+    "cohort": "p854-bfore-itt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "536 patients were randomly assigned to receive bosutinib (n = 268) or imatinib (n = 268)"
+    },
+    "id": "29091516-mmr-12m-itt-or",
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "secondary",
+    "group": "Bosutinib",
+    "referenceGroup": "Imatinib",
+    "estimate": 1.57,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.1,
+     "upper": 2.22
+    },
+    "hypothesisTest": {
+     "pValue": 0.0126,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "MMR rates at 12 months in the ITT population were similar to the mITT population: 46.6% (95% CI, 40.7% to 52.6%) with bosutinib and 36.2% (95% CI, 30.4% to 41.9%) with imatinib (odds ratio, 1.57 [95% CI, 1.10 to 2.22]; P = .0126)."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-ccyr-12m",
+    "kind": "reported-percentage",
+    "endpoint": "Complete cytogenetic response by 12 months",
+    "endpointType": "surrogate",
+    "analysis": "secondary",
+    "assessment": "Complete cytogenetic response by 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 77.2,
+      "denominator": 246
+     },
+     {
+      "group": "Imatinib",
+      "percent": 66.4,
+      "denominator": 241
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.0075,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "Rate of CCyR by 12 months was significantly higher for patients receiving bosutinib versus imatinib (77.2% v 66.4%; P = .0075)."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-mmr-cif-hr",
+    "timeOrigin": "not-stated",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Cumulative incidence of major molecular response",
+    "endpointType": "surrogate",
+    "analysis": "secondary",
+    "group": "Bosutinib",
+    "referenceGroup": "Imatinib",
+    "estimate": 1.34,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.06,
+     "upper": 1.69
+    },
+    "hypothesisTest": {
+     "pValue": 0.0173,
+     "relation": "equal",
+     "test": "Gray's test"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "the cumulative incidence function of MMR was more favorable with bosutinib (hazard ratio, 1.34 [95% CI, 1.06 to 1.69]; Gray’s test P = .0173"
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-ccyr-cif-hr",
+    "timeOrigin": "not-stated",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "endpoint": "Cumulative incidence of complete cytogenetic response",
+    "endpointType": "surrogate",
+    "analysis": "secondary",
+    "group": "Bosutinib",
+    "referenceGroup": "Imatinib",
+    "estimate": 1.38,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.13,
+     "upper": 1.69
+    },
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than",
+     "test": "Gray's test"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "The cumulative incidence function of CCyR was also more favorable in the bosutinib group (hazard ratio, 1.38 [95% CI, 1.13 to 1.69]; Gray’s test P < .001"
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt-sokal-high",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-mmr-12m-sokal-high",
+    "kind": "reported-percentage",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "exploratory",
+    "subgroup": {
+     "definition": "High Sokal risk score",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "BFORE modified intent-to-treat population"
+    },
+    "assessment": "Major molecular response at 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 34.0
+     },
+     {
+      "group": "Imatinib",
+      "percent": 16.7
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "MMR rates at 12 months were higher with bosutinib versus imatinib in patients with high (34.0% v 16.7%), intermediate (44.9% v 39.1%), and low (58.1% v 46.3%) Sokal risk scores."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt-sokal-intermediate",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-mmr-12m-sokal-intermediate",
+    "kind": "reported-percentage",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "exploratory",
+    "subgroup": {
+     "definition": "Intermediate Sokal risk score",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "BFORE modified intent-to-treat population"
+    },
+    "assessment": "Major molecular response at 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 44.9
+     },
+     {
+      "group": "Imatinib",
+      "percent": 39.1
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "MMR rates at 12 months were higher with bosutinib versus imatinib in patients with high (34.0% v 16.7%), intermediate (44.9% v 39.1%), and low (58.1% v 46.3%) Sokal risk scores."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt-sokal-low",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-mmr-12m-sokal-low",
+    "kind": "reported-percentage",
+    "endpoint": "Major molecular response at 12 months",
+    "endpointType": "surrogate",
+    "analysis": "exploratory",
+    "subgroup": {
+     "definition": "Low Sokal risk score",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "BFORE modified intent-to-treat population"
+    },
+    "assessment": "Major molecular response at 12 months",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 58.1
+     },
+     {
+      "group": "Imatinib",
+      "percent": 46.3
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "MMR rates at 12 months were higher with bosutinib versus imatinib in patients with high (34.0% v 16.7%), intermediate (44.9% v 39.1%), and low (58.1% v 46.3%) Sokal risk scores."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-progression-ap-bp",
+    "kind": "observed-proportion",
+    "endpoint": "Progression to accelerated or blast phase",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "assessment": "During treatment",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "numerator": 4,
+      "denominator": 246,
+      "percent": 1.6
+     },
+     {
+      "group": "Imatinib",
+      "numerator": 6,
+      "denominator": 241,
+      "percent": 2.5
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "Four patients (1.6%) receiving bosutinib and six patients (2.5%) receiving imatinib experienced disease progression to AP or BP during treatment."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-efs-events",
+    "kind": "observed-proportion",
+    "endpoint": "Event-free survival events",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "assessment": "During treatment, up to 28 days after last dose",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "numerator": 10,
+      "denominator": 246,
+      "percent": 4.1
+     },
+     {
+      "group": "Imatinib",
+      "numerator": 15,
+      "denominator": 241,
+      "percent": 6.2
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "Ten (4.1%) patients receiving bosutinib and 15 (6.2%) patients receiving imatinib had EFS events."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-efs-12m-cumulative-incidence",
+    "timeOrigin": "not-stated",
+    "kind": "landmark-rate",
+    "endpoint": "Cumulative incidence of event-free survival events at 12 months",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "landmark": {
+     "value": 12,
+     "unit": "months"
+    },
+    "estimand": "cumulative-incidence",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 3.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 1.8,
+       "upper": 6.7
+      },
+      "n": 246
+     },
+     {
+      "group": "Imatinib",
+      "percent": 6.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 3.7,
+       "upper": 10.0
+      },
+      "n": 241
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "Cumulative incidence of EFS events at 12 months was 3.7% (95% CI, 1.8 to 6.7) for bosutinib and 6.4% (95% CI, 3.7 to 10.0) for imatinib."
+    }
+   },
+   {
+    "cohort": "p854-bfore-mitt",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, modified intent-to-treat population (Philadelphia chromosome-positive with typical transcripts)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "context": {
+     "location": "Results › Patients and Treatments",
+     "text": "including the primary mITT population (bosutinib, n = 246; imatinib, n = 241; Table 1)"
+    },
+    "id": "29091516-os-12m",
+    "timeOrigin": "not-stated",
+    "kind": "landmark-rate",
+    "endpoint": "Overall survival at 12 months",
+    "endpointType": "clinical",
+    "analysis": "secondary",
+    "landmark": {
+     "value": 12,
+     "unit": "months"
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 99.6,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 97.0,
+       "upper": 99.9
+      },
+      "n": 246
+     },
+     {
+      "group": "Imatinib",
+      "percent": 97.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 95.0,
+       "upper": 99.1
+      },
+      "n": 241
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Efficacy",
+     "text": "The 12-month Kaplan-Meier estimated survival rate was 99.6% (95% CI, 97.0 to 99.9) with bosutinib and 97.9% (95% CI, 95.0 to 99.1) with imatinib."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-teae-g3",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+    "assessment": "From first dose to 28 days after the last dose",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 56.3
+     },
+     {
+      "group": "Imatinib",
+      "percent": 42.6
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Safety",
+     "text": "Grade 3 or higher TEAEs occurred in 56.3% of patients receiving bosutinib, most commonly (incidence ≥ 10%) ALT increase (19.0%) and thrombocytopenia (13.8%). Grade 3 or higher TEAEs occurred in 42.6% of patients receiving imatinib, most commonly neutropenia (12.1%)."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-ae-discontinuation",
+    "kind": "reported-percentage",
+    "endpoint": "Adverse events leading to discontinuation",
+    "assessment": "During study treatment",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 14.2
+     },
+     {
+      "group": "Imatinib",
+      "percent": 10.6
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Safety",
+     "text": "In the bosutinib group, 14.2% of patients treated discontinued therapy because of AEs compared with 10.6% in the imatinib group."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-tr-ae-discontinuation",
+    "kind": "reported-percentage",
+    "endpoint": "Discontinuation owing to treatment-related adverse events as the primary reason",
+    "assessment": "During study treatment",
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 12.7
+     },
+     {
+      "group": "Imatinib",
+      "percent": 8.7
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Patients and Treatments",
+     "text": "Discontinuation owing to treatment-related AEs as the primary reason occurred in 12.7% of patients in the bosutinib group and 8.7% in the imatinib group."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-liver-g3",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 or higher liver function adverse events",
+    "assessment": "From first dose to 28 days after the last dose",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 24.3
+     },
+     {
+      "group": "Imatinib",
+      "percent": 4.2
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Results › Safety",
+     "text": "Liver function AEs occurred in 39.9% of patients receiving bosutinib and in 13.6% of patients receiving imatinib; grade 3 or higher events occurred in 24.3% and 4.2% of patients, respectively."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-diarrhoea-g3",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 or higher diarrhoea",
+    "assessment": "From first dose to 28 days after the last dose",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 7.8
+     },
+     {
+      "group": "Imatinib",
+      "percent": 0.8
+     }
+    ],
+    "source": {
+     "section": "abstract",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Abstract",
+     "text": "Grade ≥ 3 diarrhea (7.8% v 0.8%) and increased ALT (19.0% v 1.5%) and AST (9.7% v 1.9%) levels were more common with bosutinib."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-alt-g3",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 or higher increased alanine aminotransferase",
+    "assessment": "From first dose to 28 days after the last dose",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 19.0
+     },
+     {
+      "group": "Imatinib",
+      "percent": 1.5
+     }
+    ],
+    "source": {
+     "section": "abstract",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Abstract",
+     "text": "Grade ≥ 3 diarrhea (7.8% v 0.8%) and increased ALT (19.0% v 1.5%) and AST (9.7% v 1.9%) levels were more common with bosutinib."
+    }
+   },
+   {
+    "cohort": "p854-bfore-safety",
+    "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia in the BFORE trial, safety population",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "29091516-ast-g3",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 or higher increased aspartate aminotransferase",
+    "assessment": "From first dose to 28 days after the last dose",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "Bosutinib",
+      "percent": 9.7
+     },
+     {
+      "group": "Imatinib",
+      "percent": 1.9
+     }
+    ],
+    "source": {
+     "section": "abstract",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5966023/",
+     "location": "Abstract",
+     "text": "Grade ≥ 3 diarrhea (7.8% v 0.8%) and increased ALT (19.0% v 1.5%) and AST (9.7% v 1.9%) levels were more common with bosutinib."
+    }
+   }
+  ]
+ },
+ "paperResultReviews": {
+  "31800611": {
+   "pmid": "31800611",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Ketorolac": {
+     "decision": "unsure",
+     "note": "Ketorolac has no drug record in the corpus, so the arm cannot be linked to a drug id; the label is an assigned trial arm (30 mg once before incision)."
+    },
+    "Placebo": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Placebo",
+     "evidence": "Each patient was randomly assigned on a 1:1 ratio to receive either 30 mg of ketorolac or a placebo during the induction of anesthesia (pre-incision)."
+    }
+   },
+   "endpoints": {
+    "Postoperative major bleeding": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    }
+   }
+  },
+  "31868905": {
+   "pmid": "31868905",
+   "reviewedBy": "Claude",
+   "groups": {
+    "FOLFIRI plus cetuximab": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "FOLFIRI plus cetuximab",
+     "drugIds": [
+      "folfiri",
+      "cetuximab"
+     ],
+     "evidence": "In short, the FIRE-3 study was an open-label randomized phase III study conducted in Germany and Austria testing first-line efficacy of 5-flurouracil, leucovorin, irinotecan (FOLFIRI) plus either cetuximab or bevacizumab in 592 KRAS exon 2 wild-type patients."
+    },
+    "FOLFIRI plus bevacizumab": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "FOLFIRI plus bevacizumab",
+     "drugIds": [
+      "folfiri",
+      "bevacizumab"
+     ],
+     "evidence": "In short, the FIRE-3 study was an open-label randomized phase III study conducted in Germany and Austria testing first-line efficacy of 5-flurouracil, leucovorin, irinotecan (FOLFIRI) plus either cetuximab or bevacizumab in 592 KRAS exon 2 wild-type patients."
+    },
+    "CMS1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Consensus molecular subgroup (CMS)",
+     "evidence": "Consensus molecular subgroups (CMS) based on gene-expression analysis have gained attention since being published by Guinney et al. [5]."
+    },
+    "CMS2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Consensus molecular subgroup (CMS)",
+     "evidence": "Consensus molecular subgroups (CMS) based on gene-expression analysis have gained attention since being published by Guinney et al. [5]."
+    },
+    "CMS3": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Consensus molecular subgroup (CMS)",
+     "evidence": "Consensus molecular subgroups (CMS) based on gene-expression analysis have gained attention since being published by Guinney et al. [5]."
+    },
+    "CMS4": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Consensus molecular subgroup (CMS)",
+     "evidence": "Consensus molecular subgroups (CMS) based on gene-expression analysis have gained attention since being published by Guinney et al. [5]."
+    }
+   },
+   "endpoints": {}
+  },
+  "29055056": {
+   "pmid": "29055056",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Everolimus": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Everolimus",
+     "drugIds": [
+      "everolimus"
+     ],
+     "evidence": "RADIANT‐4 was a prospective, double‐blind, randomized, parallel‐group, placebo‐controlled, multicenter phase III study in which everolimus 10 mg/d was compared with placebo, both with best supportive care"
+    },
+    "Placebo": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Placebo",
+     "evidence": "RADIANT‐4 was a prospective, double‐blind, randomized, parallel‐group, placebo‐controlled, multicenter phase III study in which everolimus 10 mg/d was compared with placebo, both with best supportive care"
+    }
+   },
+   "endpoints": {
+    "Tumour shrinkage": {
+     "decision": "none",
+     "note": "Response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Stable disease as best response": {
+     "decision": "none",
+     "note": "Response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Drug-related stomatitis, any grade": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Drug-related stomatitis, grade 3 or 4": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Drug-related non-infectious pneumonitis, any grade": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    }
+   }
+  },
+  "29091516": {
+   "pmid": "29091516",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Bosutinib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Bosutinib",
+     "drugIds": [
+      "bosutinib"
+     ],
+     "evidence": "536 patients were randomly assigned to receive bosutinib (n = 268) or imatinib (n = 268)"
+    },
+    "Imatinib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Imatinib",
+     "drugIds": [
+      "imatinib"
+     ],
+     "evidence": "536 patients were randomly assigned to receive bosutinib (n = 268) or imatinib (n = 268)"
+    }
+   },
+   "endpoints": {
+    "Major molecular response at 12 months": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Complete cytogenetic response by 12 months": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Cumulative incidence of major molecular response": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Cumulative incidence of complete cytogenetic response": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Progression to accelerated or blast phase": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Cumulative incidence of event-free survival events at 12 months": {
+     "decision": "none",
+     "note": "Response or time-to-response measure specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Discontinuation owing to treatment-related adverse events as the primary reason": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Grade 3 or higher liver function adverse events": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Grade 3 or higher diarrhoea": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Grade 3 or higher increased alanine aminotransferase": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    },
+    "Grade 3 or higher increased aspartate aminotransferase": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; not one of the canonical endpoint ids."
+    }
+   }
+  }
+ }
+}

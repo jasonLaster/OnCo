@@ -1,0 +1,244 @@
+{
+  "41562063": [
+    {
+      "id": "41562063-pcr",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Pathological complete response at mastectomy after docetaxel, trastuzumab and pertuzumab",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Therapeutic interventions",
+        "text": "No residual invasive carcinoma was identified in the breast (Miller–Payne grade 5; pCR). All axillary lymph nodes (n = 10) and cervical level III–V lymph nodes (n = 23) were negative for metastasis, and all surgical margins were clear. Representative histology is shown in Figure 3. The final pathological stage was ypT0N0."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "measure": "Miller–Payne grade",
+      "measureUnit": "grade",
+      "groups": [
+        {
+          "group": "Patient with HER2-positive breast cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "41562063-relapse",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Performance status at detection of brain metastases without extracranial recurrence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Follow-up and outcomes",
+        "text": "The patient remained disease-free until January 2025 when she developed persistent occipital headaches. A brain CT scan performed at an outside facility revealed an enhancing lesion consistent with brain metastases, while restaging CT showed no extracranial recurrence. The ECOG performance status was 1."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "measure": "ECOG score",
+      "measureUnit": "points",
+      "groups": [
+        {
+          "group": "Patient with HER2-positive breast cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "41562063-hand-foot",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Hand-foot syndrome on pyrotinib and capecitabine",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Follow-up and outcomes",
+        "text": "On 15 January 2025, systemic therapy was switched to oral pyrotinib given once each day at a 400 mg dose, combined with capecitabine dosed at 1.0 g/m² twice daily on days 1–14 of every 21-day cycle. The only adverse event noted was grade 1 hand-foot syndrome."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "measure": "grade",
+      "measureUnit": "grade",
+      "groups": [
+        {
+          "group": "Patient with HER2-positive breast cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "41562063-may",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Performance status at follow-up on pyrotinib and capecitabine in May 2025",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Follow-up and outcomes",
+        "text": "At the last presubmission follow-up in May 2025, the patient was alive with controlled neurologic symptoms and preserved quality of life (ECOG 1). At the most recent follow-up in November 2025, she remained alive without new neurologic symptoms and continued on pyrotinib plus capecitabine with stable intracranial disease."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "measure": "ECOG score",
+      "measureUnit": "points",
+      "groups": [
+        {
+          "group": "Patient with HER2-positive breast cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "41562063-axillary",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Axillary lymph nodes negative for metastasis at surgery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Therapeutic interventions",
+        "text": "All axillary lymph nodes (n = 10) and cervical level III–V lymph nodes (n = 23) were negative for metastasis, and all surgical margins were clear."
+      },
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "analysisUnit": "specimens",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Axillary nodes",
+          "numerator": 10,
+          "denominator": 10
+        }
+      ]
+    },
+    {
+      "id": "41562063-cervical",
+      "cohort": "p726-feng",
+      "population": "One patient with stage IIIC HER2-positive breast cancer at diagnosis",
+      "endpoint": "Cervical level III to V lymph nodes negative for metastasis at surgery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12813026/",
+        "location": "Therapeutic interventions",
+        "text": "All axillary lymph nodes (n = 10) and cervical level III–V lymph nodes (n = 23) were negative for metastasis, and all surgical margins were clear."
+      },
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "analysisUnit": "specimens",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Cervical level III to V nodes",
+          "numerator": 23,
+          "denominator": 23
+        }
+      ]
+    }
+  ],
+  "34597589": [
+    {
+      "id": "34597589-prognostic",
+      "cohort": "p726-ecotypes",
+      "population": "Lymphoma ecotypes across diffuse large B-cell lymphoma datasets",
+      "endpoint": "Lymphoma ecotypes significantly associated with survival",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205168/",
+        "location": "De Novo Reconstruction of Multicellular Ecosystems in DLBCL",
+        "text": "Across datasets, 89% (8 of 9) of LEs were significantly prognostic (Figure 6C) and most remained prognostic after multivariable adjustment for previously defined subtypes, emphasizing their distinctiveness (Figure S6B; Table S4)."
+      },
+      "kind": "reported-percentage",
+      "endpointType": "clinical",
+      "analysisUnit": "features",
+      "assessment": "Survival analyses across datasets before adjustment for molecular subtypes",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lymphoma ecotypes",
+          "percent": 89,
+          "numerator": 8,
+          "denominator": 9
+        }
+      ]
+    },
+    {
+      "id": "34597589-cd8",
+      "cohort": "p726-remodlb",
+      "population": "REMoDL-B tumour profiles from patients with untreated diffuse large B-cell lymphoma",
+      "endpoint": "CD8 T cell S1 association with differential benefit in the adjusted overall survival ranking",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205168/",
+        "location": "Prediction of Therapeutic Benefit with DLBCL EcoTyper",
+        "text": "Across 44 ranked states, CD8 T cell S1 was most significantly associated with therapeutic benefit from RB-CHOP (P = 0.004 and Q = 0.04; Figures 7B and S7A)."
+      },
+      "kind": "comparison-test",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        "RB-CHOP",
+        "R-CHOP"
+      ],
+      "endpointDefinition": "Ranking based on within-arm survival associations, not a direct estimate of treatment effect.",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "falseDiscoveryRate": 0.04
+      },
+      "context": {
+        "location": "Prediction of Therapeutic Benefit with DLBCL EcoTyper",
+        "text": "The resulting metric, which we termed adjusted OS z-score, assigned higher values to states that predict a greater therapeutic benefit from RB-CHOP than R-CHOP (Figures 7B and S7A,B)."
+      }
+    },
+    {
+      "id": "34597589-le5",
+      "cohort": "p726-remodlb",
+      "population": "REMoDL-B tumour profiles from patients with untreated diffuse large B-cell lymphoma",
+      "endpoint": "Enrichment of lymphoma ecotype LE5 among top-ranked cell states",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205168/",
+        "location": "Prediction of Therapeutic Benefit with DLBCL EcoTyper",
+        "text": "Moreover, among lymphoma ecotypes, LE5 (the parent ecotype of CD8 T cell S1) was significantly enriched among top-ranking states (P = 0.009 and Q = 0.09, GSEA), implying a community-level response phenotype (Figure 7B)."
+      },
+      "kind": "comparison-test",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Cell states in LE5",
+        "Other ranked cell states"
+      ],
+      "endpointDefinition": "Ranking based on within-arm survival associations, not a direct estimate of treatment effect.",
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "falseDiscoveryRate": 0.09,
+        "test": "GSEA"
+      },
+      "context": {
+        "location": "Prediction of Therapeutic Benefit with DLBCL EcoTyper",
+        "text": "The resulting metric, which we termed adjusted OS z-score, assigned higher values to states that predict a greater therapeutic benefit from RB-CHOP than R-CHOP (Figures 7B and S7A,B)."
+      }
+    }
+  ]
+}

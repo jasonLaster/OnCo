@@ -1,0 +1,2387 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "804",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-arizmendi-fact-gp5-tolerability-efect-2024",
+      "kind": "paper",
+      "name": "The FACT-GP5 as a global tolerability measure: responsiveness and robustness to missing assessments",
+      "aka": [],
+      "tldr": "In a secondary analysis of 618 postmenopausal women with HR-positive advanced breast cancer in the EFECT trial (fulvestrant versus exemestane), within-person increases in clinician-reported CTCAE grade (OR 1.69), ECOG performance status (OR 1.73), and FACT nausea (OR 2.09) were associated with higher FACT-GP5 side-effect bother; accounting for missing assessments attenuated the linear time trend.",
+      "summary": "Arizmendi and colleagues evaluated the longitudinal trajectory, responsiveness, and missing-data sensitivity of the single-item Functional Assessment of Cancer Therapy GP5 (FACT-GP5) tolerability measure using data from 618 postmenopausal women with hormone receptor-positive advanced or metastatic breast cancer who completed at least one FACT-GP5 assessment in the randomized, double-blind EFECT trial (NCT00065325) comparing fulvestrant with exemestane. Under a missing-at-random cumulative link mixed model over six months, odds of greater side-effect bother increased linearly over time (OR 1.42, 95% CI 1.12 to 1.79), but in pattern mixture sensitivity models accounting for missing assessments, the linear trend was no longer statistically significant (OR 1.31, 95% CI 0.99 to 1.75) while more missing assessments were associated with higher bother (OR 1.19, 95% CI 1.03 to 1.38). Controlling for time, higher within-person CTCAE grade (OR 1.69), ECOG performance status (OR 1.73), and patient-reported nausea (OR 2.09), pain, hot flashes, and lack of energy were associated with higher FACT-GP5 bother.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1007/s11136-024-03740-x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39046616/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-hr-positive",
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Quality of Life Research",
+      "year": 2024,
+      "doi": "10.1007/s11136-024-03740-x",
+      "pmid": "39046616",
+      "authors": "Arizmendi C, Zhu Y, Khan M, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11452438",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "secondary-analysis",
+      "participants": 618,
+      "findings": [
+        "In 618 EFECT trial patients, within-person increases in CTCAE grade (OR 1.69, 95% CI 1.32 to 2.16), ECOG performance status (OR 1.73, 95% CI 1.32 to 2.26), and FACT-GP2 nausea (OR 2.09, 95% CI 1.74 to 2.51) were associated with higher FACT-GP5 side-effect bother.",
+        "Under a missing-at-random model, odds of higher FACT-GP5 bother increased over six months (OR 1.42, 95% CI 1.12 to 1.79), but controlling for missing assessments in pattern mixture models attenuated the linear trend (OR 1.31, 95% CI 0.99 to 1.75) and showed higher bother with more missing assessments (OR 1.19, 95% CI 1.03 to 1.38)."
+      ],
+      "whatItMeans": "The single-item FACT-GP5 tracks within-person changes in clinician-rated toxicity, performance status, and symptoms, but longitudinal summaries of side-effect bother over time can be biased if patients with worse bother drop out earlier.",
+      "caveats": [
+        "Secondary methodological analysis pooling both endocrine therapy arms (fulvestrant and exemestane) without comparing tolerability between randomized arms.",
+        "FACT-GP5 completion fell to 36.89% (228 of 618 patients) by month six, and pattern mixture models showed that missingness was associated with worse reported side-effect bother and modified the nausea association (interaction OR 1.15, 95% CI 1.03 to 1.28).",
+        "Analysis was restricted to 618 of 693 randomized patients who completed at least one FACT-GP5 assessment and to the first six months of endocrine therapy, so results may not generalize to chemotherapy or targeted agents."
+      ]
+    },
+    {
+      "id": "paper-jiang-docetaxel-vs-cisplatin-postop-rt-oscc-2024",
+      "kind": "paper",
+      "name": "Postoperative radiotherapy with docetaxel versus cisplatin for high-risk oral squamous cell carcinoma: a randomized phase II trial with exploratory analysis of ITGB1 as a potential predictive biomarker",
+      "aka": [],
+      "tldr": "In a single-center randomized phase II trial of 224 patients with high-risk resected stage III to IV oral squamous cell carcinoma, postoperative docetaxel-radiotherapy did not significantly improve 2-year disease-free survival versus cisplatin-radiotherapy (63.7% versus 56.1%, HR 0.92, p = 0.55) or overall survival (71.2% versus 70.4%, HR 0.87, p = 0.56), but caused less grade 3 to 4 neutropenia (0.9% versus 21.4%, p < 0.001).",
+      "summary": "Jiang and colleagues conducted a phase II, open-label, single-center randomized trial (NCT02923258) enrolling 224 patients with stage III to IV resectable oral squamous cell carcinoma and high-risk pathologic features (extranodal extension, positive surgical margins, or two or more positive regional lymph nodes) to receive postoperative intensity-modulated radiotherapy concurrently with either docetaxel (Doc-RT, n = 112) or cisplatin (Cis-RT, n = 112). After a median follow-up of 28.8 months, the trial did not meet its primary endpoint: 2-year disease-free survival was 63.7% with Doc-RT versus 56.1% with Cis-RT (HR 0.92, 95% CI 0.61 to 1.4; p = 0.55), and 2-year overall survival was 71.2% versus 70.4% (HR 0.87, 95% CI 0.55 to 1.38; p = 0.56). Doc-RT had lower rates of grade 3 to 4 neutropenia (1 of 110 versus 24 of 112; p < 0.001) and grade 3 dysphagia (5.5% versus 14.3%; p = 0.028) but numerically more grade 3 oral mucositis (29.1% versus 19.6%; p = 0.1). Exploratory subgroup analyses suggested lower DFS hazard with Doc-RT in patients with two or more positive lymph nodes (HR 0.41) and higher 2-year DFS with low versus high ITGB1 expression within the Doc-RT arm (73.8% versus 48.7%, p = 0.016).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1186/s12916-024-03541-6"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39075531/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "head-and-neck"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "docetaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "BMC Medicine",
+      "year": 2024,
+      "doi": "10.1186/s12916-024-03541-6",
+      "pmid": "39075531",
+      "authors": "Jiang W, Chen L, Li R, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11287860",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "primary-report",
+      "participants": 224,
+      "findings": [
+        "After a median follow-up of 28.8 months in 224 randomized patients, 2-year disease-free survival was 63.7% with Doc-RT versus 56.1% with Cis-RT (HR 0.92, 95% CI 0.61 to 1.4; p = 0.55) and 2-year overall survival was 71.2% versus 70.4% (HR 0.87, 95% CI 0.55 to 1.38; p = 0.56).",
+        "Doc-RT caused less grade 3 to 4 neutropenia (1 of 110 versus 24 of 112 [21.4%]; p < 0.001) and grade 3 dysphagia (5.5% versus 14.3%; p = 0.028), while grade 3 oral mucositis was 29.1% versus 19.6% (p = 0.1).",
+        "In exploratory analyses, DFS favored Doc-RT in patients with two or more positive lymph nodes (HR 0.41, 95% CI 0.18 to 0.91; p = 0.028), and within the Doc-RT arm low ITGB1 expression was associated with higher 2-year DFS than high ITGB1 expression (73.8% versus 48.7%; p = 0.016)."
+      ],
+      "whatItMeans": "Postoperative docetaxel with radiotherapy was not shown to be superior to cisplatin-radiotherapy for disease-free survival and was not designed as a non-inferiority trial, so wide confidence intervals leave meaningful efficacy differences unexcluded even though hematologic toxicity was lower.",
+      "caveats": [
+        "Open-label, single-center phase II superiority trial powered for a large DFS hazard ratio of 0.5788; the primary endpoint was not met and the trial was not powered to establish non-inferiority.",
+        "Adverse events were analyzed per protocol (Doc-RT n = 110, Cis-RT n = 112) rather than by intention to treat, and two patients randomized to Doc-RT switched to weekly cisplatin after docetaxel hypersensitivity.",
+        "Subgroup analyses (multiple metastatic lymph nodes) and ITGB1 biomarker analyses (206 of 224 patients with archival tissue) were exploratory without multiplicity adjustment or formal treatment-by-biomarker interaction testing."
+      ]
+    },
+    {
+      "id": "paper-peipert-fact-gp5-oxaliplatin-nsabp-r04-2024",
+      "kind": "paper",
+      "name": "Overall side effect assessment of oxaliplatin toxicity in rectal cancer patients in NRG oncology/NSABP R04",
+      "aka": [],
+      "tldr": "In 1132 stage II to III rectal cancer patients in the NSABP R-04 neoadjuvant chemoradiotherapy trial, adding oxaliplatin to fluoropyrimidine chemoradiotherapy increased the adjusted odds of reporting moderate-to-high FACT-GP5 side-effect bother after treatment (OR 1.58, 95% CI 1.22 to 2.05).",
+      "summary": "Peipert and colleagues performed a secondary patient-reported outcome analysis of the randomized phase III NSABP R-04 trial (NCT00058474) in 1132 patients with stage II to III rectal cancer randomized after the oxaliplatin amendment to neoadjuvant radiotherapy with 5-fluorouracil or capecitabine, with or without weekly oxaliplatin. Immediately after chemoradiotherapy, 1082 of 1087 eligible respondents completed the single-item FACT-GP5 side-effect bother question. In multivariable logistic regression adjusting for baseline GP5 and patient characteristics, patients randomized to oxaliplatin were more likely to report moderate-to-high bother (OR 1.58, 95% CI 1.22 to 2.05). Moderate-to-high baseline GP5 bother (OR 2.30, 95% CI 1.35 to 3.93) and female sex (OR 1.53, 95% CI 1.15 to 2.04) were also associated with higher post-treatment bother, with no significant treatment-by-gender interaction (p = 0.956).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1007/s11136-024-03746-5"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39080091/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Quality of Life Research",
+      "year": 2024,
+      "doi": "10.1007/s11136-024-03746-5",
+      "pmid": "39080091",
+      "authors": "Peipert JD, Roydhouse J, Tighiouart M, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11541265",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "secondary-analysis",
+      "participants": 1132,
+      "findings": [
+        "In multivariable logistic regression among 1132 NSABP R-04 participants, randomization to oxaliplatin was associated with higher odds of moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy (OR 1.58, 95% CI 1.22 to 2.05).",
+        "Baseline moderate-to-high GP5 bother (OR 2.30, 95% CI 1.35 to 3.93) and female sex (OR 1.53, 95% CI 1.15 to 2.04) were also associated with post-chemoradiotherapy bother, without a statistically significant treatment-by-gender interaction (p = 0.956)."
+      ],
+      "whatItMeans": "Patient-reported overall side-effect bother on the single-item FACT-GP5 captured the added toxicity burden of oxaliplatin during neoadjuvant rectal chemoradiotherapy, supporting its sensitivity to regimen tolerability differences.",
+      "caveats": [
+        "Secondary PRO substudy restricted to 1132 of 1608 randomized NSABP R-04 patients who had baseline and follow-up PRO data and were randomized after the protocol amendment adding oxaliplatin.",
+        "Outcomes were assessed at the end of neoadjuvant chemoradiotherapy only; long-term post-surgical tolerability and oncologic efficacy were not evaluated in this report.",
+        "Participants were predominantly Non-Hispanic White (85.3%) and English-, French-, or Spanish-speaking volunteers to the PRO substudy."
+      ]
+    },
+    {
+      "id": "paper-kuo-psma-pet-quantitative-vision-mcrpc-2024",
+      "kind": "paper",
+      "name": "Quantitative 68Ga-PSMA-11 PET and Clinical Outcomes in Metastatic Castration-resistant Prostate Cancer Following 177Lu-PSMA-617 (VISION Trial)",
+      "aka": [],
+      "tldr": "In an exploratory secondary analysis of 826 VISION trial patients with PSMA-positive mCRPC, higher baseline whole-body tumor SUVmean on 68Ga-PSMA-11 PET/CT predicted better outcomes with 177Lu-PSMA-617 plus standard of care (per-unit rPFS HR 0.86, OS HR 0.88, ORR OR 1.39), with larger relative gains in the highest SUVmean quartile (rPFS HR 0.34, OS HR 0.47) than in the lowest quartile (rPFS HR 0.75, OS HR 0.87) and no identifiable optimal cut-point.",
+      "summary": "Kuo and colleagues conducted an FDA-required exploratory secondary analysis of baseline quantitative 68Ga-PSMA-11 PET/CT scans from 826 of 831 randomized patients with pretreated PSMA-positive metastatic castration-resistant prostate cancer in the phase 3 VISION trial (NCT03511664; 177Lu-PSMA-617 plus standard of care [n = 548] versus standard of care only [n = 278]). In treatment-adjusted multivariable models in the 177Lu-PSMA-617 plus SOC arm, each 1-unit increase in whole-body tumor SUVmean was associated with lower hazard of radiographic progression or death (HR 0.86, 95% CI 0.82 to 0.90; P < 0.001) and death (HR 0.88, 95% CI 0.84 to 0.91; P < 0.001), and higher odds of objective response (OR 1.39, 95% CI 1.22 to 1.58; P < 0.001) and confirmed PSA response (OR 1.23, 95% CI 1.16 to 1.31; P < 0.001), whereas higher tumor load was associated with worse rPFS (HR 1.02) and OS (HR 1.04). Across whole-body SUVmean quartiles, 177Lu-PSMA-617 plus SOC had longer median rPFS and OS in all quartiles, with stronger hazard ratios in the highest quartile (rPFS 13.8 versus 3.9 months, HR 0.34; OS 21.4 versus 15.0 months, HR 0.47) than in the lowest quartile (rPFS 5.8 versus 4.0 months, HR 0.75; OS 14.5 versus 11.3 months, HR 0.87). Maximally selected rank statistics identified no meaningful optimal SUVmean cut-point.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1148/radiol.233460"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39162634/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "prostate"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Radiology",
+      "year": 2024,
+      "doi": "10.1148/radiol.233460",
+      "pmid": "39162634",
+      "authors": "Kuo PH, Morris MJ, Hesterman J, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11366674",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "biomarker-substudy",
+      "participants": 826,
+      "findings": [
+        "In treatment-adjusted multivariable models of 177Lu-PSMA-617 plus SOC, higher whole-body tumor SUVmean was associated with lower rPFS hazard (HR 0.86, 95% CI 0.82 to 0.90; P < 0.001), lower OS hazard (HR 0.88, 95% CI 0.84 to 0.91; P < 0.001), higher ORR (OR 1.39, 95% CI 1.22 to 1.58; P < 0.001), and higher confirmed PSA response (OR 1.23, 95% CI 1.16 to 1.31; P < 0.001).",
+        "In the highest whole-body SUVmean quartile, 177Lu-PSMA-617 plus SOC versus SOC only achieved median rPFS of 13.8 versus 3.9 months (HR 0.34, 95% CI 0.20 to 0.56) and median OS of 21.4 versus 15.0 months (HR 0.47, 95% CI 0.32 to 0.68), compared with rPFS 5.8 versus 4.0 months (HR 0.75, 95% CI 0.45 to 1.26) and OS 14.5 versus 11.3 months (HR 0.87, 95% CI 0.60 to 1.27) in the lowest quartile."
+      ],
+      "whatItMeans": "Among patients already selected as PSMA-positive by VISION visual read criteria, higher quantitative whole-body SUVmean was associated with larger benefit from 177Lu-PSMA-617, but no threshold cleanly separated non-responders, so visual eligibility remains the tested clinical standard.",
+      "caveats": [
+        "Exploratory secondary analysis of VISION, which was not powered for quantitative PET subgroup analyses, and funded by Novartis with five Novartis employee coauthors.",
+        "All participants were pre-selected by visual 68Ga-PSMA-11 PET/CT eligibility rules, so results do not address visually PSMA-negative patients or other PSMA radiotracers.",
+        "PET scanner models and acquisition or reconstruction parameters varied across sites, and quantitative SUVmean segmentation requires standardization before routine clinical use.",
+        "Confidence intervals for rPFS (HR 0.75, 95% CI 0.45 to 1.26) and OS (HR 0.87, 95% CI 0.60 to 1.27) crossed 1 in the lowest SUVmean quartile."
+      ]
+    }
+  ],
+  "paperResults": {
+    "39046616": [
+      {
+        "id": "39046616-fact-gp5-linear-trajectory-mar",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother over six months (linear time trajectory, MAR model)",
+        "endpointDefinition": "Cumulative link mixed model odds of reporting a higher category on the 5-point FACT-GP5 side-effect bother item per monthly timepoint assuming missing at random",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "group": "Monthly timepoint increase (linear trend)",
+        "referenceGroup": "Prior monthly timepoint",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.42,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.12,
+          "upper": 1.79
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Model 1 - trajectory of the FACT-GP5",
+          "text": "The FACT-GP5 demonstrated a significant linear and quadratic trajectory over the six-month period. Patients had increasing odds of greater side-effect bother via the FACT-GP5 (OR = 1.42, 95% CI = 1.12, 1.79) as time progressed."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-linear-trajectory-pmm",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother over six months (linear time trajectory, pattern mixture model)",
+        "endpointDefinition": "Cumulative link mixed model odds of higher FACT-GP5 side-effect bother per monthly timepoint adjusting for number of missing assessments under missing-not-at-random sensitivity analysis",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "single-group",
+        "analysis": "exploratory",
+        "group": "Monthly timepoint increase (linear trend, PMM)",
+        "referenceGroup": "Prior monthly timepoint",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.31,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.99,
+          "upper": 1.75
+        },
+        "statedSignificance": "not-significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Pattern mixture model sensitivity analyses",
+          "text": "In Model 1, including the number of missing assessments as a predictor resulted in the linear trajectory of the FACT-GP5 no longer being significant (OR = 1.31, 95% CI = 0.99, 1.75). The quadratic trend remained significant (OR = 0.95, 95% CI = 0.92, 0.98)."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-missing-assessments-pmm",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother per additional missing assessment (pattern mixture model)",
+        "endpointDefinition": "Association between number of missing FACT-GP5 assessments and severity of side-effect bother in the pattern mixture model",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "Higher number of missing FACT-GP5 assessments",
+        "referenceGroup": "Fewer missing FACT-GP5 assessments",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.19,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.38
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Pattern mixture model sensitivity analyses",
+          "text": "There was a positive, significant relationship between number of missing assessments and severity of side-effect bother, indicating that higher numbers of missing assessments were associated with more severe side-effect bother (OR = 1.19, 95% CI = 1.03, 1.38)."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-ctcae-grade",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother per 1-point within-person increase in CTCAE grade",
+        "endpointDefinition": "Cumulative link mixed model odds of selecting a higher FACT-GP5 side-effect bother category per 1-point within-person increase in person-mean-centered clinician-reported CTCAE v3.0 grade controlling for time",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "1-point within-person increase in CTCAE grade",
+        "referenceGroup": "Person-mean CTCAE grade",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.69,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.32,
+          "upper": 2.16
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Models 2–3 - FACT-GP5 and clinician-reported measures",
+          "text": "Within patient, for every one-point increase in CTCAE grade, a patient was 1.69 times more likely (95% CI = 1.32, 2.16) to select a response option indicating higher side-effect bother on the FACT-GP5."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-ecog-status",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother per 1-point within-person increase in ECOG performance status",
+        "endpointDefinition": "Cumulative link mixed model odds of selecting a higher FACT-GP5 side-effect bother category per 1-point within-person increase in clinician-reported ECOG performance status controlling for time",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "1-point within-person increase in ECOG performance status",
+        "referenceGroup": "Person-mean ECOG performance status",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.73,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.32,
+          "upper": 2.26
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Models 2–3 - FACT-GP5 and clinician-reported measures",
+          "text": "For every one-point increase in ECOG performance status, a patient was 1.73 times more likely to select a response option indicating higher side-effect bother on the FACT-GP5 (95% CI = 1.32, 2.26)."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-nausea",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother per 1-unit within-person increase in FACT-GP2 nausea",
+        "endpointDefinition": "Cumulative link mixed model odds of higher FACT-GP5 side-effect bother per 1-unit within-person increase in FACT-GP2 nausea severity controlling for time and other FACT side-effect items",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Higher than person-mean FACT-GP2 nausea severity",
+        "referenceGroup": "Person-mean FACT-GP2 nausea severity",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 2.09,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.74,
+          "upper": 2.51
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Model 4 - FACT-GP5 and FACT side effect items",
+          "text": "Controlling for time and each other side effect included in the model, if a patient reported higher than their average level of pain (FACT-GP4), nausea (FACT-GP2), or lack of energy (FACT-GP1), they were more likely (OR = 1.31–2.09) to report higher levels of side-effect bother via the FACT-GP5, with nausea having the strongest association with bother (OR = 2.09, 95% CI = 1.74, 2.51)."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      },
+      {
+        "id": "39046616-fact-gp5-nausea-missing-interaction",
+        "cohort": "p804-efect-fact-gp5",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Higher FACT-GP5 side-effect bother (interaction of nausea severity by number of missing assessments)",
+        "endpointDefinition": "Interaction odds ratio between within-person FACT-GP2 nausea severity and number of missing assessments in pattern mixture sensitivity model",
+        "endpointType": "patient-reported",
+        "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "Nausea severity by number of missing assessments interaction",
+        "referenceGroup": "Main effect with zero additional missing assessments",
+        "adjustment": "adjusted",
+        "nAnalysed": 618,
+        "estimate": 1.15,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.28
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452438/",
+          "location": "Results › Pattern mixture model sensitivity analyses",
+          "text": "For nausea, there was a significant interaction effect between severity of nausea and number of missing assessments (OR = 1.15, 95% CI = 1.03, 1.28)."
+        },
+        "context": {
+          "location": "Methods › Data",
+          "text": "All randomized patients who completed at least one FACT-GP5 assessment (n = 618) were included in the current analyses."
+        }
+      }
+    ],
+    "39075531": [
+      {
+        "id": "39075531-dfs-2y-landmark",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Disease-free survival",
+        "endpointDefinition": "Time from randomization to the first recurrence or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 224,
+        "nEvents": 98,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "n": 112,
+            "percent": 63.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 55.2,
+              "upper": 73.2
+            }
+          },
+          {
+            "group": "Cis-RT",
+            "n": 112,
+            "percent": 56.1,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 49.3,
+              "upper": 67.7
+            }
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.55,
+          "relation": "equal",
+          "test": "Two-sided log-rank test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months), 98 DFS events occurred, with 47 in the Doc-RT arm (25 local regional progressions (LRP), 15 distant metastases (DM), 4 LRP with DM, 1 s primary tumor (SPT) and 2 deaths as first events) and 51 in the Cis-RT arm (including 27 LRP, 15 DM, 5 LRP with DM, 1 SPT and 4 deaths as first events). The 2-year DFS was 63.7% (95% CI, 55.2% to 73.2%) in the Doc-RT arm versus 56.1% (95% CI, 49.3% to 67.7%) in the Cis-RT arm (p = 0.55; Fig. 2A)."
+        },
+        "context": {
+          "location": "Methods › Sample size and statistics",
+          "text": "A total of 224 subjects (112 per arm) were required… Intention-to-treat (ITT) analysis was used for survival, per-protocol for AEs."
+        }
+      },
+      {
+        "id": "39075531-dfs-hr",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Disease-free survival",
+        "endpointDefinition": "Time from randomization to the first recurrence or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "nAnalysed": 224,
+        "nEvents": 98,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 0.92,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.61,
+          "upper": 1.4
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months), 98 DFS events occurred, with 47 in the Doc-RT arm (25 local regional progressions (LRP), 15 distant metastases (DM), 4 LRP with DM, 1 s primary tumor (SPT) and 2 deaths as first events) and 51 in the Cis-RT arm (including 27 LRP, 15 DM, 5 LRP with DM, 1 SPT and 4 deaths as first events). The 2-year DFS was 63.7% (95% CI, 55.2% to 73.2%) in the Doc-RT arm versus 56.1% (95% CI, 49.3% to 67.7%) in the Cis-RT arm (p = 0.55; Fig. 2A). The hazard ratio (HR) of DFS for docetaxel versus cisplatin was 0.92 (95% CI, 0.61 to 1.4)."
+        },
+        "context": {
+          "location": "Methods › Sample size and statistics",
+          "text": "A total of 224 subjects (112 per arm) were required… Intention-to-treat (ITT) analysis was used for survival, per-protocol for AEs."
+        }
+      },
+      {
+        "id": "39075531-os-2y-landmark",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time in months between the date of random assignment and the date of death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 224,
+        "nEvents": 72,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "n": 112,
+            "percent": 71.2,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 61.5,
+              "upper": 78.8
+            }
+          },
+          {
+            "group": "Cis-RT",
+            "n": 112,
+            "percent": 70.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 61,
+              "upper": 78
+            }
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.56,
+          "relation": "equal",
+          "test": "Two-sided log-rank test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "Overall, 72 deaths occurred, with 34 in the Doc-RT arm and 38 in the Cis-RT arm. Median OS was not reached in both arms. The 2-year OS was 71.2% (95% CI, 61.5% to 78.8%) for the Doc-RT arm versus 70.4% (95% CI, 61% to 78%) for the Cis-RT arm (p = 0.56, Fig. 2B)."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)… A total of 224 subjects (112 per arm) were required"
+        }
+      },
+      {
+        "id": "39075531-os-hr",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time in months between the date of random assignment and the date of death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "nAnalysed": 224,
+        "nEvents": 72,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 0.87,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.55,
+          "upper": 1.38
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "Overall, 72 deaths occurred, with 34 in the Doc-RT arm and 38 in the Cis-RT arm. Median OS was not reached in both arms. The 2-year OS was 71.2% (95% CI, 61.5% to 78.8%) for the Doc-RT arm versus 70.4% (95% CI, 61% to 78%) for the Cis-RT arm (p = 0.56, Fig. 2B). The HR of OS for docetaxel versus cisplatin was 0.87 (95% CI, 0.55 to 1.38)."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)… A total of 224 subjects (112 per arm) were required"
+        }
+      },
+      {
+        "id": "39075531-lrfs-2y-landmark",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Locoregional failure-free survival",
+        "endpointDefinition": "Time in months between random assignment and the date of first locoregional recurrence or death from any cause, whichever occurred first",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 224,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "n": 112,
+            "percent": 76.4
+          },
+          {
+            "group": "Cis-RT",
+            "n": 112,
+            "percent": 71.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "The 2-year LRFS rate was 76.4% for the docetaxel arm versus 71.5% for the cisplatin arm (Fig. 2C)."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)… A total of 224 subjects (112 per arm) were required"
+        }
+      },
+      {
+        "id": "39075531-dmfs-2y-landmark",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Distant metastasis-free survival",
+        "endpointDefinition": "Time from random assignment to the first distant metastasis or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma and high-risk pathologic features (ITT population, NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 224,
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "n": 112,
+            "percent": 81.9
+          },
+          {
+            "group": "Cis-RT",
+            "n": 112,
+            "percent": 77.9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "For DMFS, the 2-year rate was 81.9% in the docetaxel arm versus 77.9% in the cisplatin arm (Fig. 2D)."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)… A total of 224 subjects (112 per arm) were required"
+        }
+      },
+      {
+        "id": "39075531-dfs-hr-multiple-ln-subgroup",
+        "cohort": "p804-oscc-doc-vs-cis-multiple-ln",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Disease-free survival",
+        "endpointDefinition": "Time from randomization to the first recurrence or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Subgroup of randomized high-risk OSCC patients with two or more metastatic lymph nodes (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 0.41,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.18,
+          "upper": 0.91
+        },
+        "hypothesisTest": {
+          "pValue": 0.028,
+          "relation": "equal",
+          "test": "Cox proportional hazards model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "In a subgroup analysis, the HR of DFS for docetaxel versus cisplatin was 0.41 (95% CI, 0.18 to 0.91, p = 0.028) among patients with two or more metastatic lymph nodes, indicating an advantage for the Doc-RT arm (Fig. 3A)."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)"
+        }
+      },
+      {
+        "id": "39075531-lrfs-hr-ene-margin-subgroup",
+        "cohort": "p804-oscc-doc-vs-cis-ene-margin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Locoregional failure-free survival",
+        "endpointDefinition": "Time in months between random assignment and the date of first locoregional recurrence or death from any cause, whichever occurred first",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Subgroup of randomized high-risk OSCC patients with extranodal extension and/or positive surgical margins (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 1.16,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.63,
+          "upper": 2.12
+        },
+        "hypothesisTest": {
+          "pValue": 0.567,
+          "relation": "equal",
+          "test": "Cox proportional hazards model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "Further subgroup analysis of LRFS demonstrated an HR of 1.16 (95% CI, 0.63 to 2.12, p = 0.567) in the ENE and/or positive margins subgroup, and an HR of 0.49 (95% CI, 0.20 to 1.18, p = 0.121) in the multiple lymph node metastasis subgroup."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)"
+        }
+      },
+      {
+        "id": "39075531-lrfs-hr-multiple-ln-subgroup",
+        "cohort": "p804-oscc-doc-vs-cis-multiple-ln",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Locoregional failure-free survival",
+        "endpointDefinition": "Time in months between random assignment and the date of first locoregional recurrence or death from any cause, whichever occurred first",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Subgroup of randomized high-risk OSCC patients with two or more metastatic lymph nodes (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 0.49,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.2,
+          "upper": 1.18
+        },
+        "hypothesisTest": {
+          "pValue": 0.121,
+          "relation": "equal",
+          "test": "Cox proportional hazards model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "Further subgroup analysis of LRFS demonstrated an HR of 1.16 (95% CI, 0.63 to 2.12, p = 0.567) in the ENE and/or positive margins subgroup, and an HR of 0.49 (95% CI, 0.20 to 1.18, p = 0.121) in the multiple lymph node metastasis subgroup."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)"
+        }
+      },
+      {
+        "id": "39075531-dmfs-hr-ene-margin-subgroup",
+        "cohort": "p804-oscc-doc-vs-cis-ene-margin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Distant metastasis-free survival",
+        "endpointDefinition": "Time from random assignment to the first distant metastasis or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Subgroup of randomized high-risk OSCC patients with extranodal extension and/or positive surgical margins (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 1.19,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.75,
+          "upper": 1.91
+        },
+        "hypothesisTest": {
+          "pValue": 0.735,
+          "relation": "equal",
+          "test": "Cox proportional hazards model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "The HR for DMFS was 1.19 (95% CI 0.75–1.91, p = 0.735) in the ENE and/or positive margin subgroup, and 0.20 (95% CI 0.04–0.97, p = 0.105) in the multiple lymph node metastasis subgroup."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)"
+        }
+      },
+      {
+        "id": "39075531-dmfs-hr-multiple-ln-subgroup",
+        "cohort": "p804-oscc-doc-vs-cis-multiple-ln",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Distant metastasis-free survival",
+        "endpointDefinition": "Time from random assignment to the first distant metastasis or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Subgroup of randomized high-risk OSCC patients with two or more metastatic lymph nodes (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Doc-RT",
+        "referenceGroup": "Cis-RT",
+        "adjustment": "unadjusted",
+        "followUp": {
+          "statistic": "median",
+          "value": 28.8,
+          "unit": "months",
+          "spread": {
+            "type": "iqr",
+            "lower": 17,
+            "upper": 49
+          },
+          "method": "not-stated"
+        },
+        "estimate": 0.2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.04,
+          "upper": 0.97
+        },
+        "hypothesisTest": {
+          "pValue": 0.105,
+          "relation": "equal",
+          "test": "Cox proportional hazards model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Survival",
+          "text": "The HR for DMFS was 1.19 (95% CI 0.75–1.91, p = 0.735) in the ENE and/or positive margin subgroup, and 0.20 (95% CI 0.04–0.97, p = 0.105) in the multiple lymph node metastasis subgroup."
+        },
+        "context": {
+          "location": "Results › Survival",
+          "text": "After a median follow-up of 28.8 months (interquartile range (IQR): 17–49 months)"
+        }
+      },
+      {
+        "id": "39075531-itgb1-docrt-2y-dfs",
+        "cohort": "p804-oscc-itgb1-docrt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Disease-free survival",
+        "endpointDefinition": "Time from randomization to the first recurrence or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Doc-RT arm patients with archival tumor evaluated for ITGB1 expression (n = 100)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Tumor ITGB1 immunohistochemistry immunoreactive score (low, medium, high)",
+        "nAnalysed": 100,
+        "groups": [
+          {
+            "group": "Low ITGB1 expression (Doc-RT)",
+            "n": 39,
+            "percent": 73.8,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 56.7,
+              "upper": 84.99
+            }
+          },
+          {
+            "group": "Medium ITGB1 expression (Doc-RT)",
+            "n": 20,
+            "percent": 75.0,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 50.0,
+              "upper": 88.7
+            }
+          },
+          {
+            "group": "High ITGB1 expression (Doc-RT)",
+            "n": 41,
+            "percent": 48.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 32.8,
+              "upper": 62.8
+            }
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.016,
+          "relation": "equal",
+          "test": "Low versus high ITGB1 comparison in Doc-RT arm"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "Stratified by ITGB1 expression level, Doc-RT treated patients with low, medium, and high expression exhibited 2-year DFS of 73.8% (95% CI 56.7 to 84.99%), 75.0% (95% CI 50.0 to 88.7%) and 48.7% (95% CI 32.8 to 62.8%), respectively. In comparison, Cis-RT treated patients with corresponding low, medium, and high ITGB1 expression had 2-year DFS of 54.5% (95% CI 38.7 to 67.7%), 52.4% (95% CI 29.7 to 70.9%) and 58.5% (95% CI 42.0 to 71.8%), respectively (Fig. 4A). Among Doc-RT patients, low ITGB1 expression was associated with improved prognosis compared to high expression, including significantly higher 2-year DFS (73.8% vs 48.7%; p = 0.016, Fig. 4A)"
+        },
+        "context": {
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "archival tumors were evaluated for ITGB1 expression in 206 patients (Doc-RT arm: 100; Cis-RT arm: 106). In the Doc-RT cohort, 39 patients (39%) displayed low IRS for ITGB1, while 20 (20%) and 41 (41%) had medium and high IRS, respectively."
+        }
+      },
+      {
+        "id": "39075531-itgb1-cisrt-2y-dfs",
+        "cohort": "p804-oscc-itgb1-cisrt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Disease-free survival",
+        "endpointDefinition": "Time from randomization to the first recurrence or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Cis-RT arm patients with archival tumor evaluated for ITGB1 expression (n = 106)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Tumor ITGB1 immunohistochemistry immunoreactive score (low, medium, high)",
+        "nAnalysed": 106,
+        "groups": [
+          {
+            "group": "Low ITGB1 expression (Cis-RT)",
+            "n": 44,
+            "percent": 54.5,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 38.7,
+              "upper": 67.7
+            }
+          },
+          {
+            "group": "Medium ITGB1 expression (Cis-RT)",
+            "n": 21,
+            "percent": 52.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 29.7,
+              "upper": 70.9
+            }
+          },
+          {
+            "group": "High ITGB1 expression (Cis-RT)",
+            "n": 41,
+            "percent": 58.5,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 42.0,
+              "upper": 71.8
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "In comparison, Cis-RT treated patients with corresponding low, medium, and high ITGB1 expression had 2-year DFS of 54.5% (95% CI 38.7 to 67.7%), 52.4% (95% CI 29.7 to 70.9%) and 58.5% (95% CI 42.0 to 71.8%), respectively (Fig. 4A)."
+        },
+        "context": {
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "archival tumors were evaluated for ITGB1 expression in 206 patients (Doc-RT arm: 100; Cis-RT arm: 106)… A similar distribution of ITGB1 expression was observed in the Cis-RT cohort, with 44 (41.5%), 21 (19.8%), and 41 (38.7%) patients exhibiting low, medium, and high IRS, respectively."
+        }
+      },
+      {
+        "id": "39075531-itgb1-docrt-2y-os",
+        "cohort": "p804-oscc-itgb1-docrt",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 2,
+          "unit": "years"
+        },
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time in months between the date of random assignment and the date of death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Doc-RT arm patients with low versus high tumor ITGB1 expression",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Tumor ITGB1 immunohistochemistry immunoreactive score (low versus high)",
+        "groups": [
+          {
+            "group": "Low ITGB1 expression (Doc-RT)",
+            "n": 39,
+            "percent": 79.0
+          },
+          {
+            "group": "High ITGB1 expression (Doc-RT)",
+            "n": 41,
+            "percent": 60.9
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.083,
+          "relation": "equal",
+          "test": "Low versus high ITGB1 comparison in Doc-RT arm"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "Among Doc-RT patients, low ITGB1 expression was associated with improved prognosis compared to high expression, including significantly higher 2-year DFS (73.8% vs 48.7%; p = 0.016, Fig. 4A), and numerically but not significantly elevated 2-year OS (79.0% vs 60.9%; p = 0.083, Fig. 4B)"
+        },
+        "context": {
+          "location": "Results › ITGB1 expression and efficacy outcomes",
+          "text": "In the Doc-RT cohort, 39 patients (39%) displayed low IRS for ITGB1, while 20 (20%) and 41 (41%) had medium and high IRS, respectively."
+        }
+      },
+      {
+        "id": "39075531-ae-grade3-oral-mucositis",
+        "cohort": "p804-oscc-doc-vs-cis-safety",
+        "kind": "reported-percentage",
+        "endpoint": "Grade 3 oral mucositis",
+        "endpointDefinition": "Treatment-related acute grade 3 oral mucositis in per-protocol safety population",
+        "endpointType": "safety",
+        "population": "Per-protocol safety population of randomized high-risk OSCC patients (Doc-RT n = 110, Cis-RT n = 112)",
+        "groupBasis": "assigned-treatment",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "assessment": "Acute treatment-related adverse events during postoperative chemoradiotherapy",
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "percent": 29.1
+          },
+          {
+            "group": "Cis-RT",
+            "percent": 19.6
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.1,
+          "relation": "equal",
+          "test": "Chi-square test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Adverse events",
+          "text": "Regarding non-hematologic toxicities, the incidence of grade 3 oral mucositis was higher in patients treated with Doc-RT compared to Cis-RT (29.1% vs 19.6%, χ2 = 2.69, p = 0.1)"
+        }
+      },
+      {
+        "id": "39075531-ae-grade3-dysphagia",
+        "cohort": "p804-oscc-doc-vs-cis-safety",
+        "kind": "reported-percentage",
+        "endpoint": "Grade 3 dysphagia",
+        "endpointDefinition": "Treatment-related acute grade 3 dysphagia in per-protocol safety population",
+        "endpointType": "safety",
+        "population": "Per-protocol safety population of randomized high-risk OSCC patients (Doc-RT n = 110, Cis-RT n = 112)",
+        "groupBasis": "assigned-treatment",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "assessment": "Acute treatment-related adverse events during postoperative chemoradiotherapy",
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "percent": 5.5
+          },
+          {
+            "group": "Cis-RT",
+            "percent": 14.3
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.028,
+          "relation": "equal",
+          "test": "Chi-square test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Adverse events",
+          "text": "while grade 3 dysphagia occurred less frequently in the Doc-RT than the Cis-RT (5.5% vs 14.3%, χ2 = 4.85, p = 0.028)."
+        }
+      },
+      {
+        "id": "39075531-ae-grade3-4-neutropenia",
+        "cohort": "p804-oscc-doc-vs-cis-safety",
+        "kind": "observed-proportion",
+        "endpoint": "Grade 3–4 neutropenia",
+        "endpointDefinition": "Treatment-related acute grade 3–4 neutropenia in per-protocol safety population",
+        "endpointType": "safety",
+        "population": "Per-protocol safety population of randomized high-risk OSCC patients (Doc-RT n = 110, Cis-RT n = 112)",
+        "groupBasis": "assigned-treatment",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "assessment": "Acute treatment-related adverse events during postoperative chemoradiotherapy",
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "numerator": 1,
+            "denominator": 110,
+            "percent": 0.9
+          },
+          {
+            "group": "Cis-RT",
+            "numerator": 24,
+            "denominator": 112,
+            "percent": 21.4
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Chi-square test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Adverse events",
+          "text": "As for hematologic toxicities, 24 patients (21.4%) developed grade 3–4 neutropenia in the cisplatin arm, while only one patient in the Doc-RT arm exhibited grade 3 neutropenia (χ2 = 23.38, p < 0.001)."
+        },
+        "context": {
+          "location": "Table 3",
+          "text": "Neutropenia 5 (4.5) 1 (0.9) 67 (59.8) 24 (21.4)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": " | Doc-RT (n = 110) | Cis-RT (n = 112)"
+        }
+      },
+      {
+        "id": "39075531-rt-compliance-95pct-dose",
+        "cohort": "p804-oscc-doc-vs-cis-itt",
+        "kind": "observed-proportion",
+        "endpoint": "Receipt of at least 95% of prescribed radiotherapy dose",
+        "endpointDefinition": "Proportion of randomized patients receiving at least 95% of the prescribed postoperative IMRT dose",
+        "endpointType": "clinical",
+        "population": "Patients with stage III or IV resectable oral squamous cell carcinoma randomized to Doc-RT or Cis-RT (NCT02923258)",
+        "groupBasis": "assigned-treatment",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "assessment": "Radiotherapy delivery records",
+        "groups": [
+          {
+            "group": "Doc-RT",
+            "numerator": 107,
+            "denominator": 112,
+            "percent": 95.5
+          },
+          {
+            "group": "Cis-RT",
+            "numerator": 110,
+            "denominator": 112,
+            "percent": 98.2
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287860/",
+          "location": "Results › Treatment compliance and chemotherapy delivery",
+          "text": "In Doc-RT and Cis-RT arm, 107 (95.5%) and 110 (98.2%) patients received at least 95% of the prescribed RT dose, respectively."
+        },
+        "context": {
+          "location": "Methods › Sample size and statistics",
+          "text": "A total of 224 subjects (112 per arm) were required"
+        }
+      }
+    ],
+    "39080091": [
+      {
+        "id": "39080091-gp5-oxaliplatin-multivariable-or",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy",
+        "endpointDefinition": "FACT-GP5 response of Somewhat, Quite a bit, or Very much versus A little bit or Not at all immediately after neoadjuvant chemoradiotherapy",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients randomized after the oxaliplatin amendment with baseline and follow-up PRO data (N = 1132)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "group": "Oxaliplatin plus 5-FU or capecitabine and radiotherapy",
+        "referenceGroup": "5-FU or capecitabine and radiotherapy without oxaliplatin",
+        "adjustment": "adjusted",
+        "nAnalysed": 1132,
+        "estimate": 1.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.22,
+          "upper": 2.05
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "In the multivariable model, participants randomized to receive oxaliplatin were 1.58 times (95% CI: 1.22–2.05) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than those not receiving oxaliplatin."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Additionally, 1132 of the 1373 were randomized to one of the 4-arm study groups after the trial was amended to add oxaliplatin; this was the analysis sample for the current study."
+        }
+      },
+      {
+        "id": "39080091-gp5-baseline-multivariable-or",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy",
+        "endpointDefinition": "FACT-GP5 response of Somewhat, Quite a bit, or Very much versus A little bit or Not at all immediately after neoadjuvant chemoradiotherapy",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients randomized after the oxaliplatin amendment with baseline and follow-up PRO data (N = 1132)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Moderate-to-high FACT-GP5 bother at baseline",
+        "referenceGroup": "Not at all or a little bit FACT-GP5 bother at baseline",
+        "adjustment": "adjusted",
+        "nAnalysed": 1132,
+        "estimate": 2.3,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.35,
+          "upper": 3.93
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "The largest effect was for baseline GP5; participants reporting moderate-high bother on GP5 at baseline were 2.3 times (95% CI: 1.35–3.93) more likely to give this response at post-chemotherapy/radiation after adjusting for patient characteristics in the multivariable model."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Additionally, 1132 of the 1373 were randomized to one of the 4-arm study groups after the trial was amended to add oxaliplatin; this was the analysis sample for the current study."
+        }
+      },
+      {
+        "id": "39080091-gp5-gender-multivariable-or",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy",
+        "endpointDefinition": "FACT-GP5 response of Somewhat, Quite a bit, or Very much versus A little bit or Not at all immediately after neoadjuvant chemoradiotherapy",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients randomized after the oxaliplatin amendment with baseline and follow-up PRO data (N = 1132)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Women",
+        "referenceGroup": "Men",
+        "adjustment": "adjusted",
+        "nAnalysed": 1132,
+        "estimate": 1.53,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.15,
+          "upper": 2.04
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "Finally, in the multivariable model, women were 1.53 times (95% CI: 1.15–2.04) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than men."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Additionally, 1132 of the 1373 were randomized to one of the 4-arm study groups after the trial was amended to add oxaliplatin; this was the analysis sample for the current study."
+        }
+      },
+      {
+        "id": "39080091-gp5-treatment-gender-interaction",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "interaction-test",
+        "endpoint": "Moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients randomized after the oxaliplatin amendment with baseline and follow-up PRO data (N = 1132)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "contrast": "Oxaliplatin versus no oxaliplatin",
+        "modifier": "Gender (women versus men)",
+        "adjustment": "adjusted",
+        "nAnalysed": 1132,
+        "hypothesisTest": {
+          "pValue": 0.956,
+          "relation": "equal",
+          "test": "Multivariable logistic regression interaction test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "We note that the treatment by gender interaction term was not statistically significant (p-value = 0.956; not shown in table)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Additionally, 1132 of the 1373 were randomized to one of the 4-arm study groups after the trial was amended to add oxaliplatin; this was the analysis sample for the current study."
+        }
+      },
+      {
+        "id": "39080091-gp5-completion-baseline",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "observed-proportion",
+        "endpoint": "FACT-GP5 questionnaire completion at baseline",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients in the PRO analytic sample (N = 1132)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Self-administered paper PRO questionnaire at baseline",
+        "groups": [
+          {
+            "group": "PRO analytic sample (baseline)",
+            "numerator": 1013,
+            "denominator": 1132,
+            "percent": 89.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        }
+      },
+      {
+        "id": "39080091-gp5-completion-post-crt",
+        "cohort": "p804-nsabp-r04-pro",
+        "kind": "observed-proportion",
+        "endpoint": "FACT-GP5 questionnaire completion post-chemoradiotherapy",
+        "endpointType": "patient-reported",
+        "population": "NSABP R-04 stage II–III rectal cancer patients eligible for post-chemoradiotherapy PRO assessment",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Self-administered paper PRO questionnaire after neoadjuvant chemoradiotherapy",
+        "groups": [
+          {
+            "group": "PRO analytic sample (post-chemoradiotherapy)",
+            "numerator": 1082,
+            "denominator": 1087,
+            "percent": 99.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11541265/",
+          "location": "Results",
+          "text": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        }
+      }
+    ],
+    "39162634": [
+      {
+        "id": "39162634-rpfs-suvmean-per-unit-hr",
+        "cohort": "p804-vision-psma-rpfs",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
+        "group": "Per 1-unit increase in whole-body tumor SUVmean (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1-unit lower whole-body tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 0.86,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.82,
+          "upper": 0.9
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "Whole-body SUVmean and tumor load were associated with rPFS (HR, 0.86 [95% CI: 0.82, 0.90; P < .001] and 1.02 [95% CI: 1.01, 1.04; P < .001], respectively) in the 177Lu-PSMA-617 plus SOC arm, with SUVmean as the strongest predictor in the final treatment-adjusted multivariable model (Fig 3, Table 3). The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event (radiographic progression or death) and a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-rpfs-tumor-load-per-1000g-hr",
+        "cohort": "p804-vision-psma-rpfs",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body PSMA-positive tumor load",
+        "group": "Per 1000-g increase in whole-body tumor load (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1000-g lower whole-body tumor load",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 1.02,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.01,
+          "upper": 1.04
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "Whole-body SUVmean and tumor load were associated with rPFS (HR, 0.86 [95% CI: 0.82, 0.90; P < .001] and 1.02 [95% CI: 1.01, 1.04; P < .001], respectively) in the 177Lu-PSMA-617 plus SOC arm, with SUVmean as the strongest predictor in the final treatment-adjusted multivariable model (Fig 3, Table 3). The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event (radiographic progression or death) and a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-rpfs-highest-suvmean-quartile-hr",
+        "cohort": "p804-vision-psma-rpfs-q4",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the highest baseline whole-body tumor SUVmean quartile (≥10.1)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean ≥10.1 (highest quartile)",
+        "group": "177Lu-PSMA-617 plus SOC",
+        "referenceGroup": "SOC only",
+        "adjustment": "unadjusted",
+        "estimate": 0.34,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.2,
+          "upper": 0.56
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "In the highest SUVmean quartile (≥10.1), median rPFS was 13.8 months in the 177Lu-PSMA-617 plus SOC arm and 3.9 months in the SOC only arm (HR, 0.34 [95% CI: 0.20, 0.56])."
+        }
+      },
+      {
+        "id": "39162634-rpfs-highest-suvmean-quartile-median",
+        "cohort": "p804-vision-psma-rpfs-q4",
+        "kind": "median-time-to-event",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the highest baseline whole-body tumor SUVmean quartile (≥10.1)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean ≥10.1 (highest quartile)",
+        "unit": "months",
+        "groups": [
+          {
+            "group": "177Lu-PSMA-617 plus SOC",
+            "median": 13.8
+          },
+          {
+            "group": "SOC only",
+            "median": 3.9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "In the highest SUVmean quartile (≥10.1), median rPFS was 13.8 months in the 177Lu-PSMA-617 plus SOC arm and 3.9 months in the SOC only arm (HR, 0.34 [95% CI: 0.20, 0.56])."
+        }
+      },
+      {
+        "id": "39162634-rpfs-lowest-suvmean-quartile-hr",
+        "cohort": "p804-vision-psma-rpfs-q1",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the lowest baseline whole-body tumor SUVmean quartile (<6.0)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean <6.0 (lowest quartile)",
+        "group": "177Lu-PSMA-617 plus SOC",
+        "referenceGroup": "SOC only",
+        "adjustment": "unadjusted",
+        "estimate": 0.75,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.45,
+          "upper": 1.26
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "In the lowest SUVmean quartile (<6.0), median rPFS was 5.8 months in the 177Lu-PSMA-617 plus SOC arm and 4.0 months in the SOC only arm (HR, 0.75 [95% CI: 0.45, 1.26])."
+        }
+      },
+      {
+        "id": "39162634-rpfs-lowest-suvmean-quartile-median",
+        "cohort": "p804-vision-psma-rpfs-q1",
+        "kind": "median-time-to-event",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the lowest baseline whole-body tumor SUVmean quartile (<6.0)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean <6.0 (lowest quartile)",
+        "unit": "months",
+        "groups": [
+          {
+            "group": "177Lu-PSMA-617 plus SOC",
+            "median": 5.8
+          },
+          {
+            "group": "SOC only",
+            "median": 4.0
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "In the lowest SUVmean quartile (<6.0), median rPFS was 5.8 months in the 177Lu-PSMA-617 plus SOC arm and 4.0 months in the SOC only arm (HR, 0.75 [95% CI: 0.45, 1.26])."
+        }
+      },
+      {
+        "id": "39162634-os-suvmean-per-unit-hr",
+        "cohort": "p804-vision-psma-os",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
+        "group": "Per 1-unit increase in whole-body tumor SUVmean (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1-unit lower whole-body tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 0.88,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.84,
+          "upper": 0.91
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "Whole-body tumor SUVmean and tumor load were associated with OS in the 177Lu-PSMA-617 plus SOC arm (HR, 0.88 [95% CI: 0.84, 0.91; P < .001] and 1.04 [95% CI: 1.03, 1.05; P < .001], respectively), with SUVmean as the strongest predictor in the final treatment-adjusted multivariable model (Fig 3, Table 4). The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 10% decrease in the risk of death, and a 1000-g increase in tumor load was associated with a 4% increase in the risk of death in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-os-tumor-load-per-1000g-hr",
+        "cohort": "p804-vision-psma-os",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body PSMA-positive tumor load",
+        "group": "Per 1000-g increase in whole-body tumor load (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1000-g lower whole-body tumor load",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 1.04,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.05
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "Whole-body tumor SUVmean and tumor load were associated with OS in the 177Lu-PSMA-617 plus SOC arm (HR, 0.88 [95% CI: 0.84, 0.91; P < .001] and 1.04 [95% CI: 1.03, 1.05; P < .001], respectively), with SUVmean as the strongest predictor in the final treatment-adjusted multivariable model (Fig 3, Table 4). The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 10% decrease in the risk of death, and a 1000-g increase in tumor load was associated with a 4% increase in the risk of death in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-rpfs-bone-suvmean-hr",
+        "cohort": "p804-vision-psma-rpfs",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT bone tumor SUVmean",
+        "group": "Per 1-unit increase in bone tumor SUVmean",
+        "referenceGroup": "1-unit lower bone tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 0.89,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.85,
+          "upper": 0.93
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "Regarding anatomic regions in the overall study sample, bone SUVmean (HR, 0.89 [95% CI: 0.85, 0.93]; P < .001) and lymph node and soft-tissue SUVmax (HR, 0.99 [95% CI: 0.98, 0.99; P < .001] and 0.98 [95% CI: 0.97, 0.99; P < .001], respectively) were associated with improved rPFS."
+        },
+        "context": {
+          "location": "Results › Radiographic Progression-free Survival",
+          "text": "A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event (radiographic progression or death) and a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-os-bone-suvmean-hr",
+        "cohort": "p804-vision-psma-os",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT bone tumor SUVmean",
+        "group": "Per 1-unit increase in bone tumor SUVmean",
+        "referenceGroup": "1-unit lower bone tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 0.91,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.88,
+          "upper": 0.94
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable Cox model"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "Regarding anatomic regions in the overall study sample, bone SUVmean (HR, 0.91 [95% CI: 0.88, 0.94]; P < .001), lymph node, and soft-tissue SUVmax (HR, 0.99 [95% CI: 0.98, 0.99; P < .001] and 0.99 [95% CI: 0.98, 1.00; P = .005], respectively) were associated with improved OS."
+        },
+        "context": {
+          "location": "Results › Overall Survival",
+          "text": "A 1-unit increase in whole-body tumor SUVmean was associated with a 10% decrease in the risk of death, and a 1000-g increase in tumor load was associated with a 4% increase in the risk of death in the overall study sample (n = 576)."
+        }
+      },
+      {
+        "id": "39162634-os-highest-suvmean-quartile-median",
+        "cohort": "p804-vision-psma-os-q4",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the highest baseline whole-body tumor SUVmean quartile (≥9.9)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean ≥9.9 (highest quartile)",
+        "unit": "months",
+        "groups": [
+          {
+            "group": "177Lu-PSMA-617 plus SOC",
+            "median": 21.4
+          },
+          {
+            "group": "SOC only",
+            "median": 15.0
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "In the highest SUVmean quartile (≥9.9), median OS was 21.4 months in the 177Lu-PSMA-617 plus SOC arm and 15.0 months in the SOC only arm (HR, 0.47 [95% CI: 0.32, 0. 68])."
+        }
+      },
+      {
+        "id": "39162634-os-lowest-suvmean-quartile-hr",
+        "cohort": "p804-vision-psma-os-q1",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the lowest baseline whole-body tumor SUVmean quartile (<5.7)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean <5.7 (lowest quartile)",
+        "group": "177Lu-PSMA-617 plus SOC",
+        "referenceGroup": "SOC only",
+        "adjustment": "unadjusted",
+        "estimate": 0.87,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.6,
+          "upper": 1.27
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "In the lowest SUVmean quartile (<5.7), median OS was 14.5 months in the 177Lu-PSMA-617 plus SOC arm and 11.3 months in the SOC only arm (HR, 0.87 [95% CI: 0.60, 1.27])."
+        }
+      },
+      {
+        "id": "39162634-os-lowest-suvmean-quartile-median",
+        "cohort": "p804-vision-psma-os-q1",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "VISION trial participants in the lowest baseline whole-body tumor SUVmean quartile (<5.7)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean <5.7 (lowest quartile)",
+        "unit": "months",
+        "groups": [
+          {
+            "group": "177Lu-PSMA-617 plus SOC",
+            "median": 14.5
+          },
+          {
+            "group": "SOC only",
+            "median": 11.3
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › Overall Survival",
+          "text": "In the lowest SUVmean quartile (<5.7), median OS was 14.5 months in the 177Lu-PSMA-617 plus SOC arm and 11.3 months in the SOC only arm (HR, 0.87 [95% CI: 0.60, 1.27])."
+        }
+      },
+      {
+        "id": "39162634-orr-suvmean-per-unit-or",
+        "cohort": "p804-vision-psma-orr",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "VISION trial participants in the ORR quantitative 68Ga-PSMA-11 PET analysis set with RECIST v1.1 evaluable disease at baseline (n = 436)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
+        "group": "Per 1-unit increase in whole-body tumor SUVmean (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1-unit lower whole-body tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 436,
+        "estimate": 1.39,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.22,
+          "upper": 1.58
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable logistic regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › ORR and PSMA Response",
+          "text": "Whole-body tumor SUVmean was associated with improved ORR in the 177Lu-PSMA-617 plus SOC arm (odds ratio [OR], 1.39 [95% CI: 1.22, 1.58]; P < .001) (Fig 3, Table S1) in the final treatment-adjusted multivariable model. The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 39% increase in the odds of objective response in the overall study sample (n = 436)."
+        }
+      },
+      {
+        "id": "39162634-psa-response-suvmean-per-unit-or",
+        "cohort": "p804-vision-psma-psa",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Confirmed PSA response",
+        "endpointType": "biomarker",
+        "population": "VISION trial participants in the PSA quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
+        "group": "Per 1-unit increase in whole-body tumor SUVmean (177Lu-PSMA-617 plus SOC arm)",
+        "referenceGroup": "1-unit lower whole-body tumor SUVmean",
+        "adjustment": "adjusted",
+        "nAnalysed": 576,
+        "estimate": 1.23,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.16,
+          "upper": 1.31
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Treatment-adjusted multivariable logistic regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
+          "location": "Results › ORR and PSMA Response",
+          "text": "Whole-body tumor SUVmean was associated with improved odds of a confirmed PSA response in the 177Lu-PSMA-617 plus SOC arm (OR, 1.23 [95% CI: 1.16, 1.31]; P < .001) (Fig 3, Table S2) in the final treatment-adjusted multivariable model. A 1-unit increase in whole-body tumor SUVmean was associated with a 23% increase in the odds of confirmed PSA response in the overall study sample (n = 576)."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "39046616": {
+      "pmid": "39046616",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Monthly timepoint increase (linear trend)": {
+          "decision": "not-an-arm",
+          "note": "Longitudinal time covariate in a cumulative link mixed model pooling both endocrine arms.",
+          "evidence": "Patients had increasing odds of greater side-effect bother via the FACT-GP5 (OR = 1.42, 95% CI = 1.12, 1.79) as time progressed."
+        },
+        "Prior monthly timepoint": {
+          "decision": "not-an-arm",
+          "note": "Reference unit for the longitudinal monthly timepoint slope.",
+          "evidence": "The FACT-GP5 demonstrated a significant linear and quadratic trajectory over the six-month period."
+        },
+        "Monthly timepoint increase (linear trend, PMM)": {
+          "decision": "not-an-arm",
+          "note": "Longitudinal time covariate in the pattern mixture sensitivity model.",
+          "evidence": "In Model 1, including the number of missing assessments as a predictor resulted in the linear trajectory of the FACT-GP5 no longer being significant (OR = 1.31, 95% CI = 0.99, 1.75)."
+        },
+        "Higher number of missing FACT-GP5 assessments": {
+          "decision": "not-an-arm",
+          "note": "Patient-level missing-assessment count predictor in pattern mixture sensitivity model.",
+          "evidence": "higher numbers of missing assessments were associated with more severe side-effect bother (OR = 1.19, 95% CI = 1.03, 1.38)."
+        },
+        "Fewer missing FACT-GP5 assessments": {
+          "decision": "not-an-arm",
+          "note": "Reference level for the continuous missing-assessment count predictor.",
+          "evidence": "higher numbers of missing assessments were associated with more severe side-effect bother (OR = 1.19, 95% CI = 1.03, 1.38)."
+        },
+        "1-point within-person increase in CTCAE grade": {
+          "decision": "not-an-arm",
+          "note": "Person-mean-centered clinician-reported CTCAE grade predictor.",
+          "evidence": "Within patient, for every one-point increase in CTCAE grade, a patient was 1.69 times more likely (95% CI = 1.32, 2.16) to select a response option indicating higher side-effect bother on the FACT-GP5."
+        },
+        "Person-mean CTCAE grade": {
+          "decision": "not-an-arm",
+          "note": "Within-person reference for CTCAE grade.",
+          "evidence": "Within patient, for every one-point increase in CTCAE grade, a patient was 1.69 times more likely (95% CI = 1.32, 2.16) to select a response option indicating higher side-effect bother on the FACT-GP5."
+        },
+        "1-point within-person increase in ECOG performance status": {
+          "decision": "not-an-arm",
+          "note": "Person-mean-centered clinician-reported ECOG performance status predictor.",
+          "evidence": "For every one-point increase in ECOG performance status, a patient was 1.73 times more likely to select a response option indicating higher side-effect bother on the FACT-GP5 (95% CI = 1.32, 2.26)."
+        },
+        "Person-mean ECOG performance status": {
+          "decision": "not-an-arm",
+          "note": "Within-person reference for ECOG performance status.",
+          "evidence": "For every one-point increase in ECOG performance status, a patient was 1.73 times more likely to select a response option indicating higher side-effect bother on the FACT-GP5 (95% CI = 1.32, 2.26)."
+        },
+        "Higher than person-mean FACT-GP2 nausea severity": {
+          "decision": "not-an-arm",
+          "note": "Within-person patient-reported FACT-GP2 nausea severity predictor.",
+          "evidence": "with nausea having the strongest association with bother (OR = 2.09, 95% CI = 1.74, 2.51)."
+        },
+        "Person-mean FACT-GP2 nausea severity": {
+          "decision": "not-an-arm",
+          "note": "Within-person reference for FACT-GP2 nausea severity.",
+          "evidence": "with nausea having the strongest association with bother (OR = 2.09, 95% CI = 1.74, 2.51)."
+        },
+        "Nausea severity by number of missing assessments interaction": {
+          "decision": "not-an-arm",
+          "note": "Interaction term between within-person nausea severity and missing-assessment count.",
+          "evidence": "For nausea, there was a significant interaction effect between severity of nausea and number of missing assessments (OR = 1.15, 95% CI = 1.03, 1.28)."
+        },
+        "Main effect with zero additional missing assessments": {
+          "decision": "not-an-arm",
+          "note": "Reference baseline for the nausea-by-missingness interaction term.",
+          "evidence": "For nausea, there was a significant interaction effect between severity of nausea and number of missing assessments (OR = 1.15, 95% CI = 1.03, 1.28)."
+        }
+      },
+      "endpoints": {
+        "Higher FACT-GP5 side-effect bother over six months (linear time trajectory, MAR model)": {
+          "decision": "none",
+          "note": "Single-item FACT-GP5 patient-reported tolerability trajectory has no canonical endpoint id.",
+          "evidence": "Patients had increasing odds of greater side-effect bother via the FACT-GP5 (OR = 1.42, 95% CI = 1.12, 1.79) as time progressed."
+        },
+        "Higher FACT-GP5 side-effect bother over six months (linear time trajectory, pattern mixture model)": {
+          "decision": "none",
+          "note": "Pattern mixture sensitivity trajectory of FACT-GP5 has no canonical endpoint id.",
+          "evidence": "In Model 1, including the number of missing assessments as a predictor resulted in the linear trajectory of the FACT-GP5 no longer being significant (OR = 1.31, 95% CI = 0.99, 1.75)."
+        },
+        "Higher FACT-GP5 side-effect bother per additional missing assessment (pattern mixture model)": {
+          "decision": "none",
+          "note": "FACT-GP5 tolerability association with missingness has no canonical endpoint id.",
+          "evidence": "higher numbers of missing assessments were associated with more severe side-effect bother (OR = 1.19, 95% CI = 1.03, 1.38)."
+        },
+        "Higher FACT-GP5 side-effect bother per 1-point within-person increase in CTCAE grade": {
+          "decision": "none",
+          "note": "FACT-GP5 tolerability responsiveness to CTCAE grade has no canonical endpoint id.",
+          "evidence": "Within patient, for every one-point increase in CTCAE grade, a patient was 1.69 times more likely (95% CI = 1.32, 2.16) to select a response option indicating higher side-effect bother on the FACT-GP5."
+        },
+        "Higher FACT-GP5 side-effect bother per 1-point within-person increase in ECOG performance status": {
+          "decision": "none",
+          "note": "FACT-GP5 tolerability responsiveness to ECOG status has no canonical endpoint id.",
+          "evidence": "For every one-point increase in ECOG performance status, a patient was 1.73 times more likely to select a response option indicating higher side-effect bother on the FACT-GP5 (95% CI = 1.32, 2.26)."
+        },
+        "Higher FACT-GP5 side-effect bother per 1-unit within-person increase in FACT-GP2 nausea": {
+          "decision": "none",
+          "note": "FACT-GP5 tolerability responsiveness to nausea item has no canonical endpoint id.",
+          "evidence": "with nausea having the strongest association with bother (OR = 2.09, 95% CI = 1.74, 2.51)."
+        },
+        "Higher FACT-GP5 side-effect bother (interaction of nausea severity by number of missing assessments)": {
+          "decision": "none",
+          "note": "FACT-GP5 tolerability interaction effect has no canonical endpoint id.",
+          "evidence": "For nausea, there was a significant interaction effect between severity of nausea and number of missing assessments (OR = 1.15, 95% CI = 1.03, 1.28)."
+        }
+      }
+    },
+    "39075531": {
+      "pmid": "39075531",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Doc-RT": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Doc-RT",
+          "note": "Randomized experimental arm receiving postoperative concurrent docetaxel plus IMRT.",
+          "evidence": "randomly assigned in a 1:1 ratio to receive either concurrent chemoradiotherapy with cisplatin or docetaxel."
+        },
+        "Cis-RT": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Cis-RT",
+          "note": "Randomized control arm receiving postoperative concurrent cisplatin plus IMRT.",
+          "evidence": "randomly assigned in a 1:1 ratio to receive either concurrent chemoradiotherapy with cisplatin or docetaxel."
+        },
+        "Low ITGB1 expression (Doc-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by low tumor ITGB1 immunoreactive score within the Doc-RT arm.",
+          "evidence": "In the Doc-RT cohort, 39 patients (39%) displayed low IRS for ITGB1, while 20 (20%) and 41 (41%) had medium and high IRS, respectively."
+        },
+        "Medium ITGB1 expression (Doc-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by medium tumor ITGB1 immunoreactive score within the Doc-RT arm.",
+          "evidence": "In the Doc-RT cohort, 39 patients (39%) displayed low IRS for ITGB1, while 20 (20%) and 41 (41%) had medium and high IRS, respectively."
+        },
+        "High ITGB1 expression (Doc-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by high tumor ITGB1 immunoreactive score within the Doc-RT arm.",
+          "evidence": "In the Doc-RT cohort, 39 patients (39%) displayed low IRS for ITGB1, while 20 (20%) and 41 (41%) had medium and high IRS, respectively."
+        },
+        "Low ITGB1 expression (Cis-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by low tumor ITGB1 immunoreactive score within the Cis-RT arm.",
+          "evidence": "with 44 (41.5%), 21 (19.8%), and 41 (38.7%) patients exhibiting low, medium, and high IRS, respectively."
+        },
+        "Medium ITGB1 expression (Cis-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by medium tumor ITGB1 immunoreactive score within the Cis-RT arm.",
+          "evidence": "with 44 (41.5%), 21 (19.8%), and 41 (38.7%) patients exhibiting low, medium, and high IRS, respectively."
+        },
+        "High ITGB1 expression (Cis-RT)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker stratum defined by high tumor ITGB1 immunoreactive score within the Cis-RT arm.",
+          "evidence": "with 44 (41.5%), 21 (19.8%), and 41 (38.7%) patients exhibiting low, medium, and high IRS, respectively."
+        }
+      },
+      "endpoints": {
+        "Locoregional failure-free survival": {
+          "decision": "none",
+          "note": "Locoregional failure-free survival (LRFS) has no canonical endpoint id.",
+          "evidence": "LRFS was defined as the time in months between random assignment and the date of first locoregional recurrence or death from any cause, whichever occurred first."
+        },
+        "Grade 3 oral mucositis": {
+          "decision": "none",
+          "note": "Specific acute radiotherapy toxicity (grade 3 oral mucositis) with no specific canonical endpoint id.",
+          "evidence": "the incidence of grade 3 oral mucositis was higher in patients treated with Doc-RT compared to Cis-RT (29.1% vs 19.6%, χ2 = 2.69, p = 0.1)"
+        },
+        "Grade 3 dysphagia": {
+          "decision": "none",
+          "note": "Specific acute toxicity (grade 3 dysphagia) with no specific canonical endpoint id.",
+          "evidence": "while grade 3 dysphagia occurred less frequently in the Doc-RT than the Cis-RT (5.5% vs 14.3%, χ2 = 4.85, p = 0.028)."
+        },
+        "Grade 3–4 neutropenia": {
+          "decision": "none",
+          "note": "Specific hematologic toxicity (grade 3–4 neutropenia) with no specific canonical endpoint id.",
+          "evidence": "24 patients (21.4%) developed grade 3–4 neutropenia in the cisplatin arm, while only one patient in the Doc-RT arm exhibited grade 3 neutropenia (χ2 = 23.38, p < 0.001)."
+        },
+        "Receipt of at least 95% of prescribed radiotherapy dose": {
+          "decision": "none",
+          "note": "Treatment delivery compliance metric with no canonical endpoint id.",
+          "evidence": "In Doc-RT and Cis-RT arm, 107 (95.5%) and 110 (98.2%) patients received at least 95% of the prescribed RT dose, respectively."
+        }
+      }
+    },
+    "39080091": {
+      "pmid": "39080091",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Oxaliplatin plus 5-FU or capecitabine and radiotherapy": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Oxaliplatin plus 5-FU or capecitabine and radiotherapy",
+          "note": "Collapsed randomized treatment arms containing oxaliplatin in NSABP R-04.",
+          "evidence": "In the multivariable model, participants randomized to receive oxaliplatin were 1.58 times (95% CI: 1.22–2.05) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than those not receiving oxaliplatin."
+        },
+        "5-FU or capecitabine and radiotherapy without oxaliplatin": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "5-FU or capecitabine and radiotherapy without oxaliplatin",
+          "note": "Collapsed randomized control arms without oxaliplatin in NSABP R-04.",
+          "evidence": "In the multivariable model, participants randomized to receive oxaliplatin were 1.58 times (95% CI: 1.22–2.05) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than those not receiving oxaliplatin."
+        },
+        "Moderate-to-high FACT-GP5 bother at baseline": {
+          "decision": "not-an-arm",
+          "note": "Baseline patient-reported symptom stratum, not a treatment arm.",
+          "evidence": "participants reporting moderate-high bother on GP5 at baseline were 2.3 times (95% CI: 1.35–3.93) more likely to give this response at post-chemotherapy/radiation"
+        },
+        "Not at all or a little bit FACT-GP5 bother at baseline": {
+          "decision": "not-an-arm",
+          "note": "Reference baseline patient-reported symptom stratum.",
+          "evidence": "participants reporting moderate-high bother on GP5 at baseline were 2.3 times (95% CI: 1.35–3.93) more likely to give this response at post-chemotherapy/radiation"
+        },
+        "Women": {
+          "decision": "not-an-arm",
+          "note": "Demographic sex/gender covariate in multivariable logistic regression.",
+          "evidence": "Finally, in the multivariable model, women were 1.53 times (95% CI: 1.15–2.04) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than men."
+        },
+        "Men": {
+          "decision": "not-an-arm",
+          "note": "Reference demographic sex/gender category.",
+          "evidence": "Finally, in the multivariable model, women were 1.53 times (95% CI: 1.15–2.04) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than men."
+        },
+        "PRO analytic sample (baseline)": {
+          "decision": "not-an-arm",
+          "note": "Pooled analytic cohort assessed for baseline questionnaire completion.",
+          "evidence": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        },
+        "PRO analytic sample (post-chemoradiotherapy)": {
+          "decision": "not-an-arm",
+          "note": "Pooled analytic cohort assessed for post-chemoradiotherapy questionnaire completion.",
+          "evidence": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        }
+      },
+      "endpoints": {
+        "Moderate-to-high FACT-GP5 side-effect bother post-chemoradiotherapy": {
+          "decision": "none",
+          "note": "Single-item FACT-GP5 global side-effect bother endpoint has no canonical endpoint id.",
+          "evidence": "In the multivariable model, participants randomized to receive oxaliplatin were 1.58 times (95% CI: 1.22–2.05) more likely to report moderate-high side effect bother at post-chemotherapy/radiation than those not receiving oxaliplatin."
+        },
+        "FACT-GP5 questionnaire completion at baseline": {
+          "decision": "none",
+          "note": "Survey completion rate metric has no canonical endpoint id.",
+          "evidence": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        },
+        "FACT-GP5 questionnaire completion post-chemoradiotherapy": {
+          "decision": "none",
+          "note": "Survey completion rate metric has no canonical endpoint id.",
+          "evidence": "At baseline, 1013 of 1132 (89.5%) participants and at post-chemoradiation 1082 of 1087 (99.5%) had GP5 data."
+        }
+      }
+    },
+    "39162634": {
+      "pmid": "39162634",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "177Lu-PSMA-617 plus SOC": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "177Lu-PSMA-617 plus SOC",
+          "note": "Randomized experimental arm of the VISION phase 3 trial.",
+          "evidence": "Eligible participants were randomized 2:1 to 177Lu-PSMA-617 (7.4 GBq every 6 weeks for up to six cycles) plus protocol-permitted SOC or to protocol-permitted SOC only"
+        },
+        "SOC only": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "SOC only",
+          "note": "Randomized control arm of the VISION phase 3 trial.",
+          "evidence": "Eligible participants were randomized 2:1 to 177Lu-PSMA-617 (7.4 GBq every 6 weeks for up to six cycles) plus protocol-permitted SOC or to protocol-permitted SOC only"
+        },
+        "Per 1-unit increase in whole-body tumor SUVmean (177Lu-PSMA-617 plus SOC arm)": {
+          "decision": "not-an-arm",
+          "note": "Continuous baseline quantitative 68Ga-PSMA-11 PET biomarker predictor.",
+          "evidence": "Whole-body SUVmean and tumor load were associated with rPFS (HR, 0.86 [95% CI: 0.82, 0.90; P < .001] and 1.02 [95% CI: 1.01, 1.04; P < .001], respectively) in the 177Lu-PSMA-617 plus SOC arm"
+        },
+        "1-unit lower whole-body tumor SUVmean": {
+          "decision": "not-an-arm",
+          "note": "Reference increment for continuous whole-body tumor SUVmean predictor.",
+          "evidence": "A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event"
+        },
+        "Per 1000-g increase in whole-body tumor load (177Lu-PSMA-617 plus SOC arm)": {
+          "decision": "not-an-arm",
+          "note": "Continuous baseline quantitative 68Ga-PSMA-11 PET tumor load predictor.",
+          "evidence": "a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        },
+        "1000-g lower whole-body tumor load": {
+          "decision": "not-an-arm",
+          "note": "Reference increment for continuous whole-body tumor load predictor.",
+          "evidence": "a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        },
+        "Per 1-unit increase in bone tumor SUVmean": {
+          "decision": "not-an-arm",
+          "note": "Continuous baseline quantitative 68Ga-PSMA-11 PET bone SUVmean predictor.",
+          "evidence": "Regarding anatomic regions in the overall study sample, bone SUVmean (HR, 0.89 [95% CI: 0.85, 0.93]; P < .001)"
+        },
+        "1-unit lower bone tumor SUVmean": {
+          "decision": "not-an-arm",
+          "note": "Reference increment for continuous bone tumor SUVmean predictor.",
+          "evidence": "Regarding anatomic regions in the overall study sample, bone SUVmean (HR, 0.89 [95% CI: 0.85, 0.93]; P < .001)"
+        }
+      },
+      "endpoints": {
+        "Confirmed PSA response": {
+          "decision": "none",
+          "note": "Biochemical PSA response endpoint with no canonical endpoint id.",
+          "evidence": "Whole-body tumor SUVmean was associated with improved odds of a confirmed PSA response in the 177Lu-PSMA-617 plus SOC arm (OR, 1.23 [95% CI: 1.16, 1.31]; P < .001)"
+        }
+      }
+    }
+  }
+}

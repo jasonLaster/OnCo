@@ -464,3 +464,132 @@ describe("abstract-only pools", () => {
     expect(r.rows[0]).toMatchObject({ mode: "abstract-only", briefHash: "abc", verifiedResults: 1, uncachedPerVerifiedResult: 30 });
   });
 });
+
+describe("additive abstract check for a pool assigned from full text", () => {
+  const TEXT = "We enrolled 24 patients. Response was 50% (12/24). Median follow-up was 9 months.";
+  const abstractRow = { id: "ab", source: { section: "abstract", location: "Abstract", text: "Response was 50% (12/24)." },
+    context: { location: "Abstract", text: "We enrolled 24 patients." } };
+  const fullTextRow = { id: "ft", source: { section: "full-text", location: "Results", text: "Median follow-up was 9 months." } };
+
+  // One pool, one paper assigned from full text, a bundle with a full-text row and an abstract row, and a verifier receipt.
+  async function setup(mutate?: (bundle: any) => void) {
+    const { execFileSync } = await import("node:child_process");
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { sha256, checkAbstractRow } = await import("./abstract-source");
+    const repo = mkdtempSync(tmpdir() + "/abstract-check-");
+    const git = (...a: string[]) => execFileSync("git", a, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    git("init", "-q"); git("config", "user.email", "t@t"); git("config", "user.name", "t");
+    mkdirSync(repo + "/src/data/pool-bundles", { recursive: true });
+    const bundle = { format: "onco-pool-bundle-v1", pool: "901", wave: "w", paperResults: { "10": [fullTextRow, abstractRow] } };
+    mutate?.(bundle);
+    writeFileSync(repo + "/src/data/pool-bundles/pool-901.json", JSON.stringify(bundle));
+    git("add", "."); git("commit", "-qm", "pool");
+    const doc = { text: TEXT, sha256: sha256(TEXT), provider: "europepmc" as const };
+    const pins = `10:europepmc:${doc.sha256}`;
+    const checks = checkAbstractRow("10", "ab", abstractRow, doc);
+    const verify = (c: unknown[] = checks, extra: object = {}) => {
+      const file = repo + "/spans-" + Math.random().toString(36).slice(2) + ".json";
+      writeFileSync(file, JSON.stringify({ strict: true, supplements: false, checks: c, ...extra }));
+      return file;
+    };
+    const a = { event: "assign" as const, at: "", wave: "w", pool: "901", pmids: ["10"],
+      sources: { "10": { pmcid: "PMC1", sha256: "xml", provider: "cache", tables: 0, supplements: 0 } } };
+    const original = { event: "run" as const, at: "", pool: "901", branch: "b", base: "a", commit: "c", pmids: ["10"], resultsAdded: 2,
+      resultsChanged: 0, filesChanged: 1, modalRuns: 1, modalSeconds: 1, verification: { byPmid: { "10": 1 }, checked: 2 } };
+    return { repo, git, doc, pins, checks, verify, a, original, sha256 };
+  }
+  const inRepo = async <T,>(repo: string, f: () => T) => {
+    const { rmSync } = await import("node:fs"); const cwd = process.cwd();
+    process.chdir(repo);
+    try { return f(); } finally { process.chdir(cwd); rmSync(repo, { recursive: true, force: true }); }
+  };
+
+  it("credits the abstract rows the full-text receipt cannot, adds no results and keeps the original receipt", async () => {
+    const { recordAbstractCheck, creditedRows } = await import("./ingestion-ledger");
+    const { parseLine } = await import("../../packages/convex-mirror/convex/ledgerFormat.js");
+    const s = await setup();
+    await inRepo(s.repo, () => {
+      const changes: NonNullable<Parameters<typeof resultDelta>[2]> = [];
+      resultDelta({}, { "10": [fullTextRow, abstractRow] }, changes);
+      // The original assignment is full text: an abstract row gets no credit from any abstract receipt without a pin.
+      expect(verificationYield(changes, s.a, s.checks).byPmid).toEqual({});
+      expect(creditedRows(changes, s.a, s.checks).length).toBe(0);
+      const run = recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: s.pins, verification: s.verify() }, [s.a, s.original]);
+      expect(run).toMatchObject({ kind: "abstract-check", resultsAdded: 0, resultsChanged: 0, filesChanged: 0, modalRuns: 0,
+        pmids: ["10"], verification: { byPmid: { "10": 1 }, checked: 1,
+          receipt: { spans: 2, matched: 2, strict: true, statuses: { "matched-abstract": 2 } },
+          abstractCheck: { credited: ["10:ab"], pins: { "10": { provider: "europepmc", sha256: s.doc.sha256 } } } } });
+      // The Convex ledger accepts the event as written, with no new top-level key.
+      expect(() => parseLine(JSON.stringify(run))).not.toThrow();
+      // The original run is untouched and the two never count the same result: one credits the full-text row, the other the abstract row.
+      const rows = report([s.a, s.original, run]).rows;
+      expect(rows.map(r => [r.kind, r.resultsAdded, r.verifiedResults])).toEqual([["pool", 2, 1], ["abstract-check", 0, 1]]);
+      expect(s.original.verification).toEqual({ byPmid: { "10": 1 }, checked: 2 });
+    });
+  });
+
+  it("refuses unless the abstract receipt is strict, matched, pinned to the same abstract and covers every abstract row", async () => {
+    const { recordAbstractCheck } = await import("./ingestion-ledger");
+    const s = await setup();
+    await inRepo(s.repo, () => {
+      const go = (verification: string, pins = s.pins, events: any[] = [s.a, s.original]) =>
+        () => recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins, verification }, events);
+      expect(go(s.verify())).not.toThrow();
+      expect(go(s.verify(s.checks, { strict: false }))).toThrow("Strict verification failed");
+      expect(go(s.verify(s.checks.map((c, i) => i ? { ...c, status: "mismatch" } : c)))).toThrow("Strict verification failed");
+      expect(go(s.verify(s.checks.slice(0, 1)))).toThrow("does not cover every abstract row");
+      expect(go(s.verify([...s.checks, s.checks[0]]))).toThrow("does not cover every abstract row");
+      expect(go(s.verify(s.checks.map(c => ({ ...c, quoteHash: "stale" }))))).toThrow("does not cover every abstract row");
+      expect(go(s.verify(s.checks.map(c => ({ ...c, provider: "pubmed" }))))).toThrow("does not cover every abstract row");
+      expect(go(s.verify(s.checks.map(c => ({ ...c, sha256: "other" }))))).toThrow("does not cover every abstract row");
+      expect(go(s.verify(s.checks.map(({ quoteHash, ...c }) => c)))).toThrow("quote fingerprints");
+      expect(go(s.verify([...s.checks, { ...s.checks[0], pmid: "11" }]))).toThrow("not pinned");
+      expect(go(s.verify(), `10:europepmc:${s.sha256("a different abstract")}`)).toThrow("does not cover every abstract row");
+      expect(go(s.verify(), "11:europepmc:" + s.doc.sha256)).toThrow("was not assigned");
+      expect(go(s.verify(), s.pins, [s.a])).toThrow("no original run");
+    });
+  });
+
+  it("will not credit a paper assigned from its abstract, whose rows the original run already credits", async () => {
+    const { recordAbstractCheck, creditedRows } = await import("./ingestion-ledger");
+    const s = await setup();
+    await inRepo(s.repo, () => {
+      const abstractAssigned = { ...s.a, sources: { "10": { section: "abstract" as const, provider: "europepmc", sha256: s.doc.sha256, tables: 0, supplements: 0 } } };
+      expect(() => recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: s.pins, verification: s.verify() },
+        [abstractAssigned, s.original])).toThrow("assigned from its abstract");
+      // Even called directly, a pin does nothing for such a paper: only its own assignment credits it.
+      const changes: NonNullable<Parameters<typeof resultDelta>[2]> = [];
+      resultDelta({}, { "10": [abstractRow] }, changes);
+      const wrongSource = { ...abstractAssigned, sources: { "10": { ...abstractAssigned.sources["10"], sha256: "pinned-elsewhere" } } };
+      expect(creditedRows(changes, wrongSource, s.checks, { "10": { provider: "europepmc", sha256: s.doc.sha256 } })).toEqual([]);
+      expect(creditedRows(changes, abstractAssigned, s.checks).map(r => r.id)).toEqual(["ab"]);
+    });
+  });
+
+  it("credits a row once: a second abstract check at another revision is refused, the same revision replaces", async () => {
+    const { recordAbstractCheck } = await import("./ingestion-ledger");
+    const s = await setup();
+    await inRepo(s.repo, () => {
+      const first = recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: s.pins, verification: s.verify() }, [s.a, s.original]);
+      const again = recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: s.pins, verification: s.verify() }, [s.a, s.original, first]);
+      // Same revision: report keeps one of the two, so the row is still counted once.
+      expect(report([s.a, s.original, first, again]).rows.filter(r => r.kind === "abstract-check")).toHaveLength(1);
+      s.git("commit", "-q", "--allow-empty", "-m", "later");
+      expect(() => recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: s.pins, verification: s.verify() }, [s.a, s.original, first]))
+        .toThrow("Already credited by an earlier abstract check: 10:ab");
+      expect(() => recordAbstractCheck({ pool: "901", branch: "other", commit: "HEAD", pins: s.pins, verification: s.verify() }, [s.a, s.original, first]))
+        .toThrow("Already credited");
+    });
+  });
+
+  it("refuses an abstract row that cannot be checked against an abstract, and a commit with no abstract rows", async () => {
+    const { recordAbstractCheck } = await import("./ingestion-ledger");
+    const header = await setup(b => { b.paperResults["10"][1] = { ...abstractRow, contextHeader: { location: "Table 1", text: "A (n=12)" } }; });
+    await inRepo(header.repo, () => expect(() => recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: header.pins,
+      verification: header.verify() }, [header.a, header.original])).toThrow("cannot be checked against an abstract"));
+    const none = await setup(b => { b.paperResults["10"] = [fullTextRow]; });
+    await inRepo(none.repo, () => expect(() => recordAbstractCheck({ pool: "901", branch: "b", commit: "HEAD", pins: none.pins,
+      verification: none.verify() }, [none.a, none.original])).toThrow("No abstract rows"));
+  });
+});

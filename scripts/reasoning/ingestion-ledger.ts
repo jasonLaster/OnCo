@@ -4,6 +4,8 @@
  *   npx tsx scripts/reasoning/ingestion-ledger.ts plan [--abstract-only] --wave 2026-12-w30 --pools 188,189 --per 4 \
  *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--baseline-json base.json] [--claim convex] [--lease-until <ISO time>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts record-abstract --pool 860 --branch <b> [--commit <sha>] --pins PMID:provider:sha256,... \
+ *       --verification abstract-spans.json [--files src/data/pool-bundles/pool-860.json] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts brief-replay --pool 188 [--baseline-json base.json]
@@ -16,6 +18,9 @@
  *          papers without a verified body (or abstract with --abstract-only), and prints each pool's brief.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout, Claude Code or Antigravity transcript, Modal traces and git.
+ * record-abstract adds a receipt for the abstract rows of a pool assigned from full text, which the full-text verifier
+ *          skips. Verify them first: verify-fulltext-spans.ts --abstract-only --pins ... --trace --json > spans.json.
+ *          The run it writes has kind "abstract-check", adds no results and keeps the original run's receipt.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
  * report   prints cost per result by pool and by wave, every PMID that went to more than one pool, and each process
  *          change with the medians of the runs before and after it.
@@ -35,7 +40,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { convexEdition } from "../../src/lib/convex-edition";
 import { setTimeout as delay } from "node:timers/promises";
-import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
+import { abstractQuotes, fetchAbstract, parsePins, sha256, type AbstractRow } from "./abstract-source";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,9 +63,13 @@ export type Assign = { reconstructed?: string; leaseUntil?: string; requested?: 
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
   commands: number; failedCommands: number; minutes: number; sessions: number;
   providers?: string[]; models?: string[]; cacheWrite?: number };
+export type AbstractPin = { provider: "europepmc" | "pubmed"; sha256: string };
 export type Run = { reconstructed?: string; trajectory?: Trajectory; event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
-  verification?: { byPmid: Record<string, number>; checked: number; receipt?: ReturnType<typeof spanReceipt> };
+  /** `abstractCheck` is set only on a run of kind "abstract-check" (recordAbstractCheck). It sits inside `verification`
+   * because the Convex ledger allows a fixed set of top-level run keys but does not look inside this one. */
+  verification?: { byPmid: Record<string, number>; checked: number; receipt?: ReturnType<typeof spanReceipt>;
+    abstractCheck?: { pins: Record<string, AbstractPin>; credited: string[] } };
   gateJobs?: string[];
   firstBatchPassed?: boolean;
   firstBatchFailures?: string[];
@@ -542,11 +551,21 @@ export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; su
     digest: createHash("sha256").update(JSON.stringify(checks)).digest("hex") };
 }
 
-/** A missing check, different source version or ambiguous ID gets no credit. */
-export function verificationYield(changes: ChangedSpan[], assignment: Assign, checks: SpanCheck[]) {
-  const byPmid: Record<string, number> = {};
+/**
+ * The rows a verifier receipt credits. A missing check, different source version or ambiguous ID gets no credit.
+ *
+ * A row is judged against the source its pool was assigned, and only if the row's section is that source's section.
+ * So an abstract row of a paper assigned from full text is never credited by the full-text receipt. `abstractPins`
+ * lets recordAbstractCheck judge exactly those rows against the paper's own pinned abstract instead. A pin is
+ * ignored unless the paper was assigned from full text, so a paper assigned from its abstract, whose rows the
+ * original receipt already credits, cannot be credited a second time.
+ */
+export function creditedRows(changes: ChangedSpan[], assignment: Assign, checks: SpanCheck[], abstractPins?: Record<string, AbstractPin>) {
+  const credited: ChangedSpan[] = [];
   for (const row of changes) {
-    const source = assignment.sources?.[row.pmid];
+    const assigned = assignment.sources?.[row.pmid];
+    const pin = assigned && assigned.section !== "abstract" && row.section === "abstract" ? abstractPins?.[row.pmid] : undefined;
+    const source: Pick<Source, "section" | "pmcid" | "sha256" | "provider"> | undefined = pin ? { section: "abstract", ...pin } : assigned;
     if (!source || source.section !== row.section) continue;
     const verified = (quote: Quote) => {
       const matches = checks.filter(c => c.pmid === row.pmid && c.result === quote.id);
@@ -556,9 +575,22 @@ export function verificationYield(changes: ChangedSpan[], assignment: Assign, ch
       return !!source.pmcid && c.pmcid === source.pmcid && (quote === row.header ? c.status === "matched-table" : matchedStatuses.has(c.status));
     };
     if (!verified(row) || (row.header && !verified(row.header)) || row.abstractContext?.some(q => !verified(q))) continue;
-    byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
+    credited.push(row);
   }
+  return credited;
+}
+
+export function verificationYield(changes: ChangedSpan[], assignment: Assign, checks: SpanCheck[]) {
+  const byPmid: Record<string, number> = {};
+  for (const row of creditedRows(changes, assignment, checks)) byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
   return { byPmid, checked: changes.length };
+}
+
+/** The quotes of one abstract row, fingerprinted the way a verifier receipt must match them. */
+function abstractSpan(pmid: string, id: string, r: ResultRow): ChangedSpan {
+  const [primary, ...abstractContext] = abstractQuotes(id, { ...r, source: { ...r.source, section: "abstract", text: r.source!.text! } })
+    .map(q => ({ id: q.id, location: q.location, quoteHash: sha256(q.text) }));
+  return { pmid, section: "abstract", ...primary, abstractContext };
 }
 
 /** New and changed result ids per PMID between two versions of one paper-results file. */
@@ -574,9 +606,7 @@ export function resultDelta(before: Record<string, ResultRow[]>, after: Record<s
       else added++;
       pmids.add(pmid);
       if (changes && r.source?.text && r.source.section === "abstract" && !r.contextHeader && !r.source.tableHeader) {
-        const [primary, ...abstractContext] = abstractQuotes(id, { ...r, source: { ...r.source, section: "abstract", text: r.source.text } })
-          .map(q => ({ id: q.id, location: q.location, quoteHash: sha256(q.text) }));
-        changes.push({ pmid, section: "abstract", ...primary, abstractContext });
+        changes.push(abstractSpan(pmid, id, r));
       }
       if (changes && r.source?.text && r.source.section === "full-text") {
         const [primary, header] = resultQuotes(id, { text: r.source.text, location: r.source.location }, r.contextHeader)
@@ -653,6 +683,71 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
     verification, gateJobs: modal.gateJobs, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
     ...(usage ? { usage, trajectory: trajectory(sessions, modal.gateStart) } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
     ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
+}
+
+/** The kind of the additive run that credits abstract rows of a pool assigned from full text. */
+export const ABSTRACT_CHECK = "abstract-check";
+
+/**
+ * An additive receipt for the abstract rows of a pool that was assigned from full text. The full-text verifier skips
+ * those rows, so the pool's own run credits none of them. This reads the rows at `commit`, requires every quote and
+ * context quote to match the paper's pinned abstract exactly (the receipt must be strict and every span
+ * "matched-abstract"), and returns a run of kind "abstract-check" that adds no results and costs nothing: the original
+ * run keeps its receipt, its results and its cost, and `report` shows this one beside it.
+ *
+ * Credit cannot be counted twice. Only papers assigned from full text are accepted, because the rows of a paper
+ * assigned from its abstract are already credited by the original run. A row credited by an earlier abstract check at
+ * another revision is refused. Recording the same revision again replaces that run, as for any other kind.
+ */
+export function recordAbstractCheck(opts: { pool: string; branch: string; commit?: string; pins: string; verification: string; files?: string[] },
+  events = readLedger(), onChecks?: (checks: SpanCheck[]) => void): Run {
+  const commit = git("rev-parse", opts.commit ?? opts.branch);
+  const assignment = events.find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
+  if (!assignment?.sources) throw Error(`Pool ${opts.pool} has no assignment with pinned sources`);
+  if (!events.some(e => e.event === "run" && e.pool === opts.pool && (e.kind ?? "pool") === "pool"))
+    throw Error(`Pool ${opts.pool} has no original run. Record it first; an abstract check only adds to one`);
+  const pins = parsePins(opts.pins);
+  for (const pmid of pins.keys()) {
+    const source = assignment.sources[pmid];
+    if (!assignment.pmids.includes(pmid) || !source) throw Error(`PMID ${pmid} was not assigned to pool ${opts.pool}`);
+    if (source.section === "abstract") throw Error(`PMID ${pmid} was assigned from its abstract, so its original run already credits its rows`);
+  }
+  const abstractPins = Object.fromEntries([...pins].sort(([a], [b]) => a.localeCompare(b))
+    .map(([pmid, pin]) => [pmid, { provider: pin.provider, sha256: pin.sha256 }]));
+  const files = opts.files ?? [`src/data/pool-bundles/pool-${opts.pool}.json`];
+  if (!files.every(f => RESULT_FILE.test(f))) throw Error("Expected result files: legacy paper-results batches or pool bundles");
+  const changes: ChangedSpan[] = [];
+  for (const file of files) {
+    for (const [pmid, rows] of Object.entries(gitJson(commit, file))) {
+      if (!pins.has(pmid)) continue;
+      for (const [i, r] of rows.entries()) {
+        if (r.source?.section !== "abstract") continue;
+        if (!r.source.text || r.contextHeader || r.source.tableHeader) throw Error(`Abstract row ${resultLocator(r.id, file, pmid, i)} cannot be checked against an abstract`);
+        changes.push(abstractSpan(pmid, resultLocator(r.id, file, pmid, i), r));
+      }
+    }
+  }
+  if (!changes.length) throw Error("No abstract rows at this commit for the pinned papers");
+  const { checks, strict, supplements } = JSON.parse(readFileSync(opts.verification, "utf8"));
+  if (!Array.isArray(checks) || checks.some(c => !c.quoteHash)) throw Error("Expected --verification to contain current verifier checks with quote fingerprints");
+  if (checks.some(c => !pins.has(c.pmid))) throw Error("The verification covers a paper that is not pinned");
+  const receipt = spanReceipt(checks, { strict, supplements });
+  if (receipt.strict !== true || receipt.statuses["matched-abstract"] !== checks.length)
+    throw Error("Strict verification failed for one or more abstract spans");
+  const credited = creditedRows(changes, assignment, checks, abstractPins);
+  if (credited.length !== changes.length) throw Error("Strict verification does not cover every abstract row at this commit");
+  const key = (c: ChangedSpan) => `${c.pmid}:${c.id}`;
+  const earlier = new Set(events.flatMap(e => e.event === "run" && e.pool === opts.pool && e.kind === ABSTRACT_CHECK &&
+    !(e.branch === opts.branch && e.commit === commit) ? e.verification?.abstractCheck?.credited ?? [] : []));
+  const twice = credited.map(key).filter(k => earlier.has(k));
+  if (twice.length) throw Error(`Already credited by an earlier abstract check: ${twice.join(", ")}`);
+  const byPmid: Record<string, number> = {};
+  for (const row of credited) byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
+  onChecks?.(checks);
+  return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base: commit,
+    pmids: Object.keys(byPmid).sort(), resultsAdded: 0, resultsChanged: 0, filesChanged: 0,
+    verification: { byPmid, checked: changes.length, receipt, abstractCheck: { pins: abstractPins, credited: credited.map(key).sort() } },
+    modalRuns: 0, modalSeconds: 0, kind: ABSTRACT_CHECK };
 }
 
 export function sinkShares(lines: string[]): Record<string, number> | undefined {
@@ -848,6 +943,7 @@ async function main() {
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
+    pins: { type: "string" }, files: { type: "string" },
     "lease-until": { type: "string" }, json: { type: "boolean" }, at: { type: "string" }, reconstructed: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
   } });
   if (v["abstract-only"] && (cmd !== "plan" || v.reconstructed)) throw Error("--abstract-only requires a new plan");
@@ -983,6 +1079,15 @@ async function main() {
     const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification },
       events, rows => { checks = rows; });
     if (reconstructed) Object.assign(run, { at, reconstructed });
+    console.log(JSON.stringify(run, null, v.json ? 0 : 1));
+    if (v.write) append(run, checks);
+    return;
+  }
+  if (cmd === "record-abstract") {
+    if (!v.pool || !v.branch || !v.pins || !v.verification) throw new Error("record-abstract needs --pool, --branch, --pins and --verification");
+    let checks: SpanCheck[] | undefined;
+    const run = recordAbstractCheck({ pool: v.pool, branch: v.branch, commit: v.commit, pins: v.pins, verification: v.verification,
+      files: v.files?.split(",").filter(Boolean) }, events, rows => { checks = rows; });
     console.log(JSON.stringify(run, null, v.json ? 0 : 1));
     if (v.write) append(run, checks);
     return;

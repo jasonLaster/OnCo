@@ -416,8 +416,10 @@ Run the same command with the changed filenames to isolate the batch. Preserve b
   ```
   Run this only from the Coordinator (never inside pool-worker sandboxes, so mirror write credentials stay out of worker
   environments). Exclude `--no-cancer-results` and `--dropped` papers; `"extracted"` scope rejects any PMID without
-  `paperResults` rows. Without `--pmids`, passing `--pool-bundles src/data/pool-bundles` backfills any remaining uncached
-  result-bearing papers (`--only-missing` defaults to `true`).
+  `paperResults` rows. If it prints only "Check CLI arguments, extracted PMIDs, configuration..." (errors are hidden on
+  purpose), first check that `.convex-edition` matches `convex-edition.lock.json`: after the lock moves to a new
+  edition, run `npm run -s convex:materialize` and retry. Without `--pmids`, passing `--pool-bundles
+  src/data/pool-bundles` backfills any remaining uncached result-bearing papers (`--only-missing` defaults to `true`).
 
 ## Running ingestion in parallel, and auditing what it cost
 

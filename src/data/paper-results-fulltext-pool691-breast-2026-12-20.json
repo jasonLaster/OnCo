@@ -1,0 +1,752 @@
+{
+  "33743331": [
+    {
+      "id": "33743331-post-nac-ctdna-efs-2y",
+      "cohort": "p691-ortolan-post-nac-ctdna",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival (2-year, by post-NAC ctDNA status)",
+      "endpointDefinition": "Post-surgery breast cancer relapse, second primary malignancy, or death for any cause, measured from the date of neoadjuvant chemotherapy start",
+      "endpointType": "clinical",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients treated with neoadjuvant chemotherapy with evaluable post-NAC ctDNA (n = 23)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Post-NAC ctDNA (personalized ddPCR)",
+      "timeOrigin": "start-of-neoadjuvant-therapy",
+      "landmark": { "value": 2, "unit": "years" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Post-NAC ctDNA-positive",
+          "percent": 40.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 18.7, "upper": 85.5 },
+          "n": 10
+        },
+        {
+          "group": "Post-NAC ctDNA-negative (undetectable)",
+          "percent": 83.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 65.7, "upper": 100 },
+          "n": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › ctDNA status, clinicopathological features, and prognosis",
+        "text": "More strikingly, patients with post-NAC ctDNA-positive status (n = 10) compared with those with undetectable ctDNA (n = 13) had an increased risk of recurrence after surgery, with 2-year EFS estimates of 40.0% (95% CI: 18.7%-85.5%) versus 83.9% (95% CI: 65.7%-100%) [Figure 3, univariable Cox model hazard ratio (HR) 2.65; 95% CI: 0.74-9.44]."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "ctDNA detection after NAC was associated with increased risk of relapse, with 2-year event-free survival estimates being 44.4% [95% confidence interval (CI) 21.4%-92.3%] versus 77.4% (95% CI 57.8%-100%).",
+        "note": "The abstract reports 2-year EFS estimates of 44.4% (95% CI 21.4% to 92.3%) versus 77.4% (95% CI 57.8% to 100%), whereas the Results section reports 40.0% (95% CI 18.7% to 85.5%) versus 83.9% (95% CI 65.7% to 100%)."
+      }
+    },
+    {
+      "id": "33743331-post-nac-ctdna-efs-hr-unadj",
+      "cohort": "p691-ortolan-post-nac-ctdna",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Event-free survival (univariable Cox, post-NAC ctDNA-positive vs undetectable)",
+      "endpointDefinition": "Post-surgery breast cancer relapse, second primary malignancy, or death for any cause, measured from the date of neoadjuvant chemotherapy start",
+      "endpointType": "clinical",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients treated with neoadjuvant chemotherapy with evaluable post-NAC ctDNA (n = 23)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Post-NAC ctDNA (personalized ddPCR)",
+      "timeOrigin": "start-of-neoadjuvant-therapy",
+      "group": "Post-NAC ctDNA-positive",
+      "referenceGroup": "Post-NAC ctDNA-negative (undetectable)",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariable Firth's penalized likelihood Cox model"
+      },
+      "estimate": 2.65,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.74, "upper": 9.44 },
+      "nAnalysed": 23,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › ctDNA status, clinicopathological features, and prognosis",
+        "text": "More strikingly, patients with post-NAC ctDNA-positive status (n = 10) compared with those with undetectable ctDNA (n = 13) had an increased risk of recurrence after surgery, with 2-year EFS estimates of 40.0% (95% CI: 18.7%-85.5%) versus 83.9% (95% CI: 65.7%-100%) [Figure 3, univariable Cox model hazard ratio (HR) 2.65; 95% CI: 0.74-9.44]."
+      },
+      "context": {
+        "location": "Results › Mutation analysis in plasma during NAC",
+        "text": "Following NAC, ctDNA was still detectable in 10 out of 23 (11 with initial assessment before commencing NAC, and 12 with initial assessment at the end of NAC) evaluable cases (43%) with a median VAF value of 0.3% and 28.29 copies/ml."
+      }
+    },
+    {
+      "id": "33743331-post-nac-ctdna-efs-hr-adj",
+      "cohort": "p691-ortolan-post-nac-ctdna",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Event-free survival (adjusted Cox, post-NAC ctDNA-positive vs undetectable)",
+      "endpointDefinition": "Post-surgery breast cancer relapse, second primary malignancy, or death for any cause, measured from the date of neoadjuvant chemotherapy start",
+      "endpointType": "clinical",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients treated with neoadjuvant chemotherapy with evaluable post-NAC ctDNA (n = 23)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Post-NAC ctDNA (personalized ddPCR)",
+      "timeOrigin": "start-of-neoadjuvant-therapy",
+      "group": "Post-NAC ctDNA-positive",
+      "referenceGroup": "Post-NAC ctDNA-negative (undetectable)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Adjusted Firth's penalized likelihood Cox model using linear predictor score",
+        "covariates": [
+          "Age",
+          "Post-NAC Ki-67",
+          "Residual disease at surgery",
+          "Post-NAC systemic inflammatory indices"
+        ]
+      },
+      "estimate": 1.91,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.51, "upper": 7.08 },
+      "nAnalysed": 23,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › ctDNA status, clinicopathological features, and prognosis",
+        "text": "Notably, the prognostic value of post-NAC ctDNA remained worthy of consideration even after adjustment for age, Ki-67, residual disease at surgery, and systemic inflammatory indices (HR 1.91; 95% CI: 0.51-7.08)."
+      },
+      "context": {
+        "location": "Results › Mutation analysis in plasma during NAC",
+        "text": "Following NAC, ctDNA was still detectable in 10 out of 23 (11 with initial assessment before commencing NAC, and 12 with initial assessment at the end of NAC) evaluable cases (43%) with a median VAF value of 0.3% and 28.29 copies/ml."
+      }
+    },
+    {
+      "id": "33743331-pre-nac-ctdna-efs-2y",
+      "cohort": "p691-ortolan-pre-nac-ctdna",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival (2-year, by pre-NAC ctDNA status)",
+      "endpointDefinition": "Post-surgery breast cancer relapse, second primary malignancy, or death for any cause, measured from the date of neoadjuvant chemotherapy start",
+      "endpointType": "clinical",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients treated with neoadjuvant chemotherapy with evaluable pre-NAC ctDNA (n = 13)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "biomarker": "Pre-NAC ctDNA (personalized ddPCR)",
+      "timeOrigin": "start-of-neoadjuvant-therapy",
+      "landmark": { "value": 2, "unit": "years" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Pre-NAC ctDNA-positive",
+          "percent": 57.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 32.6, "upper": 100 },
+          "n": 10
+        },
+        {
+          "group": "Pre-NAC ctDNA-negative (undetectable)",
+          "percent": 66.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 30.0, "upper": 100 },
+          "n": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › ctDNA status, clinicopathological features, and prognosis",
+        "text": "Survival curves showed no difference in clinical outcome between patients with detectable ctDNA at baseline (pre-NAC, n = 10) and those with no detectable ctDNA (n = 3), with 2-year EFS estimates of 57.1% [95% Confidence Interval (CI): 32.6%-100%] versus 66.7% (95% CI: 30.0%-100%), respectively."
+      }
+    },
+    {
+      "id": "33743331-pre-nac-ctdna-detection",
+      "cohort": "p691-ortolan-pre-nac-ctdna",
+      "kind": "observed-proportion",
+      "endpoint": "Pre-NAC ctDNA detection rate",
+      "endpointType": "biomarker",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients with evaluable plasma prior to neoadjuvant chemotherapy (n = 13)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "biomarker": "Pre-NAC ctDNA (personalized ddPCR)",
+      "assessment": "Personalized ddPCR tracking of primary tumor somatic mutations in plasma collected prior to neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "Pre-NAC evaluable patients",
+          "numerator": 10,
+          "denominator": 13,
+          "percent": 77
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › Mutation analysis in plasma during NAC",
+        "text": "The detection rate of ctDNA before commencing NAC was 10 out of 13 evaluable cases (77%) with a median VAF value of 1.36% and 17.55 copies/ml."
+      }
+    },
+    {
+      "id": "33743331-post-nac-ctdna-detection",
+      "cohort": "p691-ortolan-post-nac-ctdna",
+      "kind": "observed-proportion",
+      "endpoint": "Post-NAC ctDNA detection rate",
+      "endpointType": "biomarker",
+      "population": "Ortolan and colleagues, non-metastatic triple-negative breast cancer patients with evaluable plasma following neoadjuvant chemotherapy (n = 23)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "biomarker": "Post-NAC ctDNA (personalized ddPCR)",
+      "assessment": "Personalized ddPCR tracking of primary tumor somatic mutations in plasma collected after completion of neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "Post-NAC evaluable patients",
+          "numerator": 10,
+          "denominator": 23,
+          "percent": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › Mutation analysis in plasma during NAC",
+        "text": "Following NAC, ctDNA was still detectable in 10 out of 23 (11 with initial assessment before commencing NAC, and 12 with initial assessment at the end of NAC) evaluable cases (43%) with a median VAF value of 0.3% and 28.29 copies/ml."
+      }
+    },
+    {
+      "id": "33743331-pcr-rate",
+      "cohort": "p691-ortolan-study-cohort",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological complete response (ypT0N0)",
+      "endpointType": "surrogate",
+      "population": "Ortolan and colleagues, study cohort of non-metastatic triple-negative breast cancer patients treated with neoadjuvant chemotherapy with primary tumor NGS and at least two serial blood samples (n = 31)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Pathological assessment of surgical specimen after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 4,
+          "denominator": 31,
+          "percent": 12.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Table 1",
+        "text": "ypT0N0 (pCR) | 4 (12.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | n (%)"
+      },
+      "context": {
+        "location": "Results › Patient cohort",
+        "text": "The clinicopathological features of the 31 patients undergoing primary tumor NGS and with at least two serial blood samples representing the study cohort are listed in Table 1, and detailed in Supplementary Tables S1a and S1b, available at https://doi.org/10.1016/j.esmoop.2021.100086."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Post-surgery detectable ctDNA (persistence or reappearance by personalized ddPCR)",
+      "referenceStandard": "Clinical breast cancer relapse or metastasis during post-operative follow-up",
+      "population": "Ortolan and colleagues, triple-negative breast cancer patients longitudinally monitored for ctDNA after surgery (n = 24)",
+      "biomarker": "Post-surgery serial ctDNA (personalized ddPCR)",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 85.7,
+          "numerator": 6,
+          "denominator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › Serial ctDNA and patient outcome",
+        "text": "Thus, the positive predictive value of detectable levels of ctDNA after surgery (either for persistence or reappearance) was evident in 6/7 cases (85.7%)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Post-surgery persistently undetectable ctDNA (personalized ddPCR)",
+      "referenceStandard": "Disease-free status during post-operative follow-up",
+      "population": "Ortolan and colleagues, triple-negative breast cancer patients longitudinally monitored for ctDNA after surgery (n = 24)",
+      "biomarker": "Post-surgery serial ctDNA (personalized ddPCR)",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 82.3,
+          "numerator": 14,
+          "denominator": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8010400/",
+        "location": "Results › Serial ctDNA and patient outcome",
+        "text": "Thus, the negative predictive value of undetectable levels of ctDNA after surgery was demonstrated in 14/17 cases (82.3%)."
+      }
+    }
+  ],
+  "23035882": [
+    {
+      "id": "23035882-os-arm-unadj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (univariate Cox, FEC-P vs FEC)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "group": "FEC-P",
+      "referenceGroup": "FEC",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox", "name": "Univariate Cox model for overall survival" },
+      "estimate": 0.708,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.528, "upper": 0.948 },
+      "hypothesisTest": { "pValue": 0.021, "relation": "equal" },
+      "nAnalysed": 814,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "ARM FEC-P vs. FEC | 0.708 | 0.528 | 0.948 | 0.021 | 0.734 | 0.543 | 0.993 | 0.045"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      },
+      "context": {
+        "location": "Methods › Samples and clinical data",
+        "text": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+      }
+    },
+    {
+      "id": "23035882-os-arm-adj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariate stepwise Cox, FEC-P vs FEC)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "group": "FEC-P",
+      "referenceGroup": "FEC",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "name": "Multivariate Cox model (backward/forward stepwise selection) for OS",
+        "covariates": [
+          "Grade 3 vs 1-2",
+          "Nodes >3 vs 1-3",
+          "Tumor size >2 cm vs <=2 cm",
+          "Age >50 vs <=50",
+          "ER status by GE + vs -"
+        ]
+      },
+      "estimate": 0.734,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.543, "upper": 0.993 },
+      "hypothesisTest": { "pValue": 0.045, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "ARM FEC-P vs. FEC | 0.708 | 0.528 | 0.948 | 0.021 | 0.734 | 0.543 | 0.993 | 0.045"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      }
+    },
+    {
+      "id": "23035882-os-er-ihc-unadj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (univariate Cox, ER status by IHC positive vs negative)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Estrogen receptor by IHC (>=10% staining nuclei)",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "group": "ER-positive by IHC",
+      "referenceGroup": "ER-negative by IHC",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox", "name": "Univariate Cox model for overall survival" },
+      "estimate": 0.619,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.449, "upper": 0.855 },
+      "hypothesisTest": { "pValue": 0.004, "relation": "equal" },
+      "nAnalysed": 814,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "ER status by IHC\u2009+\u2009vs. - | 0.619 | 0.449 | 0.855 | 0.004 | - | - | - | -"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      },
+      "context": {
+        "location": "Methods › Samples and clinical data",
+        "text": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+      }
+    },
+    {
+      "id": "23035882-os-er-ge-unadj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (univariate Cox, ESR1 gene expression positive vs negative)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "ESR1 status by RT-qPCR (intermediate-high vs low)",
+      "timeOrigin": "not-stated",
+      "group": "ER-positive by gene expression (ESR1)",
+      "referenceGroup": "ER-negative by gene expression (ESR1)",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox", "name": "Univariate Cox model for overall survival" },
+      "estimate": 0.536,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.387, "upper": 0.741 },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than" },
+      "nAnalysed": 814,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "ER status by GE\u2009+\u2009vs. - | 0.536 | 0.387 | 0.741 | <0.001 | 0.630 | 0.438 | 0.906 | 0.013"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      },
+      "context": {
+        "location": "Methods › Samples and clinical data",
+        "text": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+      }
+    },
+    {
+      "id": "23035882-os-er-ge-adj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariate stepwise Cox, ESR1 gene expression positive vs negative)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "ESR1 status by RT-qPCR (intermediate-high vs low)",
+      "timeOrigin": "not-stated",
+      "group": "ER-positive by gene expression (ESR1)",
+      "referenceGroup": "ER-negative by gene expression (ESR1)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "name": "Multivariate Cox model (backward/forward stepwise selection) for OS",
+        "covariates": [
+          "Treatment arm (FEC-P vs FEC)",
+          "Grade 3 vs 1-2",
+          "Nodes >3 vs 1-3",
+          "Tumor size >2 cm vs <=2 cm",
+          "Age >50 vs <=50"
+        ]
+      },
+      "estimate": 0.630,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.438, "upper": 0.906 },
+      "hypothesisTest": { "pValue": 0.013, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "ER status by GE\u2009+\u2009vs. - | 0.536 | 0.387 | 0.741 | <0.001 | 0.630 | 0.438 | 0.906 | 0.013"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      }
+    },
+    {
+      "id": "23035882-os-her2-ihc-unadj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (univariate Cox, clinical HER2 status positive vs negative)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Clinical HER2 status (IHC 3+ or IHC 2+ CISH confirmed)",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "group": "Clinical HER2-positive",
+      "referenceGroup": "Clinical HER2-negative",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox", "name": "Univariate Cox model for overall survival" },
+      "estimate": 1.389,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.9532, "upper": 2.024 },
+      "hypothesisTest": { "pValue": 0.0872, "relation": "equal" },
+      "nAnalysed": 814,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "Clinical HER2 status\u2009+\u2009vs. - | 1.389 | 0.9532 | 2.024 | 0.0872 | - | - | - | -"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      },
+      "context": {
+        "location": "Methods › Samples and clinical data",
+        "text": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+      }
+    },
+    {
+      "id": "23035882-os-nodes-adj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariate stepwise Cox, >3 vs 1-3 positive nodes)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "group": "Nodes >3",
+      "referenceGroup": "Nodes 1-3",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "name": "Multivariate Cox model (backward/forward stepwise selection) for OS"
+      },
+      "estimate": 1.882,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.391, "upper": 2.546 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "Nodes >3 vs. 1-3 | 2.103 | 1.574 | 2.808 | <0.001 | 1.882 | 1.391 | 2.546 | 0.000"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      }
+    },
+    {
+      "id": "23035882-os-size-adj",
+      "cohort": "p691-geicam9906-pam50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariate stepwise Cox, tumor size >2 cm vs <=2 cm)",
+      "endpointType": "clinical",
+      "population": "Bastien and colleagues, GEICAM/9906 independent test set of women with node-positive primary invasive breast cancer profiled by PAM50 RT-qPCR (n = 814)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "group": "Tumor size >2 cm",
+      "referenceGroup": "Tumor size <=2 cm",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "selection": "stepwise",
+        "name": "Multivariate Cox model (backward/forward stepwise selection) for OS"
+      },
+      "estimate": 1.724,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.224, "upper": 2.427 },
+      "hypothesisTest": { "pValue": 0.002, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 6",
+        "text": "Tumor size >2 cm vs. ≤2cm | 2.089 | 1.510 | 2.890 | <0.001 | 1.724 | 1.224 | 2.427 | 0.002"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Signatures | HR | Lower 95% | Upper 95% | p-value | HR | Lower 95% | Upper 95% | p-value"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "ESR1 RT-qPCR continuous gene expression score",
+      "predictionTask": "Agreement with binary ER status by IHC",
+      "evaluationPopulation": "Bastien and colleagues, GEICAM/9906 independent test set of primary invasive breast cancers (n = 814)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.90,
+      "validation": "external",
+      "biomarker": "ESR1 RT-qPCR vs ER IHC",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Comparisons between the gene expression and IHC data for GEICAM/9906 gave good overall agreement with a high area under the curve (AUC) for ESR1/ER (AUC = 0.90), PGR/PR (AUC = 0.90), and ERBB2/HER2 (AUC = 0.95) (Figure 3)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PGR RT-qPCR continuous gene expression score",
+      "predictionTask": "Agreement with binary PR status by IHC",
+      "evaluationPopulation": "Bastien and colleagues, GEICAM/9906 independent test set of primary invasive breast cancers (n = 814)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.90,
+      "validation": "external",
+      "biomarker": "PGR RT-qPCR vs PR IHC",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Comparisons between the gene expression and IHC data for GEICAM/9906 gave good overall agreement with a high area under the curve (AUC) for ESR1/ER (AUC = 0.90), PGR/PR (AUC = 0.90), and ERBB2/HER2 (AUC = 0.95) (Figure 3)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "ERBB2 RT-qPCR continuous gene expression score",
+      "predictionTask": "Agreement with binary HER2 status by IHC/CISH",
+      "evaluationPopulation": "Bastien and colleagues, GEICAM/9906 independent test set of primary invasive breast cancers (n = 814)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.95,
+      "validation": "external",
+      "biomarker": "ERBB2 RT-qPCR vs HER2 IHC/CISH",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Comparisons between the gene expression and IHC data for GEICAM/9906 gave good overall agreement with a high area under the curve (AUC) for ESR1/ER (AUC = 0.90), PGR/PR (AUC = 0.90), and ERBB2/HER2 (AUC = 0.95) (Figure 3)."
+      }
+    },
+    {
+      "id": "23035882-tnbc-basal-concordance",
+      "cohort": "p691-geicam9906-tnbc-ihc",
+      "kind": "observed-proportion",
+      "endpoint": "PAM50 Basal-like subtype among IHC/CISH triple-negative breast cancers",
+      "endpointType": "biomarker",
+      "population": "Bastien and colleagues, GEICAM/9906 tumors classified as ER-/PR-/HER2- by IHC/CISH (n = 101)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "PAM50 RT-qPCR intrinsic subtype",
+      "assessment": "PAM50 RT-qPCR Basal-like classification among tumors defined as ER-/PR-/HER2- by central IHC/CISH",
+      "groups": [
+        {
+          "group": "ER-/PR-/HER2- by IHC/CISH",
+          "numerator": 57,
+          "denominator": 101,
+          "percent": 56
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Conversely, only 56% (57/101) and 67% (60/90) of triple negatives defined by IHC/CISH or qPCR were Basal-like, respectively."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Triple negative tumors were mainly comprised of Basal-like (57%) and HER2-E (30%) subtypes.",
+        "note": "The abstract rounds 57/101 to 57%, whereas both the Results text and Table 5 report 56% (57/101)."
+      }
+    },
+    {
+      "id": "23035882-tnbc-her2e-concordance",
+      "cohort": "p691-geicam9906-tnbc-ihc",
+      "kind": "observed-proportion",
+      "endpoint": "PAM50 HER2-enriched subtype among IHC/CISH triple-negative breast cancers",
+      "endpointType": "biomarker",
+      "population": "Bastien and colleagues, GEICAM/9906 tumors classified as ER-/PR-/HER2- by IHC/CISH (n = 101)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "PAM50 RT-qPCR intrinsic subtype",
+      "assessment": "PAM50 RT-qPCR HER2-E classification among tumors defined as ER-/PR-/HER2- by central IHC/CISH",
+      "groups": [
+        {
+          "group": "ER-/PR-/HER2- by IHC/CISH",
+          "numerator": 30,
+          "denominator": 101,
+          "percent": 30
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Table 5",
+        "text": "ER-/PR-/HER2- (n\u2009=\u2009101) | 4 (4%) | 10 (10%) | 30 (30%) | 57 (56%)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": " | Luminal A | Luminal B | HER2-E | Basal-like"
+      }
+    },
+    {
+      "id": "23035882-her2pos-her2e-concordance",
+      "cohort": "p691-geicam9906-her2-ihc",
+      "kind": "observed-proportion",
+      "endpoint": "PAM50 HER2-enriched subtype among clinically HER2-positive breast cancers",
+      "endpointType": "biomarker",
+      "population": "Bastien and colleagues, GEICAM/9906 tumors classified as HER2-positive by IHC/CISH (n = 113)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "PAM50 RT-qPCR intrinsic subtype",
+      "assessment": "PAM50 RT-qPCR HER2-E classification among clinically HER2+ tumors by IHC/CISH",
+      "groups": [
+        {
+          "group": "Clinical HER2+ by IHC/CISH",
+          "numerator": 69,
+          "denominator": 113,
+          "percent": 61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Of the clinically HER2+ group by IHC/CISH, approximately two-thirds (69/113 = 61%) were HER2-E and one-third were Luminal B (37/113 = 33%) subtype (Figure 4)."
+      }
+    },
+    {
+      "id": "23035882-luminal-erpos-concordance",
+      "cohort": "p691-geicam9906-luminal",
+      "kind": "observed-proportion",
+      "endpoint": "ER positivity by IHC among PAM50 Luminal (A and B) breast cancers",
+      "endpointType": "biomarker",
+      "population": "Bastien and colleagues, GEICAM/9906 tumors classified as PAM50 Luminal A or Luminal B (n = 538)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "biomarker": "Estrogen receptor by IHC (>=10% staining nuclei)",
+      "assessment": "Central IHC ER positivity among PAM50 Luminal A and B tumors",
+      "groups": [
+        {
+          "group": "PAM50 Luminal (A/B) tumors",
+          "numerator": 497,
+          "denominator": 538,
+          "percent": 92
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3487945/",
+        "location": "Results › Subtype, immunohistochemistry, and RT-qPCR gene scores",
+        "text": "Ninety-two percent (497/538) of Luminal (A/B) tumors were ER + by IHC and 99% (530/538) had an intermediate-high ESR1 score (Tables 3 and 4)."
+      }
+    }
+  ]
+}

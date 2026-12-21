@@ -65,7 +65,7 @@
       "key": "33268821-pcr-by-immune-state-transition",
       "pmid": "33268821",
       "oldSha256": "200b43f2f735a25f05e83874e36437ef1be3a1e7118a8c4ba67d68826db393d5",
-      "newSha256": "3281b44c4e30034655d73c5a426b8a3d11b5796e61eff04f6eedd4cc12aec3f7"
+      "newSha256": "75ee7f3f0754fb3b2cd892e8850495212e002d44799c1b7e351c457c6fa8efae"
     },
     {
       "kind": "paper-result",
@@ -79,7 +79,7 @@
       "key": "41832987-tumour-23",
       "pmid": "41832987",
       "oldSha256": "9d364e8299997f478e0feef3dcee03745384330825e7336a1f916987ab15b37d",
-      "newSha256": "9ef3be463868b0fca0920037890fb67a2ea0c441921fe38e17af639da690be32"
+      "newSha256": "720fcd1a7e4579252e331de064755a44a67abcb7e71d8efe47d2fa068c522052"
     },
     {
       "kind": "entity",
@@ -187,7 +187,7 @@
       "severity": "P1",
       "source": "Supplementary Table 6 (41467_2020_19933_MOESM1_ESM.pdf p. 36): pCR row C-C 0, C-H 2, C-W 1, H-C 0, H-H 9, H-W 2, W-H 9, W-W 1; RD row 10, 2, 5, 1, 10, 2, 11, 4; p-value 0.09658; 'two-sided Chi-squared test'",
       "before": "{\"hypothesisTest\":{\"pValue\":0.097,\"relation\":\"equal\"},\"groups\":[{\"group\":\"Remained immune cold at T1 and T2 (C–C)\",\"numerator\":0,\"denominator\":10},{\"group\":\"Changed to a more immune-stimulated state on-treatment (C–H plus W–H combined)\",\"numerator\":11,\"denominator\":24,\"percent\":45.8}],\"assessment\":\"Pathologic complete response at surgery after neoadjuvant chemotherapy\"}",
-      "after": "{\"hypothesisTest\":\"removed\",\"groups\":[\"Remained immune cold at T1 and T2 (C–C)\",\"Changed to a more immune-stimulated state on-treatment (C–H plus W–H combined)\"],\"assessment\":\"Pathologic complete response at surgery after neoadjuvant chemotherapy. Counts are descriptive. The printed p = 0.097 is Supplementary Table 6's two-sided chi-squared P = .09658 across eight transition columns (C–C, C–H, C–W, H–C, H–H, H–W, W–H, W–W) by pCR versus residual disease, not a test of this pair. C–W alone adds a further 1 pCR and 5 residual disease, so 'any stimulation' is ambiguous.\"}"
+      "after": "{\"hypothesisTest\":\"removed\",\"groups\":[\"Remained immune cold at T1 and T2\",\"Changed to a more immune-stimulated state on-treatment\"],\"assessment\":\"Pathologic complete response at surgery after neoadjuvant chemotherapy. Counts are descriptive. The printed p = 0.097 is Supplementary Table 6's two-sided chi-squared P = .09658 across eight transition columns (C–C, C–H, C–W, H–C, H–H, H–W, W–H, W–W) by pCR versus residual disease, not a test of this pair. C–W alone adds a further 1 pCR and 5 residual disease, so 'any stimulation' is ambiguous.\"}"
     },
     {
       "id": "33268821-tn-ie-til-pcr",
@@ -211,7 +211,7 @@
       "severity": "P1",
       "source": "Table S9, Luminal A, TP53: sporadic n=1632 354 (21.7%); ATM n=29 3 (10.3%) in djag070_supplementary_data.docx; Results prose 27.7%; arithmetic 354/1632 = 21.69%",
       "before": "{\"groups\":[{\"group\":\"Germline ATM carriers\",\"percent\":10.3},{\"group\":\"Sporadic cases\",\"percent\":27.7}],\"source\":{\"section\":\"full-text\",\"location\":\"Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype\",\"url\":\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/\",\"text\":\"Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively.\"}}",
-      "after": "{\"groups\":[{\"group\":\"Germline ATM carriers\",\"percent\":10.3,\"numerator\":3,\"denominator\":29},{\"group\":\"Sporadic cases (Table S9 count-supported value; Results prose prints 27.7%)\",\"percent\":21.7,\"numerator\":354,\"denominator\":1632}],\"sourceConflict\":\"added (prose 27.7% retained)\",\"source\":\"Table S9 row\"}"
+      "after": "{\"groups\":[{\"group\":\"Germline ATM carriers\",\"percent\":10.3,\"numerator\":3,\"denominator\":29},{\"group\":\"Sporadic cases\",\"percent\":21.7,\"numerator\":354,\"denominator\":1632}],\"sourceConflict\":\"added (prose 27.7% retained)\",\"source\":\"Table S9 row\"}"
     }
   ]
 }

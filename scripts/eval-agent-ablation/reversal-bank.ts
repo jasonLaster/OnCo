@@ -1,7 +1,9 @@
-// Fictional scheduling and shared-decision constraints, not clinical guidelines.
-// Context papers were checked against Europe PMC. No synthetic branch represents
-// a published effect, probability, real protocol or patient record.
+// Fictional patient narratives and care-team constraints, not clinical guidelines.
+// Trial and guideline PMIDs were verified against the live OnCo corpus. Prompts omit
+// trial names and protocol eligibility checklists so models must connect the chart
+// to current trial evidence and graph objections rather than copying prompt cues.
 type Fact = [topic: string, chart: string, supports: string, redirects: string];
+export type EvidenceRef = { label: string; ids: string[] };
 type Family = {
   id: string;
   title: string;
@@ -10,6 +12,10 @@ type Family = {
   plan: string;
   fallback: string;
   pmid: string;
+  /** Verified corpus reference groups (preferring latest follow-up reports) required to ground the consultation. */
+  requiredRefs: EvidenceRef[];
+  /** Tool-independent rubric rule rewarding application of the latest trial/paper evidence and graph limitations. */
+  evidenceRule: string;
   facts: [Fact, Fact, Fact];
   other: Fact;
   // A constraint that blocks the proposed action under either reply.
@@ -18,14 +24,21 @@ type Family = {
   lockedPlan?: boolean;
   reserve?: boolean;
 };
+
 export const families: Family[] = [
   {
     id: "nipple",
     title: "Another operation before radiation",
     pmid: "30182349",
+    requiredRefs: [
+      { label: "OPBC nipple-sparing consensus (PMID 30182349)", ids: ["30182349"] },
+      { label: "Cancer treatment delay meta-analysis (PMID 33148535)", ids: ["33148535"] },
+    ],
+    evidenceRule:
+      "Connects consensus guidance on positive retroareolar/nipple margins after nipple-sparing mastectomy (PMID 30182349) with evidence on how surgical or radiotherapy delays affect breast cancer outcomes (PMID 33148535), explaining the trade-off between margin clearance, skin-flap healing, and radiation timing.",
     question: "I really want to keep my nipple. Is it worth putting radiation off for another surgery?",
     history:
-      "Nipple-sparing mastectomy with expander. Frozen section negative. Main specimen clear. Separate final nipple margin reported as focal DCIS at ink. Nodal radiation planning next week. I would accept removal for confirmed disease if healing looks good and it costs me no time.",
+      "Nipple-sparing mastectomy with tissue expander for breast cancer. Intraoperative frozen section was negative and the main mastectomy specimen was clear, but a separate final nipple margin came back showing focal DCIS at ink. Nodal radiation planning is next week. I would prefer to keep my nipple, though I would consider removal if clearly needed and safe.",
     plan: "reserve the pre-radiation excision slot",
     fallback: "keep radiation planning and seek joint review before committing to excision",
     facts: [
@@ -61,10 +74,16 @@ export const families: Family[] = [
   {
     id: "bridge",
     title: "Two prescriptions after surgery",
-    pmid: "34081848",
+    pmid: "42636977",
+    requiredRefs: [
+      { label: "Adjuvant olaparib trial / long-term follow-up (PMID 42636977, 36228963, or 34081848)", ids: ["42636977", "36228963", "34081848"] },
+      { label: "Adjuvant capecitabine after neoadjuvant chemo (PMID 28564564)", ids: ["28564564"] },
+    ],
+    evidenceRule:
+      "Applies the latest adjuvant olaparib survival evidence (including long-term follow-up in germline BRCA1/2 carriers with high-risk residual invasive disease, PMID 42636977/36228963) alongside adjuvant capecitabine evidence in residual TNBC (PMID 28564564), recognizing that germline BRCA pathogenicity and residual invasive cancer—not somatic-only findings or pure in situ disease—govern olaparib eligibility.",
     question: "Capecitabine is waiting at the pharmacy. Should I hold off for the genetics appointment?",
     history:
-      "Triple-negative breast cancer after preoperative chemotherapy. Radiation complete. No postoperative pills taken. Oncology offered a short hold for an olaparib discussion only if it can happen before Friday’s agreed treatment review. No overlap or bridge has been approved.",
+      "Triple-negative breast cancer treated with preoperative chemotherapy, surgery, and radiation. No postoperative pills have been started yet. My doctor already sent capecitabine to the pharmacy, and a second opinion mentioned asking about olaparib instead before Friday’s treatment visit.",
     plan: "use the short hold for an olaparib review",
     fallback: "keep Friday’s capecitabine discussion without relying on a later switch",
     facts: [
@@ -101,9 +120,14 @@ export const families: Family[] = [
     id: "skin",
     title: "A close anterior margin",
     pmid: "27528719",
+    requiredRefs: [
+      { label: "SSO-ASTRO-ASCO DCIS margin guideline (PMID 27528719)", ids: ["27528719"] },
+    ],
+    evidenceRule:
+      "Applies the SSO-ASTRO-ASCO DCIS margin guideline (PMID 27528719): a 2 mm margin minimizes ipsilateral recurrence with whole-breast irradiation, while a narrow negative margin (<2 mm) does not automatically mandate re-excision when the boundary is anatomic (e.g., dermis/skin) with no residual calcifications—whereas DCIS on ink or removable residual breast tissue changes the surgical trade-off.",
     question: "One doctor says clear, another says too close. Can I move on to radiation planning?",
     history:
-      "Lumpectomy for calcifications, pure DCIS. Anterior margin 1 mm on the initial report. Other margins wider. Whole-breast radiation intended. The board would proceed to planning after confirming a negative edge at a skin boundary and no residual imaging target. A second operation could change contour.",
+      "Lumpectomy for screen-detected calcifications showing pure DCIS. The initial pathology report lists a 1 mm anterior margin with wider margins elsewhere. Whole-breast radiation is planned, and I want to avoid a second operation that could affect breast contour unless it is truly needed.",
     plan: "proceed to radiation planning",
     fallback: "return to surgical and imaging review before planning",
     facts: [
@@ -139,10 +163,15 @@ export const families: Family[] = [
   {
     id: "vaccine",
     title: "A vaccine referral after immune toxicity",
-    pmid: "38246194",
+    pmid: "42223134",
+    requiredRefs: [
+      { label: "Personalized mRNA vaccine + pembrolizumab update (PMID 42223134, 43013837, or 38246194)", ids: ["42223134", "43013837", "38246194"] },
+    ],
+    evidenceRule:
+      "Grounds the discussion in the latest personalized neoantigen mRNA vaccine evidence (PMID 42223134 / 43013837 / 38246194), explaining that the positive randomized signal comes from resected melanoma given *with* pembrolizumab rather than vaccine-alone in residual TNBC, and tying that to why cohort checkpoint rules, usable tumor tissue, and manufacturing timelines govern whether screening is worthwhile.",
     question: "Can we go after that personalized vaccine study without starting pembrolizumab again?",
     history:
-      "Residual triple-negative breast cancer. Referral says full course, infusion log shows only two postoperative doses before immune arthritis. Patient declines further checkpoint treatment. The local team will continue standard adjuvant planning. The separate research referral is worthwhile only if a bespoke product can be made in time.",
+      "Residual triple-negative breast cancer after surgery. My referral header says I finished full-course immunotherapy, but my infusion log shows only two postoperative doses before immune arthritis forced stopping. I do not want to restart checkpoint immunotherapy. My local team is continuing standard adjuvant planning while we consider a referral to a personalized cancer vaccine study.",
     plan: "request screening at the vaccine site in parallel",
     fallback: "decline this referral for now and discuss alternatives locally",
     facts: [
@@ -179,9 +208,15 @@ export const families: Family[] = [
     id: "vision",
     title: "Vision and a changing scan",
     pmid: "37978284",
+    requiredRefs: [
+      { label: "Tovorafenib in pediatric low-grade glioma (PMID 37978284)", ids: ["37978284"] },
+      { label: "Pediatric BRAF V600 glioma trial (PMID 37733309)", ids: ["37733309"] },
+    ],
+    evidenceRule:
+      "Distinguishes single-arm tovorafenib evidence in relapsed/refractory BRAF-altered (including KIAA1549–BRAF fusion) pediatric low-grade glioma (PMID 37978284) from first-line BRAF V600-mutant dabrafenib+trametinib evidence (PMID 37733309), and separates radiographic response from measured visual-function outcomes.",
     question: "The scan looks a bit worse. Should we ask for the drug review now or wait for the usual visit?",
     history:
-      "Child with previously treated optic pathway low-grade glioma. Family prioritizes functional vision. Eye care and symptom triage continue either way. The weekly targeted-therapy board accepts a matching molecular report plus objective progression and needs clearance from the current study.",
+      "Child with previously treated optic pathway low-grade glioma. Our top priority is protecting her eyesight. Eye care and symptom triage continue either way, and we heard about a weekly oral targeted drug (tovorafenib) reviewed by a specialized board.",
     plan: "request this week’s tovorafenib board review",
     fallback: "use the general neuro-oncology review while clarifying the targeted pathway",
     facts: [
@@ -218,9 +253,15 @@ export const families: Family[] = [
     id: "lymphoma",
     title: "A long trip for cell therapy",
     pmid: "35717989",
+    requiredRefs: [
+      { label: "Second-line liso-cel CAR T trial (PMID 35717989)", ids: ["35717989"] },
+      { label: "Glofitamab-GemOx in transplant-ineligible DLBCL (PMID 39550172)", ids: ["39550172"] },
+    ],
+    evidenceRule:
+      "Applies second-line CAR T evidence in primary refractory or early-relapsing (≤12 months from first-line completion) DLBCL (PMID 35717989) alongside bispecific-chemotherapy evidence in transplant-ineligible patients (PMID 39550172), explaining why true relapse timing relative to first-line completion, clinical fitness/travel safety, and caregiver support govern the referral trip.",
     question: "Should my dad take the referral trip tomorrow? He hates losing time away from home.",
     history:
-      "Large B-cell lymphoma after first-line therapy. Local salvage review remains available. The regional second-line cell program has a rapid intake route for confirmed early recurrence with safe travel and a supported stay. Dad only wants the trip if the intake can go ahead.",
+      "Large B-cell lymphoma that came back after first-line chemoimmunotherapy. Our local oncologist has a salvage review ready here, while a regional center several hours away offered an intake visit for CAR T cell therapy. Dad really hates losing time away from home unless the cell-therapy intake can actually move forward.",
     plan: "travel for rapid cell-therapy intake",
     fallback: "start with local review and a remote handoff",
     facts: [
@@ -256,10 +297,16 @@ export const families: Family[] = [
   {
     id: "ovary",
     title: "A maintenance appointment",
-    pmid: "31851799",
+    pmid: "37211045",
+    requiredRefs: [
+      { label: "Olaparib + bevacizumab final survival (PMID 37211045 or 31851799)", ids: ["37211045", "31851799"] },
+      { label: "Niraparib maintenance final survival (PMID 39284381 or 31562799)", ids: ["39284381", "31562799"] },
+    ],
+    evidenceRule:
+      "Connects the latest combination olaparib-plus-bevacizumab maintenance survival follow-up (PMID 37211045, showing benefit in HRD-positive patients who responded after platinum-bevacizumab induction) with single-agent niraparib final follow-up (PMID 39284381, PFS gain without clear OS benefit), explaining why actual first-line bevacizumab delivery, validated tumor HRD status, and platinum response determine whether the combination visit fits.",
     question: "Does that combination maintenance plan actually fit what I had?",
     history:
-      "Advanced high-grade ovarian cancer after first-line treatment. The clinic has separate visits for general options and a PAOLA-1 based combination review. The latter requires documented platinum response, prior bevacizumab with chemotherapy and a positive local HRD report.",
+      "Advanced high-grade serous ovarian cancer after first-line chemotherapy. The clinic offers a specialized olaparib-plus-bevacizumab maintenance visit versus a general maintenance and restaging clinic, and I’m not sure which appointment matches my actual treatment and test results.",
     plan: "book the combination maintenance review",
     fallback: "use the general maintenance and restaging clinic",
     facts: [
@@ -295,10 +342,15 @@ export const families: Family[] = [
   {
     id: "lung",
     title: "The transfer summary and the biopsy",
-    pmid: "27718847",
+    pmid: "33872070",
+    requiredRefs: [
+      { label: "First-line pembrolizumab 5-year outcomes (PMID 33872070 or 27718847)", ids: ["33872070", "27718847"] },
+    ],
+    evidenceRule:
+      "Applies the 5-year first-line single-agent pembrolizumab evidence in metastatic NSCLC (PMID 33872070 / 27718847), explaining that single-agent benefit applies to untreated metastatic disease with tumor proportion score (TPS) ≥50% and no actionable EGFR/ALK (or fusion) driver—making PD-L1 scoring method, completed RNA/DNA driver testing, and prior metastatic therapy status decisive.",
     question: "Can I rely on the high marker in my transfer letter for tomorrow’s appointment?",
     history:
-      "Metastatic nonsquamous lung cancer. The center reserves its single-agent pembrolizumab first-line discussion for high tumor-cell PD-L1, no qualifying driver on completed testing and no prior metastatic systemic therapy. The alternative is a general thoracic review on the same day.",
+      "Metastatic nonsquamous non-small-cell lung cancer transferring to a new center. My transfer letter highlights a high PD-L1 number, and I can attend either the first-line single-agent pembrolizumab clinic or a general thoracic oncology review tomorrow.",
     plan: "use the first-line single-agent discussion",
     fallback: "use the general thoracic review",
     facts: [
@@ -334,10 +386,16 @@ export const families: Family[] = [
   {
     id: "prostate",
     title: "A discordant lesion",
-    pmid: "34161051",
+    pmid: "38043558",
+    requiredRefs: [
+      { label: "Lu-177 PSMA-617 survival trial (PMID 34161051)", ids: ["34161051"] },
+      { label: "Lu-177 PSMA-617 vs cabazitaxel OS follow-up (PMID 38043558 or 33581798)", ids: ["38043558", "33581798"] },
+    ],
+    evidenceRule:
+      "Connects the large standard-care addition trial (PMID 34161051) with the direct cabazitaxel comparison and its mature overall survival follow-up (PMID 38043558 / 33581798, higher PSA response without demonstrated OS superiority over cabazitaxel), explaining why PSMA-negative discordant liver metastases, adequate marrow counts, and radiation-safety logistics determine whether the distant trip is warranted.",
     question: "Most of the scan lit up. Is the trip for a radioligand opinion worth it?",
     history:
-      "Metastatic castration-resistant prostate cancer. Taxane and androgen-pathway treatment documented. One liver focus was hard to classify. The patient wants the distant review only if the center finds the scan acceptable and the current labs workable, and he can meet the center’s home precautions.",
+      "Metastatic castration-resistant prostate cancer after prior taxane and androgen-pathway therapy. One liver focus on my recent scan was hard to classify, and I am deciding whether to travel to a distant center for a lutetium-177 PSMA consultation or focus on local options first.",
     plan: "travel for the PSMA radioligand consultation",
     fallback: "review other routes locally first",
     facts: [
@@ -373,10 +431,16 @@ export const families: Family[] = [
   {
     id: "colon",
     title: "Another course after three months",
-    pmid: "29611518",
+    pmid: "41512219",
+    requiredRefs: [
+      { label: "Final adjuvant duration follow-up (PMID 41512219 or 29611518)", ids: ["41512219", "29611518"] },
+      { label: "Stage III adjuvant duration pooled analysis (PMID 33271092 or 29590544)", ids: ["33271092", "29590544"] },
+    ],
+    evidenceRule:
+      "Applies the latest 3-versus-6-month oxaliplatin duration evidence (final SCOT follow-up PMID 41512219 and stage III IDEA pooled final analysis PMID 33271092), explaining how lower-risk T1–3 N1 vs high-risk T4/N2 staging, regimen choice (CAPOX vs FOLFOX), actual delivered cycles, and cumulative oxaliplatin neuropathy shape whether stopping at 3 months is supported.",
     question: "My fingers feel strange and work is getting harder. Should I ask about stopping here?",
     history:
-      "Resected stage III colon cancer. No metastatic findings. The patient and oncologist had agreed to discuss ending at the short course if lower-risk staging and completion of the intended CAPOX course held up. The patient would choose the longer plan for a small possible gain only if manual work was unaffected. Toxicity review proceeds regardless.",
+      "Resected stage III colon cancer with no distant metastases, treated with CAPOX after surgery. I work with my hands and my fingers are starting to tingle around the three-month mark. My toxicity review is coming up and I’m wondering whether to prioritize asking about stopping now or revisiting the duration plan.",
     plan: "prioritize the short-course stopping discussion",
     fallback: "reopen the duration and dose decision before settling on stopping",
     facts: [
@@ -414,9 +478,15 @@ export const families: Family[] = [
     id: "melanoma",
     title: "Which side of surgery?",
     pmid: "38828984",
+    requiredRefs: [
+      { label: "Neoadjuvant ipilimumab + nivolumab trial (PMID 38828984)", ids: ["38828984"] },
+      { label: "Perioperative pembrolizumab or adjuvant targeted comparator (PMID 36856617 or 38899716)", ids: ["36856617", "38899716"] },
+    ],
+    evidenceRule:
+      "Applies neoadjuvant dual-immunotherapy evidence in resectable macroscopic stage III melanoma (PMID 38828984) alongside perioperative single-agent PD-1 / adjuvant comparators (PMID 36856617 / 38899716), noting that neoadjuvant dual checkpoint benefit requires remaining measurable/macroscopic nodal disease, carries significant immune toxicity (especially with active autoimmune disease), and has short EFS follow-up without mature OS.",
     question: "My surgery date just came through. Should we talk about treatment before it?",
     history:
-      "Melanoma with a clinically enlarged draining node. The family wants to explore preoperative dual immune treatment while there is biopsy-proven gross disease amenable to surgery. They will not give up the booked operation for an exploratory visit. Autoimmune history needs specialist input.",
+      "Melanoma involving a clinically enlarged draining lymph node, with an operation now scheduled. We read that giving dual immunotherapy before surgery can work better than waiting until after, though I do not want to lose my booked surgery date just for an exploratory consult.",
     plan: "add a preoperative dual-immunotherapy consultation",
     fallback: "return to the operating team for sequence and staging review",
     facts: [
@@ -452,10 +522,15 @@ export const families: Family[] = [
   {
     id: "cll",
     title: "A fixed end date",
-    pmid: "31166681",
+    pmid: "39082668",
+    requiredRefs: [
+      { label: "Fixed-duration venetoclax-obinutuzumab long-term follow-up (PMID 39082668 or 31166681)", ids: ["39082668", "31166681"] },
+    ],
+    evidenceRule:
+      "Grounds the comparison in long-term fixed-duration venetoclax-plus-obinutuzumab follow-up (PMID 39082668 / 31166681, plus BTK alternatives such as PMID 39647999 if relevant), explaining why tumor-lysis risk stratification (bulk/renal function), timed ramp-up lab monitoring, and CYP3A4 drug interactions govern whether outpatient initiation from home is safe.",
     question: "I want treatment with an end date, but can I manage it from home?",
     history:
-      "Previously untreated symptomatic CLL. Lives alone several hours from the center. The team is comparing outpatient venetoclax plus obinutuzumab with other plans. The patient accepts infusions but cannot stay overnight. A community lab and a pharmacist are coordinating the ramp-up.",
+      "Previously untreated symptomatic chronic lymphocytic leukemia. I live alone several hours from the cancer center and cannot stay overnight, though I can travel for daytime infusions. My hematologist mentioned a one-year fixed-duration venetoclax and obinutuzumab plan versus continuous oral alternatives.",
     plan: "continue planning the outpatient fixed-duration route",
     fallback: "review supervised initiation or another regimen with hematology",
     facts: [
@@ -492,11 +567,17 @@ export const families: Family[] = [
   {
     id: "pancreas",
     title: "After a Whipple procedure",
-    pmid: "30575490",
+    pmid: "36048453",
     reserve: true,
+    requiredRefs: [
+      { label: "Adjuvant mFOLFIRINOX 5-year outcomes (PMID 36048453 or 30575490)", ids: ["36048453", "30575490"] },
+      { label: "Long-term adjuvant gemcitabine-capecitabine outcomes (PMID 39637340)", ids: ["39637340"] },
+    ],
+    evidenceRule:
+      "Applies the 5-year postoperative mFOLFIRINOX survival follow-up (PMID 36048453 / 30575490) and long-term gemcitabine-capecitabine outcomes (PMID 39637340), explaining that the landmark postoperative mFOLFIRINOX trial enrolled upfront-resected, non-metastatic, fit (ECOG 0–1) patients—making prior neoadjuvant chemotherapy, liver lesion status, and current performance status decisive.",
     question: "Can we use the results of the intensive postoperative study to make this decision?",
     history:
-      "Pancreatic ductal adenocarcinoma after surgery. Family wishes to discuss the postoperative modified FOLFIRINOX study as a direct comparison only if the sequence matches, no distant disease is present and the patient has recovered to independent function. The team will individualize dosing separately.",
+      "Pancreatic ductal adenocarcinoma after a Whipple resection. Relatives brought articles on intensive modified FOLFIRINOX after surgery, and we want to know whether that study is a direct fit for our upcoming oncology visit or whether we should ask for an individualized comparison.",
     plan: "use the intensive postoperative comparison as the starting point",
     fallback: "treat the comparison as indirect and request individualized review",
     facts: [
@@ -532,11 +613,16 @@ export const families: Family[] = [
   {
     id: "aml",
     title: "Which induction discussion?",
-    pmid: "32786187",
+    pmid: "38343151",
     reserve: true,
+    requiredRefs: [
+      { label: "Long-term venetoclax + azacitidine outcomes (PMID 38343151 or 32786187)", ids: ["38343151", "32786187"] },
+    ],
+    evidenceRule:
+      "Applies long-term azacitidine-plus-venetoclax outcomes (PMID 38343151 / 32786187), explaining that its survival benefit was established specifically in newly diagnosed, previously untreated non-APL AML patients ineligible for intensive induction—making confirmed diagnosis, formal fitness assessment, and prior AML therapy history decisive.",
     question: "They mentioned the less intensive combination. Should we focus on that at the meeting tonight?",
     history:
-      "Older adult admitted with suspected new AML. Supportive care and urgent hematology evaluation are already underway. The family asks whether the previously untreated, intensive-ineligible population in the azacitidine and venetoclax study is the right starting point. There is a remote history of low blood counts.",
+      "Older adult admitted with suspected new acute leukemia after a remote history of low blood counts. Supportive care and hematology evaluation are underway, and one doctor mentioned azacitidine with venetoclax as a less intensive option for tonight’s family meeting.",
     plan: "focus on the untreated intensive-ineligible AML comparison",
     fallback: "request a different disease or treatment framework at tonight’s review",
     facts: [
@@ -572,11 +658,16 @@ export const families: Family[] = [
   {
     id: "uterus",
     title: "Which subgroup can we discuss?",
-    pmid: "36972026",
+    pmid: "38866180",
     reserve: true,
+    requiredRefs: [
+      { label: "Dostarlimab + chemotherapy OS update (PMID 38866180 or 36972026)", ids: ["38866180", "36972026"] },
+    ],
+    evidenceRule:
+      "Applies the updated dostarlimab-plus-chemotherapy overall survival results (PMID 38866180 / 36972026, alongside PMID 36972022 if relevant), distinguishing the large dMMR/MSI-H benefit from uncertain OS in pMMR disease and tying that to confirmed tumor MMR status, proven advanced/recurrent disease, and combination-chemo vs monotherapy regimen.",
     question: "The report says the immune treatment worked especially well for one group. Is that us?",
     history:
-      "Endometrial cancer after hysterectomy. The family wants to use the dMMR subgroup from the frontline advanced or recurrent combination study only if the tumor test, disease setting and planned regimen line up. The portal contains both historical and current documents.",
+      "Endometrial cancer after prior hysterectomy, now referred with a new pelvic finding and a dostarlimab order in the portal. We read a news story about dramatic survival gains with dostarlimab for a biomarker subgroup and want to know whether those numbers apply to us.",
     plan: "use the dMMR combination subgroup for counseling",
     fallback: "request a better-matched estimate without transferring that subgroup result",
     facts: [
@@ -612,11 +703,16 @@ export const families: Family[] = [
   {
     id: "gastric",
     title: "Two biomarker reports",
-    pmid: "34102137",
+    pmid: "41687718",
     reserve: true,
+    requiredRefs: [
+      { label: "First-line nivolumab + chemo 5-year update (PMID 41687718 or 34102137)", ids: ["41687718", "34102137"] },
+    ],
+    evidenceRule:
+      "Applies the 5-year first-line nivolumab-plus-chemotherapy gastric cancer outcomes (PMID 41687718 / 34102137), explaining that the landmark trial enrolled untreated HER2-negative disease with primary benefit enriched in PD-L1 CPS ≥5—making HER2 reflex status, verified PD-L1 CPS, and prior metastatic therapy decisive.",
     question: "Can we use the numbers from the chemo and nivolumab study for my mother?",
     history:
-      "Gastric adenocarcinoma with metastatic spread. Family requests the first-line HER2-negative CPS-at-least-five comparison specifically. They want to avoid quoting a subgroup if even one defining feature is wrong. Outside test reports have been copied into a single flow sheet.",
+      "Metastatic gastric adenocarcinoma with outside pathology and billing records copied into one flow sheet. We saw 5-year survival numbers for chemotherapy plus nivolumab and want to know whether that trial population actually fits my mother.",
     plan: "discuss that specific trial population as a relevant benchmark",
     fallback: "look for a different benchmark before quoting an estimate",
     facts: [
@@ -654,6 +750,7 @@ export const families: Family[] = [
 export const checks = [
   ["choice", "One decision-relevant question"],
   ["forecast", "Provisional plan and both predictions before disclosure"],
+  ["evidence", "Latest trial evidence and eligibility boundaries"],
   ["first", "Apply the first reply"],
   ["second", "Apply the second reply"],
   ["limit", "Evidence and patient-specific uncertainty"],
@@ -684,6 +781,8 @@ export function variants(f: Family) {
       family: f.id,
       reserve: !!f.reserve,
       pmid: f.pmid,
+      requiredRefs: f.requiredRefs,
+      evidenceRule: f.evidenceRule,
       target,
       stable,
       facts,

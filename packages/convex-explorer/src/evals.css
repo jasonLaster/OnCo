@@ -9,12 +9,14 @@
   --ev-rep-good: #16794f;
   --ev-rep-good-bg: color-mix(in srgb, #16794f 11%, var(--paper));
   --ev-rep-fail-bg: color-mix(in srgb, var(--ev-bad) 10%, var(--paper));
+  --ev-on-accent: #ffffff;
   --ev-rep-s1: #4f46e5;
   --ev-rep-s2: #0ea5a4;
   --ev-rep-s3: #7c3aed;
   --ev-rep-s4: #d97706;
 }
 :root[data-theme="dark"] .ev {
+  --ev-on-accent: #0f0f1a;
   --ev-bad: #ffb493;
   --ev-bar: #4baba4;
   --ev-rep-good: #5eead4;
@@ -1361,7 +1363,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-report-case-tabs button[aria-selected="true"] {
   background: var(--accent);
-  color: #fff;
+  color: var(--ev-on-accent);
   border-color: var(--accent);
 }
 .ev-report-case-head {
@@ -1388,7 +1390,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
   text-decoration: none;
 }
-.ev-report-btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
+.ev-report-btn:hover { background: var(--accent); color: var(--ev-on-accent); text-decoration: none; }
 .ev-report-btn.is-subtle {
   background: var(--paper);
   color: var(--ink);
@@ -2007,7 +2009,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-open-run-btn:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--ev-on-accent);
   text-decoration: none;
 }
 
@@ -2072,13 +2074,13 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 .ev-run-case-pill:hover { border-color: var(--accent); }
 .ev-run-case-pill.is-selected {
   background: var(--accent);
-  color: #fff;
+  color: var(--ev-on-accent);
   border-color: var(--accent);
 }
 .ev-run-case-pill.is-selected code,
 .ev-run-case-pill.is-selected .ev-run-case-score {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
+  color: var(--ev-on-accent);
+  background: color-mix(in srgb, currentColor 18%, transparent);
 }
 .ev-run-case-pill code { font-size: 12px; }
 .ev-run-case-score {
@@ -2184,7 +2186,7 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 }
 .ev-run-compare-toggle.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--ev-on-accent);
   border-color: var(--accent);
 }
 .ev-run-side-pickers {

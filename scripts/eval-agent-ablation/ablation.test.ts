@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { protocolSpecsPilot } from "../../src/data/reasoning/protocol-specs-pilot";
+import { methodsFromSpecs, protocolKey } from "../../src/lib/reasoning/protocol-spec";
 import { readFileSync } from "node:fs";
 import { graph } from "../../src/lib/graph";
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
@@ -17,7 +20,7 @@ const runtime = process.versions.bun ? "bun:test" : "vitest";
 const { test, expect }: typeof import("vitest") = await import(runtime);
 const g = argumentGraph();
 const task = (id: string) => tasks.find(t => t.id === id)!;
-const hidden = /"(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersedes|supersededBy|citingClaims|claims?|defeaters?|cohorts?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelope|eligibility|searches|ongoingTrials|decisionModels?|premises|appliesTo)":/i;
+const hidden = /"(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersedes|supersededBy|citingClaims|claims?|defeaters?|cohorts?|cohortIds?|protocolSpecs?|therapyRules|calendarDuration|amendments|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelope|eligibility|searches|ongoingTrials|decisionModels?|premises|appliesTo)":/i;
 
 /** Put shared blocks and passages back where a reply references them as "@sN". */
 function unshare<T extends { shared?: Record<string, unknown> }>(reply: T) {
@@ -391,14 +394,39 @@ test("the numeric index keeps the time unit and order of a reported difference",
 });
 
 test("methods are opt-in, identical on paper reads and confined to authorized sources", async () => {
-  const { methods } = await import("./protocols");
-  for (const [query, note] of methods) {
+  const methods = methodsFromSpecs(protocolSpecsPilot);
+  // Frozen before retiring the data in protocols.ts. Comparing two calls to the adapter
+  // would miss a changed paragraph, key or ordering in the judgment snapshot.
+  expect(createHash("sha256").update(JSON.stringify([...methods])).digest("hex"))
+    .toBe("97633811a84a3c827c3392626921c537fe5a364eb210a61a093897062c6b8287");
+  expect(methods.size).toBe(10);
+  for (const spec of protocolSpecsPilot) {
+    const query = protocolKey(spec);
+    const note = methods.get(query)!;
     const hits = await invoke("entities", "search_entities", { query }, true);
     expect(JSON.stringify(hits)).not.toContain(note);
     const hit = (hits as { id: string; pmid?: string; nct?: string }[]).find(h => (h.pmid ?? h.nct) === query)!;
     for (const arm of ["entities", "full-graph"] as const) {
-      expect(await invoke(arm, "get_entity", { id: hit.id }, true)).toMatchObject({ protocol: note });
-      expect(await invoke(arm, "get_entity", { id: hit.id })).not.toHaveProperty("protocol");
+      const entity = await invoke(arm, "get_entity", { id: hit.id }, true);
+      expect(entity).toMatchObject({ protocol: note });
+      const regular = await invoke(arm, "get_entity", { id: hit.id });
+      expect(regular).not.toHaveProperty("protocol");
+      const reads = [entity, regular];
+      if (spec.pmid) {
+        const reply = await invoke(arm, "get_paper_results", { pmid: spec.pmid, view: "index" }, true);
+        expect(Buffer.byteLength(JSON.stringify(reply))).toBeLessThan(60_000);
+        reads.push(reply.paper);
+      }
+      for (const read of reads) {
+        if (arm === "entities") {
+          expect(JSON.stringify(read)).not.toMatch(hidden);
+          continue;
+        }
+        const rows = read.studyLineage.protocolSpecs.filter((s: { specId: string }) => s.specId === spec.specId);
+        expect(rows).toHaveLength(1);
+        expect(rows[0]).toMatchObject({ authorityKind: spec.authorityKind, gateStrength: spec.gateStrength });
+        expect(rows[0]).not.toHaveProperty("summary");
+      }
     }
     if (query.startsWith("NCT")) {
       await expect(invoke("paper-rag", "get_entity", { id: hit.id }, true)).rejects.toThrow();
@@ -489,6 +517,9 @@ test("filters narrow without reordering and every view is a lossless projection"
   for (const p of Object.values(large)) {
     const rows = paperResultsV2()[p].results;
     expect(unshare(share(rows))).toMatchObject({ results: rows });
+    const index = unshare(await invoke("full-graph", "get_paper_results", { pmid: p, view: "index" }));
+    expect(index.results.map((r: object) => ({ ...index.paper.defaults, ...r })))
+      .toEqual(rows.map(r => expect.objectContaining(resultIndex(r))));
     const { defaults, results } = hoistDefaults(rows as unknown as Record<string, unknown>[]);
     expect(results.map(r => ({ ...Object.fromEntries(Object.entries(defaults ?? {}).filter(([k]) => !(k in r))), ...r })))
       .toEqual(rows.map(r => expect.objectContaining(r)));
@@ -539,11 +570,21 @@ test("study lineage and merged eligibility reach get_entity, get_cohort and the 
       for (const value of [trial, paper, header]) expect(JSON.stringify(value)).not.toMatch(hidden);
       continue;
     }
+    for (const value of [trial, paper, header]) {
+      expect(value.studyLineage.protocolSpecs).toContainEqual(expect.objectContaining({ specId: "pilot:olympia" }));
+    }
     expect(header.studyLineage.supersededBy).toContainEqual(expect.objectContaining({ pmid: "42636977",
       results: expect.arrayContaining([expect.objectContaining({ result: "olympia-os-hr-tnbc-2022", later: "olympia-os-hr-tnbc-2026" })]) }));
     expect(trial.studyLineage.cohorts).toContainEqual(expect.objectContaining({ id: "olympia-itt",
       envelope: expect.objectContaining({ ecogMax: 1, sources: expect.arrayContaining([expect.stringContaining("NCT02032823")]) }) }));
   }
+  const child = await invoke("full-graph", "get_cohort", { id: "olympia-neoadjuvant" });
+  expect(child.studyLineage.protocolSpecs).toContainEqual(expect.objectContaining({ specId: "pilot:olympia",
+    cohortIds: ["olympia-itt"], therapyRules: expect.arrayContaining([expect.objectContaining({
+      washoutWindow: { min: 2, max: 12, unit: "weeks", relativeTo: "trial entry" },
+    })]) }));
+  expect(redact({ nested: [{ protocolSpecs: child.studyLineage.protocolSpecs }] }))
+    .toEqual({ nested: [{}] });
   const cohort = await invoke("full-graph", "get_cohort", { id: "idea-stage3-mitt" });
   expect(cohort.studyLineage.ancestors).toContain("accent-idea-oxaliplatin-stage3");
   expect(cohort.studyLineage.relatives).toContainEqual(expect.objectContaining({ id: "scot-itt" }));

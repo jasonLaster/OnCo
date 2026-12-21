@@ -106,7 +106,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
           id: t.id, group: t.reserve ? "One question reserve" : "One question", title: t.question, topic: t.id,
           // The complete prompt and paired replies live in each run. Keep
           // the catalog compact and the counterfactuals outside the preview.
-          records: ["PMID " + t.pmid],
+          records: [...new Set(t.requiredRefs.map(r => r.ids[0]))].map(id => id.startsWith("NCT") ? id : "PMID " + id),
         })) : []),
         ...[...charts, ...complex, ...holdout, ...reversals].map(t => ({ id: t.id, group: t.category, ...chartTitle(t.question), topic: t.title,
           records: Object.values(t.references).map(({ id }) => id.startsWith("NCT") ? id : "PMID " + id),

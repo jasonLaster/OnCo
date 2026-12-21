@@ -1,8 +1,9 @@
 /** Pure, per-paper migration. No file system, corpus imports or graph construction here. */
 import { createHash } from "node:crypto";
+import { canonicalEndpoint, classifyGroupCharacteristic, routeEndpointLabel } from "./canonical-endpoints";
 import type { PaperResult } from "./paper-result";
 import type { PaperResultsV2, PaperResultV2 } from "./paper-result-v2";
-import { canonicalJson, migratePaper, sameName, slug, type PaperContext } from "./paper-result-v2-migrate";
+import { canonicalJson, migratePaper, parseEndpoint, sameName, slug, type PaperContext } from "./paper-result-v2-migrate";
 import { comparedArms, PaperResultsV3Schema, statisticRefs, type PaperResultsV3, type PaperResultV3 } from "./paper-result-v3";
 import { PublicationSchema, type Publication } from "./reasoning/cohort-depth";
 
@@ -29,15 +30,43 @@ function analysisFor(r: PaperResultV2): Analysis {
   };
 }
 
-/** Only a reviewed assignment or a delimited prefix from the paper's own marker vocabulary. */
+/** Enrich after inventory binding so shared analysis labels use the same vocabulary. */
+function enrichEndpoints(d: PaperResultsV3) {
+  for (const endpoint of Object.values(d.endpoints)) {
+    const decision = d.decisions?.endpoints?.[endpoint.label]?.decision;
+    let match = endpoint.canonical && canonicalEndpoint(endpoint.canonical);
+    if (!match && decision !== "unsure") {
+      // A review of "none" rules out the old vocabulary, even for an exact label.
+      const parsed = parseEndpoint(endpoint.label);
+      if (parsed.mixed) continue;
+      const exact = canonicalEndpoint(endpoint.label);
+      if (!decision || exact?.origin === "argument" || exact?.origin === "v3") match = exact;
+      if (!match && !decision && parsed.canonical) match = canonicalEndpoint(parsed.canonical);
+      if (!match) {
+        const route = routeEndpointLabel(endpoint.label);
+        if (route.route === "canonical") match = canonicalEndpoint(route.code);
+      }
+    }
+    if (!match) continue;
+    const { code, slug, family, directionOfBenefit, isSurrogateFor } = match;
+    Object.assign(endpoint, { code, slug, family, directionOfBenefit });
+    if (isSurrogateFor) endpoint.isSurrogateFor = [...isSurrogateFor];
+  }
+}
+
+/** Specific reviews and the paper's marker vocabulary precede label rules. */
 function classifier(doc: PaperResultsV3, context: PaperContext, v2: PaperResultsV2) {
   const markers = new Map<string, string>();
   for (const b of context.biomarkerDefinitions ?? []) markers.set(sameName(b.name), b.name);
   for (const b of Object.values(doc.biomarkers)) markers.set(sameName(b.name), b.name);
   const byLabel = new Map(Object.values(v2.groups).map(g => [g.label, g]));
-  return (label: string, basis?: Family["basis"]): Pick<Family, "characteristic" | "biomarker"> => {
+  return (label: string, basis?: Family["basis"]): Pick<Family, "characteristic" | "v2Characteristic" | "biomarker"> => {
     const g = byLabel.get(label);
-    if (g?.characteristic || g?.biomarker) return { characteristic: g.characteristic ?? "biomarker", biomarker: g.biomarker };
+    if (g?.biomarker || (g?.characteristic && g.characteristic !== "other")) {
+      return { characteristic: g.characteristic ?? "biomarker", biomarker: g.biomarker };
+    }
+    if (context.review?.groups?.[label]?.decision === "unsure") return { characteristic: "unknown" };
+    const original = g?.characteristic;
     const text = sameName(label);
     const hit = [...markers.keys()].filter(m => m && (m === text || (text.startsWith(m) && /^[\s+\-:/(≥≤<>=]/.test(text.slice(m.length)))))
       .sort((a, b) => b.length - a.length)[0];
@@ -45,12 +74,13 @@ function classifier(doc: PaperResultsV3, context: PaperContext, v2: PaperResults
       const name = markers.get(hit)!;
       const existing = Object.keys(doc.biomarkers).find(k => sameName(doc.biomarkers[k].name) === hit);
       const id = existing ?? put(doc.biomarkers, Object.hasOwn(doc.biomarkers, slug(name)) ? slug(name) + "-" + hash(name) : slug(name), { name });
-      return { characteristic: "biomarker", biomarker: id };
+      return { characteristic: "biomarker", biomarker: id, v2Characteristic: original };
     }
-    const characteristic = basis === "received-treatment" ? "treatment-received" : basis === "observed-outcome" ? "outcome" :
-      /^(?:clinical |pathologic(?:al)? )?stage\b/.test(text) ? "stage" : /^age\b/.test(text) ? "age" :
-      /^(?:sex|male|female)$/.test(text) ? "sex" : "unknown";
-    return { characteristic };
+    const reading = classifyGroupCharacteristic(label);
+    // A compound label alone cannot select one of several matching characteristics.
+    const inferred = basis === "received-treatment" ? "treatment-received" : basis === "observed-outcome" ? "outcome" :
+      reading.matched.length === 1 ? reading.characteristic : undefined;
+    return inferred ? { characteristic: inferred, v2Characteristic: original } : { characteristic: original ?? "unknown" };
   };
 }
 
@@ -131,8 +161,8 @@ function resolveParent(d: PaperResultsV3, label: string, known: ReadonlySet<stri
 }
 
 export function migratePaperV3(pmid: string, results: readonly PaperResult[], context: PaperContext = {},
-  overlay?: Publication, cohortIds?: ReadonlySet<string>): PaperResultsV3 {
-  const v2 = migratePaper([...results], context);
+  overlay?: Publication, cohortIds?: ReadonlySet<string>, ids?: readonly string[]): PaperResultsV3 {
+  const v2 = migratePaper([...results], context, ids && [...ids]);
   const used = new Set(v2.results.flatMap(r => statisticRefs(r).flatMap(([, name, k]) => name === "groups" ? [k] : [])));
   const groups = Object.fromEntries(Object.entries(v2.groups).filter(([k]) => used.has(k)));
   for (const g of Object.values(groups)) if (g.sameAs && !used.has(g.sameAs)) delete g.sameAs;
@@ -143,6 +173,7 @@ export function migratePaperV3(pmid: string, results: readonly PaperResult[], co
   };
   const classify = classifier(d, context, v2);
   const inventory = overlay && addInventory(d, PublicationSchema.parse(overlay), classify);
+  enrichEndpoints(d);
   const known = cohortIds ?? new Set(v2.results.flatMap(r => r.cohort ? [r.cohort] : []));
   for (const [i, old] of v2.results.entries()) {
     const { analysis: analysisRole, subgroup, ...body } = old;

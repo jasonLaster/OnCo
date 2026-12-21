@@ -49,17 +49,12 @@ describe("Decision report compiler & verifier", () => {
     expect(totalCards).toBeGreaterThan(700);
   });
 
-  it("verifies all 5 flagship authored decision narratives with zero issues", () => {
+  it("verifies all 77 authored decision narratives with zero issues", () => {
     const ids = Object.keys(DECISION_REPORT_NARRATIVES);
-    expect(ids).toEqual(
-      expect.arrayContaining([
-        "tnbc-residual-adjuvant-decision",
-        "myeloma-treatment-decision",
-        "her2-residual-adjuvant-decision",
-        "prostate-localised-decision",
-        "nsclc-early-local-decision",
-      ]),
-    );
+    expect(ids.length).toBe(decisionModels.length);
+    for (const model of decisionModels) {
+      expect(DECISION_REPORT_NARRATIVES[model.id], `Missing authored narrative for ${model.id}`).toBeDefined();
+    }
 
     for (const [id, narrative] of Object.entries(DECISION_REPORT_NARRATIVES)) {
       const model = decisionModels.find(m => m.id === id);

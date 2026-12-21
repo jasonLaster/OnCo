@@ -775,7 +775,31 @@ describe("Explorer claim facets and read model", () => {
         resultCount: 0,
         conflictCount: 0,
         edgeCount: 14,
-        tags: [],
+        tags: ["adc-payload"],
+      },
+      {
+        entityId: "carboplatin",
+        kind: "drug",
+        name: "Carboplatin",
+        tldr: "Platinum chemotherapy",
+        status: "approved",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 1023,
+        tags: ["generic"],
+      },
+      {
+        entityId: "pembrolizumab",
+        kind: "drug",
+        name: "Pembrolizumab",
+        tldr: "Anti-PD-1 checkpoint inhibitor",
+        status: "approved",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 910,
+        tags: ["nci-list"],
       },
     ];
 
@@ -820,6 +844,9 @@ describe("Explorer claim facets and read model", () => {
                     const isDone = start + numItems >= rows.length;
                     return { page, isDone, continueCursor: isDone ? "" : String(start + numItems) };
                   },
+                  [Symbol.asyncIterator]: async function* () {
+                    for (const row of matched()) yield row;
+                  },
                 };
                 return chain;
               },
@@ -847,6 +874,18 @@ describe("Explorer claim facets and read model", () => {
     const conflicts = await searchEntities._handler(ctx, { kind: "trial", onlyConflicts: true });
     expect(usedIndexes).toContain("by_kind_conflicts");
     expect(conflicts.items.map((x: { entityId: string }) => x.entityId)).toEqual(["destiny-breast04"]);
+
+    const drugsByEdges = await searchEntities._handler(ctx, { kind: "drug", status: "approved", limit: 10 });
+    expect(usedIndexes).toContain("by_kind_status_edges");
+    expect(drugsByEdges.items.map((x: { entityId: string }) => x.entityId)).toEqual(["carboplatin", "pembrolizumab"]);
+
+    const tagged = await searchEntities._handler(ctx, { kind: "drug", status: "approved", tag: "nci-list", limit: 1 });
+    expect(tagged.items.map((x: { entityId: string }) => x.entityId)).toEqual(["pembrolizumab"]);
+    expect(tagged.isDone).toBe(true);
+
+    const hasRes = await searchEntities._handler(ctx, { kind: "trial", hasResults: true, limit: 10 });
+    expect(usedIndexes).toContain("by_kind_results");
+    expect(hasRes.items.map((x: { entityId: string }) => x.entityId)).toEqual(["keynote-522", "destiny-breast04"]);
   });
 
   test("searchClaims supports indexed paperId, pmid, and multi-pmids lookups", async () => {

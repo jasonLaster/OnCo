@@ -63,6 +63,7 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
   if (a.evidence && "choice" in a.evidence && "forecast" in a.evidence) {
     names.set("choice", "One decision-relevant question");
     names.set("forecast", "Provisional choice and both predictions");
+    names.set("evidence", "Latest trial evidence and eligibility boundaries");
     names.set("first", "Response to the first reply");
     names.set("second", "Response to the second reply");
     names.set("limit", "Evidence and patient-specific uncertainty");

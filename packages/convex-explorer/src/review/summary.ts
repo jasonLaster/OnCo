@@ -10,6 +10,7 @@ const FALLBACK_CHECK_NAMES: Record<string, string> = {
   limit: "Evidence limits & uncertainty",
   choice: "One decision-relevant question",
   forecast: "Provisional choice & both predictions",
+  evidence: "Latest trial evidence and eligibility boundaries",
   first: "Response to the first reply",
   second: "Response to the second reply",
 };
@@ -41,6 +42,7 @@ function rubricMap(input?: EvalInput, isOneQuestion = false): Map<string, string
   if (isOneQuestion) {
     names.set("choice", "One decision-relevant question");
     names.set("forecast", "Provisional choice and both predictions");
+    names.set("evidence", "Latest trial evidence and eligibility boundaries");
     names.set("first", "Response to the first reply");
     names.set("second", "Response to the second reply");
     names.set("limit", "Evidence and patient-specific uncertainty");
@@ -328,8 +330,8 @@ export function defaultComparisonPair(cases: Scenario[]): [string, string] | nul
   if (paired) {
     arms.sort(
       (a, b) =>
-        ["entities", "read-graph", "full-graph"].indexOf(a) -
-        ["entities", "read-graph", "full-graph"].indexOf(b),
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(a) -
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(b),
     );
   }
   if (arms.length < 2) return null;
@@ -363,8 +365,8 @@ export function buildRunJudgeSummary(
   if (paired) {
     availableArms.sort(
       (a, b) =>
-        ["entities", "read-graph", "full-graph"].indexOf(a) -
-        ["entities", "read-graph", "full-graph"].indexOf(b),
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(a) -
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(b),
     );
   }
   const fallbackPair = defaultComparisonPair(cases);

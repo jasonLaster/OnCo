@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useQuery } from "convex/react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
+import "../editorialTokens.css";
 import { api } from "../api";
 import Ops from "../Ops";
 import { buildUrl, migrateLegacyHash, navigate, parseUrl, useRoute } from "../router";

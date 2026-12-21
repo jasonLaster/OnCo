@@ -8,11 +8,14 @@
  *   report results on each, and the merged enrolment envelope (the cohort's own, or the Wave 15 and Wave 16 registry
  *   envelopes `envelopeGraph` attaches, resolved down `containedIn` by `resolveCohortEnvelope`).
  *
+ * - Protocol specs: source-scoped captures once per lineage, separate from the board's merged bounds.
+ *
  * Entity-only callers ask for `graphLinks: false`. That path reads the entity graph alone and never loads the
  * argument graph, so it cannot return supersession, cohort or envelope links. Callers still pass the result through
  * `redact` in corpus.ts, which drops those keys at every depth.
  */
 import { cohortParents } from "../../src/lib/reasoning/argument-schema";
+import { buildProtocolSpecs, type ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import type { Paper } from "../../src/lib/schema";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
@@ -51,6 +54,7 @@ export type StudyLineage = {
   supersedes?: SupersessionLink[];
   supersededBy?: SupersessionLink[];
   cohorts?: CohortRollup[];
+  protocolSpecs?: ProtocolSummary[];
 };
 export type LineageOptions = { graphLinks: boolean };
 
@@ -121,6 +125,21 @@ function trialsFor(trialIds: readonly string[], links?: GraphIndex, current?: st
 // ---------------------------------------------------------------------------------------------------------------
 // Graph links: loaded only for the full-graph arm.
 
+/** Preserve structured criteria and caveats, including absent vs false crossover. Keep the
+ * source URLs, but leave quotations in the source data and opt-in prose in corpus.ts. */
+export function protocolSummary(spec: ProtocolSpec) {
+  const { sources, therapyRules, ...fields } = spec;
+  delete fields.summary;
+  return {
+    ...fields,
+    ...(therapyRules && { therapyRules: therapyRules.map(({ sources, ...rule }) => ({
+      ...rule, ...(sources && { sources: [...new Set(sources.map(s => s.url))] }),
+    })) }),
+    sources: [...new Set(sources.map(s => s.url))],
+  };
+}
+type ProtocolSummary = ReturnType<typeof protocolSummary>;
+
 type ArgumentGraph = ReturnType<typeof import("../../src/data/reasoning").argumentGraph>;
 type Pair = { result: string; other: string; sameEstimand?: boolean };
 type GraphIndex = {
@@ -131,15 +150,20 @@ type GraphIndex = {
   paperCohorts: Map<string, Set<string>>;
   cohortPapers: Map<string, Set<string>>;
   trialCohorts: Map<string, string[]>;
+  protocols: (cohorts: string[], trials: StudyLineage["trials"], pmid?: string) => Pick<StudyLineage, "protocolSpecs">;
   eligibility: (cohortId: string) => Eligibility | undefined;
 };
 let graphIndex: GraphIndex | undefined;
 
 async function links(): Promise<GraphIndex> {
   if (graphIndex) return graphIndex;
-  const [{ argumentGraph }, { envelopeGraph }, { resolveCohortEnvelope }, { siteEnrolmentEnvelopes }] = await Promise.all([
+  const [{ argumentGraph }, { envelopeGraph }, { resolveCohortEnvelope, PRIOR_THERAPY_EXCLUSIONS },
+    { enrolmentEnvelopesWave15 }, { enrolmentEnvelopesWave16 }, { cohortProtocols }, { protocolSpecsPilot }] = await Promise.all([
     import("../../src/data/reasoning"), import("../../src/lib/reasoning/tumor-board"),
-    import("../../src/lib/reasoning/enrolment-envelope"), import("../../src/lib/convex-site"),
+    import("../../src/lib/reasoning/enrolment-envelope"), import("../../src/data/reasoning/enrolment-envelopes-wave15"),
+    import("../../src/data/reasoning/enrolment-envelopes-wave16"),
+    import("../../src/data/reasoning/enrolment-envelopes-pool-closure-2026-12"),
+    import("../../src/data/reasoning/protocol-specs-pilot"),
   ]);
   const g = argumentGraph();
   const supersession: GraphIndex["supersession"] = new Map();
@@ -180,35 +204,53 @@ async function links(): Promise<GraphIndex> {
     }
     if (c.trial) trialCohorts.set(c.trial, [...trialCohorts.get(c.trial) ?? [], c.id]);
   }
-  // Every registry envelope row, keyed by cohort, so protocol notes the board does not read are still shown.
-  type RegistryEnvelopeRow = {
-    cohortId: string;
-    nctId: string;
-    notes?: Record<string, string>;
-    unverified?: Record<string, string>;
-    qtcFMaxMs?: unknown;
-    sources: Array<{ url: string }>;
-  };
-  const waves = new Map<string, RegistryEnvelopeRow[]>();
-  for (const env of siteEnrolmentEnvelopes()) {
-    const row = env.payload as Partial<RegistryEnvelopeRow>;
-    if (typeof row.cohortId !== "string" || typeof row.nctId !== "string" || !Array.isArray(row.sources)) continue;
-    waves.set(row.cohortId, [...waves.get(row.cohortId) ?? [], row as RegistryEnvelopeRow]);
+  const { specs } = buildProtocolSpecs({
+    wave15: enrolmentEnvelopesWave15, wave16: enrolmentEnvelopesWave16,
+    cohortProtocols, priorTherapyExclusions: PRIOR_THERAPY_EXCLUSIONS,
+  });
+  // Keep overlapping wave captures distinct. A registry match identifies a study, not a
+  // cohort: cohort reads must never pick up another cohort's prior-therapy exclusion.
+  const byCohort = new Map<string, ProtocolSummary[]>();
+  const byStudy = new Map<string, ProtocolSummary[]>();
+  for (const spec of [...protocolSpecsPilot, ...specs]) {
+    const row = protocolSummary(spec);
+    for (const id of spec.cohortIds ?? []) byCohort.set(id, [...byCohort.get(id) ?? [], row]);
+    for (const id of [spec.pmid, spec.nctId, spec.trialId]) {
+      if (id) byStudy.set(id, [...byStudy.get(id) ?? [], row]);
+    }
   }
+  const protocols: GraphIndex["protocols"] = (cohorts, trials, pmid) => {
+    const rows = new Set<ProtocolSummary>(pmid ? byStudy.get(pmid) : []);
+    for (const trial of trials) {
+      for (const key of [trial.id, trial.nct]) if (key) for (const row of byStudy.get(key) ?? []) rows.add(row);
+    }
+    // As in historyFindings, inherit through single parents only. A pool does not
+    // acquire a therapy bar or a schedule just because one parent has it.
+    const seen = new Set<string>();
+    for (let id of cohorts) {
+      while (!seen.has(id)) {
+        seen.add(id);
+        for (const row of byCohort.get(id) ?? []) rows.add(row);
+        const parents = cohortParents(g.cohorts.get(id));
+        if (parents.length !== 1) break;
+        id = parents[0];
+      }
+    }
+    return rows.size ? { protocolSpecs: [...rows] } : {};
+  };
   const eg = envelopeGraph(g);
   const eligibility = (cohortId: string): Eligibility | undefined => {
     const resolved = resolveCohortEnvelope(eg, cohortId);
     const found = resolved.envelope ? resolved : undefined;
-    const rows = [...new Set(found ? found.chain : [cohortId])].flatMap(id => waves.get(id) ?? []);
+    const rows = (found ? found.chain : [cohortId]).flatMap(id => byCohort.get(id) ?? [])
+      .filter(row => row.origin === "wave15-envelope" || row.origin === "wave16-envelope");
     if (!resolved.envelope && !rows.length && resolved.reason !== "ambiguous" && resolved.reason !== "cycle") return undefined;
     const { sources = [], ...bounds } = (found?.envelope ?? {}) as Record<string, unknown> & { sources?: { url: string }[] };
-    const protocols = rows.map(({ nctId, notes, unverified, ...row }) => ({
-      nctId,
-      ...(notes ? { notes } : {}),
-      ...(unverified ? { unverified } : {}),
-      ...("qtcFMaxMs" in row && row.qtcFMaxMs ? { qtcFMaxMs: row.qtcFMaxMs } : {}),
+    const protocols = rows.map(({ nctId, notes, unverified, cardiac }) => ({
+      nctId: nctId!, ...(notes && { notes }), ...(unverified && { unverified }),
+      ...(cardiac?.qtcFMaxMs && { qtcFMaxMs: cardiac.qtcFMaxMs }),
     }));
-    const urls = [...new Set([...sources.map(s => s.url), ...rows.flatMap(r => r.sources.map(s => s.url))])];
+    const urls = [...new Set([...sources.map(s => s.url), ...rows.flatMap(r => r.sources)])];
     return {
       ...bounds,
       ...(found?.inherited && { from: found.from }),
@@ -219,7 +261,7 @@ async function links(): Promise<GraphIndex> {
       ...(urls.length && { sources: urls }),
     };
   };
-  return graphIndex = { g, supersession, children, overlaps, paperCohorts, cohortPapers, trialCohorts, eligibility };
+  return graphIndex = { g, supersession, children, overlaps, paperCohorts, cohortPapers, trialCohorts, eligibility, protocols };
 }
 
 function supersessionLinks(g: ArgumentGraph, m: Map<string, Pair[]> | undefined, side: "earlier" | "later"): SupersessionLink[] | undefined {
@@ -277,9 +319,12 @@ export async function paperLineage(pmid: string, options: LineageOptions): Promi
     const supersededBy = supersessionLinks(x.g, own?.supersededBy, "later");
     const ids = [...new Set([...x.paperCohorts.get(pmid) ?? [], ...(paper?.trials ?? []).flatMap(t => x.trialCohorts.get(t) ?? [])])];
     const cohorts = ids.flatMap(id => cohortRollup(x, id, pmid) ?? []);
-    Object.assign(lineage, supersedes && { supersedes }, supersededBy && { supersededBy }, cohorts.length && { cohorts });
+    // A review can cite many trials without being governed by any of their protocols.
+    const citationOnly = paper && NOT_REPORTS.has(paper.paperType);
+    Object.assign(lineage, x.protocols(citationOnly ? [] : ids, citationOnly ? [] : trials, pmid),
+      supersedes && { supersedes }, supersededBy && { supersededBy }, cohorts.length && { cohorts });
   }
-  const empty = !trials.length && !lineage.supersedes && !lineage.supersededBy && !lineage.cohorts;
+  const empty = !trials.length && !lineage.supersedes && !lineage.supersededBy && !lineage.cohorts && !lineage.protocolSpecs;
   return empty ? undefined : lineage;
 }
 
@@ -288,8 +333,9 @@ export async function trialLineage(trialId: string, options: LineageOptions): Pr
   const x = options.graphLinks ? await links() : undefined;
   const trials = trialsFor([trialId], x);
   const cohorts = x ? (x.trialCohorts.get(trialId) ?? []).flatMap(id => cohortRollup(x, id) ?? []) : [];
-  if (!trials[0].reports.length && !cohorts.length) return;
-  return { trials, ...(trials[0].reports.length > 1 && { orderedBy: REPORT_ORDER }), ...(cohorts.length && { cohorts }) };
+  const protocols = x?.protocols(cohorts.map(c => c.id), trials);
+  if (!trials[0].reports.length && !cohorts.length && !protocols?.protocolSpecs) return;
+  return { trials, ...protocols, ...(trials[0].reports.length > 1 && { orderedBy: REPORT_ORDER }), ...(cohorts.length && { cohorts }) };
 }
 
 /** Graph only. A cohort's place among its relatives, the reports of its trial and its merged eligibility. */
@@ -312,6 +358,7 @@ export async function cohortLineage(cohortId: string) {
   const relatives = [...ancestors, ...x.children.get(cohortId) ?? [], ...x.overlaps.get(cohortId) ?? []];
   const trials = c.trial ? trialsFor([c.trial], x) : [];
   return {
+    ...x.protocols([cohortId], []),
     ...(trials.length && { trials }),
     ...(trials.some(t => t.reports.length > 1) && { orderedBy: REPORT_ORDER }),
     ...(ancestors.length && { ancestors }),

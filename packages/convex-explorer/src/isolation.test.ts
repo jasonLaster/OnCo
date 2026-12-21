@@ -109,7 +109,7 @@ describe("Convex isolation", () => {
                 expect(source).toContain('("researchBoard:current")');
                 expect(node.arguments[1]?.getText(file)).toBe("{}");
               } else if (name === "review/main.tsx") {
-                expect(fn === "useQuery" ? ["evals.detail", "evals.inputs"] : ["evals.history"]).toContain(ref);
+                expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history"]).toContain(ref);
               } else if (name === "Evals.tsx") {
                 expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history", "evals.cases", "evals.checks"]).toContain(ref);
               } else if (name === "EvalRunPage.tsx") {
@@ -119,6 +119,14 @@ describe("Convex isolation", () => {
                 expect(ref).toBe("evals.detail");
               } else if (name === "Ingest.tsx") {
                 expect(["ingest.summary", "ingest.list"]).toContain(ref);
+              } else if (name === "evidence/LandingPage.tsx") {
+                expect(fn).toBe("useQuery");
+                if (ref?.startsWith("api.")) {
+                  subscriptions.add(ref.slice(4));
+                } else {
+                  expect(ref).toBe("evalsCatalogQuery");
+                  expect(source).toContain('("evals:catalog")');
+                }
               } else {
                 expect(ref).toMatch(/^api\.\w+$/);
                 subscriptions.add(ref!.slice(4));

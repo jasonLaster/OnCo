@@ -251,6 +251,27 @@ describe("SSR handler & renderer", () => {
       if (path === "explorer:getSlice") {
         return { sliceId: "breast-tnbc", sections: { "decision-model": [SAMPLE_DECISION_ROW] } } as never;
       }
+      if (path === "ingestQueue:summary") {
+        return {
+          queue: {
+            total: 26581,
+            fullTextReady: 2072,
+            pdfStored: 1889,
+            pendingFullText: 246,
+            byStatus: { verified: 1154 },
+            byBucket: {},
+            commit: "abc123",
+            updatedAt: 0,
+          },
+          ledger: { events: 50, kinds: {}, waves: [], lastAt: null },
+          feedback: { open: 3, byStatus: {} },
+        } as never;
+      }
+      if (path === "evals:catalog") {
+        return [
+          { id: "a11y", name: "Accessibility", family: "Operations", count: 62, testCount: 94 },
+        ] as never;
+      }
       return undefined;
     };
 
@@ -263,6 +284,20 @@ describe("SSR handler & renderer", () => {
     expect(dir.status).toBe(200);
     expect(dir.html).toContain("KEYNOTE-522");
     expect(dir.html).toContain("7,139");
+    expect(dir.html).toContain("ent-sidebar");
+    expect(dir.html).toContain("ent-sticky-head");
+    expect(dir.html).toContain("Phase 3");
+    expect(dir.html).not.toContain("more-kinds-select");
+
+    const payloadsDir = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/payloads",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(payloadsDir.status).toBe(200);
+    expect(payloadsDir.html).toContain("ADC payloads");
+    expect(payloadsDir.html).toContain("DXd (deruxtecan)");
 
     const home = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/",
@@ -271,8 +306,58 @@ describe("SSR handler & renderer", () => {
       queryFn,
     });
     expect(home.status).toBe(200);
-    expect(home.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
+    expect(home.html).toContain("<title>OnCo · Total information dominance on cancer</title>");
+    expect(home.html).toContain('rel="canonical" href="https://onco.jlast.io/"');
+    expect(home.html).toContain("Total information dominance");
+    expect(home.html).toContain("land-hero-bg");
+    expect(home.html).not.toContain("land-hero-github");
+    expect(home.html).toContain("There is rarely a trial for exactly your situation.");
+    expect(home.html).toContain("direct claims");
+    expect(home.html).toContain("everything knowable in oncology");
+    expect(home.html).toContain("From papers to decisions.");
+    expect(home.html).toContain("7,139");
+    expect(home.html).toContain("/entities/papers?full=1");
     expect(home.html).toContain('href="/evals"');
+    expect(home.html).toContain('href="/docs" class="land-cta-primary"');
+    expect(home.html).toContain("View technical walkthrough");
+    expect(home.html).not.toContain('href="/docs" target="_blank"');
+
+    const docsIndex = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsIndex.status).toBe(200);
+    expect(docsIndex.ssrHit).toBe(true);
+    expect(docsIndex.html).toContain("<title>Claims engine docs · OnCo</title>");
+    expect(docsIndex.html).toContain('rel="canonical" href="https://onco.jlast.io/docs"');
+    expect(docsIndex.html).toContain("How OnCo is built.");
+    expect(docsIndex.html).toContain("/docs/architecture");
+    expect(docsIndex.html).toContain("/docs/kernel");
+
+    const docsArch = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs/architecture",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsArch.status).toBe(200);
+    expect(docsArch.ssrHit).toBe(true);
+    expect(docsArch.html).toContain("<title>OnCo architecture · OnCo Docs</title>");
+    expect(docsArch.html).toContain('rel="canonical" href="https://onco.jlast.io/docs/architecture"');
+    expect(docsArch.html).toContain("From a quote to a PaperResult");
+    expect(docsArch.html).toContain("create-x-os-hr-tnbc");
+
+    const docsMissing = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs/no-such-doc",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsMissing.status).toBe(404);
+    expect(docsMissing.ssrHit).toBe(true);
+    expect(docsMissing.html).toContain("Documentation page not found");
 
     const claims = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/claims",

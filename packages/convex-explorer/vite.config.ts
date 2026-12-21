@@ -66,7 +66,7 @@ export default defineConfig({
             return next();
           }
 
-          if (pathname === "/" || /^\/(?:claims|decisions|graph|entities)(?:\/|$)/.test(pathname)) {
+          if (pathname === "/" || /^\/(?:claims|decisions|graph|entities|docs)(?:\/|$)/.test(pathname)) {
             const accept = String(req.headers.accept ?? "");
             if (req.method === "GET" && (!accept || accept.includes("text/html") || accept.includes("*/*"))) {
               try {

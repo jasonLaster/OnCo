@@ -2,7 +2,7 @@
 
 .atlas {
   --a-ink: #17181d;
-  --a-dim: #5b5e69;
+  --a-dim: #555866;
   --a-line: #d9d9de;
   --a-blue: #203feb;
   --a-bg: #f6f4ef;
@@ -19,7 +19,7 @@
   line-height: 1.5;
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 57px);
+  height: calc(100dvh - 65px);
   min-height: 540px;
   text-align: left;
   position: relative;
@@ -28,15 +28,15 @@
 
 :root[data-theme="dark"] .atlas {
   --a-ink: #ececf4;
-  --a-dim: #a0a4b8;
-  --a-line: #2d2d44;
-  --a-blue: #818cf8;
+  --a-dim: #a4a8bc;
+  --a-line: #36364e;
+  --a-blue: #8a96ff;
   --a-bg: #0f0f1a;
   --a-white: #161625;
   --a-sel: #1e1b4b;
   --a-green: #4ade80;
   --a-orange: #fbbf24;
-  --a-purple: #c084fc;
+  --a-purple: #c4b5fd;
   --a-teal: #38bdf8;
 }
 
@@ -404,7 +404,7 @@
 }
 
 .atlas-node {
-  padding: 14px 16px;
+  padding: 13px 12px;
   background: var(--a-white);
   border: 1px solid var(--a-line);
   border-radius: 12px;
@@ -1090,15 +1090,17 @@
     transform-origin: left center;
   }
   .atlas-stack.atlas-stack-scroll .atlas-node {
-    transform: scale(calc(1 - var(--depth, 0) * 0.1));
-    opacity: calc(1 - var(--depth, 0) * 0.65);
+    transform: scale(calc(1 - var(--depth, 0) * 0.04));
+  }
+  .atlas-stack.atlas-stack-scroll a:is(:hover, :focus-visible) .atlas-node {
+    transform: none;
   }
 }
 
 @media (max-width: 1060px) {
   .atlas {
     height: auto;
-    min-height: calc(100dvh - 57px);
+    min-height: calc(100dvh - 65px);
   }
   .atlas-workspace {
     display: flex;
@@ -1472,12 +1474,12 @@
 .trace-filter-pill[aria-pressed="true"] {
   background: var(--a-blue);
   border-color: var(--a-blue);
-  color: #fff;
+  color: var(--on-accent, #fff);
 }
 
 .trace-filter-pill[aria-pressed="true"] b {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
 }
 
 .trace-filter-pill.is-draft[aria-pressed="false"] {
@@ -1660,7 +1662,7 @@
 
 .trace-focus-btn:hover {
   background: var(--a-blue);
-  color: #fff;
+  color: var(--on-accent, #fff);
 }
 
 .trace-detail-query {

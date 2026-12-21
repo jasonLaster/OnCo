@@ -2,8 +2,8 @@
 
 .dr {
   --dr-ink: var(--ink, #17181d);
-  --dr-dim: var(--dim, #5b5e69);
-  --dr-muted: var(--muted, #767985);
+  --dr-dim: var(--dim, #555866);
+  --dr-muted: var(--muted, #5f6370);
   --dr-paper: var(--paper, #fdfcf9);
   --dr-stone: var(--stone, #f4f2ec);
   --dr-hair: var(--hair, #d9d9de);
@@ -13,8 +13,8 @@
   --dr-warn: var(--rust, #9a420f);
   --dr-warn-bg: var(--rust-bg, #fbf3ee);
   --dr-warn-hair: var(--rust-hair, #e8ccb9);
-  --dr-ok: #166534;
-  --dr-ok-bg: #ecfdf3;
+  --dr-ok: var(--ok, #166534);
+  --dr-ok-bg: var(--ok-bg, #e8f5ee);
   --dr-serif: var(--serif, "Source Serif 4 Variable", Georgia, serif);
   --dr-sans: var(--sans, "Public Sans Variable", system-ui, -apple-system, sans-serif);
   --dr-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
@@ -211,12 +211,7 @@
 .dr-sit-chip[aria-pressed="true"] {
   background: var(--dr-accent);
   border-color: var(--dr-accent);
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] .dr-sit-chip[aria-pressed="true"] {
-  color: #0f0f1a;
-  font-weight: 620;
+  color: var(--on-accent, #ffffff);
 }
 
 /* Up-front comparability verdict callout */

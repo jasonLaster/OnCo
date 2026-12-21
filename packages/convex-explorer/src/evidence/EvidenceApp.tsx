@@ -5,11 +5,15 @@ import { api, type ClaimRow } from "../api";
 import { count } from "../format";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
+import { DocsPage } from "./DocsPage";
+import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
+import { LandingPage } from "./LandingPage";
 import { FilterBar, LedgerList } from "./Ledger";
+import { SiteFooter } from "./SiteFooter";
 import {
   buildEvidenceUrl,
   parseEvidenceParams,
@@ -19,6 +23,7 @@ import {
 } from "./model";
 import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
+import { useTheme } from "../useTheme";
 
 function Copier({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
@@ -66,38 +71,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const [url, setUrl] = useState(
     () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/claims")),
   );
-  const [dark, setDark] = useState(false);
-  const [themeReady, setThemeReady] = useState(false);
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("theme");
-      const attr = document.documentElement.dataset.theme;
-      const initial =
-        saved === "dark"
-          ? true
-          : saved === "light"
-            ? false
-            : attr === "dark"
-              ? true
-              : attr === "light"
-                ? false
-                : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false);
-      setDark(initial);
-      document.documentElement.dataset.theme = initial ? "dark" : "light";
-    } catch {
-      /* ignore */
-    }
-    setThemeReady(true);
-  }, []);
-  useEffect(() => {
-    if (!themeReady || typeof document === "undefined") return;
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light");
-    } catch {
-      /* ignore */
-    }
-  }, [dark, themeReady]);
+  const [dark, toggleDark] = useTheme();
   const route = parseEvidencePath(url.pathname);
   const state = parseEvidenceParams(url.searchParams);
 
@@ -110,8 +84,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const go = (dest: string, replace = false) => {
     if (replace) history.replaceState(null, "", dest);
     else history.pushState(null, "", dest);
-    setUrl(new URL(location.href));
-    if (!replace) window.scrollTo(0, 0);
+    const nextUrl = new URL(location.href);
+    setUrl(nextUrl);
+    if (!replace && !nextUrl.hash) window.scrollTo(0, 0);
   };
 
   const update = (changes: Record<string, string | undefined>, replace = false) => {
@@ -160,7 +135,16 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   };
 
   useEffect(() => {
-    if (route.view === "decisions") {
+    if (route.view === "home") {
+      document.title = "OnCo · Total information dominance on cancer";
+    } else if (route.view === "docs") {
+      const doc = route.docSlug ? findDocPage(route.docSlug) : undefined;
+      document.title = doc
+        ? `${doc.title} · OnCo Docs`
+        : route.docSlug
+          ? "Doc not found · OnCo Docs"
+          : "Claims engine docs · OnCo";
+    } else if (route.view === "decisions") {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
       document.title = "Reasoning Graph · OnCo Evidence";
@@ -175,7 +159,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
         : "Claims & Evidence · OnCo";
     }
-  }, [route.view, route.entityKind, route.entityId, selectedRow]);
+  }, [route.view, route.entityKind, route.entityId, route.docSlug, selectedRow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -187,7 +171,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           target.tagName === "SELECT" ||
           target.isContentEditable);
       if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        const search = document.querySelector<HTMLInputElement>(
+          'input[data-search-input="true"], input[type="search"]',
+        );
         if (search) {
           e.preventDefault();
           search.focus();
@@ -210,6 +196,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
   const isSpaPath = (pathname: string) =>
     pathname === "/" ||
+    pathname === "/docs" ||
+    pathname.startsWith("/docs/") ||
     pathname === "/claims" ||
     pathname.startsWith("/claims/") ||
     pathname === "/decisions" ||
@@ -233,14 +221,21 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       !isSpaPath(a.pathname)
     )
       return;
+    if (a.pathname === url.pathname && a.search === url.search && a.hash) {
+      return;
+    }
     e.preventDefault();
-    go(a.pathname + a.search);
+    go(a.pathname + a.search + a.hash);
   };
 
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
-  const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+  const wideBar =
+    showSplit ||
+    route.view === "decisions" ||
+    route.view === "graph" ||
+    (route.view === "entities" && !route.entityId);
   const entitiesState = parseEntitiesParams(url.searchParams);
 
   const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
@@ -295,28 +290,42 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             OnCo
           </a>
           <div className="nav-links">
+            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
+              Entities
+            </a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/claims" aria-current={route.view === "claims" ? "page" : undefined}>
               Claims
             </a>
             <a href="/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
               Decisions
             </a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/graph" aria-current={route.view === "graph" ? "page" : undefined}>
               Graph
-            </a>
-            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
-              Entities
             </a>
             <a href="/evals">Evals</a>
             <a href="/ops">Ops</a>
           </div>
           <div className="bar-actions">
+            <a
+              href="https://github.com/judegomila/OnCo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="theme-btn"
+              aria-label="OnCo on GitHub"
+              title="OnCo on GitHub"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
+              </svg>
+            </a>
             <button
               type="button"
               className="theme-btn"
               aria-label={dark ? "Use light mode" : "Use dark mode"}
               title={dark ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={() => setDark(d => !d)}
+              onClick={toggleDark}
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -326,7 +335,11 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       </header>
 
       <main tabIndex={-1}>
-        {route.view === "entities" ? (
+        {route.view === "home" ? (
+          <LandingPage overview={overview} onNavigate={go} />
+        ) : route.view === "docs" ? (
+          <DocsPage slug={route.docSlug ?? ""} hash={url.hash} />
+        ) : route.view === "entities" ? (
           route.entityId ? (
             <EntityDossier
               entityId={route.entityId}
@@ -464,17 +477,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         )}
       </main>
 
-      {route.view !== "graph" && (
-        <footer>
-          OnCo ·{" "}
-          {route.view === "entities"
-            ? "Entities"
-            : route.view === "decisions"
-              ? "Decisions"
-              : "Claims"}{" "}
-          <span>Cited clinical claims, records &amp; decisions · Research only</span>
-        </footer>
-      )}
+      {route.view !== "graph" && <SiteFooter />}
     </div>
   );
 }

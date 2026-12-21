@@ -245,8 +245,8 @@ function AtlasWires({
         }
         for (const s of stackMap.values()) {
           const offset = scrollOffsets.get(s.el) ?? 0;
-          s.el.style.setProperty("--fade-top", `${Math.min(36, offset)}px`);
-          s.el.style.setProperty("--fade-bottom", `${Math.min(36, Math.max(0, s.max - offset))}px`);
+          s.el.style.setProperty("--fade-top", `${Math.min(20, offset)}px`);
+          s.el.style.setProperty("--fade-bottom", `${Math.min(20, Math.max(0, s.max - offset))}px`);
         }
 
         const next: { d: string; relation?: string; opacity: number; record?: string }[] = [];

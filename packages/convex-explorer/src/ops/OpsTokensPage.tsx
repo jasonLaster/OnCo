@@ -39,7 +39,7 @@ function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
       <div className="ops-chart-legend">
         <strong style={{ color: "var(--ink)" }}>Daily token volume ({days.length} active days)</strong>
         <span>
-          <i className="ops-swatch" style={{ background: "#8b98e8" }} />
+          <i className="ops-swatch" style={{ background: "var(--ops-cache-read)" }} />
           Cache reads
         </span>
         <span>
@@ -76,7 +76,7 @@ function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
           return (
             <g key={d.day}>
               {hCache > 0 && (
-                <rect x={x} y={yCache} width={bw} height={hCache} fill="#8b98e8">
+                <rect x={x} y={yCache} width={bw} height={hCache} fill="var(--ops-cache-read)">
                   <title>{`${shortDay(d.day)} cache reads: ${formatTokens(d.cacheRead)}`}</title>
                 </rect>
               )}

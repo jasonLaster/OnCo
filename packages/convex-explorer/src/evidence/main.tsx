@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
+import "../editorialTokens.css";
 import "./style.css";
 import { ErrorBoundary, EvidenceApp } from "./EvidenceApp";
 import { readSsrPayloadFromDom, SsrProvider } from "./ssr";

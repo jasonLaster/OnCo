@@ -1,0 +1,231 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "744",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-kim-tnbc-chemoresistance-single-cell-cell-2018",
+      "kind": "paper",
+      "name": "Chemoresistance Evolution in Triple-Negative Breast Cancer Delineated by Single-Cell Sequencing",
+      "aka": [],
+      "tldr": "In 20 patients with localized triple-negative breast cancer treated with neoadjuvant epirubicin, docetaxel, and bevacizumab in the PROMIX trial, 10 of 20 achieved clonal extinction after chemotherapy; in an extended METABRIC chemotherapy-treated breast cancer cohort (N=412), high AKT1 signaling and hypoxia gene signature enrichment were each associated with worse survival (p < 0.05).",
+      "summary": "Kim and colleagues profiled longitudinal tumor biopsies from 20 treatment-naive patients with localized triple-negative breast cancer receiving neoadjuvant epirubicin and docetaxel followed by epirubicin, docetaxel, and bevacizumab in the PROMIX trial (NCT00957125) using bulk exome sequencing, plus single-cell DNA and RNA sequencing in 8 patients. Ten patients achieved clonal extinction with no detectable somatic mutations after treatment, while 10 had clonal persistence with pre-existing resistant genotypes adaptively selected and transcriptional programs acquired after chemotherapy. In an extended METABRIC cohort of 412 chemotherapy-treated breast cancer patients, high enrichment of the chemoresistance-associated AKT1 signaling and hypoxia signatures was associated with significantly worse survival (log-rank p < 0.05).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132060/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29681456/"
+        },
+        {
+          "label": "Cell 2018",
+          "url": "https://doi.org/10.1016/j.cell.2018.03.041"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "epirubicin",
+        "docetaxel",
+        "bevacizumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [
+        "cell"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cell",
+      "year": 2018,
+      "doi": "10.1016/j.cell.2018.03.041",
+      "pmid": "29681456",
+      "authors": "Kim C, Gao R, Sei E, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC6132060",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132060/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Among 20 treatment-naive patients with localized triple-negative breast cancer treated with neoadjuvant epirubicin and docetaxel plus bevacizumab in PROMIX (NCT00957125), 10 of 20 showed clonal extinction (no detectable somatic mutations after treatment) and 10 of 20 showed clonal persistence.",
+        "In an extended METABRIC cohort of 412 chemotherapy-treated patients with breast cancer, high enrichment (ssGSVA ≥ 0.1 vs ≤ −0.1) of the AKT1 signaling signature and the hypoxia signature were each associated with statistically significant worse survival (log-rank p < 0.05)."
+      ],
+      "whatItMeans": "Longitudinal bulk and single-cell sequencing in neoadjuvant triple-negative breast cancer indicates that resistant genotypes can be pre-existing and adaptively selected while resistant transcriptional states are acquired after chemotherapy. Two post-treatment gene signatures (AKT1 signaling and hypoxia) correlated with worse survival in a larger chemotherapy-treated breast cancer cohort, though without reported hazard ratios or multivariable adjustment.",
+      "caveats": [
+        "The PROMIX genomic cohort is small (20 patients total, with single-cell DNA and RNA sequencing in 8 patients) and reports molecular clonal extinction rather than pathological complete response rates in the main text.",
+        "In the METABRIC survival analysis (N=412 chemotherapy-treated breast cancer patients across subtypes), the main text reports only log-rank p < 0.05 for AKT1 signaling and hypoxia signatures without hazard ratios, confidence intervals, exact p values, or per-group sample sizes.",
+        "Two clonal persistence cases (P12 and P16) had 0% histopathological tumor cellularity post-treatment despite residual low-frequency mutations detected by exome sequencing."
+      ]
+    }
+  ],
+  "paperResults": {
+    "29681456": [
+      {
+        "id": "29681456-promix-clonal-extinction",
+        "cohort": "p744-kim-promix-tnbc",
+        "kind": "observed-proportion",
+        "endpoint": "Clonal extinction (no detectable somatic mutations after neoadjuvant chemotherapy)",
+        "endpointDefinition": "Complete elimination of detectable somatic mutations in post-treatment samples by longitudinal bulk exome sequencing after neoadjuvant chemotherapy",
+        "endpointType": "biomarker",
+        "assessment": "After neoadjuvant chemotherapy (post-treatment surgical sample)",
+        "population": "Patients with treatment-naive localized triple-negative breast cancer treated with neoadjuvant epirubicin and docetaxel plus bevacizumab in the PROMIX trial (NCT00957125)",
+        "groupBasis": "single-group",
+        "groups": [
+          {
+            "group": "Epirubicin + docetaxel + bevacizumab neoadjuvant chemotherapy",
+            "numerator": 10,
+            "denominator": 20
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132060/",
+          "location": "Results, Clonal Extinction and Persistence of Mutations in Response to NAC",
+          "text": "Among the 20 patients, 10 showed no detectable mutations after treatment (Figure 2A), while 10 showed residual mutations after treatment (Figure 2B)."
+        },
+        "context": {
+          "location": "STAR Methods, Experimental Model and Subject Details",
+          "text": "Fresh frozen triple-negative breast cancer (TNBC) tissue samples were obtained from the Predict Response of Preoperative Treatment of Breast Cancer Early (PROMIX: NCT00957125) trial in collaboration with Dr. Theodoros Foukakis at the Karolinska University Hospital and Internal Review Board (IRB) approval at the University of Texas MD Anderson Cancer Center and Karolinska University Hospital."
+        }
+      },
+      {
+        "id": "29681456-metabric-akt1-survival",
+        "cohort": "p744-kim-metabric-chemo",
+        "kind": "comparison-test",
+        "endpoint": "Patient survival",
+        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test",
+        "endpointType": "clinical",
+        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "AKT1 signaling gene signature enrichment (ssGSVA)",
+        "groups": [
+          "High AKT1 signaling enrichment (ssGSVA ≥ 0.1)",
+          "Low AKT1 signaling enrichment (ssGSVA ≤ −0.1)"
+        ],
+        "referenceGroup": "Low AKT1 signaling enrichment (ssGSVA ≤ −0.1)",
+        "direction": "Worse survival with high AKT1 signaling signature enrichment",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132060/",
+          "location": "Results, Acquired Transcriptional Reprogramming of Chemoresistant Tumor Cells (Figure S5)",
+          "text": "Next, we used an extended cohort of breast cancer patients with chemotherapy (N=412) from the METABRIC cohort (Curtis et al., 2012; Pereira et al., 2016) with gene expression data and long-term clinical follow-up data to determine if any of the chemoresistance-associated signatures correlated with patient survival. This analysis showed that two signatures (AKT1 signaling and Hypoxia) were associated with statistically significant (p<0.05) worse survival (Figure S5)."
+        },
+        "context": {
+          "location": "Method Details, Survival Analysis in Extended Patient Cohorts",
+          "text": "We analyzed a total of N=412 breast cancer patients that received chemotherapy. To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups. We then performed a Cox proportional hazard regression of survival month and survival status over gene set enrichment status using the R ‘survival’ package (Therneau 2015) and the log-rank test p-values were used to determine significance."
+        }
+      },
+      {
+        "id": "29681456-metabric-hypoxia-survival",
+        "cohort": "p744-kim-metabric-chemo",
+        "kind": "comparison-test",
+        "endpoint": "Patient survival",
+        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test",
+        "endpointType": "clinical",
+        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "Hypoxia gene signature enrichment (ssGSVA)",
+        "groups": [
+          "High Hypoxia enrichment (ssGSVA ≥ 0.1)",
+          "Low Hypoxia enrichment (ssGSVA ≤ −0.1)"
+        ],
+        "referenceGroup": "Low Hypoxia enrichment (ssGSVA ≤ −0.1)",
+        "direction": "Worse survival with high Hypoxia signature enrichment",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6132060/",
+          "location": "Results, Acquired Transcriptional Reprogramming of Chemoresistant Tumor Cells (Figure S5)",
+          "text": "Next, we used an extended cohort of breast cancer patients with chemotherapy (N=412) from the METABRIC cohort (Curtis et al., 2012; Pereira et al., 2016) with gene expression data and long-term clinical follow-up data to determine if any of the chemoresistance-associated signatures correlated with patient survival. This analysis showed that two signatures (AKT1 signaling and Hypoxia) were associated with statistically significant (p<0.05) worse survival (Figure S5)."
+        },
+        "context": {
+          "location": "Method Details, Survival Analysis in Extended Patient Cohorts",
+          "text": "We analyzed a total of N=412 breast cancer patients that received chemotherapy. To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups. We then performed a Cox proportional hazard regression of survival month and survival status over gene set enrichment status using the R ‘survival’ package (Therneau 2015) and the log-rank test p-values were used to determine significance."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "29681456": {
+      "pmid": "29681456",
+      "reviewedBy": "Antigravity (pool 744)",
+      "groups": {
+        "Epirubicin + docetaxel + bevacizumab neoadjuvant chemotherapy": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Epirubicin + docetaxel + bevacizumab neoadjuvant chemotherapy",
+          "drugIds": [
+            "epirubicin",
+            "docetaxel",
+            "bevacizumab"
+          ],
+          "evidence": "NAC treatment included an anthracycline (epirubicin) and a taxane (docetaxel) for 2 cycles, after which patients received 4 cycles of the same chemotherapy in combination with an angiogenesis inhibitor (bevacizumab) (Figure 1A)."
+        },
+        "High AKT1 signaling enrichment (ssGSVA ≥ 0.1)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "AKT1 signaling gene signature enrichment (ssGSVA)",
+          "evidence": "To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups."
+        },
+        "Low AKT1 signaling enrichment (ssGSVA ≤ −0.1)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "AKT1 signaling gene signature enrichment (ssGSVA)",
+          "evidence": "To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups."
+        },
+        "High Hypoxia enrichment (ssGSVA ≥ 0.1)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Hypoxia gene signature enrichment (ssGSVA)",
+          "evidence": "To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups."
+        },
+        "Low Hypoxia enrichment (ssGSVA ≤ −0.1)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Hypoxia gene signature enrichment (ssGSVA)",
+          "evidence": "To test the association of selected gene sets with patient survival, we first performed gene set variation analysis (Hanzelmann et al., 2013) and stratified patients into low enrichment (ssGSVA score ≤ −0.1) and high enrichment (ssGSVA core ≥ 0.1) groups."
+        }
+      },
+      "endpoints": {
+        "Patient survival": {
+          "decision": "canonical",
+          "canonical": "os",
+          "evidence": "We then performed a Cox proportional hazard regression of survival month and survival status over gene set enrichment status using the R ‘survival’ package (Therneau 2015) and the log-rank test p-values were used to determine significance."
+        }
+      }
+    }
+  }
+}

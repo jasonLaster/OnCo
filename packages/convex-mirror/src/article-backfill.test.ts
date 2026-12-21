@@ -3,7 +3,14 @@ import { getFunctionName } from "convex/server";
 import * as cache from "../convex/articleCache.js";
 import { getArticle } from "../convex/articles.js";
 import router from "../convex/http.js";
-import { backfillPaper, coverage, inventory, shouldBackfill } from "./article-backfill";
+import {
+  backfillPaper,
+  coverage,
+  inventory,
+  resolveScope,
+  selectPapers,
+  shouldBackfill,
+} from "./article-backfill";
 import {
   downloader,
   findPdf,
@@ -403,4 +410,100 @@ test("a sign-in page cannot be attached as a PDF, and an XML upload failure leav
   expect(saved).toMatchObject({ sourceKind: "pmc-fulltext", pdfStatus: "unavailable" });
   expect(rows[0].pdfStorageId).toBeUndefined();
   expect(rows[0].xmlStorageId).toBeUndefined();
+});
+
+test("resolveScope keeps extracted default, maps --all-papers, and rejects invalid combinations", () => {
+  expect(resolveScope({})).toBe("extracted");
+  expect(resolveScope({ scope: "extracted" })).toBe("extracted");
+  expect(resolveScope({ scope: "corpus-papers" })).toBe("corpus-papers");
+  expect(resolveScope({ scope: "all" })).toBe("all");
+  expect(resolveScope({ allPapers: true })).toBe("all");
+  expect(resolveScope({ allPapers: true, scope: "all" })).toBe("all");
+  expect(() => resolveScope({ allPapers: true, scope: "extracted" })).toThrow("Cannot combine --all-papers");
+  expect(() => resolveScope({ allPapers: true, scope: "corpus-papers" })).toThrow("Cannot combine --all-papers");
+  expect(() => resolveScope({ scope: "unknown" })).toThrow("Expected --scope");
+});
+
+test("selectPapers partitions extracted and corpus-papers cleanly and carries entity and paper-ids hints", () => {
+  const paperResults = {
+    "100": [{ source: { url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC100/" } }],
+    "200": [{ source: { url: "https://example.org/200" } }],
+    "999": [],
+    notapmid: [{ source: { url: "https://example.org/bad" } }],
+  };
+  const ids = {
+    "100": { title: "Extracted Title", doi: "10.1000/100" },
+    "300": { title: "Indexed 300", year: 2022, journal: "JCO", doi: "10.1000/300" },
+  };
+  const entities = [
+    { kind: "drug", pmid: "777", name: "Not a paper" },
+    { kind: "paper", pmid: "100", doi: "10.1000/entity100", name: "Entity 100" },
+    {
+      kind: "paper",
+      pmid: "200",
+      doi: "10.1000/200",
+      pubmedIndex: { pmid: "200", pmcid: "PMC200" },
+      name: "Entity 200",
+    },
+    {
+      kind: "paper",
+      pmid: "300",
+      name: "Fallback Entity Title",
+      year: 2021,
+      journal: "Lancet",
+      pubmedIndex: { pmid: "300", pmcid: "PMC300", doi: "10.1000/alt300" },
+    },
+    {
+      kind: "paper",
+      name: "PubMedIndex Only PMID",
+      year: 2024,
+      journal: "NEJM",
+      pubmedIndex: { pmid: "400", doi: "10.1000/400" },
+      reading: { url: "https://europepmc.org/articles/PMC400" },
+    },
+    {
+      kind: "paper",
+      pmid: "500",
+      name: "Sources Hint Paper",
+      doi: "10.1000/500",
+      sources: [{ url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC500/" }],
+    },
+    { kind: "paper", pmid: "500", name: "Duplicate PMID ignored" },
+    { kind: "paper", pmid: "bad-pmid", name: "Invalid PMID ignored" },
+    { kind: "paper", name: "No PMID ignored" },
+  ];
+
+  const extracted = selectPapers("extracted", { paperResults, ids, entities });
+  expect(extracted.map(p => p.pmid)).toEqual(["100", "200"]);
+  expect(extracted[0]).toMatchObject({ pmid: "100", pmcid: "PMC100", doi: "10.1000/100" });
+  expect(extracted[1]).toMatchObject({ pmid: "200", pmcid: undefined });
+
+  const corpusOnly = selectPapers("corpus-papers", { paperResults, ids, entities });
+  expect(corpusOnly.map(p => p.pmid)).toEqual(["300", "400", "500"]);
+  expect(corpusOnly[0]).toMatchObject({
+    pmid: "300",
+    pmcid: "PMC300",
+    doi: "10.1000/300",
+    title: "Indexed 300",
+    year: 2022,
+    journal: "JCO",
+  });
+  expect(corpusOnly[1]).toMatchObject({
+    pmid: "400",
+    pmcid: "PMC400",
+    doi: "10.1000/400",
+    title: "PubMedIndex Only PMID",
+    year: 2024,
+    journal: "NEJM",
+  });
+  expect(corpusOnly[2]).toMatchObject({
+    pmid: "500",
+    pmcid: "PMC500",
+    doi: "10.1000/500",
+    title: "Sources Hint Paper",
+  });
+
+  const all = selectPapers("all", { paperResults, ids, entities });
+  expect(all.map(p => p.pmid)).toEqual(["100", "200", "300", "400", "500"]);
+  expect(all[1]).toMatchObject({ pmid: "200", pmcid: "PMC200", doi: "10.1000/200" });
 });

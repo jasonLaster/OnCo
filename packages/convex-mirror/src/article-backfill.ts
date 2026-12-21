@@ -24,19 +24,113 @@ type Status = {
 };
 type Mode = { retryPdf?: boolean; retryFulltext?: boolean; onlyMissing?: boolean };
 
-export async function extractedPapers(): Promise<Paper[]> {
+export type PaperScope = "extracted" | "corpus-papers" | "all";
+export type PaperEntityLike = {
+  kind: string;
+  pmid?: string;
+  doi?: string;
+  name?: string;
+  year?: number;
+  journal?: string;
+  pubmedIndex?: { pmid?: string; doi?: string; pmcid?: string };
+  reading?: { pmcid?: string; url?: string };
+  sources?: ReadonlyArray<{ url?: string }>;
+};
+export type PaperResultRowLike = { source: { url?: string } };
+export type PaperHints = { [pmid: string]: Omit<Paper, "pmid"> };
+
+const PMID_RE = /^\d{1,10}$/;
+
+function entityHints(entity: PaperEntityLike, hints?: Omit<Paper, "pmid">): Omit<Paper, "pmid"> {
+  const pmcid =
+    hints?.pmcid ||
+    entity.pubmedIndex?.pmcid ||
+    entity.reading?.pmcid ||
+    pmcHint(entity.reading?.url) ||
+    entity.sources?.map(s => pmcHint(s.url)).find(Boolean);
+  return {
+    ...hints,
+    ...(pmcid && { pmcid }),
+    doi: hints?.doi || entity.doi || entity.pubmedIndex?.doi,
+    title: hints?.title || entity.name,
+    year: hints?.year ?? entity.year,
+    journal: hints?.journal || entity.journal,
+  };
+}
+
+export function resolveScope(options: { scope?: string; allPapers?: boolean }): PaperScope {
+  if (options.allPapers) {
+    if (options.scope !== undefined && options.scope !== "all") {
+      throw Error("Cannot combine --all-papers with --scope " + options.scope);
+    }
+    return "all";
+  }
+  const scope = options.scope ?? "extracted";
+  if (scope !== "extracted" && scope !== "corpus-papers" && scope !== "all") {
+    throw Error("Expected --scope extracted|corpus-papers|all");
+  }
+  return scope;
+}
+
+export function selectPapers(
+  scope: PaperScope,
+  sources: {
+    paperResults: Record<string, ReadonlyArray<PaperResultRowLike>>;
+    ids: PaperHints;
+    entities?: ReadonlyArray<PaperEntityLike>;
+  },
+): Paper[] {
+  const extractedMap = new Map<string, Paper>();
+  for (const [pmid, rows] of Object.entries(sources.paperResults)) {
+    if (!PMID_RE.test(pmid) || !rows.length) continue;
+    const hints = sources.ids[pmid];
+    const pmcid = hints?.pmcid || rows.map(row => pmcHint(row.source.url)).find(Boolean);
+    extractedMap.set(pmid, { ...hints, pmid, pmcid });
+  }
+  if (scope === "extracted") return [...extractedMap.values()];
+
+  const corpusOnly: Paper[] = [];
+  const seen = new Set<string>(extractedMap.keys());
+  for (const entity of sources.entities ?? []) {
+    if (entity.kind !== "paper") continue;
+    const pmid = entity.pmid ?? entity.pubmedIndex?.pmid;
+    if (!pmid || !PMID_RE.test(pmid)) continue;
+    if (extractedMap.has(pmid)) {
+      if (scope === "all") {
+        const existing = extractedMap.get(pmid)!;
+        const extra = entityHints(entity, sources.ids[pmid]);
+        extractedMap.set(pmid, {
+          ...extra,
+          ...existing,
+          pmcid: existing.pmcid || extra.pmcid,
+          doi: existing.doi || extra.doi,
+          title: existing.title || extra.title,
+          year: existing.year ?? extra.year,
+          journal: existing.journal || extra.journal,
+        });
+      }
+      continue;
+    }
+    if (seen.has(pmid)) continue;
+    seen.add(pmid);
+    corpusOnly.push({ ...entityHints(entity, sources.ids[pmid]), pmid });
+  }
+  if (scope === "corpus-papers") return corpusOnly;
+  return [...extractedMap.values(), ...corpusOnly];
+}
+
+export async function loadPapers(scope: PaperScope = "extracted"): Promise<Paper[]> {
   // Like explorer-sync, load the reasoning pools before reading paperResults.
   await import("../../../src/data/reasoning/index");
   const { paperResults } = await import("../../../src/data/paper-results");
-  const ids: { [pmid: string]: Omit<Paper, "pmid"> } = (await import("../../../src/data/paper-ids.json")).default
-    .ids;
-  return Object.entries(paperResults)
-    .filter(([pmid, rows]) => /^\d{1,10}$/.test(pmid) && rows.length)
-    .map(([pmid, rows]) => {
-      const hints = ids[pmid];
-      const pmcid = hints?.pmcid || rows.map(row => pmcHint(row.source.url)).find(Boolean);
-      return { ...hints, pmid, pmcid };
-    });
+  const ids: PaperHints = (await import("../../../src/data/paper-ids.json")).default.ids;
+  if (scope === "extracted") return selectPapers("extracted", { paperResults, ids });
+  const { graph } = await import("../../../src/lib/graph");
+  return selectPapers(scope, { paperResults, ids, entities: graph().entities });
+}
+
+export async function extractedPapers(): Promise<Paper[]> {
+  return loadPapers("extracted");
 }
 
 export function shouldBackfill(row: Status | undefined, mode: Mode = {}) {
@@ -157,10 +251,13 @@ async function main() {
       "retry-fulltext": { type: "boolean" },
       pmids: { type: "string" },
       status: { type: "boolean" },
+      scope: { type: "string" },
+      "all-papers": { type: "boolean" },
     },
   });
   const workers = positive(values.workers);
   const limit = values.limit === undefined ? undefined : positive(values.limit);
+  const scope = resolveScope({ scope: values.scope, allPapers: values["all-papers"] });
   const mode = {
     onlyMissing: values["only-missing"],
     retryPdf: values["retry-pdf"],
@@ -175,7 +272,7 @@ async function main() {
     return;
   }
   const rpc = createRpcClient(config.site, config.token, "/mirror", { allowRemote });
-  const papers = await extractedPapers();
+  const papers = await loadPapers(scope);
   const rows = await inventory(rpc);
   if (values.status) {
     console.log(JSON.stringify(coverage(papers, rows)));

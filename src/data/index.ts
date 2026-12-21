@@ -739,6 +739,7 @@ import { papersPool682 } from "./papers-pool682-breast-mri-2026-12-20";
 import { papersPool685 } from "./papers-pool685-neoantigens-2026-12-20";
 import { papersMediolaBiopsies } from "./papers-mediola-2026-12-20";
 import { papersPool691 } from "./papers-pool691-breast-2026-12-20";
+import { papersPool692 } from "./papers-breast-pool692-2026-12-20";
 import { papersSocWave } from "./papers-soc-wave";
 import { modelTechnologies } from "./models-wave";
 import { machineTechnologies, machineCompanies } from "./machines-wave";
@@ -877,6 +878,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool682,
   ...papersPool685,
   ...papersMediolaBiopsies,
+  ...papersPool692,
   ...papersSubtypesWave,
   ...radiationPapersWave5,
   ...papersRareWave,

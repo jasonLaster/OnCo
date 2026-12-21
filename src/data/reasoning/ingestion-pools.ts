@@ -516,3 +516,4 @@ import { pool688 } from "./ingestion-backfill-pool688-2026-12-20"; ingestionPool
 import { pool689 } from "./ingestion-backfill-pool689-breast-cfdna-2026-12-20"; ingestionPools.push(pool689);
 import { pool690 } from "./ingestion-backfill-pool690-mediola-2026-12-20"; ingestionPools.push(pool690);
 import { pool691 } from "./ingestion-backfill-pool691-breast-2026-12-20"; ingestionPools.push(pool691);
+import { pool692 } from "./ingestion-backfill-pool692-breast-2026-12-20"; ingestionPools.push(pool692);

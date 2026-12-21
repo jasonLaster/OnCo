@@ -1,0 +1,674 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "781",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-kasahara-small-fish-mortality-jmicc-2024",
+      "kind": "paper",
+      "name": "Association between consumption of small fish and all-cause mortality among Japanese: the Japan Multi-Institutional Collaborative Cohort Study",
+      "aka": [],
+      "tldr": "In 80,802 Japanese adults followed for a mean of 9.0 years in the J-MICC Study (1,495 cancer deaths), higher small fish intake was inversely associated with cancer mortality and all-cause mortality in females (Model 3 cancer mortality HR 0.72, 0.71, and 0.64 across intake categories vs rare intake; P for trend = 0.027), while associations in males were not statistically significant (P for sex interaction = 0.167).",
+      "summary": "Kasahara and colleagues evaluated the association between habitual consumption of whole small fish (assessed by a validated food frequency questionnaire) and all-cause and cause-specific mortality in 80,802 Japanese adults aged 35–69 years (34,555 males and 46,247 females) without baseline cancer or cardiovascular disease in the Japan Multi-Institutional Collaborative Cohort (J-MICC) Study. Over 724,115 person-years (mean 9.0 years), 2,482 deaths occurred, including 1,495 cancer-related deaths (988 in males and 507 in females). In multivariable-adjusted Cox models (Model 3), higher small fish intake was significantly inversely associated with all-cause and cancer mortality in females (cancer mortality HR 0.72 for 1–3 times/month, 0.71 for 1–2 times/week, and 0.64 for ≥3 times/week vs rare intake; P for trend = 0.027), with stronger inverse associations among never-smoking females (HR 0.53 for ≥3 times/week; P for trend = 0.003). In males, point estimates were below 1.0 but not statistically significant (cancer mortality HR 0.86, 0.83, and 0.83; P for trend = 0.161), and the sex interaction test was not statistically significant (P = 0.167).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38698584/"
+        },
+        {
+          "label": "Public Health Nutrition 2024",
+          "url": "https://doi.org/10.1017/S1368980024000831"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Public Health Nutrition",
+      "year": 2024,
+      "doi": "10.1017/S1368980024000831",
+      "pmid": "38698584",
+      "authors": "Kasahara C, Tamura T, Wakai K, Tamada Y, Kato Y, Kubo Y, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11148834",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "cohorts": [
+        {
+          "name": "Japan Multi-Institutional Collaborative Cohort (J-MICC) Study",
+          "role": "study-cohort",
+          "n": 80802,
+          "unit": "patients",
+          "description": "Japanese adults aged 35–69 years enrolled across 14 study areas without baseline history of cancer, stroke, myocardial infarction, or angina pectoris, excluding deaths within 1 year of baseline.",
+          "subgroups": [
+            {
+              "label": "Males",
+              "n": 34555
+            },
+            {
+              "label": "Females",
+              "n": 46247
+            }
+          ]
+        }
+      ],
+      "findings": [
+        "In females (n = 46,247; 507 cancer deaths), multivariable-adjusted (Model 3) cancer mortality hazard ratios compared with rare small fish intake were 0.72 (95% CI 0.54–0.96) for 1–3 times/month, 0.71 (95% CI 0.53–0.96) for 1–2 times/week, and 0.64 (95% CI 0.46–0.89) for ≥3 times/week (P for trend = 0.027).",
+        "In males (n = 34,555; 988 cancer deaths), multivariable-adjusted (Model 3) cancer mortality hazard ratios were 0.86 (95% CI 0.71–1.05) for 1–3 times/month, 0.83 (95% CI 0.67–1.03) for 1–2 times/week, and 0.83 (95% CI 0.66–1.06) for ≥3 times/week (P for trend = 0.161); P for interaction between sex and small fish intake was 0.167.",
+        "In never-smoking females, multivariable-adjusted cancer mortality hazard ratios were 0.62 (95% CI 0.46–0.85) for 1–3 times/month, 0.59 (95% CI 0.43–0.82) for 1–2 times/week, and 0.53 (95% CI 0.37–0.75) for ≥3 times/week (P for trend = 0.003).",
+        "For the primary outcome of all-cause mortality (Model 3), hazard ratios in females were 0.68 (95% CI 0.55–0.85), 0.72 (95% CI 0.57–0.90), and 0.69 (95% CI 0.54–0.88) across intake categories (P for trend = 0.041), versus 0.81 (0.69–0.94), 0.84 (0.71–0.99), and 0.87 (0.73–1.05) in males (P for trend = 0.391)."
+      ],
+      "whatItMeans": "In this large Japanese prospective cohort, regular small fish consumption was associated with lower cancer mortality and all-cause mortality in women, though the observational design cannot prove causality and the sex-by-intake interaction was not statistically significant.",
+      "caveats": [
+        "Observational cohort design using a single baseline self-reported food frequency questionnaire; dietary changes during follow-up and residual confounding cannot be excluded.",
+        "Cancer mortality was a secondary outcome aggregating all cancer sites (ICD-10 C00–C97); site-specific cancer mortality hazard ratios were not reported.",
+        "Although associations reached statistical significance in females and not in males, the formal sex-by-intake interaction test was not statistically significant (P = 0.167 for cancer mortality)."
+      ]
+    }
+  ],
+  "paperResults": {
+    "38698584": [
+      {
+        "id": "38698584-cancer-mortality-female-1-3-mo",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 507 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake 1–3 times/month",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.72,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.54,
+          "upper": 0.96
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, Cause-specific mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-female-1-2-wk",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 507 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake 1–2 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.71,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.53,
+          "upper": 0.96
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, Cause-specific mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-female-ge3-wk",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 507 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake ≥3 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.64,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.46,
+          "upper": 0.89
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, Cause-specific mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-male-1-3-mo",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 988 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake 1–3 times/month",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.86,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.71,
+          "upper": 1.05
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Table 3",
+          "text": "Model 3 ‡ 1·00 0·86 0·71, 1·05 0·83 0·67, 1·03 0·83 0·66, 1·06 0·161 1·00 0·72 0·54, 0·96 0·71 0·53, 0·96 0·64 0·46, 0·89 0·027"
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-male-1-2-wk",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 988 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake 1–2 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.83,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.67,
+          "upper": 1.03
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Table 3",
+          "text": "Model 3 ‡ 1·00 0·86 0·71, 1·05 0·83 0·67, 1·03 0·83 0·66, 1·06 0·161 1·00 0·72 0·54, 0·96 0·71 0·53, 0·96 0·64 0·46, 0·89 0·027"
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-male-ge3-wk",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 988 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "group": "Small fish intake ≥3 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.83,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.66,
+          "upper": 1.06
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Table 3",
+          "text": "Model 3 ‡ 1·00 0·86 0·71, 1·05 0·83 0·67, 1·03 0·83 0·66, 1·06 0·161 1·00 0·72 0·54, 0·96 0·71 0·53, 0·96 0·64 0·46, 0·89 0·027"
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-sex-interaction",
+        "cohort": "p781-jmicc-all",
+        "kind": "interaction-test",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Japanese adults aged 35–69 years in the J-MICC Study (n = 80,802; 1,495 cancer deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "contrast": "Frequency of small fish intake (ordinal category)",
+        "modifier": "Sex (male vs female)",
+        "strata": [
+          "Male",
+          "Female"
+        ],
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "interactionTerms": [
+            "sex × category of small fish consumed"
+          ]
+        },
+        "hypothesisTest": {
+          "pValue": 0.167,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, Cause-specific mortality (Table 3)",
+          "text": "The P values for interaction between the intake of small fish and sex for the risk were 0·167 for cancer mortality, 0·867 for CVD mortality and 0·905 for other-cause mortality, none of which was statistically significant."
+        }
+      },
+      {
+        "id": "38698584-cancer-mortality-female-never-smoker-ge3-wk",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Cancer mortality",
+        "endpointDefinition": "Death from cancer (ICD-10: C00–C97)",
+        "endpointType": "clinical",
+        "population": "Never-smoking Japanese females aged 35–69 years in the J-MICC Study",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "subgroup": {
+          "definition": "Never smokers (females)",
+          "basis": "measured-characteristic",
+          "containedIn": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 507 cancer deaths)"
+        },
+        "group": "Small fish intake ≥3 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.53,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.37,
+          "upper": 0.75
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, Stratified analysis (Table 5)",
+          "text": "The corresponding HR (95 % CI) for cancer mortality were 0·62 (0·46, 0·85), 0·59 (0·43, 0·82) and 0·53 (0·37, 0·75), respectively (P for trend = 0·003)."
+        },
+        "context": {
+          "location": "Results, Stratified analysis",
+          "text": "As for the smoking status, the intake of small fish was inversely associated with the risk of all-cause and cancer mortality, especially in never-smoking females. The multivariable-adjusted HR (95 % CI) for all-cause mortality were 0·60 (0·47, 0·76) for intakes 1–3 times/month, 0·62 (0·48, 0·79) for 1–2 times/week and 0·61 (0·47, 0·79) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·011)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-female-1-3-mo",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 864 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake 1–3 times/month",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.68,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.55,
+          "upper": 0.85
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) in females were 0·68 (0·55, 0·85) for intakes 1–3 times/month, 0·72 (0·57, 0·90) for 1–2 times/week and 0·69 (0·54, 0·88) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·041)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-female-1-2-wk",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 864 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake 1–2 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.72,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.57,
+          "upper": 0.9
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) in females were 0·68 (0·55, 0·85) for intakes 1–3 times/month, 0·72 (0·57, 0·90) for 1–2 times/week and 0·69 (0·54, 0·88) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·041)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-female-ge3-wk",
+        "cohort": "p781-jmicc-females",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese females aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 46,247; 864 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake ≥3 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.69,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.54,
+          "upper": 0.88
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The multivariable-adjusted HR (95 % CI) in females were 0·68 (0·55, 0·85) for intakes 1–3 times/month, 0·72 (0·57, 0·90) for 1–2 times/week and 0·69 (0·54, 0·88) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·041)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-male-1-3-mo",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 1,618 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake 1–3 times/month",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.81,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.69,
+          "upper": 0.94
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The corresponding HR (95 % CI) in males were 0·81 (0·69, 0·94), 0·84 (0·71, 0·99) and 0·87 (0·73, 1·05), respectively (P for trend = 0·391)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-male-1-2-wk",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 1,618 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake 1–2 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.84,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.71,
+          "upper": 0.99
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The corresponding HR (95 % CI) in males were 0·81 (0·69, 0·94), 0·84 (0·71, 0·99) and 0·87 (0·73, 1·05), respectively (P for trend = 0·391)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      },
+      {
+        "id": "38698584-all-cause-mortality-male-ge3-wk",
+        "cohort": "p781-jmicc-males",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "All-cause mortality",
+        "endpointType": "clinical",
+        "population": "Japanese males aged 35–69 years without baseline cancer or CVD in the J-MICC Study (n = 34,555; 1,618 all-cause deaths)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Small fish intake ≥3 times/week",
+        "referenceGroup": "Rare small fish intake",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Model 3"
+        },
+        "estimate": 0.87,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.73,
+          "upper": 1.05
+        },
+        "followUp": {
+          "statistic": "mean",
+          "value": 9,
+          "unit": "years"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148834/",
+          "location": "Results, All-cause mortality (Table 3)",
+          "text": "The corresponding HR (95 % CI) in males were 0·81 (0·69, 0·94), 0·84 (0·71, 0·99) and 0·87 (0·73, 1·05), respectively (P for trend = 0·391)."
+        },
+        "context": {
+          "location": "Results, All-cause mortality",
+          "text": "During the 724 115 person-year follow-up (mean, 9·0 years), we identified 2482 deaths (1618 in males and 864 in females), including 1495 cancer-related deaths (988 in males and 507 in females), 340 CVD deaths (204 in males and 136 in females) and 647 other-cause deaths (426 in males and 221 in females)."
+        }
+      }
+    ]
+  },
+  "graphSlices": {},
+  "paperResultReviews": {
+    "38698584": {
+      "pmid": "38698584",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Small fish intake 1–3 times/month": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "Small fish intake 1–2 times/week": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "Small fish intake ≥3 times/week": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        },
+        "Rare small fish intake": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "The multivariable-adjusted HR (95 % CI) were 0·72 (0·54, 0·96) for intakes 1–3 times/month, 0·71 (0·53, 0·96) for 1–2 times/week and 0·64 (0·46, 0·89) for ≥ 3 times/week, compared with the rare intake (P for trend = 0·027)."
+        }
+      }
+    }
+  }
+}

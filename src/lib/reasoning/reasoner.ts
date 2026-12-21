@@ -1,6 +1,6 @@
 import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
-import { compositionParts } from "./argument-schema";
+import { armsOf, compositionParts } from "./argument-schema";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
@@ -754,7 +754,10 @@ function drugUniverse(g: ArgumentGraph): Set<string> {
 function computeDrugUniverse(g: ArgumentGraph): Set<string> {
   const out = new Set<string>();
   for (const c of g.claims.values()) for (const d of interventionDrugs([...c.intervention, ...c.comparator])) out.add(d);
-  for (const b of g.bindings.values()) for (const d of interventionDrugs([...b.intervention, ...b.comparator])) out.add(d);
+  for (const b of g.bindings.values()) {
+    const { intervention, comparator } = armsOf(b);
+    for (const d of interventionDrugs([...intervention, ...comparator])) out.add(d);
+  }
   return out;
 }
 
@@ -1575,7 +1578,9 @@ function strataClosure(g: ArgumentGraph): ClosureGap[] {
   const endpointOf = (rid: string) => g.bindings.get(rid)?.endpoint ?? ratio(rid)?.endpoint?.toLowerCase().trim();
   const arms = (rid: string) => {
     const b = g.bindings.get(rid);
-    return b ? `${b.intervention.map(interventionKey).sort().join("+")}|${b.comparator.map(interventionKey).sort().join("+")}` : undefined;
+    if (!b) return;
+    const { intervention, comparator } = armsOf(b);
+    return `${intervention.map(interventionKey).sort().join("+")}|${comparator.map(interventionKey).sort().join("+")}`;
   };
   const out: ClosureGap[] = [];
   for (const c of g.claims.values()) {

@@ -11,7 +11,7 @@
  *   backtest         the indirect estimate beside the direct one for each triangle, with the ratio of standard errors
  *   candidates       the comparisons the proposal names, computed
  *
- * It reads the graph and changes nothing. A triangle found here is found mechanically: same endpoint, same cancer, both
+ * It reads the graph and changes nothing. A triangle found here is found mechanically: same endpoint, cancer and phase, both
  * arms of every result named (including any shared background). Whether its three results really share an anchor is a judgement, and the report says
  * which rows a person has confirmed.
  *
@@ -24,10 +24,10 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { argumentGraph } from "@/data/reasoning";
-import type { ArgumentGraph, ResultBinding } from "@/lib/reasoning/argument";
+import { armsOf, type ArgumentGraph, type ResultBinding } from "@/lib/reasoning/argument";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import { decimalsOf, logStandardError, Z95, type LogStandardErrorIssue } from "@/lib/reasoning/interval-math";
-import { situationCancers } from "@/lib/reasoning/situation";
+import { situationBranches, situationCancers } from "@/lib/reasoning/situation";
 
 /** One hazard ratio with its printed interval, as a leg of a comparison. */
 export type Leg = { id: string; estimate: number; lower: number; upper: number; levelPercent?: number };
@@ -122,8 +122,9 @@ export function comparisonArms(binding: ResultBinding): [string, string] | undef
   const { intervention, comparator, comparatorKind: kind, background } = binding;
   if (kind === "none" || !intervention.length) return;
   if (!comparator.length && (background === undefined || !kind)) return;
-  const a = arms([...intervention, ...background ?? []]);
-  const control = arms([...comparator, ...background ?? []]);
+  const complete = armsOf(binding);
+  const a = arms(complete.intervention);
+  const control = arms(complete.comparator);
   // Both arms receiving exactly the same active treatment is not a contrast.
   if (a === control) return;
   if (kind === "placebo" || kind === "observation") {
@@ -159,7 +160,7 @@ export type Triangle = {
   independentLegs: boolean;
 };
 
-type Edge = { id: string; a: string; b: string; endpoint: string; cancer: string };
+type Edge = { id: string; a: string; b: string; endpoint: string; cancer: string; phase: string };
 type ArmReader = (binding: ResultBinding) => [string, string] | undefined;
 
 /** Hold all non-arm filters fixed across the audit and the back-test. */
@@ -171,7 +172,10 @@ function comparisonEdges(g: ArgumentGraph, read: ArmReader): Edge[] {
     const cancers = situationCancers(b.population);
     const pair = read(b);
     if (!pair || cancers.length !== 1) continue;
-    edges.push({ id, a: pair[0], b: pair[1], endpoint: b.endpoint, cancer: cancers[0] });
+    // Union branches and phase alternatives are unordered. Keep an unspecified
+    // branch distinct from every stated phase, including a broad multi-phase set.
+    const phase = JSON.stringify([...new Set(situationBranches(b.population).flatMap<string>(branch => branch.phase ?? [""]))].sort());
+    edges.push({ id, a: pair[0], b: pair[1], endpoint: b.endpoint, cancer: cancers[0], phase });
   }
   return edges;
 }
@@ -189,12 +193,12 @@ function sameOutcome(g: ArgumentGraph, t: Triangle) {
 }
 
 function triangles(g: ArgumentGraph, edges: Edge[], checkOutcome = true): Triangle[] {
-  const key = (e: Edge, a: string, b: string) => JSON.stringify([e.endpoint, e.cancer, a, b]);
+  const key = (e: Edge, a: string, b: string) => JSON.stringify([e.endpoint, e.cancer, e.phase, a, b]);
   const by = new Map<string, Edge[]>();
   for (const e of edges) by.set(key(e, e.a, e.b), [...(by.get(key(e, e.a, e.b)) ?? []), e]);
   const out: Triangle[] = [];
   for (const d of edges) for (const l of edges) {
-    if (l.id === d.id || l.endpoint !== d.endpoint || l.cancer !== d.cancer || l.a !== d.a || l.b === d.b) continue;
+    if (l.id === d.id || l.endpoint !== d.endpoint || l.cancer !== d.cancer || l.phase !== d.phase || l.a !== d.a || l.b === d.b) continue;
     for (const r of by.get(key(d, d.b, l.b)) ?? []) {
       const pmid = (id: string) => g.results.get(id)?.pmid;
       const one = pmid(d.id) === pmid(l.id) && pmid(d.id) === pmid(r.id);
@@ -237,7 +241,7 @@ export function anchorAudit(g: ArgumentGraph) {
     let pairs = 0, unsupportedPairs = 0;
     const groups = new Map<string, Edge[]>();
     for (const e of edges) {
-      const key = JSON.stringify([e.endpoint, e.cancer, e.b]);
+      const key = JSON.stringify([e.endpoint, e.cancer, e.phase, e.b]);
       const group = groups.get(key) ?? [];
       for (const other of group) {
         if (e.a === other.a) continue;
@@ -352,8 +356,8 @@ export function measureBacktest(g: ArgumentGraph) {
     "More than four stored decimal places is a number that was computed and not transcribed, and belongs in an extraction review.", "");
 
   p("## 2. Triangles: a direct contrast beside the indirect one", "",
-    "A triangle is three cited randomised hazard ratios on one endpoint in one cancer: A against B, A",
-    "against C and B against C, each with both arms named. The indirect estimate of A against B is the second divided by",
+    "A triangle requires three cited randomised hazard ratios with the same endpoint, cancer and recorded treatment phases.",
+    "Each contrast names both arms (A against B, A against C and B against C). The indirect estimate of A against B is the second divided by",
     `the third. The graph holds ${rows.length} by this mechanical match, ${usable.length} with a standard error for both legs.`, "",
     `- **Within one trial** (${within.length}). The legs share the control arm, so the formula's standard error is too wide. The point`,
     "  estimate should agree with the direct one, which tests the algebra and the orientation of each ratio.",
@@ -391,8 +395,8 @@ export function measureBacktest(g: ArgumentGraph) {
   } else {
     p("### Across trials", "",
       "None. The graph holds no direct randomised contrast whose two arms were each also compared, in other trials, with a",
-      "common third arm, with every arm named. That is itself a finding: the cross-trial case, which is the one that",
-      "matters for patients, cannot yet be back-tested on this graph.", "",
+      "common third arm with every arm named and matching treatment phases. The cross-trial case cannot yet be",
+      "back-tested on this graph.", "",
       `Part of the reason is how results are bound. Of ${named.randomised.toLocaleString("en-GB")} cited whole-population randomised hazard ratios with an interval,`,
       `${named.comparatorEmpty.toLocaleString("en-GB")} name no comparator and ${named.bothArmsNamed.toLocaleString("en-GB")} name both arms. An empty comparator can be a placebo, an observation arm or a`,
       "backbone both arms received, and nothing here may treat two of them as the same control.", "");

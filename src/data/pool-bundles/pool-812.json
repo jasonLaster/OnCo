@@ -1454,5 +1454,136 @@
       }
     ]
   },
-  "paperResultReviews": {}
+  "paperResultReviews": {
+    "31958290": {
+      "pmid": "31958290",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Ramucirumab plus docetaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Ramucirumab plus docetaxel",
+          "drugIds": [
+            "ramucirumab",
+            "docetaxel"
+          ],
+          "evidence": "Patients were randomised 1:1 to receive intravenous docetaxel 75 mg/m2 plus intravenous ramucirumab 10 mg/kg or placebo on day 1 of a 21 day cycle."
+        },
+        "Placebo plus docetaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo plus docetaxel",
+          "drugIds": [
+            "docetaxel"
+          ],
+          "evidence": "Patients were randomised 1:1 to receive intravenous docetaxel 75 mg/m2 plus intravenous ramucirumab 10 mg/kg or placebo on day 1 of a 21 day cycle."
+        }
+      }
+    },
+    "32013055": {
+      "pmid": "32013055",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Immunotherapy population (dinutuximab beta, 2009 to 2013)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Immunotherapy population (dinutuximab beta, 2009 to 2013)",
+          "drugIds": [
+            "dinutuximab",
+            "isotretinoin"
+          ],
+          "evidence": "an IP between 2009 and 2013 who was randomised to receive dinutuximab beta with or without sc-IL2"
+        },
+        "Control population (isotretinoin only, 2002 to 2009)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Control population (isotretinoin only, 2002 to 2009)",
+          "drugIds": [
+            "isotretinoin"
+          ],
+          "evidence": "a CP between 2002–2009 who did not receive dinutuximab beta"
+        }
+      },
+      "endpoints": {
+        "Cumulative incidence of relapse or progression": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Response after maintenance among patients with evaluable disease before maintenance": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
+    },
+    "32015513": {
+      "pmid": "32015513",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Baseline leukocytes above 10 × 10^9/L": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "baseline leukocytes >10 × 109/L and stable or increasing CEA at 2 months were independent factors associated with progression during IC"
+        },
+        "Baseline leukocytes 10 × 10^9/L or below": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "baseline leukocytes >10 × 109/L and stable or increasing CEA at 2 months were independent factors associated with progression during IC"
+        },
+        "Carcinoembryonic antigen stable or increased at 2 months": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "baseline leukocytes >10 × 109/L and stable or increasing CEA at 2 months were independent factors associated with progression during IC",
+          "biomarker": "carcinoembryonic antigen"
+        },
+        "Carcinoembryonic antigen decreased by more than 50% at 2 months": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "decrease in CEA >50% at 2 months",
+          "biomarker": "carcinoembryonic antigen"
+        },
+        "Male": {
+          "decision": "characteristic",
+          "characteristic": "sex",
+          "evidence": "male gender and no tumour response at 2 months were associated with a short CFI"
+        },
+        "Female": {
+          "decision": "characteristic",
+          "characteristic": "sex",
+          "evidence": "male gender and no tumour response at 2 months were associated with a short CFI"
+        },
+        "Stable disease at 2 months": {
+          "decision": "characteristic",
+          "characteristic": "response",
+          "evidence": "male gender and no tumour response at 2 months were associated with a short CFI"
+        },
+        "Complete or partial response at 2 months": {
+          "decision": "characteristic",
+          "characteristic": "response",
+          "evidence": "Stable disease vs complete or partial response"
+        },
+        "BRAF V600E mutated": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "BRAF- mutated status was the only factor associated with a short CFI",
+          "biomarker": "BRAF V600E"
+        },
+        "BRAF wild type": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "BRAF- mutated status was the only factor associated with a short CFI",
+          "biomarker": "BRAF V600E"
+        }
+      },
+      "endpoints": {
+        "Progression or death during induction chemotherapy": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Short chemotherapy-free interval (under 3 months)": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
+    }
+  }
 }

@@ -113,8 +113,8 @@ and [build-ask.ts](../scripts/build-ask.ts) the [Ask](ASK.md) index. [Next.js](.
 the pages and assets to `out/`. [vercel.json](../vercel.json) sets caching and cross-origin headers for
 the [static API](ACCESS.md).
 
-[The release script](../scripts/ship.sh) runs checks, pushes the commit, requests a remote build
-and verifies the live release. [The classifier](../scripts/change-class.ts) reports product and
+The fork deploys continuously from `main` ([Deployment](ops/DEPLOY.md)): Vercel builds the Explorer and
+a workflow deploys the Convex functions. [The classifier](../scripts/change-class.ts) reports product and
 data changes for [releases](PRODUCT-APPROVAL.md) and rejects product changes in data-only jobs.
 The [edition command](../packages/convex-mirror/src/edition-cutover.ts) and
 [Explorer sync](../packages/convex-mirror/src/explorer-sync.ts) run separately from the release.

@@ -5,7 +5,7 @@
  * record had been in the corpus since 16 September and was first in the ranking; the index (9.5 MB, 2.1 MB over the
  * wire) had simply not finished loading. This script measures each of the ways a record can fail to be found:
  *
- *   1. Staleness. Production is built by Vercel's Git integration from pushes to main and by scripts/ship.sh, and a
+ *   1. Staleness. Production is built by Vercel's Git integration from pushes to main, and a
  *      build can fail or lag, so main can be ahead of the site. The live build id
  *      (https://onco.cc/build-id.txt) against origin/main gives the commits and days behind, and the live index's ids
  *      against the documents the checked-out tree would ship (siteSearchDocs) give the records missing from the site.

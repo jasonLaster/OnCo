@@ -33,7 +33,7 @@ jobs:
       - name: Materialize Convex edition and site cache
         run: npm run convex:materialize
       - run: npm run validate
-      # Match CI and the ship chain, including tests with an explicit whole-page render guard.
+      # Match CI, including tests with an explicit whole-page render guard.
       - run: npx vitest run --testTimeout=600000 --hookTimeout=600000
         env:
           SLOW_TEST_MS: 600000

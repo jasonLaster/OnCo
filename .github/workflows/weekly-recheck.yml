@@ -18,7 +18,7 @@ name: Weekly re-check of trial statuses, approvals, labels and links
 # The owner said on 7 December 2026: "i want the auto prs eg like landmark paper watch to go in automatically if they
 # are systems i built". So the pull request is merged here when the gates passed with its files in
 # the tree, and is left open, labelled needs-review, when one failed. Set the repository variable BOT_AUTOMERGE_PAUSED
-# to true to go back to opening it for a person. Nothing here ships or deploys: scripts/ship.sh does, at the next ship.
+# to true to go back to opening it for a person. Nothing here deploys: a merge to main deploys continuously (docs/ops/DEPLOY.md).
 # A source that refuses a script is reported as blocked and left alone.
 #
 # scripts/recheck/workflow.test.ts reads this file and fails if an action is not pinned to a commit, if a secret is

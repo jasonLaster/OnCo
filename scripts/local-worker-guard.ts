@@ -8,7 +8,7 @@
  *
  * Every local Vitest run and guarded corpus-loading `tsx` script shares a small PID-locked slot pool under
  * `/tmp/onco-local-workers` (default capacity GLOBAL_MAX_WORKERS = 2). Linux (CI and Modal) and Vitest workers
- * are never guarded. `ONCO_LOCAL_OK=1` bypasses refusals for deliberate exclusive runs like `scripts/ship.sh`
+ * are never guarded. `ONCO_LOCAL_OK=1` bypasses refusals for deliberate exclusive runs
  * while still occupying available slots so other agents back off.
  */
 import { execFileSync } from "node:child_process";

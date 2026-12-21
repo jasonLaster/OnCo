@@ -30,7 +30,7 @@ name: Fill gaps from the freshness issue
 #            same gates as CI. This is where the model's files are first executed.
 #   propose  No key, runs no repository code. contents: write. Applies the patch check tested, opens a pull request
 #            labelled gap-fill (or landmark-papers) and automated, and merges it when the gates passed.
-# Nothing here ships or deploys: scripts/ship.sh does, at the next ship.
+# Nothing here deploys: a merge to main deploys continuously (docs/ops/DEPLOY.md).
 #
 # What it can reach, how to pause it and how to rotate the key: docs/AUTOMATION-FILL-GAPS.md. In short, set the
 # repository variable FILL_GAPS_PAUSED to true.

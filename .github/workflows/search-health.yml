@@ -5,7 +5,7 @@ name: Search health
 # with main (records missing because the site has not been shipped since they were merged), searches every record's
 # exact name with the site's own ranking, and measures what search.json costs to download.
 #
-# Fail-safe: this job reads. It never edits data, opens a pull request or deploys (only scripts/ship.sh deploys).
+# Fail-safe: this job reads. It never edits data, opens a pull request or deploys (merges to main deploy, docs/ops/DEPLOY.md).
 # It makes two requests to onco.cc, build-id.txt and search.json, once a day.
 
 on:

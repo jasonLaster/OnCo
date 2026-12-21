@@ -59,6 +59,7 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 | --- | --- |
 | [Ingestion overview](ingestion/README.md) | Map of ingestion procedure, tooling, dated research notes and frozen code-read files |
 | [Ingestion workflow](INGESTION-WORKFLOW.md) | Full-text paper extraction, span verification, supplements and pool tooling |
+| [Deployment](ops/DEPLOY.md) | Continuous deployment from `fork/main`: the Explorer on Vercel, Convex functions by workflow, content sync after audits |
 | [Continual improvement CLI](ops/CONTINUAL-IMPROVEMENT.md) | Ops CLI commands for feedback, sync and snapshots |
 | [Trace and feedback review, 17 Dec 2026](ops/reviews/2026-12-17-trace-and-feedback-review.md) | First standing review: Modal spend, false full-suite failures, ops data gaps, ranked backlog |
 | [Weekly gap fill](AUTOMATION-FILL-GAPS.md) | Weekly workflow that drafts records for corpus gaps |

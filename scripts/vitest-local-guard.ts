@@ -14,8 +14,8 @@
  * 4. The run acquires slots from the machine-wide lock pool (/tmp/onco-local-workers, shared across all worktrees
  *    and guarded corpus `tsx` scripts) and clamps Vitest's `test.maxWorkers` to the slots granted.
  *
- * CI and Modal run on Linux and are never refused. `scripts/ship.sh` sets ONCO_LOCAL_OK=1 because its full run is
- * deliberate and nothing else may run beside it.
+ * CI and Modal run on Linux and are never refused. ONCO_LOCAL_OK=1 is for a deliberate exclusive run that nothing
+ * else may run beside.
  */
 import { acquireLocalWorkerSlots, effectiveGlobalMaxWorkers, GLOBAL_MAX_WORKERS, type AcquireSlotsOptions, type SlotLease } from "./local-worker-guard";
 

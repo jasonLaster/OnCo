@@ -7,8 +7,8 @@ import pkg from "../package.json";
 import { resolveBuildId, writeBuildId } from "./write-build-id";
 
 /**
- * /build-id.txt is how the ship chain and search-health know which commit is live. On 18 December 2026 it answered
- * 404 because production was built by Vercel's Git integration and only scripts/ship.sh wrote the file.
+ * /build-id.txt is how deploy checks and search-health know which commit is live. On 18 December 2026 it answered
+ * 404 because production was built by Vercel's Git integration and only the release script (since retired) wrote the file.
  */
 const A = "a".repeat(40);
 const B = "b".repeat(40);
@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 describe("build id", () => {
-  it("prefers Vercel's commit, then git, then the file ship.sh wrote", () => {
+  it("prefers Vercel's commit, then git, then a file a CLI upload wrote", () => {
     expect(resolveBuildId({ vercelSha: A, gitHead: `${B}\n`, existing: `${C}\n` })).toEqual({ sha: A, source: "vercel" });
     expect(resolveBuildId({ vercelSha: "", gitHead: `${B}\n`, existing: C })).toEqual({ sha: B, source: "git" });
     expect(resolveBuildId({ existing: `${C}\n` })).toEqual({ sha: C, source: "existing" });
@@ -58,7 +58,7 @@ describe("build id", () => {
     expect(readFileSync(path, "utf8").trim()).toBe(head);
   });
 
-  it("keeps the id ship.sh wrote when the upload carries no git, and removes one it cannot confirm", () => {
+  it("keeps the id a CLI upload wrote when it carries no git, and removes one it cannot confirm", () => {
     const dir = tmp();
     const shipped = join(dir, "shipped.txt");
     writeFileSync(shipped, `${C}\n`);

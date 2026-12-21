@@ -1,8 +1,8 @@
 /**
  * Writes public/build-id.txt: the commit this build was made from, served at https://onco.cc/build-id.txt.
  *
- * The ship chain's verify loop polls that URL to tell a new build from the old one, and scripts/search-health.ts
- * reads it to count how far the live site lags main. Until 18 December 2026 only scripts/ship.sh wrote the file,
+ * Deploy checks poll that URL to tell a new build from the old one, and scripts/search-health.ts
+ * reads it to count how far the live site lags main. Until 18 December 2026 only the release script (scripts/ship.sh, retired 21 December) wrote the file,
  * just before its CLI deploy. Production is also built by Vercel's Git integration on every push to main, from a
  * fresh clone in which the git-ignored file does not exist, so the live site answered 404 and both checks were
  * blind. Running here, inside `npm run build`, puts the file in every build whatever started it.
@@ -10,7 +10,7 @@
  * The commit is taken, in order, from:
  *   1. VERCEL_GIT_COMMIT_SHA, which Vercel sets for the commit it is building;
  *   2. `git rev-parse HEAD`, for a local build;
- *   3. the file already in public/, which scripts/ship.sh writes before a CLI upload (.vercelignore leaves out
+ *   3. the file already in public/, which a CLI upload can write beforehand (.vercelignore leaves out
  *      .git, so a CLI build may have neither of the first two).
  * With none of them, the file is removed rather than left stale or filled with a guess: a missing id reads as
  * "unknown", a wrong one as a build that is not live. The build itself never fails on this.

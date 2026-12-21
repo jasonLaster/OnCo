@@ -1,4 +1,9 @@
 {
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "ignoreCommand": "sh vercel-ignore.sh",
   "redirects": [
     { "source": "/evidence", "destination": "/claims", "permanent": true },
     { "source": "/evidence/decisions", "destination": "/decisions", "permanent": true },

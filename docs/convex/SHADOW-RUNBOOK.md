@@ -120,7 +120,7 @@ was empty at the start and deleted at the end.*
 - **D.** The order of applicability notes on 1,413 claims.
 - **F.** Who holds which token: `stage`, `promote`, `export`, and whether two of them are ever one holder.
 - **The edition loader.** It is what the second half of the cutover condition needs: the gates run from an
-  edition. It is product-classified and goes through `scripts/propose-product-change.sh`.
+  edition. It is product-classified and goes through a reviewed pull request.
 - **A cloud deployment.** An account, a deployment, where its tokens live, and lifting the loopback-only rule in
   the driver. Repeating the recovery drill there waits on it.
 - **Where the sync runs.** After each merge to main, by whom, with which token, and where receipts are kept.

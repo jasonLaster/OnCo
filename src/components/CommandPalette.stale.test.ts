@@ -66,7 +66,7 @@ describe("the command palette discards work the reader has moved past", () => {
    * The cases above lock the rule; this one holds the component to it. The mounted palette is hard to drive for
    * this: src/components/CommandPalette.focus.test.ts mocks loadSearch as a promise that never resolves, which
    * is exactly what these cases need to control. So the guard is asserted in the source, the way
-   * scripts/gates-parity.test.ts asserts against ship.sh.
+   * scripts/gates-parity.test.ts asserts against CI.
    */
   it("the palette itself claims a request id and checks it before painting", () => {
     const src = readFileSync("src/components/CommandPalette.tsx", "utf8");

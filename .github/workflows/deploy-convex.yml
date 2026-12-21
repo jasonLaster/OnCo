@@ -1,0 +1,61 @@
+# Deploy the hosted Convex functions (expert-gazelle-103) when their code lands on main.
+#
+# Continuous deployment for the fork: the Explorer (onco.jlast.io) deploys through Vercel's Git integration,
+# and this workflow deploys the Convex functions it calls. Content is not deployed here: the Explorer data
+# sync (packages/convex-mirror/src/explorer-sync.ts) still runs by hand after each wave's audit lands, so
+# unaudited figures never go live. See docs/ops/DEPLOY.md.
+#
+# The paths below are every file the Convex bundle reads. Hosted validate.js and kinds.js bundle schema
+# modules from src/lib, so a schema-only change there needs a deploy too. scripts/deploy-convex.test.ts
+# bundles the functions and fails when an input falls outside these paths.
+name: Deploy Convex
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/convex-mirror/convex/**
+      - packages/convex-mirror/package.json
+      - packages/convex-mirror/package-lock.json
+      - src/lib/effect-time.ts
+      - src/lib/kinds.ts
+      - src/lib/paper-result.ts
+      - src/lib/schema.ts
+      - src/lib/scoped-evidence.ts
+      - src/lib/year-groups.ts
+      - src/lib/reasoning/**
+      - package-lock.json
+      - .github/workflows/deploy-convex.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploys run one at a time and in order; a newer push waits rather than cancelling one mid-push.
+concurrency:
+  group: deploy-convex
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'jasonLaster/OnCo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/convex-mirror/package-lock.json
+      # The bundle resolves zod from the root install; scripts are not needed to bundle.
+      - run: npm ci --ignore-scripts
+      - run: npm ci
+        working-directory: packages/convex-mirror
+      - name: Deploy functions
+        working-directory: packages/convex-mirror
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: npx convex deploy --typecheck disable

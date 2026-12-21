@@ -49,20 +49,20 @@ and [architecture](docs/ARCHITECTURE.md).
   existing record. Follow [record guidance](docs/ops/AGENT-WORKFLOWS.md#records),
   [house style](docs/HOUSE-STYLE.md) and [tone](docs/TONE.md).
 - Run up to six named test files locally. Use `onco-modal-runner` for directories, corpus checks,
-  `validate`, `typecheck` and long `tsx` jobs. Leave whole-suite runs to CI and the release
-  chain. Follow [testing](docs/TESTING.md) and [eval receipts](docs/evals/ARCHIVE.md).
+  `validate`, `typecheck` and long `tsx` jobs. Leave whole-suite runs to CI. Follow [testing](docs/TESTING.md) and [eval receipts](docs/evals/ARCHIVE.md).
 - Inspect the rendered result, including the smallest affected page. For a product PR, put
   labelled before/after screenshots side by side at identical viewport and scroll position in
   the description. Keep review images and recordings outside the checkout.
 
 ## Publish
 
-- **Static export** (`onco.cc`). Follow the [release guide](docs/PRODUCT-APPROVAL.md).
-  `scripts/ship.sh` checks, commits, pushes, deploys and verifies the build ID and affected
-  pages. Use `scripts/propose-product-change.sh` for an explicitly requested review.
-- **Convex Explorer** (`onco.jlast.io`). Test, stage and deploy independently. Verify the live
-  build ID and real query results. Publish only the [reviewed public selection](docs/convex/RESEARCH.md#publish-a-reviewed-selection).
-- Check the release log, exact live commit, HTTP 200 and the changed behaviour before claiming
+- **Continuous deployment** from `fork/main`. Landing there is the release: Vercel deploys the
+  Explorer (`onco.jlast.io`) and a workflow deploys the Convex functions. See
+  [deployment](docs/ops/DEPLOY.md) and the [release guide](docs/PRODUCT-APPROVAL.md). Explorer
+  content syncs by hand after a wave's audit lands. Publish only the
+  [reviewed public selection](docs/convex/RESEARCH.md#publish-a-reviewed-selection).
+- The static export (`onco.cc`) is upstream's. Never push to `origin` or deploy it from the fork.
+- Check the deployment, exact live commit, HTTP 200 and the changed behaviour before claiming
   success. Report what shipped, where, and how you verified it.
 
 See the [documentation index](docs/README.md) for task-specific guides.

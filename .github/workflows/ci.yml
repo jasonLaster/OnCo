@@ -34,7 +34,7 @@ jobs:
       - run: npm run lint
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
-      # Use the existing ship-chain wall-clock allowance.
+      # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
       - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000
         env:
           # CI workers have aborted at 4 GiB while loading the graph, before the

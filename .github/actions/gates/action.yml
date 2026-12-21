@@ -30,7 +30,7 @@ runs:
         SLOW_TEST_MS: 600000
       run: |
         failed=""
-        # The test command must match scripts/ship.sh, which passes --testTimeout=600000. It did not, and that one
+        # The test command must match CI, which passes --testTimeout=600000. The release script it once had to match did not, and that one
         # difference held back every weekly data refresh: on 30 September 2026 seven bot pull requests were open and
         # all seven carried the same "Not merged: npx vitest run failed" comment. The failure was always the same
         # single test, the first render in src/app/heavy-pages.test.ts, which pays the cost of building the graph

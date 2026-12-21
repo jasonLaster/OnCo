@@ -10,7 +10,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating CD8+ T cells",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (CD8 T cells) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -19,7 +19,6 @@
           "relation": "less-than",
           "prespecifiedAlpha": 0.0029
         },
-        "nAnalysed": 5788,
         "biomarker": "Rheumatoid arthritis polygenic risk score",
         "source": {
           "section": "full-text",
@@ -43,7 +42,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating lymphocytes",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (lymphocytes) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -52,7 +51,6 @@
           "relation": "less-than",
           "prespecifiedAlpha": 0.0029
         },
-        "nAnalysed": 5788,
         "biomarker": "Rheumatoid arthritis polygenic risk score",
         "source": {
           "section": "full-text",
@@ -76,7 +74,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating macrophages",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (macrophages) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -85,7 +83,6 @@
           "relation": "less-than",
           "prespecifiedAlpha": 0.0029
         },
-        "nAnalysed": 5788,
         "biomarker": "Rheumatoid arthritis polygenic risk score",
         "source": {
           "section": "full-text",
@@ -205,10 +202,6 @@
           "containedIn": "p704-park-nac-paired-t1t2-68"
         },
         "analysis": "exploratory",
-        "hypothesisTest": {
-          "pValue": 0.097,
-          "relation": "equal"
-        },
         "biomarker": "Tumour immune state transition (cold/warm/hot)",
         "source": {
           "section": "full-text",
@@ -216,15 +209,15 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
           "text": "Immune state transition is also linked to pathologic response (p = 0.097). None of the ten patients with tumors that remained immune cold at T1 and T2 achieved pCR compared to 45.8% (11/24) of the cases that changed to a more immune stimulated state on-treatment."
         },
-        "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+        "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy. Counts are descriptive. The printed p = 0.097 is Supplementary Table 6's two-sided chi-squared P = .09658 across eight transition columns (C–C, C–H, C–W, H–C, H–H, H–W, W–H, W–W) by pCR versus residual disease, not a test of this pair. C–W alone adds a further 1 pCR and 5 residual disease, so 'any stimulation' is ambiguous.",
         "groups": [
           {
-            "group": "Remained immune cold at T1 and T2",
+            "group": "Remained immune cold at T1 and T2 (C–C)",
             "numerator": 0,
             "denominator": 10
           },
           {
-            "group": "Changed to a more immune-stimulated state on-treatment",
+            "group": "Changed to a more immune-stimulated state on-treatment (C–H plus W–H combined)",
             "numerator": 11,
             "denominator": 24,
             "percent": 45.8
@@ -2208,21 +2201,30 @@
         "groupBasis": "measured-characteristic",
         "source": {
           "section": "full-text",
-          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
-          "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively."
+          "location": "Supplementary Table S9 (djag070_supplementary_data.docx), Luminal A, TP53",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13453545.1/djag070_supplementary_data.docx",
+          "text": "n=1632 | (%) | n=9 | (%) | q-value1 | n=50 | (%) | q-value1 | n=34 | (%) | q-value1 | n=29 | (%) | q-value1 | n=57 | (%) | q-value1 | TP53 | 354 (21.7%) | 4 (44.4%) | >0.9 | 8 (16.0%) | >0.9 | 6 (17.6%) | >0.9 | 3 (10.3%) | 0.9 | 6 (10.5%) | 0.4"
         },
         "assessment": "Tumour profiling at sequencing",
         "groups": [
           {
             "group": "Germline ATM carriers",
-            "percent": 10.3
+            "percent": 10.3,
+            "numerator": 3,
+            "denominator": 29
           },
           {
-            "group": "Sporadic cases",
-            "percent": 27.7
+            "group": "Sporadic cases (Table S9 count-supported value; Results prose prints 27.7%)",
+            "percent": 21.7,
+            "numerator": 354,
+            "denominator": 1632
           }
-        ]
+        ],
+        "sourceConflict": {
+          "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively.",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "note": "Results prose gives 27.7% TP53 in sporadic luminal A tumours. Table S9 gives 354 of 1,632 (21.7%), which reproduces from its counts (354/1632 = 21.69%). The ATM figure agrees in both (3 of 29, 10.3%). No count in S9 gives 27.7%. The prose value is retained here and the count-supported table value is used in the row. Author confirmation has not been obtained, so the ATM versus sporadic contrast is qualified, not settled. The adjacent CCND1 values (31.0% and 16.6%) agree in both sources."
+        }
       },
       {
         "kind": "reported-percentage",
@@ -2599,8 +2601,8 @@
       "kind": "paper",
       "name": "Platinum-based chemotherapy for early triple-negative breast cancer",
       "aka": [],
-      "tldr": "In a Cochrane systematic review and meta-analysis of 20 randomized controlled trials (21 treatment comparisons; 4468 participants in included efficacy populations and up to 4849 in safety analyses), platinum-based chemotherapy (predominantly carboplatin) improved disease-free survival (neoadjuvant HR 0.63; adjuvant HR 0.69), overall survival (neoadjuvant HR 0.69; adjuvant HR 0.70), and neoadjuvant pathological complete response (RR 1.44), with higher rates of chemotherapy delays, dose reductions, early cessation, and grade III/IV haematological toxicity but no increase in febrile neutropenia, neuropathy, or treatment-related death.",
-      "summary": "Mason and colleagues conducted a Cochrane systematic review and meta-analysis of randomized controlled trials evaluating neoadjuvant or adjuvant platinum-based chemotherapy versus non-platinum chemotherapy in people with early triple-negative breast cancer (TNBC), with electronic searches through 4 April 2022. Twenty published trials (21 treatment comparisons, 4468 participants; 15 neoadjuvant trials, 1 combined neoadjuvant and adjuvant trial, and 4 adjuvant trials) were included, along with 25 ongoing studies. Seventeen trials used carboplatin, two used cisplatin, and one used lobaplatin.\n\nAll trials contributing to the primary neoadjuvant and adjuvant disease-free survival (DFS) and overall survival (OS) meta-analyses used carboplatin. In the neoadjuvant setting, platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 comparisons, 1966 participants, 500 estimated events; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 comparisons, 1973 participants, 307 estimated deaths; high-certainty evidence), and pathological complete response (pCR: RR 1.44, 95% CI 1.31 to 1.59; P = 0.009, I2 = 52%; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence). In the adjuvant setting, platinum-based chemotherapy also improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; 4 studies, 1256 participants, 262 estimated events; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; 4 studies, 1256 participants, 153 estimated deaths; high-certainty evidence).\n\nPrespecified subgroup analyses showed no evidence of differences in DFS by BRCA mutation status (P = 0.76), homologous recombination deficiency status (P = 0.28), lymph node status (P = 0.85), or anthracycline-containing versus anthracycline-free platinum regimens (P = 0.27; OS subgroup P = 0.14). Across all studies, platinum chemotherapy increased chemotherapy delays (RR 2.23), dose reductions (RR 1.77 fixed-effect; RR 2.18 random-effects), early treatment cessation (RR 1.20), and grade III/IV neutropenia (RR 1.53 fixed-effect; RR 1.68 random-effects), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), while febrile neutropenia (RR 1.16), neuropathy (RR 1.22), and treatment-related death (RR 0.58) did not differ significantly. Grade III/IV renal impairment was rare (0.4%, 2 events in 463 participants), and no quality-of-life results were published. The abstract says five studies collected quality-of-life data, while the review body counts differently.",
+      "tldr": "In a Cochrane systematic review and meta-analysis of 20 randomized controlled trials (21 treatment comparisons; 4468 participants in included efficacy populations and up to 4849 in safety analyses), platinum-based chemotherapy (predominantly carboplatin) improved disease-free survival (neoadjuvant HR 0.63; adjuvant HR 0.69), overall survival (neoadjuvant HR 0.69; adjuvant HR 0.70), and neoadjuvant pathological complete response (RR 1.44), with higher rates of chemotherapy delays, dose reductions, early cessation, and grade III/IV haematological toxicity but no clear difference in febrile neutropenia, neuropathy or treatment-related death, although an increase in each remains possible.",
+      "summary": "Mason and colleagues conducted a Cochrane systematic review and meta-analysis of randomized controlled trials evaluating neoadjuvant or adjuvant platinum-based chemotherapy versus non-platinum chemotherapy in people with early triple-negative breast cancer (TNBC), with electronic searches through 4 April 2022. Twenty published trials (21 treatment comparisons, 4468 participants; 15 neoadjuvant trials, 1 combined neoadjuvant and adjuvant trial, and 4 adjuvant trials) were included, along with 25 ongoing studies. Seventeen trials used carboplatin, two used cisplatin, and one used lobaplatin.\n\nAll trials contributing to the primary neoadjuvant and adjuvant disease-free survival (DFS) and overall survival (OS) meta-analyses used carboplatin. In the neoadjuvant setting, platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 comparisons, 1966 participants, 500 estimated events; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 comparisons, 1973 participants, 307 estimated deaths; high-certainty evidence), and pathological complete response (pCR: RR 1.44, 95% CI 1.31 to 1.59; overall effect P < 0.00001, heterogeneity P = 0.009, I2 = 52%; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence). In the adjuvant setting, platinum-based chemotherapy also improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; 4 studies, 1256 participants, 262 estimated events; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; 4 studies, 1256 participants, 153 estimated deaths; high-certainty evidence).\n\nPrespecified subgroup analyses showed no evidence of differences in DFS by BRCA mutation status (P = 0.76), homologous recombination deficiency status (P = 0.28), lymph node status (P = 0.85), or anthracycline-containing versus anthracycline-free platinum regimens (P = 0.27; OS subgroup P = 0.14). Across all studies, platinum chemotherapy increased chemotherapy delays (RR 2.23), dose reductions (RR 1.77 fixed-effect; RR 2.18 random-effects), early treatment cessation (RR 1.20), and grade III/IV neutropenia (RR 1.53 fixed-effect; RR 1.68 random-effects), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), while febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49), neuropathy (RR 1.22, 0.95 to 1.57) and treatment-related death (RR 0.58, 0.14 to 2.33; seven deaths, 3 weighted comparisons of 11) showed no clear difference, and an increase in each remains possible given the wide intervals. Grade III/IV renal impairment was rare (0.4%, 2 events in 463 participants), and no quality-of-life results were published. The abstract says five studies collected quality-of-life data, while the review body counts differently.",
       "asOf": "2026-12-20",
       "links": [
         {
@@ -2653,10 +2655,10 @@
       "paperType": "meta-analysis",
       "studyRole": "primary-report",
       "findings": [
-        "Neoadjuvant platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001; 7 studies, 8 comparisons, 1966 participants; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001; 7 studies, 8 comparisons, 1973 participants; high-certainty evidence), and pCR (RR 1.44, 95% CI 1.31 to 1.59; P = 0.009; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence).",
+        "Neoadjuvant platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001; 7 studies, 8 comparisons, 1966 participants; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001; 7 studies, 8 comparisons, 1973 participants; high-certainty evidence), and pCR (RR 1.44, 95% CI 1.31 to 1.59; overall effect P < 0.00001, heterogeneity P = 0.009; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence).",
         "Adjuvant platinum-based chemotherapy improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003; 4 studies, 1256 participants; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03; 4 studies, 1256 participants; high-certainty evidence).",
         "Subgroup analyses showed no statistically significant interaction for DFS by BRCA mutation status (BRCA wild-type HR 0.65 vs BRCA mutation HR 0.72; P = 0.76), HRD status (P = 0.28), lymph node status (P = 0.85), or anthracycline-free versus anthracycline-containing platinum arms (HR 0.59 vs HR 0.69; P = 0.27).",
-        "Platinum chemotherapy increased treatment delays (RR 2.23, 95% CI 1.70 to 2.94), dose reductions (RR 1.77, 95% CI 1.56 to 2.02; random-effects RR 2.18, 95% CI 1.08 to 4.41), early cessation (RR 1.20, 95% CI 1.04 to 1.38), and grade III/IV neutropenia (RR 1.53), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), without increasing febrile neutropenia (RR 1.16), neuropathy (RR 1.22), or treatment-related death (RR 0.58)."
+        "Platinum chemotherapy increased treatment delays (RR 2.23, 95% CI 1.70 to 2.94), dose reductions (RR 1.77, 95% CI 1.56 to 2.02; random-effects RR 2.18, 95% CI 1.08 to 4.41), early cessation (RR 1.20, 95% CI 1.04 to 1.38), and grade III/IV neutropenia (RR 1.53), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), with no clear difference in febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49), neuropathy (RR 1.22, 0.95 to 1.57) or treatment-related death (RR 0.58, 0.14 to 2.33; seven deaths), so an increase in each remains possible. Toxicity data came partly from mixed-subtype cohorts."
       ],
       "whatItMeans": "Pooled evidence from randomized trials establishes that adding carboplatin to neoadjuvant or adjuvant chemotherapy improves both disease-free survival and overall survival in early triple-negative breast cancer overall. Subgroup analyses (BRCA, HRD, nodal status, anthracycline-containing and anthracycline-free regimens) were small and gave no clear evidence of a difference, so the overall benefit should not be assumed in each subgroup. No BRCA-, HRD- or node-specific overall survival results are reported, and the anthracycline strata compare platinum with control within each regimen class, at the cost of higher haematological toxicity and dose modifications.",
       "caveats": [
@@ -2748,7 +2750,7 @@
       "name": "Chemotherapy induces dynamic immune responses in breast cancers that impact treatment outcome",
       "aka": [],
       "tldr": "In a prospective longitudinal cohort of 146 breast cancer patients treated with neoadjuvant chemotherapy (NCT02591966; 55/146 [38%] achieving pCR), one cycle of chemotherapy induced a surge in tumour-infiltrating lymphocytes (TILs) and immune-stimulatory T-cell fractions before residual tumours became immune-suppressed at surgery; on-treatment TIL density and intraepithelial TIL expansion in triple-negative breast cancer were associated with pCR.",
-      "summary": "Park and colleagues prospectively recruited 210 patients with invasive breast carcinoma at Samsung Medical Center (NCT02591966) treated with standard neoadjuvant chemotherapy (four cycles of doxorubicin plus cyclophosphamide followed by four cycles of docetaxel, with trastuzumab added for HER2-positive disease) and profiled 281 serial tumour biopsies from 146 patients (110 longitudinal pairs) collected pre-treatment (T1), three weeks after the first cycle (T2), and at surgery for residual disease (T3).\n\nAcross the 146 analysed patients, 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease (RD). RNA sequencing covered 227 samples from 136 patients (22% [30/136] ER+/HER2-, 20% [27/136] ER+/HER2+, 20% [27/136] HER2+/ER-, and 38% [52/136] triple-negative), including 112 baseline T1 cases (42 [37.5%] pCR, 70 [62.5%] RD) and 68 paired T1–T2 cases (21 pCR, 47 RD).\n\nDigital H&E image analysis showed TIL density rose from T1 to T2 in most tumours and fell below baseline at surgery. Among pCR cases, TIL density increased from T1 to T2 in 12 of 15 (80%) triple-negative and 14 of 21 (Supplementary Table 3 prints 67%; the text prints 64%) non-triple-negative tumours; among RD cases, TILs increased in 15 of 18 (Supplementary Table 3 prints 83%; the text prints 85%) triple-negative tumours but decreased in 27 of 44 (printed as 62%) non-triple-negative tumours. Relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) rose after cycle 1. Unsupervised clustering defined cold, warm, and hot immune states associated with subtype (p = 1.7e-03), timepoint (p = 9.4e-06), and response (p = 8.5e-04); 20 of 26 (77%) warm tumours turned hot at T2, and 10 of 11 (91%) hot tumours at T2 switched to warm or cold at T3. None of 10 patients whose tumours remained immune cold at T1 and T2 achieved pCR, versus 11 of 24 (45.8%) whose tumours shifted to a more immune-stimulated state (p = 0.097). In triple-negative breast cancer, NAC response was associated with T1 TILs (p = 0.0071), T2 TILs (p = 0.024), delta TIL density (p = 0.038), and intraepithelial TIL expansion from T1 to T2 (p = 4.06e-05).",
+      "summary": "Park and colleagues prospectively recruited 210 patients with invasive breast carcinoma at Samsung Medical Center (NCT02591966) treated with standard neoadjuvant chemotherapy (four cycles of doxorubicin plus cyclophosphamide followed by four cycles of docetaxel, with trastuzumab added for HER2-positive disease) and profiled 281 serial tumour biopsies from 146 patients (110 longitudinal pairs) collected pre-treatment (T1), three weeks after the first cycle (T2), and at surgery for residual disease (T3).\n\nAcross the 146 analysed patients, 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease (RD). RNA sequencing covered 227 samples from 136 patients (22% [30/136] ER+/HER2-, 20% [27/136] ER+/HER2+, 20% [27/136] HER2+/ER-, and 38% [52/136] triple-negative), including 112 baseline T1 cases (42 [37.5%] pCR, 70 [62.5%] RD) and 68 paired T1–T2 cases (21 pCR, 47 RD).\n\nDigital H&E image analysis showed TIL density rose from T1 to T2 in most tumours and fell below baseline at surgery. Among pCR cases, TIL density increased from T1 to T2 in 12 of 15 (80%) triple-negative and 14 of 21 (Supplementary Table 3 prints 67%; the text prints 64%) non-triple-negative tumours; among RD cases, TILs increased in 15 of 18 (Supplementary Table 3 prints 83%; the text prints 85%) triple-negative tumours but decreased in 27 of 44 (printed as 62%) non-triple-negative tumours. Relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) rose after cycle 1. Unsupervised clustering defined cold, warm, and hot immune states associated with subtype (p = 1.7e-03), timepoint (p = 9.4e-06), and response (p = 8.5e-04); 20 of 26 (77%) warm tumours turned hot at T2, and 10 of 11 (91%) hot tumours at T2 switched to warm or cold at T3. None of 10 patients whose tumours remained immune cold at T1 and T2 achieved pCR, versus 11 of 24 (45.8%) whose tumours shifted from cold to hot or from warm to hot (C–H plus W–H, descriptive counts; the printed p = 0.097 is a two-sided chi-squared test across eight transition categories in Supplementary Table 6, not a pairwise test). In triple-negative breast cancer, NAC response was associated with T1 TILs (p = 0.0071), T2 TILs (p = 0.024), delta TIL density (p = 0.038), and intraepithelial TIL levels at T2 in pCR versus residual disease (one-sided chi-squared, p = 4.06e-05), with intraepithelial TILs rising from T1 to T2 only in the pCR group.",
       "asOf": "2026-12-20",
       "links": [
         {
@@ -2810,8 +2812,8 @@
       "findings": [
         "Of 146 patients with invasive breast carcinoma profiled across 281 serial biopsies during neoadjuvant AC-T or AC-TH chemotherapy (NCT02591966), 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease.",
         "After one cycle of neoadjuvant chemotherapy (T2), relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) increased, and 20 of 26 (77%) baseline immune-warm tumours converted to immune-hot, whereas 10 of 11 (91%) immune-hot tumours at T2 switched to warm or cold in residual disease at surgery (T3).",
-        "None of 10 patients (0/10) whose tumours remained immune cold at both T1 and T2 achieved pCR, compared with 11 of 24 (45.8%) whose tumours transitioned to a more immune-stimulated state on-treatment (p = 0.097).",
-        "In triple-negative breast cancer, pathologic response to neoadjuvant chemotherapy was associated with baseline T1 TILs (p = 0.0071), on-treatment T2 TILs (p = 0.024), T1-to-T2 delta TIL density (p = 0.038), and intraepithelial TIL expansion into tumour nests (p = 4.06e-05).",
+        "None of 10 patients (0/10) whose tumours remained immune cold at both T1 and T2 achieved pCR, compared with 11 of 24 (45.8%) whose tumours transitioned from cold to hot or warm to hot on-treatment (descriptive counts; p = 0.097 is a two-sided chi-squared test across eight transition categories, not a pairwise test).",
+        "In triple-negative breast cancer, pathologic response to neoadjuvant chemotherapy was associated with baseline T1 TILs (p = 0.0071), on-treatment T2 TILs (p = 0.024), T1-to-T2 delta TIL density (p = 0.038), and intraepithelial TIL levels at T2 (one-sided chi-squared test, p = 4.06e-05), with intraepithelial TILs rising from T1 to T2 only in the pCR group.",
         "Cytolytic activity (CYT) scores were positively correlated between paired T1 and T2 biopsies overall (rho = 0.59, p = 2.8e-07), in HER2-positive tumours (rho = 0.69, p = 0.012), and in triple-negative tumours (rho = 0.52, p = 0.012)."
       ],
       "whatItMeans": "A single cycle of neoadjuvant chemotherapy can transiently boost intratumoral T-cell infiltration in breast cancer—especially in triple-negative disease—before residual tumours become immune-suppressed at surgery, suggesting early on-treatment biopsies capture dynamic immune predictors of pathologic response.",

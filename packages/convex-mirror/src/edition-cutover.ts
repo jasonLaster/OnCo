@@ -155,7 +155,9 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
       await client("seal", { changeset, rows: dirty.length });
     }
     for (;;) {
-      const result = await client<{ok: boolean; done: boolean; seq: number}>("promote", { changeset, chunk: 1500 });
+      // Each applied row writes up to 3 docs (insert revision, patch prior revision, replace head);
+      // keep chunks <= 500 so mutations stay comfortably below Convex's 4,096 writes/tx limit.
+      const result = await client<{ok: boolean; done: boolean; seq: number}>("promote", { changeset, chunk: 500 });
       if (!result.ok) throw Error("Promotion refused: " + JSON.stringify(result).slice(0, 500));
       if (result.done) { seq = result.seq; break; }
     }

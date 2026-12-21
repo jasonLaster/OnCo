@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/irae.json";
 
 /**
  * Immune-related adverse event (irAE) management by organ system and CTCAE grade: hold or continue the checkpoint
@@ -47,13 +47,13 @@ export type IraeEntry = {
   sources: Array<{ label: string; url: string }>;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   IRAE_SOURCES: { asco: { label: string; url: string; }; nccn: { label: string; url: string; }; esmo: { label: string; url: string; }; };
   ICI_DRUGS: string[];
   irae: IraeEntry[];
   HOLD_LABEL: Record<Hold, string>;
   HOLD_CLASS: Record<Hold, string>;
-}>("clinical-guide/irae");
+};
 
 export const IRAE_SOURCES: { asco: { label: string; url: string; }; nccn: { label: string; url: string; }; esmo: { label: string; url: string; }; } = _data.IRAE_SOURCES;
 export const ICI_DRUGS: string[] = _data.ICI_DRUGS;

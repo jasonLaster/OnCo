@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/interactions.json";
 
 /**
  * Drug interaction and contraindication data for oncology products and the co-medications that most often collide
@@ -60,10 +60,10 @@ export type Agent = {
   source: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   SOURCES: { fdaCyp: { label: string; url: string; }; crediblemeds: { label: string; url: string; }; };
   agents: Agent[];
-}>("guideline/interactions");
+};
 
 export const SOURCES: { fdaCyp: { label: string; url: string; }; crediblemeds: { label: string; url: string; }; } = _data.SOURCES;
 export const agents: Agent[] = _data.agents;

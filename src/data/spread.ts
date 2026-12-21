@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/spread.json";
 
 /**
  * Metastatic spread patterns: where each cancer usually goes when it spreads, ranked by frequency tier,
@@ -28,12 +28,12 @@ export type Spread = {
   whatHelps: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   SPREAD_LABELS: { readonly title: "Where advanced disease reaches, and what treats it"; readonly short: "Advanced disease and what treats it"; readonly fold: "where advanced disease can reach, and what treats it"; readonly why: "The sites decide which scans are done at staging and follow-up, and every site listed has a treatment approach."; readonly reassurance: "Most people reading this do not have advanced disease. The map describes what can happen over the whole course of the illness, across autopsy and registry series; today's staging scans find spread earlier, and each site has treatments, from focused radiotherapy for a few spots to drugs that reach the brain."; readonly caption: "Arrow weight follows how often a site is involved across series; not to scale."; };
   SPREAD_ANCHORS: Record<string, { label: string; at: [number, number] }>;
   SPREAD: Spread[];
   SPREAD_CANCER_IDS: string[];
-}>("matrix/spread");
+};
 
 /** Reader-facing labels for the maps. Advanced disease is framed by what treats it, not by where it goes. */
 export const SPREAD_LABELS: { readonly title: "Where advanced disease reaches, and what treats it"; readonly short: "Advanced disease and what treats it"; readonly fold: "where advanced disease can reach, and what treats it"; readonly why: "The sites decide which scans are done at staging and follow-up, and every site listed has a treatment approach."; readonly reassurance: "Most people reading this do not have advanced disease. The map describes what can happen over the whole course of the illness, across autopsy and registry series; today's staging scans find spread earlier, and each site has treatments, from focused radiotherapy for a few spots to drugs that reach the brain."; readonly caption: "Arrow weight follows how often a site is involved across series; not to scale."; } = _data.SPREAD_LABELS;

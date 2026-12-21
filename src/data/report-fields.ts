@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/report-fields.json";
 
 /**
  * Pathology report reader: the fields that appear on a pathology or staging report for six common cancer
@@ -42,10 +42,10 @@ export type ReportField = {
   source: { label: string; url: string };
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   REPORT_FORMS: Array<{ id: ReportForm; label: string; cancers: string[]; intro: string }>;
   REPORT_FIELDS: ReportField[];
-}>("clinical-guide/report-fields");
+};
 
 export const REPORT_FORMS: Array<{ id: ReportForm; label: string; cancers: string[]; intro: string }> = _data.REPORT_FORMS;
 export const REPORT_FIELDS: ReportField[] = _data.REPORT_FIELDS;

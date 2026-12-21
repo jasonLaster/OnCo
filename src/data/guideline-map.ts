@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/guideline-map.json";
 
 /**
  * Guideline concordance map: for a set of clinically important settings, what each body says.
@@ -41,10 +41,10 @@ export type GuidelineMapEntry = {
   bodies: BodyEntry[];
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   BODY_META: Record<GuidelineBodyId, { label: string; region: string; url: string; what: string }>;
   guidelineMap: GuidelineMapEntry[];
-}>("guideline/guideline-map");
+};
 
 export const BODY_META: Record<GuidelineBodyId, { label: string; region: string; url: string; what: string }> = _data.BODY_META;
 export const guidelineMap: GuidelineMapEntry[] = _data.guidelineMap;

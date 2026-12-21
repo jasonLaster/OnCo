@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/recovery-matrix.json";
 
 /**
  * The recovery matrix: for each treatment and each lasting effect, whether recovery is usual, partial or
@@ -96,14 +96,14 @@ export type EndocrineRow = {
   quote?: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   OUTLOOK_META: Record<RecoveryOutlook, { label: string; blurb: string; chip: string; dot: string }>;
   RECOVERY_EFFECTS: RecoveryEffect[];
   RECOVERY_TREATMENTS: RecoveryTreatment[];
   RECOVERY_CELLS: RecoveryCell[];
   RECOVERY_THRESHOLDS: RecoveryThreshold[];
   ENDOCRINE_EXCEPTION: { title: string; intro: string; outro: string; rows: EndocrineRow[] };
-}>("clinical-guide/recovery-matrix");
+};
 
 export const OUTLOOK_META: Record<RecoveryOutlook, { label: string; blurb: string; chip: string; dot: string }> = _data.OUTLOOK_META;
 export const RECOVERY_EFFECTS: RecoveryEffect[] = _data.RECOVERY_EFFECTS;

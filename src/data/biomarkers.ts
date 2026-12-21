@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/biomarkers.json";
 
 /**
  * Biomarkers and alterations a tumour board would list, mapped to the OnCo objects they unlock.
@@ -17,8 +17,8 @@ export type Biomarker = {
   typical?: string[];
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   biomarkers: Biomarker[];
-}>("catalog/biomarkers");
+};
 
 export const biomarkers: Biomarker[] = _data.biomarkers;

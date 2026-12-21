@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/red-flags.json";
 
 /**
  * Red-flag "when to call" cards, keyed by drug id and/or by a regular expression over `drug.modality`.
@@ -52,11 +52,11 @@ export type RedFlagSet = {
   flags: RedFlag[];
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   ACTION_LABEL: Record<RedFlagAction, string>;
   GENERAL_RED_FLAGS: RedFlagSet;
   redFlagSets: RedFlagSet[];
-}>("clinical-guide/red-flags");
+};
 
 export const ACTION_LABEL: Record<RedFlagAction, string> = _data.ACTION_LABEL;
 export const GENERAL_RED_FLAGS: RedFlagSet = _data.GENERAL_RED_FLAGS;

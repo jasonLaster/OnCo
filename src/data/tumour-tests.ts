@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/tumour-tests.json";
 import type { CompanyInput } from "@/lib/schema";
 
 /**
@@ -33,14 +33,14 @@ export type TumourTest = {
   note?: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   SCOPE_LABEL: Record<TestScope, string>;
   SCOPE_PLAIN: Record<TestScope, string>;
   REG_LABEL: Record<RegStatus, string>;
   REG_ORDER: RegStatus[];
   TUMOUR_TESTS: TumourTest[];
   tumourTestCompanies: CompanyInput[];
-}>("matrix/tumour-tests");
+};
 
 export const SCOPE_LABEL: Record<TestScope, string> = _data.SCOPE_LABEL;
 export const SCOPE_PLAIN: Record<TestScope, string> = _data.SCOPE_PLAIN;

@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/body-regions.json";
 
 /**
  * Anatomical regions for the body map: which cancers arise there and which
@@ -30,10 +30,10 @@ export type BodyRegion = {
   technologies: string[];
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   BODY_REGIONS: BodyRegion[];
   FIGURE: { outlineLeft: string; head: string; ears: string[]; hairline: string; collarbones: string[]; ribs: string[]; heart: string; hips: string[]; knees: string[]; hands: string[]; mirror: (d: string) => string; };
-}>("catalog/body-regions");
+};
 
 export const BODY_REGIONS: BodyRegion[] = _data.BODY_REGIONS;
 /** Figure line art (not clickable): the outline, face hints, ribs, heart, hips, and hands. */

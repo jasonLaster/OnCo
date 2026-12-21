@@ -45,7 +45,7 @@
     "build:api": "npm run convex:materialize && tsx scripts/github-stars.ts && tsx scripts/changelog-sync.ts && tsx scripts/build-redirect-stubs.ts && tsx scripts/build-api.ts && tsx scripts/build-reasoning-api.ts && tsx scripts/build-lineage-api.ts && tsx scripts/build-openapi.ts && tsx scripts/embed.ts && tsx scripts/build-ask.ts && tsx scripts/build-ask-reasoning.ts && tsx scripts/build-similar.ts && tsx scripts/build-triples.ts && tsx scripts/build-context.ts && tsx scripts/freshness.ts && tsx scripts/newsletter.ts",
     "validate": "npm run convex:materialize && tsx scripts/validate.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "npm run -s convex:materialize && tsc --noEmit",
     "lint": "eslint",
     "start": "npx serve out",
     "fetch:structures": "tsx scripts/fetch-structures.ts",

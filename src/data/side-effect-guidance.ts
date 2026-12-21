@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/side-effect-guidance.json";
 
 /**
  * Plain-language guidance for each symptom group produced by `symptomGroup()` in src/lib/side-effects.ts.
@@ -25,7 +25,7 @@ export type SideEffectGuidance = {
   also?: SourceRef;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   CTCAE: SourceRef;
   CTCAE_V6: SourceRef;
   UKONS: SourceRef;
@@ -34,7 +34,7 @@ const _data = siteContentData<{
   ASTCT: SourceRef;
   ASCO_ANTIEMETIC: SourceRef;
   sideEffectGuidance: SideEffectGuidance[];
-}>("clinical-guide/side-effect-guidance");
+};
 
 export const CTCAE: SourceRef = _data.CTCAE;
 export const CTCAE_V6: SourceRef = _data.CTCAE_V6;

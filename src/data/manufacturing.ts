@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/manufacturing.json";
 
 /**
  * Manufacturing capacity map: where ADCs are conjugated, viral vectors and cell therapies are made, and
@@ -34,11 +34,11 @@ export type ManufacturingSite = {
   asOf: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   CAPABILITY_LABEL: Record<Capability, string>;
   CAPABILITY_COLOR: Record<Capability, string>;
   manufacturingSites: ManufacturingSite[];
-}>("catalog/manufacturing");
+};
 
 export const CAPABILITY_LABEL: Record<Capability, string> = _data.CAPABILITY_LABEL;
 export const CAPABILITY_COLOR: Record<Capability, string> = _data.CAPABILITY_COLOR;

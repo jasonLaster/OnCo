@@ -3,7 +3,7 @@
  * bring, remote-review services, cost and timing. Plain language, each region with checkable sources.
  * Used by /second-opinion/. Costs are qualitative unless a linked page states a figure.
  */
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/referral-routes.json";
 import type { Region } from "@/data/regional-approvals";
 
 export type RemoteReview = { name: string; url: string; note: string; /** Only when the linked page publishes a price. */ cost?: string };
@@ -22,10 +22,10 @@ export type ReferralRoute = {
   asOf: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   REGION_COUNTRIES: Record<Region, string[]>;
   referralRoutes: ReferralRoute[];
-}>("clinical-guide/referral-routes");
+};
 
 /** ISO 3166-1 alpha-2 codes that fall under each region switcher value. */
 export const REGION_COUNTRIES: Record<Region, string[]> = _data.REGION_COUNTRIES;

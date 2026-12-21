@@ -14,7 +14,7 @@
  * "not-filed" is used only where a sponsor has publicly said so or where a product is regionally
  * exclusive by design (e.g. China-only PD-1 antibodies without ex-China filings).
  */
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/regional-approvals.json";
 import { productClass } from "@/lib/product-class";
 import { REGIONS, REGION_META, type Region } from "@/lib/region-meta";
 
@@ -28,10 +28,10 @@ export type RegionalEntry = { status: RegionalStatus; year?: number; indication?
 
 export type RegionalRow = Partial<Record<Region, RegionalEntry>>;
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   EPAR_CHECKED: string;
   regionalApprovals: Record<string, RegionalRow>;
-}>("guideline/regional-approvals");
+};
 
 /** Date the EU rows marked V() were last checked against the EMA register. Updated by scripts/fetch-ema.ts. */
 export const EPAR_CHECKED: string = _data.EPAR_CHECKED;

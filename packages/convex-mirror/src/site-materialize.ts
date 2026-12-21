@@ -6,19 +6,23 @@
  *   bun run packages/convex-mirror/src/site-materialize.ts verify [--dir DIR]
  */
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
+  decodeConvexSafe,
   loadSiteTable,
   readSiteLock,
   SITE_FORMAT,
   SITE_TABLES,
   verifySiteManifest,
+  type SiteContentRawRow,
   type SiteLock,
+  type SiteSimpleSummaryRawRow,
   type SiteTableMeta,
   type SiteTableName,
+  type SiteTranslationRawRow,
 } from "../../../src/lib/convex-site";
 import { canonical } from "../convex/lib/canonical.js";
 import {
@@ -82,6 +86,92 @@ function atomicWrite(file: string, text: string): void {
   const tmp = file + "." + randomUUID();
   writeFileSync(tmp, text);
   renameSync(tmp, file);
+}
+
+/**
+ * Small `siteContent` slugs imported by `"use client"` components, plus lazy per-language
+ * TL;DR and simple-summary tables loaded on demand by `src/lib/tldr-tables.ts`.
+ * Emitted under `.convex-edition/client/` (gitignored) so `next build` can alias
+ * browser bundles away from `node:fs` without duplicating source data in Git.
+ */
+export const CLIENT_SITE_CONTENT_SLUGS = [
+  "guideline/interactions",
+  "clinical-guide/irae",
+  "matrix/tumour-tests",
+  "guideline/regional-approvals",
+  "clinical-guide/assistance-schemes",
+  "catalog/body-regions",
+  "clinical-guide/red-flags",
+  "clinical-guide/referral-routes",
+  "guideline/guideline-map",
+  "catalog/manufacturing",
+  "catalog/biomarkers",
+  "guideline/coverage-rankings",
+  "clinical-guide/recovery-matrix",
+  "clinical-guide/report-fields",
+  "clinical-guide/side-effect-guidance",
+  "matrix/spread",
+  "clinical-guide/survivorship",
+] as const;
+
+export const CLIENT_I18N_LANGS = ["ar", "de", "es", "fr", "hi", "ja", "pt", "zh"] as const;
+
+export function ensureClientBundles(root: string, siteDir: string, lock: SiteLock, force = false): void {
+  const clientDir = join(root, ".convex-edition", "client");
+  const contentDir = join(clientDir, "content");
+  const markerPath = join(clientDir, "manifest.json");
+  if (!force && existsSync(markerPath) && existsSync(join(clientDir, "reviewed.json")) && existsSync(contentDir)) {
+    try {
+      const marker = JSON.parse(readFileSync(markerPath, "utf8")) as { manifestSha256?: string; version?: number };
+      if (marker.manifestSha256 === lock.manifestSha256 && marker.version === 2) return;
+    } catch {
+      // Regenerate below.
+    }
+  }
+
+  mkdirSync(contentDir, { recursive: true });
+  const contentRows = loadSiteTable<SiteContentRawRow>(siteDir, lock, "siteContent");
+  const bySlug = new Map(contentRows.map(r => [r.slug, r]));
+  for (const slug of CLIENT_SITE_CONTENT_SLUGS) {
+    const row = bySlug.get(slug);
+    if (!row) throw Error(`Missing required client siteContent slug: ${slug}`);
+    const name = slug.split("/")[1];
+    if (!name) throw Error(`Invalid client siteContent slug: ${slug}`);
+    atomicWrite(
+      join(contentDir, `${name}.json`),
+      JSON.stringify(decodeConvexSafe(JSON.parse(row.payloadJson))),
+    );
+  }
+
+  const translations = loadSiteTable<SiteTranslationRawRow>(siteDir, lock, "siteTranslations");
+  const byLang: Record<string, Record<string, string>> = Object.fromEntries(
+    CLIENT_I18N_LANGS.map(lang => [lang, {}]),
+  );
+  const reviewed: Record<string, Record<string, string>> = {};
+  for (const row of translations) {
+    if (Object.hasOwn(byLang, row.lang)) {
+      byLang[row.lang][row.entityId] = row.text;
+    }
+    if (row.reviewed) {
+      (reviewed[row.entityId] ??= {})[row.lang] = row.text;
+    }
+  }
+
+  atomicWrite(join(clientDir, "reviewed.json"), JSON.stringify(reviewed));
+  for (const lang of CLIENT_I18N_LANGS) {
+    atomicWrite(
+      join(clientDir, `i18n-${lang}.js`),
+      `export const tldr_${lang} = ${JSON.stringify(byLang[lang])};\n`,
+    );
+  }
+
+  const simpleRows = loadSiteTable<SiteSimpleSummaryRawRow>(siteDir, lock, "siteSimpleSummaries");
+  const simple: Record<string, string> = {};
+  for (const row of simpleRows) {
+    simple[row.entityId] = row.text;
+  }
+  atomicWrite(join(clientDir, "simple.js"), `export const simple = ${JSON.stringify(simple)};\n`);
+  atomicWrite(markerPath, JSON.stringify({ version: 2, manifestSha256: lock.manifestSha256 }, null, 2) + "\n");
 }
 
 export function verifySiteDir(dir: string, lock: SiteLock): {
@@ -151,6 +241,7 @@ export async function materializeSite(
   const root = opts.root ?? REPO_ROOT;
   const writeLock = Boolean(opts.writeLock);
   const force = Boolean(opts.force);
+  const shouldEmitClient = !opts.out && !opts.root;
   const lockPath = join(root, "convex-site.lock.json");
   const pinned = !writeLock && existsSync(lockPath) ? readSiteLock(root) : undefined;
 
@@ -161,6 +252,7 @@ export async function materializeSite(
     if (existsSync(targetDir)) {
       try {
         verifySiteDir(targetDir, pinned);
+        if (shouldEmitClient) ensureClientBundles(root, targetDir, pinned);
         return { dir: targetDir, lock: pinned, cached: true };
       } catch {
         // Corrupt or incomplete local cache; re-materialize below.
@@ -223,6 +315,9 @@ export async function materializeSite(
   atomicWrite(join(dir, "convex-site.lock.json"), lockText);
   if (writeLock) {
     atomicWrite(lockPath, lockText);
+  }
+  if (shouldEmitClient) {
+    ensureClientBundles(root, dir, pinned ?? lock, true);
   }
 
   return { dir, lock, cached: false };

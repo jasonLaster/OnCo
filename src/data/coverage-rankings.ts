@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/coverage-rankings.json";
 
 /**
  * Which plans cover cancer care best: the data behind /coverage/rankings/.
@@ -73,7 +73,7 @@ export type IntlRow = {
   source: Src;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   US_METRICS: UsMetric[];
   US_PLANS: UsPlanRow[];
   US_RULES: Fact[];
@@ -82,7 +82,7 @@ const _data = siteContentData<{
   UK_ABI: Src;
   UK_PLANS: UkPlanRow[];
   INTL_ROWS: IntlRow[];
-}>("guideline/coverage-rankings");
+};
 
 /** The metrics a reader can rank by. Each is a single published measure; none is combined with another. */
 export const US_METRICS: UsMetric[] = _data.US_METRICS;

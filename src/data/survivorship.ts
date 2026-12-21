@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/survivorship.json";
 
 /**
  * Survivorship and late-effects registry: for each treatment class, the late effects worth watching for,
@@ -43,10 +43,10 @@ export type SurvivorshipEntry = {
   lateEffects: LateEffect[];
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   SURVIVORSHIP: SurvivorshipEntry[];
   SYSTEM_ORDER: OrganSystem[];
-}>("clinical-guide/survivorship");
+};
 
 export const SURVIVORSHIP: SurvivorshipEntry[] = _data.SURVIVORSHIP;
 export const SYSTEM_ORDER: OrganSystem[] = _data.SYSTEM_ORDER;

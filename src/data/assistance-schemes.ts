@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/assistance-schemes.json";
 
 /**
  * National and charitable schemes that help pay for cancer care, by country. Plain language, each with the
@@ -22,10 +22,10 @@ export type AssistanceScheme = {
   asOf: string;
 };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   assistanceSchemes: AssistanceScheme[];
   ASSISTANCE_COUNTRIES: Record<string, string>;
-}>("clinical-guide/assistance-schemes");
+};
 
 export const assistanceSchemes: AssistanceScheme[] = _data.assistanceSchemes;
 /** Country labels for the assistance navigator's filter. */

@@ -112,6 +112,8 @@ export const CLIENT_SITE_CONTENT_SLUGS = [
   "clinical-guide/side-effect-guidance",
   "matrix/spread",
   "clinical-guide/survivorship",
+  "matrix/survival-map",
+  "matrix/globocan-map",
 ] as const;
 
 export const CLIENT_I18N_LANGS = ["ar", "de", "es", "fr", "hi", "ja", "pt", "zh"] as const;
@@ -123,7 +125,7 @@ export function ensureClientBundles(root: string, siteDir: string, lock: SiteLoc
   if (!force && existsSync(markerPath) && existsSync(join(clientDir, "reviewed.json")) && existsSync(contentDir)) {
     try {
       const marker = JSON.parse(readFileSync(markerPath, "utf8")) as { manifestSha256?: string; version?: number };
-      if (marker.manifestSha256 === lock.manifestSha256 && marker.version === 2) return;
+      if (marker.manifestSha256 === lock.manifestSha256 && marker.version === 3) return;
     } catch {
       // Regenerate below.
     }
@@ -171,7 +173,7 @@ export function ensureClientBundles(root: string, siteDir: string, lock: SiteLoc
     simple[row.entityId] = row.text;
   }
   atomicWrite(join(clientDir, "simple.js"), `export const simple = ${JSON.stringify(simple)};\n`);
-  atomicWrite(markerPath, JSON.stringify({ version: 2, manifestSha256: lock.manifestSha256 }, null, 2) + "\n");
+  atomicWrite(markerPath, JSON.stringify({ version: 3, manifestSha256: lock.manifestSha256 }, null, 2) + "\n");
 }
 
 export function verifySiteDir(dir: string, lock: SiteLock): {

@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/survival-map.json";
 
 /**
  * Which SEER Cancer Stat Facts site stands for each OnCo cancer. SEER reports by anatomical site, so several
@@ -8,10 +8,10 @@ import { siteContentData } from "@/lib/convex-site";
  */
 export type SurvivalSite = { slug: string; seerLabel: string; shared?: string };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   SURVIVAL_SITES: Record<string, SurvivalSite>;
   INTERNATIONAL_SOURCES: { label: string; url: string; note: string; }[];
-}>("matrix/survival-map");
+};
 
 export const SURVIVAL_SITES: Record<string, SurvivalSite> = _data.SURVIVAL_SITES;
 /** International sources the page points to. No numbers are copied from them; they are cited for readers who need non-US figures. */

@@ -1,4 +1,4 @@
-import { siteContentData } from "@/lib/convex-site";
+import _raw from "../../.convex-edition/client/content/globocan-map.json";
 
 /**
  * Maps OnCo cancer ids to GLOBOCAN cancer codes (see public/globocan/countries.json → cancers). The codes are the
@@ -14,10 +14,10 @@ import { siteContentData } from "@/lib/convex-site";
  */
 export type GlobocanMapping = { codes: number[]; label: string; note?: string; shared?: boolean };
 
-const _data = siteContentData<{
+const _data = _raw as unknown as {
   GLOBOCAN_MAP: Record<string, GlobocanMapping>;
   ALL_CANCERS_CODE: number;
-}>("matrix/globocan-map");
+};
 
 export const GLOBOCAN_MAP: Record<string, GlobocanMapping> = _data.GLOBOCAN_MAP;
 /** GLOBOCAN's "all cancers" code, C00-97, which includes non-melanoma skin cancer (code 40 excludes it). */

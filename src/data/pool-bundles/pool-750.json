@@ -1,0 +1,316 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "750",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-mei-pcsk9-breast-metastasis-2025",
+      "kind": "paper",
+      "name": "A commonly inherited human PCSK9 germline variant drives breast cancer metastasis via LRP1 receptor",
+      "aka": [],
+      "tldr": "In the Swedish BC-Blood early-stage breast cancer cohort, germline PCSK9 rs562556 (V474I) A/A homozygosity was associated with higher distant metastatic relapse risk (HR 7.66; 15-year relapse ~22% vs ~2%), supported by mechanistic mouse models linking host PCSK9 to tumoral LRP1.",
+      "summary": "Mei and colleagues identified a common germline missense variant in PCSK9 (rs562556, V474I) associated with breast cancer prognosis across multiple patient cohorts and investigated its mechanism in murine models. In a blinded genotyping analysis of early-stage breast cancer patients in the Swedish BC-Blood cohort, rs562556 A/A homozygotes had higher distant metastasis risk than G/A or G/G carriers, confirmed in Fine-Gray competing risk regression accounting for cardiovascular death. Preclinical experiments showed that host PCSK9 promotes lung metastatic initiation by targeting tumoral LRP1 and inducing pro-metastatic genes including XAF1 and USP18, and that antibody inhibition of PCSK9 with evolocumab suppresses metastasis in mouse models.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39657676/"
+        },
+        {
+          "label": "Cell 2025",
+          "url": "https://doi.org/10.1016/j.cell.2024.11.009"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cell",
+      "year": 2025,
+      "doi": "10.1016/j.cell.2024.11.009",
+      "pmid": "39657676",
+      "authors": "Mei W, Faraj Tabrizi S, Godina C, Lovisa AF, Isaksson K, Jernström H, Tavazoie SF",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11770377",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Germline PCSK9 rs562556 (V474I) genotype",
+          "method": "SNP genotyping on Illumina Infinium OncoArray-500K BeadChip with manual genotype intensity cluster plot verification; recessive model comparing A/A homozygotes versus G/A or G/G carriers",
+          "specimen": "EDTA plasma (germline DNA)"
+        }
+      ],
+      "findings": [
+        "In the Swedish BC-Blood early-stage breast cancer cohort (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis), PCSK9 rs562556 A/A homozygotes had higher distant metastatic relapse risk than G/A or G/G carriers (HR 7.66, 95% CI 1.78 to 32.90, p = 0.0029), with ~22% versus ~2% developing distant metastatic relapse at 15 years post diagnosis.",
+        "Fine-Gray competing risk regression accounting for death from cardiovascular mortality confirmed higher distant metastasis risk for rs562556 A/A homozygotes (SHR 2.32, 95% CI 1.15 to 4.68, p = 0.01).",
+        "The association between PCSK9 rs562556 A/A genotype and reduced metastasis-free survival was observed in ER+ patients (p = 0.024) and borderline in ER- patients (p = 0.051)."
+      ],
+      "whatItMeans": "Germline PCSK9 rs562556 homozygosity is a candidate inherited prognostic biomarker for distant metastatic relapse in early-stage breast cancer, though prospective clinical validation is needed and the variant is nearly fixed in Asian and South American populations.",
+      "caveats": [
+        "Most of the article reports preclinical mouse and cell-line mechanistic experiments; human clinical outcome analyses are retrospective observational cohorts.",
+        "Survival hazard ratios, confidence intervals, and p-values for the TCGA-BRCA, Bertucci, Hartwig Medical Foundation, Nik-Zainal, KMplot, and SCAN-B cohorts, as well as the BC-Blood multivariable Cox models, are shown only in figure plots or supplementary figures and are not printed in the main text, so they are not extracted as structured results.",
+        "For the BC-Blood early-stage subset, exact subgroup sample sizes, event counts, and median follow-up duration are not printed in the main text (last follow-up cutoff was June 30, 2019), and the wide HR confidence interval (1.78 to 32.90) indicates limited event counts.",
+        "The rs562556 A allele is nearly fixed in Asian and South American populations, limiting its prognostic utility in those populations."
+      ]
+    }
+  ],
+  "paperResults": {
+    "39657676": [
+      {
+        "id": "39657676-bcblood-dmfi-hr",
+        "cohort": "p750-mei-bcblood-early-stage",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Distant metastasis-free interval (DMFI)",
+        "endpointDefinition": "DMFI was defined as time from enrollment until distant metastasis.",
+        "endpointType": "surrogate",
+        "timeOrigin": "registration",
+        "population": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort",
+        "groupBasis": "measured-characteristic",
+        "group": "PCSK9 rs562556 A/A homozygote",
+        "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
+        "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 7.66,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.78,
+          "upper": 32.9
+        },
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure 7J)",
+          "text": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J)."
+        },
+        "context": {
+          "location": "STAR Methods, Analysis of the BC-Blood cohort",
+          "text": "DMFI was defined as time from enrollment until distant metastasis.… Cox proportional hazards regression was used to estimate crude and adjusted Hazard ratios (HRs) with 95% CI."
+        }
+      },
+      {
+        "id": "39657676-bcblood-dmfi-15y-relapse",
+        "cohort": "p750-mei-bcblood-early-stage",
+        "kind": "landmark-rate",
+        "estimand": "cumulative-incidence",
+        "landmark": {
+          "value": 15,
+          "unit": "years"
+        },
+        "endpoint": "Distant metastatic relapse",
+        "endpointDefinition": "Proportion of patients developing distant metastatic relapse at 15 years post diagnosis",
+        "endpointType": "surrogate",
+        "timeOrigin": "diagnosis",
+        "population": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "groups": [
+          {
+            "group": "PCSK9 rs562556 A/A homozygote",
+            "percent": 22
+          },
+          {
+            "group": "PCSK9 rs562556 G/A or G/G carrier",
+            "percent": 2
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure 7J)",
+          "text": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J)."
+        }
+      },
+      {
+        "id": "39657676-bcblood-dmfi-competing-risk-shr",
+        "cohort": "p750-mei-bcblood-early-stage",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Distant metastasis-free interval (DMFI)",
+        "endpointDefinition": "Cumulative incidence of DMFI accounting for death from cardiovascular mortality or other causes as a competing risk (Fine-Gray subdistribution hazard ratio)",
+        "endpointType": "surrogate",
+        "timeOrigin": "registration",
+        "population": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort",
+        "groupBasis": "measured-characteristic",
+        "group": "PCSK9 rs562556 A/A homozygote",
+        "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
+        "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "model": {
+          "type": "fine-gray",
+          "name": "Fine-Gray competing risk regression"
+        },
+        "estimate": 2.32,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.15,
+          "upper": 4.68
+        },
+        "hypothesisTest": {
+          "pValue": 0.01,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer",
+          "text": "We performed an analysis that controlled for the competing risk of death from cardiovascular mortality. A competing risk regression analysis confirmed the results of the Cox regression models (p=0.01, SHR=2.32, 95% CI 1.15–4.68)."
+        },
+        "context": {
+          "location": "STAR Methods, Analysis of the BC-Blood cohort",
+          "text": "To account for death from other causes as a competing risk, competing risk regression (Fine-Gray) model was used to assess the cumulative incidence of the DMFI. Subdistribution hazard ratios (SHRs) with 95% CI were calculated."
+        }
+      },
+      {
+        "id": "39657676-bcblood-dmfs-er-pos",
+        "cohort": "p750-mei-bcblood-early-stage",
+        "kind": "comparison-test",
+        "endpoint": "Distant metastasis-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "registration",
+        "population": "Early-stage ER-positive breast cancer patients from the Swedish BC-Blood cohort",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "ER+ breast cancer",
+          "basis": "measured-characteristic",
+          "containedIn": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort"
+        },
+        "groups": [
+          "PCSK9 rs562556 A/A homozygote",
+          "PCSK9 rs562556 G/A or G/G carrier"
+        ],
+        "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
+        "direction": "Reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes",
+        "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "hypothesisTest": {
+          "pValue": 0.024,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure S7L)",
+          "text": "The association between the PCSK9 rs562556 allele and reduced metastasis-free survival held for both in ER+ patients (p=0.024) and ER− patients (p=0.051) and trended in TNBC and HER2 groups, which had lower patient numbers (Figure S7L and S7M)."
+        }
+      },
+      {
+        "id": "39657676-bcblood-dmfs-er-neg",
+        "cohort": "p750-mei-bcblood-early-stage",
+        "kind": "comparison-test",
+        "endpoint": "Distant metastasis-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "registration",
+        "population": "Early-stage ER-negative breast cancer patients from the Swedish BC-Blood cohort",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "ER- breast cancer",
+          "basis": "measured-characteristic",
+          "containedIn": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort"
+        },
+        "groups": [
+          "PCSK9 rs562556 A/A homozygote",
+          "PCSK9 rs562556 G/A or G/G carrier"
+        ],
+        "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
+        "direction": "Reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes",
+        "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "hypothesisTest": {
+          "pValue": 0.051,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure S7M)",
+          "text": "The association between the PCSK9 rs562556 allele and reduced metastasis-free survival held for both in ER+ patients (p=0.024) and ER− patients (p=0.051) and trended in TNBC and HER2 groups, which had lower patient numbers (Figure S7L and S7M)."
+        }
+      }
+    ]
+  },
+  "graphSlices": {},
+  "paperResultReviews": {
+    "39657676": {
+      "pmid": "39657676",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "PCSK9 rs562556 A/A homozygote": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+          "evidence": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J)."
+        },
+        "PCSK9 rs562556 G/A or G/G carrier": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
+          "evidence": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J)."
+        }
+      },
+      "endpoints": {
+        "Distant metastasis-free interval (DMFI)": {
+          "decision": "none",
+          "evidence": "DMFI was defined as time from enrollment until distant metastasis.",
+          "note": "Distant metastasis-free interval counts distant metastasis only and censors death without distant metastasis, distinct from distant metastasis-free survival."
+        },
+        "Distant metastatic relapse": {
+          "decision": "none",
+          "evidence": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J).",
+          "note": "15-year cumulative incidence of distant metastatic relapse, distinct from survival endpoints."
+        }
+      }
+    }
+  }
+}

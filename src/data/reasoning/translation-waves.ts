@@ -14,6 +14,7 @@ import { translationWave6cEnvelope } from "./translation-wave-6c-envelope-2026-1
 import { translationWave6dEnvelope } from "./translation-wave-6d-envelope-2026-12";
 import { translationWave6eEnvelope } from "./translation-wave-6e-envelope-2026-12";
 import { translationWave6fEnvelope } from "./translation-wave-6f-envelope-2026-12";
+import { translationWave6gEnvelope } from "./translation-wave-6g-envelope-2026-12";
 
 /**
  * Append-only registry of typed translation waves overlaid onto materialized Convex slices
@@ -35,4 +36,5 @@ export const TRANSLATION_WAVES: readonly TranslationWave[] = [
   translationWave6dEnvelope,
   translationWave6eEnvelope,
   translationWave6fEnvelope,
+  translationWave6gEnvelope,
 ];

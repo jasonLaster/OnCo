@@ -1,56 +1,48 @@
+import { siteContentData } from "@/lib/convex-site";
 import { EVIDENCE_GRADES } from "@/lib/complementary";
 import type { LimitKind, PrecisionDomain, PrecisionRow, Source } from "./types";
 import { DOMAIN_LABEL } from "./types";
-import { rows as molecular } from "./molecular";
-import { rows as radiation } from "./radiation";
-import { rows as surgery } from "./surgery";
-import { rows as dosing } from "./dosing";
 
 export * from "./types";
-export const PRECISION_ROWS: PrecisionRow[] = [...molecular, ...radiation, ...surgery, ...dosing];
-
-/** The order the page and the roadmap walk the domains in: from the test that finds the cancer to the dose that treats it. */
-export const DOMAIN_ORDER: PrecisionDomain[] = ["molecular", "surgery-imaging-pathology", "radiation", "dosing"];
-
-/** One line under each domain heading, saying what precision is measured in there. Plain words, no figures. */
-export const DOMAIN_BLURB: Record<PrecisionDomain, string> = {
-  molecular: "How little tumour a test can find in blood or tissue, how often it finds something a drug can act on, and how often acting on it helps.",
-  "surgery-imaging-pathology": "How small a deposit a scan can see, how close to the tumour a surgeon can cut and know it is clear, and how reliably a slide is read.",
-  radiation: "How many millimetres of healthy tissue are added around the target because the tumour moves or the set-up varies, and how much dose the organs nearby receive.",
-  dosing: "How far a dose chosen by body size or by the highest tolerated amount sits from the dose a particular person needs.",
-};
-
-export const LIMIT_LABEL: Record<LimitKind, string> = {
-  physics: "Physics",
-  biology: "Biology",
-  sampling: "Sampling",
-  workflow: "Workflow",
-  "cost-access": "Cost and access",
-};
 
 type StepStatus = NonNullable<PrecisionRow["nextStep"]>["status"];
+
 type Outcome = NonNullable<PrecisionRow["buys"]>["outcome"];
 
-export const STEP_STATUS_META: Record<StepStatus, { label: string; chip: string }> = {
-  "available-not-routine": { label: "Available, not routine", chip: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30" },
-  "in-trials": { label: "In trials", chip: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30" },
-  research: { label: "Research", chip: "bg-foreground/10 text-muted border border-border" },
-};
+const _data = siteContentData<{
+  PRECISION_ROWS: PrecisionRow[];
+  DOMAIN_ORDER: PrecisionDomain[];
+  DOMAIN_BLURB: Record<PrecisionDomain, string>;
+  LIMIT_LABEL: Record<LimitKind, string>;
+  STEP_STATUS_META: Record<StepStatus, { label: string; chip: string }>;
+  OUTCOME_META: Record<Outcome, { label: string; blurb: string; chip: string }>;
+}>("matrix/precision-matrix");
 
-export const OUTCOME_META: Record<Outcome, { label: string; blurb: string; chip: string }> = {
-  established: { label: "Shown to help", blurb: "A trial or guideline shows the extra precision changes an outcome a patient feels: survival, side effects, a second operation avoided.", chip: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30" },
-  plausible: { label: "Plausible, not shown", blurb: "The reasoning is sound and the precision is real, and no trial has yet shown it changes an outcome a patient feels.", chip: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30" },
-  "not-established": { label: "Not established", blurb: "No source shows that more precision here helps a patient. Named rather than left blank, because readers are told it does.", chip: "bg-foreground/10 text-muted border border-border" },
-};
+export const PRECISION_ROWS: PrecisionRow[] = _data.PRECISION_ROWS;
+/** The order the page and the roadmap walk the domains in: from the test that finds the cancer to the dose that treats it. */
+export const DOMAIN_ORDER: PrecisionDomain[] = _data.DOMAIN_ORDER;
+/** One line under each domain heading, saying what precision is measured in there. Plain words, no figures. */
+export const DOMAIN_BLURB: Record<PrecisionDomain, string> = _data.DOMAIN_BLURB;
+export const LIMIT_LABEL: Record<LimitKind, string> = _data.LIMIT_LABEL;
+export const STEP_STATUS_META: Record<StepStatus, { label: string; chip: string }> = _data.STEP_STATUS_META;
+export const OUTCOME_META: Record<Outcome, { label: string; blurb: string; chip: string }> = _data.OUTCOME_META;
 
 const LIMIT_KINDS = new Set<string>(Object.keys(LIMIT_LABEL));
+
 const STEP_STATUSES = new Set<string>(Object.keys(STEP_STATUS_META));
+
 const OUTCOMES = new Set<string>(Object.keys(OUTCOME_META));
+
 const DOMAINS = new Set<string>(Object.keys(DOMAIN_LABEL));
+
 const GRADES = new Set<string>(EVIDENCE_GRADES);
+
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 const DASH = /[–—]/;
+
 const AS_OF = /\bas of\b/i;
+
 /** Words that tell a reader how to feel about their own cancer (docs/HOUSE-STYLE.md); the same list as the recovery matrix. */
 const VERDICT = /\b(devastating|dismal|grim|hopeless|tragic|battle|doomed|miracle|relentless|bleak)\b/i;
 

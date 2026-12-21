@@ -1,66 +1,15 @@
+import { siteContentData } from "@/lib/convex-site";
+
 /**
  * Conference digests: what changed at each congress, with every item tied to a source and to
  * the objects it affects. Only findings we could source are included.
  */
 export type DigestItem = { title: string; finding: string; refs: string[]; source: string };
+
 export type Digest = { id: string; congress: string; dates: string; location: string; tldr: string; items: DigestItem[]; sources: Array<{ label: string; url: string }> };
 
-export const digests: Digest[] = [
-  {
-    id: "asco-2026", congress: "ASCO Annual Meeting 2026", dates: "29 May to 2 June 2026", location: "Chicago",
-    tldr: "Triple-negative breast cancer moved to an ADC-first world, the largest cancer screening trial ever run reported mixed results, and immunotherapy kept extending its reach in the curative setting.",
-    items: [
-      { title: "KEYNOTE-522 seven-year follow-up", finding: "Pembrolizumab plus chemotherapy before and after surgery in stage II to III TNBC: 7-year event-free survival 78.3% vs 69.8% and overall survival 85.1% vs 77.2%. Confirms a durable survival benefit for chemo-immunotherapy in early TNBC.", refs: ["keynote-522", "pembrolizumab", "tnbc"], source: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
-      { title: "ASCENT-04: sacituzumab govitecan + pembrolizumab improves PFS2", finding: "In first-line PD-L1-positive metastatic TNBC, the ADC-plus-immunotherapy arm improved progression-free survival on the next line of therapy (PFS2) versus chemotherapy plus pembrolizumab, supporting the first-line approval granted in June 2026.", refs: ["ascent-04", "sacituzumab-govitecan", "pembrolizumab", "tnbc", "adc-plus-io"], source: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
-      { title: "ASCENT-03 and TROPION-Breast02: first-line ADCs for PD-1-ineligible TNBC", finding: "Sacituzumab govitecan (ASCENT-03) and datopotamab deruxtecan (TROPION-Breast02) each beat chemotherapy on progression-free survival in first-line metastatic TNBC not eligible for immunotherapy; TROPION-Breast02 also reported an overall survival benefit (BCRF summarises a 21% reduction in risk of death).", refs: ["ascent-03", "tropion-breast02", "sacituzumab-govitecan", "datopotamab-deruxtecan", "tnbc"], source: "https://www.bcrf.org/blog/asco-2026-key-takeaways/" },
-      { title: "Iza-bren (BL-B01D1-307) phase 3 interim analysis in pretreated TNBC", finding: "The EGFR×HER3 bispecific ADC improved progression-free survival (median 8.5 vs 3.1 months, HR 0.29) and overall survival (15.9 vs 12.5 months, HR 0.60) versus chemotherapy in previously treated advanced TNBC at a pre-planned interim analysis of 418 patients in China; haematologic toxicity was the main safety signal.", refs: ["bl-b01d1-307", "izalontamab-brengitecan", "bispecific-adc", "tnbc"], source: "https://doi.org/10.1200/JCO.2026.44.17_suppl.LBA1003" },
-      { title: "NHS-Galleri full results: primary endpoint missed, stage IV reduced", finding: "In 142,250 participants, annual Galleri screening did not significantly reduce combined stage III to IV cancers (the primary endpoint) within one year of follow-up. Stage IV diagnoses fell 14% overall (22% in year 2, 26% in year 3), stage I to II diagnoses of the 12 target cancers rose 16%, positive predictive value was 52%, and specificity 99.55%. The result feeds the FDA advisory committee on 23 September 2026 and NHS England's rollout decision.", refs: ["nhs-galleri", "galleri", "mced", "grail", "stage-shift", "ppv"], source: "https://grail.com/press-releases/grail-reports-full-results-from-nhs-galleri-trial-demonstrating-substantial-reduction-in-stage-iv-cancer-diagnoses-at-2026-asco-annual-meeting/" },
-      { title: "SERENA-6: ctDNA-guided switch to camizestrant", finding: "Switching to the oral SERD camizestrant when an ESR1 mutation appears in blood, before radiographic progression, extended progression-free survival by a median 7.6 months in HR+/HER2- breast cancer on CDK4/6 inhibitor therapy, validating ctDNA-triggered treatment change.", refs: ["estrogen-receptor", "liquid-biopsy", "ctdna", "breast-hr-positive", "endocrine-therapy"], source: "https://www.bcrf.org/blog/asco-2026-key-takeaways/" },
-      { title: "lidERA: adjuvant giredestrant reduces recurrence", finding: "The oral SERD giredestrant reduced the risk of invasive recurrence or death by about 30% versus standard endocrine therapy in ER+/HER2- early breast cancer, the first oral SERD success in the adjuvant setting.", refs: ["estrogen-receptor", "endocrine-therapy", "breast-hr-positive", "roche-genentech"], source: "https://www.bcrf.org/blog/asco-2026-key-takeaways/" },
-      { title: "OPTIMA: genomic testing spares chemotherapy in high-risk ER+ disease", finding: "Using the Prosigna 50-gene assay, 68% of clinically high-risk ER+/HER2- patients were reclassified as low genomic risk and safely avoided chemotherapy, with comparable outcomes.", refs: ["pam50", "rna-seq", "breast-hr-positive"], source: "https://www.bcrf.org/blog/asco-2026-key-takeaways/" },
-      { title: "TIL-based de-escalation in stage I TNBC", finding: "Cohorts (OPTimal, ETNA, TIL-CHOICE) showed stage I TNBC with stromal TILs above 50% has more than 90% five-year recurrence-free survival without chemotherapy; SCARLET (S2212) tests an anthracycline-free regimen.", refs: ["tils", "idea-til-guided-deescalation", "scarlet-s2212", "tnbc"], source: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
-    ],
-    sources: [
-      { label: "LBBC: ASCO 2026 TNBC progress", url: "https://www.lbbc.org/news/pivotal-progress-in-tnbc-asco-2026" },
-      { label: "BCRF: ASCO 2026 key takeaways", url: "https://www.bcrf.org/blog/asco-2026-key-takeaways/" },
-      { label: "GRAIL: NHS-Galleri full results", url: "https://grail.com/press-releases/grail-reports-full-results-from-nhs-galleri-trial-demonstrating-substantial-reduction-in-stage-iv-cancer-diagnoses-at-2026-asco-annual-meeting/" },
-    ],
-  },
-  {
-    id: "esmo-breast-2026", congress: "ESMO Breast Cancer 2026", dates: "May 2026", location: "Munich",
-    tldr: "Oral SERDs and PROTACs consolidated their place in ESR1-mutant disease, T-DXd de-escalation strategies matured in HER2+ early breast cancer, and the limits of giving one ADC straight after another became clearer.",
-    items: [
-      { title: "VERITAC-2 and the first PROTAC approval", finding: "Vepdegestrant improved progression-free survival versus fulvestrant in ESR1-mutant ER+/HER2- advanced breast cancer, with no benefit in ESR1-wild-type disease; the FDA approved it in Q2 2026, the first PROTAC degrader to reach market.", refs: ["veritac-2", "vepdegestrant", "protac-degrader", "estrogen-receptor"], source: "https://oncbrothers.com/esmobreast26" },
-      { title: "PHERGain and neoCARHP: response-guided de-escalation in HER2+ disease", finding: "Imaging- and pCR-guided strategies allow selected HER2+ patients to receive less chemotherapy; T-DXd-based de-escalation was a central discussion.", refs: ["trastuzumab-deruxtecan", "breast-her2-positive", "pcr", "destiny-breast11"], source: "https://oncbrothers.com/esmobreast26" },
-      { title: "SATEEN / BRE-354: a second TOP1-payload ADC after the first is less effective", finding: "Retrospective series showed limited efficacy when a second ADC was given immediately after progression on a prior ADC, prompting discussion of interposing chemotherapy between ADC courses.", refs: ["adc-sequencing", "adc-after-adc-caution", "idea-payload-switching", "trastuzumab-deruxtecan", "sacituzumab-govitecan"], source: "https://oncbrothers.com/esmobreast26" },
-      { title: "TROPION-Breast02 in frontline PD-L1-negative TNBC", finding: "Datopotamab deruxtecan showed efficacy versus chemotherapy in first-line PD-L1-negative TNBC; the choice between Dato-DXd and sacituzumab govitecan was framed as patient-dependent (stomatitis and ocular events versus neutropenia and diarrhoea).", refs: ["tropion-breast02", "datopotamab-deruxtecan", "sacituzumab-govitecan", "tnbc"], source: "https://oncbrothers.com/esmobreast26" },
-      { title: "HERTHENA-BC: HER3-DXd active across breast cancer subtypes", finding: "Dose-expansion data for patritumab deruxtecan showed activity in HR+/HER2-, HER2+, and triple-negative breast cancer.", refs: ["patritumab-deruxtecan", "her3", "tnbc", "breast-hr-positive"], source: "https://oncbrothers.com/esmobreast26" },
-      { title: "PREcoopERA: ovarian suppression still needed with oral SERDs", finding: "In premenopausal HR+ early breast cancer, ovarian function suppression remained essential even as oral endocrine agents advance.", refs: ["endocrine-therapy", "breast-hr-positive"], source: "https://oncbrothers.com/esmobreast26" },
-    ],
-    sources: [{ label: "Onc Brothers: ESMO Breast 2026 recap", url: "https://oncbrothers.com/esmobreast26" }, { label: "OncoDaily: ESMO Breast 2026", url: "https://oncodaily.com/oncolibrary/breast-oncology/esmo-breast-cancer-2026" }],
-  },
-  {
-    id: "aacr-2026", congress: "AACR Annual Meeting 2026", dates: "April 2026", location: "Chicago",
-    tldr: "The next ADC generation showed its shape: bispecific and dual-payload constructs, new targets (MERTK, CDCP1, LRRC15, STn, integrin αvβ6, ALPP), and AI-nominated antigens, almost all carrying topoisomerase-I payloads.",
-    items: [
-      { title: "Bispecific ADCs multiply", finding: "JS212 (EGFR/HER3, exatecan; ORR up to 45.5% in oesophageal cancer, first-in-human), ACR335 (cMET/EGFR with dual TOP1 + non-TOP1 payloads, DAR 4+4, phase 1 planned Q2 2026), and BH4601 (PD-L1/B7-H3 tetravalent, preclinical) were presented.", refs: ["bispecific-adc", "dual-payload-adc", "egfr", "her3", "met", "b7h3", "pdl1"], source: "https://www.adcreview.com/conference-coverage/aacr/aacr-2026-emerging-antibody-drug-conjugates-for-the-treatment-of-solid-tumors-part-1/" },
-      { title: "ZW191 (FRα, TOP1 payload) response in heavily pretreated ovarian and endometrial cancer", finding: "Zymeworks reported a 52% objective response rate in dose optimisation in heavily pretreated ovarian/endometrial patients with its hydrophilic-linker TOP1 ADC.", refs: ["zymeworks", "folr1", "ovarian", "endometrial", "site-specific-conjugation"], source: "https://www.adcreview.com/conference-coverage/aacr/aacr-2026-emerging-antibody-drug-conjugates-for-the-treatment-of-solid-tumors-part-1/" },
-      { title: "New ADC targets enter the clinic", finding: "5T4 (ACR246, 35% ORR, >90% disease control), Tissue Factor with TOP1 payload (XNW28012, phase 1/2 and 3), CLDN18.2 (XNW27011, phase 3 in gastric and pancreatic), LRRC15 (ZL-6201, TMALIN platform, tumour and CAF targeting), FGFR2b (3H-10000), Nectin-4 with belotecan-derived payload (MK-3120, distinct responder profile from enfortumab).", refs: ["tissue-factor", "cldn18-2", "nectin4", "fgfr2", "medilink", "kelun-biotech", "adc"], source: "https://www.adcreview.com/conference-coverage/aacr/aacr-2026-emerging-antibody-drug-conjugates-for-the-treatment-of-solid-tumors-part-1/" },
-      { title: "AI-nominated and microenvironment-directed ADC targets", finding: "DualityBio's DB-1329 (CDCP1) came from AI-driven multi-omics target identification; Inspirna's RGX-019-MMAE targets MERTK to deplete M2 macrophages without retinal toxicity; LaNova's LM-338 targets the STn glycan.", refs: ["dualitybio", "ai-drug-design", "adc"], source: "https://www.adcreview.com/conference-coverage/aacr/aacr-2026-emerging-antibody-drug-conjugates-for-the-treatment-of-solid-tumors-part-1/" },
-    ],
-    sources: [{ label: "ADC Review: AACR 2026 emerging ADCs (part 1)", url: "https://www.adcreview.com/conference-coverage/aacr/aacr-2026-emerging-antibody-drug-conjugates-for-the-treatment-of-solid-tumors-part-1/" }, { label: "PatSnap: ADC competitive landscape 2026", url: "https://eureka.patsnap.com/blog/life-science/asco-2026-antibody-drug-conjugate-adc-competitive-landscape-analysis/" }],
-  },
-  {
-    id: "asco-gu-2026", congress: "ASCO Genitourinary Cancers Symposium 2026", dates: "February 2026", location: "San Francisco",
-    tldr: "Alpha-emitting PSMA therapy produced its cleanest first-in-human data yet, and PSMA PET continued to reshape staging and treatment selection.",
-    items: [
-      { title: "PAnTHA: first-in-human 225Ac-PSMA-Trillium (BAY 3563254)", finding: "In 50 patients with PSMA-PET-positive mCRPC after an AR pathway inhibitor, dose escalation of Bayer's albumin-binding actinium-225 PSMA agent produced no dose-limiting toxicities or treatment-related deaths. At the 125 kBq/kg level, 83% of patients had a PSA decline of at least 50% and 67% at least 90%, with a 71% measurable soft-tissue response rate.", refs: ["ac225-psma", "targeted-alpha-therapy", "psma", "bayer", "prostate"], source: "https://ascopubs.org/doi/10.1200/JCO.2026.44.7_suppl.19" },
-      { title: "PSMA PET as gatekeeper for radioligand therapy", finding: "Presentations reinforced PSMA PET positivity as the selection tool for lutetium and actinium PSMA therapies, and its role in detecting recurrence at low PSA.", refs: ["psma-pet", "psma-pet-to-rlt", "pluvicto", "theranostics"], source: "https://www.urotoday.com/video-lectures/advanced-prostate-cancer/video/5658-radioligand-therapy-in-2026-and-the-role-of-psma-pet-imaging-steven-finkelstein.html" },
-    ],
-    sources: [
-      { label: "JCO abstract: PAnTHA phase 1", url: "https://ascopubs.org/doi/10.1200/JCO.2026.44.7_suppl.19" },
-      { label: "UroToday: PAnTHA at ASCO GU 2026", url: "https://www.urotoday.com/conference-highlights/asco-gu-2026/asco-gu-2026-prostate-cancer/166918-asco-gu-2026-first-in-human-assessment-of-225ac-psma-trillium-bay-3563254-in-mcrpc-dose-escalation-results-of-the-phase-1-pantha-study.html" },
-      { label: "Urology Times: PAnTHA PSA responses", url: "https://www.urologytimes.com/view/225ac-psma-trillium-achieves-high-psa-responses-in-phase-1-pantha-trial" },
-    ],
-  },
-];
+const _data = siteContentData<{
+  digests: Digest[];
+}>("catalog/digests");
+
+export const digests: Digest[] = _data.digests;

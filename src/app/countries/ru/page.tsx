@@ -8,10 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  RU_ASOF, RU_COMPANIES, RU_DRUGS, RU_GAPS, RU_INSTITUTIONS, RU_INSTITUTIONS_CARDS, RU_MAKING, RU_PAPERS, RU_PAYING,
-  RU_PEOPLE, RU_PROFILE, RU_REGISTRY, RU_REGULATOR, RU_TRIALS, RU_TRIAL_SPONSORS, RU_TRIAL_STARTS, type CountryCard,
-} from "@/data/country-ru";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { RU_ASOF, RU_COMPANIES, RU_DRUGS, RU_GAPS, RU_INSTITUTIONS, RU_INSTITUTIONS_CARDS, RU_MAKING, RU_PAPERS, RU_PAYING, RU_PEOPLE, RU_PROFILE, RU_REGISTRY, RU_REGULATOR, RU_TRIALS, RU_TRIAL_SPONSORS, RU_TRIAL_STARTS } = getCountryWave1Data("ru");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in Russia",

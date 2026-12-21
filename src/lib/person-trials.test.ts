@@ -5,7 +5,7 @@ import { graph } from "./graph";
 import { REL_FIELDS } from "./kinds";
 import { peopleWithAuthoredTrials, trialsAuthoredBy, unconfirmedTrialCount } from "./person-trials";
 import { withAuthoredTrials } from "@/data/cross-links-derived";
-import generated from "@/data/person-trial-links.generated.json";
+import generated from "@/data/person-trial-links";
 import type { EntityInput } from "./schema";
 import { PersonTrialReports } from "@/components/PersonTrialReports";
 

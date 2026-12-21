@@ -10,10 +10,8 @@ import { countryExtras } from "@/data/country-extras";
 import { regionalApprovals } from "@/data/regional-approvals";
 import { readPublicJson } from "@/lib/feed-meta";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  DE_ASOF, DE_ASSESSMENT, DE_CERTIFICATION, DE_COMPANIES, DE_DOING, DE_DRUGS, DE_GAPS, DE_INSTITUTIONS, DE_PAPERS,
-  DE_PAYING, DE_PEOPLE, DE_PRECISION, DE_PROFILE, DE_REGISTRIES, DE_REGULATOR, DE_TRIALS, type CountryCard,
-} from "@/data/country-de";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { DE_ASOF, DE_ASSESSMENT, DE_CERTIFICATION, DE_COMPANIES, DE_DOING, DE_DRUGS, DE_GAPS, DE_INSTITUTIONS, DE_PAPERS, DE_PAYING, DE_PEOPLE, DE_PRECISION, DE_PROFILE, DE_REGISTRIES, DE_REGULATOR, DE_TRIALS } = getCountryWave1Data("de");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in Germany",

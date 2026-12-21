@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import type { Entity } from "@/lib/schema";
-import generated from "./person-trial-links.generated.json";
+import generated from "./person-trial-links";
 import {
   affiliationNames, fold, givenCompatible, hasTokenRun, institutionKeys, nameMatches, orcidOf, personNameTokens, personOrcid, personTrialAuthorship, trialReports,
   type AuthorshipInput, type CachedAuthor, type PersonTrialAuthorship, type TrialPaperAuthorCache,

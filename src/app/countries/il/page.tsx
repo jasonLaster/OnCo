@@ -8,7 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import { IL_ASOF, IL_BASKET, IL_COMPANIES, IL_DOING, IL_DRUGS, IL_GAPS, IL_GENETICS, IL_INSTITUTIONS, IL_PAPERS, IL_PAYING, IL_PEOPLE, IL_PROFILE, IL_REGULATOR, IL_TRIALS, type CountryCard } from "@/data/country-il";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { IL_ASOF, IL_BASKET, IL_COMPANIES, IL_DOING, IL_DRUGS, IL_GAPS, IL_GENETICS, IL_INSTITUTIONS, IL_PAPERS, IL_PAYING, IL_PEOPLE, IL_PROFILE, IL_REGULATOR, IL_TRIALS } = getCountryWave1Data("il");
 import openalex from "../../../../public/openalex/countries.json";
 
 export const metadata: Metadata = pageMeta({

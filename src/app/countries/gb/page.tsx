@@ -10,10 +10,8 @@ import { countryExtras } from "@/data/country-extras";
 import { regionalApprovals, REGION_META } from "@/data/regional-approvals";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
 import { UK_PATHWAYS, ukPathwayRoute } from "@/lib/uk-pathway";
-import {
-  GB_ASOF, GB_COMPANIES, GB_DOING, GB_FAILING, GB_GAPS, GB_INSTITUTIONS, GB_MEDICINES, GB_NATIONS,
-  GB_PAPERS, GB_PAYING, GB_PEOPLE, GB_PROFILE, GB_REFUSALS, GB_SURVMARK, GB_TRIALS, type CountryCard,
-} from "@/data/country-gb";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { GB_ASOF, GB_COMPANIES, GB_DOING, GB_FAILING, GB_GAPS, GB_INSTITUTIONS, GB_MEDICINES, GB_NATIONS, GB_PAPERS, GB_PAYING, GB_PEOPLE, GB_PROFILE, GB_REFUSALS, GB_SURVMARK, GB_TRIALS } = getCountryWave1Data("gb");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in the United Kingdom",

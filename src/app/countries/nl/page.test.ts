@@ -5,7 +5,8 @@ import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/a
 import RootLayout from "../../layout";
 import NetherlandsPage from "./page";
 import { graph } from "@/lib/graph";
-import { NL_COMPANIES, NL_DRUGS, NL_INSTITUTIONS, NL_PAPERS, NL_PEOPLE, NL_REFERENCE_VALUES, NL_SCREENING, NL_STAGE_SURVIVAL, NL_TRIALS } from "@/data/country-nl";
+import { getCountryWave1Data } from "@/data/country-dives";
+const { NL_COMPANIES, NL_DRUGS, NL_INSTITUTIONS, NL_PAPERS, NL_PEOPLE, NL_REFERENCE_VALUES, NL_SCREENING, NL_STAGE_SURVIVAL, NL_TRIALS } = getCountryWave1Data("nl");
 
 // next/font needs the Next compiler; the layout only reads the class-name variables.
 vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font-geist-sans" }), Geist_Mono: () => ({ variable: "font-geist-mono" }) }));

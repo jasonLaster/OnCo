@@ -9,10 +9,8 @@ import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
 import { CountryParts } from "@/components/CountryParts";
-import {
-  FR_ASOF, FR_ASSESSMENT, FR_COMPANIES, FR_DOING, FR_DRUGS, FR_GAPS, FR_INSTITUTIONS, FR_PAPERS, FR_PAYING, FR_PEOPLE, FR_PROFILE,
-  FR_REGISTRY, FR_REGULATOR, FR_RESEARCH, FR_SCREENING, FR_SCREENING_PROGRAMMES, FR_TRIALS, type CountryCard,
-} from "@/data/country-fr";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { FR_ASOF, FR_ASSESSMENT, FR_COMPANIES, FR_DOING, FR_DRUGS, FR_GAPS, FR_INSTITUTIONS, FR_PAPERS, FR_PAYING, FR_PEOPLE, FR_PROFILE, FR_REGISTRY, FR_REGULATOR, FR_RESEARCH, FR_SCREENING, FR_SCREENING_PROGRAMMES, FR_TRIALS } = getCountryWave1Data("fr");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in France",

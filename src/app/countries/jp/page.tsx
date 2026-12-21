@@ -10,10 +10,8 @@ import { countryExtras } from "@/data/country-extras";
 import { regionalApprovals, REGION_META } from "@/data/regional-approvals";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
 import openalex from "../../../../public/openalex/countries.json";
-import {
-  JP_ASOF, JP_CEILINGS, JP_COMPANIES, JP_DIVERGENCE, JP_DOING, JP_GAPS, JP_INSTITUTIONS, JP_PAPERS, JP_PAYING,
-  JP_PEOPLE, JP_PROFILE, JP_REGULATOR, JP_SCREENING, JP_SCREENING_PROGRAMME, JP_STAGE, JP_TRIALS, type CountryCard,
-} from "@/data/country-jp";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { JP_ASOF, JP_CEILINGS, JP_COMPANIES, JP_DIVERGENCE, JP_DOING, JP_GAPS, JP_INSTITUTIONS, JP_PAPERS, JP_PAYING, JP_PEOPLE, JP_PROFILE, JP_REGULATOR, JP_SCREENING, JP_SCREENING_PROGRAMME, JP_STAGE, JP_TRIALS } = getCountryWave1Data("jp");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in Japan",

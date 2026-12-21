@@ -3,7 +3,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import PortugalPage from "./page";
-import { PT_DIVE as D } from "@/data/country-pt";
+import { getCountryDive } from "@/data/country-dives";
+const D = getCountryDive("pt");
 import { diveCards, diveIds } from "@/data/country-dive";
 import { graph } from "@/lib/graph";
 

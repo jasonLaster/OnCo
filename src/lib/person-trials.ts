@@ -1,4 +1,4 @@
-import generated from "@/data/person-trial-links.generated.json";
+import generated from "@/data/person-trial-links";
 import type { AmbiguousAuthorship, PersonTrialLink } from "@/data/person-trial-authorship";
 import { graph } from "./graph";
 import type { Paper, Trial } from "./schema";

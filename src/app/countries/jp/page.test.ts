@@ -3,7 +3,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import JapanPage from "./page";
-import { JP_CEILINGS, JP_SCREENING_PROGRAMME, JP_STAGE } from "@/data/country-jp";
+import { getCountryWave1Data } from "@/data/country-dives";
+const { JP_CEILINGS, JP_SCREENING_PROGRAMME, JP_STAGE } = getCountryWave1Data("jp");
 
 /**
  * The Japan deep dive renders three hand-built tables alongside the GLOBOCAN one, and its entity lists come from

@@ -8,10 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  KR_ASOF, KR_COMPANIES, KR_DOING, KR_DRUGS, KR_GAPS, KR_INCIDENCE, KR_INSTITUTIONS, KR_PAPERS, KR_PAYING, KR_PEOPLE,
-  KR_PROFILE, KR_REGISTRY, KR_REGULATOR, KR_SCREENING, KR_SURVIVAL, KR_TRIALS, KR_TRIAL_APPROVALS, type CountryCard,
-} from "@/data/country-kr";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { KR_ASOF, KR_COMPANIES, KR_DOING, KR_DRUGS, KR_GAPS, KR_INCIDENCE, KR_INSTITUTIONS, KR_PAPERS, KR_PAYING, KR_PEOPLE, KR_PROFILE, KR_REGISTRY, KR_REGULATOR, KR_SCREENING, KR_SURVIVAL, KR_TRIALS, KR_TRIAL_APPROVALS } = getCountryWave1Data("kr");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in South Korea",

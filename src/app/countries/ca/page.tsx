@@ -8,10 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  CA_ASOF, CA_COMPANIES, CA_DOING, CA_GAPS, CA_INSTITUTIONS, CA_PAPERS, CA_PAYING, CA_PEOPLE, CA_PROFILE, CA_REGISTRY,
-  CA_REGULATOR, CA_SNAPSHOT, CA_TRIALS, type CountryCard,
-} from "@/data/country-ca";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { CA_ASOF, CA_COMPANIES, CA_DOING, CA_GAPS, CA_INSTITUTIONS, CA_PAPERS, CA_PAYING, CA_PEOPLE, CA_PROFILE, CA_REGISTRY, CA_REGULATOR, CA_SNAPSHOT, CA_TRIALS } = getCountryWave1Data("ca");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in Canada",

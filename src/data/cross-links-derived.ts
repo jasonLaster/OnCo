@@ -1,6 +1,6 @@
 import { REL_FIELDS } from "@/lib/kinds";
 import type { EntityInput } from "@/lib/schema";
-import authored from "./person-trial-links.generated.json";
+import authored from "./person-trial-links";
 
 /**
  * Cross-links written at build time from what the records already say, so nobody types the reverse of a link by

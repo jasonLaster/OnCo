@@ -3,7 +3,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import GermanyPage from "./page";
-import { DE_ASSESSMENT, DE_CERTIFICATION, DE_COMPANIES, DE_DOING, DE_GAPS, DE_INSTITUTIONS, DE_PAPERS, DE_PAYING, DE_PEOPLE, DE_PRECISION, DE_PROFILE, DE_REGISTRIES, DE_REGULATOR, DE_TRIALS } from "@/data/country-de";
+import { getCountryWave1Data } from "@/data/country-dives";
+const { DE_ASSESSMENT, DE_CERTIFICATION, DE_COMPANIES, DE_DOING, DE_GAPS, DE_INSTITUTIONS, DE_PAPERS, DE_PAYING, DE_PEOPLE, DE_PRECISION, DE_PROFILE, DE_REGISTRIES, DE_REGULATOR, DE_TRIALS } = getCountryWave1Data("de");
 import { graph } from "@/lib/graph";
 
 vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font-geist-sans" }), Geist_Mono: () => ({ variable: "font-geist-mono" }) }));

@@ -6,10 +6,8 @@ import RootLayout from "../../layout";
 import UnitedKingdomPage from "./page";
 import { graph } from "@/lib/graph";
 import { UK_PATHWAYS, ukPathwayRoute } from "@/lib/uk-pathway";
-import {
-  GB_COMPANIES, GB_DOING, GB_FAILING, GB_GAPS, GB_INSTITUTIONS, GB_MEDICINES, GB_NATIONS,
-  GB_PAPERS, GB_PAYING, GB_PEOPLE, GB_PROFILE, GB_REFUSALS, GB_SURVMARK, GB_TRIALS,
-} from "@/data/country-gb";
+import { getCountryWave1Data } from "@/data/country-dives";
+const { GB_COMPANIES, GB_DOING, GB_FAILING, GB_GAPS, GB_INSTITUTIONS, GB_MEDICINES, GB_NATIONS, GB_PAPERS, GB_PAYING, GB_PEOPLE, GB_PROFILE, GB_REFUSALS, GB_SURVMARK, GB_TRIALS } = getCountryWave1Data("gb");
 
 /**
  * /countries/gb/ is the country-level page the eight NHS pathway pages imply. Three things are worth a gate.

@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import type { Drug } from "./schema";
 import { availabilityFor, emlListing } from "./drug-availability";
+import { siteContentCategory } from "./convex-site";
 import { REGIONS, regionalApprovals } from "@/data/regional-approvals";
 import { COUNTRY_DIVES } from "@/data/country-dives";
 import { DrugAvailability } from "@/components/DrugAvailability";
@@ -66,10 +65,14 @@ describe("drug availability", () => {
   });
 
   it("links back from every country page that keeps a drug list", () => {
-    const dataDir = join(process.cwd(), "src", "data");
-    const lists = readdirSync(dataDir).filter((f) => /^country-[a-z]{2}\.ts$/.test(f))
-      .filter((f) => /export const [A-Z]{2}_(DIVE: CountryDive|DRUGS) =/.test(readFileSync(join(dataDir, f), "utf8")))
-      .map((f) => f.slice(8, 10).toUpperCase()).sort();
+    const lists = siteContentCategory<Record<string, unknown>>("country")
+      .filter((r) => /^country\/[a-z]{2}$/.test(r.slug))
+      .filter((r) => {
+        const iso = r.slug.slice(8).toUpperCase();
+        return (typeof r.data.iso2 === "string" && Array.isArray(r.data.sections)) || Array.isArray(r.data[`${iso}_DRUGS`]);
+      })
+      .map((r) => r.slug.slice(8).toUpperCase())
+      .sort();
     expect(COUNTRY_DIVES.map((c) => c.iso2).sort()).toEqual(lists);
     const ids = new Set(drugs.map((d) => d.id));
     const linked = COUNTRY_DIVES.flatMap((c) => c.drugs.filter((id) => ids.has(id)));

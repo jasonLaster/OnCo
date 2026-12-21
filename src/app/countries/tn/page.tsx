@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { CountryDeepDive } from "@/components/CountryDeepDive";
-import { TN_DIVE } from "@/data/country-tn";
+import { getCountryDive } from "@/data/country-dives";
+const TN_DIVE = getCountryDive("tn");
 
 export const metadata: Metadata = pageMeta({ title: TN_DIVE.title, description: TN_DIVE.description, path: "/countries/tn/" });
 

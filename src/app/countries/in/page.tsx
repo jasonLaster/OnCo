@@ -9,7 +9,8 @@ import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { regionalApprovals, REGION_META } from "@/data/regional-approvals";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import { IN_ASOF, IN_COMPANIES, IN_DOING, IN_DRUGS, IN_GALLBLADDER, IN_INSTITUTIONS, IN_PAPERS, IN_PAYING, IN_PEOPLE, IN_PROFILE, IN_REGULATOR, IN_TRIALS, type CountryCard } from "@/data/country-in";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { IN_ASOF, IN_COMPANIES, IN_DOING, IN_DRUGS, IN_GALLBLADDER, IN_INSTITUTIONS, IN_PAPERS, IN_PAYING, IN_PEOPLE, IN_PROFILE, IN_REGULATOR, IN_TRIALS } = getCountryWave1Data("in");
 import { siteRatesFor, geographyRoute, topCountries } from "@/lib/cancer-geography";
 
 export const metadata: Metadata = pageMeta({

@@ -1,3 +1,13 @@
+import { siteContentData } from "@/lib/convex-site";
+
+const _data = siteContentData<{
+  ISO3_TO_ISO2: Record<string, string>;
+  CTGOV_COUNTRY: Record<string, string>;
+  EU_MEMBERS: string[];
+  PART_OF: Record<string, string>;
+  DISPLAY_NAME: Record<string, string>;
+}>("country/_codes");
+
 /**
  * Country codes for the automatic country pages (/countries/<iso2>/, src/app/countries/[iso]/page.tsx).
  *
@@ -25,55 +35,8 @@
  * - DISPLAY_NAME: a shorter reading name where IARC's name is the formal or inverted form ("Iran, Islamic Republic
  *   of"). The GLOBOCAN name is still printed beside the figures it labels.
  */
-export const ISO3_TO_ISO2: Record<string, string> = {
-  AFG: "AF", AGO: "AO", ALB: "AL", ARE: "AE", ARG: "AR", ARM: "AM", AUS: "AU", AUT: "AT", AZE: "AZ", BDI: "BI",
-  BEL: "BE", BEN: "BJ", BFA: "BF", BGD: "BD", BGR: "BG", BHR: "BH", BHS: "BS", BIH: "BA", BLR: "BY", BLZ: "BZ",
-  BOL: "BO", BRA: "BR", BRB: "BB", BRN: "BN", BTN: "BT", BWA: "BW", CAF: "CF", CAN: "CA", CHE: "CH", CHL: "CL",
-  CHN: "CN", CIV: "CI", CMR: "CM", COD: "CD", COG: "CG", COL: "CO", COM: "KM", CPV: "CV", CRI: "CR", CUB: "CU",
-  CUW: "CW", CYP: "CY", CZE: "CZ", DEU: "DE", DJI: "DJ", DNK: "DK", DOM: "DO", DZA: "DZ", ECU: "EC", EGY: "EG",
-  ERI: "ER", ESP: "ES", EST: "EE", ETH: "ET", FIN: "FI", FJI: "FJ", FRA: "FR", GAB: "GA", GBR: "GB", GEO: "GE",
-  GHA: "GH", GIN: "GN", GLP: "GP", GMB: "GM", GNB: "GW", GNQ: "GQ", GRC: "GR", GTM: "GT", GUF: "GF", GUM: "GU",
-  GUY: "GY", HND: "HN", HRV: "HR", HTI: "HT", HUN: "HU", IDN: "ID", IND: "IN", IRL: "IE", IRN: "IR", IRQ: "IQ",
-  ISL: "IS", ISR: "IL", ITA: "IT", JAM: "JM", JOR: "JO", JPN: "JP", KAZ: "KZ", KEN: "KE", KGZ: "KG", KHM: "KH",
-  KOR: "KR", KWT: "KW", LAO: "LA", LBN: "LB", LBR: "LR", LBY: "LY", LCA: "LC", LKA: "LK", LSO: "LS", LTU: "LT",
-  LUX: "LU", LVA: "LV", MAR: "MA", MDA: "MD", MDG: "MG", MDV: "MV", MEX: "MX", MKD: "MK", MLI: "ML", MLT: "MT",
-  MMR: "MM", MNE: "ME", MNG: "MN", MOZ: "MZ", MRT: "MR", MTQ: "MQ", MUS: "MU", MWI: "MW", MYS: "MY", NAM: "NA",
-  NCL: "NC", NER: "NE", NGA: "NG", NIC: "NI", NLD: "NL", NOR: "NO", NPL: "NP", NZL: "NZ", OMN: "OM", PAK: "PK",
-  PAN: "PA", PER: "PE", PHL: "PH", PNG: "PG", POL: "PL", PRI: "PR", PRK: "KP", PRT: "PT", PRY: "PY", PSE: "PS",
-  PYF: "PF", QAT: "QA", REU: "RE", ROU: "RO", RUS: "RU", RWA: "RW", SAU: "SA", SDN: "SD", SEN: "SN", SGP: "SG",
-  SLB: "SB", SLE: "SL", SLV: "SV", SOM: "SO", SRB: "RS", SSD: "SS", STP: "ST", SUR: "SR", SVK: "SK", SVN: "SI",
-  SWE: "SE", SWZ: "SZ", SYR: "SY", TCD: "TD", TGO: "TG", THA: "TH", TJK: "TJ", TKM: "TM", TLS: "TL", TTO: "TT",
-  TUN: "TN", TUR: "TR", TZA: "TZ", UGA: "UG", UKR: "UA", URY: "UY", USA: "US", UZB: "UZ", VEN: "VE", VNM: "VN",
-  VUT: "VU", WSM: "WS", YEM: "YE", ZAF: "ZA", ZMB: "ZM", ZWE: "ZW",
-};
-
-export const CTGOV_COUNTRY: Record<string, string> = {
-  "Argentina": "AR", "Armenia": "AM", "Australia": "AU", "Austria": "AT", "Barbados": "BB", "Belarus": "BY", "Belgium": "BE",
-  "Bosnia and Herzegovina": "BA", "Brazil": "BR", "Bulgaria": "BG", "Canada": "CA", "Chile": "CL", "China": "CN", "Colombia": "CO",
-  "Costa Rica": "CR", "Côte d’Ivoire": "CI", "Croatia": "HR", "Cyprus": "CY", "Czechia": "CZ", "Denmark": "DK", "Ecuador": "EC",
-  "Egypt": "EG", "El Salvador": "SV", "Estonia": "EE", "Finland": "FI", "France": "FR", "Georgia": "GE", "Germany": "DE",
-  "Ghana": "GH", "Greece": "GR", "Guam": "GU", "Guatemala": "GT", "Hong Kong": "HK", "Hungary": "HU", "Iceland": "IS",
-  "India": "IN", "Indonesia": "ID", "Iran": "IR", "Ireland": "IE", "Israel": "IL", "Italy": "IT", "Jamaica": "JM", "Japan": "JP",
-  "Jordan": "JO", "Kazakhstan": "KZ", "Kenya": "KE", "Latvia": "LV", "Lebanon": "LB", "Lithuania": "LT", "Luxembourg": "LU",
-  "Malawi": "MW", "Malaysia": "MY", "Malta": "MT", "Mexico": "MX", "Moldova": "MD", "Monaco": "MC", "Morocco": "MA",
-  "Netherlands": "NL", "New Zealand": "NZ", "Nigeria": "NG", "North Macedonia": "MK", "Norway": "NO", "Oman": "OM",
-  "Pakistan": "PK", "Panama": "PA", "Peru": "PE", "Philippines": "PH", "Poland": "PL", "Portugal": "PT", "Puerto Rico": "PR",
-  "Qatar": "QA", "Romania": "RO", "Russia": "RU", "Saudi Arabia": "SA", "Serbia": "RS", "Singapore": "SG", "Slovakia": "SK",
-  "Slovenia": "SI", "South Africa": "ZA", "South Korea": "KR", "Spain": "ES", "Sweden": "SE", "Switzerland": "CH", "Taiwan": "TW",
-  "Thailand": "TH", "Tunisia": "TN", "Turkey (Türkiye)": "TR", "Uganda": "UG", "Ukraine": "UA", "United Arab Emirates": "AE",
-  "United Kingdom": "GB", "United States": "US", "Venezuela": "VE", "Vietnam": "VN", "Zimbabwe": "ZW",
-};
-
-export const EU_MEMBERS: ReadonlySet<string> = new Set([
-  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL",
-  "PT", "RO", "SK", "SI", "ES", "SE",
-]);
-
-export const PART_OF: Record<string, string> = { GF: "FR", GP: "FR", MQ: "FR", RE: "FR" };
-
-export const DISPLAY_NAME: Record<string, string> = {
-  BA: "Bosnia and Herzegovina", BO: "Bolivia", BN: "Brunei", CD: "Democratic Republic of the Congo", CG: "Republic of the Congo",
-  FR: "France", GF: "French Guiana", GM: "The Gambia", GP: "Guadeloupe", IR: "Iran", KP: "Democratic People's Republic of Korea",
-  KR: "South Korea", LA: "Laos", MD: "Moldova", MQ: "Martinique", NL: "The Netherlands", RE: "La Réunion", RU: "Russia",
-  SY: "Syria", TZ: "Tanzania", US: "United States",
-};
+export const ISO3_TO_ISO2: Record<string, string> = _data.ISO3_TO_ISO2;
+export const CTGOV_COUNTRY: Record<string, string> = _data.CTGOV_COUNTRY;
+export const EU_MEMBERS: ReadonlySet<string> = new Set(_data.EU_MEMBERS);
+export const PART_OF: Record<string, string> = _data.PART_OF;
+export const DISPLAY_NAME: Record<string, string> = _data.DISPLAY_NAME;

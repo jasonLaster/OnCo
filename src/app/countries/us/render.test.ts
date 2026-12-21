@@ -3,7 +3,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import UnitedStatesPage from "./page";
-import { US_ACCELERATED, US_ACCELERATED_FROM, US_PAPERS, US_PEOPLE, US_TRIALS } from "@/data/country-us";
+import { getCountryWave1Data } from "@/data/country-dives";
+const { US_ACCELERATED, US_ACCELERATED_FROM, US_PAPERS, US_PEOPLE, US_TRIALS } = getCountryWave1Data("us");
 import { ACCELERATED_APPROVALS, ACCELERATED_UNMATCHED } from "@/data/accelerated-approvals";
 import { graph } from "@/lib/graph";
 

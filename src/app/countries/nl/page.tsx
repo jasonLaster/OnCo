@@ -8,10 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  NL_ASOF, NL_COMPANIES, NL_DOING, NL_DRUGS, NL_GAPS, NL_INSTITUTIONS, NL_PAPERS, NL_PAYING, NL_PEOPLE, NL_PROFILE,
-  NL_REFERENCE_VALUES, NL_REGISTRY, NL_REGULATOR, NL_SCREENING, NL_STAGE_SURVIVAL, NL_TRIALS, type CountryCard,
-} from "@/data/country-nl";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { NL_ASOF, NL_COMPANIES, NL_DOING, NL_DRUGS, NL_GAPS, NL_INSTITUTIONS, NL_PAPERS, NL_PAYING, NL_PEOPLE, NL_PROFILE, NL_REFERENCE_VALUES, NL_REGISTRY, NL_REGULATOR, NL_SCREENING, NL_STAGE_SURVIVAL, NL_TRIALS } = getCountryWave1Data("nl");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in the Netherlands",

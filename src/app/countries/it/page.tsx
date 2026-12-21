@@ -8,10 +8,8 @@ import { Container, EntityCard, GroupKicker, PageHeader, Section } from "@/compo
 import { GLOBOCAN, sitesForCountry } from "@/lib/globocan";
 import { countryExtras } from "@/data/country-extras";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
-import {
-  IT_ASOF, IT_COMPANIES, IT_DOING, IT_DRUGS, IT_GAPS, IT_INSTITUTIONS, IT_PAPERS, IT_PAYING, IT_PEOPLE, IT_PROFILE,
-  IT_REGISTRY, IT_REGULATOR, IT_SITES, IT_TRIALS, IT_TRIAL_STARTS, IT_TRIAL_TOTAL, type CountryCard,
-} from "@/data/country-it";
+import { getCountryWave1Data, type CountryCard } from "@/data/country-dives";
+const { IT_ASOF, IT_COMPANIES, IT_DOING, IT_DRUGS, IT_GAPS, IT_INSTITUTIONS, IT_PAPERS, IT_PAYING, IT_PEOPLE, IT_PROFILE, IT_REGISTRY, IT_REGULATOR, IT_SITES, IT_TRIALS, IT_TRIAL_STARTS, IT_TRIAL_TOTAL } = getCountryWave1Data("it");
 
 export const metadata: Metadata = pageMeta({
   title: "Cancer in Italy",

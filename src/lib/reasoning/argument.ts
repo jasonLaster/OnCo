@@ -9,6 +9,7 @@ import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { decisionGateFor } from "./decision-gate";
 import { protocolSpecsPilot } from "@/data/reasoning/protocol-specs-pilot";
+import { protocolSpecsFlagship } from "@/data/reasoning/protocol-specs-flagship";
 import { siteEnrolmentEnvelopes } from "../convex-site";
 import { cohortEnvelopeToSpec, waveEnvelopeToSpec, type ProtocolSpec } from "./protocol-spec";
 import { INFERENCES } from "./inferences";
@@ -153,7 +154,7 @@ export type ClaimStanding = ReturnType<typeof computeStanding>;
 /** Resolve only cited envelopes. An ordinary graph never needs the site envelope table. */
 function gateSpecs(claims: Claim[], cohorts: Cohort[]) {
   const ids = new Set(claims.flatMap(c => c.decisionGates?.flatMap(g => g.specIds) ?? []));
-  const specs = new Map(protocolSpecsPilot.map(s => [s.specId, s]));
+  const specs = new Map([...protocolSpecsPilot, ...protocolSpecsFlagship].map(s => [s.specId, s]));
   for (const c of cohorts) {
     if (!c.envelope || !ids.has(`cohort-envelope:${c.id}`)) continue;
     const spec = cohortEnvelopeToSpec({ ...c, envelope: c.envelope });

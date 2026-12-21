@@ -1,0 +1,2422 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "797",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-cortes-neoadjuvant-pembrolizumab-chemotherapy-nma-tnbc-bmc-cancer-2023",
+      "kind": "paper",
+      "name": "Neoadjuvant immunotherapy and chemotherapy regimens for the treatment of high-risk, early-stage triple-negative breast cancer: a systematic review and network meta-analysis",
+      "aka": [
+        "Cortes et al., BMC Cancer 2023"
+      ],
+      "tldr": "A Bayesian network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer found neoadjuvant pembrolizumab plus chemotherapy then adjuvant pembrolizumab favourable to several chemotherapy regimens for pathologic complete response, event-free survival and, against paclitaxel followed by anthracycline plus cyclophosphamide, overall survival; the comparisons are indirect.",
+      "summary": "A systematic review and network meta-analysis of randomized neoadjuvant treatments for early-stage, locally advanced, non-metastatic triple-negative breast cancer. Searches of EMBASE, MEDLINE, the Cochrane Central Register of Controlled Trials, conference abstracts and trial registries identified five trials (KEYNOTE-522, CALGB 40603, BrighTNess, GeparSepto-GBG 69 and NeoSTOP) in a connected network. Relative effects were odds ratios for pathologic complete response and hazard ratios for event-free survival and overall survival with 95% credible intervals, from a fixed-effects model because one trial connected each treatment. Neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab was statistically favourable to several regimens, but the comparisons are indirect and the network is thin.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "BMC Cancer 2023",
+          "url": "https://doi.org/10.1186/s12885-023-11293-4"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37612624/"
+        },
+        {
+          "label": "PMC10463750",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/"
+        }
+      ],
+      "tags": [
+        "tnbc-evidence"
+      ],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "pembrolizumab",
+        "paclitaxel",
+        "carboplatin",
+        "doxorubicin",
+        "epirubicin",
+        "cyclophosphamide",
+        "docetaxel",
+        "nab-paclitaxel",
+        "bevacizumab",
+        "veliparib"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "keynote-522"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "BMC Cancer",
+      "year": 2023,
+      "doi": "10.1186/s12885-023-11293-4",
+      "pmid": "37612624",
+      "authors": "Cortes J, Haiderali A, Huang M, et al.",
+      "paperType": "meta-analysis",
+      "findings": [
+        "Five randomized trials formed the pathologic complete response network and four formed the event-free survival and overall survival networks.",
+        "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide followed by adjuvant pembrolizumab had an odds ratio for pathologic complete response of 1.36 (95% credible interval 1.06 to 1.73) against paclitaxel + carboplatin followed by anthracycline + cyclophosphamide and 3.12 (2.04 to 4.85) against paclitaxel followed by anthracycline + cyclophosphamide.",
+        "The event-free survival hazard ratio was 0.63 (95% credible interval 0.48 to 0.82) against paclitaxel + carboplatin and 0.36 (0.21 to 0.61) against paclitaxel followed by anthracycline + cyclophosphamide.",
+        "The overall survival hazard ratio was 0.45 (95% credible interval 0.22 to 0.95) against paclitaxel followed by anthracycline + cyclophosphamide; the interval for paclitaxel + carboplatin was 0.51 to 1.02."
+      ],
+      "whatItMeans": "The pooled estimates point the same way as the KEYNOTE-522 trial, but they are indirect comparisons across trials. They do not replace a head-to-head trial.",
+      "caveats": [
+        "Most comparisons are indirect: one trial connected each treatment, so between-trial heterogeneity could not be estimated and a fixed-effects model was used.",
+        "Overall survival and event-free survival for CALGB 40603 were excluded because the registry reported identical hazard ratios for both, which appeared to be a reporting error; GeparSepto-GBG 69 entered only the constant hazard ratio overall survival model.",
+        "The network sums trials with different designs, from a phase II trial of 100 patients to phase III trials."
+      ]
+    }
+  ],
+  "paperResults": {
+    "37612624": [
+      {
+        "id": "37612624-pcr-pembro-vs-pac-carb",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 1.36,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 1.06,
+          "upper": 1.73
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-pac",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 3.12,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 2.04,
+          "upper": 4.85
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-doc-carb",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Docetaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 1.37,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.61,
+          "upper": 3.14
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85) | 1.37 (0.61,3.14)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-nab-pac",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Nab-paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 1.19,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.61,
+          "upper": 2.3
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85) | 1.37 (0.61,3.14) | 1.19 (0.61,2.30)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-pac-bev",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab",
+        "estimate": 1.89,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 1.07,
+          "upper": 3.3
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85) | 1.37 (0.61,3.14) | 1.19 (0.61,2.30) | 1.89 (1.07,3.30)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-pac-carb-bev",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab",
+        "estimate": 0.89,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.5,
+          "upper": 1.59
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85) | 1.37 (0.61,3.14) | 1.19 (0.61,2.30) | 1.89 (1.07,3.30) | 0.89 (0.50,1.59)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-pcr-pembro-vs-pac-carb-vel",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "cohort": "p797-cortes-nma-pcr",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide",
+        "estimate": 1.42,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.92,
+          "upper": 2.21
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 3",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 1.36 (1.06,1.73) | 3.12 (2.04,4.85) | 1.37 (0.61,3.14) | 1.19 (0.61,2.30) | 1.89 (1.07,3.30) | 0.89 (0.50,1.59) | 1.42 (0.92,2.21)"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "Intervention | Pac + carb➔anthra + cyclo | Pac➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + bev➔anthra + cyclo + bev | Pac + carb + bev➔anthra + cyclo + bev | Pac + carb + vel➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        }
+      },
+      {
+        "id": "37612624-efs-pembro-vs-pac",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 0.36,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.21,
+          "upper": 0.61
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 4",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.36 (0.21,0.61)"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-efs-pembro-vs-pac-carb",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 0.63,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.48,
+          "upper": 0.82
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 4",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.36 (0.21,0.61) | 0.63 (0.48,0.82)"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-efs-pembro-vs-doc-carb",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Docetaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 0.54,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.14,
+          "upper": 2.09
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 4",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.36 (0.21,0.61) | 0.63 (0.48,0.82) | 0.54 (0.14,2.09)"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-efs-pembro-vs-nab-pac",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Nab-paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 0.58,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.28,
+          "upper": 1.17
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 4",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.36 (0.21,0.61) | 0.63 (0.48,0.82) | 0.54 (0.14,2.09) | 0.58 (0.28,1.17)"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-efs-pembro-vs-pac-carb-vel",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Event-free survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide",
+        "estimate": 0.57,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.34,
+          "upper": 0.95
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 4",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.36 (0.21,0.61) | 0.63 (0.48,0.82) | 0.54 (0.14,2.09) | 0.58 (0.28,1.17) | 0.57 (0.34,0.95)"
+        },
+        "contextHeader": {
+          "location": "Table 4",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-os-pembro-vs-pac",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 0.45,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.22,
+          "upper": 0.95
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 5",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.45 (0.22,0.95)"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-os-pembro-vs-pac-carb",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 0.72,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.51,
+          "upper": 1.02
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 5",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.45 (0.22,0.95) | 0.72 (0.51,1.02)"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-os-pembro-vs-doc-carb",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Docetaxel + carboplatin followed by anthracycline + cyclophosphamide",
+        "estimate": 0.55,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.12,
+          "upper": 2.59
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 5",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.45 (0.22,0.95) | 0.72 (0.51,1.02) | 0.55 (0.12,2.59)"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-os-pembro-vs-nab-pac",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Nab-paclitaxel followed by anthracycline + cyclophosphamide",
+        "estimate": 0.61,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.23,
+          "upper": 1.6
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 5",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.45 (0.22,0.95) | 0.72 (0.51,1.02) | 0.55 (0.12,2.59) | 0.61 (0.23,1.60)"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      },
+      {
+        "id": "37612624-os-pembro-vs-pac-carb-vel",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "cohort": "p797-cortes-nma-efs-os",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with previously untreated, early-stage, locally advanced, non-metastatic triple-negative breast cancer in randomized neoadjuvant trials combined in a network meta-analysis",
+        "groupBasis": "assigned-treatment",
+        "group": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+        "referenceGroup": "Paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide",
+        "estimate": 0.55,
+        "credibleInterval": {
+          "levelPercent": 95,
+          "lower": 0.28,
+          "upper": 1.09
+        },
+        "comparisonContext": {
+          "adjustment": {
+            "status": "unadjusted"
+          },
+          "attributionLimit": "Bayesian network meta-analysis with a fixed-effects assumption; each treatment was connected by one trial, so most comparisons are indirect and no head-to-head trial compares these regimens."
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463750/",
+          "location": "Table 5",
+          "text": "Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro | 0.45 (0.22,0.95) | 0.72 (0.51,1.02) | 0.55 (0.12,2.59) | 0.61 (0.23,1.60) | 0.55 (0.28,1.09)"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Intervention | Pac➔anthra + cyclo | Pac + carb➔anthra + cyclo | Doc + carb➔anthra + cyclo | Nab-pac➔anthra + cyclo | Pac + carb + veli➔anthra + cyclo | Pembro + pac + carb➔pembro + anthra + cyclo➔adjuvant pembro"
+        },
+        "context": {
+          "location": "Methods, Feasibility assessment and network meta-analysis",
+          "text": "NMA was performed with a fixed-effects assumption."
+        },
+        "hazards": "proportional"
+      }
+    ]
+  },
+  "graphSlices": {
+    "tnbc-residual": {
+      "cohorts": [
+        {
+          "id": "p797-cortes-nma-pcr",
+          "description": "Randomized neoadjuvant trial arms in the pathologic complete response network of the Cortes network meta-analysis in early-stage triple-negative breast cancer (five trials: KEYNOTE-522, CALGB 40603, BrighTNess, GeparSepto-GBG 69 and NeoSTOP)."
+        },
+        {
+          "id": "p797-cortes-nma-efs-os",
+          "description": "Randomized neoadjuvant trial arms in the event-free survival and overall survival networks of the Cortes network meta-analysis in early-stage triple-negative breast cancer (four trials)."
+        }
+      ],
+      "bindings": [
+        {
+          "result": "37612624-pcr-pembro-vs-pac-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-doc-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-nab-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-pac-bev",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-pac-carb-bev",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-pcr-pembro-vs-pac-carb-vel",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-efs-pembro-vs-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-efs-pembro-vs-pac-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-efs-pembro-vs-doc-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-efs-pembro-vs-nab-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-efs-pembro-vs-pac-carb-vel",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-os-pembro-vs-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "overall-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-os-pembro-vs-pac-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "overall-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-os-pembro-vs-doc-carb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "overall-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-os-pembro-vs-nab-pac",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "overall-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "37612624-os-pembro-vs-pac-carb-vel",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "overall-survival",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        }
+      ],
+      "claims": [
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a higher odds of pathologic complete response than paclitaxel + carboplatin followed by anthracycline + cyclophosphamide (odds ratio 1.36, 95% credible interval 1.06 to 1.73); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-pac-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a higher odds of pathologic complete response than paclitaxel followed by anthracycline + cyclophosphamide (odds ratio 3.12, 95% credible interval 2.04 to 4.85); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-doc-carb",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for pathologic complete response with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with docetaxel + carboplatin followed by anthracycline + cyclophosphamide did not exclude no difference (odds ratio 1.37, 95% credible interval 0.61 to 3.14); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-doc-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-nab-pac",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for pathologic complete response with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with nab-paclitaxel followed by anthracycline + cyclophosphamide did not exclude no difference (odds ratio 1.19, 95% credible interval 0.61 to 2.30); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-nab-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-bev",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a higher odds of pathologic complete response than paclitaxel + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab (odds ratio 1.89, 95% credible interval 1.07 to 3.30); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-pac-bev",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb-bev",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for pathologic complete response with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with paclitaxel + carboplatin + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab did not exclude no difference (odds ratio 0.89, 95% credible interval 0.50 to 1.59); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-pac-carb-bev",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb-vel",
+          "statement": "In a network meta-analysis of five randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for pathologic complete response with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide did not exclude no difference (odds ratio 1.42, 95% credible interval 0.92 to 2.21); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "37612624-pcr-pembro-vs-pac-carb-vel",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a lower hazard of event or death than paclitaxel followed by anthracycline + cyclophosphamide (hazard ratio 0.36, 95% credible interval 0.21 to 0.61); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "event-free-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-efs-pembro-vs-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac-carb",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a lower hazard of event or death than paclitaxel + carboplatin followed by anthracycline + cyclophosphamide (hazard ratio 0.63, 95% credible interval 0.48 to 0.82); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "event-free-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-efs-pembro-vs-pac-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-doc-carb",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for event-free survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with docetaxel + carboplatin followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.54, 95% credible interval 0.14 to 2.09); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "event-free-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-efs-pembro-vs-doc-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-nab-pac",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for event-free survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with nab-paclitaxel followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.58, 95% credible interval 0.28 to 1.17); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "event-free-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-efs-pembro-vs-nab-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac-carb-vel",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a lower hazard of event or death than paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide (hazard ratio 0.57, 95% credible interval 0.34 to 0.95); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "event-free-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-efs-pembro-vs-pac-carb-vel",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab had a lower hazard of death than paclitaxel followed by anthracycline + cyclophosphamide (hazard ratio 0.45, 95% credible interval 0.22 to 0.95); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-os-pembro-vs-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac-carb",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for overall survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with paclitaxel + carboplatin followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.72, 95% credible interval 0.51 to 1.02); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-os-pembro-vs-pac-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-doc-carb",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for overall survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with docetaxel + carboplatin followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.55, 95% credible interval 0.12 to 2.59); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-os-pembro-vs-doc-carb",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-nab-pac",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for overall survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with nab-paclitaxel followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.61, 95% credible interval 0.23 to 1.60); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-os-pembro-vs-nab-pac",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac-carb-vel",
+          "statement": "In a network meta-analysis of four randomized neoadjuvant trials in early-stage triple-negative breast cancer, the estimate for overall survival with neoadjuvant pembrolizumab with paclitaxel and carboplatin, then anthracycline and cyclophosphamide, then adjuvant pembrolizumab compared with paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide did not exclude no difference (hazard ratio 0.55, 95% credible interval 0.28 to 1.09); the comparison is indirect.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "evidence": [
+            {
+              "result": "37612624-os-pembro-vs-pac-carb-vel",
+              "direction": "supports",
+              "inference": "systematic-review",
+              "applicability": {}
+            }
+          ]
+        }
+      ],
+      "defeaters": [
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-pac-carb"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-pac-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-pac"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-doc-carb-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-doc-carb"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-doc-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-nab-pac-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-nab-pac"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-nab-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-bev-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-pac-bev"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-pac-bev"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb-bev-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-pac-carb-bev"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-pac-carb-bev"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-pcr-pembro-vs-pac-carb-vel-limit",
+          "target": {
+            "claim": "p797-cortes-pcr-pembro-vs-pac-carb-vel"
+          },
+          "basis": {
+            "result": "37612624-pcr-pembro-vs-pac-carb-vel"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac-limit",
+          "target": {
+            "claim": "p797-cortes-efs-pembro-vs-pac"
+          },
+          "basis": {
+            "result": "37612624-efs-pembro-vs-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac-carb-limit",
+          "target": {
+            "claim": "p797-cortes-efs-pembro-vs-pac-carb"
+          },
+          "basis": {
+            "result": "37612624-efs-pembro-vs-pac-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-doc-carb-limit",
+          "target": {
+            "claim": "p797-cortes-efs-pembro-vs-doc-carb"
+          },
+          "basis": {
+            "result": "37612624-efs-pembro-vs-doc-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-nab-pac-limit",
+          "target": {
+            "claim": "p797-cortes-efs-pembro-vs-nab-pac"
+          },
+          "basis": {
+            "result": "37612624-efs-pembro-vs-nab-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-efs-pembro-vs-pac-carb-vel-limit",
+          "target": {
+            "claim": "p797-cortes-efs-pembro-vs-pac-carb-vel"
+          },
+          "basis": {
+            "result": "37612624-efs-pembro-vs-pac-carb-vel"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac-limit",
+          "target": {
+            "claim": "p797-cortes-os-pembro-vs-pac"
+          },
+          "basis": {
+            "result": "37612624-os-pembro-vs-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac-carb-limit",
+          "target": {
+            "claim": "p797-cortes-os-pembro-vs-pac-carb"
+          },
+          "basis": {
+            "result": "37612624-os-pembro-vs-pac-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-doc-carb-limit",
+          "target": {
+            "claim": "p797-cortes-os-pembro-vs-doc-carb"
+          },
+          "basis": {
+            "result": "37612624-os-pembro-vs-doc-carb"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-nab-pac-limit",
+          "target": {
+            "claim": "p797-cortes-os-pembro-vs-nab-pac"
+          },
+          "basis": {
+            "result": "37612624-os-pembro-vs-nab-pac"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        },
+        {
+          "id": "p797-cortes-os-pembro-vs-pac-carb-vel-limit",
+          "target": {
+            "claim": "p797-cortes-os-pembro-vs-pac-carb-vel"
+          },
+          "basis": {
+            "result": "37612624-os-pembro-vs-pac-carb-vel"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Indirect network comparison with a fixed-effects assumption because each treatment was connected by one trial; between-trial differences could bias it. The pembrolizumab group shares patients with the KEYNOTE-522 trial results."
+        }
+      ]
+    }
+  },
+  "paperResultReviews": {
+    "37612624": {
+      "pmid": "37612624",
+      "reviewedBy": "claude-sonnet-5-5",
+      "groups": {
+        "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide, then adjuvant pembrolizumab",
+          "drugIds": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "neoadjuvant pembrolizumab + paclitaxel + carboplatin followed by pembrolizumab + anthracycline + cyclophosphamide followed by adjuvant pembrolizumab"
+        },
+        "Paclitaxel + carboplatin followed by anthracycline + cyclophosphamide": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Paclitaxel + carboplatin followed by anthracycline + cyclophosphamide",
+          "drugIds": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "paclitaxel + carboplatin followed by anthracycline + cyclophosphamide"
+        },
+        "Paclitaxel followed by anthracycline + cyclophosphamide": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Paclitaxel followed by anthracycline + cyclophosphamide",
+          "drugIds": [
+            "paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "paclitaxel followed by anthracycline + cyclophosphamide"
+        },
+        "Docetaxel + carboplatin followed by anthracycline + cyclophosphamide": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Docetaxel + carboplatin followed by anthracycline + cyclophosphamide",
+          "drugIds": [
+            "docetaxel",
+            "carboplatin",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "Doc + carb➔anthra + cyclo | 52"
+        },
+        "Nab-paclitaxel followed by anthracycline + cyclophosphamide": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Nab-paclitaxel followed by anthracycline + cyclophosphamide",
+          "drugIds": [
+            "nab-paclitaxel",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "Nab-pac➔anthra + cyclo | 606"
+        },
+        "Paclitaxel + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Paclitaxel + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab",
+          "drugIds": [
+            "paclitaxel",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "paclitaxel + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab"
+        },
+        "Paclitaxel + carboplatin + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Paclitaxel + carboplatin + bevacizumab followed by anthracycline + cyclophosphamide + bevacizumab",
+          "drugIds": [
+            "paclitaxel",
+            "carboplatin",
+            "bevacizumab",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "Pac + carb + bev➔anthra + cyclo + bev | 112"
+        },
+        "Paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide",
+          "drugIds": [
+            "paclitaxel",
+            "carboplatin",
+            "veliparib",
+            "doxorubicin",
+            "epirubicin",
+            "cyclophosphamide"
+          ],
+          "evidence": "paclitaxel + carboplatin + veliparib followed by anthracycline + cyclophosphamide"
+        }
+      },
+      "endpoints": {}
+    }
+  }
+}

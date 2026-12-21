@@ -706,6 +706,7 @@ export const searchClaims = query({
     hasConflict: v.optional(v.boolean()),
     hideZero: v.optional(v.boolean()),
     inDecision: v.optional(v.boolean()),
+    transfer: v.optional(v.union(v.literal("typed"), v.literal("contested"))),
     sort: v.optional(v.union(v.literal("priority"), v.literal("relevance"), v.literal("newest"))),
     offset: v.optional(v.number()),
     limit: v.optional(v.number()),
@@ -734,6 +735,7 @@ export const searchClaims = query({
       hasConflict,
       hideZero,
       inDecision,
+      transfer,
       sort,
       offset,
       limit,
@@ -794,6 +796,21 @@ export const searchClaims = query({
       if (mapped) effectiveCancer = mapped;
     }
 
+    const matchesTransfer = (d, mode) => {
+      if (!mode) return true;
+      const typed = Boolean(d.hasTypedAssumptions) || Boolean(d.assumptionsJson && d.assumptionsJson !== "[]");
+      if (mode === "typed") return typed;
+      if (!typed) return false;
+      if (d.hasContestedAssumptions !== undefined) return Boolean(d.hasContestedAssumptions);
+      if (!d.assumptionsJson) return false;
+      try {
+        const arr = JSON.parse(d.assumptionsJson);
+        return Array.isArray(arr) && arr.some(a => a && a.status === "contested");
+      } catch {
+        return false;
+      }
+    };
+
     const matchesFilters = d => {
       if (exactPaperId && d.paperId !== exactPaperId) return false;
       if (exactPmid && d.pmid !== exactPmid) return false;
@@ -807,6 +824,7 @@ export const searchClaims = query({
       if (hasConflict !== undefined && Boolean(d.hasConflict) !== hasConflict) return false;
       if (hideZero && d.isZeroCount) return false;
       if (inDecision !== undefined && Boolean(d.inDecision) !== inDecision) return false;
+      if (transfer && !matchesTransfer(d, transfer)) return false;
       if (subtype && !d.subtypes.includes(subtype)) return false;
       if (setting && !d.settings.includes(setting) && !d.settingAliases?.includes(setting)) return false;
       if (stage && !d.stages.includes(stage)) return false;
@@ -1001,7 +1019,8 @@ export const searchClaims = query({
         (endpoint ? 1 : 0) +
         (claimKind ? 1 : 0) +
         (inDecision !== undefined ? 1 : 0) +
-        (hasConflict !== undefined ? 1 : 0);
+        (hasConflict !== undefined ? 1 : 0) +
+        (transfer ? 1 : 0);
       const singleFilterCount = baseFilterCount + (hideZero ? 1 : 0);
 
       let checkpointList = null;
@@ -1303,6 +1322,20 @@ export const searchClaims = query({
                 .order("desc"),
           });
         }
+        if (transfer) {
+          // Scan by `hasTypedAssumptions` for both "typed" and "contested" so legacy rows synced before
+          // `hasContestedAssumptions` was backfilled still match accurately within the 3,500-doc exact scan window.
+          streamOptions.push({
+            count: cp?.totals?.transfer?.typed ?? cp?.totals?.claimKind?.translation ?? 2000,
+            build: () =>
+              ctx.db
+                .query("explorerClaims")
+                .withIndex(isNewest ? "by_transfer_newest" : "by_transfer_priority", idx =>
+                  idx.eq("hasTypedAssumptions", true),
+                )
+                .order("desc"),
+          });
+        }
         if (claimKind) {
           streamOptions.push({
             count: cp?.totals?.claimKind?.[claimKind] ?? 999999,
@@ -1465,7 +1498,8 @@ export const searchClaims = query({
             exactSignal ||
             signal === "clinical" ||
             inDecision !== undefined ||
-            hasConflict !== undefined,
+            hasConflict !== undefined ||
+            Boolean(transfer),
         );
         const onlySubtype =
           Boolean(subtype) &&
@@ -1481,7 +1515,8 @@ export const searchClaims = query({
           !exactSignal &&
           signal !== "clinical" &&
           inDecision === undefined &&
-          hasConflict === undefined;
+          hasConflict === undefined &&
+          !transfer;
         let knownTotal = null;
         if (!hasExtra && cancerFacetTotal !== null) {
           knownTotal = cancerFacetTotal;
@@ -1608,6 +1643,7 @@ export const searchClaims = query({
               if (endpoint) builder = builder.eq("endpoint", endpoint);
               const useSig = extraSignal ?? exactSignal;
               if (useSig) builder = builder.eq("signal", useSig);
+              if (transfer) builder = builder.eq("hasTypedAssumptions", true);
               return builder;
             })
             .take(1024);
@@ -1903,6 +1939,10 @@ export const searchClaims = query({
           isExtrapolated: Boolean(d.isExtrapolated),
           extrapolatedFrom: d.extrapolatedFrom ?? null,
           hasTypedAssumptions: Boolean(d.hasTypedAssumptions),
+          hasContestedAssumptions:
+            d.hasContestedAssumptions !== undefined
+              ? Boolean(d.hasContestedAssumptions)
+              : summaryArray(d.assumptionsJson).some(a => a && a.status === "contested"),
           assumptions: summaryArray(d.assumptionsJson),
           compositions: summaryArray(d.compositionsJson),
           rcbDirect: Boolean(d.rcbDirect),

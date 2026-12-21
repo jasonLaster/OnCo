@@ -163,6 +163,7 @@ export type ClaimRow = Row & {
   conflictAffectsEstimate?: boolean | null;
   /** Optional (newer editions): typed transferability assumptions and the composed estimates the claim holds. */
   hasTypedAssumptions?: boolean | null;
+  hasContestedAssumptions?: boolean | null;
   assumptions?: ClaimAssumptionSummary[];
   compositions?: ClaimCompositionSummary[];
 };
@@ -189,6 +190,7 @@ export type ClaimSearchArgs = {
   hasConflict?: boolean;
   hideZero?: boolean;
   inDecision?: boolean;
+  transfer?: "typed" | "contested";
   sort?: ClaimSort;
   offset?: number;
   limit?: number;

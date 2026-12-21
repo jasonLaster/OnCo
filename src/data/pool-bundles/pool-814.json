@@ -1654,16 +1654,197 @@
   },
   "paperResultReviews": {
     "32111181": {
-      "pmid": "32111181"
+      "pmid": "32111181",
+      "reviewedBy": "Claude",
+      "groups": {
+        "With cetuximab (investigational arm)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "With cetuximab (investigational arm)",
+          "evidence": "or were randomly assigned to the same treatment with addition of cetuximab preoperatively (400 mg/m2 initially, then 250 mg/m2 weekly) and postoperatively (250 mg/m2 every 2 weeks for 3 months postoperatively) in the investigational arm.",
+          "drugIds": [
+            "docetaxel",
+            "cisplatin",
+            "cetuximab"
+          ]
+        },
+        "Without cetuximab (control arm)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Without cetuximab (control arm)",
+          "evidence": "received 2 cycles of induction chemotherapy with docetaxel 75 mg/m2 and cisplatin 75 mg/m2 (duration of cycle 3 weeks) followed by chemoradiotherapy (CRT) with 45 Gy (1,8 Gy × 25), docetaxel 20 mg/m2 and cisplatin 25 mg/m2 weekly for 5 weeks and then surgery in the control arm",
+          "drugIds": [
+            "docetaxel",
+            "cisplatin"
+          ]
+        },
+        "Adenocarcinoma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Patients with adenocarcinoma histologic subtype had a higher incidence of preoperative VTEs with 9.0% (17/189 patients) compared to squamous cell carcinoma (SCC) with 2.7% (3/111patients)."
+        },
+        "Squamous cell carcinoma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Patients with adenocarcinoma histologic subtype had a higher incidence of preoperative VTEs with 9.0% (17/189 patients) compared to squamous cell carcinoma (SCC) with 2.7% (3/111patients)."
+        }
+      },
+      "endpoints": {
+        "Venous thromboembolic events, any grade, from start of preoperative treatment to 6 months after surgery": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events, any grade, during the preoperative period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Fatal (grade 5) venous thromboembolic events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events by histologic subtype, whole study period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events, adenocarcinoma versus squamous cell carcinoma, whole study period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events, adenocarcinoma versus squamous cell carcinoma, preoperative period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events, investigational versus control arm, preoperative period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        },
+        "Venous thromboembolic events, investigational versus control arm, whole study period": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        }
+      }
     },
     "32123969": {
-      "pmid": "32123969"
+      "pmid": "32123969",
+      "reviewedBy": "Claude",
+      "groups": {
+        "177Lu-Dotatate plus octreotide LAR 30 mg": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "177Lu-Dotatate plus octreotide LAR 30 mg",
+          "evidence": "Patients were randomised to four cycles of 177Lu-Dotatate (administered every 8 weeks) along with intramuscular (IM) octreotide LAR 30 mg every 8 weeks (followed by maintenance octreotide LAR 30 mg every 4 weeks) or to high-dose octreotide LAR 60 mg every 4 weeks.",
+          "drugIds": [
+            "lutathera",
+            "octreotide-lanreotide"
+          ]
+        },
+        "Octreotide LAR 60 mg": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Octreotide LAR 60 mg",
+          "evidence": "Patients were randomised to four cycles of 177Lu-Dotatate (administered every 8 weeks) along with intramuscular (IM) octreotide LAR 30 mg every 8 weeks (followed by maintenance octreotide LAR 30 mg every 4 weeks) or to high-dose octreotide LAR 60 mg every 4 weeks.",
+          "drugIds": [
+            "octreotide-lanreotide"
+          ]
+        },
+        "Low liver tumour burden": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Baseline liver tumour burden was estimated by blinded central radiology review (Keosys, Saint Herblain, France) and categorised into subgroups of low (< 25%), moderate (25–50%), or high (> 50%) tumour burden according to liver tumour volume divided by total liver volume by computed tomography (CT) or magnetic resonance imaging (MRI)."
+        },
+        "Moderate liver tumour burden": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Baseline liver tumour burden was estimated by blinded central radiology review (Keosys, Saint Herblain, France) and categorised into subgroups of low (< 25%), moderate (25–50%), or high (> 50%) tumour burden according to liver tumour volume divided by total liver volume by computed tomography (CT) or magnetic resonance imaging (MRI)."
+        },
+        "High liver tumour burden": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Baseline liver tumour burden was estimated by blinded central radiology review (Keosys, Saint Herblain, France) and categorised into subgroups of low (< 25%), moderate (25–50%), or high (> 50%) tumour burden according to liver tumour volume divided by total liver volume by computed tomography (CT) or magnetic resonance imaging (MRI)."
+        },
+        "Normal baseline ALP": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "PFS curves were generated for each treatment arm, stratified by baseline ALP (normal, or > ULN, based on institutional ULN)",
+          "biomarker": "Baseline alkaline phosphatase"
+        },
+        "Elevated baseline ALP": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "PFS curves were generated for each treatment arm, stratified by baseline ALP (normal, or > ULN, based on institutional ULN)",
+          "biomarker": "Baseline alkaline phosphatase"
+        },
+        "No large target lesion": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patients were stratified into two subgroups based on the presence or absence of at least one target lesion >30 mm in diameter at any body site on CT or MRI at baseline."
+        },
+        "At least one large target lesion": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Patients were stratified into two subgroups based on the presence or absence of at least one target lesion >30 mm in diameter at any body site on CT or MRI at baseline."
+        }
+      }
     },
     "32128634": {
-      "pmid": "32128634"
+      "pmid": "32128634",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Trifluridine/tipiracil plus best supportive care": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Trifluridine/tipiracil plus best supportive care",
+          "evidence": "eligible patients were randomized 2:1 to receive either oral trifluridine/tipiracil 35 mg/m2 twice daily plus best supportive care (BSC) or placebo twice daily plus BSC on days 1–5 and 8–12 of each 28-day cycle.",
+          "drugIds": [
+            "trifluridine-tipiracil"
+          ]
+        },
+        "Placebo plus best supportive care": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo plus best supportive care",
+          "evidence": "eligible patients were randomized 2:1 to receive either oral trifluridine/tipiracil 35 mg/m2 twice daily plus best supportive care (BSC) or placebo twice daily plus BSC on days 1–5 and 8–12 of each 28-day cycle."
+        }
+      },
+      "endpoints": {
+        "Time to deterioration of ECOG performance status to 2 or more": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a safety, patient-reported or event measure specific to this paper."
+        }
+      }
     },
     "32133606": {
-      "pmid": "32133606"
+      "pmid": "32133606",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Eribulin": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Eribulin",
+          "evidence": "patients with ≥ 2 previous chemotherapy regimens (including an anthracycline and taxane, for locally recurrent breast cancer or MBC) were randomised 2:1 to receive eribulin or TPC.",
+          "drugIds": [
+            "eribulin"
+          ]
+        },
+        "Treatment of physician's choice": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Treatment of physician's choice",
+          "evidence": "patients with ≥ 2 previous chemotherapy regimens (including an anthracycline and taxane, for locally recurrent breast cancer or MBC) were randomised 2:1 to receive eribulin or TPC."
+        },
+        "Baseline absolute lymphocyte count 1500/µL or higher": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "The cutoff value for baseline ALC and NLR was set at 1500/µl [14] and 3 [8], respectively.",
+          "biomarker": "Baseline absolute lymphocyte count"
+        },
+        "Baseline absolute lymphocyte count below 1500/µL": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "evidence": "The cutoff value for baseline ALC and NLR was set at 1500/µl [14] and 3 [8], respectively.",
+          "biomarker": "Baseline absolute lymphocyte count"
+        }
+      }
     }
   }
 }

@@ -284,6 +284,20 @@ describe("SSR handler & renderer", () => {
     expect(dir.status).toBe(200);
     expect(dir.html).toContain("KEYNOTE-522");
     expect(dir.html).toContain("7,139");
+    expect(dir.html).toContain("ent-sidebar");
+    expect(dir.html).toContain("ent-sticky-head");
+    expect(dir.html).toContain("Phase 3");
+    expect(dir.html).not.toContain("more-kinds-select");
+
+    const payloadsDir = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/payloads",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(payloadsDir.status).toBe(200);
+    expect(payloadsDir.html).toContain("ADC payloads");
+    expect(payloadsDir.html).toContain("DXd (deruxtecan)");
 
     const home = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/",

@@ -1,0 +1,445 @@
+{
+  "30569328": [
+    {
+      "id": "30569328-dose",
+      "cohort": "p723-all",
+      "endpoint": "Renal absorbed dose per cycle",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Full imaging",
+          "n": 80,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.9,
+            "spread": {
+              "type": "sd",
+              "value": 1.4
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "A total of 20 complete courses of treatment from 18 different patients (8 females, 10 males), resulting in a total of 80 cycles of therapy, were included in the analysis. The average and standard deviation of the injected radioactivity per cycle of treatment was 7756 ± 418 MBq. The average renal absorbed dose per cycle of treatment was measured as 2.9 ± 1.4 Gy, or 0.38 ± 0.19 Gy/GBq of injected Lutate.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Kidney dose per treatment cycle",
+      "measureUnit": "Gy"
+    },
+    {
+      "id": "30569328-method-1",
+      "cohort": "p723-validation",
+      "endpoint": "Renal dose difference from full imaging using population half-time with 4 h imaging",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Population half-time with 4 h imaging",
+          "n": 40,
+          "summary": {
+            "statistic": "mean",
+            "value": 59,
+            "spread": {
+              "type": "sd",
+              "value": 69
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "1 | 40 | 59 | 69 | 275 | 26",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Relative difference in estimated kidney dose",
+      "measureUnit": "%",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Method | N | Average difference (%) | Standard deviation (%) | Maximum difference (%) | Median difference (%)"
+      }
+    },
+    {
+      "id": "30569328-method-2",
+      "cohort": "p723-validation",
+      "endpoint": "Renal dose difference from full imaging using population half-time with 24 h imaging",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Population half-time with 24 h imaging",
+          "n": 40,
+          "summary": {
+            "statistic": "mean",
+            "value": 30,
+            "spread": {
+              "type": "sd",
+              "value": 19
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "2 | 40 | 30 | 19 | 80 | 27",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Relative difference in estimated kidney dose",
+      "measureUnit": "%",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Method | N | Average difference (%) | Standard deviation (%) | Maximum difference (%) | Median difference (%)"
+      }
+    },
+    {
+      "id": "30569328-method-3",
+      "cohort": "p723-subsequent",
+      "endpoint": "Renal dose difference from full imaging using individual first-cycle half-time with 4 h imaging",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Individual first-cycle half-time with 4 h imaging",
+          "n": 60,
+          "summary": {
+            "statistic": "mean",
+            "value": 13,
+            "spread": {
+              "type": "sd",
+              "value": 34
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "3 | 60 | 13 | 34 | 132 | 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Relative difference in estimated kidney dose",
+      "measureUnit": "%",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Method | N | Average difference (%) | Standard deviation (%) | Maximum difference (%) | Median difference (%)"
+      },
+      "sourceConflict": {
+        "text": "Similarly, the use of 4 h imaging only in conjunction with a cycle 1 derived patient-specific half-time (method 3) demonstrated relatively large random differences with limits of agreement 14 ± 68%.",
+        "location": "Results",
+        "note": "The text centres the agreement limits at 14%, while Table 1 and the abstract give a mean difference of 13%."
+      }
+    },
+    {
+      "id": "30569328-method-4",
+      "cohort": "p723-subsequent",
+      "endpoint": "Renal dose difference from full imaging using individual first-cycle half-time with 24 h imaging",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Individual first-cycle half-time with 24 h imaging",
+          "n": 60,
+          "summary": {
+            "statistic": "mean",
+            "value": 2,
+            "spread": {
+              "type": "sd",
+              "value": 16
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "4 | 60 | 2 | 16 | 45 | 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Relative difference in estimated kidney dose",
+      "measureUnit": "%",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Method | N | Average difference (%) | Standard deviation (%) | Maximum difference (%) | Median difference (%)"
+      }
+    },
+    {
+      "id": "30569328-method-5",
+      "cohort": "p723-subsequent",
+      "endpoint": "Renal dose difference from full imaging using first-cycle activity fraction with 4 h and 24 h imaging",
+      "population": "Neuroendocrine tumours treated with lutetium-177 DOTATATE, complete four-cycle courses",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "First-cycle activity fraction with 4 h and 24 h imaging",
+          "n": 60,
+          "summary": {
+            "statistic": "mean",
+            "value": 14,
+            "spread": {
+              "type": "sd",
+              "value": 16
+            }
+          }
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "5 | 60 | 14 | 16 | 89 | 10",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6300448/"
+      },
+      "measure": "Relative difference in estimated kidney dose",
+      "measureUnit": "%",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Method | N | Average difference (%) | Standard deviation (%) | Maximum difference (%) | Median difference (%)"
+      }
+    }
+  ],
+  "25103565": [
+    {
+      "id": "25103565-ar",
+      "cohort": "p723-clinical",
+      "endpoint": "PIK3CA mutation prevalence",
+      "population": "Triple-negative breast cancer clinical samples grouped by androgen receptor staining",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Androgen receptor positive",
+          "percent": 40,
+          "numerator": 10,
+          "denominator": 25
+        },
+        {
+          "group": "Androgen receptor negative",
+          "percent": 4,
+          "numerator": 1,
+          "denominator": 25
+        }
+      ],
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Consistent with our observations and ruling out in vitro selection for PIK3CA mutations in AR + LAR cell lines, we found that PIK3CA mutations were significantly (P <0.002) enriched in AR + (10/25, 40%) versus AR- TNBCs (1/25, 4%) (Figure 1A).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4187324/"
+      },
+      "assessment": "Sanger sequencing of tumour DNA",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "less-than"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "To determine if PIK3CA mutations frequently arise in AR + TNBC, we performed Sanger sequencing on 26 AR + and 26 AR- TNBC clinical cases.",
+        "note": "The introductory count is 26 per group. Methods and the mutation fractions use 25 per group. Neither a two-sided Fisher test nor an uncorrected Pearson test reproduces the printed P bound from these counts."
+      }
+    },
+    {
+      "id": "25103565-overall",
+      "cohort": "p723-tcga",
+      "endpoint": "PIK3CA mutation prevalence",
+      "population": "Triple-negative breast cancers in The Cancer Genome Atlas",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "All classified tumours",
+          "percent": 9.8,
+          "numerator": 10,
+          "denominator": 102
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "PIK3CA mutations were relatively infrequent (10 of 102, 9.8%) in TNBC cases overall in TCGA dataset (Figure 1B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4187324/"
+      },
+      "assessment": "Tumour sequencing in The Cancer Genome Atlas"
+    },
+    {
+      "id": "25103565-lar",
+      "cohort": "p723-tcga",
+      "endpoint": "PIK3CA mutation prevalence",
+      "population": "Triple-negative breast cancers in The Cancer Genome Atlas by molecular subtype",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Luminal androgen receptor subtype",
+          "percent": 46.2,
+          "numerator": 6,
+          "denominator": 13
+        },
+        {
+          "group": "Other subtypes",
+          "percent": 4.5,
+          "numerator": 4,
+          "denominator": 89
+        }
+      ],
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "However, when sorted by subtype, PIK3CA mutations were significantly enriched among LAR TNBCs (6 of 13, 46.2%) compared to all other TNBC subtypes (4 of 89, 4.5%, P <0.0001), with a predominance of H1047R mutations, consistent with our findings above (Figure 1B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4187324/"
+      },
+      "assessment": "Tumour sequencing in The Cancer Genome Atlas",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    }
+  ],
+  "20510208": [
+    {
+      "id": "20510208-tlr2",
+      "cohort": "p723-tma",
+      "endpoint": "TLR2 staining of 2+ or higher",
+      "population": "Pancreatic adenocarcinoma tissue microarray",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Tumour tissue",
+          "percent": 70
+        },
+        {
+          "group": "Adjacent normal tissue",
+          "percent": 10
+        }
+      ],
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "TLR2 had strong staining in most tumor tissues and minimal staining in adjacent normal tissues. A large proportion (70%) of tumor samples scored with ≥2+ staining versus 10% staining in adjacent normal respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+      },
+      "assessment": "Immunohistochemistry on tissue microarray"
+    },
+    {
+      "id": "20510208-abcc3",
+      "cohort": "p723-tma",
+      "endpoint": "ABCC3 staining of 2+ or higher",
+      "population": "Pancreatic adenocarcinoma tissue microarray",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Tumour tissue",
+          "percent": 37
+        },
+        {
+          "group": "Adjacent normal tissue",
+          "percent": 29
+        }
+      ],
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "The differential in expression was not as compelling for ABCC3, with (≥2+) staining in only 37% in tumor versus 29% staining in adjacent normal respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+      },
+      "assessment": "Immunohistochemistry on tissue microarray"
+    },
+    {
+      "id": "20510208-coverage-46",
+      "cohort": "p723-array",
+      "endpoint": "TLR2 gene expression coverage",
+      "population": "Pancreatic tumour samples profiled by DNA microarray",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pancreatic tumour samples",
+          "percent": 64,
+          "denominator": 28
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "TLR2 | Toll-like receptor 2 | 64 | 2,3,9,10,12,15-25,27,28",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+      },
+      "assessment": "Gene expression profiling by DNA microarray",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Target | Gene Name | DNA Array Tumor Coverage % | Tumor samples covered, n = 28"
+      }
+    },
+    {
+      "id": "20510208-coverage-45",
+      "cohort": "p723-array",
+      "endpoint": "ABCC3 gene expression coverage",
+      "population": "Pancreatic tumour samples profiled by DNA microarray",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pancreatic tumour samples",
+          "percent": 75,
+          "denominator": 28
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "ABCC3 | ATP-binding cassette, sub-family C, member 3 | 75 | 1-3,5,8,9,11-13,15,17-25,27,28",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+      },
+      "assessment": "Gene expression profiling by DNA microarray",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Target | Gene Name | DNA Array Tumor Coverage % | Tumor samples covered, n = 28"
+      }
+    },
+    {
+      "id": "20510208-coverage-23",
+      "cohort": "p723-array",
+      "endpoint": "Either ABCC3 or TLR2 gene expression coverage",
+      "population": "Pancreatic tumour samples profiled by DNA microarray",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pancreatic tumour samples",
+          "percent": 79,
+          "denominator": 28
+        }
+      ],
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "The relative coverage of the 28 pancreatic tumor samples based on the two targets identified in this study was evaluated using the DNA microarray expression data. The analysis revealed distinct differences in tumor coverage amongst the two targets. ABCC3 covered the broadest range of tumors and many, but not all (2, 10, 16) overlapped with tissues expressing TLR2 (Table 1). Hence, in combination, the two targets cover 79% of the tumor samples surveyed.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+      },
+      "assessment": "Gene expression profiling by DNA microarray"
+    }
+  ]
+}

@@ -1,0 +1,911 @@
+{
+  "33163408": [
+    {
+      "id": "33163408-orr-mono",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate to anti-PD-1 monotherapy",
+      "endpointDefinition": "Complete or partial response per immune-related RECIST before any additional subtotal thermal ablation",
+      "endpointType": "clinical",
+      "population": "NCT03939975, advanced hepatocellular carcinoma after sorafenib failure treated with nivolumab or pembrolizumab monotherapy (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Radiological response evaluated every 6 to 8 weeks per immune-related RECIST during anti-PD-1 monotherapy",
+      "groups": [
+        {
+          "group": "Anti-PD-1 monotherapy",
+          "percent": 10,
+          "numerator": 5,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "An objective response was detected in five (10%) of the 50 patients who were treated with anti-PD-1 monotherapy."
+      }
+    },
+    {
+      "id": "33163408-orr-combined",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate with anti-PD-1 plus subtotal thermal ablation strategy",
+      "endpointDefinition": "Complete or partial response per immune-related RECIST across all 50 enrolled patients after adding subtotal thermal ablation in eligible patients with stable disease or atypical progression",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response per immune-related RECIST with combined anti-PD-1 and optional subtotal thermal ablation",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "percent": 24,
+          "numerator": 12,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "Thus, the objective response rate (ORR) of the 50 patients was increased to 24% (12 in 50 patients) by treating with the combined therapy."
+      }
+    },
+    {
+      "id": "33163408-cr-combined",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate with anti-PD-1 plus subtotal thermal ablation strategy",
+      "endpointDefinition": "Disappearance of all lesions per immune-related RECIST",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response per immune-related RECIST with combined anti-PD-1 and optional subtotal thermal ablation",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "percent": 8,
+          "numerator": 4,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Table 3, Complete response",
+        "text": "Complete response | 2 (4%) | 4 (8%)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | (n = 50) | (n = 50)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Response | Anti-PD-1 | Anti-PD-1 + ablation"
+      }
+    },
+    {
+      "id": "33163408-orr-ablation-subset",
+      "cohort": "p722-lyu-ablation",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response after adding subtotal thermal ablation",
+      "endpointDefinition": "Improved efficacy (complete or partial response) after adding subtotal thermal ablation in patients with stable disease or atypical progression on anti-PD-1 monotherapy",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients with stable disease or atypical progression on anti-PD-1 monotherapy who underwent additional subtotal thermal ablation (n = 33)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "as-treated",
+      "assessment": "Radiological response per immune-related RECIST after adding subtotal thermal ablation",
+      "groups": [
+        {
+          "group": "Subtotal thermal ablation added to anti-PD-1",
+          "percent": 21.2,
+          "numerator": 7,
+          "denominator": 33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "Seven (21.2%) of the 33 patients were recorded improved efficacy by combined therapy included 2 (6.1%) with a complete response and 5 (15.1%) with partial response."
+      }
+    },
+    {
+      "id": "33163408-cr-ablation-subset",
+      "cohort": "p722-lyu-ablation",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response after adding subtotal thermal ablation",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients with stable disease or atypical progression on anti-PD-1 monotherapy who underwent additional subtotal thermal ablation (n = 33)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "as-treated",
+      "assessment": "Radiological response per immune-related RECIST after adding subtotal thermal ablation",
+      "groups": [
+        {
+          "group": "Subtotal thermal ablation added to anti-PD-1",
+          "percent": 6.1,
+          "numerator": 2,
+          "denominator": 33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "Seven (21.2%) of the 33 patients were recorded improved efficacy by combined therapy included 2 (6.1%) with a complete response and 5 (15.1%) with partial response."
+      }
+    },
+    {
+      "id": "33163408-dcr-combined",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control rate with anti-PD-1 plus subtotal thermal ablation strategy",
+      "endpointDefinition": "Complete response, partial response, or stable disease lasting at least 3 months",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response per immune-related RECIST with combined therapy",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "percent": 60,
+          "numerator": 30,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "Disease control was detected in 30 (60%) of the 50 patients with combined therapy (Table 3)."
+      }
+    },
+    {
+      "id": "33163408-dor-responders",
+      "cohort": "p722-lyu-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients achieving complete or partial response (n = 12)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 12,
+      "timeOrigin": "first-response",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Responders",
+          "n": 12,
+          "median": 21.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.7,
+            "upper": 28.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Efficacy",
+        "text": "At data cutoff, 5 (41.7%) responders were ongoing, and the median duration of response of the 12 responders was 21.4 months (95%CI, 14.7–28.1)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-ttp-median",
+      "cohort": "p722-lyu-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to progression",
+      "endpointDefinition": "Time from the first dose of anti-PD-1 drug until the first typical disease progression",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "median": 6.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.6,
+            "upper": 11.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "Forty-one (82%) of the 50 patients had disease progression or died until the last follow-up. The median TTP was 6.1 months (95%CI, 2.6–11.2), and the median PFS was 5 months (95%CI, 2.9–7.1)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-pfs-median",
+      "cohort": "p722-lyu-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from first day of immunotherapy to first typical disease progression or death, whichever occurred earlier",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 50,
+      "nEvents": 41,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "median": 5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.9,
+            "upper": 7.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "Forty-one (82%) of the 50 patients had disease progression or died until the last follow-up. The median TTP was 6.1 months (95%CI, 2.6–11.2), and the median PFS was 5 months (95%CI, 2.9–7.1)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-pfs-6m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months PFS rates of the 50 patients were 44, 34, and 11.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-pfs-12m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months PFS rates of the 50 patients were 44, 34, and 11.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-pfs-24m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 11.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months PFS rates of the 50 patients were 44, 34, and 11.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-median",
+      "cohort": "p722-lyu-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from first immunotherapy to death of any cause",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 50,
+      "nEvents": 32,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "median": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.7,
+            "upper": 26.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "Thirty-two (64%) patients had died, and the median OS was 16.9 months (95%CI, 7.7–26.1) (Supplementary Figure 2)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-6m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 78
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months OS rates were 78, 56, and 35.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-12m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 56
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months OS rates were 78, 56, and 35.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-24m",
+      "cohort": "p722-lyu-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, all enrolled patients with advanced hepatocellular carcinoma after sorafenib failure (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus subtotal thermal ablation strategy",
+          "n": 50,
+          "percent": 35.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The estimated 6-, 12-, and 24-months OS rates were 78, 56, and 35.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-pfs-by-dc-median",
+      "cohort": "p722-lyu-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients with disease control lasting at least 3 months versus those without disease control (n = 50)",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Disease control (at least 3 months)",
+          "median": 16.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 25.7
+          }
+        },
+        {
+          "group": "Without disease control",
+          "median": 2.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.2,
+            "upper": 3.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The median PFS [16.4 months [95% CI, 7.1–25.7] vs. 2.6 months [2.2–3.0]; hazard ratio [HR], 0.181 [95% CI, 0.9–0.364]; P < 0.001] and median OS [27 months [11.5–42.5] vs. 6.6 months [5.3–7.9]; 0.228 [0.109–0.478]; P < 0.001] was significantly longer in patients with disease control (lasted at least 3 months) compared with those who without (Supplementary Figure 3)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-by-dc-median",
+      "cohort": "p722-lyu-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients with disease control lasting at least 3 months versus those without disease control (n = 50)",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Disease control (at least 3 months)",
+          "median": 27,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.5,
+            "upper": 42.5
+          }
+        },
+        {
+          "group": "Without disease control",
+          "median": 6.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 7.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The median PFS [16.4 months [95% CI, 7.1–25.7] vs. 2.6 months [2.2–3.0]; hazard ratio [HR], 0.181 [95% CI, 0.9–0.364]; P < 0.001] and median OS [27 months [11.5–42.5] vs. 6.6 months [5.3–7.9]; 0.228 [0.109–0.478]; P < 0.001] was significantly longer in patients with disease control (lasted at least 3 months) compared with those who without (Supplementary Figure 3)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-os-by-dc-hr",
+      "cohort": "p722-lyu-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03939975, patients with disease control lasting at least 3 months versus those without disease control (n = 50)",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "nAnalysed": 50,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.9,
+        "unit": "months"
+      },
+      "group": "Disease control (at least 3 months)",
+      "referenceGroup": "Without disease control",
+      "estimate": 0.228,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.109,
+        "upper": 0.478
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "The median PFS [16.4 months [95% CI, 7.1–25.7] vs. 2.6 months [2.2–3.0]; hazard ratio [HR], 0.181 [95% CI, 0.9–0.364]; P < 0.001] and median OS [27 months [11.5–42.5] vs. 6.6 months [5.3–7.9]; 0.228 [0.109–0.478]; P < 0.001] was significantly longer in patients with disease control (lasted at least 3 months) compared with those who without (Supplementary Figure 3)."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "With a median follow-up of 17.9 months (range, 4.6–41.6) by Mar 31, 2019, 47 (94%) of the 50 patients discontinued immunotherapy."
+      }
+    },
+    {
+      "id": "33163408-ae-pd1-any",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Any anti-PD-1 inhibitor-related adverse event",
+      "endpointType": "safety",
+      "population": "NCT03939975, all enrolled patients who received at least one dose of anti-PD-1 inhibitor (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Continuously during immunotherapy and up to 90 days after the last dose per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus optional subtotal thermal ablation",
+          "percent": 82,
+          "numerator": 41,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Safety",
+        "text": "At least one anti-PD-1 inhibitor-related toxicity has occurred in 41 (82%) of the 50 patients and, among those, 7 (14%) were as serious AEs."
+      }
+    },
+    {
+      "id": "33163408-ae-pd1-serious",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Serious anti-PD-1 inhibitor-related adverse events",
+      "endpointType": "safety",
+      "population": "NCT03939975, all enrolled patients who received at least one dose of anti-PD-1 inhibitor (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Continuously during immunotherapy and up to 90 days after the last dose per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus optional subtotal thermal ablation",
+          "percent": 14,
+          "numerator": 7,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Safety",
+        "text": "At least one anti-PD-1 inhibitor-related toxicity has occurred in 41 (82%) of the 50 patients and, among those, 7 (14%) were as serious AEs."
+      }
+    },
+    {
+      "id": "33163408-ae-pd1-discontinue",
+      "cohort": "p722-lyu-all",
+      "kind": "reported-percentage",
+      "endpoint": "Immunotherapy discontinuation due to adverse events",
+      "endpointType": "safety",
+      "population": "NCT03939975, all enrolled patients who received at least one dose of anti-PD-1 inhibitor (n = 50)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "During immunotherapy and up to 90 days after the last dose per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Anti-PD-1 plus optional subtotal thermal ablation",
+          "percent": 8,
+          "numerator": 4,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Safety",
+        "text": "Four (8%) of the 50 patients had to discontinue immunotherapy due to AEs."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "NCT03939975, all enrolled patients who received at least one dose of anti-PD-1 inhibitor (n = 50)",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Anti-PD-1 inhibitor-related AEs",
+          "denominator": 50
+        }
+      ],
+      "events": [
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "Anti-PD-1 inhibitor-related AEs", "n": 1, "percent": 2 }]
+        },
+        {
+          "term": "Hyperbilirubinemia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "Anti-PD-1 inhibitor-related AEs", "n": 2, "percent": 4 }]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "Anti-PD-1 inhibitor-related AEs", "n": 1, "percent": 2 }]
+        },
+        {
+          "term": "Hypoleukemia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "Anti-PD-1 inhibitor-related AEs", "n": 1, "percent": 2 }]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "Anti-PD-1 inhibitor-related AEs", "n": 1, "percent": 2 }]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Table 2, Anti-PD-1 inhibitor-related AEs",
+        "text": "Pneumonitis 5 (10) 4 (8) 1 (2) Hyperbilirubinemia 4 (8) 2 (4) 2 (4) Hypothyroidism 4 (8) 3 (6) 1 (2) Pruritus 4 (8) 4 (8) 0 Rash 4 (8) 4 (8) 0 Hyperthyroidism 3 (6) 3 (6) 0 Hypoalbuminemia 3 (6) 3 (6) 0 Hypoleukemia 3 (6) 2 (4) 1 (2) Thrombocytopenia 3 (6) 2 (4) 1 (2)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " |  | n = 50 | "
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Anti-PD-1 inhibitor-related AEs | Any grade | Grade 1–2 | Grade 3–4"
+      }
+    },
+    {
+      "id": "33163408-ae-ablation-transaminitis",
+      "cohort": "p722-lyu-ablation",
+      "kind": "reported-percentage",
+      "endpoint": "Grade C transaminase increase per ablation session",
+      "endpointDefinition": "Major ablation-related complication (Society of Interventional Radiology Grade C transaminase increase) within 30 days of ablation across 47 sessions in 33 patients",
+      "endpointType": "safety",
+      "population": "NCT03939975, 47 subtotal thermal ablation sessions performed in 33 patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Periprocedural (0 to 24 h and 1 to 30 days) complications per Society of Interventional Radiology classification",
+      "groups": [
+        {
+          "group": "Subtotal thermal ablation sessions",
+          "percent": 19.1,
+          "numerator": 9,
+          "denominator": 47
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Safety",
+        "text": "Transaminase increase (Grade C) was the most frequent major complication occurred in 9 (19.1%) of the 47 ablation sessions."
+      }
+    },
+    {
+      "id": "33163408-tgkr-ge2",
+      "cohort": "p722-lyu-tgk",
+      "kind": "reported-percentage",
+      "endpoint": "Tumour growth kinetics ratio at least 2 during anti-PD-1 therapy",
+      "endpointDefinition": "Ratio of tumour growth kinetics during anti-PD-1 therapy to tumour growth kinetics on the last prior treatment of at least 2",
+      "endpointType": "biomarker",
+      "population": "NCT03939975, patients with tumours evaluable for tumour growth kinetics both on last prior treatment and on anti-PD-1 therapy (n = 41)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Comparison of RECIST target-lesion tumour growth kinetics on last prior treatment versus anti-PD-1 therapy",
+      "groups": [
+        {
+          "group": "TGK-evaluable patients",
+          "percent": 9.8,
+          "numerator": 4,
+          "denominator": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "location": "Results, Outcomes",
+        "text": "Forty-one patients had tumors that were evaluable for TGK calculation both on last treatment and immunotherapy, among them, 4 (9.8%) patients had TGKR ≥ 2, 2 (4.9%) patients had TGKR between 1 and 2, 21 (51.2%) patients had TGKR between 0 and 1, and 14 (34.1%) patients had TGKR <0 (Supplementary Figure 4)."
+      }
+    }
+  ]
+}

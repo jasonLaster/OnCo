@@ -1,48 +1,84 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  useDeferredValue,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { useQuery } from "convex/react";
 import { makeFunctionReference } from "convex/server";
 import {
+  Activity,
+  AlertTriangle,
+  ArrowLeftRight,
   ArrowRight,
+  ArrowUpRight,
   Atom,
+  BarChart3,
   BookMarked,
   BookOpen,
   Boxes,
   Building2,
   Calendar,
+  CheckCircle2,
+  ClipboardCheck,
+  CornerDownLeft,
+  Crosshair,
   Dna,
+  FileCheck2,
   FileText,
   FlaskConical,
+  GitBranch,
   GitFork,
-  Goal,
+  HelpCircle,
   Hospital,
+  Layers,
   Library,
   Lightbulb,
-  Map,
+  Map as MapIcon,
   Microscope,
   Pill,
+  Scale,
   ScanLine,
   ScrollText,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   Signpost,
+  TrendingUp,
   UserRound,
   Waypoints,
   X,
   type LucideIcon,
 } from "lucide-react";
-import { api, type OverviewData, type Stats } from "../api";
-import { count, label } from "../format";
-import type { IngestSummary } from "../Ingest";
+import { api, type ClaimRow, type Entity, type Evidence, type OverviewData, type Stats } from "../api";
+import { count } from "../format";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
-import { kindLabel } from "./entityModel";
 import {
+  TECHNICAL_WALKTHROUGH_URL,
+  WALKTHROUGH_ENDPOINTS,
   buildEntityGrid,
   buildPipelineRows,
   type EvalSuiteSummary,
 } from "./landingModel";
-import { claimHref, decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
+import {
+  buildPrefetchEntityIdBatches,
+  canonicalConvexQuery,
+  highlightQuerySegments,
+  isDirectIdentifierQuery,
+  rankArgumentGraphResults,
+  rankEntityResults,
+  type ArgumentIconKind,
+  type GraphSearchScope,
+  type SearchBadge,
+  type SearchBadgeIcon,
+} from "./landingSearch";
+import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
-const ingestSummaryQuery = makeFunctionReference<"query", Record<string, never>, IngestSummary>("ingestQueue:summary");
 const evalsCatalogQuery = makeFunctionReference<"query", Record<string, never>, EvalSuiteSummary[]>("evals:catalog");
 
 const KIND_ICONS: Record<string, LucideIcon> = {
@@ -50,7 +86,7 @@ const KIND_ICONS: Record<string, LucideIcon> = {
   trial: FlaskConical,
   paper: FileText,
   drug: Pill,
-  target: Goal,
+  target: Crosshair,
   biomarker: Dna,
   pathway: Waypoints,
   institution: Hospital,
@@ -60,7 +96,7 @@ const KIND_ICONS: Record<string, LucideIcon> = {
   technology: Atom,
   term: BookOpen,
   year: Calendar,
-  roadmap: Map,
+  roadmap: MapIcon,
   collection: Library,
   idea: Lightbulb,
   protocol: ScrollText,
@@ -69,7 +105,35 @@ const KIND_ICONS: Record<string, LucideIcon> = {
   bottleneck: ScanLine,
 };
 
-type GraphSearchScope = "all" | "claims" | "decisions" | "evidence";
+const ARGUMENT_ICONS: Record<ArgumentIconKind, LucideIcon> = {
+  decision: Scale,
+  "claim-effect": TrendingUp,
+  "claim-translation": ArrowLeftRight,
+  "claim-safety": ShieldAlert,
+  "claim-absence": HelpCircle,
+  "claim-prognosis": Activity,
+  "claim-practice": ClipboardCheck,
+  "claim-rate": BarChart3,
+  claim: FileCheck2,
+  "evidence-effect": BarChart3,
+  "evidence-safety": AlertTriangle,
+  "evidence-rate": BarChart3,
+  evidence: FlaskConical,
+  "facet-cancer": Microscope,
+  "facet-drug": Pill,
+  "facet-target": Crosshair,
+  facet: Layers,
+};
+
+const BADGE_ICONS: Record<SearchBadgeIcon, LucideIcon> = {
+  check: CheckCircle2,
+  conflict: AlertTriangle,
+  shield: ShieldCheck,
+  branch: GitBranch,
+  flask: FlaskConical,
+  layers: Layers,
+  doc: FileText,
+};
 
 const ENTITY_QUICK_LINKS: readonly { label: string; href: string }[] = [
   { label: "Triple-negative breast cancer", href: entityHref("tnbc", "cancer") },
@@ -85,7 +149,7 @@ const GRAPH_QUICK_LINKS: readonly { label: string; href: string }[] = [
   { label: "Translation assumptions", href: filterClaimsHref({ focus: "transfer" }) },
 ];
 
-function useDebounced(value: string, ms = 180): string {
+function useDebounced(value: string, ms = 110): string {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
     const id = setTimeout(() => setDebounced(value), ms);
@@ -94,48 +158,297 @@ function useDebounced(value: string, ms = 180): string {
   return debounced;
 }
 
-function EntitySearchBox({ onNavigate }: { onNavigate: (to: string) => void }) {
+function entityIconTone(kind: string): string {
+  if (kind === "cancer") return "is-cancer";
+  if (kind === "drug") return "is-drug";
+  if (kind === "target" || kind === "biomarker" || kind === "pathway") return "is-target";
+  if (kind === "trial") return "is-trial";
+  if (kind === "paper") return "is-paper";
+  if (kind === "technology" || kind === "section") return "is-tech";
+  return "is-neutral";
+}
+
+function HighlightedTitle({ text, query }: { text: string; query: string }) {
+  const segments = useMemo(() => highlightQuerySegments(text, query), [text, query]);
+  return (
+    <strong className="land-hit-title">
+      {segments.map((seg, i) =>
+        seg.match ? (
+          <mark key={i} className="land-hit-mark">
+            {seg.text}
+          </mark>
+        ) : (
+          <span key={i}>{seg.text}</span>
+        ),
+      )}
+    </strong>
+  );
+}
+
+function HitBadge({ badge }: { badge: SearchBadge }) {
+  const BadgeIcon = badge.icon ? BADGE_ICONS[badge.icon] : null;
+  return (
+    <span className={`land-hit-badge is-${badge.tone}`}>
+      {BadgeIcon && <BadgeIcon size={11.5} strokeWidth={2.1} aria-hidden="true" />}
+      <span>{badge.label}</span>
+    </span>
+  );
+}
+
+function EntitySearchBox({
+  stats,
+  onNavigate,
+}: {
+  stats: Stats | null;
+  onNavigate: (to: string) => void;
+}) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const debounced = useDebounced(q.trim(), 180);
-  const activeQuery = debounced.length >= 2 ? debounced : "";
-  const results = useQuery(
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const entityCacheRef = useRef<Map<string, Entity>>(new Map());
+  const listboxId = useId();
+
+  // Warm client cache with top foundational cancers, drugs, and targets/modalities for 0ms fuzzy matching
+  const prefetchBatches = useMemo(() => buildPrefetchEntityIdBatches(stats), [stats]);
+  const prefetchedCancers = useQuery(
     api.searchEntities,
-    activeQuery ? { q: activeQuery, limit: 6 } : "skip",
+    prefetchBatches.cancers.length ? { entityIds: prefetchBatches.cancers } : "skip",
   );
+  const prefetchedDrugs = useQuery(
+    api.searchEntities,
+    prefetchBatches.drugs.length ? { entityIds: prefetchBatches.drugs } : "skip",
+  );
+  const prefetchedTargets = useQuery(
+    api.searchEntities,
+    prefetchBatches.targets.length ? { entityIds: prefetchBatches.targets } : "skip",
+  );
+
+  const rawQuery = q.trim();
+  const deferredQuery = useDeferredValue(rawQuery);
+  const debounced = useDebounced(rawQuery, 110);
+  const activeQuery = debounced.length >= 2 ? debounced : "";
+  const convexQ = activeQuery ? canonicalConvexQuery(activeQuery) : "";
+  const isExactId = activeQuery ? isDirectIdentifierQuery(activeQuery) : false;
+
+  // Parallel live Convex searches across general corpus + high-signal foundational kinds
+  const liveAll = useQuery(
+    api.searchEntities,
+    convexQ ? { q: convexQ, limit: 24 } : "skip",
+  );
+  const liveCancers = useQuery(
+    api.searchEntities,
+    convexQ && !isExactId ? { q: convexQ, kind: "cancer", limit: 12 } : "skip",
+  );
+  const liveDrugs = useQuery(
+    api.searchEntities,
+    convexQ && !isExactId ? { q: convexQ, kind: "drug", limit: 8 } : "skip",
+  );
+  const liveTargets = useQuery(
+    api.searchEntities,
+    convexQ && !isExactId ? { q: convexQ, kind: "target", limit: 8 } : "skip",
+  );
+
+  // Merge newly received entities into the bounded session cache
+  useEffect(() => {
+    const cache = entityCacheRef.current;
+    const addBatch = (items?: readonly Entity[]) => {
+      if (!items) return;
+      for (const item of items) {
+        cache.set(item.entityId, item);
+      }
+      if (cache.size > 450) {
+        const overflow = cache.size - 450;
+        let removed = 0;
+        for (const key of cache.keys()) {
+          cache.delete(key);
+          removed++;
+          if (removed >= overflow) break;
+        }
+      }
+    };
+    addBatch(prefetchedCancers?.items);
+    addBatch(prefetchedDrugs?.items);
+    addBatch(prefetchedTargets?.items);
+    addBatch(liveAll?.items);
+    addBatch(liveCancers?.items);
+    addBatch(liveDrugs?.items);
+    addBatch(liveTargets?.items);
+  }, [prefetchedCancers, prefetchedDrugs, prefetchedTargets, liveAll, liveCancers, liveDrugs, liveTargets]);
+
+  const { hits, livePending } = useMemo(() => {
+    if (deferredQuery.length < 1) return { hits: [], livePending: false };
+
+    const candidates: Entity[] = [];
+    const liveIds = new Set<string>();
+    const pushList = (items: readonly Entity[] | undefined, isLive: boolean) => {
+      if (!items) return;
+      for (const e of items) {
+        candidates.push(e);
+        if (isLive) liveIds.add(e.entityId);
+      }
+    };
+
+    // Live hits first so they take precedence during dedupe, then prefetched & cached entities
+    if (deferredQuery.length >= 2) {
+      pushList(liveCancers?.items, true);
+      pushList(liveTargets?.items, true);
+      pushList(liveDrugs?.items, true);
+      pushList(liveAll?.items, true);
+    }
+    pushList(prefetchedCancers?.items, false);
+    pushList(prefetchedDrugs?.items, false);
+    pushList(prefetchedTargets?.items, false);
+    for (const cached of entityCacheRef.current.values()) {
+      candidates.push(cached);
+    }
+
+    const pending =
+      rawQuery.length >= 2 &&
+      (rawQuery !== debounced ||
+        (Boolean(convexQ) &&
+          (liveAll === undefined ||
+            (!isExactId && (liveCancers === undefined || liveDrugs === undefined || liveTargets === undefined)))));
+
+    return {
+      hits: rankEntityResults(deferredQuery, candidates, { liveEntityIds: liveIds, limit: 8 }),
+      livePending: pending,
+    };
+  }, [
+    deferredQuery,
+    rawQuery,
+    debounced,
+    convexQ,
+    isExactId,
+    liveAll,
+    liveCancers,
+    liveDrugs,
+    liveTargets,
+    prefetchedCancers,
+    prefetchedDrugs,
+    prefetchedTargets,
+  ]);
+
+  const seeAllHref = entitiesHref("", { q: rawQuery });
+  const footerIndex = hits.length;
+
+  useEffect(() => {
+    setActiveIndex(prev => (prev > hits.length ? hits.length : prev));
+  }, [hits.length]);
+
+  useEffect(() => {
+    if (activeIndex >= 0 && listRef.current) {
+      const el = listRef.current.querySelector<HTMLElement>(`[data-opt-index="${activeIndex}"]`);
+      el?.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex]);
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+      }
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = q.trim();
+  const navigateToActive = (index: number) => {
     setOpen(false);
-    onNavigate(trimmed ? entitiesHref("", { q: trimmed }) : entitiesHref());
+    setActiveIndex(-1);
+    if (index >= 0 && index < hits.length && hits[index]) {
+      onNavigate(hits[index]!.href);
+    } else {
+      onNavigate(rawQuery ? seeAllHref : entitiesHref());
+    }
   };
 
-  const items = results?.items ?? [];
-  const showMenu = open && activeQuery.length >= 2 && (results === undefined || items.length > 0);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (open && activeIndex >= 0) {
+      navigateToActive(activeIndex);
+      return;
+    }
+    setOpen(false);
+    setActiveIndex(-1);
+    onNavigate(rawQuery ? seeAllHref : entitiesHref());
+  };
+
+  const onContainerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      if (open) {
+        e.preventDefault();
+        setOpen(false);
+        setActiveIndex(-1);
+        inputRef.current?.focus();
+      }
+      return;
+    }
+    if (rawQuery.length < 1) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setActiveIndex(0);
+        return;
+      }
+      setActiveIndex(prev => (prev < footerIndex ? prev + 1 : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setActiveIndex(footerIndex);
+        return;
+      }
+      if (activeIndex <= 0) {
+        setActiveIndex(-1);
+        inputRef.current?.focus();
+      } else {
+        setActiveIndex(prev => prev - 1);
+      }
+    } else if (e.key === "Enter" && open && activeIndex >= 0) {
+      e.preventDefault();
+      navigateToActive(activeIndex);
+    }
+  };
+
+  const showMenu = open && rawQuery.length >= 1 && (rawQuery.length >= 2 || hits.length > 0);
+  const activeOptionId =
+    showMenu && activeIndex >= 0
+      ? activeIndex < hits.length
+        ? `${listboxId}-opt-${activeIndex}`
+        : `${listboxId}-opt-all`
+      : undefined;
 
   return (
     <div className="land-search-block" ref={wrapRef}>
-      <div className="land-search-anchor">
+      <div className="land-search-anchor" onKeyDown={onContainerKeyDown}>
         <form className="land-search-form" onSubmit={submit} role="search" aria-label="Search oncology entities">
           <label className="land-search-field">
-            <Search size={18} aria-hidden="true" />
+            <Search size={18} className="land-search-icon" aria-hidden="true" />
             <input
-              type="search"
+              ref={inputRef}
+              type="text"
+              inputMode="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              data-search-input="true"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={showMenu}
+              aria-controls={showMenu ? listboxId : undefined}
+              aria-activedescendant={activeOptionId}
               value={q}
               onFocus={() => setOpen(true)}
               onChange={e => {
                 setQ(e.target.value);
                 setOpen(true);
+                setActiveIndex(-1);
               }}
               placeholder="Search cancers, drugs, targets, trials, papers, PMID or NCT…"
               aria-label="Search cancers, drugs, targets, trials, papers, PMID or NCT"
@@ -148,6 +461,8 @@ function EntitySearchBox({ onNavigate }: { onNavigate: (to: string) => void }) {
                 onClick={() => {
                   setQ("");
                   setOpen(false);
+                  setActiveIndex(-1);
+                  inputRef.current?.focus();
                 }}
               >
                 <X size={15} />
@@ -160,35 +475,87 @@ function EntitySearchBox({ onNavigate }: { onNavigate: (to: string) => void }) {
         </form>
 
         {showMenu && (
-          <div className="land-dropdown" role="listbox" aria-label="Matching entities">
-            {results === undefined ? (
-              <div className="land-dropdown-status">Searching corpus…</div>
+          <div
+            ref={listRef}
+            id={listboxId}
+            className={"land-dropdown" + (livePending ? " is-syncing" : "")}
+            role="listbox"
+            aria-label="Matching entities"
+          >
+            <div className="land-dropdown-progress" aria-hidden="true" />
+            {hits.length === 0 && livePending ? (
+              <div className="land-dropdown-status">Searching knowledge graph…</div>
+            ) : hits.length === 0 ? (
+              <div className="land-dropdown-status">No entities matched “{rawQuery}”.</div>
             ) : (
               <>
-                {items.map(e => (
-                  <a
-                    key={e.entityId}
-                    href={entityHref(e.entityId, e.kind)}
-                    className="land-dropdown-item"
-                    onClick={() => setOpen(false)}
-                  >
-                    <span className="land-dropdown-kind">{kindLabel(e.kind)}</span>
-                    <span className="land-dropdown-main">
-                      <strong>{e.name}</strong>
-                      {e.tldr && <small>{e.tldr}</small>}
-                    </span>
-                    <ArrowRight size={14} className="land-dropdown-arrow" aria-hidden="true" />
-                  </a>
-                ))}
-                <a
-                  href={entitiesHref("", { q: activeQuery })}
-                  className="land-dropdown-all"
-                  onClick={() => setOpen(false)}
-                >
-                  See all matches for “{activeQuery}” <ArrowRight size={13} aria-hidden="true" />
-                </a>
+                <div className="land-dropdown-bar">
+                  <span>Knowledge graph matches</span>
+                  <span className="land-kbd-hints" aria-hidden="true">
+                    <kbd className="land-kbd">↑↓</kbd> navigate
+                    <kbd className="land-kbd">↵</kbd> open
+                    <kbd className="land-kbd">esc</kbd> close
+                  </span>
+                </div>
+                {hits.map((hit, idx) => {
+                  const Icon = KIND_ICONS[hit.kind] ?? Boxes;
+                  const isActive = idx === activeIndex;
+                  const tone = entityIconTone(hit.kind);
+                  return (
+                    <a
+                      key={hit.entityId}
+                      id={`${listboxId}-opt-${idx}`}
+                      data-opt-index={idx}
+                      role="option"
+                      aria-selected={isActive}
+                      href={hit.href}
+                      className={"land-dropdown-item" + (isActive ? " is-active" : "")}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => {
+                        setOpen(false);
+                        setActiveIndex(-1);
+                      }}
+                    >
+                      <span className="land-dropdown-main">
+                        <span className="land-hit-top">
+                          <span className={`land-hit-kind ${tone}`}>
+                            <Icon size={13} strokeWidth={2.1} aria-hidden="true" />
+                            <span>{hit.kindLabel}</span>
+                          </span>
+                          {hit.badges.slice(0, 2).map(b => (
+                            <HitBadge key={b.label} badge={b} />
+                          ))}
+                          {hit.meta.length > 0 && (
+                            <span className="land-hit-meta">{hit.meta.join(" · ")}</span>
+                          )}
+                        </span>
+                        <HighlightedTitle text={hit.title} query={rawQuery} />
+                        {hit.description && <small className="land-hit-desc">{hit.description}</small>}
+                      </span>
+                      <span className="land-dropdown-action" aria-hidden="true">
+                        {isActive ? <CornerDownLeft size={14} /> : <ArrowRight size={14} />}
+                      </span>
+                    </a>
+                  );
+                })}
               </>
             )}
+            <a
+              id={`${listboxId}-opt-all`}
+              data-opt-index={footerIndex}
+              role="option"
+              aria-selected={activeIndex === footerIndex}
+              href={seeAllHref}
+              className={"land-dropdown-all" + (activeIndex === footerIndex ? " is-active" : "")}
+              onMouseEnter={() => setActiveIndex(footerIndex)}
+              onClick={() => {
+                setOpen(false);
+                setActiveIndex(-1);
+              }}
+            >
+              <span>See all matches for “{rawQuery}”</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </a>
           </div>
         )}
       </div>
@@ -215,73 +582,237 @@ function ArgumentGraphSearchBox({
   const [scope, setScope] = useState<GraphSearchScope>("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const debounced = useDebounced(q.trim(), 180);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const claimCacheRef = useRef<Map<string, ClaimRow>>(new Map());
+  const evidenceCacheRef = useRef<Map<string, Evidence>>(new Map());
+  const listboxId = useId();
+
+  const rawQuery = q.trim();
+  const deferredQuery = useDeferredValue(rawQuery);
+  const debounced = useDebounced(rawQuery, 110);
   const activeQuery = debounced.length >= 2 ? debounced : "";
+  const convexQ = activeQuery ? canonicalConvexQuery(activeQuery) : "";
+
+  const wantsClaims = scope === "all" || scope === "claims";
+  const wantsEvidence = scope === "all" || scope === "evidence";
 
   const searchClaims = useQuery(
     api.searchClaims,
-    activeQuery && (scope === "all" || scope === "claims")
-      ? { q: activeQuery, sort: "relevance", limit: 4 }
-      : "skip",
+    convexQ && wantsClaims ? { q: convexQ, sort: "priority", limit: 16 } : "skip",
   );
   const searchEvidence = useQuery(
     api.searchEvidence,
-    activeQuery && (scope === "all" || scope === "evidence")
-      ? { q: activeQuery, limit: 4 }
-      : "skip",
+    convexQ && wantsEvidence ? { q: convexQ, kind: "paper-result", limit: 14 } : "skip",
   );
 
-  const matchingSlices = useMemo(() => {
-    if (!activeQuery || !stats || (scope !== "all" && scope !== "decisions")) return [];
-    const needle = activeQuery.toLowerCase();
-    return stats.slices
-      .filter(
-        s =>
-          s.decisions > 0 &&
-          (s.title.toLowerCase().includes(needle) || s.id.toLowerCase().includes(needle)),
-      )
-      .slice(0, 3);
-  }, [activeQuery, stats, scope]);
+  // Cache live claims and evidence rows so refinements & backspacing feel immediate
+  useEffect(() => {
+    if (searchClaims?.items) {
+      const cache = claimCacheRef.current;
+      for (const row of searchClaims.items) cache.set(row.key, row);
+      if (cache.size > 200) {
+        const overflow = cache.size - 200;
+        let removed = 0;
+        for (const key of cache.keys()) {
+          cache.delete(key);
+          removed++;
+          if (removed >= overflow) break;
+        }
+      }
+    }
+  }, [searchClaims]);
+
+  useEffect(() => {
+    if (searchEvidence?.items) {
+      const cache = evidenceCacheRef.current;
+      for (const row of searchEvidence.items) cache.set(`${row.kind}:${row.key}`, row);
+      if (cache.size > 160) {
+        const overflow = cache.size - 160;
+        let removed = 0;
+        for (const key of cache.keys()) {
+          cache.delete(key);
+          removed++;
+          if (removed >= overflow) break;
+        }
+      }
+    }
+  }, [searchEvidence]);
+
+  const { hits, livePending } = useMemo(() => {
+    if (deferredQuery.length < 1) return { hits: [], livePending: false };
+
+    const claimsPool: ClaimRow[] = [];
+    const liveClaimKeys = new Set<string>();
+    if (deferredQuery.length >= 2 && searchClaims?.items) {
+      for (const row of searchClaims.items) {
+        claimsPool.push(row);
+        liveClaimKeys.add(row.key);
+      }
+    }
+    for (const cached of claimCacheRef.current.values()) {
+      claimsPool.push(cached);
+    }
+
+    const evidencePool: Evidence[] = [];
+    const liveEvidenceKeys = new Set<string>();
+    if (deferredQuery.length >= 2 && searchEvidence?.items) {
+      for (const row of searchEvidence.items) {
+        evidencePool.push(row);
+        liveEvidenceKeys.add(`${row.kind}:${row.key}`);
+      }
+    }
+    for (const cached of evidenceCacheRef.current.values()) {
+      evidencePool.push(cached);
+    }
+
+    const ranked = rankArgumentGraphResults({
+      query: deferredQuery,
+      scope,
+      slices: stats?.slices ?? [],
+      facets: stats?.claimFacets ?? null,
+      claims: claimsPool,
+      evidence: evidencePool,
+      liveClaimKeys,
+      liveEvidenceKeys,
+      limit: 9,
+    });
+
+    const pending =
+      rawQuery.length >= 2 &&
+      ((wantsClaims && (rawQuery !== debounced || (Boolean(convexQ) && searchClaims === undefined))) ||
+        (wantsEvidence && (rawQuery !== debounced || (Boolean(convexQ) && searchEvidence === undefined))));
+
+    return { hits: ranked, livePending: pending };
+  }, [
+    deferredQuery,
+    rawQuery,
+    debounced,
+    convexQ,
+    scope,
+    stats,
+    searchClaims,
+    searchEvidence,
+    wantsClaims,
+    wantsEvidence,
+  ]);
+
+  const seeAllHref =
+    scope === "decisions"
+      ? rawQuery
+        ? filterClaimsHref({ q: rawQuery, focus: "decisions" })
+        : "/decisions"
+      : filterClaimsHref({ q: rawQuery });
+  const footerIndex = hits.length;
+
+  useEffect(() => {
+    setActiveIndex(prev => (prev > hits.length ? hits.length : prev));
+  }, [hits.length]);
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [scope]);
+
+  useEffect(() => {
+    if (activeIndex >= 0 && listRef.current) {
+      const el = listRef.current.querySelector<HTMLElement>(`[data-opt-index="${activeIndex}"]`);
+      el?.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex]);
 
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+      }
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = q.trim();
+  const navigateToActive = (index: number) => {
     setOpen(false);
-    if (scope === "decisions") {
-      if (matchingSlices[0]) onNavigate(decisionHref(matchingSlices[0].id));
-      else onNavigate(trimmed ? filterClaimsHref({ q: trimmed, focus: "decisions" }) : "/decisions");
-      return;
+    setActiveIndex(-1);
+    if (index >= 0 && index < hits.length && hits[index]) {
+      onNavigate(hits[index]!.href);
+    } else {
+      onNavigate(seeAllHref);
     }
-    if (scope === "evidence") {
-      onNavigate(trimmed ? filterClaimsHref({ q: trimmed }) : "/claims");
-      return;
-    }
-    onNavigate(trimmed ? filterClaimsHref({ q: trimmed }) : "/claims");
   };
 
-  const claims = searchClaims?.items ?? [];
-  const evidence = searchEvidence?.items ?? [];
-  const claimsLoading = (scope === "all" || scope === "claims") && searchClaims === undefined;
-  const evidenceLoading = (scope === "all" || scope === "evidence") && searchEvidence === undefined;
-  const hasAny = matchingSlices.length > 0 || claims.length > 0 || evidence.length > 0;
-  const isLoading = activeQuery.length >= 2 && (claimsLoading || evidenceLoading) && !hasAny;
-  const showMenu = open && activeQuery.length >= 2 && (isLoading || hasAny);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (open && activeIndex >= 0) {
+      navigateToActive(activeIndex);
+      return;
+    }
+    setOpen(false);
+    setActiveIndex(-1);
+    if (scope === "decisions") {
+      const topDecision = hits.find(h => h.category === "decision");
+      if (topDecision) onNavigate(topDecision.href);
+      else onNavigate(rawQuery ? filterClaimsHref({ q: rawQuery, focus: "decisions" }) : "/decisions");
+      return;
+    }
+    onNavigate(rawQuery ? filterClaimsHref({ q: rawQuery }) : "/claims");
+  };
+
+  const onContainerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      if (open) {
+        e.preventDefault();
+        setOpen(false);
+        setActiveIndex(-1);
+        inputRef.current?.focus();
+      }
+      return;
+    }
+    if (rawQuery.length < 1) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setActiveIndex(0);
+        return;
+      }
+      setActiveIndex(prev => (prev < footerIndex ? prev + 1 : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setActiveIndex(footerIndex);
+        return;
+      }
+      if (activeIndex <= 0) {
+        setActiveIndex(-1);
+        inputRef.current?.focus();
+      } else {
+        setActiveIndex(prev => prev - 1);
+      }
+    } else if (e.key === "Enter" && open && activeIndex >= 0) {
+      e.preventDefault();
+      navigateToActive(activeIndex);
+    }
+  };
+
+  const showMenu = open && rawQuery.length >= 1 && (rawQuery.length >= 2 || hits.length > 0);
+  const activeOptionId =
+    showMenu && activeIndex >= 0
+      ? activeIndex < hits.length
+        ? `${listboxId}-opt-${activeIndex}`
+        : `${listboxId}-opt-all`
+      : undefined;
 
   const placeholder =
     scope === "decisions"
       ? "Search clinical decisions by cancer or treatment setting…"
       : scope === "evidence"
-        ? "Search extracted paper results, cohorts, or source conflicts…"
-        : "Search claims, clinical decisions, cohorts, endpoints or drugs…";
+        ? "Search extracted paper results, estimates, or source conflicts…"
+        : "Search decisions, claims, evidence, cohorts, endpoints or drugs…";
 
   return (
     <div className="land-search-block" ref={wrapRef}>
@@ -298,14 +829,18 @@ function ArgumentGraphSearchBox({
             key={id}
             type="button"
             aria-pressed={scope === id}
-            onClick={() => setScope(id)}
+            onClick={() => {
+              setScope(id);
+              if (rawQuery.length >= 1) setOpen(true);
+              inputRef.current?.focus();
+            }}
           >
             {text}
           </button>
         ))}
       </div>
 
-      <div className="land-search-anchor">
+      <div className="land-search-anchor" onKeyDown={onContainerKeyDown}>
         <form
           className="land-search-form"
           onSubmit={submit}
@@ -313,14 +848,26 @@ function ArgumentGraphSearchBox({
           aria-label="Search claims, decisions, and evidence"
         >
           <label className="land-search-field">
-            <Search size={18} aria-hidden="true" />
+            <Search size={18} className="land-search-icon" aria-hidden="true" />
             <input
-              type="search"
+              ref={inputRef}
+              type="text"
+              inputMode="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              data-search-input="true"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={showMenu}
+              aria-controls={showMenu ? listboxId : undefined}
+              aria-activedescendant={activeOptionId}
               value={q}
               onFocus={() => setOpen(true)}
               onChange={e => {
                 setQ(e.target.value);
                 setOpen(true);
+                setActiveIndex(-1);
               }}
               placeholder={placeholder}
               aria-label={placeholder}
@@ -333,6 +880,8 @@ function ArgumentGraphSearchBox({
                 onClick={() => {
                   setQ("");
                   setOpen(false);
+                  setActiveIndex(-1);
+                  inputRef.current?.focus();
                 }}
               >
                 <X size={15} />
@@ -345,99 +894,96 @@ function ArgumentGraphSearchBox({
         </form>
 
         {showMenu && (
-          <div className="land-dropdown" role="listbox" aria-label="Matching argument graph records">
-            {isLoading ? (
+          <div
+            ref={listRef}
+            id={listboxId}
+            className={"land-dropdown" + (livePending ? " is-syncing" : "")}
+            role="listbox"
+            aria-label="Matching argument graph records"
+          >
+            <div className="land-dropdown-progress" aria-hidden="true" />
+            {hits.length === 0 && livePending ? (
               <div className="land-dropdown-status">Searching argument graph…</div>
+            ) : hits.length === 0 ? (
+              <div className="land-dropdown-status">No argument-graph records matched “{rawQuery}”.</div>
             ) : (
               <>
-                {matchingSlices.length > 0 && (
-                  <div className="land-dropdown-group">
-                    <div className="land-dropdown-heading">Clinical decisions</div>
-                    {matchingSlices.map(s => (
-                      <a
-                        key={s.id}
-                        href={decisionHref(s.id)}
-                        className="land-dropdown-item"
-                        onClick={() => setOpen(false)}
-                      >
-                        <span className="land-dropdown-kind is-decision">Decision</span>
-                        <span className="land-dropdown-main">
-                          <strong>{s.title}</strong>
-                          <small>
-                            {count(s.decisions)} {s.decisions === 1 ? "model" : "models"} · {count(s.claims)} claims
-                          </small>
-                        </span>
-                        <ArrowRight size={14} className="land-dropdown-arrow" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                {claims.length > 0 && (
-                  <div className="land-dropdown-group">
-                    <div className="land-dropdown-heading">Claims</div>
-                    {claims.map(c => (
-                      <a
-                        key={c.key}
-                        href={claimHref({ claimKey: c.key })}
-                        className="land-dropdown-item"
-                        onClick={() => setOpen(false)}
-                      >
-                        <span className="land-dropdown-kind is-claim">{label(c.claimKind)}</span>
-                        <span className="land-dropdown-main">
-                          <strong>{c.statement}</strong>
-                          <small>
-                            {label(c.cancer)}
-                            {c.decisions.length > 0 ? " · In decision" : ""}
-                            {c.hasConflict ? " · Source conflict" : ""}
-                          </small>
-                        </span>
-                        <ArrowRight size={14} className="land-dropdown-arrow" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                {evidence.length > 0 && (
-                  <div className="land-dropdown-group">
-                    <div className="land-dropdown-heading">Evidence rows</div>
-                    {evidence.map(ev => {
-                      const href =
-                        ev.kind === "paper-result"
-                          ? `/graph?node=${encodeURIComponent(`result:${ev.key}`)}`
-                          : ev.kind === "claim"
-                            ? claimHref({ claimKey: ev.key })
-                            : ev.kind === "decision-model" && ev.group
-                              ? decisionHref(ev.group)
-                              : filterClaimsHref({ q: activeQuery });
-                      return (
-                        <a
-                          key={`${ev.kind}:${ev.key}`}
-                          href={href}
-                          className="land-dropdown-item"
-                          onClick={() => setOpen(false)}
-                        >
-                          <span className="land-dropdown-kind">{label(ev.kind)}</span>
-                          <span className="land-dropdown-main">
-                            <strong>{ev.title}</strong>
-                            {ev.subtitle && <small>{ev.subtitle}</small>}
+                <div className="land-dropdown-bar">
+                  <span>
+                    {scope === "all"
+                      ? "Decisions, claims & evidence"
+                      : scope === "decisions"
+                        ? "Clinical decisions"
+                        : scope === "claims"
+                          ? "Claims & topics"
+                          : "Extracted evidence"}
+                  </span>
+                  <span className="land-kbd-hints" aria-hidden="true">
+                    <kbd className="land-kbd">↑↓</kbd> navigate
+                    <kbd className="land-kbd">↵</kbd> open
+                    <kbd className="land-kbd">esc</kbd> close
+                  </span>
+                </div>
+                {hits.map((hit, idx) => {
+                  const Icon = ARGUMENT_ICONS[hit.iconKind] ?? FileCheck2;
+                  const isActive = idx === activeIndex;
+                  const iconTone = `is-${hit.tone}`;
+                  return (
+                    <a
+                      key={hit.id}
+                      id={`${listboxId}-opt-${idx}`}
+                      data-opt-index={idx}
+                      role="option"
+                      aria-selected={isActive}
+                      href={hit.href}
+                      className={"land-dropdown-item" + (isActive ? " is-active" : "")}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => {
+                        setOpen(false);
+                        setActiveIndex(-1);
+                      }}
+                    >
+                      <span className="land-dropdown-main">
+                        <span className="land-hit-top">
+                          <span className={`land-hit-kind ${iconTone}`}>
+                            <Icon size={13} strokeWidth={2.1} aria-hidden="true" />
+                            <span>{hit.kindLabel}</span>
                           </span>
-                          <ArrowRight size={14} className="land-dropdown-arrow" aria-hidden="true" />
-                        </a>
-                      );
-                    })}
-                  </div>
-                )}
-
-                <a
-                  href={filterClaimsHref({ q: activeQuery })}
-                  className="land-dropdown-all"
-                  onClick={() => setOpen(false)}
-                >
-                  Search all claims for “{activeQuery}” <ArrowRight size={13} aria-hidden="true" />
-                </a>
+                          {hit.badges.slice(0, 2).map(b => (
+                            <HitBadge key={b.label} badge={b} />
+                          ))}
+                        </span>
+                        <HighlightedTitle text={hit.title} query={rawQuery} />
+                        {hit.description && <small className="land-hit-desc">{hit.description}</small>}
+                      </span>
+                      <span className="land-dropdown-action" aria-hidden="true">
+                        {isActive ? <CornerDownLeft size={14} /> : <ArrowRight size={14} />}
+                      </span>
+                    </a>
+                  );
+                })}
               </>
             )}
+            <a
+              id={`${listboxId}-opt-all`}
+              data-opt-index={footerIndex}
+              role="option"
+              aria-selected={activeIndex === footerIndex}
+              href={seeAllHref}
+              className={"land-dropdown-all" + (activeIndex === footerIndex ? " is-active" : "")}
+              onMouseEnter={() => setActiveIndex(footerIndex)}
+              onClick={() => {
+                setOpen(false);
+                setActiveIndex(-1);
+              }}
+            >
+              <span>
+                {scope === "decisions"
+                  ? `Browse clinical decisions for “${rawQuery}”`
+                  : `Search all claims for “${rawQuery}”`}
+              </span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </a>
           </div>
         )}
       </div>
@@ -462,15 +1008,13 @@ export function LandingPage({
   onNavigate: (to: string) => void;
 }) {
   const stats = overview?.stats ?? null;
-  const liveIngest = useQuery(ingestSummaryQuery, {});
-  const ingestSummary = useSsrFallback(liveIngest, "ingestQueue:summary", {});
   const liveEvals = useQuery(evalsCatalogQuery, {});
   const evalCatalog = useSsrFallback(liveEvals, "evals:catalog", {});
 
   const entityGrid = useMemo(() => buildEntityGrid(stats), [stats]);
   const pipelineRows = useMemo(
-    () => buildPipelineRows(stats, ingestSummary, evalCatalog),
-    [stats, ingestSummary, evalCatalog],
+    () => buildPipelineRows(stats, null, evalCatalog),
+    [stats, evalCatalog],
   );
 
   const publishedSeq = overview?.tip.published ?? stats?.editionSeq ?? null;
@@ -480,9 +1024,9 @@ export function LandingPage({
       {/* Section 1: Hero + Entity Search + 21-Kind Corpus Grid */}
       <section className="land-hero" aria-labelledby="land-hero-title">
         <div className="shell">
-          <div className="land-hero-copy">
+          <div className="land-hero-top">
             <div className="kicker">
-              OnCo Explorer
+              OnCo
               {publishedSeq != null && (
                 <>
                   <span>/</span>
@@ -496,6 +1040,21 @@ export function LandingPage({
                 </>
               )}
             </div>
+            <a
+              href="https://github.com/judegomila/OnCo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="land-hero-github"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
+              </svg>
+              <span>GitHub</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="land-hero-copy">
             <h1 id="land-hero-title" className="land-display">
               Total information dominance <em>on cancer</em>
             </h1>
@@ -506,7 +1065,7 @@ export function LandingPage({
             </p>
           </div>
 
-          <EntitySearchBox onNavigate={onNavigate} />
+          <EntitySearchBox stats={stats} onNavigate={onNavigate} />
 
           {entityGrid.length > 0 && (
             <ul className="kind-grid" aria-label="Records by entity kind">
@@ -535,40 +1094,43 @@ export function LandingPage({
       <section className="land-section land-engine" aria-labelledby="land-engine-title">
         <div className="shell">
           <div className="land-section-head">
-            <div className="kicker">The claims engine</div>
+            <div className="kicker">Problem statement</div>
             <h2 id="land-engine-title">There is rarely a trial for exactly your situation.</h2>
             <p className="land-lede">
               OnCo builds claims around your situation by translating the closest published trials.
               It writes down every step: who was studied, which outcomes were measured, and what has
               to be assumed to carry the results over to you.
             </p>
+            <div className="land-engine-ctas">
+              <a
+                href={TECHNICAL_WALKTHROUGH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="land-cta-primary"
+              >
+                View technical walkthrough <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a href={WALKTHROUGH_ENDPOINTS.os.graphHref} className="land-cta-secondary">
+                Open interactive graph <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <ArgumentGraphSearchBox stats={stats} onNavigate={onNavigate} />
 
           <ClaimsWalkthrough />
-
-          <div className="land-walkthrough-links">
-            <a href="/graph/tnbc-residual" className="land-action-link">
-              Open interactive reasoning graph <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <a href="/decisions/tnbc-residual" className="land-action-link is-secondary">
-              Read the full clinical decision report <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* Section 3: Pipeline Roll-up Table ("From papers to decisions.") */}
+      {/* Section 3: User-focused Pipeline Roll-up Table ("From papers to decisions.") */}
       <section className="land-section land-pipeline" aria-labelledby="land-pipeline-title">
         <div className="shell">
           <div className="land-section-head">
-            <div className="kicker">What’s been built</div>
+            <div className="kicker">What you can inspect</div>
             <h2 id="land-pipeline-title">From papers to decisions.</h2>
             <p className="land-lede">
-              Every figure runs through the same five-stage pipeline: primary literature, structured
-              results, typed claims with open objections, clinical decision models, and continuous
-              evaluations.
+              Trace any clinical claim back to the trial that produced it, see where studies
+              disagree, and check how the evidence holds up on sample patient charts.
             </p>
           </div>
 
@@ -576,9 +1138,9 @@ export function LandingPage({
             <table className="pipeline-table">
               <thead>
                 <tr>
-                  <th scope="col">Stage</th>
-                  <th scope="col">What it does</th>
-                  <th scope="col">Compiled</th>
+                  <th scope="col">Layer</th>
+                  <th scope="col">What you get</th>
+                  <th scope="col">Coverage</th>
                   <th scope="col">Explore</th>
                 </tr>
               </thead>

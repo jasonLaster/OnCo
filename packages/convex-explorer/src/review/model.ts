@@ -197,9 +197,9 @@ export const DEFAULT_RUN_FILTER: RunFilterId = "comparison";
 export const RUN_FILTERS: RunFilterOption[] = [
   {
     id: "comparison",
-    label: "Graph + Skill vs RAG",
+    label: "Top-line comparison",
     description:
-      "Paired model comparisons testing Graph + research skill against paper-RAG, Entities, and bare baselines.",
+      "Paired clinical case comparisons testing Graph + skill against Papers (RAG), Entities, and bare baselines.",
   },
   {
     id: "one-question",
@@ -224,8 +224,8 @@ export const RUN_FILTERS: RunFilterOption[] = [
   },
   {
     id: "all",
-    label: "All runs",
-    description: "Every completed evaluation run with an archived report.",
+    label: "All agent runs",
+    description: "Every completed agent evaluation run with an archived report.",
   },
 ];
 
@@ -275,7 +275,7 @@ export function classifyRun(run: Pick<Run, "mode" | "metrics">): RunCategory {
 export function runCategoryLabel(category: RunCategory): string {
   switch (category) {
     case "comparison":
-      return "Graph + Skill vs RAG";
+      return "Top-line comparison";
     case "one-question":
       return "One question";
     case "skill-ablation":
@@ -339,4 +339,61 @@ export function runArmSummary(run: Pick<Run, "mode" | "metrics">): RunArmBadge[]
     if (picked.length >= 3) break;
   }
   return picked;
+}
+
+export const SUITE_FAMILY_ORDER = [
+  "Reasoning",
+  "Safety",
+  "Evidence",
+  "Ask",
+  "Search",
+  "Coverage",
+  "Operations",
+] as const;
+
+export interface EvalSuiteGroup {
+  family: string;
+  totalRuns: number;
+  suites: { id: string; name: string; description: string; count: number; testCount?: number }[];
+}
+
+export function groupOtherSuites(
+  catalog:
+    | readonly { id: string; name: string; description: string; family: string; count: number; testCount?: number }[]
+    | undefined,
+): EvalSuiteGroup[] {
+  if (!catalog?.length) return [];
+  const byFamily = new Map<string, EvalSuiteGroup["suites"]>();
+  for (const s of catalog) {
+    if (s.id === "agent-ablation") continue;
+    const fam = s.family || "Other";
+    const list = byFamily.get(fam) ?? [];
+    list.push({
+      id: s.id,
+      name: s.name,
+      description: s.description,
+      count: s.count,
+      testCount: s.testCount,
+    });
+    byFamily.set(fam, list);
+  }
+  const orderedFamilies = [
+    ...SUITE_FAMILY_ORDER.filter((f) => byFamily.has(f)),
+    ...[...byFamily.keys()].filter((f) => !(SUITE_FAMILY_ORDER as readonly string[]).includes(f)).sort(),
+  ];
+  return orderedFamilies.map((family) => {
+    const suites = [...(byFamily.get(family) ?? [])].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    return {
+      family,
+      totalRuns: suites.reduce((sum, s) => sum + s.count, 0),
+      suites,
+    };
+  });
+}
+
+export function formatSuiteMetric(m: Metric): string {
+  if (m.unit === "fraction" && typeof m.total === "number") return `${m.value}/${m.total}`;
+  if (m.unit === "percent") return `${Number.isInteger(m.value) ? m.value : m.value.toFixed(1)}%`;
+  if (m.unit === "ms") return m.value >= 1000 ? `${(m.value / 1000).toFixed(1)}s` : `${Math.round(m.value)}ms`;
+  return m.value.toLocaleString("en-US");
 }

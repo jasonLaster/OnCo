@@ -27,13 +27,19 @@ export function ClaimsWalkthrough() {
 
   const activeFooter = (() => {
     if (selected === "claim") {
-      return { title: "Effect claim", text: ep.claimDetail, href: ep.claimHref };
+      return {
+        title: "Effect claim",
+        text: ep.claimDetail,
+        href: ep.claimHref,
+        graphHref: ep.graphHref,
+      };
     }
     if (selected === "translation") {
       return {
         title: "Translation assumption",
         text: WALKTHROUGH_TRANSLATION.detail,
         href: WALKTHROUGH_TRANSLATION.href,
+        graphHref: WALKTHROUGH_TRANSLATION.graphHref,
       };
     }
     if (selected === "decision") {
@@ -41,10 +47,16 @@ export function ClaimsWalkthrough() {
         title: "Decision option",
         text: WALKTHROUGH_DECISION.detail,
         href: WALKTHROUGH_DECISION.href,
+        graphHref: WALKTHROUGH_DECISION.graphHref,
       };
     }
     const trial = ep.trials.find(t => t.id === selected) ?? ep.trials[0]!;
-    return { title: trial.name, text: trial.detail, href: trial.href };
+    return {
+      title: trial.name,
+      text: trial.detail,
+      href: trial.href,
+      graphHref: trial.graphHref,
+    };
   })();
 
   const nullLinePct = hrToPct(1.0);
@@ -265,9 +277,15 @@ export function ClaimsWalkthrough() {
         <p>
           <strong>{activeFooter.title}.</strong> {activeFooter.text}
         </p>
-        <a href={activeFooter.href} className="wt-record-link">
-          View record <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <div className="wt-footer-links">
+          <a href={activeFooter.href} className="wt-record-link">
+            View record <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href={activeFooter.graphHref} className="wt-record-link is-graph">
+            <GitFork size={14} aria-hidden="true" />
+            View graph <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div className="wt-caption">
         Every node traces to a live record in Convex. Select any node to inspect its source.

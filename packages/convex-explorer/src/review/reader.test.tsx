@@ -9,6 +9,8 @@ import {
   citedLines,
   classifyRun,
   dev,
+  formatSuiteMetric,
+  groupOtherSuites,
   holdout,
   parseRunFilter,
   plans,
@@ -436,6 +438,16 @@ it("classifies run types and defaults to Graph + Skill vs RAG model comparison",
       ],
     }),
   ).toBe("baseline");
+
+  const grouped = groupOtherSuites([
+    { id: "agent-ablation", name: "Agent benchmark", description: "Agents", family: "Agents", count: 83 },
+    { id: "reasoning", name: "Reasoning composite", description: "Composite", family: "Reasoning", count: 656 },
+    { id: "v18", name: "Clinical safety · v18", description: "Safety", family: "Safety", count: 12 },
+  ]);
+  expect(grouped.map((g) => g.family)).toEqual(["Reasoning", "Safety"]);
+  expect(grouped[0]!.suites[0]!.id).toBe("reasoning");
+  expect(formatSuiteMetric({ name: "Composite", unit: "percent", value: 100 })).toBe("100%");
+  expect(formatSuiteMetric({ name: "Probes", unit: "fraction", value: 15, total: 15 })).toBe("15/15");
 });
 
 it("builds grounded run-level and case-level Judge's Summaries comparing two arms", () => {

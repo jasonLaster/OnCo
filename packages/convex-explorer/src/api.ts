@@ -297,14 +297,16 @@ export type HistoryData = Identity & {
     author: string;
   }[];
 };
-export type Sort = "name" | "results" | "conflicts" | "year";
+export type Sort = "name" | "results" | "conflicts" | "year" | "edges";
 type SearchArgs = { q?: string; kind?: string; limit?: number };
 export type EntitySearchArgs = SearchArgs & {
   hasFullText?: boolean;
+  hasResults?: boolean;
   onlyConflicts?: boolean;
   phase?: string;
   paperType?: string;
   status?: string;
+  tag?: string;
   sort?: Sort;
   cursor?: string;
   entityIds?: string[];

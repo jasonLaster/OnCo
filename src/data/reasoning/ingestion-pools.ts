@@ -532,3 +532,15 @@ import { pool707 } from "./ingestion-backfill-pool707-breast-ctc-2026-12-20"; in
 import { pool708 } from "./ingestion-backfill-pool708-breast-2026-12-20"; ingestionPools.push(pool708);
 import { pool709 } from "./ingestion-backfill-pool709-tnbc-2026-12-20"; ingestionPools.push(pool709);
 import { pool712 } from "./ingestion-backfill-pool712-tnbc-2026-12-20"; ingestionPools.push(pool712);
+import { pool710 } from "./ingestion-backfill-pool710-breast-pdl1-2026-12-20"; ingestionPools.push(pool710);
+import { pool713 } from "./ingestion-backfill-pool713-spatial-prognosis-2026-12-20"; ingestionPools.push(pool713);
+import { pool714 } from "./ingestion-backfill-pool714-breast-msight-2026-12-20"; ingestionPools.push(pool714);
+import { pool717 } from "./ingestion-backfill-pool717-imaging-prognosis-2026-12-20"; ingestionPools.push(pool717);
+import { pool718 } from "./ingestion-backfill-pool718-cryovate-2026-12-20"; ingestionPools.push(pool718);
+import { pool720 } from "./ingestion-backfill-pool720-theranostics-trop2-2026-12-20"; ingestionPools.push(pool720);
+import { pool723 } from "./ingestion-backfill-pool723-imaging-biomarkers-2026-12-20"; ingestionPools.push(pool723);
+import { pool724 } from "./ingestion-backfill-pool724-metabolism-2026-12-20"; ingestionPools.push(pool724);
+import { pool722 } from "./ingestion-backfill-pool722-hcc-2026-12-20"; ingestionPools.push(pool722);
+import { pool725 } from "./ingestion-backfill-pool725-glioblastoma-breast-2026-12-20"; ingestionPools.push(pool725);
+import { pool726 } from "./ingestion-backfill-pool726-breast-lymphoma-2026-12-20"; ingestionPools.push(pool726);
+import { pool729 } from "./ingestion-backfill-pool729-ecotyper-2026-12-20"; ingestionPools.push(pool729);

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
-import { ArrowLeft, ArrowRight, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import {
   api,
   type ClaimRow,
@@ -25,65 +25,13 @@ export interface DecisionsViewProps {
   onSelectSlice: (sliceId: string) => void;
 }
 
-interface FlagshipNarrativeMeta {
-  decisionId: string;
-  sliceId: string;
-  shortLabel: string;
-  archetype: string;
-  questionTitle: string;
-  optionCount: number;
-  comparabilityLabel: string;
-}
-
-const FLAGSHIP_NARRATIVES: readonly FlagshipNarrativeMeta[] = [
-  {
-    decisionId: "tnbc-residual-adjuvant-decision",
-    sliceId: "tnbc-residual",
-    shortLabel: "TNBC",
-    archetype: "Cross-era gaps",
-    questionTitle: "What treatment after surgery for triple-negative breast cancer?",
-    optionCount: 8,
-    comparabilityLabel: "No ranking",
-  },
-  {
-    decisionId: "myeloma-treatment-decision",
-    sliceId: "myeloma-treatment",
-    shortLabel: "Myeloma",
-    archetype: "Multi-moment",
-    questionTitle: "Which first-line or BCMA-directed relapse option fits multiple myeloma?",
-    optionCount: 13,
-    comparabilityLabel: "No ranking",
-  },
-  {
-    decisionId: "her2-residual-adjuvant-decision",
-    sliceId: "her2-residual",
-    shortLabel: "HER2+",
-    archetype: "Direct H2H",
-    questionTitle: "Which adjuvant therapy fits residual invasive HER2-positive breast cancer?",
-    optionCount: 4,
-    comparabilityLabel: "Mixed H2H",
-  },
-  {
-    decisionId: "prostate-localised-decision",
-    sliceId: "prostate-localised",
-    shortLabel: "Prostate",
-    archetype: "QoL trade-offs",
-    questionTitle: "Active monitoring, surgery, or radiotherapy for localised prostate cancer?",
-    optionCount: 7,
-    comparabilityLabel: "Mixed H2H",
-  },
-  {
-    decisionId: "nsclc-early-local-decision",
-    sliceId: "nsclc-early-local",
-    shortLabel: "NSCLC",
-    archetype: "Guideline",
-    questionTitle: "Surgery, SABR, or chemoradiotherapy aimed at curing early or locally advanced NSCLC?",
-    optionCount: 8,
-    comparabilityLabel: "Guideline",
-  },
-];
-
-const FLAGSHIP_BY_SLICE = new Map(FLAGSHIP_NARRATIVES.map(f => [f.sliceId, f]));
+const PRIMARY_DECISION_BY_SLICE: Record<string, string> = {
+  "tnbc-residual": "tnbc-residual-adjuvant-decision",
+  "myeloma-treatment": "myeloma-treatment-decision",
+  "her2-residual": "her2-residual-adjuvant-decision",
+  "prostate-localised": "prostate-localised-decision",
+  "nsclc-early-local": "nsclc-early-local-decision",
+};
 
 function matchesDecision(row: Row, sliceId: string, target: string): boolean {
   if (!target) return false;
@@ -92,66 +40,6 @@ function matchesDecision(row: Row, sliceId: string, target: string): boolean {
     row.key === `${sliceId}/${target}` ||
     row.key.endsWith(`/${target}`) ||
     text(row.body?.id) === target
-  );
-}
-
-function FlagshipPager({
-  list,
-  activeSliceId,
-  position,
-}: {
-  list: readonly FlagshipNarrativeMeta[];
-  activeSliceId: string;
-  position: "top" | "bottom";
-}) {
-  if (list.length < 2) return null;
-  const idx = list.findIndex(d => d.sliceId === activeSliceId);
-  if (idx < 0) return null;
-  const prev = idx > 0 ? list[idx - 1] : null;
-  const next = idx < list.length - 1 ? list[idx + 1] : null;
-
-  return (
-    <nav
-      className={"narr-pager" + (position === "bottom" ? " is-bottom" : "")}
-      aria-label="Flagship decision narratives"
-    >
-      <div className="narr-pager-meta">
-        <span className="authored-pill">
-          <Sparkles size={11} /> Flagship {idx + 1} of {list.length}
-        </span>
-        {position === "top" && (
-          <div className="narr-steps">
-            {list.map((entry, i) => {
-              const isCurrent = entry.sliceId === activeSliceId;
-              return (
-                <a
-                  key={entry.decisionId}
-                  href={decisionHref(entry.sliceId, entry.decisionId)}
-                  className="narr-step"
-                  aria-current={isCurrent ? "page" : undefined}
-                  title={entry.questionTitle}
-                >
-                  {i + 1} · {entry.shortLabel}
-                </a>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <div className="narr-nav-links">
-        {prev && (
-          <a href={decisionHref(prev.sliceId, prev.decisionId)} className="narr-nav-btn">
-            <ArrowLeft size={13} /> {prev.shortLabel}
-          </a>
-        )}
-        {next && (
-          <a href={decisionHref(next.sliceId, next.decisionId)} className="narr-nav-btn">
-            Next: {next.shortLabel} <ArrowRight size={13} />
-          </a>
-        )}
-      </div>
-    </nav>
   );
 }
 
@@ -176,37 +64,22 @@ export function DecisionsContent({
   traceClaimId: string;
   onSelectSlice: (sliceId: string) => void;
 }) {
-  const sliceIdSet = useMemo(() => new Set(slices.map(s => s.id)), [slices]);
-  const authoredList = useMemo(
-    () => FLAGSHIP_NARRATIVES.filter(f => sliceIdSet.has(f.sliceId)),
-    [sliceIdSet],
-  );
-  const authoredSliceSet = useMemo(() => new Set(authoredList.map(d => d.sliceId)), [authoredList]);
-  const isActiveAuthored = Boolean(activeSlice && authoredSliceSet.has(activeSlice.id));
-
   const totalDecisions = useMemo(() => slices.reduce((n, s) => n + s.decisions, 0), [slices]);
-  const [railTab, setRailTab] = useState<"all" | "flagships">("all");
   const [filter, setFilter] = useState("");
   const [viewMode, setViewMode] = useState<"report" | "evidence" | "model">(traceClaimId ? "model" : "report");
   const [selectedOptionByDec, setSelectedOptionByDec] = useState<Record<string, string | null>>({});
-
-  useEffect(() => {
-    if (activeSlice && !authoredSliceSet.has(activeSlice.id) && railTab === "flagships") {
-      setRailTab("all");
-    }
-  }, [activeSlice, authoredSliceSet, railTab]);
 
   const visibleSlices = slices.filter(s =>
     (s.title + " " + s.id).toLowerCase().includes(filter.trim().toLowerCase()),
   );
 
   const rows = decisionRows ?? [];
-  const activeFlagship = activeSlice ? FLAGSHIP_BY_SLICE.get(activeSlice.id) : undefined;
+  const defaultDecisionId = activeSlice ? PRIMARY_DECISION_BY_SLICE[activeSlice.id] : undefined;
   const firstRowId = rows[0] ? parseDecisionModel(rows[0])?.id || "" : "";
   const effectiveDecisionId =
     decisionId ||
     (!traceClaimId
-      ? (activeFlagship?.decisionId || (rows.length > 1 ? firstRowId : ""))
+      ? (defaultDecisionId || (rows.length > 1 ? firstRowId : ""))
       : "");
   const selectedRow =
     effectiveDecisionId && activeSlice
@@ -257,127 +130,62 @@ export function DecisionsContent({
           <div className="rail-head">
             <div className="kicker">Clinical decisions</div>
             <p className="rail-sub">
-              {count(totalDecisions)} authored reports · {count(slices.length)} clinical slices
+              {count(totalDecisions)} clinical decision reports
             </p>
           </div>
 
-          {authoredList.length > 0 && (
-            <div className="rail-tabs" role="group" aria-label="Decision list filter">
-              <button
-                type="button"
-                className="rail-tab"
-                aria-pressed={railTab === "all"}
-                onClick={() => setRailTab("all")}
-              >
-                All slices ({slices.length})
-              </button>
-              <button
-                type="button"
-                className="rail-tab"
-                aria-pressed={railTab === "flagships"}
-                onClick={() => setRailTab("flagships")}
-              >
-                <Sparkles size={12} /> Flagships ({authoredList.length})
-              </button>
+          <div className="controls is-compact">
+            <div className="filters">
+              <label className="search-wrap">
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="search"
+                  aria-label="Filter clinical decisions"
+                  placeholder="Find a clinical decision…"
+                  value={filter}
+                  onChange={e => setFilter(e.target.value)}
+                />
+                {filter && (
+                  <button type="button" className="icon-clear" aria-label="Clear filter" onClick={() => setFilter("")}>
+                    <X size={13} />
+                  </button>
+                )}
+              </label>
             </div>
-          )}
+          </div>
 
-          {railTab === "all" && (
-            <div className="controls is-compact">
-              <div className="filters">
-                <label className="search-wrap">
-                  <Search size={15} aria-hidden="true" />
-                  <input
-                    type="search"
-                    aria-label="Filter clinical slices"
-                    placeholder="Find a clinical slice…"
-                    value={filter}
-                    onChange={e => setFilter(e.target.value)}
-                  />
-                  {filter && (
-                    <button type="button" className="icon-clear" aria-label="Clear filter" onClick={() => setFilter("")}>
-                      <X size={13} />
-                    </button>
-                  )}
-                </label>
-              </div>
-            </div>
-          )}
-
-          {railTab === "flagships" ? (
-            <div className="ledger is-compact" role="list">
-              {authoredList.map((d, i) => {
-                const isSelected = activeSlice?.id === d.sliceId;
-                return (
-                  <article
-                    key={d.decisionId}
-                    role="listitem"
-                    className={"lrow" + (isSelected ? " is-selected" : "")}
+          <div className="ledger is-compact" role="list">
+            {visibleSlices.map(s => {
+              const isSelected = activeSlice?.id === s.id;
+              return (
+                <article
+                  key={s.id}
+                  role="listitem"
+                  className={"lrow" + (isSelected ? " is-selected" : "")}
+                >
+                  <a
+                    href={decisionHref(s.id)}
+                    className="lrow-trigger"
+                    aria-current={isSelected ? "true" : undefined}
                   >
-                    <a
-                      href={decisionHref(d.sliceId, d.decisionId)}
-                      className="lrow-trigger"
-                      aria-current={isSelected ? "true" : undefined}
-                    >
-                      <div className="lrow-main">
-                        <div className="lrow-overline">
-                          <span className="authored-pill">
-                            <Sparkles size={10} /> {i + 1} · {d.shortLabel}
-                          </span>
-                          <span className="archetype-pill">{d.archetype}</span>
-                        </div>
-                        <h2 className="lrow-statement">{d.questionTitle}</h2>
-                        <div className="lrow-provenance">
-                          <span className="lrow-study">
-                            {d.optionCount} options · {d.comparabilityLabel} · {d.sliceId}
-                          </span>
-                        </div>
+                    <div className="lrow-main">
+                      <div className="lrow-overline">
+                        <span>{s.id}</span>
                       </div>
-                    </a>
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="ledger is-compact" role="list">
-              {visibleSlices.map(s => {
-                const isSelected = activeSlice?.id === s.id;
-                const hasAuthored = authoredSliceSet.has(s.id);
-                return (
-                  <article
-                    key={s.id}
-                    role="listitem"
-                    className={"lrow" + (isSelected ? " is-selected" : "")}
-                  >
-                    <a
-                      href={decisionHref(s.id)}
-                      className="lrow-trigger"
-                      aria-current={isSelected ? "true" : undefined}
-                    >
-                      <div className="lrow-main">
-                        <div className="lrow-overline">
-                          <span>{s.id}</span>
-                          {hasAuthored && (
-                            <span className="authored-pill">
-                              <Sparkles size={10} /> Flagship
-                            </span>
-                          )}
-                        </div>
-                        <h2 className="lrow-statement">{s.title}</h2>
-                        <div className="lrow-provenance">
-                          <span className="lrow-study">
-                            {s.decisions} {s.decisions === 1 ? "decision" : "decisions"} · {s.claims} claims
-                            {s.openDefeaters ? ` · ${s.openDefeaters} open` : ""}
-                          </span>
-                        </div>
+                      <h2 className="lrow-statement">{s.title}</h2>
+                      <div className="lrow-provenance">
+                        <span className="lrow-study">
+                          {s.decisions} {s.decisions === 1 ? "decision" : "decisions"} · {s.claims} claims
+                          {s.openDefeaters ? ` · ${s.openDefeaters} open` : ""}
+                        </span>
                       </div>
-                    </a>
-                  </article>
-                );
-              })}
-              {!visibleSlices.length && <p className="note">No matching clinical slices.</p>}
-            </div>
-          )}
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+            {!visibleSlices.length && <p className="note">No matching clinical decisions.</p>}
+          </div>
         </aside>
 
         <section className="inspector-pane" aria-label="Decision model detail">
@@ -387,28 +195,17 @@ export function DecisionsContent({
             <>
               <div className="mobile-slice-picker">
                 <label>
-                  <span className="kicker">Clinical slice ({count(slices.length)})</span>
+                  <span className="kicker">Clinical decisions ({count(slices.length)})</span>
                   <select
-                    aria-label="Choose clinical slice"
+                    aria-label="Choose clinical decision"
                     value={activeSlice.id}
                     onChange={e => onSelectSlice(e.target.value)}
                   >
-                    {authoredList.length > 0 && (
-                      <optgroup label={`Authored narratives (${authoredList.length})`}>
-                        {authoredList.map(d => (
-                          <option key={"a:" + d.sliceId} value={d.sliceId}>
-                            ★ {d.shortLabel}: {d.questionTitle}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                    <optgroup label={`All clinical slices (${slices.length})`}>
-                      {slices.map(s => (
-                        <option key={s.id} value={s.id}>
-                          {s.title} ({s.decisions} {s.decisions === 1 ? "decision" : "decisions"})
-                        </option>
-                      ))}
-                    </optgroup>
+                    {slices.map(s => (
+                      <option key={s.id} value={s.id}>
+                        {s.title} ({s.decisions} {s.decisions === 1 ? "decision" : "decisions"})
+                      </option>
+                    ))}
                   </select>
                 </label>
               </div>
@@ -451,10 +248,6 @@ export function DecisionsContent({
                   </a>
                 </div>
               </div>
-
-              {isActiveAuthored && !traceClaimId && (
-                <FlagshipPager list={authoredList} activeSliceId={activeSlice.id} position="top" />
-              )}
 
               {traceClaimId && (
                 <div className="trace-strip">
@@ -531,9 +324,6 @@ export function DecisionsContent({
                         />
                       </div>
                     ))}
-                    {isActiveAuthored && !traceClaimId && (
-                      <FlagshipPager list={authoredList} activeSliceId={activeSlice.id} position="bottom" />
-                    )}
                   </div>
                 ) : (
                   <div className="u-stack">
@@ -580,11 +370,11 @@ export function DecisionsView({
   const liveClaims = useQuery(api.searchClaims, claimsArgs);
   const claimsData = useSsrFallback(liveClaims, "searchClaims", claimsArgs);
 
-  const flagshipForSlice = activeSlice ? FLAGSHIP_BY_SLICE.get(activeSlice.id) : undefined;
+  const defaultDecisionForSlice = activeSlice ? PRIMARY_DECISION_BY_SLICE[activeSlice.id] : undefined;
   const reportArgs = decisionId
     ? { decisionId }
-    : flagshipForSlice
-      ? { decisionId: flagshipForSlice.decisionId }
+    : defaultDecisionForSlice
+      ? { decisionId: defaultDecisionForSlice }
       : activeSlice
         ? { sliceId: activeSlice.id }
         : ("skip" as const);

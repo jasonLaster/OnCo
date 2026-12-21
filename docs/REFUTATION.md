@@ -2,7 +2,7 @@
 
 A claim with no open doubt reads as sound. That reading is only as good as the search for something
 against it. Before this audit the [argument graph](REASONING.md) recorded support and self-limitation
-and almost no challenge: of 40,609 evidence lines, 467 dispute; of 37,701 defeaters, 9 are rebutting and
+and almost no challenge: of 40,609 evidence lines, 467 dispute; of 37,818 defeaters, 9 are rebutting and
 36,724 rest on a result, in most cases the claim's own. A claim nobody tried to refute and a claim that
 survived the attempt looked the same.
 
@@ -156,7 +156,7 @@ Procedure for a search wave, adapted from the source experiment:
 
 ## Measured
 
-Measured on 21 December 2026 on Edition 40 (38,375 claims) with `refutation-audit.ts`.
+Measured on 21 December 2026 at `68b010fe8` (38,492 claims) with `refutation-audit.ts`.
 
 | Measure | Count |
 | --- | ---: |

@@ -520,3 +520,4 @@ import { pool692 } from "./ingestion-backfill-pool692-breast-2026-12-20"; ingest
 import { pool694 } from "./ingestion-backfill-pool694-melanoma-2026-12-20"; ingestionPools.push(pool694);
 import { pool693 } from "./ingestion-backfill-pool693-breast-nsclc-2026-12-20"; ingestionPools.push(pool693);
 import { pool695 } from "./ingestion-backfill-pool695-biomarkers-2026-12-20"; ingestionPools.push(pool695);
+import { pool696 } from "./ingestion-backfill-pool696-brca-prevalence-2026-12-20"; ingestionPools.push(pool696);

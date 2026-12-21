@@ -11,8 +11,9 @@ import { research } from "./research";
 import { tasks, categories } from "./tasks";
 import { gradeAnswer, summarizeRun } from "./grader";
 import { arms, handle, invoke, listTools } from "./mcp-server";
-import { DEFAULT_FULL_LIMIT, hoistDefaults, redact, resultIndex, share } from "./corpus";
+import { DEFAULT_FULL_LIMIT, DEFAULT_INDEX_NOTE, hoistDefaults, redactEntity, redactLineage, redactResult, resultIndex, share } from "./corpus";
 import { paperResultsV2 } from "../../src/data/paper-results-v2";
+import { CANONICAL_ENDPOINTS } from "../../src/lib/paper-result-v2";
 import { cliArgs } from "./run";
 
 // This repo's Vitest discovery includes scripts. Also support standalone bun test without @types/bun.
@@ -20,7 +21,12 @@ const runtime = process.versions.bun ? "bun:test" : "vitest";
 const { test, expect }: typeof import("vitest") = await import(runtime);
 const g = argumentGraph();
 const task = (id: string) => tasks.find(t => t.id === id)!;
-const hidden = /"(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersedes|supersededBy|citingClaims|claims?|defeaters?|cohorts?|cohortIds?|protocolSpecs?|therapyRules|calendarDuration|amendments|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelope|eligibility|searches|ongoingTrials|decisionModels?|premises|appliesTo)":/i;
+// Keys the argument graph adds, which no entities-arm reply may carry at any depth. Entity-schema fields with
+// graph-sounding names (`eligibility`, `cohorts`, a biomarker definition's `cohort`, a `claim` verdict or grade) are
+// the entities arm's own data and are checked to survive below.
+const hidden = /"(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersedes|supersededBy|citingClaims|defeaters?|cohortIds?|protocolSpecs?|therapyRules|calendarDuration|amendments|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelope|searches|ongoingTrials|decisionModels?|premises|appliesTo|laterReportsForSomeResults)":/i;
+// A result row's `cohort` is a reasoning cohort id, so a paper-results reply to another arm carries none.
+const hiddenInResults = new RegExp(hidden.source.replace('"(?:', '"(?:cohort|'), "i");
 
 /** Put shared blocks and passages back where a reply references them as "@sN". */
 function unshare<T extends { shared?: Record<string, unknown> }>(reply: T) {
@@ -163,11 +169,68 @@ test("paper excerpts are plain unannotated text. Entity projections prune nested
     for (const view of [undefined, "index", "subgroups", "full"]) {
       const reply = await invoke("entities", "get_paper_results", { pmid: id, ...(view && { view }) });
       if (view !== "subgroups") expect(reply.results.length).toBeGreaterThan(0);
-      expect(JSON.stringify(reply)).not.toMatch(hidden);
+      expect(JSON.stringify(reply)).not.toMatch(hiddenInResults);
     }
   }
-  expect(redact([{ claims: [], sourceConflict: {}, conflict: {}, hasConflict: true, nested: { searches: [], containedIn: "", decisionModels: [], defeaters: [], n: 1 } }])).toEqual([{ nested: { n: 1 } }]);
+  // Redaction is by path: a row loses its graph links only, wherever it sits.
+  expect(redactResult({ id: "r", claim: "differs", cohort: "x-itt", sourceConflict: {}, conflict: {}, hasConflict: true, conflictNote: "n",
+    supersedes: "a", supersededBy: { result: "b" }, citingClaims: [], subgroup: { group: "g", containedIn: "p" }, n: 1 }))
+    .toEqual({ id: "r", claim: "differs", subgroup: { group: "g" }, n: 1 });
 });
+
+test("entity-schema fields survive redaction while graph-only subtrees are stripped", async () => {
+  const entities = graph().entities;
+  const trial = graph().kind("trial").find(t => t.eligibility)!;
+  const designed = graph().kind("paper").find(p => p.studyDesign?.eligibility)!;
+  const withCohorts = graph().kind("paper").find(p => p.cohorts?.length)!;
+  const withVerdicts = graph().kind("paper").find(p => p.reportedResults?.some(r => "claim" in r && r.claim))!;
+  const withGraphRows = graph().kind("paper").find(p => p.reportedResults?.some(r => "sourceConflict" in r && r.sourceConflict))!;
+  const withDefinitions = graph().kind("paper").find(p => p.biomarkerDefinitions?.some(d => d.cohort))!;
+  const withUnshown = graph().kind("paper").find(p => p.unshownClaims?.length)!;
+  const graded = entities.find(e => e.kind === "protocol" && e.grades?.length)!;
+  for (const record of [trial, designed, withCohorts, withVerdicts, withGraphRows, withDefinitions, withUnshown, graded]) expect(record).toBeDefined();
+  const read = (id: string) => invoke("entities", "get_entity", { id });
+  expect((await read(trial.id)).eligibility).toEqual(trial.eligibility);
+  const design = (await read(designed.id)).studyDesign;
+  expect(design.eligibility).toEqual(designed.studyDesign!.eligibility);
+  expect((await read(withCohorts.id)).cohorts).toEqual(withCohorts.cohorts);
+  expect((await read(withDefinitions.id)).biomarkerDefinitions).toEqual(withDefinitions.biomarkerDefinitions);
+  expect((await read(withUnshown.id)).unshownClaims).toEqual(withUnshown.unshownClaims);
+  expect((await read(graded.id)).grades).toEqual(graded.kind === "protocol" ? graded.grades : undefined);
+  const verdicts = (await read(withVerdicts.id)).reportedResults.filter((r: { claim?: string }) => r.claim);
+  expect(verdicts.length).toBe(withVerdicts.reportedResults!.filter(r => "claim" in r && r.claim).length);
+  for (const record of [trial, designed, withCohorts, withVerdicts, withGraphRows, withDefinitions, withUnshown, graded]) {
+    const reply = await read(record.id);
+    expect(JSON.stringify(reply), record.id).not.toMatch(hidden);
+    for (const row of reply.reportedResults ?? []) expect(row, record.id).not.toHaveProperty("cohort");
+    // Everything outside the reported rows is the record itself.
+    const without = (o: object, ...keys: string[]) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
+    const rest = without(reply, "reportedResults", "studyLineage");
+    const own = without(record, "reportedResults");
+    expect(rest, record.id).toEqual(JSON.parse(JSON.stringify(own)));
+  }
+  expect(redactEntity(withGraphRows).reportedResults!.length).toBe(withGraphRows.reportedResults!.length);
+  // The full-graph arm reads the same record with its graph links in place.
+  expect(JSON.stringify(await invoke("full-graph", "get_entity", { id: withGraphRows.id }))).toMatch(/"sourceConflict":/);
+  // A version 2 effect-modification verdict survives in a paper-results reply to the entities arm.
+  const verdictPmid = Object.keys(paperResults).find(pmid => paperResults[pmid].some(r => "claim" in r && (r.claim === "differs" || r.claim === "consistent")));
+  expect(verdictPmid).toBeDefined();
+  {
+    const v2 = paperResultsV2()[verdictPmid!].results.filter(r => "claim" in r && r.claim);
+    expect(v2.length).toBeGreaterThan(0);
+    const reply = unshare(await invoke("entities", "get_paper_results", { pmid: verdictPmid!, view: "full" }));
+    const got = reply.results.filter((r: { claim?: string }) => r.claim);
+    expect(got.map((r: { id: string; claim: string }) => [r.id, r.claim])).toEqual(v2.map(r => [r.id, "claim" in r && r.claim]));
+    expect(JSON.stringify(reply)).not.toMatch(hiddenInResults);
+  }
+  // A graph lineage loses supersession, cohorts and protocol specs, and keeps its trials and their reports.
+  const { paperLineage } = await import("./study-lineage");
+  const lineage = (await paperLineage("36228963", { graphLinks: true, protocols: true }))!;
+  expect(lineage).toHaveProperty("cohorts");
+  const plain = redactLineage(lineage);
+  expect(JSON.stringify(plain)).not.toMatch(hidden);
+  expect(plain.trials.map(t => t.reports.map(r => r.pmid))).toEqual(lineage.trials.map(t => t.reports.map(r => r.pmid)));
+}, 120_000);
 
 test("full graph resolves evidence, defeaters, dated searches, overlap, protocol and cut links", async () => {
   const claim = await invoke("full-graph", "get_claim", { id: "p08-heme-ifm2009-cr" });
@@ -395,8 +458,8 @@ test("the numeric index keeps the time unit and order of a reported difference",
 
 test("methods are opt-in, identical on paper reads and confined to authorized sources", async () => {
   const methods = methodsFromSpecs(protocolSpecsPilot);
-  // Frozen before retiring the data in protocols.ts. Comparing two calls to the adapter
-  // would miss a changed paragraph, key or ordering in the judgment snapshot.
+  // The paragraphs of the deleted protocols.ts (protocol-spec.test.ts pins the same hash). Comparing two calls to the
+  // adapter would miss a changed paragraph, key or ordering in the judgment snapshot.
   expect(createHash("sha256").update(JSON.stringify([...methods])).digest("hex"))
     .toBe("97633811a84a3c827c3392626921c537fe5a364eb210a61a093897062c6b8287");
   expect(methods.size).toBe(10);
@@ -411,21 +474,26 @@ test("methods are opt-in, identical on paper reads and confined to authorized so
       expect(entity).toMatchObject({ protocol: note });
       const regular = await invoke(arm, "get_entity", { id: hit.id });
       expect(regular).not.toHaveProperty("protocol");
-      const reads = [entity, regular];
+      // The authored spec follows the prose: served with --protocols, absent without it.
+      const reads: [unknown, boolean][] = [[entity, true], [regular, false]];
       if (spec.pmid) {
         const reply = await invoke(arm, "get_paper_results", { pmid: spec.pmid, view: "index" }, true);
         expect(Buffer.byteLength(JSON.stringify(reply))).toBeLessThan(60_000);
-        reads.push(reply.paper);
+        reads.push([reply.paper, true], [(await invoke(arm, "get_paper_results", { pmid: spec.pmid, view: "index" })).paper, false]);
       }
-      for (const read of reads) {
+      for (const [read, opted] of reads as [{ studyLineage?: { protocolSpecs?: { specId: string; origin: string }[] } }, boolean][]) {
         if (arm === "entities") {
           expect(JSON.stringify(read)).not.toMatch(hidden);
           continue;
         }
-        const rows = read.studyLineage.protocolSpecs.filter((s: { specId: string }) => s.specId === spec.specId);
-        expect(rows).toHaveLength(1);
-        expect(rows[0]).toMatchObject({ authorityKind: spec.authorityKind, gateStrength: spec.gateStrength });
-        expect(rows[0]).not.toHaveProperty("summary");
+        const specs = read.studyLineage?.protocolSpecs ?? [];
+        const rows = specs.filter(s => s.specId === spec.specId);
+        expect(rows).toHaveLength(opted ? 1 : 0);
+        if (!opted) expect(specs.filter(s => s.origin === "authored")).toEqual([]);
+        if (opted) {
+          expect(rows[0]).toMatchObject({ authorityKind: spec.authorityKind, gateStrength: spec.gateStrength });
+          expect(rows[0]).not.toHaveProperty("summary");
+        }
       }
     }
     if (query.startsWith("NCT")) {
@@ -451,9 +519,10 @@ test("large papers stay under 100 KB by default, put conflicts on the first page
       const reply = await invoke(arm, "get_paper_results", { pmid });
       const text = JSON.stringify(reply);
       expect(Buffer.byteLength(text), id + " " + arm).toBeLessThan(100_000);
-      if (Buffer.byteLength(JSON.stringify(await invoke(arm, "get_paper_results", { pmid, view: "full" }))) > DEFAULT_FULL_LIMIT) {
-        expect(reply.paper).toMatchObject({ view: "index", note: expect.stringContaining("view=full") });
-      }
+      // Both arms take the default view from the entities arm's full reply, so a paper reads the same way in each.
+      const entitiesFull = Buffer.byteLength(JSON.stringify(await invoke("entities", "get_paper_results", { pmid, view: "full" })));
+      expect(reply.paper, id + " " + arm).toMatchObject(entitiesFull > DEFAULT_FULL_LIMIT
+        ? { view: "index", note: DEFAULT_INDEX_NOTE } : { view: "full" });
       const index = await invoke(arm, "get_paper_results", { pmid, view: "index" });
       expect(Buffer.byteLength(JSON.stringify(index))).toBeLessThan(100_000);
       expect(index.paper.resultCount).toBe(paperResultsV2()[pmid].results.length);
@@ -556,15 +625,15 @@ test("the index keeps subgroup, follow-up, maturity and conflict fields, and hid
 
 test("study lineage and merged eligibility reach get_entity, get_cohort and the paper header, within each arm", async () => {
   for (const arm of ["entities", "full-graph"] as const) {
-    const trial = await invoke(arm, "get_entity", { id: "olympia" });
+    const trial = await invoke(arm, "get_entity", { id: "olympia" }, true);
     const reports = trial.studyLineage.trials[0].reports.map((r: { pmid: string }) => r.pmid);
     expect(reports).toEqual(expect.arrayContaining(["34081848", "36228963", "42636977"]));
     expect(reports.indexOf("34081848")).toBeLessThan(reports.indexOf("42636977"));
     // Guidelines that cite the trial are not reports of it.
     expect(reports).not.toContain("32243226");
-    const paper = await invoke(arm, "get_entity", { id: "paper-olympia-overall-survival-ann-oncol-2022" });
+    const paper = await invoke(arm, "get_entity", { id: "paper-olympia-overall-survival-ann-oncol-2022" }, true);
     expect(paper.studyLineage.trials[0].reports).toContainEqual(expect.objectContaining({ pmid: "36228963", current: true }));
-    const header = (await invoke(arm, "get_paper_results", { pmid: "36228963", view: "index" })).paper;
+    const header = (await invoke(arm, "get_paper_results", { pmid: "36228963", view: "index" }, true)).paper;
     expect(header.studyLineage.trials[0].id).toBe("olympia");
     if (arm === "entities") {
       for (const value of [trial, paper, header]) expect(JSON.stringify(value)).not.toMatch(hidden);
@@ -573,18 +642,29 @@ test("study lineage and merged eligibility reach get_entity, get_cohort and the 
     for (const value of [trial, paper, header]) {
       expect(value.studyLineage.protocolSpecs).toContainEqual(expect.objectContaining({ specId: "pilot:olympia" }));
     }
+    // Without --protocols the same reads keep the adapted envelopes and drop the authored pilot.
+    const plain = [
+      await invoke(arm, "get_entity", { id: "olympia" }), await invoke(arm, "get_entity", { id: "paper-olympia-overall-survival-ann-oncol-2022" }),
+      (await invoke(arm, "get_paper_results", { pmid: "36228963", view: "index" })).paper,
+    ];
+    for (const value of plain) {
+      const specs: { origin: string }[] = value.studyLineage.protocolSpecs;
+      expect(specs.length).toBeGreaterThan(0);
+      expect(specs.filter(s => s.origin === "authored")).toEqual([]);
+    }
     expect(header.studyLineage.supersededBy).toContainEqual(expect.objectContaining({ pmid: "42636977",
       results: expect.arrayContaining([expect.objectContaining({ result: "olympia-os-hr-tnbc-2022", later: "olympia-os-hr-tnbc-2026" })]) }));
     expect(trial.studyLineage.cohorts).toContainEqual(expect.objectContaining({ id: "olympia-itt",
       envelope: expect.objectContaining({ ecogMax: 1, sources: expect.arrayContaining([expect.stringContaining("NCT02032823")]) }) }));
   }
-  const child = await invoke("full-graph", "get_cohort", { id: "olympia-neoadjuvant" });
+  const child = await invoke("full-graph", "get_cohort", { id: "olympia-neoadjuvant" }, true);
   expect(child.studyLineage.protocolSpecs).toContainEqual(expect.objectContaining({ specId: "pilot:olympia",
     cohortIds: ["olympia-itt"], therapyRules: expect.arrayContaining([expect.objectContaining({
-      washoutWindow: { min: 2, max: 12, unit: "weeks", relativeTo: "trial entry" },
+      timeWindow: { min: 2, max: 12, unit: "weeks", measures: "completion", direction: "before", relativeTo: "trial entry" },
     })]) }));
-  expect(redact({ nested: [{ protocolSpecs: child.studyLineage.protocolSpecs }] }))
-    .toEqual({ nested: [{}] });
+  const childPlain = await invoke("full-graph", "get_cohort", { id: "olympia-neoadjuvant" });
+  expect((childPlain.studyLineage.protocolSpecs ?? []).filter((s: { origin: string }) => s.origin === "authored")).toEqual([]);
+  expect(redactLineage({ trials: [], protocolSpecs: child.studyLineage.protocolSpecs, cohorts: [{ id: "x" }] })).toEqual({ trials: [] });
   const cohort = await invoke("full-graph", "get_cohort", { id: "idea-stage3-mitt" });
   expect(cohort.studyLineage.ancestors).toContain("accent-idea-oxaliplatin-stage3");
   expect(cohort.studyLineage.relatives).toContainEqual(expect.objectContaining({ id: "scot-itt" }));
@@ -624,5 +704,64 @@ test("the index preserves explicitly false flags, zero counts, marker readers an
     adverseEventGrade: { min: 3 }, attribution: "treatment-related", supersededBy: { result: "new" }, citingClaims: [{ id: "link" }],
   };
   expect(resultIndex(row)).toEqual(row);
-  expect(JSON.stringify(redact(resultIndex(row)))).not.toMatch(hidden);
+  expect(JSON.stringify(redactResult(resultIndex(row)))).not.toMatch(hidden);
+});
+
+test("shared blocks precede the results, so every @sN is defined before a page refers to it", async () => {
+  let checked = 0;
+  for (const pmid of Object.values(large)) {
+    for (const arm of ["entities", "full-graph"] as const) {
+      for (const view of ["index", "full"] as const) {
+        const reply = await invoke(arm, "get_paper_results", { pmid, view });
+        if (!reply.shared) continue;
+        const keys = Object.keys(reply);
+        expect(keys.indexOf("shared"), pmid + " " + arm + " " + view).toBeLessThan(keys.indexOf("results"));
+        expect(keys.indexOf("paper")).toBeLessThan(keys.indexOf("shared"));
+        const text = JSON.stringify(reply);
+        for (const key of Object.keys(reply.shared)) {
+          expect(text.indexOf(`"${key}":`), key).toBeLessThan(text.indexOf(`"@${key}"`));
+        }
+        checked++;
+      }
+    }
+  }
+  expect(checked).toBeGreaterThan(0);
+}, 120_000);
+
+test("a resultIds read leaves out the study lineage, and filters say why they matched less", async () => {
+  const pmid = "36228963";
+  const all = paperResultsV2()[pmid];
+  for (const arm of ["entities", "full-graph"] as const) {
+    const whole = (await invoke(arm, "get_paper_results", { pmid, view: "index" })).paper;
+    expect(whole).toHaveProperty("studyLineage");
+    expect(whole).not.toHaveProperty("unmatchedResultIds");
+    const narrow = (await invoke(arm, "get_paper_results", { pmid, view: "index", resultIds: [all.results[0].id, "no-such-result"] })).paper;
+    expect(narrow).not.toHaveProperty("studyLineage");
+    expect(narrow.lineageNote).toEqual(expect.stringContaining("get_entity"));
+    expect(narrow).toMatchObject({ returned: 1, unmatchedResultIds: ["no-such-result"] });
+    const canonical = [...new Set(Object.values(all.endpoints).flatMap(e => e.canonical ? [e.canonical] : []))].sort();
+    const unreviewed = all.results.filter(r => r.endpoint !== undefined && !all.endpoints[r.endpoint]?.canonical && !all.endpoints[r.endpoint]?.idFrom).length;
+    const missing = CANONICAL_ENDPOINTS.find(c => !canonical.includes(c))!;
+    const empty = await invoke(arm, "get_paper_results", { pmid, canonicalEndpoint: missing, view: "index" });
+    expect(empty.results).toEqual([]);
+    expect(empty.paper).toMatchObject({ returned: 0, availableCanonicalEndpoints: canonical, unreviewedCanonicalCount: unreviewed });
+    const os = (await invoke(arm, "get_paper_results", { pmid, canonicalEndpoint: "os", view: "index" })).paper;
+    expect(os.availableCanonicalEndpoints).toEqual(canonical);
+    const sub = (await invoke(arm, "get_paper_results", { pmid, subgroupOnly: true, view: "index" })).paper;
+    if (sub.returned > 0) expect(sub).not.toHaveProperty("availableCanonicalEndpoints");
+  }
+});
+
+test("tool descriptions state AND filters, where shared sits and what trial eligibility means", () => {
+  const describe = (arm: "entities" | "full-graph", name: string) => listTools(arm).find(t => t.name === name)!.description;
+  for (const arm of ["entities", "full-graph"] as const) {
+    const text = describe(arm, "get_paper_results");
+    expect(text).toMatch(/combine with AND/);
+    expect(text).toMatch(/shared, which comes before the results/);
+    expect(text).toMatch(/unmatchedResultIds.*availableCanonicalEndpoints.*unreviewedCanonicalCount/);
+  }
+  for (const name of ["get_paper_results", "get_entity", "get_cohort"]) {
+    expect(describe("full-graph", name)).toMatch(/"trial-eligibility" means whom the trial enrolled.*not a treatment contraindication/);
+  }
+  for (const name of ["get_paper_results", "get_entity"]) expect(describe("entities", name)).not.toMatch(/gateStrength|protocolSpecs/);
 });

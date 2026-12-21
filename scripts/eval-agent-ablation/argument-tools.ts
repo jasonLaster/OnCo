@@ -101,7 +101,8 @@ function trace(key: string) {
   return chain;
 }
 
-export async function reason(name: string, a: Args, session?: GraphSession) {
+/** `protocols` is the eval's opt-in study-notes condition: only then does a cohort's lineage carry the authored pilot specs. */
+export async function reason(name: string, a: Args, session?: GraphSession, protocols = false) {
   const g = session?.graph ?? argumentGraph();
   const models = session?.models ?? decisionModels;
   const id = a.id ?? "";
@@ -141,7 +142,7 @@ export async function reason(name: string, a: Args, session?: GraphSession) {
       if (!cohort) return null;
       // The quoted envelope as the board reads it, then where its bounds came from, the registry rows' protocol notes
       // and the cohort's relatives and trial reports. Session drafts never add cohorts, so the shared graph serves.
-      const [eligibility, studyLineage] = await Promise.all([cohortEligibility(id), cohortLineage(id)]);
+      const [eligibility, studyLineage] = await Promise.all([cohortEligibility(id), cohortLineage(id, { protocols })]);
       return { ...cohort, envelope: resolveCohortEnvelope(eg, id).envelope,
         ...(eligibility && { eligibility }), ...(studyLineage && { studyLineage }) };
     }

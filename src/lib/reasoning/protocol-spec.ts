@@ -12,12 +12,13 @@ import type { Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-schema
  *      closure rows are `Wave16Envelope`s);
  *   4. `PRIOR_THERAPY_EXCLUSIONS` in enrolment-envelope.ts;
  *   5. `Trial.eligibility`, which only two records carry; and
- *   6. the hardcoded study notes in scripts/eval-agent-ablation/protocols.ts.
+ *   6. the hardcoded study notes of the retired scripts/eval-agent-ablation/protocols.ts, now the pilot's `summary`s.
  *
  * Nothing here evaluates a patient: `enrolment-envelope.ts` still owns that, and still reads the legacy shapes. This
- * module is the target shape plus a pure, lossless adapter from the legacy shapes: `toWaveEnvelope`, `toCohortProtocol`
- * and `priorTherapyExclusionsFromSpecs` rebuild every legacy row from its spec, and the test file proves the round trip
- * on every row of the live data. A field the legacy data does not carry is simply absent, never defaulted.
+ * module is the target shape plus a pure, lossless adapter from the legacy shapes: `toWaveEnvelope`, `toCohortProtocol`,
+ * `toCohortEnvelope` and `priorTherapyExclusionsFromSpecs` rebuild every legacy row from its spec, and the test file
+ * proves the round trip on every row of the live data. A field the legacy data does not carry is simply absent, never
+ * defaulted.
  *
  * Conventions kept from the envelopes:
  *  - Bounds are inclusive unless an `exclusive` flag says the floor itself is out (`CrCl > 60`, `LVEF <= 45` excluded).
@@ -64,8 +65,11 @@ export type GateStrength = (typeof GATE_STRENGTHS)[number];
 export const CONSENSUS_LEVELS = ["unanimous", "consensus", "majority", "no-consensus"] as const;
 export type ConsensusLevel = (typeof CONSENSUS_LEVELS)[number];
 
-/** Where a spec came from. `authored` is hand-encoded from the sources it quotes (the pilot). */
-export const PROTOCOL_ORIGINS = ["wave15-envelope", "wave16-envelope", "cohort-protocol", "prior-therapy-exclusion", "authored"] as const;
+/**
+ * Where a spec came from. `authored` is hand-encoded from the sources it quotes (the pilot). `cohort-envelope` is an
+ * envelope a reasoning slice declares inline on its own `Cohort` (not through a cohort-protocol row).
+ */
+export const PROTOCOL_ORIGINS = ["wave15-envelope", "wave16-envelope", "cohort-protocol", "cohort-envelope", "prior-therapy-exclusion", "authored"] as const;
 export type ProtocolOrigin = (typeof PROTOCOL_ORIGINS)[number];
 
 /** A share worked out from counts in the quotations, as in the envelope datasets. */
@@ -121,12 +125,27 @@ export const CalendarDurationSchema = z.strictObject({
 });
 export type CalendarDuration = z.infer<typeof CalendarDurationSchema>;
 
-/** A bounded interval of calendar time measured from an event: a washout, or an entry window after surgery. */
+/**
+ * When the rule's therapy event must fall, in calendar time from a reference event. Read it as: the therapy's `measures`
+ * event (its last dose, or its completion) lies between `min` and `max` `unit`s `direction` the `relativeTo` event.
+ *
+ *  - A washout of an excluded drug: `{ measures: "last-dose", direction: "before", min: 4, unit: "weeks", relativeTo:
+ *    "trial entry" }`, the last dose at least four weeks before entry.
+ *  - A required treatment completed in a window: OlympiA's local therapy, `{ measures: "completion", direction:
+ *    "before", min: 2, max: 12, unit: "weeks", relativeTo: "trial entry" }`.
+ *
+ * Without `direction` a bare "2 to 12 weeks" could be read before or after entry, and a washout (time since a barred
+ * drug) could be confused with a completion window (time since a required one).
+ */
 export const TimeWindowSchema = z.strictObject({
   min: z.number().nonnegative().optional(),
   max: z.number().positive().optional(),
   unit: z.enum(TIME_UNITS),
-  /** The event the window is measured from: "last dose", "trial entry", "last local therapy". */
+  /** Which event of the rule's therapy is timed: its last dose (a washout) or its completion (a required course). */
+  measures: z.enum(["last-dose", "completion"]),
+  /** Whether that event lies before or after `relativeTo`. */
+  direction: z.enum(["before", "after"]),
+  /** The reference event: "trial entry", "registration", "randomisation". */
   relativeTo: label,
 }).refine(w => w.min !== undefined || w.max !== undefined, "A window needs a minimum or a maximum.")
   .refine(w => w.min === undefined || w.max === undefined || w.min <= w.max, "A window's minimum is above its maximum.");
@@ -169,7 +188,8 @@ export const TherapyRuleSchema = z.strictObject({
   agentOrClass: label,
   phase: z.enum(THERAPY_PHASES),
   rule: z.enum(THERAPY_RULE_KINDS),
-  washoutWindow: TimeWindowSchema.optional(),
+  /** When the therapy's last dose or completion must fall (see `TimeWindowSchema`). Formerly `washoutWindow`. */
+  timeWindow: TimeWindowSchema.optional(),
   note: label.optional(),
   historyAtom: z.strictObject({ atom: label, outside: z.array(label).min(1), bound: label, sourceIndex: z.number().int().nonnegative().optional() }).optional(),
   sources: z.array(ProtocolSourceSchema).min(1).optional(),
@@ -248,6 +268,34 @@ export type DiseaseGates = z.infer<typeof DiseaseGatesSchema>;
 export const SPECIMENS = ["germline-blood", "tumour-tissue", "blood-ctdna", "plasma-ctdna", "other"] as const;
 export const COLLECTION_TIMINGS = ["pretreatment", "at-diagnosis", "post-neoadjuvant", "post-all-local-therapy", "other"] as const;
 
+/**
+ * A positivity cut-off. `comparator` and `thresholdPercent` describe a set of values; `classifiesAs` says what a value in
+ * that set is called. The direction is explicit because protocols state it both ways: OlympiA counts ER or PR `>= 1%` as
+ * positive, while ASPRIA counts `< 10%` and ASCENT-05 `<= 10%` as negative. Without `classifiesAs` an ER of 9% would be
+ * positive by one rule and negative by the next with nothing in the record to say which reading is meant.
+ */
+export const PositivityRuleSchema = z.strictObject({
+  text: label,
+  comparator: z.enum(["<", "<=", ">", ">="]).optional(),
+  thresholdPercent: percent.optional(),
+  /** What a value meeting `comparator thresholdPercent` is classed as. Required with a comparator. */
+  classifiesAs: z.enum(["positive", "negative"]).optional(),
+}).refine(r => (r.comparator === undefined) === (r.thresholdPercent === undefined), "A comparator and a threshold come together.")
+  .refine(r => (r.comparator === undefined) === (r.classifiesAs === undefined), "A numeric cut-off says whether meeting it is positive or negative.");
+export type PositivityRule = z.infer<typeof PositivityRuleSchema>;
+
+/**
+ * Classify a percentage by a positivity rule: "positive" or "negative", or undefined when the rule has no numeric
+ * cut-off. A value that does not meet the stated cut-off gets the opposite class.
+ */
+export function classifyByPositivityRule(rule: PositivityRule, valuePercent: number): "positive" | "negative" | undefined {
+  const { comparator, thresholdPercent: t, classifiesAs } = rule;
+  if (comparator === undefined || t === undefined || classifiesAs === undefined) return undefined;
+  const meets = comparator === "<" ? valuePercent < t : comparator === "<=" ? valuePercent <= t
+    : comparator === ">" ? valuePercent > t : valuePercent >= t;
+  return meets ? classifiesAs : classifiesAs === "positive" ? "negative" : "positive";
+}
+
 /** A marker gate: what is tested, in what, when, by which assay, and by what cut-off a result counts as positive. */
 export const BiomarkerGateSchema = z.strictObject({
   marker: label,
@@ -255,11 +303,7 @@ export const BiomarkerGateSchema = z.strictObject({
   specimen: z.enum(SPECIMENS).optional(),
   collectionTiming: z.enum(COLLECTION_TIMINGS).optional(),
   assay: label.optional(),
-  positivityRule: z.strictObject({
-    text: label,
-    comparator: z.enum(["<", "<=", ">", ">="]).optional(),
-    thresholdPercent: percent.optional(),
-  }).optional(),
+  positivityRule: PositivityRuleSchema.optional(),
   /** Whether the protocol required a confirmed (central or repeat) result rather than the local report. */
   requiredConfirmed: z.boolean().optional(),
 });
@@ -336,6 +380,13 @@ export const ProtocolSpecBaseSchema = z.strictObject({
   studyLabel: label.optional(),
   /** Legacy prose for snapshot parity. Use structured fields and caveats for interpretation. */
   summary: label.optional(),
+  /**
+   * Another spec that readers apply in place of this one for the same cohort. Set on a Wave 15 capture whose cohort
+   * also has a Wave 16 capture: the tumour board's envelope map (`WAVE15_ENVELOPES` in tumor-board.ts) lets the Wave 16
+   * row win, keeping Wave 15's enrolled actuals only when the Wave 16 row has none and the registry ids agree. Both specs
+   * stay, so each capture's quotations remain readable.
+   */
+  supersededBySpecId: label.optional(),
 
   // Normative provenance.
   /** Left unset where the source row does not say whether the protocol randomised: an adapter never guesses. */
@@ -502,6 +553,17 @@ export function cohortProtocolToSpec(row: CohortProtocolRow): ProtocolSpec {
   });
 }
 
+/** A reasoning cohort that declares its own envelope inline (`Cohort.envelope` in a slice). */
+export type CohortEnvelopeRow = { id: string; trial?: string; envelope?: CohortEnvelope };
+
+/** An envelope a slice declares inline on one cohort, as the spec for that cohort. */
+export function cohortEnvelopeToSpec(row: CohortEnvelopeRow & { envelope: CohortEnvelope }): ProtocolSpec {
+  return ProtocolSpecSchema.parse({
+    specId: `cohort-envelope:${row.id}`, origin: "cohort-envelope", cohortIds: [row.id], trialId: row.trial,
+    gateStrength: "trial-eligibility", ...fieldsOf(row.envelope),
+  });
+}
+
 /**
  * A prior-therapy bar as a therapy rule. `agentOrClass` is the bar's own words without the leading "no": the legacy row
  * has no separate agent field, and a name made up here would be a claim the source does not make.
@@ -519,12 +581,19 @@ export type ProtocolSpecInputs = {
   wave16: readonly Wave16Envelope[];
   cohortProtocols: readonly CohortProtocolRow[];
   priorTherapyExclusions: readonly PriorTherapyExclusion[];
+  /**
+   * The reasoning graph's cohorts. Each that carries an envelope not supplied by a `cohortProtocols` row (which
+   * `protocolCohorts` in src/data/reasoning copies onto the cohort) becomes a `cohort-envelope` spec.
+   */
+  cohorts?: Iterable<CohortEnvelopeRow>;
 };
 
 export type ProtocolSpecBuild = {
   specs: ProtocolSpec[];
   counts: {
-    wave15: number; wave16: number; cohortProtocolRows: number; cohortProtocolCohorts: number;
+    wave15: number; wave16: number; cohortProtocolRows: number; cohortProtocolCohorts: number; cohortEnvelopes: number;
+    /** Wave 15 specs marked `supersededBySpecId` because their cohort has a Wave 16 capture. */
+    wave15Superseded: number;
     priorTherapyExclusions: number; priorTherapyAttached: number; priorTherapyStandalone: number; specs: number;
   };
   /** Where each prior-therapy exclusion went: the spec it was attached to, or `standalone`. */
@@ -536,12 +605,24 @@ export type ProtocolSpecBuild = {
  * both: each is a distinct captured record and the adapter does not choose between them). A prior-therapy exclusion is
  * attached only on an exact cohort and registry match, preferring Wave 16. A cohort protocol lacks a registry
  * id and may cover other cohorts. Keep the rule standalone in that case so it cannot apply to a sibling cohort.
+ *
+ * Precedence follows the tumour board: a Wave 15 spec whose cohort also has a Wave 16 row names that spec in
+ * `supersededBySpecId`.
  */
 export function buildProtocolSpecs(input: ProtocolSpecInputs): ProtocolSpecBuild {
+  const wave16ByCohort = new Map(input.wave16.map(r => [r.cohortId, `wave16:${r.cohortId}`]));
+  const fromRows = new Set(input.cohortProtocols.flatMap(r => r.cohorts));
+  const inline = [...input.cohorts ?? []].filter((c): c is CohortEnvelopeRow & { envelope: CohortEnvelope } =>
+    !!c.envelope && !fromRows.has(c.id));
   const specs: ProtocolSpec[] = [
-    ...input.wave15.map(r => waveEnvelopeToSpec(r, "wave15-envelope")),
+    ...input.wave15.map(r => {
+      const spec = waveEnvelopeToSpec(r, "wave15-envelope");
+      const later = wave16ByCohort.get(r.cohortId);
+      return later ? { ...spec, supersededBySpecId: later } : spec;
+    }),
     ...input.wave16.map(r => waveEnvelopeToSpec(r, "wave16-envelope")),
     ...input.cohortProtocols.map(cohortProtocolToSpec),
+    ...inline.map(cohortEnvelopeToSpec),
   ];
   const exclusionPlacement: ProtocolSpecBuild["exclusionPlacement"] = [];
   // Wave 16 follows Wave 15 in specs, so a repeated pair uses the later capture.
@@ -573,7 +654,8 @@ export function buildProtocolSpecs(input: ProtocolSpecInputs): ProtocolSpecBuild
     exclusionPlacement,
     counts: {
       wave15: input.wave15.length, wave16: input.wave16.length, cohortProtocolRows: input.cohortProtocols.length,
-      cohortProtocolCohorts: input.cohortProtocols.reduce((n, r) => n + r.cohorts.length, 0),
+      cohortProtocolCohorts: input.cohortProtocols.reduce((n, r) => n + r.cohorts.length, 0), cohortEnvelopes: inline.length,
+      wave15Superseded: validated.filter(s => s.supersededBySpecId).length,
       priorTherapyExclusions: input.priorTherapyExclusions.length,
       priorTherapyAttached: exclusionPlacement.length - standalone, priorTherapyStandalone: standalone, specs: validated.length,
     },
@@ -616,6 +698,15 @@ export function toCohortProtocol(s: ProtocolSpec): CohortProtocolRow {
   return { trial: s.trialId, cohorts: [...s.cohortIds], envelope: { ...legacyFieldsOf(s), sources: s.sources.map(legacySource) } as CohortEnvelope };
 }
 
+/** The inline cohort envelope a `cohort-envelope` spec was made from. */
+export function toCohortEnvelope(s: ProtocolSpec): CohortEnvelopeRow & { envelope: CohortEnvelope } {
+  if (s.origin !== "cohort-envelope" || s.cohortIds?.length !== 1) throw new Error(`${s.specId} is not an inline cohort envelope.`);
+  return {
+    id: s.cohortIds[0], ...(s.trialId && { trial: s.trialId }),
+    envelope: { ...legacyFieldsOf(s), sources: s.sources.map(legacySource) } as CohortEnvelope,
+  };
+}
+
 /** Rebuild in input order, even when the rules were attached to specs in a different order. */
 export function priorTherapyExclusionsFromSpecs(specs: readonly ProtocolSpec[]): PriorTherapyExclusion[] {
   const rows: { index: number; row: PriorTherapyExclusion }[] = [];
@@ -635,7 +726,7 @@ export function priorTherapyExclusionsFromSpecs(specs: readonly ProtocolSpec[]):
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Number grounding, paths and the retirement of protocols.ts
+// Number grounding, paths and the judgment snapshot's study notes
 // ---------------------------------------------------------------------------------------------------------------------
 
 const NUMBER_WORDS: Readonly<Record<string, number>> = {
@@ -674,7 +765,7 @@ export function protocolSpecNumbers(s: ProtocolSpec): SpecNumber[] {
   add("diseaseGates.residualDiseaseRule.minNodalDepositMm", r?.minNodalDepositMm);
   add("diseaseGates.marginRule.minWidthMm", s.diseaseGates?.marginRule?.minWidthMm);
   s.therapyRules?.forEach((t, i) => {
-    add(`therapyRules[${i}].washoutWindow.min`, t.washoutWindow?.min); add(`therapyRules[${i}].washoutWindow.max`, t.washoutWindow?.max);
+    add(`therapyRules[${i}].timeWindow.min`, t.timeWindow?.min); add(`therapyRules[${i}].timeWindow.max`, t.timeWindow?.max);
   });
   s.biomarkerGates?.forEach((b, i) => add(`biomarkerGates[${i}].positivityRule.thresholdPercent`, b.positivityRule?.thresholdPercent));
   add("crossover.actualControlRatePercent", s.crossover?.actualControlRatePercent);
@@ -721,8 +812,9 @@ export const protocolKey = (s: Pick<ProtocolSpec, "pmid" | "nctId" | "specId">):
 };
 
 /**
- * The drop-in replacement for `methods` in scripts/eval-agent-ablation/protocols.ts: study key to summary. A spec
- * without a summary is not served, since the judgment snapshot reads prose.
+ * Study key to summary: the judgment snapshot's study notes, which the retired scripts/eval-agent-ablation/protocols.ts
+ * once held as a literal map (protocol-spec.test.ts pins their hash). A spec without a summary is not served, since the
+ * judgment snapshot reads prose.
  */
 export function methodsFromSpecs(specs: readonly ProtocolSpec[]): Map<string, string> {
   const out = new Map<string, string>();

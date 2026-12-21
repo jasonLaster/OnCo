@@ -1,17 +1,19 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { argumentGraph } from "@/data/reasoning";
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { envelopesWave24CnsSarcomaRare } from "@/data/reasoning/envelopes-wave24-cns-sarcoma-rare";
 import { cohortProtocols, poolEnvelopes } from "@/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
 import { PILOT_LEGACY_PARITY, protocolSpecsPilot, splitLegacyClauses } from "@/data/reasoning/protocol-specs-pilot";
-import { methods as legacyMethods } from "../../../scripts/eval-agent-ablation/protocols";
 import { QuoteSchema } from "./argument-schema";
 import { envelopeNumberGrounding, PRIOR_THERAPY_EXCLUSIONS } from "./enrolment-envelope";
 import {
-  AuthoredProtocolSpecSchema, buildProtocolSpecs, cohortProtocolToSpec, methodsFromSpecs, priorTherapyExclusionsFromSpecs, ProtocolSourceSchema,
-  ProtocolSpecSchema, protocolSpecNumberGrounding, quoteFigures, specPathOfLegacyField, specPathValue, toCohortProtocol, toWaveEnvelope,
-  waveEnvelopeToSpec, type ProtocolSpecInput,
+  AuthoredProtocolSpecSchema, buildProtocolSpecs, classifyByPositivityRule, cohortProtocolToSpec, methodsFromSpecs, priorTherapyExclusionsFromSpecs,
+  PositivityRuleSchema, ProtocolSourceSchema, ProtocolSpecSchema, protocolSpecNumberGrounding, quoteFigures, specPathOfLegacyField, specPathValue,
+  toCohortEnvelope, toCohortProtocol, toWaveEnvelope, waveEnvelopeToSpec, type ProtocolSpecInput,
 } from "./protocol-spec";
+import { envelopeGraph } from "./tumor-board";
 
 /** Drop `undefined` the way JSON does, so a rebuilt row compares with the row it came from. */
 const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -19,6 +21,15 @@ const plain = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const build = buildProtocolSpecs({
   wave15: enrolmentEnvelopesWave15, wave16: enrolmentEnvelopesWave16, cohortProtocols, priorTherapyExclusions: PRIOR_THERAPY_EXCLUSIONS,
 });
+
+/**
+ * The judgment snapshot's study notes as scripts/eval-agent-ablation/protocols.ts held them (commit fda1f5c87) before it
+ * was deleted: sha256 of `JSON.stringify([...methods])`, keys in the file's order. Frozen here so the pilot is compared
+ * with the deleted paragraphs, not with itself: a changed paragraph, key or ordering fails.
+ */
+const LEGACY_METHODS_SHA256 = "97633811a84a3c827c3392626921c537fe5a364eb210a61a093897062c6b8287";
+const LEGACY_METHOD_KEYS = ["30182349", "33423119", "36977292", "27528719", "40466065", "34081848", "28564564", "34092112", "NCT04434040", "NCT05633654"];
+const legacyMethods = methodsFromSpecs(protocolSpecsPilot);
 
 const quote = { label: "Synthetic test fixture", url: "https://example.org/fixture", text: "ECOG 0-1.", checkedOn: "2026-12-20" };
 const base: ProtocolSpecInput = { specId: "t:1", origin: "authored", authorityKind: "single-arm-protocol", gateStrength: "trial-eligibility", sources: [quote] };
@@ -37,8 +48,9 @@ describe("ProtocolSpecSchema", () => {
         vascularInvasion: { rule: "excluded", grade: "VP4" }, imagingSelection: [{ modality: "FDG PET", requirement: "required" }],
         histologyRequired: { histologies: ["hepatocellular carcinoma"] }, marginRule: { rule: "minimum-negative-width", minWidthMm: 2, appliesTo: "DCIS" },
       },
-      biomarkerGates: [{ marker: "ER", requirement: "required-negative", specimen: "tumour-tissue", collectionTiming: "post-neoadjuvant", assay: "IHC", requiredConfirmed: true }],
-      therapyRules: [{ agentOrClass: "PD-1 inhibitor", phase: "prior", rule: "excluded", washoutWindow: { min: 4, unit: "weeks", relativeTo: "last dose" } }],
+      biomarkerGates: [{ marker: "ER", requirement: "required-negative", specimen: "tumour-tissue", collectionTiming: "post-neoadjuvant", assay: "IHC", requiredConfirmed: true,
+        positivityRule: { text: "Negative below 10%", comparator: "<", thresholdPercent: 10, classifiesAs: "negative" } }],
+      therapyRules: [{ agentOrClass: "PD-1 inhibitor", phase: "prior", rule: "excluded", timeWindow: { min: 4, unit: "weeks", measures: "last-dose", direction: "before", relativeTo: "trial entry" } }],
       crossover: { allowed: true, actualControlRatePercent: 58, trigger: "progression" },
       responseAdaptedBranches: [{ trigger: "Deauville 1-3 after two cycles", branch: "de-escalate" }],
       arms: [{ key: "rt", label: "Radiotherapy", role: "experimental", schedules: [{ fractions: 15, calendarDuration: { value: 3, unit: "weeks" } }] }],
@@ -67,12 +79,12 @@ describe("ProtocolSpecSchema", () => {
       ...base, fitness: { ecogMax: 1, ageMin: 18 }, sources: [{ ...quote, supports: ["fitness.ecogMax"] }],
       therapyRules: [
         { agentOrClass: "A", phase: "prior", rule: "excluded", sources: [{ ...quote, text: "18 weeks" }] },
-        { agentOrClass: "B", phase: "prior", rule: "excluded", washoutWindow: { min: 18, unit: "weeks", relativeTo: "entry" } },
+        { agentOrClass: "B", phase: "prior", rule: "excluded", timeWindow: { min: 18, unit: "weeks", measures: "last-dose", direction: "before", relativeTo: "entry" } },
       ],
       arms: [{ key: "a", label: "A", role: "single-arm", schedules: [{ cycles: 1 }] }],
     });
     expect(protocolSpecNumberGrounding(spec).map(n => n.field)).toEqual([
-      "ageMin", "therapyRules[1].washoutWindow.min", "arms[0].schedules[0].cycles",
+      "ageMin", "therapyRules[1].timeWindow.min", "arms[0].schedules[0].cycles",
     ]);
   });
 
@@ -89,8 +101,16 @@ describe("ProtocolSpecSchema", () => {
 
   it("refuses incoherent numbers and windows", () => {
     expect(() => ProtocolSpecSchema.parse({ ...base, fitness: { ageMin: 80, ageMax: 18 } })).toThrow(/ageMin is above ageMax/);
-    expect(() => ProtocolSpecSchema.parse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", washoutWindow: { min: 12, max: 2, unit: "weeks", relativeTo: "entry" } }] })).toThrow(/minimum is above/);
-    expect(() => ProtocolSpecSchema.parse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", washoutWindow: { unit: "weeks", relativeTo: "entry" } }] })).toThrow(/minimum or a maximum/);
+    const window = { unit: "weeks", measures: "last-dose", direction: "before", relativeTo: "entry" } as const;
+    expect(() => ProtocolSpecSchema.parse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", timeWindow: { ...window, min: 12, max: 2 } }] })).toThrow(/minimum is above/);
+    expect(() => ProtocolSpecSchema.parse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", timeWindow: window }] })).toThrow(/minimum or a maximum/);
+    // A window must say which way it runs from its event and whether it times a last dose or a completion.
+    for (const missing of ["direction", "measures"] as const) {
+      const partial = Object.fromEntries(Object.entries(window).filter(([k]) => k !== missing));
+      expect(ProtocolSpecSchema.safeParse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", timeWindow: { ...partial, min: 4 } }] }).success, missing).toBe(false);
+    }
+    // The legacy name is gone: a strict schema refuses it rather than dropping the window.
+    expect(ProtocolSpecSchema.safeParse({ ...base, therapyRules: [{ agentOrClass: "x", phase: "prior", rule: "excluded", washoutWindow: { ...window, min: 4 } }] }).success).toBe(false);
     expect(() => ProtocolSpecSchema.parse({ ...base, arms: [{ key: "a", label: "A", role: "experimental", schedules: [{}] }] })).toThrow(/cycles, fractions/);
     expect(() => ProtocolSpecSchema.parse({ ...base, crossover: { allowed: false, actualControlRatePercent: 30 } })).toThrow(/without crossover/);
     expect(() => ProtocolSpecSchema.parse({ ...base, diseaseGates: { marginRule: { rule: "no-ink-on-tumour", minWidthMm: 2, appliesTo: "DCIS" } } })).toThrow(/width rule/);
@@ -102,6 +122,29 @@ describe("ProtocolSpecSchema", () => {
       ...base, arms: [{ key: "a", label: "A", role: "single-arm", schedules: [{ cycles: 6, calendarDuration: { value: 18, unit: "weeks" } }, { fractions: 25, calendarDuration: { value: 5, unit: "weeks" } }] }],
     });
     expect(s.arms?.[0].schedules?.map(x => [x.cycles ?? x.fractions, x.calendarDuration?.value, x.calendarDuration?.unit])).toEqual([[6, 18, "weeks"], [25, 5, "weeks"]]);
+  });
+});
+
+describe("positivity rules state which side of the cut-off is positive", () => {
+  it("refuses a numeric cut-off that does not say what meeting it means, or half a cut-off", () => {
+    expect(PositivityRuleSchema.safeParse({ text: "ER < 10%", comparator: "<", thresholdPercent: 10 }).success).toBe(false);
+    expect(PositivityRuleSchema.safeParse({ text: "ER < 10%", comparator: "<", classifiesAs: "negative" }).success).toBe(false);
+    expect(PositivityRuleSchema.safeParse({ text: "≤10% weak or ≤1% weak-intermediate" }).success).toBe(true);
+  });
+
+  it("classifies an ER of 9% and 10% the way each protocol does", () => {
+    const rule = (key: string, index: number) => protocolSpecsPilot.find(s => (s.pmid ?? s.nctId) === key)!.biomarkerGates![index].positivityRule!;
+    const olympia = rule("34081848", 2), aspria = rule("NCT04434040", 0), ascent = rule("NCT05633654", 0);
+    // 9%: hormone-receptor positive for OlympiA, yet hormone-receptor negative (eligible) for ASPRIA and ASCENT-05.
+    expect([olympia, aspria, ascent].map(r => classifyByPositivityRule(r, 9))).toEqual(["positive", "negative", "negative"]);
+    // 10%: the two triple-negative trials part ways at their own boundary.
+    expect([olympia, aspria, ascent].map(r => classifyByPositivityRule(r, 10))).toEqual(["positive", "positive", "negative"]);
+    expect([olympia, aspria, ascent].map(r => classifyByPositivityRule(r, 0.5))).toEqual(["negative", "negative", "negative"]);
+    // EA1131's rule is an intensity-qualified pair with no single number, so it classifies nothing.
+    expect(classifyByPositivityRule(rule("34092112", 0), 9)).toBeUndefined();
+    for (const s of protocolSpecsPilot) for (const g of s.biomarkerGates ?? []) {
+      if (g.positivityRule?.comparator) expect(g.positivityRule.classifiesAs, `${s.specId}: ${g.marker}`).toBeDefined();
+    }
   });
 });
 
@@ -190,9 +233,63 @@ describe("lossless adapter over the live envelope data", () => {
         cohorts: new Set(build.specs.flatMap(s => s.cohortIds ?? [])).size,
         envelopeQuotes: build.specs.flatMap(s => s.sources).length,
         ruleQuotes: build.specs.flatMap(s => s.therapyRules?.flatMap(r => r.sources ?? []) ?? []).length,
-        studies: protocolSpecsPilot.length, clauses: Object.values(PILOT_LEGACY_PARITY).flat().length,
+        studies: protocolSpecsPilot.length, clauses: Object.values(PILOT_LEGACY_PARITY).flat().length, wave15Superseded: build.counts.wave15Superseded,
         pilotQuotes: protocolSpecsPilot.flatMap(s => s.sources).length,
       }));
+    }
+  });
+
+  it("marks Wave 16 precedence on every cohort captured in both waves, as the tumour board resolves it", () => {
+    const wave16 = new Map(enrolmentEnvelopesWave16.map(r => [r.cohortId, r]));
+    const dual = enrolmentEnvelopesWave15.filter(r => wave16.has(r.cohortId)).map(r => r.cohortId);
+    expect(dual.length).toBeGreaterThanOrEqual(15);
+    expect(build.counts.wave15Superseded).toBe(dual.length);
+    const by = new Map(build.specs.map(s => [s.specId, s]));
+    for (const s of build.specs) {
+      if (s.origin !== "wave15-envelope") {
+        expect(s.supersededBySpecId, s.specId).toBeUndefined();
+        continue;
+      }
+      const id = s.cohortIds![0];
+      expect(s.supersededBySpecId, s.specId).toBe(wave16.has(id) ? `wave16:${id}` : undefined);
+      if (s.supersededBySpecId) expect(by.get(s.supersededBySpecId)?.cohortIds).toEqual([id]);
+    }
+    // The board reads the Wave 16 capture for those cohorts (tumor-board.ts WAVE15_ENVELOPES): its quotations lead.
+    const eg = envelopeGraph(argumentGraph());
+    let checked = 0;
+    for (const id of dual) {
+      const own = argumentGraph().cohorts.get(id);
+      if (!own || own.envelope) continue;
+      const read = eg.cohorts.get(id)!.envelope!;
+      expect(read.sources.slice(0, wave16.get(id)!.sources.length).map(q => q.url), id).toEqual(wave16.get(id)!.sources.map(q => q.url));
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("gives every graph cohort that carries an envelope a spec, and rebuilds each inline envelope exactly", () => {
+    const g = argumentGraph();
+    const withCohorts = buildProtocolSpecs({
+      wave15: enrolmentEnvelopesWave15, wave16: enrolmentEnvelopesWave16, cohortProtocols, priorTherapyExclusions: PRIOR_THERAPY_EXCLUSIONS,
+      cohorts: g.cohorts.values(),
+    });
+    const fromRows = new Set(cohortProtocols.flatMap(r => r.cohorts));
+    const inline = [...g.cohorts.values()].filter(c => c.envelope && !fromRows.has(c.id));
+    expect(inline.length).toBeGreaterThan(0);
+    expect(withCohorts.counts.cohortEnvelopes).toBe(inline.length);
+    expect(withCohorts.specs).toHaveLength(build.specs.length + inline.length);
+    const covered = new Set(withCohorts.specs.flatMap(s => s.cohortIds ?? []));
+    for (const c of g.cohorts.values()) if (c.envelope) expect(covered.has(c.id), c.id).toBe(true);
+    const by = new Map(withCohorts.specs.map(s => [s.specId, s]));
+    for (const c of inline) {
+      const spec = by.get(`cohort-envelope:${c.id}`)!;
+      expect(spec, c.id).toBeDefined();
+      expect(toCohortEnvelope(spec), c.id).toEqual(plain({ id: c.id, ...(c.trial && { trial: c.trial }), envelope: c.envelope }));
+    }
+    // A cohort-protocol cohort is not counted twice. The ovarian-recurrent and penile-cancer slices declare theirs inline.
+    for (const id of fromRows) expect(by.has(`cohort-envelope:${id}`), id).toBe(false);
+    for (const id of ["ovrec-oceans", "ovrec-ariel3", "ovrec-oreo-brca", "ovrec-oreo-nonbrca", "ovrec-ariel4", "pscc-hercules"]) {
+      expect(by.get(`cohort-envelope:${id}`)?.trialId, id).toBe(g.cohorts.get(id)!.trial);
     }
   });
 
@@ -233,14 +330,13 @@ describe("lossless adapter over the live envelope data", () => {
   });
 });
 
-describe("the ten-study pilot that retires scripts/eval-agent-ablation/protocols.ts", () => {
+describe("the ten-study pilot that replaced scripts/eval-agent-ablation/protocols.ts", () => {
   const keys = [...legacyMethods.keys()];
 
-  it("encodes all ten legacy studies, each under the key the judgment snapshot reads it by", () => {
-    expect(keys).toHaveLength(10);
+  it("encodes all ten legacy studies, each under the key the judgment snapshot reads it by, with the deleted text", () => {
+    expect(createHash("sha256").update(JSON.stringify([...legacyMethods])).digest("hex")).toBe(LEGACY_METHODS_SHA256);
+    expect(keys).toEqual(LEGACY_METHOD_KEYS);
     expect(protocolSpecsPilot).toHaveLength(10);
-    expect(methodsFromSpecs(protocolSpecsPilot)).toEqual(legacyMethods);
-    expect([...methodsFromSpecs(protocolSpecsPilot).keys()]).toEqual(keys);
     expect(Object.keys(PILOT_LEGACY_PARITY).sort()).toEqual([...keys].sort());
     for (const s of protocolSpecsPilot) expect(AuthoredProtocolSpecSchema.safeParse(s).success, s.specId).toBe(true);
   });
@@ -322,8 +418,29 @@ describe("the ten-study pilot that retires scripts/eval-agent-ablation/protocols
     expect(kind("33423119")).toMatchObject({ authorityKind: "observational-cohort", gateStrength: "conclusion-condition" });
     expect(kind("NCT04434040").biomarkerGates?.[2]).toMatchObject({ specimen: "blood-ctdna", collectionTiming: "post-all-local-therapy", requiredConfirmed: true });
     expect(kind("NCT04434040").pulmonary).toMatchObject({ priorIldPneumonitis: "excluded", radiationFibrosisAllowed: true });
-    expect(kind("34081848").biomarkerGates?.[2].positivityRule).toMatchObject({ comparator: ">=", thresholdPercent: 1 });
-    expect(kind("NCT05633654").biomarkerGates?.[0].positivityRule).toMatchObject({ comparator: "<=", thresholdPercent: 10 });
+    expect(kind("34081848").biomarkerGates?.[2].positivityRule).toMatchObject({ comparator: ">=", thresholdPercent: 1, classifiesAs: "positive" });
+    expect(kind("NCT05633654").biomarkerGates?.[0].positivityRule).toMatchObject({ comparator: "<=", thresholdPercent: 10, classifiesAs: "negative" });
+  });
+
+  it("times OlympiA's and ASPRIA's local-therapy windows as completions before entry", () => {
+    const rules = (k: string) => protocolSpecsPilot.find(s => (s.pmid ?? s.nctId) === k)!.therapyRules!;
+    expect(rules("34081848")[0].timeWindow).toEqual({ min: 2, max: 12, unit: "weeks", measures: "completion", direction: "before", relativeTo: "trial entry" });
+    expect(rules("NCT04434040")[4].timeWindow).toEqual({ max: 4, unit: "months", measures: "completion", direction: "before", relativeTo: "registration" });
+  });
+
+  it("records OlympiA's adjuvant entry path beside the neoadjuvant one, each with its own quotation", () => {
+    const olympia = protocolSpecsPilot.find(s => s.pmid === "34081848")!;
+    const criteria = olympia.diseaseGates!.otherCriteria!;
+    expect(criteria.map(c => c.requirement)).toEqual(["required", "required", "required"]);
+    expect(criteria[1].criterion).toMatch(/^Triple-negative disease treated with adjuvant chemotherapy: axillary node-positive .* at least 2 cm/);
+    expect(criteria[2].criterion).toMatch(/^Hormone-receptor-positive, HER2-negative disease treated with adjuvant chemotherapy: at least four/);
+    const quoting = (path: string) => olympia.sources.filter(q => q.supports?.includes(path)).map(q => q.text);
+    expect(quoting("diseaseGates.otherCriteria[1]")).toEqual([expect.stringContaining("axillary node–positive disease or an invasive primary tumor measuring at least 2 cm")]);
+    expect(quoting("diseaseGates.otherCriteria[2]")).toEqual([expect.stringContaining("at least four pathologically confirmed positive lymph nodes")]);
+  });
+
+  it("keeps no reference marker glued into a quotation", () => {
+    for (const s of protocolSpecsPilot) for (const q of s.sources) expect(q.text, `${s.specId}: ${q.label}`).not.toMatch(/[a-z]{4,}\d{2,}\b/);
   });
 
   it("agrees with the envelope rows already held for the same cohort", () => {

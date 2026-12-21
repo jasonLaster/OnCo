@@ -6,8 +6,10 @@ import { paperResults } from "../../src/data/paper-results";
 import { paperResultsV2 } from "../../src/data/paper-results-v2";
 import { registryRefs, type PaperResultV2, type PaperResultsV2 } from "../../src/lib/paper-result-v2";
 import type { Arm } from "./mcp-server";
+import type { StudyLineage } from "./study-lineage";
 
-// Only the legacy judgment prose is shared across arms, and only on opt-in reads.
+// Only the legacy judgment prose is shared across arms, and only on opt-in reads. The pilot's structured specs follow
+// the same switch: study-lineage.ts serves them to the graph arm only when `protocols` is set.
 const methods = methodsFromSpecs(protocolSpecsPilot);
 
 type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string; year?: number };
@@ -35,12 +37,60 @@ export function rank<T>(items: T[], args: Args, describe: (item: T) => string) {
     .slice(0, args.limit ?? 8).map(x => x.item);
 }
 
-// Drop keys at every depth, including nested rows and cross-references. A source conflict is `sourceConflict` in
-// version 1 and `conflict` in version 2; the index and header flags derived from it are graph-only too. Subgroup
-// `containedIn` goes as well: in version 2 it can still hold a reasoning cohort id rather than a group key.
-const restricted = /^(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersed\w*|claims?|citingClaims|defeaters?|cohorts?|cohortIds?|protocolSpecs?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelopes?|eligibility|laterReportsForSomeResults|searches|ongoingTrials|decisionModels?|premises|applicability|overlapNote|argumentsFor|argumentsAgainst|bindings|appliesTo)$/i;
-export function redact(value: unknown) {
-  return JSON.parse(JSON.stringify(value, (k, v) => restricted.test(k) ? undefined : v));
+// Redaction is by path: only the subtrees the argument graph adds are removed. A field elsewhere is the entities arm's
+// data even when its name sounds like a graph word: `Trial.eligibility`, `Paper.studyDesign.eligibility` (with its
+// prior-treatment criteria), `Paper.cohorts`, `Paper.biomarkerDefinitions[].cohort`, `Paper.unshownClaims[].claim`,
+// `Protocol.grades[].claim` and an effect-modification result's `claim` verdict (`differs` or `consistent`).
+
+/**
+ * Graph-only fields of one result row: a version 1 row (an entity's `reportedResults[]`) or a version 2 result. The
+ * source conflict (`sourceConflict` in version 1, `conflict` in version 2) and the index flags made from it, result
+ * supersession, the claims citing the row, and `cohort`, a reasoning cohort id (paper-result.ts).
+ */
+const RESULT_GRAPH_FIELDS = ["sourceConflict", "conflict", "hasConflict", "conflictNote", "supersedes", "supersededBy", "citingClaims", "cohort"];
+/** A subgroup's parent. In version 2 it can still hold a reasoning cohort id rather than a group key. */
+const SUBGROUP_GRAPH_FIELDS = ["containedIn"];
+/** Study lineage: result supersession, reasoning cohorts with their envelopes, and protocol specs. */
+const LINEAGE_GRAPH_FIELDS = ["supersedes", "supersededBy", "cohorts", "protocolSpecs"];
+const REPORT_GRAPH_FIELDS = ["supersedes", "supersededBy"];
+/** The paper header's list of conflicting results. */
+const HEADER_GRAPH_FIELDS = ["conflicts"];
+
+const omit = (o: object, keys: readonly string[]): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)));
+
+/** One result row without its graph links. The subgroup keeps everything but its parent. */
+export function redactResult(row: object): Record<string, unknown> {
+  const out = omit(row, RESULT_GRAPH_FIELDS);
+  if (out.subgroup && typeof out.subgroup === "object" && !Array.isArray(out.subgroup)) out.subgroup = omit(out.subgroup, SUBGROUP_GRAPH_FIELDS);
+  return out;
+}
+
+/** A study lineage with its trials and their reports, without supersession, cohorts or protocol specs. */
+export function redactLineage(lineage: StudyLineage) {
+  return {
+    ...omit(lineage, LINEAGE_GRAPH_FIELDS),
+    trials: lineage.trials.map(t => ({ ...t, reports: t.reports.map(r => omit(r, REPORT_GRAPH_FIELDS)) })),
+  } as Omit<StudyLineage, "supersedes" | "supersededBy" | "cohorts" | "protocolSpecs">;
+}
+
+/**
+ * An entity record as the entities arm sees it: its own fields, with each reported result's graph links removed. Typed
+ * as parsed JSON, as the key-name `redact` it replaced was: a tool reply is serialised for the model either way.
+ */
+export function redactEntity(record: object | null): ReturnType<typeof JSON.parse> {
+  if (!record || !("reportedResults" in record) || !Array.isArray(record.reportedResults)) return record;
+  return { ...record, reportedResults: record.reportedResults.map(redactResult) };
+}
+
+/** A get_paper_results reply before blocks are shared: header, subgroup families, result rows and registries. */
+function redactReply<R extends { header: Record<string, unknown> & { studyLineage?: StudyLineage }; results: object[] }>(reply: R): R {
+  const { studyLineage, ...header } = reply.header;
+  return {
+    ...reply,
+    header: { ...omit(header, HEADER_GRAPH_FIELDS), ...(studyLineage && { studyLineage: redactLineage(studyLineage) }) },
+    results: reply.results.map(redactResult),
+  };
 }
 
 function summary({ id, kind, name, pmid, nct, tldr, year }: Hit) {
@@ -247,17 +297,43 @@ export function hoistDefaults(results: Record<string, unknown>[]) {
 
 /** With no view asked for, a paper whose full reply would exceed this many bytes gets the index instead, and is told so. */
 export const DEFAULT_FULL_LIMIT = 60_000;
+export const DEFAULT_INDEX_NOTE = `The full view of these results is over ${DEFAULT_FULL_LIMIT} bytes, so this default reply is the index. ` +
+  "Ask for view=full with resultIds or a filter to read their source passages.";
+export const LINEAGE_ON_RESULT_IDS = "Study lineage is left out of a resultIds read. Call without resultIds, or get_entity, to read it.";
 
-async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefined) {
+/**
+ * Why a filtered read returned less than the paper holds. `unmatchedResultIds` are asked-for ids this paper does not
+ * have. With a canonicalEndpoint filter, or a filtered read that matched nothing: `availableCanonicalEndpoints` are the
+ * canonical endpoints this paper's results do carry, and `unreviewedCanonicalCount` counts results whose endpoint has
+ * no canonical id because nobody has reviewed it yet (`idFrom` unset), which a canonicalEndpoint filter can never match.
+ */
+export function filterDiagnostics(doc: PaperResultsV2, args: Args, returned: number) {
+  const out: { unmatchedResultIds?: string[]; availableCanonicalEndpoints?: string[]; unreviewedCanonicalCount?: number } = {};
+  if (args.resultIds) {
+    const known = new Set(doc.results.map(r => r.id));
+    const unmatched = args.resultIds.filter(id => !known.has(id));
+    if (unmatched.length) out.unmatchedResultIds = unmatched;
+  }
+  const filtered = !!(args.resultIds || args.canonicalEndpoint || args.subgroupOnly || args.safetyOnly || args.onlyConflicts ||
+    args.view === "subgroups" || args.view === "conflicts");
+  if (args.canonicalEndpoint || (filtered && returned === 0)) {
+    const endpoints = doc.results.flatMap(r => r.endpoint !== undefined && doc.endpoints[r.endpoint] ? [doc.endpoints[r.endpoint]] : []);
+    out.availableCanonicalEndpoints = [...new Set(endpoints.flatMap(e => e.canonical ? [e.canonical] : []))].sort();
+    out.unreviewedCanonicalCount = endpoints.filter(e => !e.canonical && !e.idFrom).length;
+  }
+  return out;
+}
+
+async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefined, protocols: boolean) {
   const pmid = args.pmid ?? "";
   const doc = paperDoc(pmid);
   const graphArm = arm === "full-graph";
   const { paperLineage, paperByPmid } = await import("./study-lineage");
-  const studyLineage = await paperLineage(pmid, { graphLinks: graphArm });
+  const lineage = await paperLineage(pmid, { graphLinks: graphArm, protocols });
   if (!doc) {
     // Guidelines and other sources can have a protocol without any extracted estimates.
-    if (!studyLineage?.protocolSpecs) return protocol ? { protocol } : [];
-    return { ...(protocol && { protocol }), paper: { pmid, resultCount: 0, returned: 0, studyLineage }, results: [] };
+    if (!lineage?.protocolSpecs) return protocol ? { protocol } : [];
+    return { ...(protocol && { protocol }), paper: { pmid, resultCount: 0, returned: 0, studyLineage: lineage }, results: [] };
   }
   const selected = selectResults(doc, args, graphArm);
   const tools = graphArm ? await import("./argument-tools") : undefined;
@@ -275,41 +351,46 @@ async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefi
     ...("population" in timing && { population: timing.population }),
   };
   const conflicts = graphArm ? doc.results.filter(r => r.conflict).map(r => r.id) : [];
+  // A resultIds read is a narrow lookup: the lineage, often the longest part of the header, is not repeated on it.
+  const studyLineage = args.resultIds ? undefined : lineage;
+  const diagnostics = filterDiagnostics(doc, args, selected.length);
 
-  const render = (view: Exclude<PaperView, "map">, note?: string) => {
+  // `graph` says whether this projection keeps the graph arm's links. The entities arm always gets the redacted one;
+  // the graph arm's default view is also chosen from the redacted one, so both arms get the same view of one paper.
+  const render = (view: Exclude<PaperView, "map">, note: string | undefined, graph: boolean) => {
     const compact = view === "index" || view === "subgroups";
     const projected: Record<string, unknown>[] = selected.map((r, i) => ({ ...(compact ? resultIndex(r) : r), ...links[i] }));
     const header = {
       pmid, ...(paper && { id: paper.id, name: paper.name, year: paper.year }),
       ...(paper?.studyRole && { studyRole: paper.studyRole }),
       ...(analysisTiming && Object.keys(analysisTiming).length > 0 && { analysisTiming }),
-      view, ...(note && { note }), resultCount: doc.results.length, returned: selected.length,
+      view, ...(note && { note }), resultCount: doc.results.length, returned: selected.length, ...diagnostics,
       ...(conflicts.length > 0 && { conflicts }),
-      ...(studyLineage && { studyLineage }),
+      ...(studyLineage ? { studyLineage } : lineage && { lineageNote: LINEAGE_ON_RESULT_IDS }),
     };
-    const families = view === "subgroups" ? subgroupFamilies(doc, selected, graphArm) : undefined;
+    const families = view === "subgroups" ? subgroupFamilies(doc, selected, graph) : undefined;
     // Redact before sharing blocks, choosing defaults or calculating response size.
-    const registry = registries(doc, selected, compact, graphArm);
+    const registry = registries(doc, selected, compact, graph);
     const reply = { header, families, results: projected, registry };
-    const { header: head, families: grouped, results, registry: registryParts } = graphArm ? reply : redact(reply);
+    const { header: head, families: grouped, results, registry: registryParts } = graph ? reply : redactReply(reply);
     const { sourceAnchor, results: anchored } = compact ? { sourceAnchor: undefined, results } : hoistSource(results);
     const { defaults, results: plain } = hoistDefaults(anchored);
     const out = share(plain, compact ? SHARED_INDEX : SHARED_FULL);
-    // The header comes first and the results before the registries, so the first page of a long reply starts with
-    // the paper and its estimates. Registry keys are readable on their own; their labels follow the results.
+    // The header comes first, then the shared blocks and passages, then the results, then the registries. A reply
+    // read in 12,000-character pages thus defines every "@sN" before (or on the page where) a result refers to it,
+    // and the first page still starts with the paper. Registry keys are readable on their own; their labels follow.
     return {
       ...(protocol && { protocol }),
       paper: { ...(head as object), ...(defaults && { defaults }), ...(sourceAnchor && { sourceAnchor }) },
       ...(grouped !== undefined && { subgroupFamilies: grouped }),
-      results: out.results, ...registryParts, ...(out.shared && { shared: out.shared }),
+      ...(out.shared && { shared: out.shared }),
+      results: out.results, ...registryParts,
     };
   };
-  if (args.view && args.view !== "map") return render(args.view);
-  const full = render("full");
-  const bytes = Buffer.byteLength(JSON.stringify(full));
-  if (bytes <= DEFAULT_FULL_LIMIT) return full;
-  return render("index", `The full view of these results is ${bytes} bytes, so this default reply is the index. ` +
-    "Ask for view=full with resultIds or a filter to read their source passages.");
+  if (args.view && args.view !== "map") return render(args.view, undefined, graphArm);
+  const redacted = render("full", undefined, false);
+  if (Buffer.byteLength(JSON.stringify(redacted)) <= DEFAULT_FULL_LIMIT) return graphArm ? render("full", undefined, true) : redacted;
+  return render("index", DEFAULT_INDEX_NOTE, graphArm);
 }
 
 export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
@@ -346,24 +427,24 @@ export async function lookup(arm: Arm, name: string, args: Args, protocols = fal
     }
     case "get_entity": {
       const record = g.byId.get(args.id!);
-      const entity = arm === "full-graph" ? record ?? null : redact(record ?? null);
+      const entity = arm === "full-graph" ? record ?? null : redactEntity(record ?? null);
       const protocol = note(entity?.pmid ?? entity?.nct);
       let studyLineage;
       if (record && (record.kind === "paper" || record.kind === "trial")) {
         const { paperLineage, trialLineage } = await import("./study-lineage");
-        const options = { graphLinks: arm === "full-graph" };
+        const options = { graphLinks: arm === "full-graph", protocols };
         const recordPmid = record.kind === "paper" ? record.pmid ?? record.pubmedIndex?.pmid : undefined;
         const lineage = record.kind === "trial" ? await trialLineage(record.id, options)
           : recordPmid ? await paperLineage(recordPmid, options) : undefined;
-        if (lineage) studyLineage = options.graphLinks ? lineage : redact(lineage);
+        if (lineage) studyLineage = options.graphLinks ? lineage : redactLineage(lineage);
       }
       const withLineage = studyLineage ? { ...entity, studyLineage } : entity;
       return protocol ? { protocol, ...withLineage } : withLineage;
     }
     case "get_paper_results":
-      return paperResultsReply(arm, args, /^\d+$/.test(pmid) ? note(pmid) : undefined);
+      return paperResultsReply(arm, args, /^\d+$/.test(pmid) ? note(pmid) : undefined, protocols);
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");
-      return (await import("./argument-tools")).reason(name, args, session);
+      return (await import("./argument-tools")).reason(name, args, session, protocols);
   }
 }

@@ -108,12 +108,12 @@ test("merged eligibility resolves inherited bounds and keeps every registry row'
   expect(await cohortEligibility("no-such-cohort")).toBeUndefined();
 });
 
-test("every pilot retains its structured fields, caveats and source URLs only in the graph lineage", async () => {
+test("every pilot retains its structured fields, caveats and source URLs only in the opted-in graph lineage", async () => {
   expect(protocolSpecsPilot).toHaveLength(10);
   for (const spec of protocolSpecsPilot) {
     const trial = graph().kind("trial").find(t => t.nct === spec.nctId);
-    const read = (graphLinks: boolean) => spec.pmid ? paperLineage(spec.pmid, { graphLinks })
-      : trialLineage(trial!.id, { graphLinks });
+    const read = (graphLinks: boolean, protocols = true) => spec.pmid ? paperLineage(spec.pmid, { graphLinks, protocols })
+      : trialLineage(trial!.id, { graphLinks, protocols });
     const rows = (await read(true))?.protocolSpecs ?? [];
     const got = rows.find(r => r.specId === spec.specId);
     expect(got, spec.specId).toBeDefined();
@@ -125,10 +125,18 @@ test("every pilot retains its structured fields, caveats and source URLs only in
     expect(got).not.toHaveProperty("summary");
     expect(got).not.toHaveProperty("crossover");
     expect((await read(false))?.protocolSpecs).toBeUndefined();
+    // Without the study-notes flag the graph arm's lineage carries no authored spec at all, so every other condition
+    // (core-24, briefs, plans, evidence, the reversal bank) reads the same lineage on every run.
+    const plain = (await read(true, false))?.protocolSpecs ?? [];
+    expect(plain.filter(r => r.origin === "authored"), spec.specId).toEqual([]);
+    for (const id of spec.cohortIds ?? []) {
+      expect(((await cohortLineage(id))?.protocolSpecs ?? []).filter(r => r.origin === "authored"), id).toEqual([]);
+      expect((await cohortLineage(id, { protocols: true }))?.protocolSpecs, id).toContainEqual(expect.objectContaining({ specId: spec.specId }));
+    }
   }
-  const amended = await paperLineage("36977292", { graphLinks: true });
+  const amended = await paperLineage("36977292", { graphLinks: true, protocols: true });
   expect(amended?.protocolSpecs?.[0].amendments?.map(a => a.label)).toEqual(["MRI optional", "Separation on imaging"]);
-  const radiation = await paperLineage("40466065", { graphLinks: true });
+  const radiation = await paperLineage("40466065", { graphLinks: true, protocols: true });
   expect(radiation?.protocolSpecs?.[0].arms?.[0].schedules).toMatchObject([
     { fractions: 25, calendarDuration: { value: 5, unit: "weeks" } },
     { calendarDuration: { value: 1.5, unit: "weeks" } },
@@ -146,7 +154,12 @@ test("every wave and cohort capture is reachable, including overlaps and the exa
   for (const r of enrolmentEnvelopesWave15) add(r.cohortId, "wave15:" + r.cohortId);
   for (const r of enrolmentEnvelopesWave16) add(r.cohortId, "wave16:" + r.cohortId);
   for (const r of cohortProtocols) for (const id of r.cohorts) add(id, "cohort-protocol:" + r.trial + ":" + r.cohorts.join("+"));
-  expect(new Set([...expected.values()].flat()).size).toBeGreaterThanOrEqual(728);
+  expect(new Set([...expected.values()].flat().filter(k => !k.startsWith("cohort-envelope:"))).size).toBeGreaterThanOrEqual(728);
+  // Cohorts whose slice declares the envelope inline (not through a cohort-protocol row) have a spec of their own.
+  for (const c of argumentGraph().cohorts.values()) {
+    if (c.envelope && !cohortProtocols.some(r => r.cohorts.includes(c.id))) add(c.id, "cohort-envelope:" + c.id);
+  }
+  expect([...expected.values()].flat().filter(k => k.startsWith("cohort-envelope:")).length).toBeGreaterThan(0);
   for (const [id, keys] of expected) {
     const rows = (await cohortLineage(id))?.protocolSpecs ?? [];
     const ids = rows.map(r => r.specId);

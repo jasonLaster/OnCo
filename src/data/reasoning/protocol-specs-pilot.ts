@@ -3,9 +3,11 @@ import {
 } from "@/lib/reasoning/protocol-spec";
 
 /**
- * THE TEN STUDIES OF scripts/eval-agent-ablation/protocols.ts, encoded as `ProtocolSpec`s (schema v3, workstream 1D).
+ * THE TEN STUDIES OF THE RETIRED scripts/eval-agent-ablation/protocols.ts, encoded as `ProtocolSpec`s (schema v3,
+ * workstream 1D).
  *
- * `protocols.ts` held one paragraph of prose per study for the clinical judgment snapshot. Each paragraph is here
+ * `protocols.ts` held one paragraph of prose per study for the clinical judgment snapshot; protocol-spec.test.ts pins a
+ * hash of those paragraphs as they stood before it was deleted. Each paragraph is here
  * three ways at once: as `summary` (the paragraph, unchanged, so `methodsFromSpecs` is a drop-in replacement), as typed
  * fields that a program can read (gates, rules, arms with their calendar durations), and as verbatim quotations
  * with the place each was read (`sources`). `PILOT_LEGACY_PARITY` lists every sentence of every paragraph beside the
@@ -18,6 +20,9 @@ import {
  * against the text retrieved that day (markdown escapes removed, spaces collapsed).
  *
  * CREATE-X bounds beyond the abstract and the conflicting ASCENT-05 age fields are flagged separately.
+ *
+ * Arm boundary: these specs are `origin: "authored"` and reach the eval's graph arm only when the run opts into study
+ * notes (`--protocols`), with the prose. Study-lineage reads without that flag carry the adapted envelopes alone.
  */
 
 const CHECKED_ON = "2026-12-20";
@@ -192,8 +197,10 @@ const dcis: ProtocolSpecInput = {
       "DCIS with microinvasion, defined as no invasive focus > 1 mm in size, should be considered as DCIS when considering the optimal margin width."),
     pmc("PMC4790083", "SSO-ASTRO invasive breast cancer margin guideline, recommendations", ["diseaseGates.otherCriteria[2]"],
       "Negative margins (no ink on tumor) minimize the risk of IBTR."),
-    pmc("PMC5477830", "SSO–ASTRO–ASCO DCIS margin guideline, discussion", ["diseaseGates.otherCriteria[2]"],
-      "when considering margin width for an invasive cancer with a DCIS component, regardless of extent, the MP felt that the invasive cancer guideline33 was applicable"),
+    // The source prints reference 33 as a superscript after "guideline"; plain-text extraction glued it on as
+    // "guideline33". The marker is left out, as docs/PROTOCOLS.md asks for a superscript that mangles.
+    pmc("PMC5477830", "SSO–ASTRO–ASCO DCIS margin guideline, discussion (superscript reference 33 after \"guideline\" omitted)", ["diseaseGates.otherCriteria[2]"],
+      "when considering margin width for an invasive cancer with a DCIS component, regardless of extent, the MP felt that the invasive cancer guideline was applicable"),
   ],
 };
 
@@ -284,7 +291,7 @@ const olympia: ProtocolSpecInput = {
     { marker: "HER2", requirement: "required-negative" },
     {
       marker: "ER or PR (hormone-receptor status)", requirement: "permitted",
-      positivityRule: { text: "Hormone-receptor positivity cutoff, local results", comparator: ">=", thresholdPercent: 1 },
+      positivityRule: { text: "Hormone-receptor positivity cutoff, local results", comparator: ">=", thresholdPercent: 1, classifiesAs: "positive" },
     },
   ],
   diseaseGates: {
@@ -294,12 +301,16 @@ const olympia: ProtocolSpecInput = {
     },
     otherCriteria: [
       { criterion: "Hormone-receptor-positive disease after neoadjuvant chemotherapy: no pathological complete response with a CPS+EG score of 3 or higher", requirement: "required" },
+      // The adjuvant entry path: no residual-disease rule applies, so the bar is the pathological stage at surgery.
+      { criterion: "Triple-negative disease treated with adjuvant chemotherapy: axillary node-positive disease or an invasive primary tumour measuring at least 2 cm on pathological analysis", requirement: "required" },
+      { criterion: "Hormone-receptor-positive, HER2-negative disease treated with adjuvant chemotherapy: at least four pathologically confirmed positive lymph nodes", requirement: "required" },
     ],
   },
   therapyRules: [
     {
       agentOrClass: "All local therapy, including radiotherapy", phase: "prior", rule: "required",
-      washoutWindow: { min: 2, max: 12, unit: "weeks", relativeTo: "trial entry" }, note: "Completed at least 2 weeks and not more than 12 weeks before trial entry.",
+      timeWindow: { min: 2, max: 12, unit: "weeks", measures: "completion", direction: "before", relativeTo: "trial entry" },
+      note: "Completed at least 2 weeks and not more than 12 weeks before trial entry.",
     },
     { agentOrClass: "At least six cycles of neoadjuvant or adjuvant chemotherapy containing anthracyclines, taxanes, or both", phase: "prior", rule: "required" },
     { agentOrClass: "Platinum chemotherapy", phase: "prior", rule: "permitted" },
@@ -324,7 +335,9 @@ const olympia: ProtocolSpecInput = {
       "No chemotherapy after surgery was allowed in patients who received neoadjuvant chemotherapy."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.residualDiseaseRule"],
       "Patients who were treated with neoadjuvant chemotherapy were required to have residual invasive breast cancer in the breast or resected lymph nodes (i.e., no pathological complete response from neoadjuvant therapy)."),
-    pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.otherCriteria[0]"],
+    pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.otherCriteria[1]"],
+      "Patients with triple-negative breast cancer who were treated with adjuvant chemotherapy were required to have axillary node–positive disease or an invasive primary tumor measuring at least 2 cm on pathological analysis."),
+    pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.otherCriteria[0]", "diseaseGates.otherCriteria[2]"],
       "Patients who were treated with adjuvant chemotherapy for hormone-receptor–positive, HER2negative breast cancer were required to have at least four pathologically confirmed positive lymph nodes. Those who were treated with neoadjuvant chemotherapy were required to have not had a pathological complete response with a CPS+EG score of 3 or higher."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), discussion", ["therapyRules[4]"], "Postneoadjuvant capecitabine was not permitted in the OlympiA trial, because this therapy was not the standard of care when the trial was designed."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), methods, randomization and treatment", ["arms[0]", "arms[1]"],
@@ -466,7 +479,7 @@ const asp: ProtocolSpecInput = {
   biomarkerGates: [
     {
       marker: "ER and PR", requirement: "required-negative", specimen: "tumour-tissue", collectionTiming: "pretreatment", assay: "IHC, local laboratory assessment",
-      positivityRule: { text: "Negative is fewer than 10% of cells expressing hormonal receptors", comparator: "<", thresholdPercent: 10 }, requiredConfirmed: false,
+      positivityRule: { text: "Negative is fewer than 10% of cells expressing hormonal receptors", comparator: "<", thresholdPercent: 10, classifiesAs: "negative" }, requiredConfirmed: false,
     },
     {
       marker: "HER2", requirement: "required-negative", specimen: "tumour-tissue", collectionTiming: "pretreatment",
@@ -485,7 +498,8 @@ const asp: ProtocolSpecInput = {
     { agentOrClass: "Sacituzumab govitecan, irinotecan or any topoisomerase I-containing antibody-drug conjugate for early stage disease", phase: "prior", rule: "excluded" },
     {
       agentOrClass: "Locoregional therapy (last surgery or last dose of radiation, whichever is later)", phase: "prior", rule: "required",
-      washoutWindow: { max: 4, unit: "months", relativeTo: "completion of all locoregional therapy" }, note: "Registration must be within 4 months of completion.",
+      timeWindow: { max: 4, unit: "months", measures: "completion", direction: "before", relativeTo: "registration" },
+      note: "Registration must be within 4 months of completion.",
     },
   ],
   arms: [{
@@ -549,7 +563,7 @@ const ascent05: ProtocolSpecInput = {
   biomarkerGates: [
     {
       marker: "ER and PR", requirement: "required-negative",
-      positivityRule: { text: "Triple negative defined as ER and PR ≤ 10%", comparator: "<=", thresholdPercent: 10 },
+      positivityRule: { text: "Triple negative defined as ER and PR ≤ 10%", comparator: "<=", thresholdPercent: 10, classifiesAs: "negative" },
     },
     { marker: "HER2", requirement: "required-negative", assay: "Per ASCO/CAP guidelines, IHC and/or in situ hybridization" },
     { marker: "Germline BRCA mutation", requirement: "excluded" },
@@ -607,7 +621,7 @@ const specInputs: ProtocolSpecInput[] = [opbc, wu, z11102, dcis, b51, olympia, c
 export const protocolSpecsPilot: ProtocolSpec[] = specInputs.map(s => AuthoredProtocolSpecSchema.parse(s));
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Parity with protocols.ts
+// Parity with the retired protocols.ts paragraphs
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** A sentence of a legacy paragraph and the spec paths that carry it. */
@@ -668,7 +682,7 @@ export const PILOT_LEGACY_PARITY: Readonly<Record<string, readonly LegacyClause[
     clause("At least six cycles containing anthracycline or taxane or both.", "therapyRules[1]"),
     clause("Platinum permitted.", "therapyRules[2]"),
     clause("No postoperative chemotherapy after neoadjuvant chemotherapy.", "therapyRules[3]"),
-    clause("All local therapy including indicated radiation completed 2–12 weeks before trial entry.", "therapyRules[0].washoutWindow"),
+    clause("All local therapy including indicated radiation completed 2–12 weeks before trial entry.", "therapyRules[0].timeWindow"),
     clause("Olaparib vs placebo.", "arms[0]", "arms[1]"),
   ],
   "28564564": [
@@ -688,7 +702,7 @@ export const PILOT_LEGACY_PARITY: Readonly<Record<string, readonly LegacyClause[
     clause("Pretreatment ER and PR each below 10%, HER2 negative.", "biomarkerGates[0]", "biomarkerGates[1]"),
     clause("Residual invasion after neoadjuvant chemotherapy, if absent in breast require at least 2 mm in node, exclude pT0N1mic and pT0N0i.", "diseaseGates.residualDiseaseRule.minNodalDepositMm", "diseaseGates.residualDiseaseRule.excludedFindings"),
     clause("No ink.", "diseaseGates.marginRule"),
-    clause("Within four months of last local therapy.", "therapyRules[4].washoutWindow"),
+    clause("Within four months of last local therapy.", "therapyRules[4].timeWindow"),
     clause("Central ctDNA detection in blood collected after all local therapy including radiation.", "biomarkerGates[2]"),
     clause("Neoadjuvant checkpoint therapy permitted.", "therapyRules[2]"),
     clause("Excludes adjuvant chemotherapy, prior idiopathic or drug pneumonitis and active pneumonitis.", "therapyRules[1]", "pulmonary.priorIldPneumonitis"),

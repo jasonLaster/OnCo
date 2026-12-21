@@ -37,15 +37,21 @@ const paperResults = {
   subgroupOnly: z.boolean().optional(), safetyOnly: z.boolean().optional(),
   resultIds: z.array(key).min(1).max(50).optional(),
 };
+// Graph arm only: what a protocol spec's gate obliges. A trial's entry bar describes whom the evidence covers.
+const GATE_STRENGTH = "In studyLineage.protocolSpecs, gateStrength \"trial-eligibility\" means whom the trial enrolled, so the population " +
+  "its evidence covers; it is not a treatment contraindication, and falling outside it does not bar treatment. " +
+  "Only \"safety-contraindication\" marks a safety bar; \"label-indication\", \"consensus-recommendation\" and " +
+  "\"conclusion-condition\" say what a label, a panel or a study's authors covered.";
 const spec = new Map([
   ["search_papers", tool(paper, "Find papers by title, author, text or PMID.", { query: key, limit })],
   ["read_paper", tool(paper, "Read one paper's available excerpts.", { pmid }, true)],
   ["search_entities", tool(entity, "Find records by name, text, PMID or NCT. Optional kind e.g. paper, trial, drug.", { query: key, kind: key.optional(), limit })],
-  ["get_entity", tool(entity, "Read an entity by the exact id returned by search_entities. A PMID is not an entity id.", { id: key }, true)],
-  ["get_paper_results", tool(entity, "Read extracted numeric results by PMID digits. Replies are normalized: a paper header with study lineage, then results, then the groups, endpoints, populations and biomarkers they name by key. paper.defaults gives values most results share; a result without that field has the default. view=full gives source passages and context. paper.sourceAnchor supplies common source fields. In any view, a passage or block several results use appears once under shared and is referenced as @key. view=index gives compact estimates, and is the default when the full reply would be long (the header says so). view=subgroups adds subgroup families and interaction tests. Narrow with canonicalEndpoint, subgroupOnly, safetyOnly or resultIds.",
+  ["get_entity", tool(entity, "Read an entity by the exact id returned by search_entities. A PMID is not an entity id.", { id: key }, true,
+    { shape: {}, description: GATE_STRENGTH })],
+  ["get_paper_results", tool(entity, "Read extracted numeric results by PMID digits. Replies are normalized: a paper header with study lineage, then shared, then results, then the groups, endpoints, populations and biomarkers they name by key. paper.defaults gives values most results share; a result without that field has the default. view=full gives source passages and context. paper.sourceAnchor supplies common source fields. In any view, a passage or block several results use appears once under shared, which comes before the results, and is referenced as @key (\"@s1\" is shared.s1). view=index gives compact estimates, and is the default when the full reply would be long (the header says so). view=subgroups adds subgroup families and interaction tests. Narrow with canonicalEndpoint, subgroupOnly, safetyOnly or resultIds. Filters combine with AND: a result is returned only if it passes every filter given. When filters narrow the reply, the header can list unmatchedResultIds (ids this paper lacks), availableCanonicalEndpoints and unreviewedCanonicalCount (results whose endpoint has no reviewed canonical id, which no canonicalEndpoint filter matches). A resultIds read leaves out the study lineage.",
     paperResults, true, {
       shape: { view: z.enum([...paperView, "conflicts"]).optional(), onlyConflicts: z.boolean().optional() },
-      description: "Where the source prints a different value, the header lists the result ids under conflicts. Use onlyConflicts or view=conflicts to read only those rows.",
+      description: "Where the source prints a different value, the header lists the result ids under conflicts. Use onlyConflicts or view=conflicts to read only those rows; they combine with the other filters by AND. " + GATE_STRENGTH,
     })],
   ["search_claims", tool(full, "Find claims with cited PMIDs, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
   ["get_claim", tool(full, "Open a claim with its evidence and limitations. Use view=map for linked premises, PMIDs, cohorts, objections and later results.", {
@@ -53,7 +59,7 @@ const spec = new Map([
   }, true)],
   ["create_claim", tool(full, "Create a session-only inference from opened claims. Use a unique draft- prefixed kebab-case id and state a limitation.", claimInput.shape)],
   ["create_decision", tool(full, "Compare 2–5 choices using a unique draft- prefixed modelId. Link opened claim IDs under supports or opposes for each option, including a draft claim. Use [] for an empty side. Add patientQuestions for unknowns only the patient or care team can settle (ask = who, question = what to check, impact = how it changes the choice). Set revises to a previous draft decision ID to inherit its open questions. No treatment or safety validation.", decisionInput.shape)],
-  ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key }, true)],
+  ["get_cohort", tool(full, "Read population relationships and protocol eligibility. " + GATE_STRENGTH, { id: key }, true)],
   ["get_supersession", tool(full, "Trace earlier and later estimates by result ID or PMID.", { resultIdOrPmid: key }, true)],
   ["evaluate_decision", tool(full, "Compare options and validate each plan. Supply modelId alone to see acceptable situation fields and options. Supply modelId and fieldQuery alone to find categorical input names and values by substring. Situation uses cancer ID and arrays of categorical values. Atoms are measurements or history.", {
     modelId: key, fieldQuery: key.optional(), patientSituation: z.record(key, z.unknown()).optional(),

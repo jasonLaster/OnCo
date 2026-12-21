@@ -2,16 +2,17 @@
 
 21 December 2026 PT. Pools 858 to 862 landed 229 extracted results. The ledger `verification.byPmid` credits 224. The other
 five quote the abstract. `verify-fulltext-spans.ts` skips abstract-section rows in a full-text pool, so those logs carry no
-primary check for them. This note is the separate check, run with the repository's own pinned abstract verifier. It changes
-no result, no review and no ledger receipt, and it adds no ledger event.
+primary check for them. This note is the separate check, run with the repository's own pinned abstract verifier.
 
-**Outcome: one of the five rows passes the strict check and four fail. None is credited. All five stay unpromoted.**
+**Outcome as landed: one of the five rows passed the strict check and four failed. None is credited. All five stay
+unpromoted.** The four were then repaired on a branch and now pass (see Repair). No ledger event has been written, so
+nothing is credited yet. The sections "Command and receipt" and "Per row" describe the landed rows before the repair.
 
 An earlier version of this note said all five passed. That came from an ad hoc comparison that normalised dashes,
 apostrophes and spaces before matching. The repository check is an exact substring match, so that note was wrong. It also
 used hashes that are not the repository pins for 29678146.
 
-## Command and receipt
+## Command and receipt (landed rows, before the repair)
 
 ```sh
 ONCO_POOL_OVERLAY=src/data/pool-bundles/pool-860.json,src/data/pool-bundles/pool-861.json,src/data/pool-bundles/pool-862.json \
@@ -52,23 +53,46 @@ With dashes and apostrophes normalised, each of the five primary quotes and ever
 abstract. I did not run that normalised test on the two context quotes, which are spliced. It is a weaker test than the
 repository check and does not earn credit.
 
-## Blockers
+## Repair (branch `t3/batch22-abstract-quote-repair`, not landed)
 
-1. **Four rows fail the strict check on punctuation and a spliced context quote.** Making them pass means changing
-   `source.text` or `context.text` in landed rows, for example to the provider's hyphen and straight apostrophe, and either
-   quoting one contiguous passage for `context` or dropping it. AGENTS.md says to preserve quotations exactly, so the pool
-   owner or Coordinator should decide whether to match the provider's abstract text or to move these rows to a different
-   source. Not changed here.
-2. **The ledger cannot give mixed-source credit.** `verificationYield` in `scripts/reasoning/ingestion-ledger.ts` credits a
-   row only when `assignment.sources[pmid].section` equals the row's section. These PMIDs were assigned as full text, so
-   an abstract-section row gets no credit even with a matching check. `record()` also derives rows from a git diff of the
-   result file, so recording these five again would count them in `resultsAdded` a second time. An additive receipt that
-   preserves the original ones needs a tooling change, for example a run event of its own `kind` with zero results added
-   that credits rows by the abstract pin. Not implemented, and no ledger event was written.
-3. **Even the one passing row (`29880603-orr-ibrutinib`) is blocked by item 2.** It can be credited once the tooling
-   supports it.
+The four failing rows now quote one contiguous passage in the pinned Europe PMC abstract's own characters. Figures, arms
+and meaning are unchanged.
+
+- **`29678146-tfrd-all-median` and `-hr` (pool 860).** `source.text` is the abstract's sentence from "In cohort 1," through
+  "(hazard ratio [HR], 1.05; 95% CI, 0.84-1.31)." with its hyphens, so the cohort is named in the quote. `context.text` is
+  one passage naming both cohorts and the split of 375 recurrences into 160 (adjuvant S-1) and 215 (surgery only).
+  **Flagged, evidence removed:** the old context also quoted "The median duration of follow-up from recurrence was 43.4
+  months." That sentence is not in the abstract, so the 43.4 month `followUp` is not supported by these abstract-sourced
+  rows and was removed from both. The figure may still be in the full text; restoring it needs a row that quotes it there.
+- **`29958037-phq9-3m` and `-6m` (pool 862).** The curly apostrophe in "Cohen’s d" is now the abstract's straight one.
+- **`29880603-orr-ibrutinib` (pool 861).** No change; it matched exactly.
+
+Strict pinned verification of the repaired rows, one trace per pool (every span `matched-abstract`):
+
+| Pool | PMID | Spans | Span receipt digest |
+| --- | --- | ---: | --- |
+| 860 | 29678146 | 4 of 4 | `1f5c316afdd9e8cbc37fe1cd2c208df0df58111f57cec69bac9c85632f06771b` |
+| 861 | 29880603 | 1 of 1 | `5fc7698acdfedae4b95ce49f71262aba70f4906c53c51f9193c90aabe676e53f` |
+| 862 | 29958037 | 2 of 2 | `fe264f3e5fe357774a79d1789fdc5c148f6ef399100977b622f83576395921f4` |
+
+## Ledger tooling
+
+`ingestion-ledger.ts record-abstract` now writes an additive run of kind `abstract-check` for the abstract rows of a pool
+assigned from full text. It adds no results and no cost, leaves the original run and its receipt alone, refuses a paper
+assigned from its abstract, and refuses a row an earlier abstract check at another revision already credited. Pins and
+credited ids sit inside `verification`, so the Convex ledger format needs no change. A dry run against the real ledger
+credits 2 rows for pool 860, 1 for 861 and 2 for 862: 5 in all, which would bring credit from 224 to 229 of 229 without
+counting any result twice. Regression tests are in `ingestion-ledger.test.ts`.
+
+## Still owed before any ledger event is written
+
+1. Modal gates on the repaired bundles and the tooling (`typecheck`, `validate`, `reviews`, `gates`). Modal spend on 21
+   December PT is above the $8 hold, so these wait for the hold to lift. A scoped local typecheck of the two changed files
+   and a local `check-paper-result-reviews.ts` run on the three PMIDs both passed.
+2. Landing the branch on `main`.
+3. Running `record-abstract --write` for pools 860, 861 and 862 at the landed commit.
 
 ## Status
 
-All five rows stay unpromoted. Nothing went to live Convex. `verification.byPmid` is unchanged, so the ledger still credits
-224 of 229.
+All five rows stay unpromoted. Nothing went to live Convex, no ledger event was written, and `verification.byPmid` is
+unchanged, so the ledger still credits 224 of 229 until step 3.

@@ -520,6 +520,26 @@ because each pool appends at the end of the file. Resolve by keeping both sides 
 conflict marker lines. Then confirm that every line parses as JSON, that the diff against the base is additions only,
 and that `ingestion-ledger.test.ts` passes before the combined Modal batch.
 
+**Abstract rows in a full-text pool.** A pool assigned from full text is verified against its XML, and the full-text
+verifier skips rows whose `source.section` is `abstract`, so `record` credits none of them. Do not weaken that check.
+Give each such paper its own pinned abstract receipt and add it with `record-abstract`, one pool at a time:
+
+```sh
+ONCO_POOL_OVERLAY=src/data/pool-bundles/pool-<N>.json \
+npx tsx scripts/reasoning/verify-fulltext-spans.ts --abstract-only --trace --json \
+  --pmid <PMID> --pins <PMID>:europepmc:<sha256> > spans-<N>.json
+npx tsx scripts/reasoning/ingestion-ledger.ts record-abstract --pool <N> --branch main --commit <landed sha> \
+  --pins <PMID>:europepmc:<sha256> --verification spans-<N>.json [--write]
+```
+
+Get the pin from `scripts/reasoning/abstract-source.ts` (`fetchAbstract`). The check is an exact substring match, so a
+curly apostrophe, an en dash or a "…" joining two passages fails it. Quote one contiguous passage, in the provider's
+own characters, for the row and for its `context`. The command writes a run of kind `abstract-check` with no results
+added and no cost, and the original run keeps its receipt. It refuses a paper assigned from its abstract (its original
+run already credits those rows), anything but a strict receipt where every span is `matched-abstract`, rows the
+receipt does not cover, and a row already credited by an earlier abstract check at another revision. Pins and credited
+row ids sit inside `verification`, so the Convex ledger format is unchanged. Record it at the commit that landed the rows.
+
 `record` sends the linked verifier checks with the queued event. For historical runs, `import --write --spans`
 looks only for receipts named by the ledger digest under `~/.onco-modal/span-traces`. It verifies the checks
 digest and count and reports missing receipts separately. Only result identifiers, locations, statuses, hashes

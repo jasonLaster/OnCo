@@ -84,6 +84,8 @@ describe("Explorer build id", () => {
     expect(vercel.rewrites.find(r => r.source === "/entities")?.destination).toBe("/api/ssr?__ssr_path=/entities");
     expect(vercel.rewrites.find(r => r.source === "/evals" && r.destination === "/evals.html")).toBeTruthy();
     expect(vercel.redirects.find(r => r.source === "/review")?.destination).toBe("/evals");
+    expect(vercel.redirects.find(r => r.source === "/evals/reports")).toBeUndefined();
+    expect(vercel.redirects.find(r => r.source === "/evals/reports/:path*")).toBeUndefined();
     expect(vercel.redirects.find(r => r.source === "/evidence")?.destination).toBe("/claims");
     expect(vercel.redirects.find(r => r.source === "/catalog")?.destination).toBe("/entities");
     const headers = vercel.headers.find(h => h.source === "/build-id.txt")!.headers;
@@ -110,6 +112,9 @@ describe("Explorer public reports", () => {
     expect(matches("/")[0]?.destination).toBe("/api/ssr?__ssr_path=/");
     expect(matches("/claims")[0]?.destination).toBe("/api/ssr?__ssr_path=/claims");
     expect(matches("/evals")[0]?.destination).toBe("/evals.html");
+    expect(matches("/evals/reports")[0]?.destination).toBe("/evals.html");
+    expect(matches("/evals/reports/complex-charts-graph-skill")[0]?.destination).toBe("/evals.html");
+    expect(matches("/evals/runs")[0]?.destination).toBe("/evals.html");
     expect(matches("/research")[0]?.destination).toBe("/legacy.html");
     expect(matches("/ops")[0]?.destination).toBe("/legacy.html");
     expect(matches("/ops/compute")[0]?.destination).toBe("/legacy.html");

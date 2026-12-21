@@ -7,6 +7,7 @@ import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { claimHref, decisionHref } from "../evidence/links";
 import { RecordLink } from "./Preview";
+import { CaseJudgeSummaryCard } from "./JudgeSummary";
 import { visibleArms, label, citedLines, caseUrl, entityRecordHref, targetHref, type Scenario } from "./model";
 
 export function Copier({ value, title }: { value: string; title: string }) {
@@ -480,6 +481,7 @@ export function Reader({
   path,
   q,
   input,
+  backLabel,
   change,
 }: {
   cases: Scenario[];
@@ -488,6 +490,7 @@ export function Reader({
   path: string;
   q: URLSearchParams;
   input?: EvalInput;
+  backLabel?: string;
   change: (url: string) => void;
 }) {
   const tab = ["Grading", "Tools"].find((t) => t === q.get("view")) || "Answers";
@@ -519,7 +522,7 @@ export function Reader({
     <>
       <div className="crumb">
         <a href={path}>
-          <ArrowLeft /> {path === "/review" ? "Report" : "All cases"}
+          <ArrowLeft /> {backLabel || (path.startsWith("/evals/reports/") ? "Report" : "All cases")}
         </a>
         <span>
           {pos + 1} of {cases.length}
@@ -571,6 +574,26 @@ export function Reader({
           </button>
         )}
       </div>
+      {tab === "Answers" && (
+        <CaseJudgeSummaryCard
+          item={item}
+          first={first}
+          other={other}
+          graphSkill={graphSkill}
+          input={input}
+          compact
+          onOpenGrading={() => setTab("Grading")}
+        />
+      )}
+      {tab === "Grading" && (
+        <CaseJudgeSummaryCard
+          item={item}
+          first={first}
+          other={other}
+          graphSkill={graphSkill}
+          input={input}
+        />
+      )}
       <div className={"columns" + (other ? " pair" : "")}>
         {[first, other].map(
           (a, i) =>

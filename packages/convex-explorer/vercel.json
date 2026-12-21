@@ -10,8 +10,6 @@
     { "source": "/review", "destination": "/evals", "permanent": true },
     { "source": "/review/:path*", "destination": "/evals/:path*", "permanent": true },
     { "source": "/evals/runs/:key", "destination": "/evals/:key", "permanent": true },
-    { "source": "/evals/reports", "destination": "/evals", "permanent": true },
-    { "source": "/evals/reports/:path*", "destination": "/evals", "permanent": true },
     { "source": "/catalog", "destination": "/entities", "permanent": true },
     { "source": "/entity/:id", "destination": "/entities/id/:id", "permanent": true },
     { "source": "/slices", "destination": "/graph", "permanent": true },

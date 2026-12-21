@@ -1,8 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { caseUrl, citedLines, dev, holdout, plans, resolveLegacyEvalRedirect, runUrl, targetHref, totals, type Scenario } from "./model";
-import { Matrix } from "./Report";
+import {
+  DEFAULT_RUN_FILTER,
+  REPORT_01_SLUG,
+  REPORT_02_SLUG,
+  REPORT_03_SLUG,
+  caseUrl,
+  citedLines,
+  classifyRun,
+  dev,
+  holdout,
+  parseRunFilter,
+  plans,
+  reportUrl,
+  resolveLegacyEvalRedirect,
+  runArmSummary,
+  runUrl,
+  targetHref,
+  totals,
+  type Scenario,
+} from "./model";
+import { Matrix, ReportsIndex } from "./Report";
 import { Reader } from "./Reader";
+import { RunJudgeSummaryCard } from "./JudgeSummary";
+import { buildCaseJudgeSummary, buildRunJudgeSummary } from "./summary";
 const cases: Scenario[] = [
   {
     id: "q",
@@ -55,8 +76,9 @@ describe("Evaluation reader", () => {
     expect(targetHref({ query: "tnbc" })).toBe("/entities?q=tnbc");
     expect(targetHref(undefined)).toBeUndefined();
   });
-  it("normalizes legacy /evals query params, /evals/runs/:key, /evals/reports, and /review/* to canonical /evals URLs", () => {
+  it("normalizes legacy /evals query params, /evals/runs/:key, legacy report aliases, and /review/* to canonical /evals URLs", () => {
     expect(runUrl(holdout)).toBe(`/evals/${holdout}`);
+    expect(reportUrl(REPORT_01_SLUG)).toBe(`/evals/reports/${REPORT_01_SLUG}`);
     expect(
       resolveLegacyEvalRedirect(
         `https://onco.jlast.io/evals?suite=agent-ablation&set=holdout&run=${holdout}`,
@@ -72,14 +94,28 @@ describe("Evaluation reader", () => {
       `/evals/${dev}?case=colon-duration`,
     );
     expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=plans")).toBe(`/evals/${plans}`);
-    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=holdout")).toBe("/evals");
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=holdout")).toBe(
+      `/evals/reports/${REPORT_01_SLUG}`,
+    );
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/runs/${holdout}`)).toBe(`/evals/${holdout}`);
-    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/reports/report-1")).toBe("/evals");
-    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review?case=q&arm=bare")).toBe("/evals?case=q&arm=bare");
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/reports/report-1")).toBe(
+      `/evals/reports/${REPORT_01_SLUG}`,
+    );
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review?case=q&arm=bare")).toBe(
+      `/evals/reports/${REPORT_01_SLUG}?case=q&arm=bare`,
+    );
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review")).toBe("/evals");
     expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review/runs")).toBe("/evals/runs");
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/review/${holdout}`)).toBe(`/evals/${holdout}`);
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?case=mcl-transplant")).toBe(
+      `/evals/reports/${REPORT_01_SLUG}?case=mcl-transplant`,
+    );
+    // Canonical paths do not redirect
     expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals")).toBeNull();
-    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?case=mcl-transplant")).toBeNull();
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/reports")).toBeNull();
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_01_SLUG}`)).toBeNull();
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_02_SLUG}`)).toBeNull();
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_03_SLUG}`)).toBeNull();
     expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/runs")).toBeNull();
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/${holdout}`)).toBeNull();
   });
@@ -326,4 +362,197 @@ it("distinguishes graph access and private drafts on one-question receipts", () 
   expect(html).toContain("Graph · Miss");
   expect(html).toContain("Drafts · Miss");
   expect(html).not.toContain("Unguided");
+});
+
+it("renders the editorial Reports index linking to each published report and the runs archive", () => {
+  const html = renderToStaticMarkup(<ReportsIndex />);
+  expect(html).toContain("Evaluation reports");
+  expect(html).toContain(`href="/evals/reports/${REPORT_01_SLUG}"`);
+  expect(html).toContain(`href="/evals/reports/${REPORT_02_SLUG}"`);
+  expect(html).toContain(`href="/evals/reports/${REPORT_03_SLUG}"`);
+  expect(html).toContain("Does the graph change the answer?");
+  expect(html).toContain('href="/evals/runs"');
+});
+
+it("classifies run types and defaults to Graph + Skill vs RAG model comparison", () => {
+  expect(DEFAULT_RUN_FILTER).toBe("comparison");
+  expect(parseRunFilter(null)).toBe("comparison");
+  expect(parseRunFilter("one-question")).toBe("one-question");
+  expect(parseRunFilter("unknown-filter")).toBe("comparison");
+
+  const fiveArm = {
+    mode: "Complex holdout charts",
+    metrics: [
+      { name: "bare", unit: "fraction" as const, value: 0, total: 6 },
+      { name: "paper-rag", unit: "fraction" as const, value: 0, total: 6 },
+      { name: "entities", unit: "fraction" as const, value: 1, total: 6 },
+      { name: "full-graph", unit: "fraction" as const, value: 2, total: 6 },
+      { name: "guided-graph", unit: "fraction" as const, value: 5, total: 6 },
+    ],
+  };
+  expect(classifyRun(fiveArm)).toBe("comparison");
+  expect(runArmSummary(fiveArm)).toEqual([
+    { arm: "guided-graph", label: "Graph + skill", score: "5/6", highlight: true },
+    { arm: "entities", label: "Entities", score: "1/6", highlight: false },
+    { arm: "paper-rag", label: "Papers", score: "0/6", highlight: false },
+  ]);
+
+  expect(
+    classifyRun({
+      mode: "One question · blind selection",
+      metrics: [
+        { name: "entities", unit: "fraction", value: 42, total: 48 },
+        { name: "read-graph", unit: "fraction", value: 42, total: 48 },
+        { name: "full-graph", unit: "fraction", value: 39, total: 48 },
+      ],
+    }),
+  ).toBe("one-question");
+
+  expect(
+    classifyRun({
+      mode: "Combined decisions · sample",
+      metrics: [
+        { name: "full-graph", unit: "fraction", value: 6, total: 6 },
+        { name: "guided-graph", unit: "fraction", value: 6, total: 6 },
+      ],
+    }),
+  ).toBe("skill-ablation");
+
+  expect(
+    classifyRun({
+      mode: "Patient charts · session graph · sample",
+      metrics: [{ name: "full-graph", unit: "fraction", value: 1, total: 2 }],
+    }),
+  ).toBe("session-draft");
+
+  expect(
+    classifyRun({
+      mode: "Decision scenarios",
+      metrics: [
+        { name: "bare", unit: "fraction", value: 18, total: 18 },
+        { name: "paper-rag", unit: "fraction", value: 17, total: 18 },
+        { name: "entities", unit: "fraction", value: 18, total: 18 },
+        { name: "full-graph", unit: "fraction", value: 18, total: 18 },
+      ],
+    }),
+  ).toBe("baseline");
+});
+
+it("builds grounded run-level and case-level Judge's Summaries comparing two arms", () => {
+  const runCases: Scenario[] = [
+    {
+      id: "mcl-transplant",
+      title: "Skipping transplant?",
+      category: "Evidence chart",
+      question: "Q1",
+      arms: [
+        { arm: "entities", overallPass: false, answerPass: false, citationPass: true, toolCalls: 22, emptyLookups: 0, hasResult: true, hasEvidence: true },
+        { arm: "guided-graph", overallPass: true, answerPass: true, citationPass: true, toolCalls: 32, emptyLookups: 2, hasResult: true, hasEvidence: true },
+      ],
+    },
+    {
+      id: "myeloma-bcma",
+      title: "BCMA sequence?",
+      category: "Eligibility chart",
+      question: "Q2",
+      arms: [
+        { arm: "entities", overallPass: false, answerPass: false, citationPass: true, toolCalls: 17, emptyLookups: 0, hasResult: true, hasEvidence: true },
+        { arm: "guided-graph", overallPass: false, answerPass: false, citationPass: true, toolCalls: 39, emptyLookups: 0, hasResult: true, hasEvidence: true },
+      ],
+    },
+  ];
+  const runSummary = buildRunJudgeSummary(runCases, "/evals/test-run", true);
+  expect(runSummary?.leftArm).toBe("entities");
+  expect(runSummary?.rightArm).toBe("guided-graph");
+  expect(runSummary?.headline).toContain("Graph passed 1/2 vs Entities at 0/2");
+  expect(runSummary?.rightWins.map((c) => c.id)).toEqual(["mcl-transplant"]);
+  expect(runSummary?.bothMissed.map((c) => c.id)).toEqual(["myeloma-bcma"]);
+
+  const runHtml = renderToStaticMarkup(<RunJudgeSummaryCard cases={runCases} path="/evals/test-run" graphSkill />);
+  expect(runHtml).toContain("Judge’s summary");
+  expect(runHtml).toContain("What worked well");
+  expect(runHtml).toContain("What was missing");
+  expect(runHtml).toContain("Skipping transplant?");
+  expect(runHtml).toContain("BCMA sequence?");
+
+  const detailItem = {
+    id: "mcl-transplant",
+    title: "Skipping transplant?",
+    category: "Evidence chart",
+    question: "Q1",
+    arms: [
+      {
+        arm: "entities",
+        modelIds: [],
+        isError: false,
+        result: "Line one history.\nLine two link.",
+        telemetry: { toolNames: [], readIds: [], toolCalls: 22, emptyLookups: 0 },
+        grade: {
+          overallPass: false,
+          answerPass: false,
+          citationPass: true,
+          missingCaveats: ["impact"],
+          traps: [],
+          missingFigures: [],
+          missingReferences: [],
+          invalidCitations: [],
+        },
+        evidence: { history: [1], impact: [] },
+      },
+      {
+        arm: "guided-graph",
+        modelIds: [],
+        isError: false,
+        result: "Line one history.\nTRIANGLE tested superiority rather than formal equivalence.",
+        telemetry: { toolNames: [], readIds: [], toolCalls: 32, emptyLookups: 2 },
+        grade: {
+          overallPass: true,
+          answerPass: true,
+          citationPass: true,
+          missingCaveats: [],
+          traps: [],
+          missingFigures: [],
+          missingReferences: [],
+          invalidCitations: [],
+        },
+        evidence: { history: [1], impact: [2] },
+      },
+    ],
+  };
+
+  const caseSummary = buildCaseJudgeSummary(
+    detailItem,
+    detailItem.arms[0]!,
+    detailItem.arms[1]!,
+    true,
+    {
+      id: "mcl-transplant",
+      title: "Q1",
+      group: "Evidence chart",
+      rubric: [
+        ["check", "history", "Patient profile and pending markers"],
+        ["check", "impact", "What TRIANGLE actually establishes"],
+      ],
+    },
+  );
+  expect(caseSummary.headline).toContain("Graph passed");
+  expect(caseSummary.headline).toContain("Entities missed");
+  expect(caseSummary.divergences).toHaveLength(1);
+  expect(caseSummary.divergences[0]?.checkLabel).toBe("What TRIANGLE actually establishes");
+  expect(caseSummary.divergences[0]?.snippet).toContain("TRIANGLE tested superiority");
+  expect(caseSummary.missing[0]).toContain("Entities missed What TRIANGLE actually establishes");
+
+  const readerHtml = renderToStaticMarkup(
+    <Reader
+      cases={runCases}
+      item={detailItem}
+      graphSkill
+      path="/evals/test-run"
+      q={new URLSearchParams("view=Grading")}
+      change={() => {}}
+    />,
+  );
+  expect(readerHtml).toContain("Judge’s summary");
+  expect(readerHtml).toContain("Where the two answers diverged");
+  expect(readerHtml).toContain("TRIANGLE tested superiority");
 });

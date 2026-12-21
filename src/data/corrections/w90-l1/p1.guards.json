@@ -1,0 +1,69 @@
+{
+  "format": "onco-correction-guards-v1",
+  "label": "p1",
+  "bundle": "p1.bundle.json",
+  "removals": [],
+  "guards": [
+    {
+      "kind": "paper-result",
+      "key": "31573078-eq5d-vas-maintenance",
+      "pmid": "31573078",
+      "oldSha256": "bf3b8b37a74ccbf9d5db7c385a26915ee405dfbee346751b4a7db80405b3a2ea",
+      "newSha256": "b21b4dba120b6bb5fb48a8b36f3144d2f23a4e4957fc9ef75037b20d2fa508c3"
+    },
+    {
+      "kind": "paper-result",
+      "key": "31492766-erse-rr-crc-cetuximab",
+      "pmid": "31492766",
+      "oldSha256": "73de61ea3213627afc484ba0eb49165c5541ae05994a1d1206977d0c677ebe04",
+      "newSha256": "0c0c9d89f90c97f1ea8e5bf22f3d2908021a80f86b785fb9a9f068c9059e4797"
+    },
+    {
+      "kind": "claim",
+      "key": "31573078-eq5d-vas-maintenance-claim",
+      "slice": "indolent-mantle-lymphoma",
+      "oldSha256": "d97ac51f456eaa362a21a4e979320141c563f5353c75bbef6f79c7ad2cae7bbc",
+      "newSha256": "9ea0982c5cb61710f9b31e3782bfb84dcad2f9aab2e6f65701852791cd4d6b84"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-sympatico-sri-jho-2021",
+      "oldSha256": "503b8240e4b34e7df76d23ecdf84ef1a87e32d988fcc5984ecc9ac9fe3c3febc",
+      "newSha256": "f4bbd6320f5c7379151ff69e1dae3e0da6b22b15ca3db6f07526e8042b827049"
+    }
+  ],
+  "changes": [
+    {
+      "id": "31573078-eq5d-vas-maintenance",
+      "kind": "paper-result",
+      "severity": "P1",
+      "source": "Table 6 (PMC7065214), FL end-of-maintenance column, VAS row, asterisk footnote 'Missing data, n = 1'; Results 'Outcomes' text: 88 (80.7%) of 109 completed EQ-5D at end of maintenance",
+      "before": "{\"population\":\"Spanish MabRella follicular lymphoma patients completing EQ-5D at end of maintenance (N=88, 1 missing)\",\"n\":88}",
+      "after": "{\"population\":\"Spanish MabRella follicular lymphoma patients who completed the EQ-5D at the end of maintenance (88 completed the questionnaire; one of them has no VAS value)\",\"n\":\"omitted (derived 87)\",\"missingData\":\"Table 6 footnote: one missing value for the VAS row. The count of 87 observed scores follows by subtraction from the 88 questionnaire completers and is not printed, so no analytic n is recorded.\"}"
+    },
+    {
+      "id": "31573078-eq5d-vas-maintenance-claim",
+      "kind": "claim",
+      "severity": "P1",
+      "source": "Table 6 VAS row and footnote (PMC7065214)",
+      "before": "In Spanish MabRella follicular lymphoma patients completing EQ-5D at the end of subcutaneous rituximab maintenance (n = 88), mean health state visual analogue scale score was 73.9 (SD 21.3).",
+      "after": "In Spanish MabRella follicular lymphoma patients who completed the EQ-5D at the end of subcutaneous rituximab maintenance (88 completed the questionnaire, one without a VAS value), mean health state visual analogue score was 73.9 (SD 21.3). The number of observed scores, 87 by subtraction, is not printed."
+    },
+    {
+      "id": "31492766-erse-rr-crc-cetuximab",
+      "kind": "paper-result",
+      "severity": "P1",
+      "source": "Table 1, Cancer type 'Colorectal' 15/15/13 and EGFR inhibitor 'Cetuximab + FOLFIRI' 15/15/13 (arm 1/2/3); Results 'Efficacy of EGF Ointment' (PMC6964120); 76.9% = 10/13 and 40.0% = 6/15 reproduce from the denominators",
+      "before": "{\"population\":\"Patients with colon cancer treated with cetuximab (n=43)\",\"nAnalysed\":43,\"subgroup\":{\"definition\":\"Colon cancer treated with cetuximab\",\"basis\":\"measured-characteristic\",\"containedIn\":\"Evaluable ERSE trial cohort (n=80)\"},\"groups\":[{\"group\":\"Arm 3: EGF ointment 20 ppm\",\"percent\":76.9},{\"group\":\"Arm 1: Placebo\",\"percent\":40}]}",
+      "after": "{\"population\":\"Patients with colon cancer treated with cetuximab, comparing arm 3 (n = 13) with arm 1 (n = 15). The subgroup holds 43 patients across the three arms (15, 15 and 13); arm 2 is not part of this contrast.\",\"nAnalysed\":\"removed (43 was the parent subgroup; the 28 in the two compared arms is derived, not printed)\",\"subgroup\":{\"definition\":\"Colon cancer treated with cetuximab\",\"basis\":\"measured-characteristic\",\"containedIn\":\"Evaluable ERSE trial cohort (n=80); colon cancer treated with cetuximab subgroup (n=43 across three arms)\"},\"denominators\":[13,15]}"
+    },
+    {
+      "id": "paper-sympatico-sri-jho-2021",
+      "kind": "entity.tldr",
+      "severity": "P1",
+      "source": "Results, SYMPATICO safety run-in: 'DLTs occurred in three patients (14%): grade 4 neutropenia lasting > 7 days (n = 1), grade 4 infection (n = 1), and grade 3 atrial fibrillation plus grade 3 hypotension (n = 1)' (PMC8556975). The third patient had two toxicities.",
+      "before": "In the 21-patient SYMPATICO safety run-in for relapsed or refractory mantle cell lymphoma, concurrent ibrutinib plus venetoclax without an ibrutinib lead-in caused one laboratory tumour lysis syndrome event and three dose-limiting toxicities, supporting concurrent dosing in the randomised phase 3 trial.",
+      "after": "In the 21-patient SYMPATICO safety run-in for relapsed or refractory mantle cell lymphoma, concurrent ibrutinib plus venetoclax without an ibrutinib lead-in caused one laboratory tumour lysis syndrome event, and 3 of 21 patients (14%) experienced dose-limiting toxicities during venetoclax ramp-up, supporting concurrent dosing in the randomised phase 3 trial."
+    }
+  ]
+}

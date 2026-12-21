@@ -2,9 +2,10 @@ out
 .next
 node_modules
 public/api/v1
-.git
 /coverage
 .claude
 
 .cache
 research/paper-archive
+# Keep .git: Git builds of the Explorer run packages/convex-explorer/vercel-ignore.sh, which diffs against the
+# live build and needs history. Without it every push rebuilt. Nothing uploads the repository root by CLI any more.

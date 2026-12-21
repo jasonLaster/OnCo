@@ -1,61 +1,67 @@
-# Deploy the hosted Convex functions (expert-gazelle-103) when their code lands on main.
+# Deploy the hosted Convex functions (expert-gazelle-103) for every commit that lands on main.
 #
 # Continuous deployment for the fork: the Explorer (onco.jlast.io) deploys through Vercel's Git integration,
 # and this workflow deploys the Convex functions it calls. Content is not deployed here: the Explorer data
 # sync (packages/convex-mirror/src/explorer-sync.ts) still runs by hand after each wave's audit lands, so
 # unaudited figures never go live. See docs/ops/DEPLOY.md.
 #
-# The paths below are every file the Convex bundle reads. Hosted validate.js and kinds.js bundle schema
-# modules from src/lib, so a schema-only change there needs a deploy too. scripts/deploy-convex.test.ts
-# bundles the functions and fails when an input falls outside these paths.
+# The job is a Vercel Deployment Check: Vercel holds each Explorer production deployment off onco.jlast.io
+# until the job named "Deploy Convex functions" passes on the same commit, so a page never goes live before
+# the functions it calls. That is why there is no path filter and no concurrency group:
+# - every commit on main needs the check, or its Explorer deployment would wait forever;
+# - a concurrency group cancels queued runs, and a cancelled check would strand that commit's deployment.
+# Instead each run deploys only while its commit is still the tip of main. A run overtaken by a newer push
+# passes without deploying: main only fast-forwards, so the newer run deploys a superset of this code.
+# Deploying every time, rather than only when Convex files change, also repairs a failed earlier deploy.
+# scripts/deploy-convex.test.ts keeps these properties and the installed root packages in step.
 name: Deploy Convex
 
 on:
   push:
     branches: [main]
-    paths:
-      - packages/convex-mirror/convex/**
-      - packages/convex-mirror/package.json
-      - packages/convex-mirror/package-lock.json
-      - src/lib/effect-time.ts
-      - src/lib/kinds.ts
-      - src/lib/paper-result.ts
-      - src/lib/schema.ts
-      - src/lib/scoped-evidence.ts
-      - src/lib/year-groups.ts
-      - src/lib/reasoning/**
-      - package-lock.json
-      - .github/workflows/deploy-convex.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Deploys run one at a time and in order; a newer push waits rather than cancelling one mid-push.
-concurrency:
-  group: deploy-convex
-  cancel-in-progress: false
-
 jobs:
   deploy:
+    # Vercel matches this name exactly (Deployment Checks, project onco-explorer). Rename both together.
+    name: Deploy Convex functions
     if: github.repository == 'jasonLaster/OnCo'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    env:
+      # Root packages the Convex bundle resolves from outside packages/convex-mirror (src/lib imports zod).
+      ROOT_PACKAGES: zod
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            packages/convex-mirror/package-lock.json
-      # The bundle resolves zod from the root install; scripts are not needed to bundle.
-      - run: npm ci --ignore-scripts
+          cache-dependency-path: packages/convex-mirror/package-lock.json
       - run: npm ci
         working-directory: packages/convex-mirror
+      # Only the bundled root packages, at the root lockfile's versions; a full root install takes 40 s.
+      - name: Install bundled root packages
+        run: |
+          specs=$(node -e 'const lock = require("./package-lock.json").packages;
+            console.log(process.env.ROOT_PACKAGES.split(/\s+/).filter(Boolean)
+              .map((name) => `${name}@${lock["node_modules/" + name].version}`).join(" "))')
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/root-packages" $specs
+          mkdir -p node_modules
+          cp -R "$RUNNER_TEMP/root-packages/node_modules/." node_modules/
       - name: Deploy functions
         working-directory: packages/convex-mirror
         env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
-        run: npx convex deploy --typecheck disable
+        run: |
+          if [ "${{ github.event_name }}" = push ]; then
+            tip=$(git ls-remote origin refs/heads/main | cut -f1)
+            if [ "$tip" != "$GITHUB_SHA" ]; then
+              echo "main moved on to $tip: its run deploys this commit's functions too. Not deploying."
+              exit 0
+            fi
+          fi
+          npx convex deploy --typecheck disable

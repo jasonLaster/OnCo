@@ -1,0 +1,1637 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "805",
+ "wave": "90",
+ "entities": [
+  {
+   "id": "paper-checkmate-9x8-nivolumab-mfolfox6-bevacizumab-crc-jitc-2024",
+   "kind": "paper",
+   "name": "Modified FOLFOX6 plus bevacizumab with and without nivolumab for first-line treatment of metastatic colorectal cancer: phase 2 results from the CheckMate 9X8 randomized clinical trial",
+   "aka": [],
+   "tldr": "In the phase 2 part of CheckMate 9X8, adding nivolumab to mFOLFOX6 plus bevacizumab in first-line metastatic colorectal cancer did not improve blinded-review progression-free survival (median 11.9 months in both arms; HR 0.81, 95% CI 0.53 to 1.23).",
+   "summary": "CheckMate 9X8 randomised 195 patients with previously untreated unresectable metastatic colorectal cancer 2:1 to nivolumab plus mFOLFOX6 and bevacizumab (n=127) or mFOLFOX6 and bevacizumab alone (n=68). At a minimum follow-up of 21.5 months the primary endpoint of progression-free survival by blinded independent central review was not met. Response rate by blinded review was 60% versus 46%, overall survival did not differ (HR 1.03), and grade 3 to 4 treatment-related adverse events were reported in 75% versus 48% of treated patients.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38485190/"
+    },
+    {
+     "label": "Journal for Immunotherapy of Cancer 2024",
+     "url": "https://doi.org/10.1136/jitc-2023-008409"
+    },
+    {
+     "label": "NCT03414983",
+     "url": "https://clinicaltrials.gov/study/NCT03414983"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "colorectal"
+   ],
+   "sections": [],
+   "technologies": [
+    "checkpoint-inhibitor"
+   ],
+   "targets": [],
+   "drugs": [
+    "nivolumab",
+    "bevacizumab",
+    "folfox"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Journal for Immunotherapy of Cancer",
+   "year": 2024,
+   "doi": "10.1136/jitc-2023-008409",
+   "pmid": "38485190",
+   "authors": "Lenz HJ, Parikh A, Spigel DR, et al.",
+   "analysisTiming": {
+    "dataCutoff": "2021-02-01",
+    "population": "All randomized patients, minimum follow-up 21.5 months"
+   },
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC10941175",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "studyDesign": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "2:1",
+     "masking": "open-label"
+    },
+    "arms": [
+     {
+      "name": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "role": "experimental",
+      "description": "Nivolumab 240 mg plus 5-fluorouracil, leucovorin, oxaliplatin and bevacizumab every 2 weeks",
+      "n": 127
+     },
+     {
+      "name": "mFOLFOX6 and bevacizumab",
+      "role": "active-comparator",
+      "n": 68
+     }
+    ]
+   },
+   "findings": [
+    "Median progression-free survival by blinded independent central review was 11.9 months in both the nivolumab plus standard-of-care arm and the standard-of-care arm (HR 0.81, 95% CI 0.53 to 1.23; p=0.30), so the primary endpoint was not met.",
+    "Objective response rate by blinded review was 60% versus 46% and disease control rate 91% versus 84%; median overall survival was 29.2 months with nivolumab plus standard of care and not reached with standard of care alone (HR 1.03, 95% CI 0.64 to 1.66).",
+    "Grade 3 to 4 treatment-related adverse events were reported in 75% versus 48% of patients, and treatment-related adverse events led to discontinuation in 57% versus 35%."
+   ],
+   "whatItMeans": "In this randomised phase 2 trial adding nivolumab to first-line mFOLFOX6 plus bevacizumab did not meet its primary progression-free survival endpoint in unselected metastatic colorectal cancer, and it increased toxicity.",
+   "caveats": [
+    "The comparison was open-label and the trial was designed as a phase 2/3 study; the phase 3 expansion decision was to be guided by this phase 2 analysis.",
+    "The subgroup progression-free survival results are presented in a forest plot only and are not extracted here.",
+    "The treated populations (123 and 62 patients) are smaller than the randomised populations (127 and 68) because some randomised patients did not receive study treatment."
+   ],
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT03414983",
+     "url": "https://clinicaltrials.gov/study/NCT03414983"
+    }
+   ]
+  },
+  {
+   "id": "paper-sglt2-inhibitor-alpelisib-hyperglycemia-solar1-bylieve-bcrt-2024",
+   "kind": "paper",
+   "name": "SGLT2 inhibition improves PI3Kα inhibitor–induced hyperglycemia: findings from preclinical animal models and from patients in the BYLieve and SOLAR-1 trials",
+   "aka": [],
+   "tldr": "In a propensity score-matched post hoc analysis of two alpelisib trials in HR-positive, HER2-negative advanced breast cancer, patients who received an SGLT2 inhibitor (n=19) had a lower risk of grade 3 or higher hyperglycemia than matched patients who did not (n=74; HR 0.294).",
+   "summary": "Rat experiments tested dapagliflozin and metformin alongside alpelisib. The authors then compared hyperglycemia adverse events in 19 patients who received an SGLT2 inhibitor with 74 propensity score-matched patients who did not, drawn from SOLAR-1 and BYLieve. The hazard ratios for time to a first grade 3 or higher hyperglycemia event and to a first hyperglycemia event leading to alpelisib adjustment, interruption or withdrawal were 0.294 and 0.643.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452482/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39177931/"
+    },
+    {
+     "label": "Breast Cancer Research and Treatment 2024",
+     "url": "https://doi.org/10.1007/s10549-024-07405-8"
+    },
+    {
+     "label": "NCT02437318",
+     "url": "https://clinicaltrials.gov/study/NCT02437318"
+    },
+    {
+     "label": "NCT03056755",
+     "url": "https://clinicaltrials.gov/study/NCT03056755"
+    }
+   ],
+   "tags": [],
+   "related": [
+    "solar-1"
+   ],
+   "cancers": [
+    "breast-hr-positive"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "alpelisib",
+    "fulvestrant"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "solar-1"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Breast Cancer Research and Treatment",
+   "year": 2024,
+   "doi": "10.1007/s10549-024-07405-8",
+   "pmid": "39177931",
+   "authors": "Rugo HS, Mayer I, Conte P, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC11452482",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452482/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "translational",
+   "studyRole": "secondary-analysis",
+   "findings": [
+    "Time to a first grade 3 or higher hyperglycemia adverse event favoured patients who received an SGLT2 inhibitor with alpelisib over matched patients who did not (hazard ratio 0.294).",
+    "Time to a first hyperglycemia event leading to alpelisib dose adjustment, interruption or withdrawal also favoured the SGLT2 inhibitor cohort (hazard ratio 0.643).",
+    "In rat models dapagliflozin and metformin normalised blood glucose during alpelisib treatment and alpelisib antitumour efficacy was maintained (preclinical; not extracted)."
+   ],
+   "whatItMeans": "SGLT2 inhibitors are a candidate way to manage alpelisib-induced hyperglycemia, but the patient evidence is a small post hoc matched comparison and needs prospective confirmation.",
+   "caveats": [
+    "The clinical comparison is post hoc, non-randomised and small (19 patients receiving an SGLT2 inhibitor), and the SGLT2 inhibitor was started late in alpelisib treatment.",
+    "The hazard ratios are printed without confidence intervals in the text.",
+    "The rat experiments are preclinical and are not extracted as patient results."
+   ],
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT02437318",
+     "url": "https://clinicaltrials.gov/study/NCT02437318"
+    },
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT03056755",
+     "url": "https://clinicaltrials.gov/study/NCT03056755"
+    }
+   ]
+  },
+  {
+   "id": "paper-inosine-immune-checkpoint-inhibitors-advanced-solid-tumours-cancer-med-2024",
+   "kind": "paper",
+   "name": "Inosine enhances the efficacy of immune-checkpoint inhibitors in advanced solid tumors: A randomized, controlled, Phase 2 study",
+   "aka": [],
+   "tldr": "In a single-centre randomised phase 2 study of 172 patients with advanced solid tumours, adding inosine to PD-1/PD-L1 inhibitor treatment lengthened median progression-free survival (7.00 vs 4.40 months; HR 0.63, 95% CI 0.44 to 0.90) but did not significantly raise the response rate (26.7% vs 15.1%; p=0.061).",
+   "summary": "Participants at Beijing Friendship Hospital were randomised 1:1 to a PD-1/PD-L1 inhibitor with inosine 0.2 g three times a day or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy. The primary endpoint was objective response rate. Overall survival did not differ (HR 1.05) and grade 3 to 4 adverse reactions occurred in 29% versus 36%.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39267574/"
+    },
+    {
+     "label": "Cancer Medicine 2024",
+     "url": "https://doi.org/10.1002/cam4.70143"
+    },
+    {
+     "label": "NCT05809336",
+     "url": "https://clinicaltrials.gov/study/NCT05809336"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [],
+   "sections": [],
+   "technologies": [
+    "checkpoint-inhibitor"
+   ],
+   "targets": [],
+   "drugs": [],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Cancer Medicine",
+   "year": 2024,
+   "doi": "10.1002/cam4.70143",
+   "pmid": "39267574",
+   "authors": "Zhang Y, et al.",
+   "analysisTiming": {
+    "dataCutoff": "2023-09-30",
+    "population": "All randomised patients"
+   },
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC11393481",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "studyDesign": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label"
+    },
+    "arms": [
+     {
+      "name": "Inosine plus PD-1/PD-L1 inhibitor",
+      "role": "experimental",
+      "description": "Inosine 0.2 g three times a day plus PD-1/PD-L1 inhibitor",
+      "n": 86
+     },
+     {
+      "name": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "role": "active-comparator",
+      "n": 86
+     }
+    ]
+   },
+   "findings": [
+    "The primary endpoint, objective response rate, was 26.74% with inosine and 15.12% without (p = 0.061); disease control rate was 88.37% versus 81.39% (p = 0.202).",
+    "Median progression-free survival was 7.00 versus 4.40 months (HR 0.63, 95% CI 0.44 to 0.90, p = 0.011); median overall survival was not reached with inosine and 29.67 months without (HR 1.05, 95% CI 0.59 to 1.84, p = 0.874).",
+    "Grade 3 to 4 adverse reactions occurred in 25 (29%) versus 31 (36%) patients (p = 0.329)."
+   ],
+   "whatItMeans": "The study suggests a possible progression-free survival benefit of adding inosine to checkpoint-inhibitor treatment, but it missed its response-rate primary endpoint and is a small single-centre open-label study of mixed tumour types.",
+   "caveats": [
+    "The study was single-centre and open-label with mixed solid tumour types, and the control arm allowed targeted therapy or chemotherapy alongside the PD-1/PD-L1 inhibitor.",
+    "Enrolment of 172 patients was below the planned 188, and the subgroup analyses by tumour type were exploratory.",
+    "Some table values differ from the text (for example the 6-month overall survival rate in the inosine group), so figures are taken from the Results text."
+   ],
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT05809336",
+     "url": "https://clinicaltrials.gov/study/NCT05809336"
+    }
+   ]
+  },
+  {
+   "id": "paper-efbemalenograstim-alfa-f627-vs-filgrastim-breast-ec-bmc-cancer-2024",
+   "kind": "paper",
+   "name": "A randomized, multicenter phase III study of once-per-cycle administration of efbemalenograstim alfa (F-627), a novel long-acting rhG-CSF, for prophylaxis of chemotherapy-induced neutropenia in patients with breast cancer",
+   "aka": [],
+   "tldr": "In a phase III non-inferiority trial in Chinese women receiving epirubicin plus cyclophosphamide for breast cancer, one 20 mg dose of F-627 per cycle was non-inferior to daily filgrastim for the duration of grade 3 or 4 neutropenia in cycle 1 (0.68 vs 0.71 days).",
+   "summary": "Women with breast cancer were randomised 1:1 to F-627 20 mg on day 3 of each cycle or daily filgrastim 5 µg/kg from day 3, for up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2. The Hodges-Lehmann median difference in cycle 1 duration was 0 days with an upper confidence limit of 0 days, inside the 1-day margin. Febrile neutropenia was rare in both arms.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39272058/"
+    },
+    {
+     "label": "BMC Cancer 2024",
+     "url": "https://doi.org/10.1186/s12885-024-12892-5"
+    },
+    {
+     "label": "NCT04174599",
+     "url": "https://clinicaltrials.gov/study/NCT04174599"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "breast-cancer"
+   ],
+   "sections": [],
+   "technologies": [
+    "g-csf-growth-factors"
+   ],
+   "targets": [],
+   "drugs": [
+    "efbemalenograstim-alfa",
+    "filgrastim",
+    "epirubicin",
+    "cyclophosphamide"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "BMC Cancer",
+   "year": 2024,
+   "doi": "10.1186/s12885-024-12892-5",
+   "pmid": "39272058",
+   "authors": "Zhang Q, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC11395217",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "studyDesign": {
+    "allocation": {
+     "method": "randomized",
+     "ratio": "1:1",
+     "masking": "open-label"
+    },
+    "arms": [
+     {
+      "name": "F-627",
+      "role": "experimental",
+      "description": "Efbemalenograstim alfa 20 mg subcutaneously on day 3 of each cycle",
+      "n": 120
+     },
+     {
+      "name": "Filgrastim",
+      "role": "active-comparator",
+      "description": "Filgrastim 5 µg/kg/day subcutaneously from day 3 of each cycle",
+      "n": 119
+     }
+    ]
+   },
+   "findings": [
+    "The mean duration of grade 3 or 4 neutropenia in cycle 1 was 0.68 days with F-627 and 0.71 days with filgrastim; the Hodges-Lehmann median difference was 0 days with an upper confidence limit of 0 days, within the 1-day non-inferiority margin.",
+    "The incidence of grade 3 or 4 neutropenia in cycle 1 was 34.2% versus 42.9%, and in cycle 3 was 3.5% versus 17.5% (p < 0.001); febrile neutropenia in cycle 1 occurred in 1 (0.8%) versus 2 (1.7%) patients.",
+    "Serious adverse events occurred in 5.0% versus 6.7% of patients and no deaths occurred."
+   ],
+   "whatItMeans": "A single fixed dose of F-627 per chemotherapy cycle matched daily filgrastim for neutropenia protection in this open-label trial of Chinese women receiving epirubicin plus cyclophosphamide.",
+   "caveats": [
+    "The trial was open-label and enrolled only Chinese women receiving four cycles of epirubicin plus cyclophosphamide.",
+    "Only the full analysis set with imputed missing absolute neutrophil counts is reported; per-protocol and unimputed analyses are described as consistent but are not shown.",
+    "No multiplicity adjustment was made for the secondary endpoints."
+   ],
+   "registrations": [
+    {
+     "registry": "ClinicalTrials.gov",
+     "id": "NCT04174599",
+     "url": "https://clinicaltrials.gov/study/NCT04174599"
+    }
+   ]
+  }
+ ],
+ "paperResults": {
+  "38485190": [
+   {
+    "id": "38485190-pfs-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from randomization to first documented progression or death from any cause, by blinded independent central review per RECIST v1.1",
+    "endpointType": "clinical",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "primary",
+    "analysisSet": "intention-to-treat",
+    "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+    "referenceGroup": "mFOLFOX6 and bevacizumab",
+    "adjustment": "unadjusted",
+    "estimate": 0.81,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.53,
+     "upper": 1.23
+    },
+    "hypothesisTest": {
+     "pValue": 0.3,
+     "relation": "equal"
+    },
+    "followUp": {
+     "statistic": "minimum",
+     "value": 21.5,
+     "unit": "months",
+     "method": "not-stated"
+    },
+    "nAnalysed": 195,
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Efficacy",
+     "text": "Median PFS by BICR was 11.9 months (95% CI, 8.9 to 15.7) in the nivolumab plus SOC arm and 11.9 months (95% CI, 10.1 to 12.2) in the SOC arm (HR, 0.81 95% CI, 0.53 to 1.23); p=0.30)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "From February 2018 through April 2019, 310 patients were enrolled, of which 195 were randomized 2:1 to nivolumab plus SOC (n=127) and SOC (n=68). At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1). The minimum follow-up (time from randomization of the last patient to clinical data cut-off) was 21.5 months."
+    }
+   },
+   {
+    "id": "38485190-pfs-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from randomization to first documented progression or death from any cause, by blinded independent central review per RECIST v1.1",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "primary",
+    "analysisSet": "intention-to-treat",
+    "followUp": {
+     "statistic": "minimum",
+     "value": 21.5,
+     "unit": "months",
+     "method": "not-stated"
+    },
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "n": 127,
+      "median": 11.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 8.9,
+       "upper": 15.7
+      }
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "n": 68,
+      "median": 11.9,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 10.1,
+       "upper": 12.2
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Efficacy",
+     "text": "Median PFS by BICR was 11.9 months (95% CI, 8.9 to 15.7) in the nivolumab plus SOC arm and 11.9 months (95% CI, 10.1 to 12.2) in the SOC arm (HR, 0.81 95% CI, 0.53 to 1.23); p=0.30)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "From February 2018 through April 2019, 310 patients were enrolled, of which 195 were randomized 2:1 to nivolumab plus SOC (n=127) and SOC (n=68). At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1). The minimum follow-up (time from randomization of the last patient to clinical data cut-off) was 21.5 months."
+    }
+   },
+   {
+    "id": "38485190-os-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+    "referenceGroup": "mFOLFOX6 and bevacizumab",
+    "adjustment": "unadjusted",
+    "estimate": 1.03,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.64,
+     "upper": 1.66
+    },
+    "followUp": {
+     "statistic": "minimum",
+     "value": 21.5,
+     "unit": "months",
+     "method": "not-stated"
+    },
+    "nAnalysed": 195,
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Efficacy",
+     "text": "Median OS was 29.2 months (95% CI, 24.0 to not evaluable (NE)) in the nivolumab plus SOC arm and was not reached (95% CI, 24.4 months to NE) in the SOC arm (HR, 1.03 (95% CI, 0.64 to 1.66); figure 4)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "From February 2018 through April 2019, 310 patients were enrolled, of which 195 were randomized 2:1 to nivolumab plus SOC (n=127) and SOC (n=68). At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1). The minimum follow-up (time from randomization of the last patient to clinical data cut-off) was 21.5 months."
+    }
+   },
+   {
+    "id": "38485190-os-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "followUp": {
+     "statistic": "minimum",
+     "value": 21.5,
+     "unit": "months",
+     "method": "not-stated"
+    },
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "n": 127,
+      "median": 29.2,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 24.0,
+       "upper": "not-estimable"
+      }
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "n": 68,
+      "median": "not-reached",
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 24.4,
+       "upper": "not-estimable"
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Efficacy",
+     "text": "Median OS was 29.2 months (95% CI, 24.0 to not evaluable (NE)) in the nivolumab plus SOC arm and was not reached (95% CI, 24.4 months to NE) in the SOC arm (HR, 1.03 (95% CI, 0.64 to 1.66); figure 4)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "From February 2018 through April 2019, 310 patients were enrolled, of which 195 were randomized 2:1 to nivolumab plus SOC (n=127) and SOC (n=68). At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1). The minimum follow-up (time from randomization of the last patient to clinical data cut-off) was 21.5 months."
+    }
+   },
+   {
+    "id": "38485190-orr",
+    "kind": "observed-proportion",
+    "endpoint": "Objective response rate by BICR",
+    "endpointType": "clinical",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "assessment": "Confirmed complete or partial response by blinded independent central review per RECIST v1.1, divided by the number of randomized patients",
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "numerator": 76,
+      "denominator": 127,
+      "percent": 60,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 51,
+       "upper": 68
+      }
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "numerator": 31,
+      "denominator": 68,
+      "percent": 46,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 33.5,
+       "upper": 58
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Table 2",
+     "text": "ORR,* No. (%) (95% CI) | 76 (60) (51 to 68) | 31 (46) (33.5 to 58)"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "All randomized | NIVO+SOC (n=127) | SOC (n=68)"
+    }
+   },
+   {
+    "id": "38485190-dcr",
+    "kind": "observed-proportion",
+    "endpoint": "Disease control rate by BICR",
+    "endpointType": "clinical",
+    "cohort": "p805-checkmate-9x8-randomised",
+    "population": "Adults with unresectable metastatic colorectal cancer and no prior chemotherapy for metastatic disease, randomised 2:1 to nivolumab plus mFOLFOX6 and bevacizumab or to mFOLFOX6 and bevacizumab alone (CheckMate 9X8 phase 2, NCT03414983)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "intention-to-treat",
+    "assessment": "Best overall response of complete response, partial response or stable disease by blinded independent central review per RECIST v1.1, divided by the number of randomized patients",
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "numerator": 115,
+      "denominator": 127,
+      "percent": 91,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 84,
+       "upper": 95
+      }
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "numerator": 57,
+      "denominator": 68,
+      "percent": 84,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 73,
+       "upper": 92
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Table 2",
+     "text": "DCR,† No. (%) (95% CI) | 115 (91) (84 to 95) | 57 (84) (73 to 92)"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "All randomized | NIVO+SOC (n=127) | SOC (n=68)"
+    }
+   },
+   {
+    "id": "38485190-trae-g34",
+    "kind": "reported-percentage",
+    "endpoint": "Grade 3 to 4 treatment-related adverse events",
+    "endpointType": "safety",
+    "cohort": "p805-checkmate-9x8-treated",
+    "population": "Patients with metastatic colorectal cancer who received at least one dose of study treatment as assigned in CheckMate 9X8 (nivolumab plus mFOLFOX6 and bevacizumab, n=123; mFOLFOX6 and bevacizumab, n=62)",
+    "groupBasis": "received-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Investigator-assessed treatment-related adverse events graded by NCI CTCAE v4.0 during treatment and for at least 100 days after discontinuation",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "percent": 75
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "percent": 48
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Safety",
+     "text": "rates of grade 3–4 TRAEs were higher with nivolumab plus SOC (nivolumab plus SOC, 75%; SOC, 48%)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1)."
+    }
+   },
+   {
+    "id": "38485190-trae-discontinuation",
+    "kind": "reported-percentage",
+    "endpoint": "Treatment-related adverse events leading to discontinuation",
+    "endpointType": "safety",
+    "cohort": "p805-checkmate-9x8-treated",
+    "population": "Patients with metastatic colorectal cancer who received at least one dose of study treatment as assigned in CheckMate 9X8 (nivolumab plus mFOLFOX6 and bevacizumab, n=123; mFOLFOX6 and bevacizumab, n=62)",
+    "groupBasis": "received-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Investigator-assessed treatment-related adverse events leading to discontinuation of study treatment, any grade",
+    "groups": [
+     {
+      "group": "Nivolumab plus mFOLFOX6 and bevacizumab",
+      "percent": 57
+     },
+     {
+      "group": "mFOLFOX6 and bevacizumab",
+      "percent": 35
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941175/",
+     "location": "Results, Safety",
+     "text": "TRAEs leading to discontinuation (57% vs 35%)"
+    },
+    "context": {
+     "location": "Results, Baseline characteristics and patient disposition",
+     "text": "At data cut-off (February 1, 2021), 185 patients (nivolumab plus SOC, n=123; SOC, n=62) received at least one dose as assigned (figure 1)."
+    }
+   }
+  ],
+  "39177931": [
+   {
+    "id": "39177931-hyperglycemia-g3-hr",
+    "kind": "stated-comparison",
+    "endpoint": "Time to first grade 3 or higher hyperglycemia adverse event",
+    "endpointType": "safety",
+    "cohort": "p805-sglt2i-alpelisib-matched",
+    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not",
+    "groupBasis": "received-treatment",
+    "analysisUnit": "patients",
+    "analysis": "post-hoc",
+    "groups": [
+     {
+      "group": "SGLT2 inhibitor cohort"
+     },
+     {
+      "group": "Matched control cohort without SGLT2 inhibitor"
+     }
+    ],
+    "direction": "Longer time to a first grade 3 or higher hyperglycemia adverse event with an SGLT2 inhibitor added to alpelisib (hazard ratio 0.294, no interval or p-value printed)",
+    "numbersIn": "Fig. 5a",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452482/",
+     "location": "Results, Patient data from the SOLAR-1 and BYLieve trials, Grade ≥ 3 hyperglycemia AEs",
+     "text": "Analysis of time to the first grade ≥ 3 hyperglycemia AE demonstrated that addition of an SGLT2i to the treatment regimen resulted in a 70.6% relative reduction in the risk of experiencing a grade ≥ 3 hyperglycemia AE compared with the control cohort (hazard ratio, 0.294; Fig. 5a)."
+    },
+    "context": {
+     "location": "Results, Patient disposition",
+     "text": "In the control cohort, 12 of 74 patients (16.2%) were still receiving study treatment."
+    }
+   },
+   {
+    "id": "39177931-hyperglycemia-adjustment-hr",
+    "kind": "stated-comparison",
+    "endpoint": "Time to first hyperglycemia adverse event leading to alpelisib dose adjustment, interruption or withdrawal",
+    "endpointType": "safety",
+    "cohort": "p805-sglt2i-alpelisib-matched",
+    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not",
+    "groupBasis": "received-treatment",
+    "analysisUnit": "patients",
+    "analysis": "post-hoc",
+    "groups": [
+     {
+      "group": "SGLT2 inhibitor cohort"
+     },
+     {
+      "group": "Matched control cohort without SGLT2 inhibitor"
+     }
+    ],
+    "direction": "Longer time to a first hyperglycemia adverse event leading to alpelisib dose adjustment, interruption or withdrawal with an SGLT2 inhibitor added to alpelisib (hazard ratio 0.643, no interval or p-value printed)",
+    "numbersIn": "Fig. 5b",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452482/",
+     "location": "Results, Patient data from the SOLAR-1 and BYLieve trials, Hyperglycemia AEs that led to alpelisib adjustment, interruption, or withdrawal",
+     "text": "Analysis of time to the first event (hyperglycemia AE leading to dose adjustment, drug interruption, or drug withdrawal) demonstrated that addition of an SGLT2i to the treatment regimen resulted in a 35.7% relative reduction in risk (hazard ratio, 0.643; Fig. 5b)."
+    },
+    "context": {
+     "location": "Results, Patient disposition",
+     "text": "In the control cohort, 12 of 74 patients (16.2%) were still receiving study treatment."
+    }
+   }
+  ],
+  "39267574": [
+   {
+    "id": "39267574-orr",
+    "kind": "observed-proportion",
+    "endpoint": "Objective response rate",
+    "endpointType": "clinical",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "primary",
+    "assessment": "Best overall response of complete or partial response by RECIST v1.1, assessed every 6 weeks by two attending doctors",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "numerator": 23,
+      "denominator": 86,
+      "percent": 26.74
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "numerator": 13,
+      "denominator": 86,
+      "percent": 15.12
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.061,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Table 2",
+     "text": "ORR n (%) | 23 (26.74%) | 13 (15.12%) | 0.061"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Inosine (N = 86) | Non‐inosine (N = 86) | p"
+    }
+   },
+   {
+    "id": "39267574-dcr",
+    "kind": "observed-proportion",
+    "endpoint": "Disease control rate",
+    "endpointType": "clinical",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "assessment": "Best overall response of complete response, partial response or stable disease by RECIST v1.1, assessed every 6 weeks by two attending doctors",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "numerator": 76,
+      "denominator": 86,
+      "percent": 88.37
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "numerator": 70,
+      "denominator": 86,
+      "percent": 81.39
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.202,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Table 2",
+     "text": "DCR n (%) | 76 (88.37%) | 70 (81.39%) | 0.202"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Inosine (N = 86) | Non‐inosine (N = 86) | p"
+    }
+   },
+   {
+    "id": "39267574-pfs-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointType": "clinical",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "group": "Inosine plus PD-1/PD-L1 inhibitor",
+    "referenceGroup": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+    "adjustment": "unadjusted",
+    "estimate": 0.63,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.44,
+     "upper": 0.9
+    },
+    "hypothesisTest": {
+     "pValue": 0.011,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "The median PFS (mPFS) was 7.00 (95% CI 5.31–8.69) and 4.40 (95% CI 3.10–5.70) months (HR 0.63; 95% CI 0.44–0.90, p = 0.011), respectively."
+    },
+    "context": {
+     "location": "Results, Participant characteristics",
+     "text": "A total of 172 patients were enrolled from January 2021 to December 2022, with 86 patients each in the inosine and non‐inosine groups. The cutoff date for data statistics was September 30, 2023."
+    },
+    "nAnalysed": 172
+   },
+   {
+    "id": "39267574-pfs-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 86,
+      "median": 7.0,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 5.31,
+       "upper": 8.69
+      }
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 86,
+      "median": 4.4,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 3.1,
+       "upper": 5.7
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.011,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "The median PFS (mPFS) was 7.00 (95% CI 5.31–8.69) and 4.40 (95% CI 3.10–5.70) months (HR 0.63; 95% CI 0.44–0.90, p = 0.011), respectively."
+    },
+    "context": {
+     "location": "Results, Participant characteristics",
+     "text": "A total of 172 patients were enrolled from January 2021 to December 2022, with 86 patients each in the inosine and non‐inosine groups. The cutoff date for data statistics was September 30, 2023."
+    }
+   },
+   {
+    "id": "39267574-os-hr",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "group": "Inosine plus PD-1/PD-L1 inhibitor",
+    "referenceGroup": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+    "adjustment": "unadjusted",
+    "estimate": 1.05,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.59,
+     "upper": 1.84
+    },
+    "hypothesisTest": {
+     "pValue": 0.874,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "The median OS (mOS) was not reached in the inosine group and was 29.67 months (95% CI 17.40–41.94) in the non‐inosine group (HR 1.05, 95% CI 0.59–1.84, p = 0.874)."
+    },
+    "context": {
+     "location": "Results, Participant characteristics",
+     "text": "A total of 172 patients were enrolled from January 2021 to December 2022, with 86 patients each in the inosine and non‐inosine groups. The cutoff date for data statistics was September 30, 2023."
+    },
+    "nAnalysed": 172
+   },
+   {
+    "id": "39267574-os-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 86,
+      "median": "not-reached"
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 86,
+      "median": 29.67,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 17.4,
+       "upper": 41.94
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.874,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "The median OS (mOS) was not reached in the inosine group and was 29.67 months (95% CI 17.40–41.94) in the non‐inosine group (HR 1.05, 95% CI 0.59–1.84, p = 0.874)."
+    },
+    "context": {
+     "location": "Results, Participant characteristics",
+     "text": "A total of 172 patients were enrolled from January 2021 to December 2022, with 86 patients each in the inosine and non‐inosine groups. The cutoff date for data statistics was September 30, 2023."
+    }
+   },
+   {
+    "id": "39267574-g34-ae",
+    "kind": "observed-proportion",
+    "endpoint": "Grade 3 or 4 adverse reactions (any)",
+    "endpointType": "safety",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Adverse reactions graded by NCI CTCAE v5.0 during the study and for up to 30 days after treatment discontinuation",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "numerator": 25,
+      "denominator": 86,
+      "percent": 29
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "numerator": 31,
+      "denominator": 86,
+      "percent": 36
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.329,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Safety analysis",
+     "text": "All Grades 3 and 4 adverse reactions observed were stratified as follows: 25 (29%) and 31 (36%) in the inosine and non‐inosine groups, respectively (p = 0.329; Table 3)."
+    },
+    "context": {
+     "location": "Results, Participant characteristics",
+     "text": "A total of 172 patients were enrolled from January 2021 to December 2022, with 86 patients each in the inosine and non‐inosine groups. The cutoff date for data statistics was September 30, 2023."
+    }
+   },
+   {
+    "id": "39267574-lung-pfs-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "subgroup": {
+     "definition": "Patients with lung cancer",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "containedIn": "p805-inosine-icb-randomised"
+    },
+    "analysis": "exploratory",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 31,
+      "median": 13.8,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 4.07,
+       "upper": 23.53
+      }
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 26,
+      "median": 4.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 2.28,
+       "upper": 5.93
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.018,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "In the inosine and non‐inosine groups, the mPFS was 13.80 (95% CI 4.07–23.53) and 4.10 (95% CI 2.28–5.93) months, respectively (HR 0.45, 95% CI 0.24–0.87, p = 0.018"
+    },
+    "context": {
+     "location": "Results, Outcomes",
+     "text": "In subgroup exploratory analysis among patients with lung cancer, 31 patients were included in the inosine group, of whom 17 (54.8%) experienced disease progression and 6 (19.4%) patients died. Similarly, a total of 26 patients were included in the non‐inosine group, of whom 21 (80.8%) experienced disease progression and 14 (53.8%) died."
+    }
+   },
+   {
+    "id": "39267574-lung-os-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "subgroup": {
+     "definition": "Patients with lung cancer",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "containedIn": "p805-inosine-icb-randomised"
+    },
+    "analysis": "exploratory",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 31,
+      "median": "not-reached"
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 26,
+      "median": 15.8,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 7.85,
+       "upper": 23.76
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.1,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "Although mOS was not achieved in the inosine group, the mOS was 15.80 (95% CI 7.85–23.76) months in the non‐inosine group (HR 0.46, 95% CI 0.17–1.17, p = 0.100"
+    },
+    "context": {
+     "location": "Results, Outcomes",
+     "text": "In subgroup exploratory analysis among patients with lung cancer, 31 patients were included in the inosine group, of whom 17 (54.8%) experienced disease progression and 6 (19.4%) patients died. Similarly, a total of 26 patients were included in the non‐inosine group, of whom 21 (80.8%) experienced disease progression and 14 (53.8%) died."
+    }
+   },
+   {
+    "id": "39267574-digestive-pfs-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Progression-free survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "subgroup": {
+     "definition": "Patients with malignancies of the digestive system",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "containedIn": "p805-inosine-icb-randomised"
+    },
+    "analysis": "exploratory",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 27,
+      "median": 5.77,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 3.63,
+       "upper": 7.9
+      }
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 28,
+      "median": 3.5,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 2.85,
+       "upper": 4.15
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.121,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "The mPFS was 5.77 (95% CI 3.63–7.90) and 3.50 (95% CI 2.85–4.15) months in the inosine and non‐inosine groups, respectively (HR 0.63, 95% CI 0.36–1.13, p = 0.121"
+    },
+    "context": {
+     "location": "Results, Outcomes",
+     "text": "In a subgroup exploratory analysis among participants with malignancies of the digestive system, of the 27 participants included in the inosine group, 22 (81.5%) experienced disease progression and 8 (29.6%) died. Similarly, of the 28 participants included in the non‐inosine group, 26 (92.9%) experienced disease progression and 10 (35.7%) died."
+    }
+   },
+   {
+    "id": "39267574-digestive-os-median",
+    "kind": "median-time-to-event",
+    "timeOrigin": "randomization",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "cohort": "p805-inosine-icb-randomised",
+    "population": "Adults aged 18 to 75 years with locally advanced, recurrent, metastatic or unresectable solid tumours and ECOG score of 2 or less, randomised 1:1 at Beijing Friendship Hospital to inosine plus a PD-1/PD-L1 inhibitor or to a PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy (NCT05809336)",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "subgroup": {
+     "definition": "Patients with malignancies of the digestive system",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "containedIn": "p805-inosine-icb-randomised"
+    },
+    "analysis": "exploratory",
+    "groups": [
+     {
+      "group": "Inosine plus PD-1/PD-L1 inhibitor",
+      "n": 27,
+      "median": "not-reached"
+     },
+     {
+      "group": "PD-1/PD-L1 inhibitor with or without targeted therapy or chemotherapy",
+      "n": 28,
+      "median": 24.5,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 11.63,
+       "upper": 37.37
+      }
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.819,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11393481/",
+     "location": "Results, Outcomes",
+     "text": "Participants in the inosine group did not attain the mOS, whereas it was 24.50 (95% CI 11.63–37.37) months in the non‐inosine group (HR 1.12, 95% CI 0.43–2.92, p = 0.819"
+    },
+    "context": {
+     "location": "Results, Outcomes",
+     "text": "In a subgroup exploratory analysis among participants with malignancies of the digestive system, of the 27 participants included in the inosine group, 22 (81.5%) experienced disease progression and 8 (29.6%) died. Similarly, of the 28 participants included in the non‐inosine group, 26 (92.9%) experienced disease progression and 10 (35.7%) died."
+    }
+   }
+  ],
+  "39272058": [
+   {
+    "id": "39272058-g34-duration-c1",
+    "kind": "continuous-summary",
+    "endpoint": "Duration of grade 3 or 4 neutropenia in cycle 1",
+    "endpointType": "surrogate",
+    "measure": "Duration of grade 3 or 4 neutropenia (ANC below 1.0 × 10^9/L) in cycle 1",
+    "measureUnit": "days",
+    "timepoint": "Cycle 1",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "primary",
+    "analysisSet": "modified-intention-to-treat",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "summary": {
+       "statistic": "mean",
+       "value": 0.68,
+       "spread": {
+        "type": "sd",
+        "value": 1.1
+       }
+      }
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "summary": {
+       "statistic": "mean",
+       "value": 0.71,
+       "spread": {
+        "type": "sd",
+        "value": 0.95
+       }
+      }
+     }
+    ],
+    "difference": {
+     "value": 0.0,
+     "comparison": "F-627 minus filgrastim, Hodges-Lehmann estimate of the median difference",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    },
+    "hypothesisTest": {
+     "testType": "non-inferiority",
+     "margin": 1,
+     "marginScale": "difference",
+     "sidedness": "one-sided"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Table 2",
+     "text": "1 | 0.68 ± 1.10 | 0.71 ± 0.95 | 0.0 (0.00, 0.00) | –"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Cycle | F-627 20 mg | Filgrastim 5 µg/kg/day | (F-627 − Filgrastim) (95% CI) | P"
+    },
+    "context": {
+     "location": "Methods, Statistical methods",
+     "text": "The non-inferiority margin was set to be 1 day, the standard deviation (SD) of the duration of grade 3 or 4 neutropenia in each treatment group was assumed to be 1.75 days based on a previous phase II trial, and a 20% dropout rate was assumed."
+    }
+   },
+   {
+    "id": "39272058-g34-incidence-c1",
+    "kind": "observed-proportion",
+    "endpoint": "Incidence of grade 3 or 4 neutropenia in cycle 1",
+    "endpointType": "surrogate",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "modified-intention-to-treat",
+    "assessment": "Absolute neutrophil count below 1.0 × 10^9/L in cycle 1, measured at a central laboratory",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "numerator": 41,
+      "denominator": 120,
+      "percent": 34.2
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "numerator": 51,
+      "denominator": 119,
+      "percent": 42.9
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.185,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Table 2",
+     "text": "1 | 41/120 (34.2) | 51/119(42.9) | – | 0.185"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Cycle | F-627 20 mg | Filgrastim 5 µg/kg/day | (F-627 − Filgrastim) (95% CI) | P"
+    }
+   },
+   {
+    "id": "39272058-g34-incidence-c3",
+    "kind": "observed-proportion",
+    "endpoint": "Incidence of grade 3 or 4 neutropenia in cycle 3",
+    "endpointType": "surrogate",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "modified-intention-to-treat",
+    "assessment": "Absolute neutrophil count below 1.0 × 10^9/L in cycle 3",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "numerator": 4,
+      "denominator": 115,
+      "percent": 3.5
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "numerator": 18,
+      "denominator": 103,
+      "percent": 17.5
+     }
+    ],
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Table 2",
+     "text": "3 | 4/115 (3.5) | 18/103 (17.5) | – | < 0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Cycle | F-627 20 mg | Filgrastim 5 µg/kg/day | (F-627 − Filgrastim) (95% CI) | P"
+    }
+   },
+   {
+    "id": "39272058-fn-c1",
+    "kind": "observed-proportion",
+    "endpoint": "Febrile neutropenia in cycle 1",
+    "endpointType": "clinical",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "modified-intention-to-treat",
+    "assessment": "Febrile neutropenia in cycle 1",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "numerator": 1,
+      "denominator": 120,
+      "percent": 0.8
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "numerator": 2,
+      "denominator": 119,
+      "percent": 1.7
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Results",
+     "text": "One (0.8%) patient in the F-627 group and 2 (1.7%) patients in the filgrastim group experienced FN in cycle 1."
+    },
+    "context": {
+     "location": "Results, Safety",
+     "text": "57 of 120 subjects in the F-627 group (47.5%) and 66 of 119 subjects in the filgrastim group (55.5%) reported at least one adverse event that was considered by the investigator to be related to the study drug."
+    }
+   },
+   {
+    "id": "39272058-anc-nadir-c1",
+    "kind": "continuous-summary",
+    "endpoint": "Depth of absolute neutrophil count nadir in cycle 1",
+    "endpointType": "surrogate",
+    "measure": "Absolute neutrophil count nadir between day 3 and day 13 of cycle 1",
+    "measureUnit": "× 10^9/L",
+    "timepoint": "Cycle 1",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "assigned-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "modified-intention-to-treat",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "summary": {
+       "statistic": "mean",
+       "value": 2.059,
+       "spread": {
+        "type": "sd",
+        "value": 1.502
+       }
+      }
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "summary": {
+       "statistic": "mean",
+       "value": 1.603,
+       "spread": {
+        "type": "sd",
+        "value": 1.206
+       }
+      }
+     }
+    ],
+    "difference": {
+     "value": 0.3,
+     "direction": "increase",
+     "comparison": "F-627 minus filgrastim, Hodges-Lehmann estimate of the median difference",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.04,
+      "upper": 0.65
+     }
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Table 2",
+     "text": "1 | 2.059 ± 1.502 | 1.603 ± 1.206 | 0.3 (0.04, 0.65) | –"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Cycle | F-627 20 mg | Filgrastim 5 µg/kg/day | (F-627 − Filgrastim) (95% CI) | P"
+    }
+   },
+   {
+    "id": "39272058-sae",
+    "kind": "reported-percentage",
+    "endpoint": "Serious adverse events",
+    "endpointType": "safety",
+    "cohort": "p805-f627-ec-randomised",
+    "population": "Chinese women with breast cancer receiving up to four cycles of epirubicin 100 mg/m2 plus cyclophosphamide 600 mg/m2, randomised 1:1 to F-627 20 mg once per cycle or daily filgrastim 5 µg/kg (NCT04174599), full analysis set",
+    "groupBasis": "received-treatment",
+    "analysisUnit": "patients",
+    "analysis": "secondary",
+    "analysisSet": "safety",
+    "assessment": "Serious adverse events during the study",
+    "groups": [
+     {
+      "group": "F-627 20 mg once per cycle",
+      "percent": 5.0
+     },
+     {
+      "group": "Filgrastim 5 µg/kg daily",
+      "percent": 6.7
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11395217/",
+     "location": "Results, Safety",
+     "text": "5.0% subjects in the F-627 group and 6.7% subjects in the filgrastim group experienced serious adverse events (SAEs)"
+    },
+    "context": {
+     "location": "Results, Safety",
+     "text": "57 of 120 subjects in the F-627 group (47.5%) and 66 of 119 subjects in the filgrastim group (55.5%) reported at least one adverse event that was considered by the investigator to be related to the study drug."
+    }
+   }
+  ]
+ },
+ "paperResultReviews": {}
+}

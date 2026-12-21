@@ -1,0 +1,2848 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "807",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-huang-ki67-treg-continuum-dipper-npc-2024",
+      "kind": "paper",
+      "name": "Systemic longitudinal immune profiling identifies proliferating Treg cells as predictors of immunotherapy benefit: biomarker analysis from the phase 3 CONTINUUM and DIPPER trials",
+      "aka": [],
+      "tldr": "In biomarker cohorts from the phase 3 CONTINUUM (n = 249 mIHC, n = 120 PBMC) and DIPPER (n = 262 mIHC) trials in locoregionally advanced nasopharyngeal carcinoma, adding anti-PD-1 therapy improved event-free survival in patients with low baseline intratumoral Ki67+ Treg/T frequency (CONTINUUM HR 0.22; DIPPER HR 0.31) but not in those with high frequency (CONTINUUM HR 0.99, interaction P = 0.048; DIPPER HR 1.24, interaction P = 0.020).",
+      "summary": "Huang and colleagues performed longitudinal mass cytometry (CyTOF) on peripheral blood mononuclear cells from 12 matched pairs of relapsing and relapse-free patients receiving anti-PD-1 plus chemoradiotherapy (aPD1-CRT) in the phase 3 CONTINUUM trial (NCT03700476; 425 patients randomized; median follow-up 41.9 months), identifying a Ki67+ proliferating regulatory T cell (Treg) population. Flow cytometry in 120 remaining CONTINUUM patients with baseline PBMCs (aPD1-CRT n = 51; CRT n = 69) showed that aPD1-CRT prolonged event-free survival (EFS) versus CRT alone in the low peripheral Ki67+ Treg/T subgroup (P = 0.045) but not the high subgroup (P = 0.487). Multiplex immunohistochemistry (mIHC) on 249 baseline primary tumors from CONTINUUM (aPD1-CRT n = 128; CRT n = 121) using the median cutoff of 0.0577 showed EFS benefit from aPD1-CRT in Ki67+ Treg/T-low tumors (HR 0.22, 95% CI 0.06 to 0.79; log-rank P = 0.011) but not Ki67+ Treg/T-high tumors (HR 0.99, 95% CI 0.48 to 2.02; log-rank P = 0.97; interaction P = 0.048). External validation in 262 pretreatment FFPE tumors from the phase 3 DIPPER trial (NCT03427827; 450 patients randomized; median follow-up 39 months) using the same 0.0577 cutoff showed EFS benefit from adjuvant anti-PD-1 versus observation in Ki67+ Treg/T-low tumors (HR 0.31, 95% CI 0.12 to 0.79; log-rank P = 0.009) but not Ki67+ Treg/T-high tumors (HR 1.24, 95% CI 0.59 to 2.61; log-rank P = 0.57; interaction P = 0.020).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39438442/"
+        },
+        {
+          "label": "Signal Transduction and Targeted Therapy 2024",
+          "url": "https://doi.org/10.1038/s41392-024-01988-w"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "head-and-neck"
+      ],
+      "sections": [],
+      "technologies": [
+        "checkpoint-inhibitor"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Signal Transduction and Targeted Therapy",
+      "year": 2024,
+      "doi": "10.1038/s41392-024-01988-w",
+      "pmid": "39438442",
+      "authors": "Huang SW, Jiang W, Xu S, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11496634",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "biomarker-substudy",
+      "participants": 511,
+      "findings": [
+        "In 249 CONTINUUM patients with baseline tumor mIHC, adding anti-PD-1 to chemoradiotherapy improved event-free survival in the intratumoral Ki67+ Treg/T-low group (HR 0.22, 95% CI 0.06 to 0.79; log-rank P = 0.011) but not in the Ki67+ Treg/T-high group (HR 0.99, 95% CI 0.48 to 2.02; log-rank P = 0.97; interaction P = 0.048).",
+        "In 262 DIPPER patients with baseline tumor mIHC using the same 0.0577 cutoff, adjuvant anti-PD-1 improved event-free survival versus observation in the Ki67+ Treg/T-low group (HR 0.31, 95% CI 0.12 to 0.79; log-rank P = 0.009) but not in the Ki67+ Treg/T-high group (HR 1.24, 95% CI 0.59 to 2.61; log-rank P = 0.57; interaction P = 0.020)."
+      ],
+      "whatItMeans": "Lower baseline intratumoral proliferating regulatory T cell frequency identified patients with locoregionally advanced nasopharyngeal carcinoma who derived event-free survival benefit from anti-PD-1 therapy across two randomized phase 3 trials. Prospective biomarker-guided validation is still needed before using this assay to withhold immunotherapy.",
+      "caveats": [
+        "Biomarker analyses were restricted to subsets of CONTINUUM (249 of 425 for mIHC; 120 of 425 for flow cytometry) and DIPPER (262 of 450 for mIHC) with available specimens, and subgroup sample sizes and event counts for the dichotomized strata are not printed in the main text.",
+        "The 0.0577 cutoff was derived from the median in CONTINUUM and applied unstratified in Cox models without prospective biomarker-stratified randomization; exact subgroup HRs for the PBMC flow cytometry cohort are not reported in the main text."
+      ]
+    },
+    {
+      "id": "paper-farris-calgb-30610-rtog-0538-prognostic-factors-ls-sclc-2024",
+      "kind": "paper",
+      "name": "Prognostic Factors in Limited-Stage Small Cell Lung Cancer: A Secondary Analysis of CALGB 30610-RTOG 0538",
+      "aka": [],
+      "tldr": "In a post hoc multivariable analysis of 507 patients with limited-stage small cell lung cancer from the phase 3 CALGB 30610-RTOG 0538 trial (median follow-up 4.7 years), female sex was associated with better overall survival (HR 0.73), while age 70 years or older (HR 1.50), N2/N3 nodal stage, stage IIIA/IIIB disease, and treatment at low- or middle-volume accrual centers were associated with worse survival.",
+      "summary": "Farris and colleagues conducted a post hoc secondary analysis of the randomized phase 3 CALGB 30610-RTOG 0538 trial (NCT00632853), in which 638 adults with limited-stage small cell lung cancer across 186 sites were randomized to concurrent twice-daily 45 Gy or once-daily 70 Gy radiotherapy with chemotherapy. Among 507 patients with complete baseline staging and radiotherapy data (257 twice-daily RT, 250 once-daily RT; 260 female, 247 male; median follow-up 4.7 years, IQR 3.7 to 7.1), multivariable Cox models showed better overall survival (OS) for women versus men (HR 0.73, 95% CI 0.58 to 0.91; P = 0.006) and worse OS for age 70 years or older versus younger than 70 years (HR 1.50, 95% CI 1.14 to 1.98; P = 0.004). Compared with N1 disease, both OS and progression-free survival (PFS) were worse for N2 (OS HR 1.64; PFS HR 1.36) and N3 (OS HR 2.03; PFS HR 1.63) disease; compared with stage II, OS was worse for stage IIIA (HR 1.65) and stage IIIB (HR 1.94). Treatment at low-volume (OS HR 1.55; PFS HR 1.94) or middle-volume (OS HR 1.33; PFS HR 1.44) accrual centers was associated with worse outcomes than high-volume centers. In unplanned subset analyses, patients aged 70 years or older had better PFS with once-daily versus twice-daily RT (HR 0.58, 95% CI 0.37 to 0.91; P = 0.02).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39446327/"
+        },
+        {
+          "label": "JAMA Network Open 2024",
+          "url": "https://doi.org/10.1001/jamanetworkopen.2024.40673"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "JAMA Network Open",
+      "year": 2024,
+      "doi": "10.1001/jamanetworkopen.2024.40673",
+      "pmid": "39446327",
+      "authors": "Farris MK, Mix MD, Wang X, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11581554",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "secondary-analysis",
+      "participants": 507,
+      "findings": [
+        "In multivariable Cox models (n = 507), female sex was associated with better overall survival (HR 0.73, 95% CI 0.58 to 0.91; P = 0.006), whereas age 70 years or older was associated with worse overall survival (HR 1.50, 95% CI 1.14 to 1.98; P = 0.004).",
+        "Higher nodal stage (N2 and N3 versus N1), stage IIIA and IIIB versus stage II, and treatment at low- or middle-volume accrual centers versus high-volume centers were each associated with worse survival outcomes."
+      ],
+      "whatItMeans": "In limited-stage small cell lung cancer treated with chemoradiation, sex, older age, nodal and overall stage, and center accrual volume were independent prognostic factors for survival, supporting their use as stratification factors in future trials.",
+      "caveats": [
+        "Post hoc secondary analysis excluding 131 of 638 randomized patients who lacked complete baseline staging or radiotherapy data; no multiplicity adjustment was applied.",
+        "Age-by-radiotherapy schedule comparisons (such as once-daily versus twice-daily RT in patients aged 70 years or older) were unplanned univariate subset analyses and are hypothesis-generating.",
+        "The abstract prints the 95% CI for age 70 years or older on OS as 1.141.98 (missing dash), whereas the Results text prints 1.14 to 1.98."
+      ]
+    },
+    {
+      "id": "paper-knutson-ar-ctdetect-alliance-a031201-mcrpc-2024",
+      "kind": "paper",
+      "name": "AR alterations inform circulating tumor DNA detection in metastatic castration resistant prostate cancer patients",
+      "aka": [],
+      "tldr": "In 776 men with first-line metastatic castration-resistant prostate cancer from the phase 3 Alliance A031201 trial, 59% were ctDNA-positive using the AR-ctDETECT cfDNA assay and had significantly worse radiographic progression-free survival (median 17.8 versus 33.0 months; HR 1.8) and overall survival (median 27.3 versus 47.4 months in Results; HR 2.0) than ctDNA-negative patients.",
+      "summary": "Knutson and colleagues developed AR-ctDETECT, a targeted cell-free DNA (cfDNA) sequencing assay, and analyzed baseline pre-treatment plasma from 776 men with metastatic castration-resistant prostate cancer (mCRPC) enrolled in the randomized phase 3 Alliance A031201 trial (NCT01949337) of enzalutamide with or without abiraterone acetate and prednisone. Combining ichorCNA aneuploidy (Group 1, aneuploidy-high, n = 200, 26%) with somatic pathogenic mutations and AR, MYC, or MYCN alterations in aneuploidy-low samples (Group 2, n = 256, 33%) classified 59% of patients as ctDNA-positive and 320 patients as ctDNA-negative (Group 3). Compared with ctDNA-negative patients (median rPFS 33.0 months; median OS 47.4 months), ctDNA-positive patients had shorter median rPFS (17.8 months; HR 1.8, 95% CI 1.5 to 2.1; P = 8.8e-12) and shorter median OS (27.3 months in Results; HR 2.0, 95% CI 1.7 to 2.4; P = 3.2e-14). Both Group 1 (median OS 22.7 months; HR 2.3 vs Group 3) and Group 2 (median OS 29.0 months; HR 1.8 vs Group 3) had worse rPFS and OS than Group 3, and Group 1 had worse OS than Group 2 (HR 1.3, P = 0.03) but not rPFS (HR 1.1, P = 0.21). Each 10% increase in ctDNA aneuploidy fraction was associated with worse rPFS (HR 1.3) and OS (HR 1.5).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39663356/"
+        },
+        {
+          "label": "Nature Communications 2024",
+          "url": "https://doi.org/10.1038/s41467-024-54847-1"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "prostate"
+      ],
+      "sections": [],
+      "technologies": [
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2024,
+      "doi": "10.1038/s41467-024-54847-1",
+      "pmid": "39663356",
+      "authors": "Knutson TP, Luo B, Kobilka A, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11634963",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "biomarker-substudy",
+      "participants": 776,
+      "findings": [
+        "Of 776 baseline mCRPC plasma samples passing quality control in Alliance A031201, 59% were classified as ctDNA-positive (200 aneuploidy-high Group 1 and 256 aneuploidy-low Group 2) and 320 as ctDNA-negative (Group 3).",
+        "ctDNA-positive patients had significantly shorter radiographic progression-free survival (median 17.8 versus 33.0 months; HR 1.8, 95% CI 1.5 to 2.1) and overall survival (median 27.3 versus 47.4 months in Results; HR 2.0, 95% CI 1.7 to 2.4) than ctDNA-negative patients."
+      ],
+      "whatItMeans": "Incorporating androgen receptor structural rearrangements and AR, MYC, or MYCN copy number gains alongside aneuploidy and somatic mutations detects ctDNA in more men with mCRPC and identifies patients with poor prognosis on first-line AR-targeted therapy.",
+      "caveats": [
+        "The abstract states median overall survival for ctDNA-positive versus ctDNA-negative patients as 29.0 versus 47.4 months, whereas the Results section reports 27.3 months (95% CI 25.4 to 29.6) for all ctDNA-positive patients and 29.0 months (95% CI 26.7 to 33.5) for ctDNA aneuploidy-low Group 2.",
+        "Correlative study limited to 776 of 1311 Alliance A031201 patients with at least 2 mL of banked baseline plasma and passing sequencing quality control; outcomes are prognostic across pooled treatment arms rather than predictive of treatment benefit, and follow-up duration and time origin are not printed in this report."
+      ]
+    },
+    {
+      "id": "paper-qiu-shr1701-xelox-bevacizumab-firstline-mcrc-2024",
+      "kind": "paper",
+      "name": "Addition of SHR-1701 to first-line capecitabine and oxaliplatin (XELOX) plus bevacizumab for unresectable metastatic colorectal cancer",
+      "aka": [],
+      "tldr": "In the single-arm phase 2 portion of NCT04856787 (n = 62 patients with untreated unresectable MSS/pMMR metastatic colorectal cancer), first-line SHR-1701 plus bevacizumab and XELOX achieved a confirmed objective response rate of 59.7%, disease control rate of 83.9%, median progression-free survival of 10.3 months, and grade 3 or higher treatment-related adverse events in 59.7% of patients.",
+      "summary": "Qiu and colleagues report the single-arm phase 2 portion of a phase 2/3 trial (NCT04856787) evaluating SHR-1701 (a bifunctional anti-PD-L1 and TGF-beta trap fusion protein) combined with BP102 (bevacizumab biosimilar) and XELOX as first-line therapy in 62 patients with unresectable MSS/pMMR metastatic colorectal cancer across 10 sites in China. At a median follow-up of 16.0 months (data cutoff June 21, 2023), the primary endpoint of confirmed objective response rate (ORR) per RECIST v1.1 was 59.7% (37 of 62; 95% CI 47.3 to 71.0; 1 complete response, 36 partial responses), exceeding the Simon two-stage activity threshold of at least 32 responders, and the disease control rate was 83.9% (52 of 62; 95% CI 72.8 to 91.0). Median duration of response was 10.7 months (95% CI 8.4 to 13.0). Median progression-free survival (PFS) was 10.3 months (95% CI 8.3 to 13.7; 38 of 62 events), with 6- and 12-month PFS rates of 77.2% and 41.3%. Overall survival was immature (25 of 62 deaths), with an estimated 12-month OS rate of 67.7% (95% CI 54.6 to 77.8). Grade 3 or higher treatment-related adverse events occurred in 37 of 62 patients (59.7%), treatment-related discontinuations in 13 (21.0%), grade 3 or higher immune-related adverse events in 9 (14.5%), and treatment-related deaths in 5 (8.1%).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39676137/"
+        },
+        {
+          "label": "Signal Transduction and Targeted Therapy 2024",
+          "url": "https://doi.org/10.1038/s41392-024-02063-0"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "bevacizumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Signal Transduction and Targeted Therapy",
+      "year": 2024,
+      "doi": "10.1038/s41392-024-02063-0",
+      "pmid": "39676137",
+      "authors": "Qiu MZ, Bai Y, Wang J, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11647033",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "nonrandomized-trial",
+      "studyRole": "primary-report",
+      "participants": 62,
+      "findings": [
+        "Confirmed objective response rate was 59.7% (37 of 62; 95% CI 47.3 to 71.0) and disease control rate was 83.9% (52 of 62; 95% CI 72.8 to 91.0) with median progression-free survival of 10.3 months (95% CI 8.3 to 13.7).",
+        "Grade 3 or higher treatment-related adverse events occurred in 37 of 62 patients (59.7%), treatment-related discontinuations in 13 (21.0%), and treatment-related deaths in 5 (8.1%)."
+      ],
+      "whatItMeans": "In this single-arm phase 2 cohort of MSS/pMMR metastatic colorectal cancer, adding SHR-1701 to first-line XELOX plus bevacizumab showed antitumor activity and met its Simon two-stage target, but randomized phase 3 data are required to test whether it outperforms chemotherapy plus bevacizumab alone.",
+      "caveats": [
+        "Single-arm phase 2 portion of NCT04856787 with 62 patients at 10 sites in China and no control arm; overall survival data were immature at 16.0 months median follow-up.",
+        "Five treatment-related deaths (8.1%) occurred, and subgroup/biomarker analyses (PD-L1, RAS, pSMAD2/3, LDH) were exploratory or post hoc with small sample sizes."
+      ]
+    }
+  ],
+  "paperResults": {
+    "39438442": [
+      {
+        "id": "39438442-continuum-mihc-efs-low-ki67-treg",
+        "cohort": "p807-continuum-mihc-249",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from randomization to disease relapse (distant metastasis or locoregional recurrence) or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 CONTINUUM trial with baseline FFPE tumor mIHC and low intratumoral Ki67+ Treg/T frequency (below median cutoff 0.0577)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT)",
+        "referenceGroup": "Chemoradiotherapy alone (CRT)",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "biomarkerRole": {
+          "supports": "predictive",
+          "describedAs": "predictive"
+        },
+        "estimate": 0.22,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.06,
+          "upper": 0.79
+        },
+        "hypothesisTest": {
+          "pValue": 0.011,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 41.9,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Additional aPD1 significantly improved EFS in the Ki67+ Treg/T-low group (log-rank P = 0.011, HR = 0.22, 95% CI: 0.06–0.79), while EFS was almost the same in both treatment arms in the Ki67+ Treg/T-high group (log-rank P = 0.97, HR = 0.99, 95% CI: 0.48–2.02; interaction P = 0.048; Fig. 6c)."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up period was 41.9 months (interquartile range (IQR) 38.0–44.8). … and in all patients with available baseline primary tumor samples (total n = 249; aPD1-CRT, n = 128; CRT, n = 121)."
+        }
+      },
+      {
+        "id": "39438442-continuum-mihc-efs-high-ki67-treg",
+        "cohort": "p807-continuum-mihc-249",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from randomization to disease relapse (distant metastasis or locoregional recurrence) or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 CONTINUUM trial with baseline FFPE tumor mIHC and high intratumoral Ki67+ Treg/T frequency (at or above median cutoff 0.0577)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT)",
+        "referenceGroup": "Chemoradiotherapy alone (CRT)",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "biomarkerRole": {
+          "supports": "predictive",
+          "describedAs": "predictive"
+        },
+        "estimate": 0.99,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.48,
+          "upper": 2.02
+        },
+        "hypothesisTest": {
+          "pValue": 0.97,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 41.9,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Additional aPD1 significantly improved EFS in the Ki67+ Treg/T-low group (log-rank P = 0.011, HR = 0.22, 95% CI: 0.06–0.79), while EFS was almost the same in both treatment arms in the Ki67+ Treg/T-high group (log-rank P = 0.97, HR = 0.99, 95% CI: 0.48–2.02; interaction P = 0.048; Fig. 6c)."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up period was 41.9 months (interquartile range (IQR) 38.0–44.8). … and in all patients with available baseline primary tumor samples (total n = 249; aPD1-CRT, n = 128; CRT, n = 121)."
+        }
+      },
+      {
+        "id": "39438442-continuum-mihc-efs-interaction",
+        "cohort": "p807-continuum-mihc-249",
+        "kind": "interaction-test",
+        "endpoint": "Event-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 CONTINUUM trial with baseline FFPE tumor mIHC (n = 249)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "contrast": "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT) versus chemoradiotherapy alone (CRT)",
+        "modifier": "Baseline intratumoral Ki67+ Treg/T frequency (low vs high, cutoff 0.0577)",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "interactionTerms": [
+            "treatment assignment by intratumoral Ki67+ Treg/T subgroup"
+          ]
+        },
+        "hypothesisTest": {
+          "pValue": 0.048,
+          "relation": "equal",
+          "test": "Cox proportional hazards interaction test",
+          "sidedness": "two-sided"
+        },
+        "nAnalysed": 249,
+        "followUp": {
+          "statistic": "median",
+          "value": 41.9,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Additional aPD1 significantly improved EFS in the Ki67+ Treg/T-low group (log-rank P = 0.011, HR = 0.22, 95% CI: 0.06–0.79), while EFS was almost the same in both treatment arms in the Ki67+ Treg/T-high group (log-rank P = 0.97, HR = 0.99, 95% CI: 0.48–2.02; interaction P = 0.048; Fig. 6c)."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up period was 41.9 months (interquartile range (IQR) 38.0–44.8). … and in all patients with available baseline primary tumor samples (total n = 249; aPD1-CRT, n = 128; CRT, n = 121)."
+        }
+      },
+      {
+        "id": "39438442-dipper-mihc-efs-low-ki67-treg",
+        "cohort": "p807-dipper-mihc-262",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from randomization to disease relapse (distant metastasis or locoregional recurrence) or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 DIPPER trial with pretreatment FFPE tumor mIHC and low intratumoral Ki67+ Treg/T frequency (below cutoff 0.0577)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Adjuvant anti-PD-1 (aPD1)",
+        "referenceGroup": "Observation",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "biomarkerRole": {
+          "supports": "predictive",
+          "describedAs": "predictive"
+        },
+        "estimate": 0.31,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.12,
+          "upper": 0.79
+        },
+        "hypothesisTest": {
+          "pValue": 0.009,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 39,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Using the same cut-off value we used in the CONTINUUM cohort (0.0577) to dichotomize patients into Ki67+ Treg/T-low or high groups, the survival analysis showed that adding anti-PD-1 significantly prolonged EFS in the Ki67+ Treg/T-low group (log-rank P = 0.009, HR = 0.31, 95% CI: 0.12–0.79), while not in the Ki67+ Treg/T-high group (log-rank P = 0.57, HR = 1.24, 95% CI: 0.59–2.61; interaction P = 0.020; Fig. 6d), further validating our findings in the CONTINUUM trial cohort."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up time was 39 months (IQR 33–50). … In the DIPPER trial validation cohort, all available pretreatment FFPE primary tumor samples (n = 262) underwent mIHC staining."
+        }
+      },
+      {
+        "id": "39438442-dipper-mihc-efs-high-ki67-treg",
+        "cohort": "p807-dipper-mihc-262",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from randomization to disease relapse (distant metastasis or locoregional recurrence) or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 DIPPER trial with pretreatment FFPE tumor mIHC and high intratumoral Ki67+ Treg/T frequency (at or above cutoff 0.0577)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Adjuvant anti-PD-1 (aPD1)",
+        "referenceGroup": "Observation",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "biomarkerRole": {
+          "supports": "predictive",
+          "describedAs": "predictive"
+        },
+        "estimate": 1.24,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.59,
+          "upper": 2.61
+        },
+        "hypothesisTest": {
+          "pValue": 0.57,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 39,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Using the same cut-off value we used in the CONTINUUM cohort (0.0577) to dichotomize patients into Ki67+ Treg/T-low or high groups, the survival analysis showed that adding anti-PD-1 significantly prolonged EFS in the Ki67+ Treg/T-low group (log-rank P = 0.009, HR = 0.31, 95% CI: 0.12–0.79), while not in the Ki67+ Treg/T-high group (log-rank P = 0.57, HR = 1.24, 95% CI: 0.59–2.61; interaction P = 0.020; Fig. 6d), further validating our findings in the CONTINUUM trial cohort."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up time was 39 months (IQR 33–50). … In the DIPPER trial validation cohort, all available pretreatment FFPE primary tumor samples (n = 262) underwent mIHC staining."
+        }
+      },
+      {
+        "id": "39438442-dipper-mihc-efs-interaction",
+        "cohort": "p807-dipper-mihc-262",
+        "kind": "interaction-test",
+        "endpoint": "Event-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 DIPPER trial with pretreatment FFPE tumor mIHC (n = 262)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "biomarker": "Baseline intratumoral Ki67+ Treg/T frequency by mIHC (cutoff 0.0577)",
+        "contrast": "Adjuvant anti-PD-1 (aPD1) versus observation",
+        "modifier": "Baseline intratumoral Ki67+ Treg/T frequency (low vs high, cutoff 0.0577)",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "interactionTerms": [
+            "treatment assignment by intratumoral Ki67+ Treg/T subgroup"
+          ]
+        },
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal",
+          "test": "Cox proportional hazards interaction test",
+          "sidedness": "two-sided"
+        },
+        "nAnalysed": 262,
+        "followUp": {
+          "statistic": "median",
+          "value": 39,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Intratumoral Ki67+ Treg cells are predictive of the efficacy of anti-PD-1 therapy",
+          "text": "Using the same cut-off value we used in the CONTINUUM cohort (0.0577) to dichotomize patients into Ki67+ Treg/T-low or high groups, the survival analysis showed that adding anti-PD-1 significantly prolonged EFS in the Ki67+ Treg/T-low group (log-rank P = 0.009, HR = 0.31, 95% CI: 0.12–0.79), while not in the Ki67+ Treg/T-high group (log-rank P = 0.57, HR = 1.24, 95% CI: 0.59–2.61; interaction P = 0.020; Fig. 6d), further validating our findings in the CONTINUUM trial cohort."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up time was 39 months (IQR 33–50). … In the DIPPER trial validation cohort, all available pretreatment FFPE primary tumor samples (n = 262) underwent mIHC staining."
+        }
+      },
+      {
+        "id": "39438442-continuum-pbmc-efs-low-ki67-treg",
+        "cohort": "p807-continuum-pbmc-120",
+        "kind": "comparison-test",
+        "endpoint": "Event-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 CONTINUUM trial with baseline PBMC flow cytometry and low peripheral Ki67+ Treg/T frequency",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline peripheral Ki67+ Treg/T frequency by flow cytometry",
+        "groups": [
+          "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT)",
+          "Chemoradiotherapy alone (CRT)"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.045,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 41.9,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Baseline peripheral Ki67+ Treg cells predict disease relapse and efficacy of anti-PD-1 therapy",
+          "text": "aPD1-CRT significantly prolonged EFS compared to CRT alone in patients with low Ki67+ Treg/T (P = 0.045), but the EFS benefit was not observed in those with high Ki67+ Treg/T (P = 0.487; Fig. 3g)."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up period was 41.9 months (interquartile range (IQR) 38.0–44.8). … Subsequently, the findings were validated in all remaining patients with available baseline PBMC samples (total n = 120; aPD1-CRT, n = 51; CRT, n = 69)"
+        }
+      },
+      {
+        "id": "39438442-continuum-pbmc-efs-high-ki67-treg",
+        "cohort": "p807-continuum-pbmc-120",
+        "kind": "comparison-test",
+        "endpoint": "Event-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with primary locoregionally advanced nasopharyngeal carcinoma in the phase 3 CONTINUUM trial with baseline PBMC flow cytometry and high peripheral Ki67+ Treg/T frequency",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline peripheral Ki67+ Treg/T frequency by flow cytometry",
+        "groups": [
+          "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT)",
+          "Chemoradiotherapy alone (CRT)"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.487,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 41.9,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11496634/",
+          "location": "Results › Baseline peripheral Ki67+ Treg cells predict disease relapse and efficacy of anti-PD-1 therapy",
+          "text": "aPD1-CRT significantly prolonged EFS compared to CRT alone in patients with low Ki67+ Treg/T (P = 0.045), but the EFS benefit was not observed in those with high Ki67+ Treg/T (P = 0.487; Fig. 3g)."
+        },
+        "context": {
+          "location": "Results › Study design and patient characteristics",
+          "text": "The primary endpoint was EFS, and the median follow-up period was 41.9 months (interquartile range (IQR) 38.0–44.8). … Subsequently, the findings were validated in all remaining patients with available baseline PBMC samples (total n = 120; aPD1-CRT, n = 51; CRT, n = 69)"
+        }
+      }
+    ],
+    "39446327": [
+      {
+        "id": "39446327-os-female-vs-male",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Female sex",
+        "referenceGroup": "Male sex",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 0.73,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.58,
+          "upper": 0.91
+        },
+        "hypothesisTest": {
+          "pValue": 0.006,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Patient-Specific Factors",
+          "text": "Women had improved OS (HR, 0.73 [95% CI, 0.58–0.91]; P = .006), while advanced age (≥70 years vs <70 years) was associated with worse OS (HR, 1.50 [95% CI, 1.14–1.98]; P = .004)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-age-70plus-vs-under70",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Age 70 years or older",
+        "referenceGroup": "Age younger than 70 years",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.14,
+          "upper": 1.98
+        },
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Patient-Specific Factors",
+          "text": "Women had improved OS (HR, 0.73 [95% CI, 0.58–0.91]; P = .006), while advanced age (≥70 years vs <70 years) was associated with worse OS (HR, 1.50 [95% CI, 1.14–1.98]; P = .004)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-bid-rt-under70-vs-70plus",
+        "cohort": "p807-calgb30610-bid-rt-subset",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 receiving twice-daily radiotherapy (unplanned subset analysis)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Age younger than 70 years receiving twice-daily RT",
+        "referenceGroup": "Age 70 years or older receiving twice-daily RT",
+        "adjustment": "unadjusted",
+        "estimate": 0.56,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.4,
+          "upper": 0.78
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Patient-Specific Factors",
+          "text": "Unplanned subset analysis demonstrated that patients younger than 70 years receiving twice-daily RT had significantly better OS (Figure 3) (HR, 0.56 [95% CI, 0.40–0.78]; P < .001) and PFS (HR, 0.61 [95% CI, 0.45–0.84]; P = .002) compared with older patients receiving twice-daily RT."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-bid-rt-under70-vs-70plus",
+        "cohort": "p807-calgb30610-bid-rt-subset",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 receiving twice-daily radiotherapy (unplanned subset analysis)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Age younger than 70 years receiving twice-daily RT",
+        "referenceGroup": "Age 70 years or older receiving twice-daily RT",
+        "adjustment": "unadjusted",
+        "estimate": 0.61,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.45,
+          "upper": 0.84
+        },
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Patient-Specific Factors",
+          "text": "Unplanned subset analysis demonstrated that patients younger than 70 years receiving twice-daily RT had significantly better OS (Figure 3) (HR, 0.56 [95% CI, 0.40–0.78]; P < .001) and PFS (HR, 0.61 [95% CI, 0.45–0.84]; P = .002) compared with older patients receiving twice-daily RT."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-qd-vs-bid-rt-age-70plus",
+        "cohort": "p807-calgb30610-age70plus-subset",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients aged 70 years or older with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 (unplanned subset analysis)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Once-daily radiotherapy (70 Gy)",
+        "referenceGroup": "Twice-daily radiotherapy (45 Gy)",
+        "adjustment": "unadjusted",
+        "estimate": 0.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.37,
+          "upper": 0.91
+        },
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Patient-Specific Factors",
+          "text": "Older patients receiving once-daily RT demonstrated improved PFS compared with older patients receiving twice-daily RT (HR, 0.58 [95% CI, 0.37–0.91]; P = .02)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-stage-iiia-vs-ii",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Stage IIIA disease (n = 307)",
+        "referenceGroup": "Stage II disease (n = 77)",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.65,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.17,
+          "upper": 2.31
+        },
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Compared with stage II disease (n = 77), OS was worse for the 307 patients with stage IIIA disease (HR, 1.65 [95% CI, 1.17–2.31]; P = .004) and the 141 with stage IIIB disease (HR, 1.94 [95% CI, 1.34–2.83]; P < .001)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-stage-iiib-vs-ii",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Stage IIIB disease (n = 141)",
+        "referenceGroup": "Stage II disease (n = 77)",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.94,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.34,
+          "upper": 2.83
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Compared with stage II disease (n = 77), OS was worse for the 307 patients with stage IIIA disease (HR, 1.65 [95% CI, 1.17–2.31]; P = .004) and the 141 with stage IIIB disease (HR, 1.94 [95% CI, 1.34–2.83]; P < .001)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-n2-vs-n1",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "N2 nodal disease",
+        "referenceGroup": "N1 nodal disease",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.64,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.19,
+          "upper": 2.26
+        },
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Compared with patients with N1 disease, OS was significantly poorer in patients with N2 (HR, 1.64 [95% CI, 1.19–2.26]; P = .002) and N3 (HR, 2.03 [95% CI, 1.40–2.93]; P < .001) disease."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-n3-vs-n1",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "N3 nodal disease",
+        "referenceGroup": "N1 nodal disease",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 2.03,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.4,
+          "upper": 2.93
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Compared with patients with N1 disease, OS was significantly poorer in patients with N2 (HR, 1.64 [95% CI, 1.19–2.26]; P = .002) and N3 (HR, 2.03 [95% CI, 1.40–2.93]; P < .001) disease."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-n2-vs-n1",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "N2 nodal disease",
+        "referenceGroup": "N1 nodal disease",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.36,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.02,
+          "upper": 1.81
+        },
+        "hypothesisTest": {
+          "pValue": 0.04,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Similarly, compared with N1 disease, PFS was reduced in patients with N2 (HR, 1.36 [95% CI, 1.02–1.81]; P = .04) and N3 (HR, 1.63 [95% CI, 1.17–2.26]; P = .004) disease."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-n3-vs-n1",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "N3 nodal disease",
+        "referenceGroup": "N1 nodal disease",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.63,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.17,
+          "upper": 2.26
+        },
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Disease-Related Factors",
+          "text": "Similarly, compared with N1 disease, PFS was reduced in patients with N2 (HR, 1.36 [95% CI, 1.02–1.81]; P = .04) and N3 (HR, 1.63 [95% CI, 1.17–2.26]; P = .004) disease."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-low-vs-high-volume",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Low-volume accrual center",
+        "referenceGroup": "High-volume accrual center",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.55,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 2.32
+        },
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Social Factors",
+          "text": "Treatment at a low-volume center was associated with worse OS (HR, 1.55 [95% CI, 1.03–2.32]; P = .03) and PFS (HR, 1.94 [95% CI, 1.33–2.82]; P < .001) compared with treatment at a high-volume center."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-low-vs-high-volume",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Low-volume accrual center",
+        "referenceGroup": "High-volume accrual center",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.94,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.33,
+          "upper": 2.82
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Social Factors",
+          "text": "Treatment at a low-volume center was associated with worse OS (HR, 1.55 [95% CI, 1.03–2.32]; P = .03) and PFS (HR, 1.94 [95% CI, 1.33–2.82]; P < .001) compared with treatment at a high-volume center."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-os-mid-vs-high-volume",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from randomization to death from any cause",
+        "endpointType": "clinical",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Middle-volume accrual center",
+        "referenceGroup": "High-volume accrual center",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.33,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.04,
+          "upper": 1.7
+        },
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Social Factors",
+          "text": "Similarly, treatment at a middle-volume center was associated with worse OS (HR, 1.33 [95% CI, 1.04–1.70]; P = .02) and PFS (1.44 [95% CI, 1.15–1.82]; P = .002) when compared with a high-volume center."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      },
+      {
+        "id": "39446327-pfs-mid-vs-high-volume",
+        "cohort": "p807-calgb30610-mva-507",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from randomization to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "randomization",
+        "population": "Patients with limited-stage small cell lung cancer in CALGB 30610-RTOG 0538 included in the secondary multivariable survival analysis (n = 507)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "post-hoc",
+        "analysisSet": "evaluable",
+        "group": "Middle-volume accrual center",
+        "referenceGroup": "High-volume accrual center",
+        "adjustment": "adjusted",
+        "nAnalysed": 507,
+        "estimate": 1.44,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.15,
+          "upper": 1.82
+        },
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal",
+          "test": "likelihood ratio test in multivariable Cox model",
+          "sidedness": "two-sided"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 4.7,
+          "unit": "years",
+          "method": "not-stated"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581554/",
+          "location": "Results › Social Factors",
+          "text": "Similarly, treatment at a middle-volume center was associated with worse OS (HR, 1.33 [95% CI, 1.04–1.70]; P = .02) and PFS (1.44 [95% CI, 1.15–1.82]; P = .002) when compared with a high-volume center."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT (257 twice-daily RT and 250 once-daily RT), had data available for tumor and nodal staging, and were included in this secondary multivariable analysis. Median follow-up was 4.7 (IQR, 3.7–7.1) years."
+        }
+      }
+    ],
+    "39663356": [
+      {
+        "id": "39663356-ctdna-positive-rate",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "reported-percentage",
+        "endpoint": "Patients classified as ctDNA-positive",
+        "endpointDefinition": "Proportion of baseline cfDNA samples classified as ctDNA-positive by ichorCNA aneuploidy-high (Group 1) or aneuploidy-low with somatic pathogenic mutation or AR/MYC/MYCN alteration (Group 2)",
+        "endpointType": "biomarker",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Baseline pre-treatment plasma AR-ctDETECT targeted cfDNA sequencing",
+        "biomarker": "AR-ctDETECT ctDNA status",
+        "groups": [
+          {
+            "group": "All evaluable Alliance A031201 cfDNA patients",
+            "percent": 59
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients",
+          "text": "Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups. The first group of 200 cfDNA samples were those originally classified by ichorCNA as ctDNA aneuploidy-high (Fig. 4a). The second group of 256 cfDNA samples were those classified by ichorCNA as ctDNA aneuploidy-low, but deemed to be ctDNA-positive on the basis of harboring one or more likely somatic pathogenic mutations in any targeted gene and/or detectable alterations in AR, MYC or MYCN (Fig. 4b, c, Supplementary Fig. 5). Overall, 59% of all cfDNA samples were ctDNA positive based on these classifications (Fig. 4c)."
+        }
+      },
+      {
+        "id": "39663356-rpfs-median-ctdna-pos-vs-neg",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "median-time-to-event",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "biomarker": "AR-ctDETECT ctDNA status (positive vs negative)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "unit": "months",
+        "nAnalysed": 776,
+        "groups": [
+          {
+            "group": "ctDNA-positive (Groups 1 and 2)",
+            "median": 17.8,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 16.6,
+              "upper": 19.6
+            }
+          },
+          {
+            "group": "ctDNA-negative (Group 3)",
+            "median": 33,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 27.6,
+              "upper": 38.1
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "Patients negative for ctDNA had median rPFS of 33.0 months (95% CI 27.6–38.1 months) and median OS of 47.4 months (95% CI 40.8–50.8 months). In contrast, ctDNA-positive patients had shorter median rPFS of 17.8 months (95% confidence interval 16.6–19.6 months, Fig. 6a) and shorter median OS of 27.3 months (95% confidence interval 25.4–29.6 months, Fig. 6b)."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients",
+          "text": "Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups."
+        }
+      },
+      {
+        "id": "39663356-os-median-ctdna-pos-vs-neg",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "biomarker": "AR-ctDETECT ctDNA status (positive vs negative)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "unit": "months",
+        "nAnalysed": 776,
+        "groups": [
+          {
+            "group": "ctDNA-positive (Groups 1 and 2)",
+            "median": 27.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 25.4,
+              "upper": 29.6
+            }
+          },
+          {
+            "group": "ctDNA-negative (Group 3)",
+            "median": 47.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 40.8,
+              "upper": 50.8
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "Patients negative for ctDNA had median rPFS of 33.0 months (95% CI 27.6–38.1 months) and median OS of 47.4 months (95% CI 40.8–50.8 months). In contrast, ctDNA-positive patients had shorter median rPFS of 17.8 months (95% confidence interval 16.6–19.6 months, Fig. 6a) and shorter median OS of 27.3 months (95% confidence interval 25.4–29.6 months, Fig. 6b)."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients",
+          "text": "Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "ctDNA-positive patients have significantly worse median overall survival than ctDNA-negative patients (29.0 months vs. 47.4 months, respectively).",
+          "note": "The abstract prints 29.0 months for ctDNA-positive overall survival, which matches ctDNA aneuploidy-low Group 2 in Results (29.0 months, 95% CI 26.7–33.5), whereas Results reports 27.3 months (95% CI 25.4–29.6) for all ctDNA-positive patients."
+        }
+      },
+      {
+        "id": "39663356-rpfs-hr-ctdna-pos-vs-neg",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA-positive (Groups 1 and 2)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT ctDNA status (positive vs negative)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 776,
+        "estimate": 1.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.5,
+          "upper": 2.1
+        },
+        "hypothesisTest": {
+          "pValue": 8.8e-12,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for rPFS was 1.8 (95% CI: 1.5–2.1, P = 8.8E–12) and the HR for OS was 2.0 (95% CI: 1.7-2.4, P = 3.2E–14) in ctDNA-positive vs. ctDNA-negative patients."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients",
+          "text": "Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups."
+        }
+      },
+      {
+        "id": "39663356-os-hr-ctdna-pos-vs-neg",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA-positive (Groups 1 and 2)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT ctDNA status (positive vs negative)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 776,
+        "estimate": 2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.7,
+          "upper": 2.4
+        },
+        "hypothesisTest": {
+          "pValue": 3.2e-14,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for rPFS was 1.8 (95% CI: 1.5–2.1, P = 8.8E–12) and the HR for OS was 2.0 (95% CI: 1.7-2.4, P = 3.2E–14) in ctDNA-positive vs. ctDNA-negative patients."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients",
+          "text": "Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups."
+        }
+      },
+      {
+        "id": "39663356-rpfs-median-by-ctdna-group",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "median-time-to-event",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 stratified into three AR-ctDETECT ctDNA groups (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification (Group 1, Group 2, Group 3)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "unit": "months",
+        "nAnalysed": 776,
+        "groups": [
+          {
+            "group": "ctDNA aneuploidy-high (Group 1)",
+            "n": 200,
+            "median": 16.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 13.8,
+              "upper": 19.3
+            }
+          },
+          {
+            "group": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+            "n": 256,
+            "median": 19.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 17,
+              "upper": 22.3
+            }
+          },
+          {
+            "group": "ctDNA-negative (Group 3)",
+            "n": 320,
+            "median": 33,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 27.6,
+              "upper": 38.1
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "When ctDNA-positive patients were stratified into ctDNA aneuploidy-high Group 1 and ctDNA-aneuploidy-low Group 2, patients in Group 1 had median rPFS of 16.7 months (95% CI 13.8–19.3 months, Fig. 6c). The HR for rPFS was 1.9 (95% CI: 1.6–2.4, P = 1.5E–10) in Group 1 compared with Group 3. Patients in Group 2 had a median rPFS of 19.3 months (95% confidence interval 17.0–22.3 months)."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients; Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "Across the 479 patients that were ctDNA aneuploidy-low and lacked a pathogenic mutation, OS and rPFS were longer in the 320 patients that lacked detectable alterations in AR, MYC or MYCN… Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups. The first group of 200 cfDNA samples were those originally classified by ichorCNA as ctDNA aneuploidy-high (Fig. 4a). The second group of 256 cfDNA samples were those classified by ichorCNA as ctDNA aneuploidy-low… Patients negative for ctDNA had median rPFS of 33.0 months (95% CI 27.6–38.1 months) and median OS of 47.4 months (95% CI 40.8–50.8 months)."
+        }
+      },
+      {
+        "id": "39663356-os-median-by-ctdna-group",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 stratified into three AR-ctDETECT ctDNA groups (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification (Group 1, Group 2, Group 3)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "unit": "months",
+        "nAnalysed": 776,
+        "groups": [
+          {
+            "group": "ctDNA aneuploidy-high (Group 1)",
+            "n": 200,
+            "median": 22.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 19.6,
+              "upper": 28.8
+            }
+          },
+          {
+            "group": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+            "n": 256,
+            "median": 29,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 26.7,
+              "upper": 33.5
+            }
+          },
+          {
+            "group": "ctDNA-negative (Group 3)",
+            "n": 320,
+            "median": 47.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 40.8,
+              "upper": 50.8
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "Patients in ctDNA aneuploidy-high Group 1 had the shortest OS duration with a median of 22.7 months (95% CI 19.6–28.8 months, Fig. 6d). The HR for OS was 2.3 (95% CI: 1.8–2.8, P = 2.7E–14) in Group 1 compared with ctDNA-negative Group 3. In contrast, patients in ctDNA aneuploidy-low Group 2 had a median OS of 29.0 months (95% CI 26.7–33.5 months, Fig. 6d)."
+        },
+        "context": {
+          "location": "Results › AR alterations and MYC/MYCN gains identify ctDNA-positive patients; Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "Across the 479 patients that were ctDNA aneuploidy-low and lacked a pathogenic mutation, OS and rPFS were longer in the 320 patients that lacked detectable alterations in AR, MYC or MYCN… Based on these supporting results, we stratified the 776 cfDNA samples into 3 groups. The first group of 200 cfDNA samples were those originally classified by ichorCNA as ctDNA aneuploidy-high (Fig. 4a). The second group of 256 cfDNA samples were those classified by ichorCNA as ctDNA aneuploidy-low… Patients negative for ctDNA had median rPFS of 33.0 months (95% CI 27.6–38.1 months) and median OS of 47.4 months (95% CI 40.8–50.8 months)."
+        }
+      },
+      {
+        "id": "39663356-rpfs-hr-group1-vs-group3",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 1 (n = 200) vs Group 3 (n = 320)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-high (Group 1)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 1.9,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.6,
+          "upper": 2.4
+        },
+        "hypothesisTest": {
+          "pValue": 1.5e-10,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for rPFS was 1.9 (95% CI: 1.6–2.4, P = 1.5E–10) in Group 1 compared with Group 3."
+        }
+      },
+      {
+        "id": "39663356-rpfs-hr-group2-vs-group3",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 2 (n = 256) vs Group 3 (n = 320)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 1.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.4,
+          "upper": 2.1
+        },
+        "hypothesisTest": {
+          "pValue": 5e-08,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for rPFS was 1.7 (95% CI: 1.4–2.1, P = 5E–8) for Group 2 compared with Group 3."
+        }
+      },
+      {
+        "id": "39663356-rpfs-hr-group1-vs-group2",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 1 (n = 200) vs Group 2 (n = 256)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-high (Group 1)",
+        "referenceGroup": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 1.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.9,
+          "upper": 1.4
+        },
+        "hypothesisTest": {
+          "pValue": 0.21,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "There was no statistical difference in rPFS between Groups 1 and 2 (HR = 1.1, 95% CI: 0.9–1.4, P = 0.21)."
+        }
+      },
+      {
+        "id": "39663356-os-hr-group1-vs-group3",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 1 (n = 200) vs Group 3 (n = 320)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-high (Group 1)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 2.3,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.8,
+          "upper": 2.8
+        },
+        "hypothesisTest": {
+          "pValue": 2.7e-14,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for OS was 2.3 (95% CI: 1.8–2.8, P = 2.7E–14) in Group 1 compared with ctDNA-negative Group 3."
+        }
+      },
+      {
+        "id": "39663356-os-hr-group2-vs-group3",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 2 (n = 256) vs Group 3 (n = 320)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+        "referenceGroup": "ctDNA-negative (Group 3)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 1.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.5,
+          "upper": 2.2
+        },
+        "hypothesisTest": {
+          "pValue": 7.5e-09,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for OS was 1.8 (95% CI: 1.5–2.2, P = 7.5E–9) in Group 2 compared with ctDNA-negative Group 3."
+        }
+      },
+      {
+        "id": "39663356-os-hr-group1-vs-group2",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 comparing Group 1 (n = 200) vs Group 2 (n = 256)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "group": "ctDNA aneuploidy-high (Group 1)",
+        "referenceGroup": "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)",
+        "adjustment": "unadjusted",
+        "biomarker": "AR-ctDETECT 3-tier ctDNA classification",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "estimate": 1.3,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1,
+          "upper": 1.6
+        },
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › ctDNA-positive patients have poor clinical outcomes",
+          "text": "The HR for OS was higher in Group 1 compared with Group 2 (HR = 1.3, 95% CI: 1.0–1.6, P = 0.03)."
+        }
+      },
+      {
+        "id": "39663356-rpfs-hr-per-10pct-aneuploidy",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Radiographic progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Per 0.1 unit (10%) increase in ctDNA aneuploidy fraction",
+        "referenceGroup": "Lower ctDNA aneuploidy fraction (continuous per 10% unit)",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline plasma ctDNA aneuploidy fraction (ichorCNA)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 776,
+        "estimate": 1.3,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.2,
+          "upper": 1.4
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › Baseline cfDNA correlates with ctDNA aneuploidy fraction",
+          "text": "A test of the association of ctDNA aneuploidy fraction with clinical outcomes revealed that the hazard ratio (HR) for rPFS was 1.3 (95% CI: 1.2–1.4, P < 0.0001) and the HR for OS was 1.5 (95% CI: 1.4–1.6, P < 0.0001) for each 0.1 unit (10%) increase in ctDNA aneuploidy fraction."
+        },
+        "context": {
+          "location": "Results › Baseline cfDNA correlates with ctDNA aneuploidy fraction",
+          "text": "We performed targeted DNA-seq on 789 cfDNA samples, of which 776 passed quality control checks during library preparation and DNA-seq (Fig. 1a)."
+        }
+      },
+      {
+        "id": "39663356-os-hr-per-10pct-aneuploidy",
+        "cohort": "p807-alliance-a031201-cfdna-776",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "timeOrigin": "not-stated",
+        "population": "Men with first-line metastatic castration-resistant prostate cancer in Alliance A031201 with baseline plasma cfDNA passing AR-ctDETECT quality control (n = 776)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "group": "Per 0.1 unit (10%) increase in ctDNA aneuploidy fraction",
+        "referenceGroup": "Lower ctDNA aneuploidy fraction (continuous per 10% unit)",
+        "adjustment": "unadjusted",
+        "biomarker": "Baseline plasma ctDNA aneuploidy fraction (ichorCNA)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 776,
+        "estimate": 1.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.4,
+          "upper": 1.6
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11634963/",
+          "location": "Results › Baseline cfDNA correlates with ctDNA aneuploidy fraction",
+          "text": "A test of the association of ctDNA aneuploidy fraction with clinical outcomes revealed that the hazard ratio (HR) for rPFS was 1.3 (95% CI: 1.2–1.4, P < 0.0001) and the HR for OS was 1.5 (95% CI: 1.4–1.6, P < 0.0001) for each 0.1 unit (10%) increase in ctDNA aneuploidy fraction."
+        },
+        "context": {
+          "location": "Results › Baseline cfDNA correlates with ctDNA aneuploidy fraction",
+          "text": "We performed targeted DNA-seq on 789 cfDNA samples, of which 776 passed quality control checks during library preparation and DNA-seq (Fig. 1a)."
+        }
+      }
+    ],
+    "39676137": [
+      {
+        "id": "39676137-orr",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Objective response rate",
+        "endpointDefinition": "Proportion of patients with confirmed complete or partial response per investigator assessment (RECIST v1.1)",
+        "endpointType": "surrogate",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Investigator-assessed confirmed best overall response per RECIST v1.1",
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 37,
+            "denominator": 62,
+            "percent": 59.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 47.3,
+              "upper": 71
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "The ORR for SHR-1701 in combination with bevacizumab and XELOX was 59.7% (37/62; 95% CI, 47.3–71.0) (Table 2)."
+        }
+      },
+      {
+        "id": "39676137-dcr",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Disease control rate",
+        "endpointDefinition": "Proportion of patients achieving complete response, partial response, or stable disease as best overall response per RECIST v1.1",
+        "endpointType": "surrogate",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "assessment": "Investigator-assessed best overall response per RECIST v1.1",
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 52,
+            "denominator": 62,
+            "percent": 83.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 72.8,
+              "upper": 91
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "The DCR was 83.9% (52/62; 95% CI, 72.8–91.0)."
+        }
+      },
+      {
+        "id": "39676137-dor-median",
+        "cohort": "p807-nct04856787-phase2-responders-37",
+        "kind": "median-time-to-event",
+        "endpoint": "Duration of response",
+        "endpointDefinition": "Time from first recorded objective response to disease progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "first-response",
+        "population": "Confirmed responders among patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in NCT04856787 phase 2 (n = 37)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "unit": "months",
+        "nAnalysed": 37,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX responders",
+            "n": 37,
+            "median": 10.7
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "Tumor burden reductions were maintained across multiple time points, and responses were ongoing in 16 of the 37 responders (43.2%) at the time of analysis. The median DoR was 10.7 months (Fig. 2b, c)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-pfs-median",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "median-time-to-event",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from initiation of study treatment to first documented progression or death from any cause",
+        "endpointType": "surrogate",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "unit": "months",
+        "nAnalysed": 62,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "n": 62,
+            "median": 10.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 8.3,
+              "upper": 13.7
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "At the data cutoff, 38 patients (61.3%) had experienced disease progression or died. The median PFS was 10.3 months (95% CI, 8.3–13.7), with PFS rates of 77.2% (95% CI, 64.0–86.1) at 6 months and 41.3% (95% CI, 27.8–54.3) at 12 months (Fig. 2e)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1). As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-pfs-6m",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 6,
+          "unit": "months"
+        },
+        "endpoint": "Progression-free survival at 6 months",
+        "endpointDefinition": "Kaplan-Meier progression-free survival rate at 6 months from treatment initiation",
+        "endpointType": "surrogate",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "nAnalysed": 62,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "n": 62,
+            "percent": 77.2,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 64,
+              "upper": 86.1
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "The median PFS was 10.3 months (95% CI, 8.3–13.7), with PFS rates of 77.2% (95% CI, 64.0–86.1) at 6 months and 41.3% (95% CI, 27.8–54.3) at 12 months (Fig. 2e)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1). As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-pfs-12m",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 12,
+          "unit": "months"
+        },
+        "endpoint": "Progression-free survival at 12 months",
+        "endpointDefinition": "Kaplan-Meier progression-free survival rate at 12 months from treatment initiation",
+        "endpointType": "surrogate",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "nAnalysed": 62,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "n": 62,
+            "percent": 41.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 27.8,
+              "upper": 54.3
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "The median PFS was 10.3 months (95% CI, 8.3–13.7), with PFS rates of 77.2% (95% CI, 64.0–86.1) at 6 months and 41.3% (95% CI, 27.8–54.3) at 12 months (Fig. 2e)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1). As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-os-12m",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "landmark-rate",
+        "estimand": "event-free",
+        "landmark": {
+          "value": 12,
+          "unit": "months"
+        },
+        "endpoint": "Overall survival at 12 months",
+        "endpointDefinition": "Kaplan-Meier overall survival rate at 12 months from start of study treatment",
+        "endpointType": "clinical",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "secondary",
+        "nAnalysed": 62,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "n": 62,
+            "percent": 67.7,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 54.6,
+              "upper": 77.8
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Efficacy",
+          "text": "A total of 25 patients (40.3%) had died. The OS data were still immature, with an estimated 12-month OS rate of 67.7% (95% CI, 54.6–77.8)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1). As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-trae-any",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Treatment-related adverse events (any grade)",
+        "endpointType": "safety",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Safety population receiving at least one dose of study treatment (data cutoff June 21, 2023)",
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 61,
+            "denominator": 62,
+            "percent": 98.4
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Safety",
+          "text": "Nearly all patients (61/62, 98.4%) experienced at least one TRAE (Table 3)."
+        }
+      },
+      {
+        "id": "39676137-trae-grade3plus",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Grade 3 or higher treatment-related adverse events",
+        "endpointType": "safety",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Safety population receiving at least one dose of study treatment (data cutoff June 21, 2023)",
+        "adverseEventGrade": {
+          "minimum": 3
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 37,
+            "denominator": 62,
+            "percent": 59.7
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Safety",
+          "text": "Grade 3 or higher TRAEs occurred in 37 patients (59.7%)."
+        },
+        "context": {
+          "location": "Results › Safety",
+          "text": "Nearly all patients (61/62, 98.4%) experienced at least one TRAE (Table 3)."
+        }
+      },
+      {
+        "id": "39676137-trae-discontinuation",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+        "endpointType": "safety",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Safety population receiving at least one dose of study treatment (data cutoff June 21, 2023)",
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 13,
+            "denominator": 62,
+            "percent": 21
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Safety",
+          "text": "Study treatment was discontinued due to TRAEs in 13 (21.0%) patients, with each AE occurring in a single patient (Supplementary Table 4)."
+        },
+        "context": {
+          "location": "Results › Safety",
+          "text": "Nearly all patients (61/62, 98.4%) experienced at least one TRAE (Table 3)."
+        }
+      },
+      {
+        "id": "39676137-irae-grade3plus",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Grade 3 or higher immune-related adverse events",
+        "endpointType": "safety",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Investigator-assessed immune-related adverse events in safety population (data cutoff June 21, 2023)",
+        "adverseEventGrade": {
+          "minimum": 3
+        },
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 9,
+            "denominator": 62,
+            "percent": 14.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Safety",
+          "text": "Nine patients (14.5%) experienced grade 3 or higher irAEs, including 2 cases of elevated gamma-glutamyltransferase; all other such irAEs occurred in only one patient each."
+        },
+        "context": {
+          "location": "Results › Safety",
+          "text": "Nearly all patients (61/62, 98.4%) experienced at least one TRAE (Table 3)."
+        }
+      },
+      {
+        "id": "39676137-trae-deaths",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "observed-proportion",
+        "endpoint": "Treatment-related deaths",
+        "endpointType": "safety",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in the single-arm phase 2 portion of NCT04856787 (n = 62)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Grade 5 treatment-related adverse events in safety population (data cutoff June 21, 2023)",
+        "groups": [
+          {
+            "group": "SHR-1701 plus bevacizumab and XELOX",
+            "numerator": 5,
+            "denominator": 62
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Safety",
+          "text": "Among the five treatment-related deaths (pneumonia, n = 2; multiple organ dysfunction syndrome, n = 1; small intestinal obstruction, n = 1; unknown cause, n = 1), the pneumonia and unknown cause deaths may be potentially associated with SHR-1701 exposure."
+        },
+        "context": {
+          "location": "Results › Safety",
+          "text": "Nearly all patients (61/62, 98.4%) experienced at least one TRAE (Table 3)."
+        }
+      },
+      {
+        "id": "39676137-orr-ras-subgroups",
+        "cohort": "p807-nct04856787-phase2-ras-60",
+        "kind": "reported-percentage",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in NCT04856787 phase 2 with known RAS status (n = 60)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "assessment": "Investigator-assessed confirmed objective response per RECIST v1.1",
+        "biomarker": "RAS mutation status",
+        "groups": [
+          {
+            "group": "RAS-mutated tumors",
+            "percent": 58.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 42.2,
+              "upper": 72.9
+            }
+          },
+          {
+            "group": "RAS wild-type tumors",
+            "percent": 62.5,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 42.7,
+              "upper": 78.8
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Subgroup and blood biomarker analysis",
+          "text": "For RAS-mutated tumors (n = 36), the ORR was 58.3% (95% CI: 42.2–72.9) and the median PFS was 9.9 months (95% CI: 6.7–13.7). In comparison, RAS wild-type tumors (n = 24) showed an ORR of 62.5% (95% CI: 42.7–78.8) and a median PFS of 14.0 months (95% CI: 8.4–NR)."
+        }
+      },
+      {
+        "id": "39676137-pfs-median-ras-subgroups",
+        "cohort": "p807-nct04856787-phase2-ras-60",
+        "kind": "median-time-to-event",
+        "endpoint": "Progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in NCT04856787 phase 2 with known RAS status (n = 60)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "biomarker": "RAS mutation status",
+        "unit": "months",
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "RAS-mutated tumors",
+            "n": 36,
+            "median": 9.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 6.7,
+              "upper": 13.7
+            }
+          },
+          {
+            "group": "RAS wild-type tumors",
+            "n": 24,
+            "median": 14,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 8.4,
+              "upper": "not-reached"
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Subgroup and blood biomarker analysis",
+          "text": "For RAS-mutated tumors (n = 36), the ORR was 58.3% (95% CI: 42.2–72.9) and the median PFS was 9.9 months (95% CI: 6.7–13.7). In comparison, RAS wild-type tumors (n = 24) showed an ORR of 62.5% (95% CI: 42.7–78.8) and a median PFS of 14.0 months (95% CI: 8.4–NR)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      },
+      {
+        "id": "39676137-orr-ldh-subgroups",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "reported-percentage",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in NCT04856787 phase 2 stratified by baseline LDH (n = 62)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "assessment": "Investigator-assessed confirmed objective response per RECIST v1.1",
+        "biomarker": "Baseline serum lactate dehydrogenase (LDH > ULN vs ≤ ULN)",
+        "groups": [
+          {
+            "group": "Baseline LDH > ULN",
+            "percent": 38.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 20.3,
+              "upper": 61.4
+            }
+          },
+          {
+            "group": "Baseline LDH ≤ ULN",
+            "percent": 68.2,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 53.4,
+              "upper": 80
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Subgroup and blood biomarker analysis",
+          "text": "Patients with LDH > ULN (n = 18) achieved an ORR of 38.9% (95% CI: 20.3–61.4) and a median PFS of 7.1 months (95% CI: 3.2–11.5). In contrast, those with LDH ≤ ULN (n = 44) had an ORR of 68.2% (95% CI: 53.4–80.0) and a median PFS of 11.9 months (95% CI: 8.5–14.1)."
+        }
+      },
+      {
+        "id": "39676137-pfs-median-ldh-subgroups",
+        "cohort": "p807-nct04856787-phase2-62",
+        "kind": "median-time-to-event",
+        "endpoint": "Progression-free survival",
+        "endpointType": "surrogate",
+        "timeOrigin": "start-of-treatment",
+        "population": "Patients with untreated unresectable MSS/pMMR metastatic colorectal cancer in NCT04856787 phase 2 stratified by baseline LDH (n = 62)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "biomarker": "Baseline serum lactate dehydrogenase (LDH > ULN vs ≤ ULN)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "unit": "months",
+        "nAnalysed": 62,
+        "followUp": {
+          "statistic": "median",
+          "value": 16,
+          "unit": "months",
+          "method": "not-stated"
+        },
+        "groups": [
+          {
+            "group": "Baseline LDH > ULN",
+            "n": 18,
+            "median": 7.1,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 3.2,
+              "upper": 11.5
+            }
+          },
+          {
+            "group": "Baseline LDH ≤ ULN",
+            "n": 44,
+            "median": 11.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 8.5,
+              "upper": 14.1
+            }
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647033/",
+          "location": "Results › Subgroup and blood biomarker analysis",
+          "text": "In the biomarker analysis, elevated LDH levels above the upper limit of normal (ULN) were associated with significantly shorter PFS (P < 0.05, log-rank test). Patients with LDH > ULN (n = 18) achieved an ORR of 38.9% (95% CI: 20.3–61.4) and a median PFS of 7.1 months (95% CI: 3.2–11.5). In contrast, those with LDH ≤ ULN (n = 44) had an ORR of 68.2% (95% CI: 53.4–80.0) and a median PFS of 11.9 months (95% CI: 8.5–14.1)."
+        },
+        "context": {
+          "location": "Results › Patients",
+          "text": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1). As of June 21, 2023, the median follow-up period was 16.0 months."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "39438442": {
+      "pmid": "39438442",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Anti-PD-1 plus chemoradiotherapy (aPD1-CRT)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "CONTINUUM aPD1-CRT arm (anti-PD-1 plus chemoradiation)",
+          "evidence": "In the phase 3 CONTINUUM trial10 (Fig. 1a), a total of 425 patients were randomized to receive either anti-PD-1 plus chemoradiation (aPD1-CRT arm, n = 210) or chemoradiation alone (CRT arm, n = 215)."
+        },
+        "Chemoradiotherapy alone (CRT)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "CONTINUUM CRT arm (chemoradiation alone)",
+          "evidence": "In the phase 3 CONTINUUM trial10 (Fig. 1a), a total of 425 patients were randomized to receive either anti-PD-1 plus chemoradiation (aPD1-CRT arm, n = 210) or chemoradiation alone (CRT arm, n = 215)."
+        },
+        "Adjuvant anti-PD-1 (aPD1)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "DIPPER aPD1 arm (adjuvant anti-PD-1)",
+          "evidence": "In the phase 3 DIPPER trial11 (Fig. 1b), a total of 450 patients who completed curative chemoradiation were randomized to receive either anti-PD-1 (aPD1 arm, n = 226) or observation (Observation arm, n = 224)."
+        },
+        "Observation": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "DIPPER Observation arm",
+          "evidence": "In the phase 3 DIPPER trial11 (Fig. 1b), a total of 450 patients who completed curative chemoradiation were randomized to receive either anti-PD-1 (aPD1 arm, n = 226) or observation (Observation arm, n = 224)."
+        }
+      },
+      "endpoints": {}
+    },
+    "39446327": {
+      "pmid": "39446327",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "Female sex": {
+          "decision": "not-an-arm",
+          "note": "Patient demographic subgroup defined by sex, not a randomized treatment arm.",
+          "evidence": "Women had improved OS (HR, 0.73 [95% CI, 0.58–0.91]; P = .006), while advanced age (≥70 years vs <70 years) was associated with worse OS (HR, 1.50 [95% CI, 1.14–1.98]; P = .004)."
+        },
+        "Male sex": {
+          "decision": "not-an-arm",
+          "note": "Patient demographic subgroup defined by sex, not a randomized treatment arm.",
+          "evidence": "Between March 15, 2008, and December 1, 2019, 507 patients with LS-SCLC (260 [51.3%] female and 247 [48.7%] male; mean [SD] age, 62.6 [7.9] years) received RT"
+        },
+        "Age 70 years or older": {
+          "decision": "not-an-arm",
+          "note": "Patient demographic subgroup defined by age, not a randomized treatment arm.",
+          "evidence": "while advanced age (≥70 years vs <70 years) was associated with worse OS (HR, 1.50 [95% CI, 1.14–1.98]; P = .004)."
+        },
+        "Age younger than 70 years": {
+          "decision": "not-an-arm",
+          "note": "Patient demographic subgroup defined by age, not a randomized treatment arm.",
+          "evidence": "while advanced age (≥70 years vs <70 years) was associated with worse OS (HR, 1.50 [95% CI, 1.14–1.98]; P = .004)."
+        },
+        "Age younger than 70 years receiving twice-daily RT": {
+          "decision": "not-an-arm",
+          "note": "Age-defined subset within the twice-daily radiotherapy arm.",
+          "evidence": "Unplanned subset analysis demonstrated that patients younger than 70 years receiving twice-daily RT had significantly better OS (Figure 3) (HR, 0.56 [95% CI, 0.40–0.78]; P < .001)"
+        },
+        "Age 70 years or older receiving twice-daily RT": {
+          "decision": "not-an-arm",
+          "note": "Age-defined subset within the twice-daily radiotherapy arm.",
+          "evidence": "Unplanned subset analysis demonstrated that patients younger than 70 years receiving twice-daily RT had significantly better OS (Figure 3) (HR, 0.56 [95% CI, 0.40–0.78]; P < .001) and PFS (HR, 0.61 [95% CI, 0.45–0.84]; P = .002) compared with older patients receiving twice-daily RT."
+        },
+        "Once-daily radiotherapy (70 Gy)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Once-daily RT (70 Gy over 7 weeks)",
+          "evidence": "313 patients were randomized to receive RT twice daily to a dosage of 45 Gy for 3 weeks and 325 to receive RT once daily to a dosage of 70 Gy for 7 weeks."
+        },
+        "Twice-daily radiotherapy (45 Gy)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Twice-daily RT (45 Gy over 3 weeks)",
+          "evidence": "313 patients were randomized to receive RT twice daily to a dosage of 45 Gy for 3 weeks and 325 to receive RT once daily to a dosage of 70 Gy for 7 weeks."
+        },
+        "Stage IIIA disease (n = 307)": {
+          "decision": "not-an-arm",
+          "note": "Disease stage category, not a treatment arm.",
+          "evidence": "Compared with stage II disease (n = 77), OS was worse for the 307 patients with stage IIIA disease (HR, 1.65 [95% CI, 1.17–2.31]; P = .004)"
+        },
+        "Stage IIIB disease (n = 141)": {
+          "decision": "not-an-arm",
+          "note": "Disease stage category, not a treatment arm.",
+          "evidence": "and the 141 with stage IIIB disease (HR, 1.94 [95% CI, 1.34–2.83]; P < .001)."
+        },
+        "Stage II disease (n = 77)": {
+          "decision": "not-an-arm",
+          "note": "Disease stage category, not a treatment arm.",
+          "evidence": "Compared with stage II disease (n = 77), OS was worse for the 307 patients with stage IIIA disease"
+        },
+        "N2 nodal disease": {
+          "decision": "not-an-arm",
+          "note": "Nodal stage category, not a treatment arm.",
+          "evidence": "Compared with patients with N1 disease, OS was significantly poorer in patients with N2 (HR, 1.64 [95% CI, 1.19–2.26]; P = .002) and N3 (HR, 2.03 [95% CI, 1.40–2.93]; P < .001) disease."
+        },
+        "N3 nodal disease": {
+          "decision": "not-an-arm",
+          "note": "Nodal stage category, not a treatment arm.",
+          "evidence": "Compared with patients with N1 disease, OS was significantly poorer in patients with N2 (HR, 1.64 [95% CI, 1.19–2.26]; P = .002) and N3 (HR, 2.03 [95% CI, 1.40–2.93]; P < .001) disease."
+        },
+        "N1 nodal disease": {
+          "decision": "not-an-arm",
+          "note": "Nodal stage category, not a treatment arm.",
+          "evidence": "Compared with patients with N1 disease, OS was significantly poorer in patients with N2"
+        },
+        "Low-volume accrual center": {
+          "decision": "not-an-arm",
+          "note": "Treatment center accrual volume category, not a treatment arm.",
+          "evidence": "Treatment at a low-volume center was associated with worse OS (HR, 1.55 [95% CI, 1.03–2.32]; P = .03) and PFS (HR, 1.94 [95% CI, 1.33–2.82]; P < .001) compared with treatment at a high-volume center."
+        },
+        "Middle-volume accrual center": {
+          "decision": "not-an-arm",
+          "note": "Treatment center accrual volume category, not a treatment arm.",
+          "evidence": "Similarly, treatment at a middle-volume center was associated with worse OS (HR, 1.33 [95% CI, 1.04–1.70]; P = .02) and PFS (1.44 [95% CI, 1.15–1.82]; P = .002) when compared with a high-volume center."
+        },
+        "High-volume accrual center": {
+          "decision": "not-an-arm",
+          "note": "Treatment center accrual volume category, not a treatment arm.",
+          "evidence": "Treatment at a low-volume center was associated with worse OS (HR, 1.55 [95% CI, 1.03–2.32]; P = .03) and PFS (HR, 1.94 [95% CI, 1.33–2.82]; P < .001) compared with treatment at a high-volume center."
+        }
+      },
+      "endpoints": {}
+    },
+    "39663356": {
+      "pmid": "39663356",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "All evaluable Alliance A031201 cfDNA patients": {
+          "decision": "not-an-arm",
+          "note": "Pooled biomarker-evaluable cohort across both randomized arms of Alliance A031201.",
+          "evidence": "We performed targeted DNA-seq on 789 cfDNA samples, of which 776 passed quality control checks during library preparation and DNA-seq (Fig. 1a)."
+        },
+        "ctDNA-positive (Groups 1 and 2)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined ctDNA-positive subgroup across pooled trial arms, not a treatment arm.",
+          "evidence": "In contrast, ctDNA-positive patients had shorter median rPFS of 17.8 months (95% confidence interval 16.6–19.6 months, Fig. 6a) and shorter median OS of 27.3 months (95% confidence interval 25.4–29.6 months, Fig. 6b)."
+        },
+        "ctDNA-negative (Group 3)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined ctDNA-negative subgroup across pooled trial arms, not a treatment arm.",
+          "evidence": "Patients negative for ctDNA had median rPFS of 33.0 months (95% CI 27.6–38.1 months) and median OS of 47.4 months (95% CI 40.8–50.8 months)."
+        },
+        "ctDNA aneuploidy-high (Group 1)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined ctDNA aneuploidy-high subgroup across pooled trial arms, not a treatment arm.",
+          "evidence": "The first group of 200 cfDNA samples were those originally classified by ichorCNA as ctDNA aneuploidy-high (Fig. 4a)."
+        },
+        "ctDNA aneuploidy-low, mutation/alteration-positive (Group 2)": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined ctDNA aneuploidy-low positive subgroup across pooled trial arms, not a treatment arm.",
+          "evidence": "The second group of 256 cfDNA samples were those classified by ichorCNA as ctDNA aneuploidy-low, but deemed to be ctDNA-positive on the basis of harboring one or more likely somatic pathogenic mutations in any targeted gene and/or detectable alterations in AR, MYC or MYCN"
+        },
+        "Per 0.1 unit (10%) increase in ctDNA aneuploidy fraction": {
+          "decision": "not-an-arm",
+          "note": "Continuous biomarker exposure increment, not a treatment arm.",
+          "evidence": "the hazard ratio (HR) for rPFS was 1.3 (95% CI: 1.2–1.4, P < 0.0001) and the HR for OS was 1.5 (95% CI: 1.4–1.6, P < 0.0001) for each 0.1 unit (10%) increase in ctDNA aneuploidy fraction."
+        },
+        "Lower ctDNA aneuploidy fraction (continuous per 10% unit)": {
+          "decision": "not-an-arm",
+          "note": "Reference unit for continuous biomarker exposure, not a treatment arm.",
+          "evidence": "for each 0.1 unit (10%) increase in ctDNA aneuploidy fraction."
+        }
+      },
+      "endpoints": {
+        "Patients classified as ctDNA-positive": {
+          "decision": "none",
+          "note": "Assay detection rate of baseline plasma ctDNA, not a clinical outcome endpoint."
+        }
+      }
+    },
+    "39676137": {
+      "pmid": "39676137",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "SHR-1701 plus bevacizumab and XELOX": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "SHR-1701 plus bevacizumab (BP102) and XELOX",
+          "drugIds": [
+            "bevacizumab"
+          ],
+          "evidence": "Between June 22, 2021, and April 12, 2022, 62 patients were enrolled in the study and initiated treatment with SHR-1701, bevacizumab, and XELOX (Fig. 1)."
+        },
+        "SHR-1701 plus bevacizumab and XELOX responders": {
+          "decision": "not-an-arm",
+          "note": "Post-baseline responder subset within the single-arm phase 2 cohort.",
+          "evidence": "responses were ongoing in 16 of the 37 responders (43.2%) at the time of analysis. The median DoR was 10.7 months (Fig. 2b, c)."
+        },
+        "RAS-mutated tumors": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined subgroup within the single-arm phase 2 cohort.",
+          "evidence": "For RAS-mutated tumors (n = 36), the ORR was 58.3% (95% CI: 42.2–72.9) and the median PFS was 9.9 months (95% CI: 6.7–13.7)."
+        },
+        "RAS wild-type tumors": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined subgroup within the single-arm phase 2 cohort.",
+          "evidence": "In comparison, RAS wild-type tumors (n = 24) showed an ORR of 62.5% (95% CI: 42.7–78.8) and a median PFS of 14.0 months (95% CI: 8.4–NR)."
+        },
+        "Baseline LDH > ULN": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined subgroup within the single-arm phase 2 cohort.",
+          "evidence": "Patients with LDH > ULN (n = 18) achieved an ORR of 38.9% (95% CI: 20.3–61.4) and a median PFS of 7.1 months (95% CI: 3.2–11.5)."
+        },
+        "Baseline LDH ≤ ULN": {
+          "decision": "not-an-arm",
+          "note": "Biomarker-defined subgroup within the single-arm phase 2 cohort.",
+          "evidence": "In contrast, those with LDH ≤ ULN (n = 44) had an ORR of 68.2% (95% CI: 53.4–80.0) and a median PFS of 11.9 months (95% CI: 8.5–14.1)."
+        }
+      },
+      "endpoints": {
+        "Treatment-related deaths": {
+          "decision": "none",
+          "note": "Fatal treatment-related adverse event count (grade 5 TRAEs), not a canonical efficacy or general adverse-event endpoint label."
+        }
+      }
+    }
+  }
+}

@@ -2296,3 +2296,44 @@ tokens/week, 48.3% share); stopping failed jobs ($23.24/week upper bound, 21.6% 
 `aiSearch:parseClaimQuery` questions returned **0/5 fallbacks** (all `google/gemini-2.5-flash`, 1.71–5.11 s; HPV no
 wrong endpoint, ctDNA `colorectal`/`prognosis`/`resected` ok). Local `main`, `fork/main`, and PR 571 are all equal at
 `57569bebc` (0/0). Coordinator asked to land this review delta. Next 2-hour live probe is due at 10:00 AM PT.
+
+## Delta, 21 December 11:00 AM PT
+
+**5 of 9** curves **regressed** in the 10:00 AM to 11:00 AM PT hour (**1.16** estimated Modal $ against a 0.92 median;
+failed jobs $ **1.083** against 0.122; failed share **93.2%** against 13.9%; mean job wall **314.8 s** against 90.9 s;
+CPU used **42.7%** against 76.8%; jobs over memory request **11.8%** against 8.8%), with `Full-suite runs` at **0**
+and `Tokens per verified result` not measurable (no verified pool results in the hour). The 9:00 AM PT hour was
+quiet (**$0.26**, 7 failed-job cents). All of the 10:00 AM PT regression comes from one worktree, `refutation-audit`:
+runs `1d38` (gates + reasoning tests), `5e6f` (final code), `4476` and `d0c8` (baseline `fork/main` comparisons) ran
+`eval-v4-bias.test.ts` at 825 s to 1,377 s per job and a handful of reasoning test files that also fail on the clean
+baseline commit `954822a4e`. Each failing job is a baseline-matched failure, not a new break, but slow `eval-v4-bias`
+(`$0.20` to `$0.33` per run, repeated on both sides of every comparison) is the largest single Modal line this hour.
+Three more runs from the same worktree (bias profile, final index and gates, baseline bias probes) were still running at
+11:00 AM PT; the thread is already profiling the file (`scripts/_bias-time.ts`), so no duplicate dispatch.
+
+| Curve | 9 AM PT | 10 AM PT | 24-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.26 | 1.16 | 0.92 | regressed (one worktree, baseline comparisons) |
+| Modal $ per job | 0.0037 | 0.0684 | 0.0069 | regressed (long `eval-v4-bias` jobs) |
+| Failed jobs $ | 0.007 | 1.083 | 0.122 | regressed (baseline-matched failures) |
+| Failed share of Modal $ | 2.8% | 93.2% | 13.9% | regressed |
+| CPU used of requested | 74.8% | 42.7% | 76.8% | regressed (jobs wait on one slow test file) |
+| Jobs over memory request | 2.9% | 11.8% | 8.8% | regressed (2 of 17 jobs) |
+| Mean job wall seconds | 48.3 | 314.8 | 90.9 | regressed |
+| Tokens per verified result | none | none | 171,456 | insufficient |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Budget pace.** Monday 21 December PT Modal spend is **$9.66** (hours 12:00 AM to 10:00 AM PT), **$1.66** over the $8
+hold and **$0.34** under the $10 cap, with three audit runs still in flight; the cap, not the hold, is now the
+constraint. `fb-af94a11edd1f12f1a6ee853a` (workers lift the cap on their own judgement) stays open. Hosted ops
+feedback is unchanged (3 open, 4 in-progress, 125 done). Codex pool routing after tonight's 9:00 PM PT reset remains
+the largest token opportunity; `eval-v4-bias.test.ts` runtime (about 14 to 23 minutes a run, tracked by
+`fb-4bc611e6d89600cae76fbe1a` and `fb-daaba4d30a1bb6865a1b2734`) is the largest Modal one this hour.
+
+**2-hour live probe (11:00 AM PT) and branches.** `https://onco.jlast.io/` and `/ops` (HTTP 200) and `/build-id.txt`
+(`a5123212d`, HTTP 200, equal to `fork/main`) are green. Hosted Convex `explorer:overview` succeeded and the 5 fixed
+`aiSearch:parseClaimQuery` questions returned **0/5 fallbacks** (all `google/gemini-2.5-flash`, with explanations).
+**Drift:** `fork/main` is **8 commits ahead** of local `main` (`e9fb243a5`; owner commits `4c8d863f6` to `a5123212d`, 9:35
+to 10:47 AM PT, including Edition 40 pin `954822a4e` and the landing and ADC report pages), and PR 571's branch is
+**9 commits behind** `main`. Coordinator asked to say which ref is the landing branch now that `fork/main` deploys
+continuously (`ec59c7637`) and to land this review delta.

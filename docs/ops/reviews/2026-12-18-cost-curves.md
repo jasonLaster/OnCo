@@ -2106,3 +2106,49 @@ remain the largest Modal opportunities.
 `aiSearch:parseClaimQuery` questions returned **0/5 fallbacks** (all `google/gemini-2.5-flash`, 2.22–4.07 s; HPV no
 wrong endpoint, ctDNA `ctdna-detection` + `resected` ok). Local `main`, `fork/main`, and PR 571 are all equal at
 `c6b34795d` (0/0). Coordinator asked to land this review delta. Next 2-hour live probe is due at 6:00 AM PT.
+
+## Delta, 21 December 5:00 AM PT
+
+**8 of 9** curves were **ok** in the 4:00 AM to 5:00 AM PT hour (**122** Modal jobs, **$0.8395** est, **20** failed =
+**$0.0955**), with **1 regression**: `Tokens per verified result` (**195,358** vs 153,011 median; 5th consecutive
+regressed hour, falling for a 4th straight hour from 476,968 at 1:00 AM PT, 329,774 at 2:00 AM PT, and 215,120 at
+3:00 AM PT). No curve rose for two consecutive runs: `Estimated Modal $` (**$0.8395**), `Failed jobs $` (**$0.0955**),
+and `Failed share of Modal $` (**11.4%**) all fell for a 2nd hour, `Jobs over memory request` returned to **0.0%**
+(0/122 jobs, 0 OOMs), and `Full-suite runs` stayed at **0**. `Modal $ per job` (**$0.0069** vs $0.0070 median), `Mean
+job wall seconds` (**104.0 s** vs 86.0 s median), and `CPU used %` (**74.4%** vs 79.8% median) each moved slightly on
+job mix while staying within the 25% margin.
+
+| Curve | 3 AM PT | 4 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.85 | 0.84 | 0.85 | ok (falling) |
+| Modal $ per job | 0.0059 | 0.0069 | 0.0070 | ok (within margin) |
+| Failed jobs $ | 0.129 | 0.096 | 0.144 | ok (falling 2nd hr) |
+| Failed share of Modal $ | 15.2% | 11.4% | 15.2% | ok (falling 2nd hr) |
+| CPU used of requested | 79.8% | 74.4% | 79.8% | ok (within margin) |
+| Jobs over memory request | 0.7% | 0.0% | 21.8% | ok (0/122 jobs; 15/15 typecheck <=3.93 GB) |
+| Mean job wall seconds | 89.0 | 104.0 | 86.0 | ok (1st rise, within margin) |
+| Tokens per verified result | 215,120 | 195,358 | 153,011 | regressed (5th hr, falling; Neon/Sonnet) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Clean Step 2 and low-cost Step 1 failures.** Zero `typecheck`, `gates`, `spans`, `eval`, `pre`, or `audit` jobs failed
+in the 4:00 AM PT hour. All 20 failures (**$0.0955**) were cheap Step 1 checks: `reviews` (16/$0.0787), `validate`
+(3/$0.0106), and `open` (1/$0.0062). All **15/15** `typecheck` jobs passed (at 4,096–5,120 MiB) with peak RSS
+**3,251–3,933 MB** (median **3,318 MB**), median wall **150.1 s**, median cost **$0.0110**, and 0 OOMs.
+
+**Ledger, pools, and token ratio.** Batches 14–15 (`21cd84b25`, `3580fc7f5`) landed 12 Wave 90 post-cutover pools
+(`810–821`) on `main`; all 12/12 carry complete `assign`/`run`/`merge` events, bare `t3/pool-NNN` branches, full usage,
+full verification, and 3–7 `modalRuns` each. Together they yielded **484** verified results (17–66/pool) across 6 Gemini
+Neon runs (`810, 811, 815, 816, 819, 820`: 67K–184K total tokens/result, 17.7–21.7 min/pool) and 6 Claude Sonnet 5.5
+runs (`812, 813, 814, 817, 818, 821`: 216K–398K total tokens/result, 14.7–18.7 min/pool) while Codex stays held until
+Monday 21 December 9:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Monday 21 December PT Modal spend is **$5.04** across 769 jobs
+(`typecheck` 72 jobs = **$0.82** = **16.4%** of spend), comfortably under the $8 hold and $10 daily cap. Hosted ops
+feedback is unchanged (3 open, 4 in-progress; queue pending 0, delivered 3,836). Routing pools to Codex after tonight's
+9:00 PM PT reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3% share); stopping failed jobs
+($23.24/week upper bound, 21.6% share) and `@typescript/native-preview` (`fb-31e9b10077b2327be28c76ae`, awaiting owner)
+remain the largest Modal opportunities.
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `3580fc7f5` (0/0), with 0
+`packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8`. Coordinator asked
+to land this review delta. Next 2-hour live probe is due at 6:00 AM PT.

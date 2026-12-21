@@ -1,0 +1,368 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "757",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-gupta-apobec3-mutagenesis-breast-cancer-resistance-nature-genetics-2025",
+      "kind": "paper",
+      "name": "APOBEC3 mutagenesis drives therapy resistance in breast cancer",
+      "aka": [],
+      "tldr": "In a clinically annotated MSK-IMPACT cohort of 3,880 breast cancer samples from 3,117 patients, APOBEC3-dominant mutational signatures were enriched in metastatic HR+/HER2− breast cancer and were independently associated with shorter progression-free survival on first-line CDK4/6 inhibitor plus endocrine therapy (n = 549; HR 1.5, 95% CI 1.2–1.8, P = 2.4 × 10−4). On first-line endocrine monotherapy (n = 111), median PFS was 8.6 versus 15.6 months (HR 1.4, 95% CI 0.9–2.2, P = 0.12).",
+      "summary": "Gupta and colleagues analyzed 3,880 high-purity breast cancer tumor samples from 3,117 patients profiled with paired tumor-normal MSK-IMPACT sequencing (January 2014 to December 2021, data freeze June 2022), alongside whole-genome sequencing of paired primary-metastatic tumors and preclinical breast cancer cell line models. Using SigMA mutational signature deconvolution, APOBEC3 was the most prevalent dominant mutational process, enriched in metastatic versus primary HR+/HER2− (28.7% vs 15.7%), HR+/HER2+ (33.1% vs 18.5%), and TNBC (16.9% vs 8.4%) tumors. Among HR+/HER2− metastatic breast cancer patients with biopsies taken within ±30 days before treatment start, APOBEC3-dominant and HRD-dominant signatures were independently associated with shorter progression-free survival on first-line CDK4/6 inhibitor plus endocrine therapy (n = 549; APOBEC3 vs Others HR 1.5, 95% CI 1.2–1.8, P = 2.4 × 10−4; HRD vs Others HR 1.8, 95% CI 1.4–2.2, P = 6.4 × 10−7), while first-line endocrine monotherapy (n = 111) showed numerically shorter median PFS (8.6 vs 15.6 months; HR 1.4, 95% CI 0.9–2.2, P = 0.12). In smaller exploratory cohorts, no statistically significant PFS difference by APOBEC3 status was observed in TMB-high HR+/HER2− MBC treated with anti-PD-1 immunotherapy (n = 39; 1st/2nd line 5.1 vs 3.9 months; >2nd line 1.7 vs 1.7 months), and 5 of 8 APOBEC3-dominant patients receiving PI3Kα-selective inhibitors in fewer than four lines were treated for over 6 months.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40379787/"
+        },
+        {
+          "label": "Nature Genetics 2025",
+          "url": "https://doi.org/10.1038/s41588-025-02187-1"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Genetics",
+      "year": 2025,
+      "doi": "10.1038/s41588-025-02187-1",
+      "pmid": "40379787",
+      "authors": "Gupta A, Gazzo A, Selenica P, et al.",
+      "participants": 3117,
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12165862",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In HR+/HER2− metastatic breast cancer treated with first-line CDK4/6 inhibitor plus endocrine therapy (n = 549), APOBEC3-dominant (HR 1.5, 95% CI 1.2–1.8, P = 2.4 × 10−4) and HRD-dominant (HR 1.8, 95% CI 1.4–2.2, P = 6.4 × 10−7) mutational signatures were independently associated with shorter progression-free survival versus other dominant signatures.",
+        "In HR+/HER2− metastatic breast cancer treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors had numerically shorter median PFS than other dominant signatures (8.6 vs 15.6 months; HR 1.4, 95% CI 0.9–2.2, P = 0.12).",
+        "In 39 TMB-high HR+/HER2− metastatic breast cancer patients treated with anti-PD-1 immunotherapy, median PFS did not differ significantly between APOBEC3-dominant and non-APOBEC3-dominant tumors (1st/2nd line: 5.1 vs 3.9 months, n = 14; >2nd line: 1.7 vs 1.7 months).",
+        "Among HR+/HER2− metastatic breast cancer patients treated with PI3Kα-selective inhibitors in fewer than four lines (n = 21), 5 of 8 APOBEC3-dominant cases were treated for over 6 months."
+      ],
+      "whatItMeans": "APOBEC3 mutational signatures detected on clinical targeted panel sequencing (MSK-IMPACT) identify a subset of HR+/HER2− metastatic breast cancers with shorter progression-free survival on standard first-line CDK4/6 inhibitor plus endocrine therapy. Because these observations are retrospective and exploratory, APOBEC3 signature testing is not yet established for routine treatment selection, though enrichment for PIK3CA mutations and high TMB suggests candidate hypotheses for PI3Kα-inhibitor and anti-PD-1 trials.",
+      "caveats": [
+        "Mutational signatures in the clinical cohort were inferred from targeted MSK-IMPACT panel sequencing via SigMA rather than whole-genome or whole-exome sequencing, and samples with <20% estimated tumor purity were excluded.",
+        "Clinical treatment outcome analyses are retrospective single-center (MSKCC) observational analyses without randomized biomarker stratification; per-group sample sizes, event counts, and median follow-up are not printed in the main text or figure captions.",
+        "Median PFS values for first-line CDK4/6 inhibitor plus endocrine therapy (n = 549) are not printed numerically in the main text or Fig. 3b caption (only HRs, 95% CIs, and P values are stated), and the anti-PD-1 (n = 39) and PI3Kα-inhibitor (n = 21) subsets are small and exploratory.",
+        "Mechanistic causality experiments (A3A/A3B overexpression and knockout under fulvestrant, abemaciclib, palbociclib, lapatinib, neratinib, MK2206, and T-DXd) were performed in breast cancer cell lines and are excluded from clinical outcome extraction."
+      ]
+    }
+  ],
+  "paperResults": {
+    "40379787": [
+      {
+        "id": "40379787-et-mono-pfs-median",
+        "cohort": "p757-gupta-msk-hrpos-et-mono",
+        "kind": "median-time-to-event",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Disease progression on therapy with endocrine therapy monotherapy or patient death",
+        "endpointType": "surrogate",
+        "population": "Patients with HR+/HER2− metastatic breast cancer treated with first-line endocrine monotherapy and tumor biopsy within ±30 days before treatment start (MSK-IMPACT cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "timeOrigin": "start-of-treatment",
+        "nAnalysed": 111,
+        "biomarker": "Dominant mutational signature (SigMA on MSK-IMPACT pretreatment biopsy)",
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "APOBEC3-dominant tumors (1L endocrine monotherapy)",
+            "median": 8.6
+          },
+          {
+            "group": "Other dominant signatures (1L endocrine monotherapy)",
+            "median": 15.6
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.12,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Fig. 3a caption",
+          "text": "a,b, Kaplan–Meier curves displaying PFS probability of patients with HR+/HER2− MBCs treated with ET as single agent (PFS 8.6 versus 15.6 months in APOBEC3-dominant tumors and tumors with Other dominant signatures, respectively; hazard ratio, 1.4; 95% CI, 0.9–2.2; P = 0.12) (a) or in combination with CDK4/6 inhibition (hazard ratio, 1.5; 95% CI, 1.2–1.8; P = 2.4 × 10−4 for APOBEC3-dominant versus Others and hazard ratio, 1.8; 95% CI, 1.4–2.2; P = 6.4 × 10−7 for HRD-dominant versus Others) (b). Patients were categorized according to the dominant mutational signatures of the biopsy obtained before start of treatment. Groups were compared using log rank test."
+        },
+        "context": {
+          "location": "Results, APOBEC3 activity promotes therapy resistance",
+          "text": "To avoid inconsistencies related to changes of APOBEC3 mutagenesis over time, only patients with biopsies acquired directly before the first dose of the indicated treatment (±30 days) were included. In HR+/HER2− MBC treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors exhibited numerically shorter median progression-free survival (PFS) compared with tumors with other dominant signatures (Fig. 3a)."
+        }
+      },
+      {
+        "id": "40379787-et-mono-pfs-hr",
+        "cohort": "p757-gupta-msk-hrpos-et-mono",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Disease progression on therapy with endocrine therapy monotherapy or patient death",
+        "endpointType": "surrogate",
+        "population": "Patients with HR+/HER2− metastatic breast cancer treated with first-line endocrine monotherapy and tumor biopsy within ±30 days before treatment start (MSK-IMPACT cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "timeOrigin": "start-of-treatment",
+        "nAnalysed": 111,
+        "biomarker": "Dominant mutational signature (SigMA on MSK-IMPACT pretreatment biopsy)",
+        "group": "APOBEC3-dominant tumors (1L endocrine monotherapy)",
+        "referenceGroup": "Other dominant signatures (1L endocrine monotherapy)",
+        "estimate": 1.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.9,
+          "upper": 2.2
+        },
+        "hypothesisTest": {
+          "pValue": 0.12,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Fig. 3a caption",
+          "text": "a,b, Kaplan–Meier curves displaying PFS probability of patients with HR+/HER2− MBCs treated with ET as single agent (PFS 8.6 versus 15.6 months in APOBEC3-dominant tumors and tumors with Other dominant signatures, respectively; hazard ratio, 1.4; 95% CI, 0.9–2.2; P = 0.12) (a) or in combination with CDK4/6 inhibition (hazard ratio, 1.5; 95% CI, 1.2–1.8; P = 2.4 × 10−4 for APOBEC3-dominant versus Others and hazard ratio, 1.8; 95% CI, 1.4–2.2; P = 6.4 × 10−7 for HRD-dominant versus Others) (b). Patients were categorized according to the dominant mutational signatures of the biopsy obtained before start of treatment. Groups were compared using log rank test."
+        },
+        "context": {
+          "location": "Results, APOBEC3 activity promotes therapy resistance",
+          "text": "To avoid inconsistencies related to changes of APOBEC3 mutagenesis over time, only patients with biopsies acquired directly before the first dose of the indicated treatment (±30 days) were included. In HR+/HER2− MBC treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors exhibited numerically shorter median progression-free survival (PFS) compared with tumors with other dominant signatures (Fig. 3a)."
+        }
+      },
+      {
+        "id": "40379787-cdk46-et-pfs-hr-apobec3",
+        "cohort": "p757-gupta-msk-hrpos-cdk46-et",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Disease progression on therapy with CDK4/6 inhibitor plus endocrine therapy or patient death",
+        "endpointType": "surrogate",
+        "population": "Patients with HR+/HER2− metastatic breast cancer treated with first-line CDK4/6 inhibitor plus endocrine therapy and tumor biopsy within ±30 days before treatment start (MSK-IMPACT cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "timeOrigin": "start-of-treatment",
+        "nAnalysed": 549,
+        "biomarker": "Dominant mutational signature (SigMA on MSK-IMPACT pretreatment biopsy)",
+        "group": "APOBEC3-dominant tumors (1L CDK4/6i + ET)",
+        "referenceGroup": "Other dominant signatures (1L CDK4/6i + ET)",
+        "estimate": 1.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.2,
+          "upper": 1.8
+        },
+        "hypothesisTest": {
+          "pValue": 0.00024,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Fig. 3b caption",
+          "text": "a,b, Kaplan–Meier curves displaying PFS probability of patients with HR+/HER2− MBCs treated with ET as single agent (PFS 8.6 versus 15.6 months in APOBEC3-dominant tumors and tumors with Other dominant signatures, respectively; hazard ratio, 1.4; 95% CI, 0.9–2.2; P = 0.12) (a) or in combination with CDK4/6 inhibition (hazard ratio, 1.5; 95% CI, 1.2–1.8; P = 2.4 × 10−4 for APOBEC3-dominant versus Others and hazard ratio, 1.8; 95% CI, 1.4–2.2; P = 6.4 × 10−7 for HRD-dominant versus Others) (b). Patients were categorized according to the dominant mutational signatures of the biopsy obtained before start of treatment. Groups were compared using log rank test."
+        },
+        "context": {
+          "location": "Results, APOBEC3 activity promotes therapy resistance",
+          "text": "For first-line therapy with CDK4/6i plus ET (n = 549), APOBEC3- and HRD-dominant MBC were associated independently with lower median PFS compared with other cancers regardless of ET partner and line of therapy (Fig. 3b) suggesting increased genomic instability confers resistance to standard frontline therapy in HR+/HER2− MBC."
+        }
+      },
+      {
+        "id": "40379787-cdk46-et-pfs-hr-hrd",
+        "cohort": "p757-gupta-msk-hrpos-cdk46-et",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Disease progression on therapy with CDK4/6 inhibitor plus endocrine therapy or patient death",
+        "endpointType": "surrogate",
+        "population": "Patients with HR+/HER2− metastatic breast cancer treated with first-line CDK4/6 inhibitor plus endocrine therapy and tumor biopsy within ±30 days before treatment start (MSK-IMPACT cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "timeOrigin": "start-of-treatment",
+        "nAnalysed": 549,
+        "biomarker": "Dominant mutational signature (SigMA on MSK-IMPACT pretreatment biopsy)",
+        "group": "HRD-dominant tumors (1L CDK4/6i + ET)",
+        "referenceGroup": "Other dominant signatures (1L CDK4/6i + ET)",
+        "estimate": 1.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.4,
+          "upper": 2.2
+        },
+        "hypothesisTest": {
+          "pValue": 0.00000064,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "log-rank"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Fig. 3b caption",
+          "text": "a,b, Kaplan–Meier curves displaying PFS probability of patients with HR+/HER2− MBCs treated with ET as single agent (PFS 8.6 versus 15.6 months in APOBEC3-dominant tumors and tumors with Other dominant signatures, respectively; hazard ratio, 1.4; 95% CI, 0.9–2.2; P = 0.12) (a) or in combination with CDK4/6 inhibition (hazard ratio, 1.5; 95% CI, 1.2–1.8; P = 2.4 × 10−4 for APOBEC3-dominant versus Others and hazard ratio, 1.8; 95% CI, 1.4–2.2; P = 6.4 × 10−7 for HRD-dominant versus Others) (b). Patients were categorized according to the dominant mutational signatures of the biopsy obtained before start of treatment. Groups were compared using log rank test."
+        },
+        "context": {
+          "location": "Results, APOBEC3 activity promotes therapy resistance",
+          "text": "For first-line therapy with CDK4/6i plus ET (n = 549), APOBEC3- and HRD-dominant MBC were associated independently with lower median PFS compared with other cancers regardless of ET partner and line of therapy (Fig. 3b) suggesting increased genomic instability confers resistance to standard frontline therapy in HR+/HER2− MBC."
+        }
+      },
+      {
+        "id": "40379787-antipd1-1l2l-pfs-median",
+        "cohort": "p757-gupta-msk-hrpos-tmbhigh-antipd1-1l2l",
+        "kind": "median-time-to-event",
+        "endpoint": "Progression-free survival",
+        "endpointType": "surrogate",
+        "population": "Patients with TMB-high HR+/HER2− metastatic breast cancer treated with anti-PD-1 immunotherapy in first or second line (subset of n = 39 TMB-high anti-PD-1 cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "timeOrigin": "start-of-treatment",
+        "nAnalysed": 14,
+        "biomarker": "Dominant mutational signature (APOBEC3-dominant vs non-APOBEC3-dominant)",
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "APOBEC3-dominant tumors (anti-PD-1, 1L–2L)",
+            "median": 5.1
+          },
+          {
+            "group": "Non-APOBEC3-dominant tumors (anti-PD-1, 1L–2L)",
+            "median": 3.9
+          }
+        ],
+        "statedSignificance": "not-significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Results, Targeting APOBEC3-enriched breast cancers",
+          "text": "We identified 39 TMB-high, HR+/HER2− MBC patients who received anti-PD-1 immunotherapy. Although no statistically significant difference in median PFS was observed in APOBEC3-dominant versus non-APOBEC3-dominant tumors (first/second line, 5.1 versus 3.9 months; more than second line, 1.7 versus 1.7 months; Extended Data Fig. 8), patients treated in earlier lines (first/second lines) displayed a numerically longer PFS. Among these (n = 14), all patients with APOBEC3-dominant tumors showed disease control (Fig. 5a)."
+        }
+      },
+      {
+        "id": "40379787-pi3ka-treatment-over-6m",
+        "cohort": "p757-gupta-msk-hrpos-pi3ka",
+        "kind": "observed-proportion",
+        "endpoint": "Treatment duration over 6 months",
+        "endpointType": "surrogate",
+        "assessment": "Treatment duration over 6 months on PI3Kα-selective inhibitors (<4 prior lines)",
+        "population": "Patients with APOBEC3-dominant HR+/HER2− metastatic breast cancer treated with PI3Kα-selective inhibitors in fewer than four lines (subset of n = 21 cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "analysis": "exploratory",
+        "biomarker": "APOBEC3-dominant mutational signature",
+        "groups": [
+          {
+            "group": "APOBEC3-dominant tumors (PI3Kα-selective inhibitors, <4 lines)",
+            "numerator": 5,
+            "denominator": 8
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+          "location": "Results, Targeting APOBEC3-enriched breast cancers",
+          "text": "We next examined patients who received PI3Kα-selective inhibitors for HR+/HER2− MBC. Although numbers were limited to effectively compare PFS based on dominant signatures (fewer than four lines, n = 21), several APOBEC3-dominant cases were treated for over 6 months (n = 5 of 8), with one patient responding for more than 30 months (Fig. 5b)."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "40379787": {
+      "pmid": "40379787",
+      "reviewedBy": "Antigravity (pool 757)",
+      "groups": {
+        "APOBEC3-dominant tumors (1L endocrine monotherapy)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "APOBEC3-dominant mutational signature (SigMA)",
+          "evidence": "In HR+/HER2− MBC treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors exhibited numerically shorter median progression-free survival (PFS) compared with tumors with other dominant signatures (Fig. 3a)."
+        },
+        "Other dominant signatures (1L endocrine monotherapy)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Non-APOBEC3 other dominant mutational signature (SigMA)",
+          "evidence": "In HR+/HER2− MBC treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors exhibited numerically shorter median progression-free survival (PFS) compared with tumors with other dominant signatures (Fig. 3a)."
+        },
+        "APOBEC3-dominant tumors (1L CDK4/6i + ET)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "APOBEC3-dominant mutational signature (SigMA)",
+          "evidence": "For first-line therapy with CDK4/6i plus ET (n = 549), APOBEC3- and HRD-dominant MBC were associated independently with lower median PFS compared with other cancers regardless of ET partner and line of therapy (Fig. 3b)"
+        },
+        "HRD-dominant tumors (1L CDK4/6i + ET)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HRD-dominant mutational signature (SigMA)",
+          "evidence": "For first-line therapy with CDK4/6i plus ET (n = 549), APOBEC3- and HRD-dominant MBC were associated independently with lower median PFS compared with other cancers regardless of ET partner and line of therapy (Fig. 3b)"
+        },
+        "Other dominant signatures (1L CDK4/6i + ET)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Other dominant mutational signature (SigMA)",
+          "evidence": "For first-line therapy with CDK4/6i plus ET (n = 549), APOBEC3- and HRD-dominant MBC were associated independently with lower median PFS compared with other cancers regardless of ET partner and line of therapy (Fig. 3b)"
+        },
+        "APOBEC3-dominant tumors (anti-PD-1, 1L–2L)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "APOBEC3-dominant mutational signature (SigMA)",
+          "evidence": "Although no statistically significant difference in median PFS was observed in APOBEC3-dominant versus non-APOBEC3-dominant tumors (first/second line, 5.1 versus 3.9 months; more than second line, 1.7 versus 1.7 months; Extended Data Fig. 8)"
+        },
+        "Non-APOBEC3-dominant tumors (anti-PD-1, 1L–2L)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Non-APOBEC3-dominant mutational signature (SigMA)",
+          "evidence": "Although no statistically significant difference in median PFS was observed in APOBEC3-dominant versus non-APOBEC3-dominant tumors (first/second line, 5.1 versus 3.9 months; more than second line, 1.7 versus 1.7 months; Extended Data Fig. 8)"
+        },
+        "APOBEC3-dominant tumors (PI3Kα-selective inhibitors, <4 lines)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "APOBEC3-dominant mutational signature (SigMA)",
+          "evidence": "Although numbers were limited to effectively compare PFS based on dominant signatures (fewer than four lines, n = 21), several APOBEC3-dominant cases were treated for over 6 months (n = 5 of 8), with one patient responding for more than 30 months (Fig. 5b)."
+        }
+      },
+      "endpoints": {
+        "Treatment duration over 6 months": {
+          "decision": "none",
+          "note": "Descriptive treatment duration threshold (>6 months) in the retrospective PI3Kα-selective inhibitor subset; not a canonical efficacy endpoint."
+        }
+      }
+    }
+  }
+}

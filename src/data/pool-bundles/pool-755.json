@@ -1,0 +1,318 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "755",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-yang-her2-cnv-clone-evolution-sci-rep-2026",
+      "kind": "paper",
+      "name": "Decoding clone evolution in HER2 amplified breast cancer through single-cell and spatial transcriptomics analysis of copy number variations",
+      "aka": [],
+      "tldr": "Across 14 single-cell RNA-seq and 8 spatial transcriptomics HER2-positive breast cancer patient datasets, 17 shared amplified CNV-associated genes mapped to chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3; in the TCGA-BRCA HER2-positive cohort, high expression of CASC3, ILF2, C1orf43, and HAX1 was associated with worse overall survival while high S100A13 expression was associated with better overall survival (all univariate Cox p < 0.05).",
+      "summary": "Yang and colleagues integrated publicly available single-cell RNA sequencing data from 14 HER2-positive breast cancer patients (68,064 cells) and spatial transcriptomics data from 8 HER2-positive breast cancer patients (4,764 spots) to infer copy number variations (CNVs) and subclonal evolutionary trajectories between ductal carcinoma in situ (DCIS) and invasive ductal carcinoma (IDC). Seventeen CNV-amplified genes overlapped across both cohorts (including ERBB2, CDK12, GRB7, CASC3, ILF2, C1orf43, HAX1, and S100A13) across chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3. In univariate Cox regression and Kaplan-Meier overall survival analyses of HER2-positive breast cancer patients from TCGA-BRCA, five of these genes were significantly associated with overall survival (p < 0.05): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better prognosis.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41840060/"
+        },
+        {
+          "label": "Scientific Reports 2026",
+          "url": "https://doi.org/10.1038/s41598-026-44476-7"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "breast-her2-positive"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Scientific Reports",
+      "year": 2026,
+      "doi": "10.1038/s41598-026-44476-7",
+      "pmid": "41840060",
+      "authors": "Yang J, Li Y, Luo S, Wang J, Duan Y",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC13125306",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Across 14 HER2-positive breast cancer scRNA-seq samples and 8 spatial transcriptomics samples, 17 amplified CNV-associated genes overlapped across four loci (chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3), with higher CNV burden in IDC than DCIS.",
+        "In TCGA-BRCA HER2-positive breast cancer patients, univariate Cox regression identified five CNV-associated genes significantly associated with overall survival (p < 0.05): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better overall survival."
+      ],
+      "whatItMeans": "Single-cell and spatial CNV profiling in HER2-positive breast cancer suggests that major chromosomal amplifications arise early in DCIS and expand into IDC, and identifies five CNV-associated transcripts (CASC3, ILF2, C1orf43, HAX1, and S100A13) whose expression stratified overall survival in TCGA-BRCA HER2-positive patients.",
+      "caveats": [
+        "The main text reports only the significance threshold (p < 0.05) for the five prognostic genes in TCGA-BRCA HER2-positive breast cancer without printing exact hazard ratios, 95% confidence intervals, exact p values, or per-group patient counts.",
+        "Expression stratification used the maximum significant cut-off point based on the best p value in K-M Plotter, which increases the risk of overfitting without independent external clinical validation.",
+        "The single-cell (n = 14) and spatial transcriptomics (n = 8) cohorts are small retrospective public datasets without clinical treatment response or longitudinal survival outcomes."
+      ]
+    }
+  ],
+  "paperResults": {
+    "41840060": [
+      {
+        "id": "41840060-tcga-her2-casc3-os",
+        "cohort": "p755-yang-tcga-brca-her2",
+        "kind": "comparison-test",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointType": "clinical",
+        "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "CASC3 expression (chr17q21.1)",
+        "groups": [
+          "High CASC3 expression",
+          "Low CASC3 expression"
+        ],
+        "referenceGroup": "Low CASC3 expression",
+        "direction": "Shorter overall survival with high CASC3 expression",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "univariate Cox regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+          "location": "Results, CNV loci genes predicted the survival of HER2 + breast cancer (Fig. 6C, 6D)",
+          "text": "Univariate Cox regression analyses were performed to evaluate the impact of each genomic alteration signature on patient survival (Fig. 6C). Five genes showed a significant association between expression level and overall survival (p < 0.05). Notably, CASC3 and ILF2 showed high-level amplifications23,24. CASC3, in the chr17q21.1 region, demonstrated a strong association between its expression level and survival outcomes in HER2-positive breast cancer. Higher expression of CASC3 was significantly associated with shorter overall survival (OS) (Fig. 6D)."
+        },
+        "context": {
+          "location": "Methods, Survival analysis of CNV-associated signatures",
+          "text": "Survival associations of CNV-associated gene signatures were assessed using TCGA-BRCA cohort. The maximum significant cut-off point of each gene was calculated based on the best p-value. Kaplan-Meier survival curves were generated to evaluate the association of these gene signatures with overall patient survival outcomes."
+        }
+      },
+      {
+        "id": "41840060-tcga-her2-ilf2-os",
+        "cohort": "p755-yang-tcga-brca-her2",
+        "kind": "comparison-test",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointType": "clinical",
+        "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "ILF2 expression",
+        "groups": [
+          "High ILF2 expression",
+          "Low ILF2 expression"
+        ],
+        "referenceGroup": "Low ILF2 expression",
+        "direction": "Worse overall survival with high ILF2 expression",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "univariate Cox regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+          "location": "Results, CNV loci genes predicted the survival of HER2 + breast cancer (Fig. 6C, 6E)",
+          "text": "Univariate Cox regression analyses were performed to evaluate the impact of each genomic alteration signature on patient survival (Fig. 6C). Five genes showed a significant association between expression level and overall survival (p < 0.05). Notably, CASC3 and ILF2 showed high-level amplifications23,24. CASC3, in the chr17q21.1 region, demonstrated a strong association between its expression level and survival outcomes in HER2-positive breast cancer. Higher expression of CASC3 was significantly associated with shorter overall survival (OS) (Fig. 6D). And ILF2 over-expression also showed a significant correlation with worse OS (Fig. 6E)."
+        },
+        "context": {
+          "location": "Methods, Survival analysis of CNV-associated signatures",
+          "text": "Survival associations of CNV-associated gene signatures were assessed using TCGA-BRCA cohort. The maximum significant cut-off point of each gene was calculated based on the best p-value. Kaplan-Meier survival curves were generated to evaluate the association of these gene signatures with overall patient survival outcomes."
+        }
+      },
+      {
+        "id": "41840060-tcga-her2-c1orf43-os",
+        "cohort": "p755-yang-tcga-brca-her2",
+        "kind": "comparison-test",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointType": "clinical",
+        "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "C1orf43 expression",
+        "groups": [
+          "High C1orf43 expression",
+          "Low C1orf43 expression"
+        ],
+        "referenceGroup": "Low C1orf43 expression",
+        "direction": "Adverse overall survival with high C1orf43 expression",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "univariate Cox regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+          "location": "Results, CNV loci genes predicted the survival of HER2 + breast cancer (Fig. 6C, Supplementary Fig. 10B)",
+          "text": "Univariate Cox regression analyses were performed to evaluate the impact of each genomic alteration signature on patient survival (Fig. 6C). Five genes showed a significant association between expression level and overall survival (p < 0.05). Notably, CASC3 and ILF2 showed high-level amplifications23,24. CASC3, in the chr17q21.1 region, demonstrated a strong association between its expression level and survival outcomes in HER2-positive breast cancer. Higher expression of CASC3 was significantly associated with shorter overall survival (OS) (Fig. 6D). And ILF2 over-expression also showed a significant correlation with worse OS (Fig. 6E). High expression of C1orf43 and HAX1 also correlated with adverse outcomes (Supplementary Figs. 10B and 10 C), whereas elevated S100A13 expression was associated with better prognosis compared with low-expression counterparts (Supplementary Fig. 10D)."
+        },
+        "context": {
+          "location": "Methods, Survival analysis of CNV-associated signatures",
+          "text": "Survival associations of CNV-associated gene signatures were assessed using TCGA-BRCA cohort. The maximum significant cut-off point of each gene was calculated based on the best p-value. Kaplan-Meier survival curves were generated to evaluate the association of these gene signatures with overall patient survival outcomes."
+        }
+      },
+      {
+        "id": "41840060-tcga-her2-hax1-os",
+        "cohort": "p755-yang-tcga-brca-her2",
+        "kind": "comparison-test",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointType": "clinical",
+        "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "HAX1 expression",
+        "groups": [
+          "High HAX1 expression",
+          "Low HAX1 expression"
+        ],
+        "referenceGroup": "Low HAX1 expression",
+        "direction": "Adverse overall survival with high HAX1 expression",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "univariate Cox regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+          "location": "Results, CNV loci genes predicted the survival of HER2 + breast cancer (Fig. 6C, Supplementary Fig. 10C)",
+          "text": "Univariate Cox regression analyses were performed to evaluate the impact of each genomic alteration signature on patient survival (Fig. 6C). Five genes showed a significant association between expression level and overall survival (p < 0.05). Notably, CASC3 and ILF2 showed high-level amplifications23,24. CASC3, in the chr17q21.1 region, demonstrated a strong association between its expression level and survival outcomes in HER2-positive breast cancer. Higher expression of CASC3 was significantly associated with shorter overall survival (OS) (Fig. 6D). And ILF2 over-expression also showed a significant correlation with worse OS (Fig. 6E). High expression of C1orf43 and HAX1 also correlated with adverse outcomes (Supplementary Figs. 10B and 10 C), whereas elevated S100A13 expression was associated with better prognosis compared with low-expression counterparts (Supplementary Fig. 10D)."
+        },
+        "context": {
+          "location": "Methods, Survival analysis of CNV-associated signatures",
+          "text": "Survival associations of CNV-associated gene signatures were assessed using TCGA-BRCA cohort. The maximum significant cut-off point of each gene was calculated based on the best p-value. Kaplan-Meier survival curves were generated to evaluate the association of these gene signatures with overall patient survival outcomes."
+        }
+      },
+      {
+        "id": "41840060-tcga-her2-s100a13-os",
+        "cohort": "p755-yang-tcga-brca-her2",
+        "kind": "comparison-test",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointType": "clinical",
+        "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "biomarker": "S100A13 expression",
+        "groups": [
+          "High S100A13 expression",
+          "Low S100A13 expression"
+        ],
+        "referenceGroup": "Low S100A13 expression",
+        "direction": "Better overall survival with high S100A13 expression",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "univariate Cox regression"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13125306/",
+          "location": "Results, CNV loci genes predicted the survival of HER2 + breast cancer (Fig. 6C, Supplementary Fig. 10D)",
+          "text": "Univariate Cox regression analyses were performed to evaluate the impact of each genomic alteration signature on patient survival (Fig. 6C). Five genes showed a significant association between expression level and overall survival (p < 0.05). Notably, CASC3 and ILF2 showed high-level amplifications23,24. CASC3, in the chr17q21.1 region, demonstrated a strong association between its expression level and survival outcomes in HER2-positive breast cancer. Higher expression of CASC3 was significantly associated with shorter overall survival (OS) (Fig. 6D). And ILF2 over-expression also showed a significant correlation with worse OS (Fig. 6E). High expression of C1orf43 and HAX1 also correlated with adverse outcomes (Supplementary Figs. 10B and 10 C), whereas elevated S100A13 expression was associated with better prognosis compared with low-expression counterparts (Supplementary Fig. 10D)."
+        },
+        "context": {
+          "location": "Methods, Survival analysis of CNV-associated signatures",
+          "text": "Survival associations of CNV-associated gene signatures were assessed using TCGA-BRCA cohort. The maximum significant cut-off point of each gene was calculated based on the best p-value. Kaplan-Meier survival curves were generated to evaluate the association of these gene signatures with overall patient survival outcomes."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "41840060": {
+      "pmid": "41840060",
+      "reviewedBy": "Antigravity (pool 755)",
+      "groups": {
+        "High CASC3 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CASC3 expression (chr17q21.1)",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "Low CASC3 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CASC3 expression (chr17q21.1)",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "High ILF2 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "ILF2 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "Low ILF2 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "ILF2 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "High C1orf43 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "C1orf43 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "Low C1orf43 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "C1orf43 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "High HAX1 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HAX1 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "Low HAX1 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HAX1 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "High S100A13 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "S100A13 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        },
+        "Low S100A13 expression": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "S100A13 expression",
+          "evidence": "Breast cancer patients with HER2 + were stratified into groups based on high or low expression of genes associated with chromosomal instability regions, and survival analyses were performed."
+        }
+      },
+      "endpoints": {}
+    }
+  }
+}

@@ -1786,13 +1786,126 @@
  },
  "paperResultReviews": {
   "31789476": {
-   "pmid": "31789476"
+   "pmid": "31789476",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Liposomal irinotecan plus 5-fluorouracil and leucovorin": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Liposomal irinotecan plus 5-fluorouracil and leucovorin",
+     "drugIds": [
+      "liposomal-irinotecan",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "evidence": "These patients were randomly assigned to receive nal‐IRI+5‐FU/LV (n = 34), nal‐IRI monotherapy (n = 50), or 5‐FU/LV (n = 48)."
+    },
+    "5-fluorouracil and leucovorin": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "5-fluorouracil and leucovorin",
+     "drugIds": [
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "evidence": "These patients were randomly assigned to receive nal‐IRI+5‐FU/LV (n = 34), nal‐IRI monotherapy (n = 50), or 5‐FU/LV (n = 48)."
+    },
+    "Liposomal irinotecan monotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Liposomal irinotecan monotherapy",
+     "drugIds": [
+      "liposomal-irinotecan"
+     ],
+     "evidence": "These patients were randomly assigned to receive nal‐IRI+5‐FU/LV (n = 34), nal‐IRI monotherapy (n = 50), or 5‐FU/LV (n = 48)."
+    }
+   },
+   "endpoints": {
+    "Any grade 3 or higher treatment-emergent adverse event": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Neutropenia, grade 3 or higher": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Diarrhoea, grade 3 or higher": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   },
   "37042316": {
-   "pmid": "37042316"
+   "pmid": "37042316",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Elite 10-gauge vacuum-assisted biopsy (VAB)": {
+     "decision": "not-an-arm",
+     "note": "A biopsy device compared for diagnostic accuracy, not a drug treatment arm.",
+     "evidence": "A total of 730 and 732 randomized patients were eligible in the VAB and CNB groups, respectively."
+    },
+    "BARD 14-gauge spring-actuated core needle biopsy (CNB)": {
+     "decision": "not-an-arm",
+     "note": "A biopsy device compared for diagnostic accuracy, not a drug treatment arm.",
+     "evidence": "A total of 730 and 732 randomized patients were eligible in the VAB and CNB groups, respectively."
+    }
+   },
+   "endpoints": {
+    "Diagnostic accuracy of needle biopsy against surgical pathology": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Malignant underestimation rate": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "False-negative rate of needle biopsy": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Upgrade of ductal carcinoma in situ at biopsy to invasive cancer at surgery": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Malignant underestimation (core needle versus vacuum-assisted biopsy)": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Instant postprocedural complications": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Postprocedural complications at 24 hours": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Device breakdown": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   },
   "36790852": {
-   "pmid": "36790852"
+   "pmid": "36790852",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Nitrous oxide and oxygen mixture (MEOPA)": {
+     "decision": "not-an-arm",
+     "note": "Inhaled analgesic gas mixture for procedural pain, compared as supportive care; no matching drug record.",
+     "evidence": "Patients were randomly assigned 1:1 to a pain prevention program using MEOPA or VR."
+    },
+    "Virtual reality distraction": {
+     "decision": "not-an-arm",
+     "note": "A virtual reality device used for distraction, not a drug arm.",
+     "evidence": "Patients were randomly assigned 1:1 to a pain prevention program using MEOPA or VR."
+    }
+   },
+   "endpoints": {
+    "Two or more lidocaine vials used for local anaesthesia": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   }
  }
 }

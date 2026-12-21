@@ -1857,3 +1857,54 @@ opportunities. Claude Fable 5.2 and `claudeAgent` weekly limits passed their 10:
 (`ab0d41690`): `9ee361a6c` (ablation protocol audit fixes) and `8564606c0` (Wave 1B/1C/2A audit fixes), with 0
 `packages/convex-explorer/` changes since live build `98fc0cb50`. Coordinator asked to fast-forward local `main` and
 PR 571 to `8564606c0` and land this review delta. Next 2-hour live probe is due at 12:00 AM PT.
+
+## Delta, 21 December 12:00 AM PT
+
+**6 of 9** curves were **ok** in the 11:00 PM to 12:00 AM PT hour (**80** Modal jobs, **$0.5596** est, **32** failed =
+**$0.2340**), with **1 insufficient** (`Tokens per verified result`, 0 ledger merges in hour) and **2 regressions**
+(2nd consecutive regressed hour for both): `Failed jobs $` (**$0.234** vs $0.078 median, up from $0.090) and
+`Failed share of Modal $` (**41.8%** vs 14.1% median, up from 26.3%). Nearly all failed spend ($0.2057 of $0.2340) came
+from dev iterations and temporary `convex-site.lock.json` drift on Phase 4 / Schema v3 / overlay branches
+(`t3/ask-corpus-consistency-v3-cutover` $0.0831, `t3/post-cutover-pool-overlay` $0.0455, `t3/convex-phase4-cleanup`
+$0.0330, `t3/wave-3b-decision-gate-hardening` $0.0272, `t3/translation-scaling-20261220` $0.0167; re-pinned at
+`0efb6d561`), plus $0.0283 in Step 1 checks on post-cutover pools 733b–735b. `CPU used %` cleared its 4-hour regression
+(**81.0%** vs 96.5% median, up from 58.9%). `Jobs over memory request` stayed low at **3.8%** (3/80 jobs, 0 OOMs), and
+`Modal $ per job` fell to **$0.0070** (vs $0.0091 median). `Mean job wall seconds` (**84.7 s** vs 82.3 s) and
+`Full-suite runs` (**0**) stayed ok.
+
+| Curve | 10 PM PT | 11 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.34 | 0.56 | 0.64 | ok |
+| Modal $ per job | 0.0092 | 0.0070 | 0.0091 | ok |
+| Failed jobs $ | 0.090 | 0.234 | 0.078 | regressed (2nd hr; Phase 4 / v3 dev retries & site-lock drift) |
+| Failed share of Modal $ | 26.3% | 41.8% | 14.1% | regressed (2nd hr; 32/80 jobs, mostly dev/cutover branches) |
+| CPU used of requested | 58.9% | 81.0% | 96.5% | ok (cleared 4-hr regression) |
+| Jobs over memory request | 2.7% | 3.8% | 23.9% | ok (0 OOMs; post-cutover typecheck 3.8–4.5 GB) |
+| Mean job wall seconds | 84.5 | 84.7 | 82.3 | ok |
+| Tokens per verified result | — | — | 117,733 | insufficient (0 merges in hour) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Post-cutover typecheck resize dispatched.** Across 10 passing post-cutover `typecheck` runs (median **135.5 s**),
+peak RSS dropped from ~11.0 GB to **3,750–4,473 MB** (median **4,268 MB**, max **4,770 MB** across all 20 post-cutover
+runs), yet `onco_modal.py` still bills a **10,752 MiB** floor. Filed `fb-9f730f2f479077caa4f204c9` and dispatched a
+Claude Sonnet 5.5 thread to lower `GATES["typecheck"]` to **5,120 MiB** (~28.5% saving per typecheck job, ~$1.20/day
+at Sun 20 Dec volume).
+
+**Ledger, budget pace, feedback, and opportunities.** No new pool merges landed since 11:00 PM PT (pools 733b–735b ran
+Step 1 checks). Sunday 20 December PT closed at **$13.84** estimated across 1,902 jobs (`typecheck` 237 jobs = $4.78 =
+34.6%); Monday 21 December PT reset at **$0.00** vs $8 hold / $10 cap. Hosted ops feedback now has 4 open and 4
+in-progress items (132 total, queue pending 0) after adding `fb-9f730f2f479077caa4f204c9`. Routing pools to Codex after
+the Monday 21 December 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3%
+share); stopping failed jobs ($23.24/week upper bound, 19.4% share) and `@typescript/native-preview` (14–38 s,
+`fb-31e9b10077b2327be28c76ae`, awaiting owner) remain the largest Modal opportunities.
+
+**Branches and 2-hour live probe.** Local `main`, `fork/main`, and PR 571 are all equal at `14ea45e63` (0/0). Full
+2-hour live probe at 12:00 AM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HTTP 200 at `98fc0cb50` (ancestor of
+`main`), hosted Convex `overview` (98.9 KB), `searchClaims` (`pembrolizumab`, 164.8 KB), and `searchEntities`
+(`breast`, 17.0 KB) all HTTP 200 `success`, and five fixed `aiSearch` questions 5/5 `ai-gateway`
+(`google/gemini-2.5-flash`, 2.23–5.83 s, 0/5 fallbacks; HPV no wrong endpoint; ctDNA ok). However, `5cf1ca4c3`
+(Translation Waves 1–4, merged at `89190a6fc`) modified 4 `packages/convex-explorer/` files (`Claims.tsx`, `api.ts`,
+`transfer.ts`, `transfer.test.ts`) and 3 `packages/convex-mirror/convex/` files (`explorer.js`, `explorerSchema.js`,
+`publicExport.js`) after live build `98fc0cb50`. Coordinator asked to deploy Convex (if not yet deployed for
+`5cf1ca4c3`) and redeploy Explorer from `main`, and to land this review delta. Next 2-hour live probe is due at
+2:00 AM PT.

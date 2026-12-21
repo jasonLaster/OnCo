@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { answerText, composeAnswer, recordFromEntity, retrieveIds } from "./ask";
 import { composeTemplated, type AskEntityRecord } from "./ask-compose";
+import {
+  attributionOf, decidedEndpointCode, endpointCodesIn, linkedGroupNames, paperFigures, resultRegistries, rowEndpointCode,
+  type ResultRegistry,
+} from "./ask-paper-results";
+import { canonicalEndpoint, codeForSlug, slugForCode } from "./canonical-endpoints";
 import type { PaperResult } from "./paper-result";
+import type { PaperResultsV3 } from "./paper-result-v3";
 
 const source = { section: "full-text", text: "Synthetic table." } as const;
 const conflict = (note: string) => ({ note, location: "Abstract", text: "Different reading." });
@@ -141,6 +147,133 @@ describe("disclosures after row and prose selection", () => {
     ])]);
     expect(a.sentences.filter(s => s.field === "source conflict").map(s => s.text)).toEqual([note]);
     expect(answerText(a)).toContain("Arm A, 7%");
+  });
+});
+
+describe("version 3 registries: canonical endpoints, linked arms, subgroups and safety attribution", () => {
+  const trialBase = { population: "Randomised patients", groupBasis: "assigned-treatment", source } as const;
+  const median = (endpoint: string, groups: [string, number][], extra: Partial<PaperResult> = {}) => ({
+    ...trialBase, kind: "median-time-to-event", endpoint, unit: "months", groups: groups.map(([group, m]) => ({ group, median: m })), ...extra,
+  }) as Extract<PaperResult, { kind: "median-time-to-event" }>;
+  const hazard = (endpoint: string, estimate: number) => ({
+    ...trialBase, kind: "relative-effect", endpoint, measure: "hazard-ratio", group: "Drug", referenceGroup: "Placebo", estimate,
+  }) as Extract<PaperResult, { kind: "relative-effect" }>;
+  const texts = (q: string, rows: PaperResult[], registry?: (row: PaperResult) => ResultRegistry | undefined) =>
+    paperFigures(q, rows, registry).map(c => c.text);
+
+  it("reads short codes and long names both ways, longest first and without common lookalikes", () => {
+    expect([...endpointCodesIn("What were the DoR and rPFS?")].sort()).toEqual(["dor", "rpfs"]);
+    expect([...endpointCodesIn("Radiographic progression-free survival")]).toEqual(["rpfs"]);
+    expect([...endpointCodesIn("Second progression-free survival (PFS2)")]).toEqual(["pfs2"]);
+    expect([...endpointCodesIn("Overall response rate")]).toEqual(["orr"]);
+    expect([...endpointCodesIn("Pathological complete response")]).toEqual(["pcr"]);
+    // MMR, PR and PD name mismatch repair, progesterone receptor and PD-1 far more often than an endpoint.
+    expect([...endpointCodesIn("Outcomes in MMR-deficient, PR-positive, PD-L1 high tumours")]).toEqual([]);
+    for (const code of ["dor", "rpfs", "ttp", "dmfs"] as const) {
+      expect(codeForSlug(slugForCode(code))).toBe(code);
+      expect([...endpointCodesIn(slugForCode(code).replace(/-/g, " "))]).toEqual([code]);
+      expect(canonicalEndpoint(code)?.directionOfBenefit).toBe("higher-is-better");
+    }
+  });
+
+  it("finds a row named by another spelling of its endpoint and drops a different response endpoint", () => {
+    const rows = [median("Duration of response", [["Drug", 14.2]]), percent("Objective response rate", "Drug", 41)];
+    const answer = texts("What was the median DoR?", rows);
+    expect(answer[0]).toContain("Duration of response: Drug, median 14.2 months");
+    // "Duration of response" shares "response" with ORR, but ORR does not answer it.
+    expect(texts("What was the duration of response?", rows).join(" ")).not.toContain("41%");
+  });
+
+  it("keeps rPFS from a PFS row but lets a PFS question take a radiographic PFS row", () => {
+    const pfs = median("Progression-free survival", [["Drug", 8.1]]);
+    const rpfs = median("Radiographic progression-free survival", [["Drug", 11.3]]);
+    expect(texts("What was median rPFS?", [pfs, rpfs])).toEqual(["Radiographic progression-free survival: Drug, median 11.3 months."]);
+    expect(texts("What was the median progression-free survival?", [rpfs])[0]).toContain("11.3 months");
+  });
+
+  it("uses only a decided registry id and falls back to the label without a registry", () => {
+    const row = median("Freedom from progression", [["Drug", 9.4]]);
+    const reviewed: ResultRegistry = { endpoint: { label: row.endpoint, code: "ttp", codeFrom: "review" } };
+    expect(texts("What was the median TTP?", [row])).toEqual([]);
+    expect(texts("What was the median TTP?", [row], () => reviewed)[0]).toContain("9.4 months");
+    // A reviewer's "none" is final: the label is not re-read, even where it names a canonical endpoint.
+    const pfs = median("Progression-free survival", [["Drug", 8.1]]);
+    expect(rowEndpointCode(pfs)).toBe("pfs");
+    expect(rowEndpointCode(pfs, { endpoint: { label: pfs.endpoint, reviewedNone: true } })).toBeUndefined();
+    // A registry built for another label is not this row's.
+    expect(rowEndpointCode(pfs, reviewed)).toBe("pfs");
+  });
+
+  it("never treats a version 3 label rule or a suggestion as a decision", () => {
+    const endpoint = (extra: object) => ({ label: "Partial response", ...extra }) as PaperResultsV3["endpoints"][string];
+    expect(decidedEndpointCode(endpoint({ code: "orr", codeFrom: "review", canonical: "orr", idFrom: "review" }))).toBe("orr");
+    expect(decidedEndpointCode(endpoint({ code: "os", codeFrom: "label", canonical: "os", idFrom: "label" }))).toBe("os");
+    expect(decidedEndpointCode(endpoint({ code: "pr", codeFrom: "rule" }))).toBeUndefined();
+    expect(decidedEndpointCode(endpoint({ suggestedCode: "pr", idFrom: "review" }))).toBeUndefined();
+  });
+
+  it("builds row views from a version 3 document: decided ids, arm links both ways, strata and table attribution", () => {
+    const doc = {
+      pmid: "1",
+      groups: {
+        "arm-a": { label: "Arm A", arm: { record: "trial-x", name: "Olaparib maintenance", by: "review" } },
+        "arm-b": { label: "Arm B", sameAs: "placebo" },
+        placebo: { label: "Placebo" },
+      },
+      endpoints: {
+        pfs: { label: "Progression-free survival", canonical: "pfs", idFrom: "label", code: "pfs", codeFrom: "label" },
+        pr: { label: "Partial response", code: "pr", codeFrom: "rule" },
+        none: { label: "Freedom from progression", idFrom: "review", suggestedCode: "ttp" },
+        ae: { label: "Adverse events", canonical: "adverse-events", idFrom: "label", code: "adverse-events", codeFrom: "label" },
+      },
+      subgroupFamilies: { histology: { levels: [{ key: "nsq", definition: "Non-squamous histology" }] } },
+      results: [
+        { kind: "estimate", endpoint: "pfs", strata: ["nsq"] }, { kind: "estimate", endpoint: "pr" },
+        { kind: "estimate", endpoint: "none" }, { kind: "table", endpoint: "ae", attribution: "treatment-related" },
+      ],
+    } as unknown as PaperResultsV3;
+    const [pfs, pr, none, ae] = resultRegistries(doc);
+    expect(pfs.endpoint).toMatchObject({ code: "pfs", codeFrom: "label" });
+    expect(pfs.strata).toEqual(["Non-squamous histology"]);
+    expect(pr.endpoint?.code).toBeUndefined();
+    expect(none.endpoint).toMatchObject({ reviewedNone: true });
+    expect(none.endpoint?.code).toBeUndefined();
+    expect(ae.attribution).toBe("treatment-related");
+    expect(linkedGroupNames("Arm A", pfs)).toEqual(["Olaparib maintenance"]);
+    expect(linkedGroupNames("Arm B", pfs)).toEqual(["Placebo"]);
+    expect(linkedGroupNames("Placebo", pfs)).toEqual(["Arm B"]);
+    expect(linkedGroupNames("Arm A")).toEqual([]);
+  });
+
+  it("lets a question name a linked designed arm and a subgroup level the row reports", () => {
+    const arms = median("Progression-free survival", [["Arm A", 19.1], ["Arm B", 5.5]], { population: "Randomised cohort" });
+    // Without the link, the population word is the only match beyond the endpoint, and the pooled row wins.
+    const pooled = median("Progression-free survival", [["Pooled", 7.2]], { population: "Maintenance cohort, pooled" });
+    const groups = { "Arm A": { arm: { record: "trial-x", name: "Olaparib maintenance", by: "review" as const } } };
+    const q = "What was median progression-free survival with olaparib maintenance?";
+    expect(paperFigures(q, [pooled, arms], () => ({ groups }))[0].row).toBe(arms);
+    expect(paperFigures(q, [pooled, arms], () => undefined)[0].row).toBe(pooled);
+    const itt = median("Progression-free survival", [["Drug", 6.1]]);
+    const stratum = median("Progression-free survival", [["Drug", 9.8]], { subgroup: { definition: "Stratum B", basis: "measured-characteristic" } });
+    const levels = (row: PaperResult) => row === stratum ? { strata: ["Non-squamous histology"] } : undefined;
+    const asked = "What was median progression-free survival in non-squamous histology?";
+    expect(paperFigures(asked, [itt, stratum], levels)[0].row).toBe(stratum);
+    expect(paperFigures(asked, [itt, stratum])[0].row).toBe(itt);
+  });
+
+  it("keeps a treatment-related question from an any-cause row, by registry modifiers or by the label", () => {
+    const anyCause = hazard("Any-cause grade 3 or higher adverse events", 1.9);
+    const related = hazard("Treatment-related grade 3 or higher adverse events", 2.4);
+    const q = "What was the hazard ratio for treatment-related grade 3 or higher adverse events?";
+    expect(texts(q, [anyCause, related]).join(" ")).not.toContain("1.9");
+    expect(texts(q, [anyCause, related])[0]).toContain("hazard ratio 2.4");
+    const bare = hazard("Grade 3 or higher adverse events", 1.7);
+    const decided: ResultRegistry = { endpoint: { label: bare.endpoint, code: "adverse-events", codeFrom: "label", modifiers: ["any-cause"] } };
+    expect(attributionOf(bare.endpoint)).toBeUndefined();
+    expect(attributionOf(bare.endpoint, decided)).toBe("any-cause");
+    expect(texts(q, [bare])[0]).toContain("1.7");
+    expect(texts(q, [bare], () => decided)).toEqual([]);
+    expect(attributionOf("Grade 3 uterine bleeding unrelated to treatment")).toBeUndefined();
   });
 });
 

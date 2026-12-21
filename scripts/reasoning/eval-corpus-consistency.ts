@@ -12,8 +12,9 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { recordFromEntity, sentences, type EntityLike } from "@/lib/ask";
-import { resultConflicts } from "@/lib/ask-paper-results";
+import { linkedGroupNames, resultConflicts, resultRegistries, type ResultRegistry } from "@/lib/ask-paper-results";
 import type { PaperResult } from "@/lib/paper-result";
+import { parseEndpoint } from "@/lib/paper-result-v2-migrate";
 import type { Paper, Trial } from "@/lib/schema";
 import { jatsGroupFields, reviewedAnalyses, reviewedSeries, type ReviewedAnalysis } from "./trial-card-analyses";
 
@@ -260,7 +261,7 @@ const terminology: Terms[] = [
 ];
 
 const readerPattern = /\b(?:by |on )?(?:(?:blinded )?independent (?:central |radiology )?review(?: committee)?|central (?:assessment|review)|bicr|birc|(?:local )?investigator (?:assessment|assessed))\b/gi;
-function readerOf(label: string) {
+function readerOf(label: string): "local" | "central" | undefined {
   const match = label.replace(/[‐‑–-]/g, " ").match(readerPattern)?.[0];
   return match && /investigator/i.test(match) ? "local" : match ? "central" : undefined;
 }
@@ -350,6 +351,81 @@ type Candidate = { row: Result; indices: number[] };
 const skipReasons = ["endpoint", "trialOrAnalysis", "measureOrTime", "arms", "ambiguous", "noComparableField"] as const;
 type Skip = typeof skipReasons[number];
 
+// ---------------------------------------------------------------------------------------------------------------
+// The version 3 registries, read only after the label vocabulary above found no row or no arm alignment. They can
+// turn a skip into a comparison, never change one that the labels already settle.
+
+/** The registry view of each stored row of one paper (`resultRegistries` in src/lib/ask-paper-results.ts). */
+type Registry = (row: PaperResult) => ResultRegistry | undefined;
+/** What a canonical match established beyond the endpoint: a card's slice that names the row's own subgroup, and
+ * who read the outcome on each side. */
+type Linked = { scoped?: boolean; cardReader?: "local" | "central"; rowReader?: "local" | "central" };
+
+// Words that decide which outcome a label means beyond its id. A reviewed id carries no modifiers, so these are
+// read off both labels and must agree: a treatment-related card never matches an any-cause row.
+const qualifierPatterns: [string, RegExp][] = [
+  ["treatment-related", /\b(?:(?:treatment|drug|trial)[- ]related|related to (?:study )?(?:treatment|drug)|traes?)\b/i],
+  ["unrelated", /\bunrelated\b/i],
+  ["any-cause", /\b(?:any[- ]cause|all[- ]cause|regardless of (?:attribution|cause))\b/i],
+  ["serious", /\bserious\b/i],
+  ["immune", /\bimmune[- ](?:related|mediated)\b/i],
+  ["emergent", /\btreatment[- ]emergent\b/i],
+  ["confirmed", /\bconfirmed\b/i],
+  ["any-grade", /\b(?:any|all)[- ]grades?\b/i],
+  ["fatal", /\b(?:fatal|grade 5)\b/i],
+  ["leading-to", /\b(?:leading to|resulting in|requiring|discontinu\w+|interrupt\w+|reduc\w+)\b/i],
+  ["restricted-mean", /\brestricted mean\b/i],
+];
+const qualifiers = (label: string) => qualifierPatterns.filter(([, re]) => re.test(label)).map(([k]) => k).join(",");
+const assessors = new Set(["investigator-assessed", "centrally-assessed"]);
+
+// What a label's remaining words say once its outcome is read. Reader, analysis role, whole population and
+// landmark are checked from the card's own words elsewhere; anything left is a slice of the outcome.
+function residualScope(scope?: string) {
+  return normalizeTimes(scope ?? "").replace(/[‐‑–-]/g, " ").replace(readerPattern, " ").replace(populationPattern, " ")
+    .replace(/\b(?:blinded|independent(?:ly)?|central(?:ly)?|investigators?|assess(?:ed|ment)|review|recist(?: v?1\.1)?)\b/g, " ")
+    .replace(/\b(?:co ?primary|primary(?: analysis| end ?point)?|overall|all (?:randomi[sz]ed )?(?:patients|participants)|all comers)\b/g, " ")
+    .replace(/\b(?:at |through )?(?:\d+(?:\.\d+)? (?:months?|years?|weeks?|days?)|(?:month|year|week|day) \d+)\b/g, " ")
+    .replace(/\b(?:median|rate|by|per|on|according to)\b/g, " ").replace(/[(),;:]/g, " ").replace(/\s+/g, " ").trim();
+}
+// "Non-squamous", "non squamous" and "nonsquamous" are one word here, on both sides.
+const scopeWords = (s: string) => s.toLowerCase().replace(/[‐‑–-]/g, " ").replace(/\bnon\s+(?=[a-z])/g, "non")
+  .split(/[^a-z0-9≥≤<>+%.]+/).filter(w => w && !/^(?:and|or|the|of|with|a|an|in|patients|participants)$/.test(w));
+
+function readerOfModifiers(modifiers?: readonly string[]): Linked["rowReader"] {
+  return modifiers?.includes("centrally-assessed") ? "central" : modifiers?.includes("investigator-assessed") ? "local" : undefined;
+}
+function cardReader(label: string): Linked["cardReader"] {
+  const text = label.replace(/[‐‑–-]/g, " ");
+  return readerOf(text) ?? (/\b(?:independent(?:ly)?|central(?:ly)?|bicr|birc)\b/i.test(text) ? "central"
+    : /\binvestigator\b/i.test(text) ? "local" : undefined);
+}
+
+/**
+ * The card names the row's endpoint by its canonical id. The row's id must be decided (reviewed, or version 2's
+ * reading of its label), never a version 3 rule or a suggestion. Grade and qualifiers must agree. A row whose label
+ * carries its own slice is not this outcome. A card's slice must name the row's own subgroup, word for word.
+ */
+function canonicalMatch(card: string, r: Result, registry: ResultRegistry | undefined): Linked | undefined {
+  const e = registry?.endpoint;
+  if (!e?.code || e.label !== r.endpoint) return;
+  const parsed = parseEndpoint(card);
+  if (parsed.mixed || parsed.canonical !== e.code || qualifiers(card) !== qualifiers(r.endpoint)) return;
+  const outcome = (m?: readonly string[]) => (m ?? []).filter(x => !assessors.has(x)).sort().join(",");
+  if (e.codeFrom === "label" && outcome(parsed.modifiers) !== outcome(e.modifiers)) return;
+  const rowGrade = e.grade ?? ("adverseEventGrade" in r ? r.adverseEventGrade : undefined);
+  if (!!parsed.grade !== !!rowGrade || (parsed.grade && rowGrade && (parsed.grade.minimum !== rowGrade.minimum
+    || (parsed.grade.maximum ?? 5) !== (rowGrade.maximum ?? 5)))) return;
+  // A reviewed id says which outcome a label is, not what slice of it the label prints.
+  if (e.codeFrom === "review" ? /\b(?:by|in|among|after|before|according to|stratified|versus|vs)\b/i.test(r.endpoint) : residualScope(e.scope)) return;
+  const readers = { cardReader: cardReader(card), rowReader: readerOfModifiers(e.modifiers) };
+  const slice = residualScope(parsed.scope);
+  if (!slice) return readers;
+  const definition = new Set(scopeWords([r.subgroup?.definition ?? "", ...registry?.strata ?? []].join(" ")));
+  const words = scopeWords(slice);
+  return r.subgroup && words.length && words.every(w => definition.has(w)) ? { ...readers, scoped: true } : undefined;
+}
+
 const digest = (text: string) => createHash("sha256").update(text).digest("base64");
 
 // Region pN means the Nth descendant paragraph of <body>, starting at 1.
@@ -393,7 +469,7 @@ function sameAnalysis(r: Result, a: ReviewedAnalysis) {
     && (!a.definition || r.endpointDefinition === a.definition);
 }
 
-function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Article["analysisTiming"], review?: ReviewedAnalysis) {
+function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Article["analysisTiming"], review?: ReviewedAnalysis, linked?: Linked) {
   if (r.analysisUnit && r.analysisUnit !== "patients") return false;
   if ("adverseEventGrade" in r && r.adverseEventGrade) {
     const grade = /\bgrades?\s*([1-5])(?:\s*(?:or|to|and|[-–])\s*([1-5])| (or higher|or worse))?\b/i.exec(endpointKey(o.endpoint.replace(/([1-5])[-–]([1-5])\b/g, "$1 to $2")));
@@ -404,9 +480,10 @@ function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Artic
     && /\b(?:grade[s]?\s*[≥>]?\s*\d|adverse events?|toxicity)\b/i.test(o.endpoint);
   if (/\b(?:per.protocol|safety (?:population|set))\b/i.test(r.population)
     && r.analysisSet !== "per-protocol" && r.analysisSet !== "safety") return false;
-  if (!review && (r.subgroup || (r.analysisMethod && r.analysisMethod !== "itt"))) return false;
+  if (!review && ((r.subgroup && !linked?.scoped) || (r.analysisMethod && r.analysisMethod !== "itt"))) return false;
   if (/\b(?:extension cohort|expanded population)\b/i.test(r.population)
-    || (!review && /\b(?:subgroup|subset|per.protocol)\b/i.test(r.population))
+    || (!review && /\b(?:per.protocol)\b/i.test(r.population))
+    || (!review && !linked?.scoped && /\b(?:subgroup|subset)\b/i.test(r.population))
     || (!review && !safety && /\bsafety (?:population|set)\b/i.test(r.population))
     // ALPINE mentions sensitivity analyses after its overall contrast.
     // The hashed Results paragraph isolates the overall follow-up and HR.
@@ -427,11 +504,13 @@ function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Artic
     && !(rowSet === "evaluable" && /by matching score/i.test(o.endpoint))) return false;
   if (explicit === "intention-to-treat" && /\b(?:evaluable|modified.intention|mITT|as.treated)\b/i.test(r.population)) return false;
   if (o.analysis && r.nAnalysed !== undefined && o.analysis.n !== r.nAnalysed) return false;
-  const reader = readerOf(o.endpoint) ?? readerOf(terms?.endpoints?.[o.endpoint] ?? "") ?? terms?.reader;
+  const reader = readerOf(o.endpoint) ?? readerOf(terms?.endpoints?.[o.endpoint] ?? "") ?? terms?.reader ?? linked?.cardReader;
   if (r.reader && readerOf(r.endpoint) && r.reader !== readerOf(r.endpoint)) return false;
-  const observed = r.reader ?? readerOf(r.endpoint) ?? ("assessment" in r ? readerOf(r.assessment ?? "") : undefined);
+  const observed = r.reader ?? readerOf(r.endpoint) ?? ("assessment" in r ? readerOf(r.assessment ?? "") : undefined) ?? linked?.rowReader;
   if (reader && observed && reader !== observed) return false;
   if (!review && readerOf(o.endpoint) && !observed && reader !== terms?.reader) return false;
+  // A card that names its reader is compared only with a row that states the same one.
+  if (linked?.cardReader && !observed) return false;
   if (!reader && observed && !terms?.endpoints?.[o.endpoint]) return false;
   const description = [o.endpoint, ...o.arms.map(a => a.note)].join(" ");
   if (/\b(?:interim|final)\b/i.test(description) && /\b(?:interim|final)\b/i.test(r.endpoint)
@@ -490,11 +569,18 @@ function compatibleMeasure(o: Outcome, r: Result, endpoint: string, review?: Rev
   return time === rowTime && (!assessment || assessment === time);
 }
 
-function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = []) {
+function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = [], registry?: ResultRegistry) {
   const keys = o.arms.map(a => armKey(terms?.arms?.[a.name] ?? a.name));
   if (!keys.length || keys.some(k => !k) || new Set(keys).size !== keys.length) return;
+  // The card arm a group is: by its label, or by the designed arm or same-as label a reviewer or the arm's exact
+  // name linked it to. A group that could be two card arms is no alignment.
+  const armOf = (group: string) => {
+    const names = new Set([armKey(group), ...linkedGroupNames(group, registry).map(armKey)]);
+    const found = keys.flatMap((k, i) => names.has(k) ? [i] : []);
+    return found.length === 1 ? found[0] : found.length ? -2 : -1;
+  };
   if (r.kind === "relative-effect") {
-    if (keys.length === 2 && armKey(r.group!) === keys[0] && armKey(r.referenceGroup!) === keys[1]) return [0, 1];
+    if (keys.length === 2 && armOf(r.group!) === 0 && armOf(r.referenceGroup!) === 1) return [0, 1];
     return;
   }
   const historical = r.kind === "reported-percentage" && r.comparisonContext?.comparatorKind === "historical"
@@ -502,7 +588,8 @@ function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = []
   if (omitted.length && ((!historical && (r.kind !== "landmark-rate" || keys.length < 2))
     || omitted.some(name => r.groups.filter(g => g.group === name).length !== 1 || keys.includes(armKey(name))))) return;
   if (!r.groups || keys.length + omitted.length !== r.groups.length || (keys.length + omitted.length === 1) !== (r.groupBasis === "single-group")) return;
-  const indices = r.groups.map(g => omitted.includes(g.group) ? -1 : keys.indexOf(armKey(g.group)));
+  const indices = r.groups.map(g => omitted.includes(g.group) ? -1 : armOf(g.group));
+  if (indices.some(i => i === -2)) return;
   if (indices.filter(i => i < 0).length === omitted.length && keys.every((_, i) => indices.includes(i))) return indices;
 }
 
@@ -530,7 +617,7 @@ const contrasts = [
 ];
 
 function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], differences: Difference[], multipleTrials: boolean, timing?: Article["analysisTiming"],
-  member?: ReviewedAnalysis): number | Skip {
+  member?: ReviewedAnalysis, registry?: Registry): number | Skip {
   let checked = 0;
   function check(r: PaperResult, field: Field, card: number | undefined, verified: unknown, index?: number, printed?: string) {
     if (card === undefined || typeof verified !== "number") return;
@@ -630,7 +717,7 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
       if (!names.delete(arm)) return "arms";
       const selected = o.arms.find(a => a.name === arm)!;
       const result = compare(trial, { ...o, arms: [selected], hr: undefined, ci: undefined, p: undefined },
-        pmid, rows, found, multipleTrials, timing, { ...analysis, trial, pmid, card: o.endpoint, rows: [row], arms: { [arm]: group } });
+        pmid, rows, found, multipleTrials, timing, { ...analysis, trial, pmid, card: o.endpoint, rows: [row], arms: { [arm]: group } }, registry);
       if (typeof result === "string") return result;
       total += result;
     }
@@ -661,22 +748,25 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     } : vocabulary.find(t => t.cohort === r.cohort);
     const alias = terms?.endpoints?.[o.endpoint];
     const key = endpointKey(alias ?? o.endpoint);
-    if (!key || key !== endpointKey(r.endpoint)) continue;
+    // With registries, a card that names no row by its words may name one by its canonical id.
+    const reg = registry?.(r);
+    const linked = key && key === endpointKey(r.endpoint) ? undefined : registry && !review ? canonicalMatch(alias ?? o.endpoint, r, reg) : undefined;
+    if (!key || (key !== endpointKey(r.endpoint) && !linked)) continue;
     stage = Math.max(stage, 1);
     if (multipleTrials && !terms?.cohort) continue;
     if (!review && !o.analysis && !populationOf(o.endpoint) && !terms?.set && !r.subgroup && r.analysisSet
       && ["modified-intention-to-treat", "as-treated", "evaluable", "per-protocol"].includes(r.analysisSet)
       && !(o.primary && r.analysisSet === "per-protocol" && r.analysis !== "primary" && r.analysis !== "co-primary")
-      && !/by matching score/i.test(o.endpoint) && compatibleMeasure(o, r, o.endpoint) && armIndices(o, r, terms)) {
+      && !/by matching score/i.test(o.endpoint) && compatibleMeasure(o, r, o.endpoint) && armIndices(o, r, terms, [], reg)) {
       competingSet = true;
     }
-    if (!compatibleAnalysis(o, r, terms, timing, review)) continue;
+    if (!compatibleAnalysis(o, r, terms, timing, review, linked)) continue;
     stage = Math.max(stage, 2);
     // The card retains its landmark even when a scoped alias removes population text.
     const endpoint = alias && (/follow.up|update|final, /i.test(o.endpoint) || review?.definition) && r.kind !== "landmark-rate" ? alias : o.endpoint;
     if (!compatibleMeasure(o, r, endpoint, review)) continue;
     stage = Math.max(stage, 3);
-    const indices = armIndices(o, r, terms, review?.omitGroups);
+    const indices = armIndices(o, r, terms, review?.omitGroups, reg);
     if (indices) matched.push({ row: r, indices });
   }
   if (!matched.length) return skipReasons[stage];
@@ -1003,11 +1093,33 @@ const floors = {
 };
 const limits = { differences: 0, stale: 0, unreferenced: 0, paperDifferences: 0 };
 
-export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
+/**
+ * `registries` gives each paper's version 3 registry view, one entry per stored row in order (`resultRegistries`).
+ * An outcome the labels skip at its endpoint or arms is retried with it: a decided canonical id, a reviewed or
+ * exact-name arm link, a same-as decision or the row's own subgroup definition can then align the card.
+ */
+export function evaluateConsistency(trials: Card[], papers: Article[], results: Results,
+  registries?: (pmid: string) => readonly (ResultRegistry | undefined)[] | undefined) {
   const differences: Difference[] = [];
   const paperDifferences: PaperDifference[] = [];
   let prosePapers = 0, bodyConflictRows = 0, proseConflictRows = 0, proseConflictPmids = 0, comparableConflicts = 0, participantChecks = 0;
   const skipped = Object.fromEntries(skipReasons.map(k => [k, 0])) as Record<Skip, number>;
+  const skippedOutcomes: { trial: string; pmid: string; endpoint: string; reason: Skip }[] = [];
+  const linkedOutcomes: { trial: string; pmid: string; endpoint: string; skipped: Skip; fields: number }[] = [];
+  const views = new Map<string, Registry | undefined>();
+  function registryOf(pmid: string): Registry | undefined {
+    if (!registries) return;
+    if (!views.has(pmid)) {
+      const list = registries(pmid);
+      const rows = results[pmid];
+      // The registry must be of these very rows, in their order. Anything else is not used.
+      const byRow = list && list.length === rows.length
+        && list.every((v, i) => !v?.endpoint || ("endpoint" in rows[i] && v.endpoint.label === (rows[i] as Result).endpoint))
+        ? new Map(rows.map((r, i) => [r, list[i]] as const)) : undefined;
+      views.set(pmid, byRow && (r => byRow.get(r)));
+    }
+    return views.get(pmid);
+  }
   const stalePapers: { pmid: string; field: string; text: string }[] = [];
   const withoutAsk: string[] = [];
   const unreferenced: { pmid: string; row: string }[] = [];
@@ -1059,9 +1171,25 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
       if (!pmid || !results[pmid].some(body)) continue;
       withFullText++;
       const paper = owners.get(pmid);
-      if (paper?.trials.length && !paper.trials.includes(trial.id)) { skipped.trialOrAnalysis++; continue; }
-      const count = compare(trial.id, o, pmid, results[pmid], differences, (paper?.trials.length ?? 0) > 1, paper?.analysisTiming);
-      if (typeof count === "string") { skipped[count]++; continue; }
+      if (paper?.trials.length && !paper.trials.includes(trial.id)) {
+        skipped.trialOrAnalysis++;
+        skippedOutcomes.push({ trial: trial.id, pmid, endpoint: o.endpoint, reason: "trialOrAnalysis" });
+        continue;
+      }
+      let count = compare(trial.id, o, pmid, results[pmid], differences, (paper?.trials.length ?? 0) > 1, paper?.analysisTiming);
+      if (count === "endpoint" || count === "arms") {
+        const registry = registryOf(pmid);
+        const retry = registry && compare(trial.id, o, pmid, results[pmid], differences, (paper?.trials.length ?? 0) > 1, paper?.analysisTiming, undefined, registry);
+        if (typeof retry === "number") {
+          linkedOutcomes.push({ trial: trial.id, pmid, endpoint: o.endpoint, skipped: count, fields: retry });
+          count = retry;
+        }
+      }
+      if (typeof count === "string") {
+        skipped[count]++;
+        skippedOutcomes.push({ trial: trial.id, pmid, endpoint: o.endpoint, reason: count });
+        continue;
+      }
       compared++;
       if (reviewedAnalyses.some(a => a.jats && a.trial === trial.id && a.pmid === pmid && a.card === o.endpoint)) jatsCorroborated++;
       fields += count;
@@ -1099,7 +1227,8 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   // Keep the report keys for existing consumers. Every trial or paper difference fails the check.
   const newDifferences = differences;
   const newPaperDifferences = paperDifferences;
-  const counts = { linkedTrials, outcomes, withFullText, compared, fields, jatsCorroborated, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
+  const counts = { linkedTrials, outcomes, withFullText, compared, fields, jatsCorroborated, registryCompared: linkedOutcomes.length,
+    registryFields: linkedOutcomes.reduce((n, l) => n + l.fields, 0), fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     prosePapers, proseConflictPmids, proseConflictRows, bodyConflictRows, comparableConflicts, participantChecks, paperDifferences: paperDifferences.length,
     newPaperDifferences: newPaperDifferences.length, differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
@@ -1107,7 +1236,7 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
   if (counts.paperDifferences > limits.paperDifferences) belowFloor.push("New paper differences");
-  return { counts, paperDifferences, newPaperDifferences, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
+  return { counts, paperDifferences, newPaperDifferences, skipped, skippedOutcomes, linkedOutcomes, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 
@@ -1118,14 +1247,22 @@ async function main() {
   // paper-results includes ingestionPools, as does the graph's reportedResults.
   const { paperResults } = await import("@/data/paper-results");
   const { graph } = await import("@/lib/graph");
+  const { paperResultsV3Reader } = await import("@/lib/paper-results-v3");
   const g = graph();
-  const report = evaluateConsistency(g.kind("trial"), g.kind("paper"), paperResults);
+  // Registry views need no reasoning cohort ids: a parent label becomes a population of its paper.
+  const v3 = paperResultsV3Reader(new Set<string>());
+  const registries = (pmid: string) => {
+    const doc = v3.get(pmid);
+    return doc && resultRegistries(doc);
+  };
+  const report = evaluateConsistency(g.kind("trial"), g.kind("paper"), paperResults, registries);
   recordEval(report);
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log("Corpus cross-surface consistency", report.counts);
     if (values.verbose) {
       console.log("Skipped full-text outcomes", report.skipped);
+      for (const item of report.linkedOutcomes) console.log("Aligned by the v3 registry", JSON.stringify(item));
       for (const item of [...report.differences, ...report.paperDifferences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
     }
     if (report.belowFloor.length) console.log(report.belowFloor.join(", "));

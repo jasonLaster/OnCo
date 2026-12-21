@@ -1,8 +1,158 @@
 /** Select from the reviewed rows already attached to a retrieved paper. No corpus import,
  * arithmetic on estimates, or transfer of denominators between rows. */
+import { CANONICAL_ENDPOINT_TABLE, canonicalEndpoint, type CanonicalCode } from "./canonical-endpoints";
 import type { PaperResult } from "./paper-result";
+import type { PaperResultsV3 } from "./paper-result-v3";
 import { asksForSafety, isSafetyCount, printedPercent, safetyFigures } from "./ask-safety";
 import { tokenize } from "./semantic";
+
+// ---------------------------------------------------------------------------------------------------------------
+// What the version 3 registries say about one stored row. Built by a caller that has the corpus; this module never
+// loads it. Ask and the corpus consistency check read the same view, so they apply the same provenance rule.
+
+type Grade = { minimum: number; maximum?: number };
+/** A designed arm a group label is linked to, and whether its name or a reviewer made the link. */
+export type GroupLink = { arm?: { record: string; name: string; by: "name" | "review" }; sameAs?: readonly string[] };
+export type ResultRegistry = {
+  endpoint?: {
+    label: string;
+    /** Only a decided id: a reviewer's ("review") or version 2's reading of the label ("label"). A version 3 label
+     * rule and a suggestion for a reviewer are proposals, never decisions, and are left out. */
+    code?: CanonicalCode;
+    codeFrom?: "review" | "label";
+    /** A reviewer read the paper and found that no canonical id fits this label. */
+    reviewedNone?: boolean;
+    /** Read off the label with the id; absent for a reviewed id, which says only which outcome it is. */
+    modifiers?: readonly string[];
+    grade?: Grade;
+    scope?: string;
+  };
+  /** Group labels of the paper, with the designed arm and the same-as labels a reviewer or the arm's name gave. */
+  groups?: Readonly<Record<string, GroupLink>>;
+  /** Definitions of the subgroup levels this row reports. */
+  strata?: readonly string[];
+  /** For an adverse-event table: whose events it counts, when the table says. */
+  attribution?: "any-cause" | "treatment-related";
+};
+
+/** The decided canonical id of a version 3 endpoint, or undefined. Never a rule's match or a suggestion. */
+export function decidedEndpointCode(e: PaperResultsV3["endpoints"][string] | undefined): CanonicalCode | undefined {
+  return e?.code && (e.codeFrom === "review" || e.codeFrom === "label") ? e.code : undefined;
+}
+
+/** One registry view per stored row, in the order of the paper's results (the v3 migration keeps that order). */
+export function resultRegistries(doc: PaperResultsV3): ResultRegistry[] {
+  const groups: Record<string, GroupLink> = {};
+  for (const g of Object.values(doc.groups)) {
+    const link: { arm?: GroupLink["arm"]; sameAs: string[] } = { sameAs: [] };
+    if (g.arm && (g.arm.by === "name" || g.arm.by === "review")) link.arm = g.arm;
+    groups[g.label] = link;
+  }
+  // A same-as decision links both labels, whichever one the review file named.
+  for (const g of Object.values(doc.groups)) {
+    const other = g.sameAs && doc.groups[g.sameAs]?.label;
+    if (!other) continue;
+    (groups[g.label].sameAs as string[]).push(other);
+    (groups[other].sameAs as string[]).push(g.label);
+  }
+  const levels = new Map(Object.values(doc.subgroupFamilies).flatMap(f => f.levels.map(l => [l.key, l.definition] as const)));
+  return doc.results.map(r => {
+    const e = r.endpoint ? doc.endpoints[r.endpoint] : undefined;
+    const code = decidedEndpointCode(e);
+    const reviewedNone = !!e && !e.canonical && (e.idFrom === "review" || doc.decisions?.endpoints?.[e.label]?.decision === "none");
+    const out: ResultRegistry = { groups };
+    if (e) out.endpoint = {
+      label: e.label, code, codeFrom: code ? e.codeFrom as "review" | "label" : undefined, reviewedNone,
+      modifiers: code ? e.modifiers : undefined, grade: code ? e.grade : undefined, scope: code ? e.scope : undefined,
+    };
+    const strata = (r.strata ?? []).flatMap(k => levels.get(k) ?? []);
+    if (strata.length) out.strata = strata;
+    if (r.kind === "table" && r.attribution) out.attribution = r.attribution;
+    return out;
+  });
+}
+
+/** The designed-arm and same-as names a group label is linked to. Empty without a registry. */
+export function linkedGroupNames(label: string, registry?: ResultRegistry): string[] {
+  const link = registry?.groups?.[label];
+  return link ? [...(link.arm ? [link.arm.name] : []), ...(link.sameAs ?? [])] : [];
+}
+
+// Abbreviations that name one endpoint in oncology reports. Codes such as pr, pd, sd and mmr are left out:
+// progesterone receptor, PD-1 or PD-L1, a standard deviation and mismatch repair are commoner readings.
+const ABBREVIATIONS = new Set([
+  "os", "pfs", "rpfs", "pfs2", "dfs", "idfs", "ddfs", "efs", "rfs", "drfs", "lrfs", "mfs", "dmfs", "bcrfs", "css",
+  "ttp", "ttr", "tfst", "dor", "pcr", "mpr", "orr", "dcr", "cbr", "vgpr",
+]);
+// Long forms that differ from a slug but name the same row in reports.
+const ALIASES: [string, CanonicalCode][] = [
+  ["overall response", "orr"], ["relapse free survival", "rfs"], ["cancer specific survival", "css"],
+  ["disease control rate", "dcr"], ["clinical benefit rate", "cbr"], ["objective response rate", "orr"],
+];
+const PHRASES: [RegExp, CanonicalCode][] = [
+  ...CANONICAL_ENDPOINT_TABLE.flatMap(row => [
+    ...(ABBREVIATIONS.has(row.code) ? [[row.code, row.code] as const] : []),
+    [row.slug.replace(/-/g, " "), row.code] as const,
+  ]),
+  ...ALIASES,
+].sort((a, b) => b[0].length - a[0].length).map(([phrase, code]): [RegExp, CanonicalCode] => [new RegExp("\\b" + phrase + "\\b", "g"), code]);
+
+function endpointText(s: string) {
+  return s.normalize("NFKC").toLowerCase().replace(/[\u2010-\u2015\u2212-]/g, " ").replace(/\bpathological\b/g, "pathologic")
+    .replace(/\btumor\b/g, "tumour").replace(/\s+/g, " ");
+}
+
+/** Canonical endpoints a text names by short code or long name, longest first, so "radiographic progression-free
+ * survival" is rPFS alone and never also PFS. */
+export function endpointCodesIn(text: string): ReadonlySet<CanonicalCode> {
+  const cached = codeCache.get(text);
+  if (cached) return cached;
+  let s = endpointText(text);
+  const codes = new Set<CanonicalCode>();
+  for (const [re, code] of PHRASES) {
+    // Mask each match so a shorter name inside it ("progression-free survival" in rPFS) is not read again.
+    s = s.replace(re, () => { codes.add(code); return " | "; });
+  }
+  // Registries repeat a few hundred endpoint labels across many rows. Bound the cache for a long-lived page.
+  if (codeCache.size > 5000) codeCache.clear();
+  codeCache.set(text, codes);
+  return codes;
+}
+const codeCache = new Map<string, ReadonlySet<CanonicalCode>>();
+
+/** A row's endpoint id. With a registry, only a decided id counts: a reviewed "none", a label rule or a suggestion
+ * leaves the row without one, never re-read from its label. Without a registry, the label is read as version 2 reads
+ * it, and only a label naming one endpoint gets an id. */
+export function rowEndpointCode(row: PaperResult, registry?: ResultRegistry): CanonicalCode | undefined {
+  if (!("endpoint" in row)) return;
+  if (registry?.endpoint && registry.endpoint.label === row.endpoint) return registry.endpoint.code;
+  const codes = endpointCodesIn(row.endpoint);
+  return codes.size === 1 ? [...codes][0] : undefined;
+}
+
+const slugOf = (code: CanonicalCode) => canonicalEndpoint(code)!.slug;
+/** The row answers the asked endpoint, or a more specific form of it (asked PFS, row radiographic PFS). */
+function answers(asked: CanonicalCode, row: CanonicalCode) {
+  return asked === row || slugOf(row).endsWith("-" + slugOf(asked));
+}
+/** A different outcome of the same kind, or a broader one than asked (asked rPFS, row PFS). Death endpoints are
+ * left to the word rules: mortality counts and survival times answer each other's questions in registries. */
+function contradicts(asked: CanonicalCode, row: CanonicalCode) {
+  const a = canonicalEndpoint(asked)!, r = canonicalEndpoint(row)!;
+  return slugOf(asked).endsWith("-" + slugOf(row)) || (a.family === r.family && (a.family === "event" || a.family === "response"));
+}
+
+const relatedWords = /\b(?:(?:drug|treatment|trial)[- ]related|traes?|related to (?:study )?(?:drug|treatment))\b/i;
+const anyCauseWords = /\b(?:any[- ]cause|all[- ]cause|regardless of (?:cause|attribution))\b/i;
+/** Whose adverse events a row counts: a table's stated attribution, the label's decided modifiers, then its words. */
+export function attributionOf(text: string, registry?: ResultRegistry): "treatment-related" | "any-cause" | undefined {
+  if (registry?.attribution) return registry.attribution;
+  const modifiers = registry?.endpoint?.modifiers ?? [];
+  if (modifiers.includes("treatment-related")) return "treatment-related";
+  if (modifiers.includes("any-cause")) return "any-cause";
+  if (/\bunrelated\b/i.test(text)) return;
+  return relatedWords.test(text) ? "treatment-related" : anyCauseWords.test(text) ? "any-cause" : undefined;
+}
 
 const expansions: Record<string, string> = {
   orr: "objective response", pcr: "pathological complete response", cr: "complete response",
@@ -254,8 +404,10 @@ export function resultConflicts(rows: readonly PaperResult[], text: string, own:
 
 /** Rank endpoints before population words shared by every row of a registry.
  * Keep one report together, and only include comparable rows or further requested measures. */
-export function paperFigures(question: string, rows: readonly PaperResult[]) {
+export function paperFigures(question: string, rows: readonly PaperResult[], registry?: (row: PaperResult) => ResultRegistry | undefined) {
   const asked = new Set(resultWords(question));
+  const askedCodes = [...endpointCodesIn(question)];
+  const askedAttribution = asksForSafety(question) ? attributionOf(question) : undefined;
   // A death in a registry is not necessarily an adverse event.
   const safety = asksForSafety(question.replace(/\b(?:deaths?|died)\b/gi, "mortality"));
   const match = (s: string) => resultWords(s).filter(w => asked.has(w));
@@ -285,12 +437,23 @@ export function paperFigures(question: string, rows: readonly PaperResult[]) {
     if (row.kind === "median-time-to-event" && time && !asked.has("median")) return [];
     if (row.kind === "landmark-rate" && time && (row.landmark === "time-not-stated" || row.timeScale || !sameDuration(time, row.landmark))) return [];
     if (!endpointMatches(question, row.endpoint)) return [];
+    const reg = registry?.(row);
+    // Canonical ids: a named endpoint finds its row under another spelling (DoR, duration of response), and a
+    // question about rPFS or DCR does not take a PFS or ORR row. A row more specific than asked still answers.
+    const code = askedCodes.length ? rowEndpointCode(row, reg) : undefined;
+    if (code && !askedCodes.some(a => answers(a, code)) && askedCodes.some(a => contradicts(a, code))) return [];
+    // A treatment-related question never takes an any-cause row, nor the reverse.
+    const rowAttribution = askedAttribution && attributionOf(row.endpoint, reg);
+    if (askedAttribution && rowAttribution && askedAttribution !== rowAttribution) return [];
     const hits = match([row.endpoint, "measure" in row ? row.measure : "",
       row.kind === "score-difference" ? row.instrument : ""].join(" "));
+    if (code && askedCodes.includes(code) && !hits.length) hits.push("endpoint:" + code);
     const groups = row.kind === "relative-effect" ? [row.group, row.referenceGroup, row.perUnit] :
       row.kind === "relative-change" ? [row.group, row.comparator] :
       "groups" in row ? row.groups?.map(g => typeof g === "string" ? g : g.group) : [];
-    const groupHits = match([...(groups ?? []), ...(row.kind === "categorical-distribution" ? row.categories : [])].join(" "))
+    // A reviewed or exact-name arm link lets a question name the designed arm rather than the table's label.
+    const linked = (groups ?? []).flatMap(g => g ? linkedGroupNames(g, reg) : []);
+    const groupHits = match([...(groups ?? []), ...linked, ...(row.kind === "categorical-distribution" ? row.categories : [])].join(" "))
       .filter(w => !hits.includes(w));
     const context = match([populationLabel(row), row.analysisSet, "assessment" in row ? row.assessment : "",
       "timepoint" in row ? row.timepoint : ""].join(" "));
@@ -326,7 +489,7 @@ export function paperFigures(question: string, rows: readonly PaperResult[]) {
     if (row.hypothesisTest?.pValue !== undefined && /\bp[- ]values?\b/i.test(question)) score += 4;
     if (row.kind === "observed-proportion" && /\b(?:how many|denominators?|counts?)\b/i.test(question)) score += 4;
     if (row.analysis === "primary" || row.analysis === "co-primary") score += 3;
-    if (row.subgroup) score += subgroupHits(question, row.subgroup.definition).length ? 4 : -2;
+    if (row.subgroup) score += subgroupHits(question, [row.subgroup.definition, ...reg?.strata ?? []].join(" ")).length ? 4 : -2;
     if (row.kind === "reported-percentage" && /\b(?:percent|share|fraction|proportion|prevalence|percentage|how common)\b/i.test(question)) score += 3;
     if (row.kind === "relative-effect" && row.adjustment === "adjusted" && !asked.has("unadjusted")) score += 2;
     if (row.kind === "continuous-summary" && /\bhow (?:far|many|much)\b/i.test(question)) score += 4;

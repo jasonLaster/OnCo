@@ -3,6 +3,9 @@ import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import type { Paper, Trial } from "@/lib/schema";
 import { PaperResultSchema } from "@/lib/paper-result";
+import { resultRegistries, type ResultRegistry } from "@/lib/ask-paper-results";
+import type { CanonicalCode } from "@/lib/canonical-endpoints";
+import type { PaperResultsV3 } from "@/lib/paper-result-v3";
 import { evaluateConsistency } from "./eval-corpus-consistency";
 
 const getTrial = (id: string): Trial => {
@@ -680,5 +683,120 @@ describe("body-reviewed comparisons", () => {
     expect(run().differences).toEqual([]);
     o.arms[0].note = "5 of 11 evaluable patients; 95 per cent confidence interval 22 to 73";
     expect(run().counts).toMatchObject({ fields: 3, differences: 0 });
+  });
+});
+
+describe("version 3 registry retry: canonical endpoints, linked arms, subgroups and safety attribution", () => {
+  const text = { section: "full-text" as const, location: "Table 2", text: "Synthetic table for the registry retry" };
+  const toxicity = {
+    kind: "observed-proportion", endpoint: "Any RTOG grade 3 or higher adverse event", endpointType: "safety", analysisSet: "safety",
+    adverseEventGrade: { minimum: 3 }, assessment: "During follow-up", population: "Safety population", groupBasis: "assigned-treatment",
+    groups: [{ group: "Long course", numerator: 43, denominator: 200 }, { group: "Short course", numerator: 36, denominator: 200 }], source: text,
+  };
+  const toxicityCard = (endpoint = "Grade 3 or higher toxicity", long = 21.5): Outcome => ({ endpoint, unit: "%",
+    arms: [{ name: "Long course", n: 200, value: long }, { name: "Short course", n: 200, value: 18 }] });
+  const pfs = (cohort: string, definition?: string, medians = [9.1, 6.2]) => ({
+    kind: "median-time-to-event", endpoint: "Progression-free survival", unit: "months", cohort, population: "Randomised patients",
+    groupBasis: "assigned-treatment", analysisSet: "intention-to-treat", source: text,
+    subgroup: definition ? { definition, basis: "measured-characteristic" } : undefined,
+    groups: [{ group: "Drug", median: medians[0] }, { group: "Docetaxel", median: medians[1] }],
+  });
+  const pfsCard = (endpoint: string, drug = 9.1): Outcome => ({ endpoint, unit: "months",
+    arms: [{ name: "Drug", value: drug }, { name: "Docetaxel", value: 6.2 }] });
+  const os = {
+    kind: "median-time-to-event", endpoint: "Overall survival", unit: "months", cohort: "quartz-itt", population: "Randomised patients",
+    groupBasis: "assigned-treatment", analysisSet: "intention-to-treat", source: text,
+    groups: [{ group: "Supportive care plus whole-brain radiotherapy", median: 8.5 }, { group: "Supportive care alone", median: 8.2 }],
+  };
+  const osCard: Outcome = { endpoint: "Overall survival", unit: "months",
+    arms: [{ name: "Optimal supportive care plus WBRT", value: 8.5 }, { name: "Optimal supportive care alone", value: 8.2 }] };
+  const doc = (endpoint: object, groups: Record<string, object> = {}) => ({
+    pmid, groups, endpoints: { e: endpoint }, subgroupFamilies: {}, results: [{ kind: "estimate", endpoint: "e" }],
+  }) as unknown as PaperResultsV3;
+  const run = (outcome: Outcome, raw: unknown[], views?: (ResultRegistry | undefined)[]) => {
+    const rows = raw.map(r => PaperResultSchema.parse(r));
+    return evaluateConsistency([{ id: "test", outcomes: [outcome], keyPapers: [paper.id], links: [] }],
+      [{ ...paper, trials: ["test"], reportedResults: rows }], { [pmid]: rows }, views && (() => views));
+  };
+  const reviewed = (label: string, code: CanonicalCode): ResultRegistry => ({ endpoint: { label, code, codeFrom: "review" } });
+
+  it("compares a card named by a reviewed canonical id and catches a wrong figure through it", () => {
+    const view = [reviewed(toxicity.endpoint, "adverse-events")];
+    expect(run(toxicityCard(), [toxicity]).skipped).toMatchObject({ endpoint: 1 });
+    const report = run(toxicityCard(), [toxicity], view);
+    expect(report.counts).toMatchObject({ compared: 1, registryCompared: 1, differences: 0 });
+    expect(report.counts.fields).toBeGreaterThanOrEqual(4);
+    expect(report.linkedOutcomes).toMatchObject([{ trial: "test", skipped: "endpoint" }]);
+    expect(run(toxicityCard("Grade 3 or higher toxicity", 25), [toxicity], view).differences)
+      .toMatchObject([{ field: "value", card: 25, verified: 21.5 }]);
+  });
+
+  it("never matches through a version 3 label rule, a suggestion or a registry of other rows", () => {
+    const rule = resultRegistries(doc({ label: toxicity.endpoint, code: "adverse-events", codeFrom: "rule" }));
+    expect(rule[0].endpoint?.code).toBeUndefined();
+    expect(run(toxicityCard(), [toxicity], rule).counts.compared).toBe(0);
+    const suggested = resultRegistries(doc({ label: toxicity.endpoint, idFrom: "review", suggestedCode: "adverse-events" }));
+    expect(run(toxicityCard(), [toxicity], suggested).counts.compared).toBe(0);
+    expect(run(toxicityCard(), [toxicity], [reviewed("Another label", "adverse-events")]).counts.compared).toBe(0);
+    expect(run(toxicityCard(), [toxicity], []).counts.compared).toBe(0);
+  });
+
+  it("keeps attribution and grade apart: a treatment-related or grade 4 card is not an any-cause grade 3 row", () => {
+    const view = [reviewed(toxicity.endpoint, "adverse-events")];
+    expect(run(toxicityCard("Treatment-related grade 3 or higher toxicity"), [toxicity], view).counts.compared).toBe(0);
+    expect(run(toxicityCard("Grade 4 toxicity"), [toxicity], view).counts.compared).toBe(0);
+    const decided = { endpoint: { label: toxicity.endpoint, code: "adverse-events" as const, codeFrom: "label" as const, modifiers: ["serious"] } };
+    expect(run(toxicityCard(), [toxicity], [decided]).counts.compared).toBe(0);
+  });
+
+  it("reads a card's slice only as the row's own subgroup, and only when one cohort fits", () => {
+    const label = { endpoint: { label: "Progression-free survival", code: "pfs" as const, codeFrom: "label" as const } };
+    const itt = pfs("trial-itt"), nsq = pfs("trial-nsq", "Non-squamous histology", [10.4, 6.9]);
+    const card = pfsCard("Progression-free survival, non-squamous", 10.4);
+    card.arms[1].value = 6.9;
+    expect(run(card, [itt, nsq]).skipped).toMatchObject({ endpoint: 1 });
+    const report = run(card, [itt, nsq], [label, label]);
+    expect(report.counts).toMatchObject({ compared: 1, registryCompared: 1, differences: 0 });
+    // A v3 stratum definition can name the level when the stored label does not.
+    const coded = pfs("trial-nsq", "Stratum B", [10.4, 6.9]);
+    expect(run(card, [itt, coded], [label, { ...label, strata: ["Non-squamous histology"] }]).counts.compared).toBe(1);
+    expect(run(card, [itt, coded], [label, label]).counts.compared).toBe(0);
+    // A nested subset also names non-squamous tumours: two cohorts are ambiguous, never a choice.
+    const aga = pfs("trial-aga", "Nonsquamous tumours with actionable genomic alterations", [10.4, 6.9]);
+    expect(run(card, [itt, nsq, aga], [label, label, label]).skipped).toMatchObject({ endpoint: 1 });
+    // A slice the row's subgroup does not name stays skipped, and the whole-population row is never used for it.
+    expect(run(pfsCard("Progression-free survival, squamous"), [itt, nsq], [label, label]).counts.compared).toBe(0);
+  });
+
+  it("states the card's reader only against a row that states the same one", () => {
+    const central = { endpoint: { label: "Progression-free survival", code: "pfs" as const, codeFrom: "label" as const, modifiers: ["centrally-assessed"] } };
+    const local = { endpoint: { ...central.endpoint, modifiers: ["investigator-assessed"] } };
+    const card = pfsCard("Progression-free survival (independent central RECIST)");
+    expect(run(card, [pfs("trial-itt")], [central]).counts.compared).toBe(1);
+    expect(run(card, [pfs("trial-itt")], [local]).counts.compared).toBe(0);
+    expect(run(card, [pfs("trial-itt")], [{ endpoint: { ...central.endpoint, modifiers: undefined } }]).counts.compared).toBe(0);
+  });
+
+  it("aligns arms through a reviewed arm link or same-as decision, never through a near name", () => {
+    expect(run(osCard, [os]).skipped).toMatchObject({ arms: 1 });
+    const groups = {
+      "Supportive care plus whole-brain radiotherapy": { arm: { record: "article", name: "Optimal supportive care plus WBRT", by: "review" as const } },
+      "Supportive care alone": { sameAs: ["Optimal supportive care alone"] },
+    };
+    const report = run(osCard, [os], [{ groups }]);
+    expect(report.counts).toMatchObject({ compared: 1, registryCompared: 1, differences: 0 });
+    expect(report.linkedOutcomes).toMatchObject([{ skipped: "arms" }]);
+    // One label linked to both card arms is no alignment.
+    const both = { ...groups, "Supportive care alone": { arm: { record: "article", name: "Optimal supportive care plus WBRT", by: "review" as const } } };
+    expect(run(osCard, [os], [{ groups: both }]).counts.compared).toBe(0);
+  });
+
+  it("leaves every outcome the labels already settle exactly as before", () => {
+    const view = [reviewed(response.endpoint, "orr")];
+    const before = compare(rate, [response]);
+    const rows = [PaperResultSchema.parse(response)];
+    const after = evaluateConsistency([{ id: "test", outcomes: [rate], keyPapers: [paper.id], links: [] }],
+      [{ ...paper, trials: ["test"], reportedResults: rows }], { [pmid]: rows }, () => view);
+    expect(after.counts).toMatchObject({ compared: before.counts.compared, fields: before.counts.fields, registryCompared: 0 });
   });
 });

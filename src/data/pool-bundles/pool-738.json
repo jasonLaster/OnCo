@@ -1,0 +1,1423 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "738",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-khoury-keynote-522-clinicopathological-tnbc-oncologist-2025",
+      "kind": "paper",
+      "name": "Clinicopathological evaluation of triple-negative breast cancer treated with keynote-522 regimen",
+      "aka": [
+        "Khoury et al., The Oncologist 2025"
+      ],
+      "tldr": "In a four-center matched cohort of 256 patients with early-stage triple-negative breast cancer, pathologic complete response was 50% with neoadjuvant chemotherapy plus pembrolizumab versus 35.9% with chemotherapy alone (P = .023), and any-grade immune-related adverse events occurred in 32%.",
+      "summary": "A retrospective multi-institutional matched cohort study across four United States academic centers comparing 128 patients with early-stage triple-negative breast cancer treated with neoadjuvant chemotherapy plus pembrolizumab per the KEYNOTE-522 regimen (September 2021 to December 2022) against 128 historical controls treated with neoadjuvant chemotherapy alone (April 2000 to September 2021), matched on clinical stage, age range, race, and histologic subtype. Pathologic complete response (RCB-0) was achieved in 64 of 128 patients (50%) with chemotherapy plus pembrolizumab versus 46 of 128 (35.9%) with chemotherapy alone (P = .023), and mean residual cancer burden score was 1.1 versus 1.6 (P = .023). Across predicted non-pCR risk quartiles derived from a multivariable Firth logistic regression model in the chemotherapy-alone cohort (AUC 82.49), the between-group pCR difference reached statistical significance only in the highest-risk fourth quartile (20% [6 of 30] versus 2.9% [1 of 34], P = .044). Any-grade immune-related adverse events were documented in 41 of 128 patients (32%) receiving chemotherapy plus pembrolizumab and were associated with higher odds of pCR in multivariable analysis (OR 3.34, 95% CI 1.17 to 9.58, P = .025).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "The Oncologist 2025",
+          "url": "https://doi.org/10.1093/oncolo/oyaf231"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40704692/"
+        },
+        {
+          "label": "PMC12423027",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/"
+        }
+      ],
+      "tags": [
+        "tnbc-evidence",
+        "real-world-evidence"
+      ],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "pembrolizumab",
+        "paclitaxel",
+        "carboplatin",
+        "doxorubicin",
+        "cyclophosphamide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "keynote-522"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "The Oncologist",
+      "year": 2025,
+      "doi": "10.1093/oncolo/oyaf231",
+      "pmid": "40704692",
+      "authors": "Khoury T, Gandhi S, Tozbikian G, et al.",
+      "paperType": "real-world",
+      "findings": [
+        "Pathologic complete response was 50% (64 of 128) with neoadjuvant chemotherapy plus pembrolizumab versus 35.9% (46 of 128) with matched historical chemotherapy alone (P = .023).",
+        "Mean residual cancer burden score was 1.1 (SD 1.4) with chemotherapy plus pembrolizumab versus 1.6 (SD 1.5) with chemotherapy alone (P = .023).",
+        "In the highest-risk fourth quartile for non-pCR, pCR was 20% (6 of 30) with chemotherapy plus pembrolizumab versus 2.9% (1 of 34) with chemotherapy alone (P = .044); quartiles one through three did not reach statistical significance.",
+        "Any-grade immune-related adverse events occurred in 32% (41 of 128) of patients treated with chemotherapy plus pembrolizumab and were associated with higher odds of pCR in multivariable analysis (OR 3.34, 95% CI 1.17 to 9.58, P = .025)."
+      ],
+      "whatItMeans": "In routine academic practice, adding pembrolizumab to neoadjuvant chemotherapy was associated with higher pathologic complete response than historical chemotherapy alone, though the observed 50% rate was lower than in the randomized KEYNOTE-522 trial and requires confirmation in larger prospective cohorts.",
+      "caveats": [
+        "Retrospective non-randomized matched cohort comparing contemporary chemotherapy plus pembrolizumab (2021 to 2022) with historical chemotherapy-alone controls (2000 to 2021); residual temporal and selection confounding cannot be excluded.",
+        "Only pathologic complete response and residual cancer burden were reported; event-free survival and overall survival were not assessed.",
+        "The abstract misprints fourth-quartile pCR denominators as 1/46 and 6/64 (matching overall cohort pCR totals), whereas Table 3 reports 1/34 (2.9%) and 6/30 (20%).",
+        "In Results, the univariate comparison of pCR by immune-related adverse event status prints 26 (63.4%) vs 15 (36.6%), which corresponds to pCR versus non-pCR among the 41 patients with immune-related adverse events rather than the non-irAE comparator rate; Table 5 provides the multivariable odds ratio.",
+        "Table 5 prints an inconsistent confidence interval for Other versus White race (OR 0.47, 95% CI 1.13 to 1.74), which was not extracted."
+      ],
+      "participants": 256
+    },
+    {
+      "id": "paper-zardab-ahnak2-diagnostic-biomarker-pdac-sci-rep-2025",
+      "kind": "paper",
+      "name": "AHNAK2: a potential diagnostic biomarker for pancreatic cancer related to cellular motility",
+      "aka": [
+        "Zardab et al., Scientific Reports 2025"
+      ],
+      "tldr": "In a pilot case-control cohort of 30 patients with pancreatic ductal adenocarcinoma and 30 matched controls, plasma AHNAK2 at a 421.47 ng/mL threshold showed 86.67% sensitivity and 83.33% specificity (AUC 0.903).",
+      "summary": "A translational biomarker and mechanistic study evaluating AHNAK2 in pancreatic ductal adenocarcinoma. In blinded human plasma samples from the Barts Pancreas Tissue Bank (30 patients with pancreatic ductal adenocarcinoma and 30 demographic-matched controls without malignant or pancreatic disease), ELISA-measured plasma AHNAK2 at a threshold of 421.47 ng/mL achieved 86.67% sensitivity and 83.33% specificity for distinguishing pancreatic cancer from healthy controls (AUC 0.903 reported in Discussion). Immunohistochemistry of 14 resected human pancreatic ductal adenocarcinoma specimens showed cancer-cell AHNAK2 expression with absent expression in adjacent normal pancreas, with no correlation between plasma and tissue levels in this small cohort. Accompanying in silico TCGA analysis and in vitro cell-line experiments examined hypoxia and extracellular-matrix effects on AHNAK2-cortactin colocalization.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Scientific Reports 2025",
+          "url": "https://doi.org/10.1038/s41598-025-87337-5"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39849106/"
+        },
+        {
+          "label": "PMC11757713",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11757713/"
+        }
+      ],
+      "tags": [
+        "pancreatic-cancer-evidence",
+        "diagnostic-biomarker"
+      ],
+      "related": [],
+      "cancers": [
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Scientific Reports",
+      "year": 2025,
+      "doi": "10.1038/s41598-025-87337-5",
+      "pmid": "39849106",
+      "authors": "Zardab M, Barts Pancreas Tissue Bank, Grose RP, Kocher HM",
+      "paperType": "translational",
+      "findings": [
+        "In 30 patients with pancreatic ductal adenocarcinoma and 30 demographic-matched controls, plasma AHNAK2 at a threshold of 421.47 ng/mL achieved 86.67% sensitivity and 83.33% specificity (AUC 0.903 reported in Discussion).",
+        "Immunohistochemistry of 14 resected human pancreatic ductal adenocarcinoma specimens showed AHNAK2 expression in cancer cells and absent expression in adjacent normal pancreas."
+      ],
+      "whatItMeans": "Plasma AHNAK2 is an early-stage candidate diagnostic biomarker for pancreatic ductal adenocarcinoma, but this small case-control pilot lacks an independent validation cohort, confidence intervals, and benign pancreatic disease controls.",
+      "caveats": [
+        "Small single-biobank pilot case-control study (30 pancreatic ductal adenocarcinoma cases and 30 healthy controls) with no benign pancreatic disease comparator group and no external validation.",
+        "Confidence intervals and 2x2 confusion-matrix counts for sensitivity, specificity, and AUC were not printed in the text.",
+        "The 421.47 ng/mL threshold was derived and evaluated in the same 60-sample cohort (apparent discrimination).",
+        "In vitro cell-line motility and TCGA in silico analyses were not extracted as clinical patient outcomes."
+      ],
+      "participants": 60
+    }
+  ],
+  "paperResults": {
+    "40704692": [
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-pcr-overall",
+        "cohort": "p738-khoury-all",
+        "endpoint": "Pathologic complete response (pCR, RCB-0)",
+        "endpointDefinition": "Residual cancer burden (RCB) category 0 at surgical excision following neoadjuvant systemic therapy",
+        "endpointType": "surrogate",
+        "population": "Early-stage triple-negative breast cancer matched cohorts (CT + ICI per KEYNOTE-522 vs historical CT alone)",
+        "groupBasis": "received-treatment",
+        "analysis": "primary",
+        "assessment": "Pathologic evaluation of surgical excision specimen (RCB-0)",
+        "hypothesisTest": {
+          "pValue": 0.023,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Fisher's exact test"
+        },
+        "groups": [
+          {
+            "group": "CT + ICI",
+            "numerator": 64,
+            "denominator": 128,
+            "percent": 50
+          },
+          {
+            "group": "CT alone",
+            "numerator": 46,
+            "denominator": 128,
+            "percent": 35.9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Pathologic complete response was achieved in 64 (50%) patients treated with CT + ICI vs 46 (35.9%) treated with CT alone (P = .023)."
+        },
+        "context": {
+          "location": "Abstract › Methods",
+          "text": "Patients treated with CT + ICI according to KEYNOTE-522 (KN-522) (n = 128) were included in the study and matched 1:1 with patients treated with CT alone."
+        }
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "40704692-rcb-overall",
+        "cohort": "p738-khoury-all",
+        "endpoint": "Residual cancer burden (RCB) score",
+        "endpointType": "surrogate",
+        "population": "Early-stage triple-negative breast cancer matched cohorts (CT + ICI vs CT alone)",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "measure": "RCB score",
+        "hypothesisTest": {
+          "pValue": 0.023,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Mann-Whitney U test"
+        },
+        "groups": [
+          {
+            "group": "CT + ICI",
+            "n": 128,
+            "summary": {
+              "statistic": "mean",
+              "value": 1.1,
+              "spread": {
+                "type": "sd",
+                "value": 1.4
+              }
+            }
+          },
+          {
+            "group": "CT alone",
+            "n": 128,
+            "summary": {
+              "statistic": "mean",
+              "value": 1.6,
+              "spread": {
+                "type": "sd",
+                "value": 1.5
+              }
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "The overall RCB score was lower in patients treated with a CT + ICI vs CT alone with a mean [SD] of 1.1 [1.4] vs 1.6 [1.5], respectively (P = .023) (Table S2)."
+        },
+        "context": {
+          "location": "Abstract › Methods",
+          "text": "Patients treated with CT + ICI according to KEYNOTE-522 (KN-522) (n = 128) were included in the study and matched 1:1 with patients treated with CT alone."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-pcr-q1",
+        "cohort": "p738-khoury-q1",
+        "endpoint": "Pathologic complete response (pCR, RCB-0)",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC, first predicted non-pCR risk quartile (lowest risk)",
+        "groupBasis": "received-treatment",
+        "subgroup": {
+          "definition": "First quartile of predicted risk of non-pCR to CT alone (lowest risk)",
+          "basis": "measured-characteristic"
+        },
+        "analysis": "exploratory",
+        "assessment": "Pathologic evaluation of surgical excision specimen (RCB-0)",
+        "hypothesisTest": {
+          "pValue": 0.39,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Fisher's exact test"
+        },
+        "groups": [
+          {
+            "group": "CT alone",
+            "numerator": 18,
+            "denominator": 27,
+            "percent": 66.7
+          },
+          {
+            "group": "CT + ICI",
+            "numerator": 29,
+            "denominator": 37,
+            "percent": 78.4
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "First quartile | 18/27 (66.7) a | 29/37 (78.4) | .39"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "CT alone | CT + ICI"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-pcr-q2",
+        "cohort": "p738-khoury-q2",
+        "endpoint": "Pathologic complete response (pCR, RCB-0)",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC, second predicted non-pCR risk quartile",
+        "groupBasis": "received-treatment",
+        "subgroup": {
+          "definition": "Second quartile of predicted risk of non-pCR to CT alone",
+          "basis": "measured-characteristic"
+        },
+        "analysis": "exploratory",
+        "assessment": "Pathologic evaluation of surgical excision specimen (RCB-0)",
+        "hypothesisTest": {
+          "pValue": 0.61,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Fisher's exact test"
+        },
+        "groups": [
+          {
+            "group": "CT alone",
+            "numerator": 20,
+            "denominator": 38,
+            "percent": 52.6
+          },
+          {
+            "group": "CT + ICI",
+            "numerator": 16,
+            "denominator": 26,
+            "percent": 61.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Second quartile | 20/38 (52.6) | 16/26 (61.5) | .61"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "CT alone | CT + ICI"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-pcr-q3",
+        "cohort": "p738-khoury-q3",
+        "endpoint": "Pathologic complete response (pCR, RCB-0)",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC, third predicted non-pCR risk quartile",
+        "groupBasis": "received-treatment",
+        "subgroup": {
+          "definition": "Third quartile of predicted risk of non-pCR to CT alone",
+          "basis": "measured-characteristic"
+        },
+        "analysis": "exploratory",
+        "assessment": "Pathologic evaluation of surgical excision specimen (RCB-0)",
+        "hypothesisTest": {
+          "pValue": 0.29,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Fisher's exact test"
+        },
+        "groups": [
+          {
+            "group": "CT alone",
+            "numerator": 7,
+            "denominator": 29,
+            "percent": 24.1
+          },
+          {
+            "group": "CT + ICI",
+            "numerator": 13,
+            "denominator": 35,
+            "percent": 37.1
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Third quartile | 7/29 (24.1) | 13/35 (37.1) | .29"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "CT alone | CT + ICI"
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-pcr-q4",
+        "cohort": "p738-khoury-q4",
+        "endpoint": "Pathologic complete response (pCR, RCB-0)",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC, fourth predicted non-pCR risk quartile (highest risk)",
+        "groupBasis": "received-treatment",
+        "subgroup": {
+          "definition": "Fourth quartile of predicted risk of non-pCR to CT alone (highest risk)",
+          "basis": "measured-characteristic"
+        },
+        "analysis": "exploratory",
+        "assessment": "Pathologic evaluation of surgical excision specimen (RCB-0)",
+        "hypothesisTest": {
+          "pValue": 0.044,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Fisher's exact test"
+        },
+        "groups": [
+          {
+            "group": "CT alone",
+            "numerator": 1,
+            "denominator": 34,
+            "percent": 2.9
+          },
+          {
+            "group": "CT + ICI",
+            "numerator": 6,
+            "denominator": 30,
+            "percent": 20
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Fourth quartile | 1/34 (2.9) | 6/30 (20) | .044"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "CT alone | CT + ICI"
+        },
+        "sourceConflict": {
+          "location": "Abstract › Results",
+          "text": "In Q4, the pCR rate with CT alone was only 2.9% (1/46) vs 20% (6/64) in the CT + IT cohort (P = .044).",
+          "note": "Abstract prints denominators 1/46 and 6/64 (matching overall cohort pCR counts), whereas Table 3 prints 1/34 (2.9%) and 6/30 (20%), which match the percentages and quartile total of 64."
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40704692-irae-any-grade",
+        "cohort": "p738-khoury-ct-ici",
+        "endpoint": "Any-grade immune-related adverse events (irAEs)",
+        "endpointType": "safety",
+        "population": "Early-stage TNBC treated with neoadjuvant CT + ICI per KEYNOTE-522",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "nAnalysed": 128,
+        "assessment": "Retrospective medical chart review by medical oncologists during or after completion of CT + ICI up to last follow-up",
+        "adverseEventGrade": {
+          "minimum": 1
+        },
+        "groups": [
+          {
+            "group": "CT + ICI",
+            "numerator": 41,
+            "denominator": 128,
+            "percent": 32
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Risk of immune-related adverse events for patients treated with CT + ICI",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Any grade of immune-related adverse events (irAEs) was identified in 41 (32%) of the patients treated with CT + ICI."
+        },
+        "context": {
+          "location": "Abstract › Methods",
+          "text": "Patients treated with CT + ICI according to KEYNOTE-522 (KN-522) (n = 128) were included in the study and matched 1:1 with patients treated with CT alone."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "id": "40704692-irae-pcr-or",
+        "cohort": "p738-khoury-ct-ici",
+        "measure": "odds-ratio",
+        "endpoint": "Pathologic complete response (pCR) by immune-related adverse event (irAE) occurrence",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC treated with neoadjuvant CT + ICI per KEYNOTE-522",
+        "groupBasis": "observed-outcome",
+        "analysis": "exploratory",
+        "group": "Any-grade irAE (Yes)",
+        "referenceGroup": "No irAE (No)",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "clinical AJCC stage",
+            "Nottingham grade",
+            "race",
+            "TILs",
+            "number of pembrolizumab doses"
+          ]
+        },
+        "estimate": 3.34,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.17,
+          "upper": 9.58
+        },
+        "hypothesisTest": {
+          "pValue": 0.025,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "irAE | Yes vs No | 3.34 (1.17, 9.58) | .025"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Variable | Level | OR (95% CI) | P value"
+        },
+        "context": {
+          "location": "Results › Risk of immune-related adverse events for patients treated with CT + ICI",
+          "text": "There was a statistically significant association of irAE with pCR (OR 3.34, 95% CI 1.17-9.58) in multivariate adjustment while controlling for age, clinical AJCC stage, NG, race, TILs, and number of pembrolizumab (ICI) doses (Table 5)."
+        }
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "40704692-irae-rcb",
+        "cohort": "p738-khoury-ct-ici",
+        "endpoint": "Residual cancer burden (RCB) score by immune-related adverse event (irAE) occurrence",
+        "endpointType": "surrogate",
+        "population": "Early-stage TNBC treated with neoadjuvant CT + ICI per KEYNOTE-522",
+        "groupBasis": "observed-outcome",
+        "analysis": "exploratory",
+        "measure": "RCB score",
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Mann-Whitney U test"
+        },
+        "groups": [
+          {
+            "group": "Developed irAE",
+            "n": 41,
+            "summary": {
+              "statistic": "mean",
+              "value": 0.8,
+              "spread": {
+                "type": "sd",
+                "value": 1.3
+              }
+            }
+          },
+          {
+            "group": "Did not develop irAE",
+            "summary": {
+              "statistic": "mean",
+              "value": 1.3,
+              "spread": {
+                "type": "sd",
+                "value": 1.4
+              }
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › Risk of immune-related adverse events for patients treated with CT + ICI",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Similarly, patients who developed irAE had a lower RCB score than those who did not with mean and [SD] 0.8 [1.3] vs 1.3 [1.4] (P = .03)."
+        },
+        "context": {
+          "location": "Results › Risk of immune-related adverse events for patients treated with CT + ICI",
+          "text": "Any grade of immune-related adverse events (irAEs) was identified in 41 (32%) of the patients treated with CT + ICI."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "id": "40704692-tils-nonpcr-or",
+        "cohort": "p738-khoury-ct-alone",
+        "measure": "odds-ratio",
+        "endpoint": "Non-pCR per 1-unit increase in baseline stromal tumor-infiltrating lymphocytes (TILs)",
+        "endpointType": "biomarker",
+        "population": "Early-stage TNBC historical control cohort treated with neoadjuvant CT alone",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "perUnit": "1 percentage-point increase in TILs",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "name": "Firth penalized multivariable logistic regression",
+          "selection": "stepwise",
+          "covariates": [
+            "race",
+            "Nottingham grade",
+            "histology",
+            "c-N-stage",
+            "c-AJCC stage",
+            "degree of necrosis"
+          ]
+        },
+        "estimate": 0.97,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.95,
+          "upper": 0.99
+        },
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "biomarker": "Stromal tumor-infiltrating lymphocytes (TILs) on core needle biopsy",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "TILs | Unit increase | 0.97 (0.95, 0.99) | .001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Variable | Levels | OR (95% CI) | P-value"
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "id": "40704692-grade-pcr-or",
+        "cohort": "p738-khoury-ct-ici",
+        "measure": "odds-ratio",
+        "endpoint": "Pathologic complete response (pCR) by Nottingham grade (grade 3 vs grade 2)",
+        "endpointType": "biomarker",
+        "population": "Early-stage TNBC treated with neoadjuvant CT + ICI per KEYNOTE-522",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "Nottingham grade 3",
+        "referenceGroup": "Nottingham grade 2",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "irAE",
+            "age",
+            "clinical AJCC stage",
+            "race",
+            "TILs",
+            "number of pembrolizumab doses"
+          ]
+        },
+        "estimate": 11.05,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.59,
+          "upper": 76.86
+        },
+        "hypothesisTest": {
+          "pValue": 0.015,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423027/",
+          "text": "Nottingham grade | 3 vs 2 | 11.05 (1.59, 76.86) | .015"
+        },
+        "contextHeader": {
+          "location": "Table 5",
+          "text": "Variable | Level | OR (95% CI) | P value"
+        }
+      }
+    ],
+    "39849106": [
+      {
+        "kind": "reported-percentage",
+        "id": "39849106-ahnak2-plasma-sensitivity",
+        "cohort": "p738-zardab-plasma-pdac",
+        "endpoint": "Diagnostic sensitivity of plasma AHNAK2 at 421.47 ng/mL threshold for pancreatic ductal adenocarcinoma",
+        "endpointType": "biomarker",
+        "population": "Patients with pancreatic ductal adenocarcinoma from Barts Pancreas Tissue Bank",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "validation": "apparent",
+        "nAnalysed": 30,
+        "assessment": "Blinded plasma ELISA (Abbexa bx501322) using a 421.47 ng/mL ROC threshold",
+        "biomarker": "Plasma AHNAK2 protein (>=421.47 ng/mL)",
+        "groups": [
+          {
+            "group": "PDAC patients",
+            "percent": 86.67
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › AHNAK2 is significantly higher in PDAC patient blood and tissue compared to normal controls",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11757713/",
+          "text": "Using a threshold of 421.47 ng/ml, AHNAK2 expression could potentially diagnose PDAC with a specificity and sensitivity of 83.33% and 86.67% respectively (Fig. 7C)."
+        },
+        "context": {
+          "location": "Results › AHNAK2 is significantly higher in PDAC patient blood and tissue compared to normal controls",
+          "text": "Higher AHNAK2 protein expression was also observed in plasma samples of patients with PDAC (n = 30) compared to age-and gender-matched controls (n = 30) (Fig. 7B)."
+        }
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "39849106-ahnak2-plasma-specificity",
+        "cohort": "p738-zardab-plasma-controls",
+        "endpoint": "Diagnostic specificity of plasma AHNAK2 at 421.47 ng/mL threshold against healthy controls",
+        "endpointType": "biomarker",
+        "population": "Age- and gender-matched controls without malignant or pancreatic disease from Barts Pancreas Tissue Bank",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "validation": "apparent",
+        "nAnalysed": 30,
+        "assessment": "Blinded plasma ELISA (Abbexa bx501322) using a 421.47 ng/mL ROC threshold",
+        "biomarker": "Plasma AHNAK2 protein (<421.47 ng/mL)",
+        "groups": [
+          {
+            "group": "Age- and gender-matched controls",
+            "percent": 83.33
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "location": "Results › AHNAK2 is significantly higher in PDAC patient blood and tissue compared to normal controls",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11757713/",
+          "text": "Using a threshold of 421.47 ng/ml, AHNAK2 expression could potentially diagnose PDAC with a specificity and sensitivity of 83.33% and 86.67% respectively (Fig. 7C)."
+        },
+        "context": {
+          "location": "Results › AHNAK2 is significantly higher in PDAC patient blood and tissue compared to normal controls",
+          "text": "Higher AHNAK2 protein expression was also observed in plasma samples of patients with PDAC (n = 30) compared to age-and gender-matched controls (n = 30) (Fig. 7B)."
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "tnbc-residual": {
+      "cohorts": [
+        {
+          "id": "p738-khoury-all",
+          "n": 256,
+          "description": "Khoury and colleagues multi-institutional retrospective matched cohort of 256 early-stage triple-negative breast cancer patients across four US academic centers (128 treated with neoadjuvant chemotherapy plus pembrolizumab per KEYNOTE-522 matched with 128 historical controls treated with neoadjuvant chemotherapy alone)."
+        },
+        {
+          "id": "p738-khoury-ct-ici",
+          "containedIn": "p738-khoury-all",
+          "n": 128,
+          "description": "128 early-stage triple-negative breast cancer patients treated with neoadjuvant chemotherapy plus pembrolizumab per KEYNOTE-522 across four US academic centers."
+        },
+        {
+          "id": "p738-khoury-ct-alone",
+          "containedIn": "p738-khoury-all",
+          "n": 128,
+          "description": "128 matched historical control patients with early-stage triple-negative breast cancer treated with neoadjuvant chemotherapy alone."
+        },
+        {
+          "id": "p738-khoury-q1",
+          "containedIn": "p738-khoury-all",
+          "n": 64,
+          "description": "First quartile of predicted non-pCR risk to chemotherapy alone (lowest risk; 27 chemotherapy alone, 37 chemotherapy plus pembrolizumab)."
+        },
+        {
+          "id": "p738-khoury-q2",
+          "containedIn": "p738-khoury-all",
+          "n": 64,
+          "description": "Second quartile of predicted non-pCR risk to chemotherapy alone (38 chemotherapy alone, 26 chemotherapy plus pembrolizumab)."
+        },
+        {
+          "id": "p738-khoury-q3",
+          "containedIn": "p738-khoury-all",
+          "n": 64,
+          "description": "Third quartile of predicted non-pCR risk to chemotherapy alone (29 chemotherapy alone, 35 chemotherapy plus pembrolizumab)."
+        },
+        {
+          "id": "p738-khoury-q4",
+          "containedIn": "p738-khoury-all",
+          "n": 64,
+          "description": "Fourth quartile of predicted non-pCR risk to chemotherapy alone (highest risk; 34 chemotherapy alone, 30 chemotherapy plus pembrolizumab)."
+        }
+      ],
+      "bindings": [
+        {
+          "result": "40704692-pcr-overall",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "40704692-pcr-q1",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "40704692-pcr-q2",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "40704692-pcr-q3",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "40704692-pcr-q4",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparatorKind": "active"
+        },
+        {
+          "result": "40704692-irae-any-grade",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "adverse-event",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [],
+          "comparatorKind": "none"
+        },
+        {
+          "result": "40704692-irae-pcr-or",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "endpoint": "pathologic-complete-response",
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [],
+          "comparatorKind": "none"
+        }
+      ],
+      "claims": [
+        {
+          "id": "p738-khoury-pcr-overall",
+          "statement": "In the Khoury and colleagues matched cohort of early-stage triple-negative breast cancer, pathologic complete response was 50% (64 of 128) with neoadjuvant chemotherapy plus pembrolizumab per KEYNOTE-522 versus 35.9% (46 of 128) with historical chemotherapy alone (P = .023).",
+          "kind": "effect",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-pcr-overall",
+              "direction": "supports",
+              "inference": "observational-comparison",
+              "applicability": {
+                "confounded": "Retrospective matched comparison against historical chemotherapy-alone controls without randomization."
+              }
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-pcr-q1",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort, first-quartile predicted non-pCR risk patients had pathologic complete response in 29 of 37 (78.4%) with neoadjuvant chemotherapy plus pembrolizumab versus 18 of 27 (66.7%) with chemotherapy alone (P = .39).",
+          "kind": "rate",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-pcr-q1",
+              "direction": "supports",
+              "inference": "observational-comparison",
+              "applicability": {
+                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment."
+              }
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-pcr-q2",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort, second-quartile predicted non-pCR risk patients had pathologic complete response in 16 of 26 (61.5%) with neoadjuvant chemotherapy plus pembrolizumab versus 20 of 38 (52.6%) with chemotherapy alone (P = .61).",
+          "kind": "rate",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-pcr-q2",
+              "direction": "supports",
+              "inference": "observational-comparison",
+              "applicability": {
+                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment."
+              }
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-pcr-q3",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort, third-quartile predicted non-pCR risk patients had pathologic complete response in 13 of 35 (37.1%) with neoadjuvant chemotherapy plus pembrolizumab versus 7 of 29 (24.1%) with chemotherapy alone (P = .29).",
+          "kind": "rate",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-pcr-q3",
+              "direction": "supports",
+              "inference": "observational-comparison",
+              "applicability": {
+                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment."
+              }
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-pcr-q4",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort, fourth-quartile highest predicted non-pCR risk patients had pathologic complete response in 6 of 30 (20%) with neoadjuvant chemotherapy plus pembrolizumab versus 1 of 34 (2.9%) with chemotherapy alone (P = .044).",
+          "kind": "rate",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-pcr-q4",
+              "direction": "supports",
+              "inference": "observational-comparison",
+              "applicability": {
+                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment."
+              }
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-irae-any-grade",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort treated with neoadjuvant chemotherapy plus pembrolizumab per KEYNOTE-522, any-grade immune-related adverse events occurred in 41 of 128 patients (32%).",
+          "kind": "safety",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "adverse-event"
+          },
+          "evidence": [
+            {
+              "result": "40704692-irae-any-grade",
+              "direction": "supports",
+              "inference": "observational-rate",
+              "applicability": {}
+            }
+          ]
+        },
+        {
+          "id": "p738-khoury-irae-pcr-or",
+          "statement": "In the Khoury and colleagues early-stage triple-negative breast cancer cohort treated with neoadjuvant chemotherapy plus pembrolizumab, developing any-grade immune-related adverse events was associated with pathologic complete response with an adjusted odds ratio of 3.34 (95% CI 1.17 to 9.58, P = .025).",
+          "kind": "prognosis",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [
+            "pembrolizumab",
+            "paclitaxel",
+            "carboplatin",
+            "doxorubicin",
+            "cyclophosphamide"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "evidence": [
+            {
+              "result": "40704692-irae-pcr-or",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {}
+            }
+          ]
+        }
+      ],
+      "defeaters": [
+        {
+          "id": "p738-khoury-pcr-overall-limit",
+          "target": {
+            "claim": "p738-khoury-pcr-overall"
+          },
+          "basis": {
+            "result": "40704692-pcr-overall"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective matched comparison against historical chemotherapy-alone controls without randomization; temporal differences and unmeasured confounding cannot be excluded, and survival outcomes were not reported."
+        },
+        {
+          "id": "p738-khoury-pcr-q1-limit",
+          "target": {
+            "claim": "p738-khoury-pcr-q1"
+          },
+          "basis": {
+            "result": "40704692-pcr-q1"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Exploratory non-randomized risk-quartile subgroup with small sample size and no formal interaction test or multiplicity control."
+        },
+        {
+          "id": "p738-khoury-pcr-q2-limit",
+          "target": {
+            "claim": "p738-khoury-pcr-q2"
+          },
+          "basis": {
+            "result": "40704692-pcr-q2"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Exploratory non-randomized risk-quartile subgroup with small sample size and no formal interaction test or multiplicity control."
+        },
+        {
+          "id": "p738-khoury-pcr-q3-limit",
+          "target": {
+            "claim": "p738-khoury-pcr-q3"
+          },
+          "basis": {
+            "result": "40704692-pcr-q3"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Exploratory non-randomized risk-quartile subgroup with small sample size and no formal interaction test or multiplicity control."
+        },
+        {
+          "id": "p738-khoury-pcr-q4-limit",
+          "target": {
+            "claim": "p738-khoury-pcr-q4"
+          },
+          "basis": {
+            "result": "40704692-pcr-q4"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Exploratory non-randomized risk-quartile subgroup with small event counts and no formal interaction test or multiplicity control; the abstract misprinted the denominators while the paper's quartile table reports the true quartile counts."
+        },
+        {
+          "id": "p738-khoury-irae-any-grade-no-control",
+          "target": {
+            "claim": "p738-khoury-irae-any-grade"
+          },
+          "basis": {
+            "result": "40704692-irae-any-grade"
+          },
+          "kind": "undercutting",
+          "status": "open",
+          "statement": "Single-arm retrospective chart-review incidence without a concurrent control group; adverse-event ascertainment and grading from routine charts differ from clinical trials."
+        },
+        {
+          "id": "p738-khoury-irae-pcr-or-no-control",
+          "target": {
+            "claim": "p738-khoury-irae-pcr-or"
+          },
+          "basis": {
+            "result": "40704692-irae-pcr-or"
+          },
+          "kind": "undercutting",
+          "status": "open",
+          "statement": "Exploratory observational association with a post-baseline event in a single-arm cohort; immortal-time bias and unmeasured confounding cannot be excluded."
+        }
+      ]
+    },
+    "pancreatic-first": {
+      "cohorts": [
+        {
+          "id": "p738-zardab-plasma-all",
+          "n": 60,
+          "description": "Zardab and colleagues pilot case-control cohort of 60 blinded human plasma samples from Barts Pancreas Tissue Bank (30 pancreatic ductal adenocarcinoma patients and 30 demographic-matched controls without malignant or pancreatic disease)."
+        },
+        {
+          "id": "p738-zardab-plasma-pdac",
+          "containedIn": "p738-zardab-plasma-all",
+          "n": 30,
+          "description": "30 patients with pancreatic ductal adenocarcinoma with blinded plasma AHNAK2 ELISA measurement from Barts Pancreas Tissue Bank."
+        },
+        {
+          "id": "p738-zardab-plasma-controls",
+          "containedIn": "p738-zardab-plasma-all",
+          "n": 30,
+          "description": "30 age- and gender-matched healthy controls without malignant or pancreatic disease from Barts Pancreas Tissue Bank."
+        }
+      ]
+    }
+  },
+  "paperResultReviews": {
+    "40704692": {
+      "pmid": "40704692",
+      "reviewedBy": "gemini-4-neon",
+      "groups": {
+        "Nottingham grade 3": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The following histological characteristics in the core needle biopsy (CNB) were included: histological type, Nottingham grade, degree of necrosis, and percentage of tumor-infiltrating lymphocytes (TILs)."
+        },
+        "Nottingham grade 2": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The following histological characteristics in the core needle biopsy (CNB) were included: histological type, Nottingham grade, degree of necrosis, and percentage of tumor-infiltrating lymphocytes (TILs)."
+        }
+      },
+      "endpoints": {}
+    },
+    "39849106": {
+      "pmid": "39849106",
+      "reviewedBy": "gemini-4-neon",
+      "groups": {},
+      "endpoints": {}
+    }
+  }
+}

@@ -4,29 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>
+// Follow the Explorer's light/dark choice, which it keeps in localStorage.theme, else the system setting.
+try {
+  var t = localStorage.getItem("theme");
+  document.documentElement.dataset.theme =
+    t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+} catch {}
+</script>
 <title>Does better ADC target design lead to better clinical outcomes? | OnCo</title>
 <link rel="canonical" href="https://onco.jlast.io/reports/targets">
 <meta name="description" content="A visual guide to antibody-drug conjugates, from head-to-head trials to what patients report. Open a result to see the study, its limits and the original publication.">
 <style>
 /* All figures, study notes and bibliographic records travel with this file. */
 :root {
-  --ink:var(--foreground,#14243c); --soft:var(--muted-foreground,#52637a);
-  --paper:var(--background,#fff); --line:var(--border,#dce3ec);
-  --band:var(--secondary,#f2f6fa); --blue:#2057c9; --teal:#087c76;
-  --violet:#7045bc; --warm:#b34626; --ref:#62768c;
+  /* OnCo's palette (packages/convex-explorer/src/designTokens.ts): indigo on neutral grays, deep navy by night.
+     --blue carries the indigo accent; --violet is a plum so it stays distinct from indigo in the charts. */
+  --ink:var(--foreground,#1a1a2e); --soft:var(--muted-foreground,#5b6072);
+  --paper:var(--background,#fff); --line:var(--border,#e5e7eb);
+  --band:var(--secondary,#f1f2f6); --blue:#4f46e5; --teal:#087c76;
+  --violet:#a3337a; --warm:#b34626; --ref:#6b7080;
+  --mast-bg:#1a1a2e; --mast-ink:#c7c9dc; --mast-rule:#3d3d5c; --mast-mark:#a5b4fc;
   --hint:color-mix(in srgb,var(--blue) 6%,var(--paper));
   --mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
-  --type:var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif);
+  --type:var(--font-sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);
   --edge:clamp(16px,4vw,64px); --gap:clamp(36px,4.2vw,60px);
-  color-scheme:light dark;
+  color-scheme:light;
 }
-@media(prefers-color-scheme:dark) {
-  :root {
-    --ink:var(--foreground,#eef4ff); --soft:var(--muted-foreground,#b2bfd0);
-    --paper:var(--background,#111b2a); --line:var(--border,#34455c);
-    --band:var(--secondary,#202f44); --blue:#8fb2ff; --teal:#55d6c3;
-    --violet:#c2a7ff; --warm:#ff9976; --ref:#a1b3cc;
-  }
+:root[data-theme=dark] {
+  --ink:var(--foreground,#ececf4); --soft:var(--muted-foreground,#a0a4b8);
+  --paper:var(--background,#0f0f1a); --line:var(--border,#2d2d44);
+  --band:var(--secondary,#1e1e32); --blue:#818cf8; --teal:#55d6c3;
+  --violet:#f08cc8; --warm:#ff9976; --ref:#8f93a8;
+  --mast-bg:#161625; --mast-rule:#2d2d44;
+  color-scheme:dark;
 }
 *,*::before,*::after {box-sizing:border-box}
 html {--mast:68px;scroll-padding-block:calc(var(--mast) + 6px) 20px}
@@ -56,11 +67,14 @@ b,strong {font-weight:650}
   display:flex;align-items:center
 }
 .mast,.fig-header,.modal-head,.caption {justify-content:space-between}
-.mast {position:sticky;top:0;z-index:10;min-height:var(--mast);gap:14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.mast {position:sticky;top:0;z-index:10;min-height:var(--mast);gap:14px;color:#fff;background:var(--mast-bg);
+  box-shadow:0 0 0 100vmax var(--mast-bg),0 1px 0 100vmax var(--mast-rule);clip-path:inset(0 -100vmax -1px)}
+.mast :focus-visible {outline-color:var(--mast-mark)}
 .brand,.toc a {text-decoration:none;color:inherit}
-.brand {font-size:22px;letter-spacing:-.055em;gap:9px;font-weight:740;min-height:44px}
-.brand>svg {color:var(--blue);width:29px;height:29px}
-.brand small {color:var(--soft);margin-left:9px;padding-left:17px;border-left:1px solid var(--line);font-size:14px;font-weight:450;letter-spacing:-.008em}
+.brand {font-size:23px;letter-spacing:-.04em;gap:8px;font-weight:740;min-height:44px}
+.brand>svg {color:var(--mast-mark);width:26px;height:26px;margin-right:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand small {color:var(--mast-ink);margin-left:3px;padding-left:10px;border-left:1px solid var(--mast-rule);font-size:15px;font-weight:480;letter-spacing:-.015em}
+.mast .action {color:var(--mast-ink)}
 .nav {gap:12px}
 .action,.plain {min-height:44px;justify-content:center;gap:8px;font-size:14px;font-weight:570;line-height:1.3;border-radius:8px}
 .action {padding:8px 11px}
@@ -68,7 +82,7 @@ b,strong {font-weight:650}
 .action:last-child {padding-right:5px}
 .plain {color:var(--blue);justify-content:flex-start}
 .plain .icon {width:17px;height:17px}
-.action .count {font:12px var(--mono);color:var(--soft);padding:.24em .42em;background:var(--band);border-radius:.35em}
+.action .count {font:12px var(--mono);color:var(--mast-ink);padding:.24em .42em;background:#ffffff1a;border-radius:.35em}
 /* Leave the full reading width to the report when there isn't room for an index. */
 .section-nav {display:none}
 @media screen and (min-width:1180px) and (min-height:240px) {
@@ -140,7 +154,8 @@ b,strong {font-weight:650}
 .hit:focus-visible .arrow,.hit.picked .arrow {color:var(--blue)}
 .hit:active {background:var(--hint)}
 @media(hover:hover) {
-  .action:hover,.close:hover,.toc a:hover,.tag:hover,.choice:hover {background:var(--band);color:var(--blue)}
+  .close:hover,.toc a:hover,.tag:hover,.choice:hover {background:var(--band);color:var(--blue)}
+  .mast .action:hover {background:#ffffff0f;color:#fff}
   .plain:hover,.link-icon:hover {text-decoration:underline;text-underline-offset:4px}
   .hit:hover::before {background:var(--hint)}
   .hit:hover .arrow {color:var(--blue)}
@@ -253,7 +268,7 @@ b,strong {font-weight:650}
 .effort span:first-child {text-align:left}
 .effort .value {font-size:15px;font-weight:550}
 #peek {position:fixed;pointer-events:none;z-index:8;width:min(348px,calc(100% - 20px));font-size:14px;line-height:1.43;
-  padding:14px 16px;box-shadow:0 8px 30px #17243829;border:1px solid var(--line);background:var(--paper);border-radius:10px}
+  padding:14px 16px;box-shadow:0 8px 30px #1a1a2e29;border:1px solid var(--line);background:var(--paper);border-radius:10px}
 #peek b {display:block;margin-bottom:5px}
 #peek p {color:var(--soft)}
 #peek b,.readout[data-active] b {color:var(--blue)}
@@ -261,7 +276,7 @@ b,strong {font-weight:650}
 @media(max-width:685px) {.call .metric {font-size:15px}.call .metric:not(:empty) {text-align:right;white-space:nowrap}}
 /* One native dialog serves as a study page, a reading guide or the source index. */
 html:has(dialog[open]) {overflow:hidden}
-dialog {border:1px solid var(--line);background:var(--paper);color:inherit;max-width:min(680px,calc(100% - 32px));width:100%;max-height:calc(100% - 56px);border-radius:18px;padding:0;box-shadow:0 24px 90px #03163130;overscroll-behavior:contain}
+dialog {border:1px solid var(--line);background:var(--paper);color:inherit;max-width:min(680px,calc(100% - 32px));width:100%;max-height:calc(100% - 56px);border-radius:18px;padding:0;box-shadow:0 24px 90px #0f0f1a30;overscroll-behavior:contain}
 dialog::backdrop {background:#0a1c36a1}
 dialog[open] {display:flex;flex-direction:column}
 .modal-head {padding:10px 18px 10px 27px;gap:10px;border-bottom:1px solid var(--line);flex-shrink:0}
@@ -365,7 +380,7 @@ dialog[open] {display:flex;flex-direction:column}
   html {--mast:60px}
   .mast {gap:6px}
   .brand {font-size:20px;gap:6px}
-  .brand>svg {width:25px;height:25px}
+  .brand>svg {width:24px;height:24px}
   .brand small,.action .count {display:none}
   .nav {gap:2px}
   .action {font-size:13px;padding-inline:8px;gap:5px}
@@ -538,7 +553,7 @@ dialog[open] {display:flex;flex-direction:column}
   #ascent .pills .choice:first-child {flex-basis:100%}
 }
 @media print {
-  :root {color-scheme:light;--ink:#14243c;--paper:#fff;--soft:#495870;--line:#dce3ec;--band:#f3f5f8;--blue:#2057c9;--teal:#087c76;--warm:#ad411c;--violet:#7045bc}
+  :root,:root[data-theme=dark] {color-scheme:light;--ink:#1a1a2e;--paper:#fff;--soft:#5b6072;--line:#e5e7eb;--band:#f1f2f6;--blue:#4f46e5;--teal:#087c76;--warm:#ad411c;--violet:#a3337a;--ref:#6b7080}
   body {print-color-adjust:exact;-webkit-print-color-adjust:exact}
   html:has(dialog[open]) {overflow:visible}
   .shell,dialog[open] {display:none}
@@ -563,9 +578,9 @@ dialog[open] {display:flex;flex-direction:column}
 <div class="shell">
   <header class="mast">
     <a class="brand" href="#overview" data-go="overview">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M6 8 16 17 26 8M16 17V27" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <g fill="currentColor"><circle cx="6" cy="7" r="4.6"/><circle cx="26" cy="7" r="4.6"/><circle cx="16" cy="26" r="4.6"/></g>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/>
+        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>
       </svg>OnCo <small>ADC evidence review</small><span class="sr"> · Return to the overview</span>
     </a>
     <nav class="nav" aria-label="Report tools">

@@ -1,0 +1,1055 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "794",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-liebs-liquid-biopsy-tissue-concordance-oncogene-2021",
+      "kind": "paper",
+      "name": "Applicability of liquid biopsies to represent the mutational profile of tumor tissue from different cancer entities",
+      "aka": [],
+      "tldr": "In a pilot cohort of 18 patients with metastatic colorectal cancer, head and neck squamous cell carcinoma, or melanoma sequenced with a 327-gene panel, cfDNA detected tissue mutations in 11 of 16 evaluable patients (69%), with tissue-to-cfDNA mutation concordance heavily dependent on cfDNA input (21/27, 78% at 30–100 ng vs 4/65, 6% at <30 ng) and higher in CRC (63%) and melanoma (55%) than HNSCC (11%), whereas CTC sequencing was limited by WGA DNA integrity (7/16 samples, 44%) and low tissue concordance (18/206 CTC variants, 9%).",
+      "summary": "Liebs and colleagues enrolled 18 patients with metastatic colorectal cancer (CRC, n = 6), head and neck squamous cell carcinoma (HNSCC, n = 6), or melanoma (MEL, n = 6) at Charité University Hospital to compare targeted 327-gene panel sequencing of archival primary/metastatic tumor tissue (n = 30), plasma cfDNA (n = 18), and circulating tumor cells (CTCs; 7 sequenced samples from 4 patients). Across 92 somatic tissue mutations, tissue mutations were detected in 11 of 16 (69%) evaluable cfDNA samples, with overall concordance of 63% in CRC, 55% in melanoma, and 11% in HNSCC. Concordance depended strongly on cfDNA library input: 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input samples (<30 ng). Manual re-analysis confirmed 15 of 43 (35%) plasma-only mutations at subthreshold allele frequencies in tissue. Although CTCs were detected in 13 of 18 patients (72%), only 7 of 16 CTC samples (44%) passed post-WGA quality control for NGS, and only 18 of 206 (9%) CTC-derived variants matched tumor tissue.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34230613/"
+        },
+        {
+          "label": "Oncogene 2021",
+          "url": "https://doi.org/10.1038/s41388-021-01928-w"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal",
+        "head-and-neck",
+        "melanoma"
+      ],
+      "sections": [],
+      "technologies": [
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Oncogene",
+      "year": 2021,
+      "doi": "10.1038/s41388-021-01928-w",
+      "pmid": "34230613",
+      "authors": "Liebs S, Eder T, Klauschen F, Schütte M, Yaspo ML, Keilholz U, Tinhofer I, Kidess-Sigal E, Braunholz D",
+      "participants": 18,
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC8376638",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+          "method": "Targeted next-generation sequencing panel of 327 cancer-related genes applied to plasma cfDNA, whole-genome-amplified CTCs, and archival FFPE primary or metastatic tumor tissue",
+          "specimen": "Plasma cfDNA, peripheral blood CTCs, and archival FFPE tumor tissue"
+        }
+      ],
+      "findings": [
+        "Across 18 patients with metastatic CRC, HNSCC, or melanoma (6 each), tissue somatic mutations were detected in 11 of 16 (69%) evaluable cfDNA samples (2 patients had no tissue mutations in the 327-gene panel).",
+        "Overall tissue-to-cfDNA mutation concordance was 63% in CRC, 55% in melanoma, and 11% in HNSCC; concordance was strongly driven by cfDNA input, with 21 of 27 (78%) tissue mutations retrieved in high-input cfDNA (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input cfDNA (<30 ng).",
+        "Manual re-analysis confirmed 15 of 43 (35%) plasma-derived mutations not initially called in tissue at subthreshold allele frequencies in tumor tissue.",
+        "CTCs were detected in 13 of 18 patients (72%), but only 7 of 16 collected CTC samples (44%, from 4 patients) had sufficient DNA integrity after WGA for NGS, and only 18 of 206 (9%) CTC-derived variants were detected in corresponding tumor tissue."
+      ],
+      "whatItMeans": "In this small multi-tumor pilot study, cfDNA outperformed CTCs for recovering tissue somatic mutations, provided sufficient cfDNA mass (≥30 ng) was available for library preparation. Low cfDNA yields (<30 ng) sharply reduced sensitivity (6%), and high WGA attrition limited routine CTC sequencing.",
+      "caveats": [
+        "Small single-center pilot cohort (n = 18 total, 6 per cancer type), with CTC NGS data available from only 7 samples across 4 patients (3 with identifiable tissue mutations).",
+        "Exploratory observations linking cfDNA concentration or ≥3 CTCs per 7.5 ml blood to shorter overall survival (≤5 months) were reported without hazard ratios, confidence intervals, or p-values in the main text (patient-level survival data reside in Supplementary Table 1).",
+        "The abstract describes the low-input cfDNA group as N = 10 (all 10 low-input patients), whereas the Results text states n = 8 (excluding the two patients with no identifiable tissue mutations in the 327-gene panel)."
+      ]
+    },
+    {
+      "id": "paper-lozachmeur-hla-loh-tempus-xt-nsclc-basecamp1-2024",
+      "kind": "paper",
+      "name": "Detecting HLA loss of heterozygosity within a standard diagnostic sequencing workflow for prognostic and therapeutic opportunities",
+      "aka": [],
+      "tldr": "An HLA loss of heterozygosity (LOH) assay integrated into the Tempus xT CDx panel detected clonal HLA-A LOH in 16.1% (1,771/10,982) of pan-cancer patients (ranging from 3.3% in prostate cancer to 31.5% in lung squamous cell carcinoma). In 256 ICB-treated stage IV NSCLC patients, clonal HLA-A LOH was associated with longer real-world overall survival in lung adenocarcinoma (HR 0.60, 95% CI 0.37–0.96, p = 0.032) but trended toward shorter survival in squamous NSCLC (HR 1.64, 95% CI 0.79–3.41, p = 0.183), and prospective Tempus AWARE screening of 1,720 patients identified 26 with HLA-A*02 LOH for BASECAMP-1.",
+      "summary": "Lozac'hmeur and colleagues analytically and clinically evaluated a tumor-normal HLA loss of heterozygosity (LOH) assay embedded in the FDA-approved Tempus xT CDx diagnostic sequencing workflow. In 10,982 patients from the Tempus Database across 10 major solid tumor types, clonal HLA-A LOH prevalence was 16.1% (1,771/10,982), highest in lung squamous cell carcinoma (31.5%), head and neck squamous cell carcinoma (25.4%), and lung adenocarcinoma (21.8%), and lowest in prostate cancer (3.3%). In a real-world cohort of 256 EGFR/ALK-wildtype stage IV NSCLC patients treated with immune checkpoint blockade (177 LUAD, 79 LUSC), clonal HLA-A LOH was associated with significantly longer real-world overall survival (rwOS) in LUAD (median 533 vs 378 days; stratified HR 0.60, 95% CI 0.37–0.96, p = 0.032) alongside higher TMB (p = 0.024), whereas LUSC patients with HLA-A LOH showed a non-significant trend toward shorter rwOS (median 267 vs 481 days; stratified HR 1.64, 95% CI 0.79–3.41, p = 0.183). In prospective screening across 8 BASECAMP-1 sites via Tempus AWARE (1,720 patients over 20 months), 602 (35.0%) were germline HLA-A*02 heterozygous, 26 (4.32% of heterozygotes) had tumor HLA-A*02 LOH, and 14 (54%) consented to BASECAMP-1.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39103508/"
+        },
+        {
+          "label": "NPJ Precision Oncology 2024",
+          "url": "https://doi.org/10.1038/s41698-024-00665-z"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "nsclc",
+        "lung-adenocarcinoma",
+        "colorectal",
+        "breast-cancer",
+        "pancreatic",
+        "prostate",
+        "ovarian",
+        "head-and-neck",
+        "mesothelioma",
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "NPJ Precision Oncology",
+      "year": 2024,
+      "doi": "10.1038/s41698-024-00665-z",
+      "pmid": "39103508",
+      "authors": "Lozac'hmeur A, Danek T, Yang Q, Rosasco MG, Welch JS, Go WY, Ng EW, Mardiros A, Maloney DG, Garon EB, Kirtane K, Simeone DM, Molina JR, Salahudeen AA, Stein MM, Hecht JR",
+      "participants": 10982,
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11300791",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+          "method": "Targeted paired tumor-normal NGS assay integrated into Tempus xT CDx calling clonal LOH versus stable HLA-A locus at tumor purity ≥40%",
+          "specimen": "Tumor tissue and matched normal sample"
+        },
+        {
+          "name": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+          "method": "Germline HLA-A*02 heterozygosity and tumor HLA-A*02 LOH detection via Tempus xT routine clinical diagnostic sequencing",
+          "specimen": "Tumor tissue and matched germline sample"
+        }
+      ],
+      "findings": [
+        "In 10,982 patients in the Tempus Database across 10 major solid tumor types, clonal HLA-A LOH was detected in 16.1% (1,771/10,982), ranging from 3.3% in prostate cancer (n = 1,479) to 31.5% in lung squamous cell carcinoma (n = 660; combined NSCLC 24.6%, n = 2,249).",
+        "Among 177 stage IV lung adenocarcinoma patients treated with ICB, clonal HLA-A LOH was associated with longer real-world overall survival (median 533 vs 378 days; stratified Cox HR 0.60, 95% CI 0.37–0.96, p = 0.032) and significantly higher tumor mutational burden (p = 0.024, Wilcoxon).",
+        "Among 79 stage IV lung squamous cell carcinoma patients treated with ICB, clonal HLA-A LOH showed a non-significant trend toward shorter real-world overall survival (median 267 vs 481 days; stratified Cox HR 1.64, 95% CI 0.79–3.41, p = 0.183).",
+        "In 20 months of prospective BASECAMP-1 screening via Tempus AWARE across 8 sites (1,720 patients), 602 (35.0%) were germline HLA-A*02 heterozygous, 26 of 602 (4.32%) had tumor HLA-A*02 LOH, and 14 of 26 (54%) consented to BASECAMP-1."
+      ],
+      "whatItMeans": "HLA-A LOH can be detected within routine clinical tumor-normal panel sequencing when tumor purity is ≥40%, enabling prospective screening for HLA-LOH-targeted logic-gated CAR T trials such as EVEREST-1. Its prognostic relationship with checkpoint-inhibitor survival differed by NSCLC histology (favorable in LUAD, possibly confounded by higher TMB, versus a non-significant adverse trend in LUSC), so HLA-A LOH should not be used alone to select patients for ICB.",
+      "caveats": [
+        "Analytical accuracy (97% PPA, 100% NPA) and LOD (40% tumor purity) were established on contrived cell-line admixtures rather than clinical specimens with an orthogonal CLIA-validated reference assay; sensitivity declined below 40% tumor purity.",
+        "The NSCLC survival analysis (n = 256; 177 LUAD, 79 LUSC) is a retrospective real-world cohort restricted to samples with ≥40% tumor purity and clonal LOH or stable calls; stratified Cox models adjusted for regimen class and line of therapy but not TMB, which was significantly higher in HLA-A LOH LUAD tumors.",
+        "Minor reporting discrepancies exist in the publication: for LUSC rwOS HR, the Abstract prints 95% CI [0.80, 3.41] whereas Figure 3c legend prints [0.79, 3.41]; in BASECAMP-1 screening, the 26 HLA-A*02 LOH patients are broken down as 14 consented (54%), 1 declined (4%), and 12 in screening (46%), which sum to 27."
+      ]
+    }
+  ],
+  "paperResults": {
+    "34230613": [
+      {
+        "id": "34230613-ctc-detection-rate",
+        "cohort": "p794-liebs-metastatic-18",
+        "kind": "observed-proportion",
+        "endpoint": "Circulating tumor cell detection rate",
+        "endpointDefinition": "Proportion of patients with detectable circulating tumor cells in peripheral blood",
+        "endpointType": "biomarker",
+        "population": "Patients with metastatic colorectal cancer (n = 6), head and neck squamous cell carcinoma (n = 6), or melanoma (n = 6) enrolled at Charité University Hospital",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "CTC isolation and enumeration from peripheral blood",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Metastatic CRC, HNSCC, or melanoma patients",
+            "numerator": 13,
+            "denominator": 18,
+            "percent": 72
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Liquid biopsies",
+          "text": "CTCs were detected in 13 of 18 patients (72%)."
+        }
+      },
+      {
+        "id": "34230613-ctc-wga-dna-integrity",
+        "cohort": "p794-liebs-ctc-samples-16",
+        "kind": "observed-proportion",
+        "endpoint": "CTC samples with sufficient DNA integrity for NGS after WGA",
+        "endpointDefinition": "Proportion of collected CTC samples passing PCR-based quality control (QC-PCR) after whole genome amplification for targeted NGS",
+        "endpointType": "biomarker",
+        "population": "Collected CTC samples from 12 patients with metastatic CRC, HNSCC, or melanoma (n = 16 samples)",
+        "groupBasis": "single-group",
+        "analysisUnit": "specimens",
+        "assessment": "QC-PCR after whole genome amplification",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Collected CTC samples",
+            "numerator": 7,
+            "denominator": 16,
+            "percent": 44
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Liquid biopsies",
+          "text": "PCR-based quality control (QC-PCR) results after whole genome amplification (WGA) suggested sufficient DNA integrity for NGS analysis in only 7 of 16 samples (44%) from four patients (Supplementary Fig. 1)."
+        }
+      },
+      {
+        "id": "34230613-cfdna-tissue-mutation-detection-by-patient",
+        "cohort": "p794-liebs-tissue-mut-evaluable-16",
+        "kind": "observed-proportion",
+        "endpoint": "Detection of tissue somatic mutations in cfDNA",
+        "endpointDefinition": "Proportion of evaluable patients with identifiable tumor tissue mutations in whom at least one tissue mutation was detected in plasma cfDNA",
+        "endpointType": "biomarker",
+        "population": "Metastatic CRC, HNSCC, or melanoma patients with at least one somatic mutation identified in tumor tissue on the 327-gene panel (n = 16)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysisSet": "evaluable",
+        "assessment": "327-gene targeted NGS of plasma cfDNA versus matched tumor tissue",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Evaluable patients with tissue mutations",
+            "numerator": 11,
+            "denominator": 16,
+            "percent": 69
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Representation of tissue mutations in cfDNA",
+          "text": "Overall, tissue mutations were detected in 11 of 16 (69%) cfDNA samples (in the remaining two cases, no tissue mutation in the respective panel of genes was identified, leading to the exclusion of those two patients from the analysis of tissue mutation reflection in plasma)."
+        }
+      },
+      {
+        "id": "34230613-cfdna-tissue-concordance-by-cancer",
+        "cohort": "p794-liebs-metastatic-18",
+        "kind": "reported-percentage",
+        "endpoint": "Tissue-to-cfDNA somatic mutation concordance",
+        "endpointDefinition": "Percentage of somatic tissue mutations retrieved in paired plasma cfDNA by cancer entity",
+        "endpointType": "biomarker",
+        "population": "Somatic mutations identified in tumor tissue from metastatic CRC, melanoma, and HNSCC patients (92 tissue mutations across 18 patients)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "variants",
+        "assessment": "327-gene targeted NGS of plasma cfDNA versus matched tumor tissue",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Colorectal cancer",
+            "percent": 63
+          },
+          {
+            "group": "Melanoma",
+            "percent": 55
+          },
+          {
+            "group": "Head and neck squamous cell carcinoma",
+            "percent": 11
+          }
+        ],
+        "source": {
+          "section": "abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Abstract",
+          "text": "Best concordance between the mutation profile of tissue and cfDNA was achieved in CRC and MEL, possibly due to the remarkable heterogeneity of HNSCC (63%, 55% and 11%, respectively)."
+        }
+      },
+      {
+        "id": "34230613-cfdna-tissue-concordance-by-input",
+        "cohort": "p794-liebs-metastatic-18",
+        "kind": "observed-proportion",
+        "endpoint": "Tissue somatic mutations retrieved in cfDNA by DNA input",
+        "endpointDefinition": "Proportion of tumor tissue somatic mutations retrieved in paired plasma cfDNA stratified by cfDNA library input mass (30–100 ng vs <30 ng)",
+        "endpointType": "biomarker",
+        "population": "92 somatic mutations identified in tumor tissue from metastatic CRC, HNSCC, and melanoma patients",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "variants",
+        "assessment": "327-gene targeted NGS of plasma cfDNA versus matched tumor tissue",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "High-input cfDNA (30–100 ng)",
+            "numerator": 21,
+            "denominator": 27,
+            "percent": 78
+          },
+          {
+            "group": "Low-input cfDNA (<30 ng)",
+            "numerator": 4,
+            "denominator": 65,
+            "percent": 6
+          }
+        ],
+        "source": {
+          "section": "abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Abstract",
+          "text": "While 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng, N = 8), only 4 of 65 (6%) could be detected in low-input samples (<30 ng, N = 10)."
+        }
+      },
+      {
+        "id": "34230613-high-input-cfdna-concordance-by-cancer",
+        "cohort": "p794-liebs-high-input-cfdna-8",
+        "kind": "reported-percentage",
+        "endpoint": "Tissue-to-cfDNA somatic mutation concordance in high-input cfDNA",
+        "endpointDefinition": "Percentage of tumor tissue somatic mutations retrieved in high-input cfDNA samples (30–100 ng) by cancer entity",
+        "endpointType": "biomarker",
+        "population": "Patients with high-input cfDNA samples (30–100 ng, n = 8) across CRC, HNSCC, and melanoma",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "variants",
+        "assessment": "327-gene targeted NGS of high-input plasma cfDNA (30–100 ng) versus matched tumor tissue",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Colorectal cancer (high-input cfDNA)",
+            "percent": 92
+          },
+          {
+            "group": "Head and neck squamous cell carcinoma (high-input cfDNA)",
+            "percent": 50
+          },
+          {
+            "group": "Melanoma (high-input cfDNA)",
+            "percent": 100
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Representation of tissue mutations in cfDNA (Fig. 2A)",
+          "text": "The analysis of high-input cfDNA samples (30–100 ng, n = 8) resulted in an overall concordance rate of 78% (CRC: 92%, HNSCC: 50%, MEL: 100%; Fig. 2A)."
+        }
+      },
+      {
+        "id": "34230613-plasma-mutations-subthreshold-tissue",
+        "cohort": "p794-liebs-plasma-only-variants-43",
+        "kind": "observed-proportion",
+        "endpoint": "Plasma-derived mutations confirmed at subthreshold frequency in tissue",
+        "endpointDefinition": "Proportion of cfDNA mutations not initially called in tissue that were detected at subthreshold allele frequencies in tumor tissue upon manual re-analysis",
+        "endpointType": "biomarker",
+        "population": "Plasma-derived mutations not initially called in paired tumor tissue across the 18-patient cohort (n = 43 mutations)",
+        "groupBasis": "single-group",
+        "analysisUnit": "variants",
+        "assessment": "Manual re-analysis of tumor tissue NGS reads for plasma-derived variants",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "Plasma-derived mutations not initially called in tissue",
+            "numerator": 15,
+            "denominator": 43,
+            "percent": 35
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Indication of heterogeneity and clonal evolution in LB (Fig. 3)",
+          "text": "After manual re-analysis (as described in the method section), 15 of 43 (35%) plasma-derived mutations were detected at subthreshold levels in tissue (Fig. 3)."
+        }
+      },
+      {
+        "id": "34230613-ctc-mutations-tissue-concordance",
+        "cohort": "p794-liebs-ctc-variants-206",
+        "kind": "observed-proportion",
+        "endpoint": "CTC-derived mutations confirmed in corresponding tumor tissue",
+        "endpointDefinition": "Proportion of CTC-derived somatic alterations also detected in corresponding tumor tissue",
+        "endpointType": "biomarker",
+        "population": "CTC-derived somatic variants identified across 7 sequenced CTC samples from 4 patients (n = 206 variants)",
+        "groupBasis": "single-group",
+        "analysisUnit": "variants",
+        "assessment": "327-gene targeted NGS of WGA-amplified CTCs versus matched tumor tissue",
+        "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+        "groups": [
+          {
+            "group": "CTC-derived somatic variants",
+            "numerator": 18,
+            "denominator": 206,
+            "percent": 9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+          "location": "Results › Indication of heterogeneity and clonal evolution in LB (Fig. 4)",
+          "text": "CTC samples harbored 206 variants in total, including two predominant tissue mutations (APC and TP53 mutations in the tumor of CRC002.1). Forty-four (21%) CTC mutations were also found in at least one other specimen from the same patient, including another CTC, cfDNA, and/or formalin-fixed paraffin-embedded (FFPE) tissue (Fig. 4). However, only 18 (9%) CTC alterations were also detected in corresponding tumor tissue, out of which 11 (61%) were furthermore retrieved in another LB sample."
+        }
+      }
+    ],
+    "39103508": [
+      {
+        "id": "39103508-tempus-hla-a-loh-overall-prevalence",
+        "cohort": "p794-tempus-pan-cancer-10982",
+        "kind": "observed-proportion",
+        "endpoint": "Clonal HLA-A LOH prevalence",
+        "endpointDefinition": "Proportion of patients with clonal loss of heterozygosity at the HLA-A locus detected by Tempus xT CDx",
+        "endpointType": "biomarker",
+        "population": "Patients across 10 major solid tumor indications in the Tempus Database (n = 10,982)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Tempus xT CDx tumor-normal HLA-A LOH assay",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "groups": [
+          {
+            "group": "Tempus Database pan-cancer cohort",
+            "numerator": 1771,
+            "denominator": 10982,
+            "percent": 16.1
+          }
+        ],
+        "source": {
+          "section": "abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Abstract",
+          "text": "We observed HLA-A LOH in 16.1% of patients (1771/10,982), comparable to previous reports."
+        }
+      },
+      {
+        "id": "39103508-tempus-hla-a-loh-by-cancer-type",
+        "cohort": "p794-tempus-pan-cancer-10982",
+        "kind": "reported-percentage",
+        "endpoint": "Clonal HLA-A LOH prevalence by cancer type",
+        "endpointDefinition": "Percentage of tumors with clonal HLA-A LOH in the Tempus Database stratified by cancer indication",
+        "endpointType": "biomarker",
+        "population": "Patients across 10 major solid tumor indications in the Tempus Database (n = 10,982)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Tempus xT CDx tumor-normal HLA-A LOH assay",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "nAnalysed": 10982,
+        "groups": [
+          {
+            "group": "Colorectal cancer",
+            "denominator": 1854,
+            "percent": 15.6
+          },
+          {
+            "group": "Gastroesophageal cancer",
+            "denominator": 506,
+            "percent": 20.8
+          },
+          {
+            "group": "Pancreatic cancer",
+            "denominator": 675,
+            "percent": 19.6
+          },
+          {
+            "group": "Prostate cancer",
+            "denominator": 1479,
+            "percent": 3.3
+          },
+          {
+            "group": "Ovarian, fallopian tube, and primary peritoneal cancers",
+            "denominator": 1383,
+            "percent": 17.5
+          },
+          {
+            "group": "Lung adenocarcinoma (LUAD)",
+            "denominator": 1589,
+            "percent": 21.8
+          },
+          {
+            "group": "Lung squamous cell carcinoma (LUSC)",
+            "denominator": 660,
+            "percent": 31.5
+          },
+          {
+            "group": "Breast cancer",
+            "denominator": 2426,
+            "percent": 12.2
+          },
+          {
+            "group": "Head and neck squamous cell carcinoma",
+            "denominator": 394,
+            "percent": 25.4
+          },
+          {
+            "group": "Mesothelioma",
+            "denominator": 16,
+            "percent": 18.8
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Table 1",
+          "text": "Colorectal Cancer 1854 15.6 615 9.6* 10682 15.3 42 16.7 Gastroesophageal Cancer 506 20.8 625 16.2 3174 22.2 137 24.8 Pancreatic Cancer 675 19.6 184 33.1* 4049 23.4* 284 33.8* Prostate Cancer 1479 3.3 500 4.5 2774 5.8* 151 0.7 Ovarian, Fallopian tube, Primary peritoneal cancers 1383 17.5 579 17.0 4996 15.7 49 16.3 Non-Small Cell Lung Cancer (LUAD + LUSC) 2249 24.6 1017 18.4* 13240 23.0* 83 30.1 Lung Adenocarcinoma (LUAD) 1589 21.8 516 11.6* NA NA NA NA Lung Squamous Cell Carcinoma (LUSC) 660 31.5 501 25.4 NA NA NA NA Breast Cancer 2426 12.2 1080 14.0 9686 13.2 161 11.2 H&N Squamous cell carcinoma 394 25.4 522 16.0* 1134 27.2 46 26.1 Mesothelioma 16 18.8 87 11.0 404 12.4* NA NA"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "Tempus (n = 10982) | TCGA (n = 4693) | Montesion et al. 10 (n = 50139) | Martinez-Jimenez et al. (n = 953)"
+        }
+      },
+      {
+        "id": "39103508-luad-icb-rwos-hr",
+        "cohort": "p794-tempus-nsclc-luad-icb-177",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Real-world overall survival (rwOS) assessed for up to 3 years following immune checkpoint blockade initiation",
+        "endpointType": "clinical",
+        "timeOrigin": "start-of-treatment",
+        "population": "Stage IV lung adenocarcinoma patients without pathogenic EGFR or ALK mutations and with tumor purity ≥40% treated with FDA-approved ICB-containing regimens (n = 177)",
+        "groupBasis": "measured-characteristic",
+        "group": "Clonal HLA-A LOH",
+        "referenceGroup": "HLA-A stable",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "treatment regimen type (ICB monotherapy or ICB + chemotherapy)",
+            "line of therapy"
+          ]
+        },
+        "estimate": 0.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.37,
+          "upper": 0.96
+        },
+        "hypothesisTest": {
+          "pValue": 0.032,
+          "relation": "equal"
+        },
+        "nAnalysed": 177,
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Fig. 3c legend",
+          "text": "In LUSC, patients with HLA-A LOH tended to have shorter rwOS (HR = 1.64, 95% CI [0.79, 3.41], p = 0.183), whereas in LUAD, HLA-A LOH is associated with longer rwOS (HR = 0.60, 95% CI [0.37, 0.96], p = 0.032)."
+        },
+        "context": {
+          "location": "Results › Real-world overall survival analysis; Fig. 3c legend",
+          "text": "To do so, we leveraged the Tempus Database to study a cohort of 256 metastatic NSCLC patient samples (177 lung adenocarcinomas [LUAD] and 79 squamous cell carcinomas [LUSC]) whose tumors were collected prior to treatment with any FDA-approved regimen of ICB therapy (Supplementary Table 1). … Forest plot of univariable CoxPH models testing for associations between rwOS and HLA-A LOH within each of the LUSC and LUAD cohorts, stratified on treatment regimen type (ICB mono-therapy or ICB + chemotherapy) and line of therapy."
+        }
+      },
+      {
+        "id": "39103508-luad-icb-rwos-median",
+        "cohort": "p794-tempus-nsclc-luad-icb-177",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Real-world overall survival (rwOS) assessed for up to 3 years following immune checkpoint blockade initiation",
+        "endpointType": "clinical",
+        "timeOrigin": "start-of-treatment",
+        "unit": "days",
+        "estimator": "kaplan-meier",
+        "population": "Stage IV lung adenocarcinoma patients without pathogenic EGFR or ALK mutations and with tumor purity ≥40% treated with FDA-approved ICB-containing regimens (n = 177)",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 177,
+        "groups": [
+          {
+            "group": "Clonal HLA-A LOH",
+            "median": 533,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 402,
+              "upper": "not-estimable"
+            }
+          },
+          {
+            "group": "HLA-A stable",
+            "median": 378,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 239,
+              "upper": 513
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Fig. 3b legend",
+          "text": "In LUAD, median rwOS for HLA-A LOH patients was 533 days (95% CI [402, Inf]), whereas median survival for HLA-A stable patients was 378 days (95% CI [239, 513])."
+        },
+        "context": {
+          "location": "Results › Real-world overall survival analysis",
+          "text": "To do so, we leveraged the Tempus Database to study a cohort of 256 metastatic NSCLC patient samples (177 lung adenocarcinomas [LUAD] and 79 squamous cell carcinomas [LUSC]) whose tumors were collected prior to treatment with any FDA-approved regimen of ICB therapy (Supplementary Table 1)."
+        }
+      },
+      {
+        "id": "39103508-lusc-icb-rwos-hr",
+        "cohort": "p794-tempus-nsclc-lusc-icb-79",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Real-world overall survival (rwOS) assessed for up to 3 years following immune checkpoint blockade initiation",
+        "endpointType": "clinical",
+        "timeOrigin": "start-of-treatment",
+        "population": "Stage IV lung squamous cell carcinoma patients without pathogenic EGFR or ALK mutations and with tumor purity ≥40% treated with FDA-approved ICB-containing regimens (n = 79)",
+        "groupBasis": "measured-characteristic",
+        "group": "Clonal HLA-A LOH",
+        "referenceGroup": "HLA-A stable",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "treatment regimen type (ICB monotherapy or ICB + chemotherapy)",
+            "line of therapy"
+          ]
+        },
+        "estimate": 1.64,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.79,
+          "upper": 3.41
+        },
+        "hypothesisTest": {
+          "pValue": 0.183,
+          "relation": "equal"
+        },
+        "nAnalysed": 79,
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Fig. 3c legend",
+          "text": "In LUSC, patients with HLA-A LOH tended to have shorter rwOS (HR = 1.64, 95% CI [0.79, 3.41], p = 0.183), whereas in LUAD, HLA-A LOH is associated with longer rwOS (HR = 0.60, 95% CI [0.37, 0.96], p = 0.032)."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "HLA-A LOH was associated with longer survival among NSCLC adenocarcinoma patients (HR = 0.60, 95% CI [0.37, 0.96], p = 0.032) with a trend towards shorter survival among squamous cell patients (HR = 1.64, 95% CI [0.80, 3.41], p = 0.183).",
+          "note": "Abstract prints the LUSC 95% CI lower bound as 0.80 whereas the Fig. 3c legend prints 0.79."
+        },
+        "context": {
+          "location": "Results › Real-world overall survival analysis; Fig. 3c legend",
+          "text": "To do so, we leveraged the Tempus Database to study a cohort of 256 metastatic NSCLC patient samples (177 lung adenocarcinomas [LUAD] and 79 squamous cell carcinomas [LUSC]) whose tumors were collected prior to treatment with any FDA-approved regimen of ICB therapy (Supplementary Table 1). … Forest plot of univariable CoxPH models testing for associations between rwOS and HLA-A LOH within each of the LUSC and LUAD cohorts, stratified on treatment regimen type (ICB mono-therapy or ICB + chemotherapy) and line of therapy."
+        }
+      },
+      {
+        "id": "39103508-lusc-icb-rwos-median",
+        "cohort": "p794-tempus-nsclc-lusc-icb-79",
+        "kind": "median-time-to-event",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Real-world overall survival (rwOS) assessed for up to 3 years following immune checkpoint blockade initiation",
+        "endpointType": "clinical",
+        "timeOrigin": "start-of-treatment",
+        "unit": "days",
+        "estimator": "kaplan-meier",
+        "population": "Stage IV lung squamous cell carcinoma patients without pathogenic EGFR or ALK mutations and with tumor purity ≥40% treated with FDA-approved ICB-containing regimens (n = 79)",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "biomarkerRole": {
+          "supports": "prognostic",
+          "describedAs": "prognostic"
+        },
+        "nAnalysed": 79,
+        "groups": [
+          {
+            "group": "Clonal HLA-A LOH",
+            "median": 267,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 167,
+              "upper": 380
+            }
+          },
+          {
+            "group": "HLA-A stable",
+            "median": 481,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 191,
+              "upper": 961
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Fig. 3a legend",
+          "text": "Median rwOS for LUSC HLA-A LOH patients was 267 days (95% CI [167, 380]), and median rwOS for LUSC HLA-A stable patients was 481 days (95% CI [191, 961])."
+        },
+        "context": {
+          "location": "Results › Real-world overall survival analysis",
+          "text": "To do so, we leveraged the Tempus Database to study a cohort of 256 metastatic NSCLC patient samples (177 lung adenocarcinomas [LUAD] and 79 squamous cell carcinomas [LUSC]) whose tumors were collected prior to treatment with any FDA-approved regimen of ICB therapy (Supplementary Table 1)."
+        }
+      },
+      {
+        "id": "39103508-luad-tmb-by-hla-loh",
+        "cohort": "p794-tempus-nsclc-luad-icb-177",
+        "kind": "comparison-test",
+        "endpoint": "Tumor mutational burden",
+        "endpointDefinition": "Tumor mutational burden (TMB) compared between clonal HLA-A LOH and HLA-A stable lung adenocarcinoma tumors",
+        "endpointType": "biomarker",
+        "population": "Stage IV lung adenocarcinoma patients treated with FDA-approved ICB-containing regimens (n = 177)",
+        "groupBasis": "measured-characteristic",
+        "groups": [
+          "Clonal HLA-A LOH",
+          "HLA-A stable"
+        ],
+        "referenceGroup": "HLA-A stable",
+        "direction": "Significantly higher tumor mutational burden in LUAD patients with clonal HLA-A LOH",
+        "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+        "hypothesisTest": {
+          "pValue": 0.024,
+          "relation": "equal",
+          "test": "Wilcoxon"
+        },
+        "nAnalysed": 177,
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Results › Real-world overall survival analysis",
+          "text": "We found that LUAD patients with clonal HLA LOH had significantly higher TMB (p = 0.024, Wilcoxon), but found no significant differences in PD-L1 IHC staining or cytotoxicity-related gene expression scores (Supplementary Fig. 3)."
+        },
+        "context": {
+          "location": "Results › Real-world overall survival analysis",
+          "text": "To do so, we leveraged the Tempus Database to study a cohort of 256 metastatic NSCLC patient samples (177 lung adenocarcinomas [LUAD] and 79 squamous cell carcinomas [LUSC]) whose tumors were collected prior to treatment with any FDA-approved regimen of ICB therapy (Supplementary Table 1)."
+        }
+      },
+      {
+        "id": "39103508-basecamp1-germline-a02-heterozygosity",
+        "cohort": "p794-basecamp1-aware-screened-1720",
+        "kind": "observed-proportion",
+        "endpoint": "Germline HLA-A*02 heterozygosity",
+        "endpointDefinition": "Proportion of patients prospectively screened via Tempus AWARE across 8 BASECAMP-1 sites carrying germline HLA-A*02 heterozygous alleles",
+        "endpointType": "biomarker",
+        "population": "Patients with unresectable/metastatic colorectal, lung, or ovarian cancer or any stage pancreatic cancer or mesothelioma screened via Tempus AWARE across 8 BASECAMP-1 sites over 20 months (cutoff September 19, 2023; n = 1,720)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Tempus xT germline HLA genotyping via Tempus AWARE",
+        "biomarker": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+        "groups": [
+          {
+            "group": "Tempus AWARE screened patients",
+            "numerator": 602,
+            "denominator": 1720,
+            "percent": 35
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Results › Evaluating the HLA-A*02 LOH assay to identify patients for enrollment in prospective clinical studies",
+          "text": "At an interim data cutoff of September 19, 2023 (20 months of screening), clinical data from 1720 subjects were screened for HLA-A*02 LOH through the AWARE program across 8 sites. Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%)."
+        }
+      },
+      {
+        "id": "39103508-basecamp1-hla-a02-loh-rate",
+        "cohort": "p794-basecamp1-a02-het-602",
+        "kind": "observed-proportion",
+        "endpoint": "Tumor HLA-A*02 LOH among germline HLA-A*02 heterozygous patients",
+        "endpointDefinition": "Proportion of germline HLA-A*02 heterozygous patients screened via Tempus AWARE who harbored tumor-associated LOH at the HLA-A*02 allele",
+        "endpointType": "biomarker",
+        "population": "Germline HLA-A*02 heterozygous patients screened via Tempus AWARE across 8 BASECAMP-1 sites (n = 602)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Tempus xT tumor-normal HLA-A*02 LOH assay via Tempus AWARE",
+        "biomarker": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+        "groups": [
+          {
+            "group": "Germline HLA-A*02 heterozygous patients",
+            "numerator": 26,
+            "denominator": 602,
+            "percent": 4.32
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Results › Evaluating the HLA-A*02 LOH assay to identify patients for enrollment in prospective clinical studies",
+          "text": "At an interim data cutoff of September 19, 2023 (20 months of screening), clinical data from 1720 subjects were screened for HLA-A*02 LOH through the AWARE program across 8 sites. Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%)."
+        }
+      },
+      {
+        "id": "39103508-basecamp1-consent-rate",
+        "cohort": "p794-basecamp1-a02-loh-26",
+        "kind": "observed-proportion",
+        "endpoint": "BASECAMP-1 study consent rate",
+        "endpointDefinition": "Proportion of patients identified with tumor HLA-A*02 LOH via Tempus AWARE who consented to BASECAMP-1 enrollment",
+        "endpointType": "clinical",
+        "population": "Patients with tumor HLA-A*02 LOH identified via Tempus AWARE across 8 BASECAMP-1 sites (n = 26)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "BASECAMP-1 observational study consent status as of September 19, 2023",
+        "biomarker": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+        "groups": [
+          {
+            "group": "Patients with tumor HLA-A*02 LOH",
+            "numerator": 14,
+            "denominator": 26,
+            "percent": 54
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+          "location": "Results › Evaluating the HLA-A*02 LOH assay to identify patients for enrollment in prospective clinical studies",
+          "text": "Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%). Of these, 14 (54%) have consented to BASECAMP-1, 1 has declined (4%), and 12 remain in screening at sites (46%), demonstrating the feasibility of identifying patients for potential recruitment into interventional precision oncology studies targeting HLA LOH."
+        }
+      }
+    ]
+  },
+  "graphSlices": {},
+  "paperResultReviews": {
+    "34230613": {
+      "pmid": "34230613",
+      "reviewedBy": "Antigravity (pool 794)",
+      "groups": {
+        "Metastatic CRC, HNSCC, or melanoma patients": {
+          "decision": "not-an-arm",
+          "evidence": "The study enrolled a total of 18 patients with metastatic HNSCC, CRC, or MEL (six each)"
+        },
+        "Collected CTC samples": {
+          "decision": "not-an-arm",
+          "evidence": "In total, 16 CTC samples were collected from 12 patients."
+        },
+        "Evaluable patients with tissue mutations": {
+          "decision": "not-an-arm",
+          "evidence": "Overall, tissue mutations were detected in 11 of 16 (69%) cfDNA samples (in the remaining two cases, no tissue mutation in the respective panel of genes was identified, leading to the exclusion of those two patients from the analysis of tissue mutation reflection in plasma)."
+        },
+        "Colorectal cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Best concordance between the mutation profile of tissue and cfDNA was achieved in CRC and MEL, possibly due to the remarkable heterogeneity of HNSCC (63%, 55% and 11%, respectively)."
+        },
+        "Melanoma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Best concordance between the mutation profile of tissue and cfDNA was achieved in CRC and MEL, possibly due to the remarkable heterogeneity of HNSCC (63%, 55% and 11%, respectively)."
+        },
+        "Head and neck squamous cell carcinoma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Best concordance between the mutation profile of tissue and cfDNA was achieved in CRC and MEL, possibly due to the remarkable heterogeneity of HNSCC (63%, 55% and 11%, respectively)."
+        },
+        "High-input cfDNA (30–100 ng)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+          "evidence": "While 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng, N = 8), only 4 of 65 (6%) could be detected in low-input samples (<30 ng, N = 10)."
+        },
+        "Low-input cfDNA (<30 ng)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+          "evidence": "While 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng, N = 8), only 4 of 65 (6%) could be detected in low-input samples (<30 ng, N = 10)."
+        },
+        "Colorectal cancer (high-input cfDNA)": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The analysis of high-input cfDNA samples (30–100 ng, n = 8) resulted in an overall concordance rate of 78% (CRC: 92%, HNSCC: 50%, MEL: 100%; Fig. 2A)."
+        },
+        "Head and neck squamous cell carcinoma (high-input cfDNA)": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The analysis of high-input cfDNA samples (30–100 ng, n = 8) resulted in an overall concordance rate of 78% (CRC: 92%, HNSCC: 50%, MEL: 100%; Fig. 2A)."
+        },
+        "Melanoma (high-input cfDNA)": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The analysis of high-input cfDNA samples (30–100 ng, n = 8) resulted in an overall concordance rate of 78% (CRC: 92%, HNSCC: 50%, MEL: 100%; Fig. 2A)."
+        },
+        "Plasma-derived mutations not initially called in tissue": {
+          "decision": "not-an-arm",
+          "evidence": "After manual re-analysis (as described in the method section), 15 of 43 (35%) plasma-derived mutations were detected at subthreshold levels in tissue (Fig. 3)."
+        },
+        "CTC-derived somatic variants": {
+          "decision": "not-an-arm",
+          "evidence": "CTC samples harbored 206 variants in total, including two predominant tissue mutations (APC and TP53 mutations in the tumor of CRC002.1)."
+        }
+      },
+      "endpoints": {
+        "Circulating tumor cell detection rate": {
+          "decision": "none",
+          "evidence": "CTCs were detected in 13 of 18 patients (72%)."
+        },
+        "CTC samples with sufficient DNA integrity for NGS after WGA": {
+          "decision": "none",
+          "evidence": "PCR-based quality control (QC-PCR) results after whole genome amplification (WGA) suggested sufficient DNA integrity for NGS analysis in only 7 of 16 samples (44%) from four patients (Supplementary Fig. 1)."
+        },
+        "Detection of tissue somatic mutations in cfDNA": {
+          "decision": "none",
+          "evidence": "Overall, tissue mutations were detected in 11 of 16 (69%) cfDNA samples"
+        },
+        "Tissue-to-cfDNA somatic mutation concordance": {
+          "decision": "none",
+          "evidence": "Best concordance between the mutation profile of tissue and cfDNA was achieved in CRC and MEL, possibly due to the remarkable heterogeneity of HNSCC (63%, 55% and 11%, respectively)."
+        },
+        "Tissue somatic mutations retrieved in cfDNA by DNA input": {
+          "decision": "none",
+          "evidence": "While 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng, N = 8), only 4 of 65 (6%) could be detected in low-input samples (<30 ng, N = 10)."
+        },
+        "Tissue-to-cfDNA somatic mutation concordance in high-input cfDNA": {
+          "decision": "none",
+          "evidence": "The analysis of high-input cfDNA samples (30–100 ng, n = 8) resulted in an overall concordance rate of 78% (CRC: 92%, HNSCC: 50%, MEL: 100%; Fig. 2A)."
+        },
+        "Plasma-derived mutations confirmed at subthreshold frequency in tissue": {
+          "decision": "none",
+          "evidence": "After manual re-analysis (as described in the method section), 15 of 43 (35%) plasma-derived mutations were detected at subthreshold levels in tissue (Fig. 3)."
+        },
+        "CTC-derived mutations confirmed in corresponding tumor tissue": {
+          "decision": "none",
+          "evidence": "However, only 18 (9%) CTC alterations were also detected in corresponding tumor tissue, out of which 11 (61%) were furthermore retrieved in another LB sample."
+        }
+      }
+    },
+    "39103508": {
+      "pmid": "39103508",
+      "reviewedBy": "Antigravity (pool 794)",
+      "groups": {
+        "Tempus Database pan-cancer cohort": {
+          "decision": "not-an-arm",
+          "evidence": "We observed HLA-A LOH in 16.1% of patients (1771/10,982), comparable to previous reports."
+        },
+        "Colorectal cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Gastroesophageal cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Pancreatic cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Prostate cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Ovarian, fallopian tube, and primary peritoneal cancers": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Lung adenocarcinoma (LUAD)": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Lung squamous cell carcinoma (LUSC)": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Breast cancer": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Head and neck squamous cell carcinoma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Mesothelioma": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Clonal HLA-A LOH": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+          "evidence": "Within the LUSC cohort, patients with clonal LOH at the HLA-A locus prior to ICB initiation tended to have shorter rwOS than patients with stable HLA loci (Fig. 3a and c)"
+        },
+        "HLA-A stable": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+          "evidence": "Within the LUSC cohort, patients with clonal LOH at the HLA-A locus prior to ICB initiation tended to have shorter rwOS than patients with stable HLA loci (Fig. 3a and c)"
+        },
+        "Tempus AWARE screened patients": {
+          "decision": "not-an-arm",
+          "evidence": "At an interim data cutoff of September 19, 2023 (20 months of screening), clinical data from 1720 subjects were screened for HLA-A*02 LOH through the AWARE program across 8 sites."
+        },
+        "Germline HLA-A*02 heterozygous patients": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+          "evidence": "Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%)."
+        },
+        "Patients with tumor HLA-A*02 LOH": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+          "evidence": "Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%). Of these, 14 (54%) have consented to BASECAMP-1"
+        }
+      },
+      "endpoints": {
+        "Clonal HLA-A LOH prevalence": {
+          "decision": "none",
+          "evidence": "We observed HLA-A LOH in 16.1% of patients (1771/10,982), comparable to previous reports."
+        },
+        "Clonal HLA-A LOH prevalence by cancer type": {
+          "decision": "none",
+          "evidence": "Table 1 Prevalence of HLA class I LOH across cancer indications and datasets"
+        },
+        "Tumor mutational burden": {
+          "decision": "none",
+          "evidence": "We found that LUAD patients with clonal HLA LOH had significantly higher TMB (p = 0.024, Wilcoxon)"
+        },
+        "Germline HLA-A*02 heterozygosity": {
+          "decision": "none",
+          "evidence": "Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%)."
+        },
+        "Tumor HLA-A*02 LOH among germline HLA-A*02 heterozygous patients": {
+          "decision": "none",
+          "evidence": "Germline A*02 heterozygous alleles were noted in 602 (35.0%), and 26 of those had LOH at the A*02 allele (4.32%)."
+        },
+        "BASECAMP-1 study consent rate": {
+          "decision": "none",
+          "evidence": "Of these, 14 (54%) have consented to BASECAMP-1, 1 has declined (4%), and 12 remain in screening at sites (46%)"
+        }
+      }
+    }
+  }
+}

@@ -23,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npm run validate
       # Node 22 defaults to a 4 GiB heap here. TypeScript loading the full corpus
       # has peaked above 8 GiB on the project runner.
@@ -64,6 +66,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npm run build
         # Next runs the same TypeScript project again during the static export.
         env:

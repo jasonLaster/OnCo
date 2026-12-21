@@ -60,34 +60,38 @@ flowchart LR
 
 ## As built
 
-1. **Convex is the source of truth for content.** The owner decided this on 16 December 2026. Content means
+1. **Convex (`expert-gazelle-103`) is the live source of truth for content.** Content means
    the catalogue entities (kind `entity`), the full-text result rows (`paper-result`), the argument graph
    (`claim`, `defeater`, `binding`, `cohort`, `decision-model`, `model-input`, `consumer`, `slice` and
-   `cohort-protocol`), the ingestion ledger and operations telemetry. Convex checks each body against the
-   schemas this repository defines (`EntitySchema`, `PaperResultSchema`, `GRAPH_SCHEMAS`) and records each
-   export as an immutable edition (`dataEditions`) with SHA-256 manifest and content hashes.
+   `cohort-protocol`), the 9 `siteSchema.js` site tables (`paperResultReviews`, `enrolmentEnvelopes`,
+   `regulatoryRecords`, `rareDossiers`, `siteTranslations`, `siteSimpleSummaries`, `trialSites`,
+   `targetEnrichments`, `siteContent`), the ingestion ledger and operations telemetry. Convex checks each
+   body against the schemas this repository defines (`EntitySchema`, `PaperResultSchema`, `GRAPH_SCHEMAS`)
+   and records each export as an immutable edition (`dataEditions`) with SHA-256 manifest and content hashes.
    The ledger still defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`).
-   Its switch is tracked on the same status page.
-2. **Git holds the software and one pin.** Code, Zod schemas, tests, the interface, documentation and
-   `convex-edition.lock.json`, which names the edition a build reads.
+2. **Git holds the software and two content pins.** Code, Zod schemas, tests, the interface, documentation,
+   `convex-edition.lock.json` (Edition 37) and `convex-site.lock.json` (the 9 site tables), which pin the
+   exact inputs a build reads.
 3. **The static site** is a Next.js export (`next.config.ts`: `output: "export"`). Content pages make
-   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
-   edition. Without it the build reads the content modules under `src/data/`, which is the default.
+   no database call in the browser. By default, `convex:materialize` fetches the pinned edition and site
+   tables through the credential-free `publicExport` queries into `.convex-edition/`, and the synchronous
+   loaders (`src/lib/convex-edition.ts`, `src/lib/convex-site.ts`) verify every SHA-256 hash offline.
 4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public Convex
    queries and two public actions (an article reader and a query parser), and it ships no corpus. A hosted deployment serves it at
    `onco.jlast.io`. See [what is live](#what-is-live).
 5. **One static page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
    `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/` and
-   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript.
+   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript; the materializers also run on
+   Node via `tsx` so CI and Vercel builds require no extra runtime.
 
-**The switchover is not finished.** Records are still edited in the content modules under `src/data/`, and
-both the static build and the Explorer sync read them from the checkout. [Cutover status](convex/CUTOVER.md)
-lists what has landed, with the evidence for each line, and what still waits.
+**Phases 1–3 of the cutover are complete.** See [Cutover status](convex/CUTOVER.md) for pinned lock details
+and remaining operational follow-ups.
 
 ### From a record to a page
 
-By default, [the corpus entry point](../src/data/index.ts) supplies `ALL_INPUTS`. With the edition
+[The corpus entry point](../src/data/index.ts) and [graph loader](../src/lib/graph.ts) read the verified
+materialized Convex edition by default. With the edition
 flag set, [the loader](../src/lib/convex-edition.ts) checks the local files against the
 [pin](../convex-edition.lock.json) and supplies the entities, paper results and argument graph inputs.
 The loader makes no network request. A missing or invalid cache stops the build.

@@ -33,9 +33,10 @@ import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import type { Cancer, Journal, Paper, PaperInput, Trial } from "../src/lib/schema";
 import { trialAcronyms } from "../src/lib/roadmap-watch";
-import { papersTrialsWave1 } from "../src/data/papers-trials-wave1";
-import { trialKeyPapersWave1, TRIAL_PAPER_SKIP } from "../src/data/trial-key-papers-wave1";
 import { decodeEntities, sleep, today } from "./feed-utils";
+const papersTrialsWave1: PaperInput[] = [];
+const trialKeyPapersWave1: Record<string, string[]> = {};
+const TRIAL_PAPER_SKIP: Record<string, string> = {};
 
 const EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
 const CACHE_DIR = "/tmp/europepmc-cache";

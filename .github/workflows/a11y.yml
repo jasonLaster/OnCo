@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npm run build
       # GitHub's Ubuntu image ships Google Chrome; axe-core is a devDependency, so nothing else is installed.
       - name: Run the audit

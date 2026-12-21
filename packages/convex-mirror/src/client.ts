@@ -121,7 +121,7 @@ export function createRpcClient(
         }
         const detail = (await res.text()).slice(0, 320);
         if ([429, 500, 502, 503, 504].includes(res.status) && attempt < 4) {
-          await Bun.sleep(500 * (attempt + 1));
+          await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
           lastError = new Error(`HTTP ${res.status} on ${endpoint}:${op}: ${detail}`);
           continue;
         }
@@ -129,7 +129,7 @@ export function createRpcClient(
       } catch (err) {
         clearTimeout(timer);
         if (attempt < 4 && !(err instanceof Error && /^HTTP 4(?!29)/.test(err.message))) {
-          await Bun.sleep(500 * (attempt + 1));
+          await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
           lastError = err;
           continue;
         }

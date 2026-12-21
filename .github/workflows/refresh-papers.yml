@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       # No --force: settled years are reused from the snapshot already in the tree, which takes a topic from
       # eleven requests to five. A stored zero is still refetched, so the recorded zeros heal as this runs.
       - run: npm run fetch:papers
@@ -44,6 +46,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - uses: actions/download-artifact@v4
         with:
           name: papers-snapshot

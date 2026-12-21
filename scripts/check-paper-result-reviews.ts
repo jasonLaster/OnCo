@@ -31,8 +31,10 @@ export async function checkReviews(pmids?: string[]): Promise<string[]> {
   } catch (e) {
     return [`A review file does not parse: ${(e as Error).message}`];
   }
-  const { REVIEW_INDEX, reviewIndexIsCurrent } = await import("./build-paper-result-review-index");
-  if (!reviewIndexIsCurrent()) problems.push(`${REVIEW_INDEX} does not list exactly the review files: run npx tsx scripts/build-paper-result-review-index.ts`);
+  if (fs.existsSync("src/data/paper-result-reviews") && fs.readdirSync("src/data/paper-result-reviews").some(f => f.endsWith(".json"))) {
+    const { REVIEW_INDEX, reviewIndexIsCurrent } = await import("./build-paper-result-review-index");
+    if (!reviewIndexIsCurrent()) problems.push(`${REVIEW_INDEX} does not list exactly the review files: run npx tsx scripts/build-paper-result-review-index.ts`);
+  }
   const all = await readAllResults();
   const contexts = await paperContexts(reviews);
   const { graph } = await import("../src/lib/graph");

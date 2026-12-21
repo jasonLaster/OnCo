@@ -20,11 +20,21 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import type { IngestionPool } from "../../src/data/reasoning/ingestion-pool";
-import type { SliceAddition } from "../../src/data/reasoning/ingestion-backfill-2026-12";
+import { convexEdition } from "../../src/lib/convex-edition";
 import { extractStatementNumbers } from "../../src/lib/reasoning/number-parser";
 import { PaperResultSchema, numericText, resultNumbers, type PaperResult } from "../../src/lib/paper-result";
-import { ClaimSchema, ResultBindingSchema, DefeaterSchema, ENDPOINTS, GAP_KEYS, type Claim, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
+import { ClaimSchema, ResultBindingSchema, DefeaterSchema, ENDPOINTS, GAP_KEYS, type Claim, type ClaimInput, type Cohort, type DefeaterInput, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
+
+type SliceAddition = {
+  cohorts: Cohort[];
+  bindings: ResultBindingInput[];
+  claims: ClaimInput[];
+  defeaters: DefeaterInput[];
+};
+type IngestionPool = {
+  results: Record<string, readonly unknown[]>;
+  append: (sliceName: string, slice: SliceAddition, results: Record<string, readonly PaperResult[]>) => void;
+};
 import { INFERENCES } from "../../src/lib/reasoning/inferences";
 import { interventionKey } from "../../src/lib/reasoning/intervention";
 import { DIMENSIONS, SituationOrUnionSchema, describeSituation, situationBranches, situationDimensions, type SituationOrUnion } from "../../src/lib/reasoning/situation";
@@ -33,13 +43,12 @@ import { resultProblems } from "./result-problems";
 type Row = { kind: string; source?: { section?: string; location?: string; text: string } } & Record<string, unknown>;
 
 /** Reserve two of the examples for table rows, even as the most common kinds change. */
-export function exampleRows(dir = resolve("src/data"), top = 8): Row[] {
+export function exampleRows(dir?: string, top = 8): Row[] {
   const byKind = new Map<string, Row[]>();
   const tables = new Map<string, Row[]>([["reported-percentage", []], ["observed-proportion", []]]);
   const pair = (r: Row) => `${r.kind}/${String(r.endpointType ?? "")}`;
-  for (const f of readdirSync(dir).filter(f => /^paper-results.*\.json$/.test(f)).sort()) {
-    const data = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, Row[]>;
-    for (const rows of Object.values(data)) for (const r of rows) {
+  const ingest = (rows: readonly Row[]) => {
+    for (const r of rows) {
       if (!r?.kind || r.source?.section !== "full-text") continue;
       if (r.id && r.cohort && /^table\s*\d/i.test(r.source.location ?? "") && r.source.text.includes("|")) {
         tables.get(r.kind)?.push(r);
@@ -49,6 +58,16 @@ export function exampleRows(dir = resolve("src/data"), top = 8): Row[] {
       if (group) group.push(r);
       else byKind.set(key, [r]);
     }
+  };
+  const target = dir ?? resolve("src/data");
+  const diskFiles = existsSync(target) ? readdirSync(target).filter(f => /^paper-results.*\.json$/.test(f)).sort() : [];
+  if (diskFiles.length || dir !== undefined) {
+    for (const f of diskFiles) {
+      const data = JSON.parse(readFileSync(join(target, f), "utf8")) as Record<string, Row[]>;
+      for (const rows of Object.values(data)) ingest(rows);
+    }
+  } else {
+    for (const rows of Object.values(convexEdition()?.paperResults ?? {})) ingest(rows as unknown as Row[]);
   }
   // Use the lower third by length to keep the repeated prompt compact.
   function example(rows: Row[]) {
@@ -136,9 +155,13 @@ type Preset = { name: string; situation: SituationOrUnion };
 // One index per slice. Check against namedSlices in tests so discovery needn't load every pool.
 function sliceIds() {
   const dir = resolve("src/data/reasoning");
-  return readdirSync(dir, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && existsSync(join(dir, entry.name, "index.ts")))
-    .map(entry => entry.name).sort();
+  if (existsSync(dir)) {
+    const onDisk = readdirSync(dir, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && existsSync(join(dir, entry.name, "index.ts")))
+      .map(entry => entry.name).sort();
+    if (onDisk.length) return onDisk;
+  }
+  return (convexEdition()?.graph.slices.map(([name]) => name) ?? []).sort();
 }
 
 // Read evaluated exports so spreads, factory calls and eligibility unions retain their actual values.
@@ -198,13 +221,18 @@ export function describeSlice(name: string, slice: Wiring, match = "", presets: 
 }
 
 export function kit() {
-  const pool = readFileSync(resolve("src/data/reasoning/ingestion-pool.ts"), "utf8");
-  const registry = readFileSync(resolve("src/data/reasoning/ingestion-pools.ts"), "utf8").trim().split("\n").pop();
-  const smallest = readdirSync(resolve("src/data/reasoning"))
-    .filter(f => /^ingestion-backfill-pool.*\.ts$/.test(f))
-    .map(f => ({ f, text: readFileSync(resolve("src/data/reasoning", f), "utf8") }))
-    .filter(x => x.text.includes("definePool("))
-    .sort((a, b) => a.text.length - b.text.length)[0];
+  const poolPath = resolve("src/data/reasoning/ingestion-pool.ts");
+  const registryPath = resolve("src/data/reasoning/ingestion-pools.ts");
+  const pool = existsSync(poolPath) ? readFileSync(poolPath, "utf8") : "";
+  const registry = existsSync(registryPath) ? readFileSync(registryPath, "utf8").trim().split("\n").pop() : "";
+  const reasoningDir = resolve("src/data/reasoning");
+  const smallest = existsSync(reasoningDir)
+    ? readdirSync(reasoningDir)
+        .filter(f => /^ingestion-backfill-pool.*\.ts$/.test(f))
+        .map(f => ({ f, text: readFileSync(resolve("src/data/reasoning", f), "utf8") }))
+        .filter(x => x.text.includes("definePool("))
+        .sort((a, b) => a.text.length - b.text.length)[0]
+    : undefined;
   return [
     "# Pool kit (generated by scripts/reasoning/pool-kit.ts; do not read the source files it summarises)",
     "",

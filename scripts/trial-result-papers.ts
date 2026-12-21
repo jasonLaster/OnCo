@@ -366,10 +366,22 @@ async function stageQueue() {
  * PMIDs that already carry extracted results. Same rule as `corpusFiles` in scripts/reasoning/fulltext-digest.ts (a
  * `"<pmid>":` key in a paper-results file), read in one pass instead of one scan per PMID.
  */
-export function corpusPmids(wanted: Set<string>, dir = join(process.cwd(), "src", "data")): Set<string> {
+export function corpusPmids(wanted: Set<string>, dir?: string): Set<string> {
   const found = new Set<string>();
-  for (const file of readdirSync(dir).filter(f => /^paper-results.*\.json$|-paper-results.*\.json$/.test(f))) {
-    for (const m of readFileSync(join(dir, file), "utf8").matchAll(/"(\d{1,9})":/g)) if (wanted.has(m[1]!)) found.add(m[1]!);
+  const target = dir ?? join(process.cwd(), "src", "data");
+  const files = existsSync(target)
+    ? readdirSync(target).filter(f => /^paper-results.*\.json$|-paper-results.*\.json$/.test(f))
+    : [];
+  if (files.length || dir !== undefined) {
+    for (const file of files) {
+      for (const m of readFileSync(join(target, file), "utf8").matchAll(/"(\d{1,9})":/g)) if (wanted.has(m[1]!)) found.add(m[1]!);
+    }
+    return found;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { convexEdition } = require("../src/lib/convex-edition") as typeof import("../src/lib/convex-edition");
+  for (const pmid of Object.keys(convexEdition()?.paperResults ?? {})) {
+    if (wanted.has(pmid)) found.add(pmid);
   }
   return found;
 }

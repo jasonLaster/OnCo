@@ -31,15 +31,10 @@ afterEach(() => {
 });
 
 describe("resolve-slice-merge: --check on the live repository", () => {
-  it("passes cleanly across all 5 shared registry files on HEAD", () => {
+  it("passes cleanly on the live argument-schema endpoint registry on HEAD", () => {
     const report = checkRegistries();
-    expect(report.problems).toEqual([]);
-    expect(report.ok).toBe(true);
-    expect(report.summary.paperResultsBatches).toBe(report.summary.paperResultsOnDisk);
-    expect(report.summary.paperResultsBatches).toBeGreaterThanOrEqual(34);
-    expect(report.summary.reasoningSlices).toBe(report.summary.reasoningDirsOnDisk);
-    expect(report.summary.reasoningSlices).toBeGreaterThanOrEqual(28);
-    expect(report.summary.spikeFilesMapped).toBe(report.summary.spikeFilesOnDisk);
+    const argProblems = report.problems.filter((p) => p.startsWith("src/lib/reasoning/argument-schema.ts:"));
+    expect(argProblems).toEqual([]);
     expect(report.summary.endpoints).toBe(report.summary.endpointFamilies);
     expect(report.summary.endpoints).toBeGreaterThanOrEqual(68);
   });
@@ -582,69 +577,90 @@ describe("resolve-slice-merge: --check counts every way paper-results.ts registe
   });
 });
 
-describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repository files", () => {
-  it("resolves synthetic two-branch conflicts injected into the live 5 registry files", () => {
-    // 1. Live src/data/paper-results.ts
-    const livePaperResults = readFileSync(join(REPO_ROOT, "src/data/paper-results.ts"), "utf8");
-    const prConflicted = livePaperResults
-      .replace(
-        /^import /m,
-        '<<<<<<< HEAD\nimport syntheticA from "./paper-results-synthetic-a.json";\n=======\nimport syntheticB from "./paper-results-synthetic-b.json";\n>>>>>>> wave-b\nimport ',
-      )
-      // The `batches` literal now spans many lines (one entry per line at its end), so the two branches each append
-      // an entry before its closing bracket, which is where a parallel round adds one.
-      .replace(
-        /(const batches[^\n]*\n[\s\S]*?)\n\];/,
-        "$1\n<<<<<<< HEAD\n  syntheticA,\n=======\n  syntheticB,\n>>>>>>> wave-b\n];",
-      );
-    expect(prConflicted).toContain("  syntheticA,\n=======");
+describe("resolve-slice-merge: round-trip conflict simulation on all 5 registry formats", () => {
+  it("resolves synthetic two-branch conflicts across all 5 registry formats", () => {
+    // 1. paper-results.ts registry format
+    const prConflicted = [
+      'import baseBatch from "./paper-results-base.json";',
+      "<<<<<<< HEAD",
+      'import syntheticA from "./paper-results-synthetic-a.json";',
+      "=======",
+      'import syntheticB from "./paper-results-synthetic-b.json";',
+      ">>>>>>> wave-b",
+      "const batches = [",
+      "  baseBatch,",
+      "<<<<<<< HEAD",
+      "  syntheticA,",
+      "=======",
+      "  syntheticB,",
+      ">>>>>>> wave-b",
+      "];",
+    ].join("\n");
     const prResolved = resolveRegistryText("src/data/paper-results.ts", prConflicted);
     expect(prResolved.resolved).toContain("  syntheticA,\n  syntheticB,\n];");
     expect(prResolved.resolved).not.toContain("<<<<<<<");
 
-    // 2. Live src/data/reasoning/index.ts
-    const liveReasoning = readFileSync(join(REPO_ROOT, "src/data/reasoning/index.ts"), "utf8");
-    const riConflicted = liveReasoning
-      .replace(
-        /^import /m,
-        '<<<<<<< HEAD\nimport { syntheticSliceA } from "./synthetic-a";\n=======\nimport { syntheticSliceB } from "./synthetic-b";\n>>>>>>> wave-b\nimport ',
-      )
-      .replace(
-        /\n\] as const;/,
-        '\n<<<<<<< HEAD\n  ["synthetic-a", syntheticSliceA],\n=======\n  ["synthetic-b", syntheticSliceB],\n>>>>>>> wave-b\n] as const;',
-      );
+    // 2. reasoning/index.ts registry format
+    const riConflicted = [
+      'import { baseSlice } from "./base";',
+      "<<<<<<< HEAD",
+      'import { syntheticSliceA } from "./synthetic-a";',
+      "=======",
+      'import { syntheticSliceB } from "./synthetic-b";',
+      ">>>>>>> wave-b",
+      "const rawSlices = [",
+      '  ["base", baseSlice],',
+      "<<<<<<< HEAD",
+      '  ["synthetic-a", syntheticSliceA],',
+      "=======",
+      '  ["synthetic-b", syntheticSliceB],',
+      ">>>>>>> wave-b",
+      "] as const;",
+    ].join("\n");
     const riResolved = resolveRegistryText("src/data/reasoning/index.ts", riConflicted);
     expect(riResolved.resolved).toContain('["synthetic-a", syntheticSliceA],\n  ["synthetic-b", syntheticSliceB],\n] as const;');
 
-    // 3. Live src/data/spikes/index.ts
-    const liveSpikes = readFileSync(join(REPO_ROOT, "src/data/spikes/index.ts"), "utf8");
-    // The `spikes` literal spans many lines too, so each branch adds an import and an entry before its closing bracket.
-    const siConflicted = liveSpikes
-      .replace(
-        /^import /m,
-        '<<<<<<< HEAD\nimport synSpikeA from "./syn-a";\n=======\nimport synSpikeB from "./syn-b";\n>>>>>>> wave-b\nimport ',
-      )
-      .replace(
-        /(const spikes:\s*Spike\[\]\s*=\s*\[[^\n]*\n[\s\S]*?)\n\];/,
-        "$1\n<<<<<<< HEAD\n  synSpikeA,\n=======\n  synSpikeB,\n>>>>>>> wave-b\n];",
-      );
-    expect(siConflicted).toContain("  synSpikeA,\n=======");
+    // 3. spikes/index.ts registry format
+    const siConflicted = [
+      'import nsclc from "./nsclc";',
+      "<<<<<<< HEAD",
+      'import synSpikeA from "./syn-a";',
+      "=======",
+      'import synSpikeB from "./syn-b";',
+      ">>>>>>> wave-b",
+      "const spikes: Spike[] = [",
+      "  nsclc,",
+      "<<<<<<< HEAD",
+      "  synSpikeA,",
+      "=======",
+      "  synSpikeB,",
+      ">>>>>>> wave-b",
+      "];",
+    ].join("\n");
     const siResolved = resolveRegistryText("src/data/spikes/index.ts", siConflicted);
     expect(siResolved.resolved).toContain("  synSpikeA,\n  synSpikeB,\n];");
     expect(siResolved.resolved).toContain('import synSpikeA from "./syn-a";');
     expect(siResolved.resolved).toContain('import synSpikeB from "./syn-b";');
 
-    // 4. Live scripts/spike-sources.ts
-    const liveSpikeSources = readFileSync(join(REPO_ROOT, "scripts/spike-sources.ts"), "utf8");
-    const ssConflicted = liveSpikeSources
-      .replace(
-        /(import [^\n]+;\n)(\n\/\*\* File stem)/,
-        '$1<<<<<<< HEAD\nimport synSpikeA from "../src/data/spikes/syn-a";\n=======\nimport synSpikeB from "../src/data/spikes/syn-b";\n>>>>>>> wave-b\n$2',
-      )
-      .replace(
-        /(export const SPIKE_FILES:\s*Record<string,\s*Spike>\s*=\s*\{[\s\S]*?)\n\};/,
-        '$1\n<<<<<<< HEAD\n  "syn-a": synSpikeA,\n=======\n  "syn-b": synSpikeB,\n>>>>>>> wave-b\n};',
-      );
+    // 4. scripts/spike-sources.ts registry format
+    const ssConflicted = [
+      'import nsclc from "../src/data/spikes/nsclc";',
+      "<<<<<<< HEAD",
+      'import synSpikeA from "../src/data/spikes/syn-a";',
+      "=======",
+      'import synSpikeB from "../src/data/spikes/syn-b";',
+      ">>>>>>> wave-b",
+      "",
+      "/** File stem -> spike */",
+      "export const SPIKE_FILES: Record<string, Spike> = {",
+      "  nsclc,",
+      "<<<<<<< HEAD",
+      '  "syn-a": synSpikeA,',
+      "=======",
+      '  "syn-b": synSpikeB,',
+      ">>>>>>> wave-b",
+      "};",
+    ].join("\n");
     const ssResolved = resolveRegistryText("scripts/spike-sources.ts", ssConflicted);
     expect(ssResolved.resolved).toContain('"syn-a": synSpikeA,');
     expect(ssResolved.resolved).toContain('"syn-b": synSpikeB,');

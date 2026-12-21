@@ -9,7 +9,6 @@
  */
 import { writeFileSync } from "node:fs";
 import { graph } from "../src/lib/graph";
-import { papersSubtypesWave } from "../src/data/papers-subtypes-wave";
 
 const g = graph();
 const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -72,7 +71,7 @@ function walk(v: unknown, out: string[]): void {
 }
 
 const subtypes = g.kind("cancer").filter((c) => (c as { parent?: string }).parent);
-const paperIds = new Set(papersSubtypesWave.map((p) => p.id));
+const paperIds = new Set(subtypes.flatMap((c) => c.keyPapers));
 const papers = g.kind("paper").filter((p) => paperIds.has(p.id));
 
 function scan(e: { id: string }, isPaper: boolean) {

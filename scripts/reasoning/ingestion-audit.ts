@@ -66,19 +66,22 @@ async function main() {
 
   const [
     { argumentData, argumentGraph },
-    { pilotPublications },
+    { siteEnrolmentEnvelopes },
     { ArgumentGraph },
     { coverage, lookupLevels },
     { corpusYieldInputs },
     { auditYield, ingestionCandidates, topBackfill },
   ] = await Promise.all([
     import("../../src/data/reasoning"),
-    import("../../src/data/reasoning/cohort-pilot"),
+    import("../../src/lib/convex-site"),
     import("../../src/lib/reasoning/argument"),
     import("../../src/lib/reasoning/cohort-depth"),
     import("../../src/lib/reasoning/ingestion-corpus"),
     import("../../src/lib/reasoning/ingestion-yield"),
   ]);
+  const pilotPublications = siteEnrolmentEnvelopes()
+    .filter(e => e.wave === "cohort-pilot")
+    .map(e => e.payload as import("../../src/lib/reasoning/cohort-depth").Publication);
 
   const inputs = corpusYieldInputs();
   const report = auditYield(inputs);

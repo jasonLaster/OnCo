@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npm run fetch:logos
       - run: npx tsx scripts/fill-structures.ts --apply
       - run: npx tsx scripts/trial-acronyms.ts --apply --quiet --max=600
@@ -79,6 +81,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npx tsx scripts/enrich-target-ids.ts --budget=400
       - run: npx tsx scripts/enrich-institution-ids.ts --budget=600
       - run: npx tsx scripts/enrich-company-ids.ts --budget=600

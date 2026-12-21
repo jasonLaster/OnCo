@@ -35,6 +35,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npx tsx scripts/landmark-papers.ts --days=7 --max=25 --write
       - name: Ensure the labels exist
         env:

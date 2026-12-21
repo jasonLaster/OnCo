@@ -18,8 +18,8 @@
  * markup (is the summary marked lang="en", are names marked untranslatable), not the client-side language swap.
  */
 import { recordEval } from "./evals/capture";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { siteTranslationsByLang } from "../src/lib/convex-site";
 import { graph } from "../src/lib/graph";
 import { KIND_META, KINDS, REL_FIELDS, type Entity, type Kind } from "../src/lib/schema";
 import { summaryTranslationIndex, SUMMARY_LANGS, type SummaryLang } from "../src/lib/summary-translations";
@@ -46,14 +46,11 @@ export function bodyWords(e: Entity): number {
 }
 
 async function loadTables(codes: string[]): Promise<Record<string, Record<string, string>>> {
-  const dir = join(process.cwd(), "src", "data", "i18n");
-  const have = new Set(readdirSync(dir).filter((f) => /^[a-z]{2}\.ts$/.test(f)).map((f) => f.slice(0, 2)));
   const out: Record<string, Record<string, string>> = {};
   for (const code of codes) {
-    if (!have.has(code)) { console.warn(`no table for ${code}`); continue; }
-    const mod = (await import(join(dir, `${code}.ts`))) as Record<string, unknown>;
-    const t = mod[`tldr_${code}`];
-    if (t && typeof t === "object") out[code] = t as Record<string, string>;
+    const t = siteTranslationsByLang(code);
+    if (Object.keys(t).length) out[code] = t;
+    else console.warn(`no table for ${code}`);
   }
   return out;
 }

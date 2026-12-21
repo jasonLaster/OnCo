@@ -39,7 +39,7 @@ runs:
         # 5 to 23 milliseconds each, so nothing is slow here except the first one, and the limit was measuring the
         # runner rather than the page. Raising the wall-clock limit on a test is not raising a budget: no assertion
         # about page size, cost or quality is weakened, and heavy-pages.test.ts still holds its 300 KB markup limit.
-        for gate in "npm run validate" "npm run typecheck" "npm run lint" "npx vitest run --testTimeout=600000 --hookTimeout=600000"; do
+        for gate in "npm run convex:materialize" "npm run validate" "npm run typecheck" "npm run lint" "npx vitest run --testTimeout=600000 --hookTimeout=600000"; do
           echo "::group::$gate"
           if ! $gate; then failed="$failed$gate; "; fi
           echo "::endgroup::"

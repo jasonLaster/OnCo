@@ -1,9 +1,12 @@
 /** Check pinned source coordinates or compare two independent reads of the same figure. */
 import { readFileSync } from "node:fs";
-import { pilotPublications, rxSource } from "../../src/data/reasoning/cohort-pilot";
+import { paperResults } from "../../src/data/paper-results";
+import { siteEnrolmentEnvelopes } from "../../src/lib/convex-site";
+import type { Publication } from "../../src/lib/reasoning/cohort-depth";
 import { compareFigure, digestOf, inventory } from "./region-inventory";
 import { xmlFor } from "./fulltext-digest";
-import batch from "../../src/data/paper-results-fulltext-pool141-unread-rcts-2026-12.json";
+
+const rxSource = { parser: "jats-1", sha256: "f8175b2c20cf6d574d5b3bc711d2e6401f6737c6acd601f74ba1de372e312cc8" };
 
 async function run() {
   const [mode, file, first, second] = process.argv.slice(2);
@@ -16,6 +19,9 @@ async function run() {
     return;
   }
   if (mode !== "34914339") throw Error("Expected 34914339 or figure <document> <first.json> <second.json>");
+  const pilotPublications = siteEnrolmentEnvelopes()
+    .filter(e => e.wave === "cohort-pilot")
+    .map(e => e.payload as Publication);
   const p = pilotPublications.find(p => p.pmid === mode)!;
   const source = inventory((await xmlFor(mode, "PMC9096864")).xml);
   if (source.parser !== rxSource.parser || source.sha256 !== rxSource.sha256) throw Error("Review changed source before using region ids");
@@ -32,7 +38,7 @@ async function run() {
   }
   for (const r of p.rows) {
     if (r.result) {
-      const result = batch[mode].find(x => x.id === r.result);
+      const result = (paperResults[mode] ?? []).find(x => "id" in x && x.id === r.result);
       if (!result || !r.regions.some(id => regions.get(id)?.text.includes(result.source.text))) throw Error("Span " + r.id);
     }
     if (r.kind === "estimate" && r.denominators) {

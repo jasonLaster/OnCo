@@ -1,52 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { papersTrialsWave1 } from "@/data/papers-trials-wave1";
-import { applyFulltextReview } from "@/data/fulltext-reviews-lung";
-import manifest from "@/data/paper-results-mpn-treatment-2026-12.json";
-import bone from "@/data/paper-results-bone-sarcoma-2026-12.json";
-import myeloid from "@/data/paper-results-fulltext-myeloid-cns-sarcoma-2026-12.json";
-import anchor from "@/data/paper-results-fulltext-pool99-floor-2026-12.json";
-import screening from "@/data/paper-results-fulltext-pool67-unread-2026-12.json";
-import importLow from "@/data/paper-results-fulltext-wave26-breast-2026-12.json";
-import netter from "@/data/paper-results-neuroendocrine-treatment-2026-12.json";
-import skin from "@/data/paper-results-cutaneous-scc-merkel-2026-12.json";
-import skinBody from "@/data/paper-results-fulltext-pool11-cns-rare-2026-12.json";
-import { skinTrialsAdvanced } from "@/data/spikes/skin-treatment-trials-advanced";
-import endometrial from "@/data/spikes/endometrial";
-import gyn from "@/data/paper-results-gynae-endometrial-cervical.json";
-import gynBody from "@/data/paper-results-fulltext-breast-gynae-2026-12.json";
-import deaths from "@/data/paper-results-fulltext-pool109-floor-2026-12.json";
-import { radiationTrials } from "@/data/radiation-wave2";
-import { breastTrialsAxilla } from "@/data/spikes/breast-treatment-trials-surgery";
-import surgery from "@/data/paper-results-breast-surgery-2026-12.json";
-import surgeryBody from "@/data/paper-results-fulltext-pool193-breast-2026-12.json";
-import prostate from "@/data/paper-results-metastatic-prostate-2026-12.json";
-import prostateBody from "@/data/paper-results-fulltext-pool143-floor-2026-12.json";
-import { TRIAL_OUTCOMES } from "@/data/trial-outcomes";
-import z1071 from "@/data/paper-results-fulltext-pool98-floor-2026-12.json";
-import n0574 from "@/data/paper-results-fulltext-pool159-pre2018-rcts-2026-12.json";
-import curb from "@/data/paper-results-fulltext-pool100-unread-2026-12.json";
-import { trials } from "@/data/trials";
-import { platformTrials } from "@/data/platform-trials-wave";
-import pool from "@/data/paper-results-fulltext-pool414-w65-2026-12.json";
-import breast from "@/data/paper-results-fulltext-wave25-breast-2026-12.json";
-import { trialsSubtypesWave } from "@/data/trials-subtypes-wave";
-import { paediatricFronts } from "@/data/paediatric-fronts";
-import { trialsSocWave } from "@/data/trials-soc-wave";
-import aml from "@/data/paper-results-fulltext-pool05-heme-2026-12.json";
-import firefly from "@/data/paper-results-fulltext-pool28-cns-rare-2026-12.json";
-import { issuesWaveB } from "@/data/issues-2026-09-wave-b";
-import { prostateTrialsLocalised } from "@/data/spikes/prostate-treatment-trials-localised";
-import erspc from "@/data/paper-results-fulltext-pool202-screening-2026-12.json";
-import colorectal from "@/data/paper-results-colorectal.json";
-import madagascar from "@/data/paper-results-fulltext-pool423-w70-2026-12.json";
-import ifm from "@/data/paper-results-fulltext-pool08-heme-2026-12.json";
-import type { Trial } from "@/lib/schema";
+import { paperResults } from "@/data/paper-results";
+import { graph } from "@/lib/graph";
+import type { Paper, Trial } from "@/lib/schema";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { evaluateConsistency } from "./eval-corpus-consistency";
 
+const getTrial = (id: string): Trial => {
+  const e = graph().must(id);
+  if (e.kind !== "trial") throw new Error(id);
+  return e;
+};
+const getPaper = (id: string): Paper => {
+  const e = graph().must(id);
+  if (e.kind !== "paper") throw new Error(id);
+  return e;
+};
+
 const pmid = "31011206";
-const results = pool[pmid].map(r => PaperResultSchema.parse(r));
-const trial = platformTrials.find(t => t.id === "i-predict")!;
+const results = paperResults[pmid].map(r => PaperResultSchema.parse(r));
+const trial = getTrial("i-predict");
 const paper = { id: "report", name: "I-PREDICT", kind: "paper" as const, pmid, doi: trial.outcomes![0].source!.split("doi.org/")[1],
   trials: [trial.id], caveats: [] as string[], summary: "", tldr: "", reportedResults: results };
 const card = () => ({ id: trial.id, outcomes: structuredClone(trial.outcomes!), keyPapers: [paper.id], links: [] });
@@ -55,8 +27,8 @@ const run = (t = card(), p = paper, rows = results) => evaluateConsistency([t], 
 describe("corpus cross-surface consistency", () => {
   it("checks NALA's overall survival P even when the card explains the abstract conflict", () => {
     const id = "32678716";
-    const rows = [PaperResultSchema.parse(breast[id].find(r => r.id === "b25-nala-os"))];
-    const nala = trialsSubtypesWave.find(t => t.id === "nala")!;
+    const rows = [PaperResultSchema.parse(paperResults[id].find(r => "id" in r && r.id === "b25-nala-os"))];
+    const nala = getTrial("nala");
     const outcome = structuredClone(nala.outcomes!.find(o => o.endpoint === "Overall survival")!);
     const article = { ...paper, pmid: id, id: "nala-report", name: "NALA", trials: [nala.id],
       doi: outcome.source!.split("doi.org/")[1], reportedResults: rows };
@@ -165,8 +137,8 @@ const compare = (outcome: Outcome, raw: unknown[], metadata: Partial<Parameters<
 };
 
 describe("Check D: reader-facing paper prose", () => {
-  const nala = breast["32678716"].find(r => r.id === "b25-nala-os")!;
-  const cr = ifm["28379796"].find(r => r.id === "p08-heme-ifm2009-cr")!;
+  const nala = paperResults["32678716"].find(r => "id" in r && r.id === "b25-nala-os")!;
+  const cr = paperResults["28379796"].find(r => "id" in r && r.id === "p08-heme-ifm2009-cr")!;
   const testPaper = (metadata: Partial<Parameters<typeof evaluateConsistency>[1][number]>, raw: unknown[] = [nala]) => {
     const rows = raw.map(r => PaperResultSchema.parse(r));
     const article = { ...paper, pmid: "32678716", reportedResults: rows, ...metadata };
@@ -174,16 +146,13 @@ describe("Check D: reader-facing paper prose", () => {
   };
 
   it("fails the exact formerly exempt NALA abstract until its caveat is supplied", () => {
-    const original = papersTrialsWave1.find(p => p.id === "paper-nala-j-clin-oncol-2020")!;
-    const { id, summary } = original;
+    const live = getPaper("paper-nala-j-clin-oncol-2020");
+    const { id, summary, caveats } = live;
     const report = testPaper({ id, summary });
     expect(report.floors).toMatchObject({ differences: 0, paperDifferences: 0, stale: 0, unreferenced: 0 });
     expect(report.counts).toMatchObject({ paperDifferences: 1, newPaperDifferences: 1 });
     expect(report.belowFloor).toContain("New paper differences");
-    const reviewed = applyFulltextReview(original);
-    if (reviewed.kind !== "paper") throw Error("Expected a paper");
-    expect(reviewed.summary).toBe(summary);
-    expect(testPaper({ id, summary, caveats: reviewed.caveats }).paperDifferences).toEqual([]);
+    expect(testPaper({ id, summary, caveats }).paperDifferences).toEqual([]);
   });
 
   it("detects a repeated abstract P, including broken decimal spacing", () => {
@@ -227,7 +196,7 @@ describe("Check D: reader-facing paper prose", () => {
   });
 
   it("checks the conflicting percentage without confusing the two biopsy populations", () => {
-    const row = madagascar["31408474"].find(r => r.id === "31408474-t2-biopsy-cin2plus")!;
+    const row = paperResults["31408474"].find(r => "id" in r && r.id === "31408474-t2-biopsy-cin2plus")!;
     const summary = "CIN2+ prevalence in HPV-positive women was 6.8% for Groups II/III.";
     expect(testPaper({ summary }, [row]).paperDifferences).toMatchObject([{ statistic: "%", reported: "6.8", verified: "7.3" }]);
     expect(testPaper({ summary, caveats: ["Table 2 shows 7.3% of biopsied women."] }, [row]).paperDifferences).toEqual([]);
@@ -380,12 +349,11 @@ describe("matching a named analysis independently of its numbers", () => {
 
 describe("reviewed report vocabulary and baseline", () => {
   it.each([
-    ["aaml1031", "32029509", aml["32029509"], [0, 1], 4],
-    ["firefly-1", "37978284", firefly["37978284"], [0, 1], 2],
-    ["ifm-2009", "28379796", ifm["28379796"], [1], 1],
+    ["aaml1031", "32029509", paperResults["32029509"], [0, 1], 4],
+    ["firefly-1", "37978284", paperResults["37978284"], [0, 1], 2],
+    ["ifm-2009", "28379796", paperResults["28379796"], [1], 1],
   ] as const)("checks %s and rejects every former baseline discrepancy", (id, pmid, raw, selected, expected) => {
-    const t = [...trialsSocWave, ...trialsSubtypesWave, ...paediatricFronts].find(t => t.id === id)!;
-    if (t.kind !== "trial") throw new Error(id);
+    const t = getTrial(id);
     const outcomes = structuredClone(selected.map(i => t.outcomes![i]));
     const rows = raw.map(r => PaperResultSchema.parse(r));
     const article = { ...paper, pmid, trials: [id], doi: outcomes[0].source!.split("doi.org/")[1], reportedResults: rows };
@@ -482,9 +450,9 @@ describe("expanded trial-card comparisons", () => {
 
 describe("JATS trial-card corrections", () => {
   it("distinguishes residual nodal disease from all patients with at least two nodes removed", () => {
-    const id = "24101169", trial = breastTrialsAxilla.find(t => t.id === "acosog-z1071")!;
+    const id = "24101169", trial = getTrial("acosog-z1071");
     const outcomes = structuredClone(trial.outcomes!);
-    const rows = z1071[id].map(r => PaperResultSchema.parse(r));
+    const rows = paperResults[id].map(r => PaperResultSchema.parse(r));
     const article = { ...paper, pmid: id, trials: [trial.id], doi: outcomes[0].source!.split("doi.org/")[1], reportedResults: rows };
     const evaluate = () => evaluateConsistency([{ id: trial.id, outcomes, links: [], keyPapers: [] }], [article], { [id]: rows });
     expect(outcomes.map(o => o.arms[0].n)).toEqual([310, 525]);
@@ -495,9 +463,9 @@ describe("JATS trial-card corrections", () => {
   });
 
   it("rejects both randomised arm sizes as three-month cognitive denominators", () => {
-    const id = "27458945", trial = radiationTrials.find(t => t.id === "alliance-n0574")!;
+    const id = "27458945", trial = getTrial("alliance-n0574");
     const outcomes = structuredClone(trial.outcomes!);
-    const rows = n0574[id].map(r => PaperResultSchema.parse(r));
+    const rows = paperResults[id].map(r => PaperResultSchema.parse(r));
     const article = { ...paper, pmid: id, trials: [trial.id], reportedResults: rows };
     const run = (copy = outcomes) => evaluateConsistency([{ id: trial.id, outcomes: copy, links: [], keyPapers: [] }],
       [article], { [id]: rows });
@@ -512,9 +480,9 @@ describe("JATS trial-card corrections", () => {
   });
 
   it("checks the published abstract conflict once and confines CURB to the named subgroup and cut", () => {
-    const id = "38104577", trial = trials.find(t => t.id === "curb-oligoprogression")!;
+    const id = "38104577", trial = getTrial("curb-oligoprogression");
     const o = structuredClone(trial.outcomes!.find(o => o.endpoint.includes("breast subgroup"))!);
-    const rows = curb[id].map(r => PaperResultSchema.parse(r));
+    const rows = paperResults[id].map(r => PaperResultSchema.parse(r));
     const run = (records = rows) => evaluateConsistency([{ id: trial.id, outcomes: [o], links: [], keyPapers: [] }],
       [{ ...paper, pmid: id, trials: [trial.id], reportedResults: records }], { [id]: records });
     expect(o.arms[0].note).toMatch(/published abstract.*0\.43/i);
@@ -541,8 +509,9 @@ describe("body-reviewed comparisons", () => {
   }
 
   it("binds the rate ratio to its direction and exact screening horizon", () => {
-    const o = structuredClone(prostateTrialsLocalised.find(t => t.id === "erspc")!.outcomes!.find(o => o.endpoint.endsWith(", 16 years"))!);
-    const row = erspc["30824296"].find(r => r.id === "30824296-mortality-rate-ratio-16")!;
+    const o = structuredClone(getTrial("erspc").outcomes!.find(o => o.endpoint.endsWith(", 16 years"))!);
+    const row = paperResults["30824296"].find(r => "id" in r && r.id === "30824296-mortality-rate-ratio-16")!;
+    if (row.kind !== "relative-effect") throw new Error("Expected relative-effect");
     const run = (patch = {}) => check("erspc", "30824296", o, [{ ...row, ...patch }]);
     expect(run().counts).toMatchObject({ fields: 3, differences: 0 });
     o.arms[0].value = 0.6;
@@ -553,10 +522,9 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("checks the sensitivity denominator from the note and excludes the abstract and imputed populations", () => {
-    const trial = issuesWaveB.find(t => t.id === "preempt-crc")!;
-    if (trial.kind !== "trial") throw new Error(trial.id);
+    const trial = getTrial("preempt-crc");
     const [crc, specificity, lesions] = structuredClone(trial.outcomes!);
-    const run = (o: Outcome) => check(trial.id, "40455622", o, colorectal["40455622"]);
+    const run = (o: Outcome) => check(trial.id, "40455622", o, paperResults["40455622"]);
     expect(run(crc).counts).toMatchObject({ fields: 5, differences: 0 });
     expect(run(specificity).counts.compared).toBe(0);
     expect(run(lesions).counts).toMatchObject({ fields: 5, differences: 0 });
@@ -565,22 +533,21 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("takes extrema over all three rounds only, independent of order", () => {
-    const raw = screening["42773209"].filter(r => r.id?.startsWith("p67-p-specificity-")).reverse();
-    const o = structuredClone(trials.find(t => t.id === "nhs-galleri")!.outcomes!.find(o => o.endpoint.startsWith("Specificity, range"))!);
+    const raw = paperResults["42773209"].filter(r => "id" in r && r.id?.startsWith("p67-p-specificity-")).reverse();
+    const o = structuredClone(getTrial("nhs-galleri").outcomes!.find(o => o.endpoint.startsWith("Specificity, range"))!);
     const run = (rows: unknown[] = raw) => check("nhs-galleri", "42773209", o, rows);
     expect(run().counts).toMatchObject({ fields: 2, differences: 0 });
     o.arms.reverse();
     o.arms[0].value = 98;
     expect(run().differences).toMatchObject([{ arm: "Highest round", verified: 99.6 }]);
-    expect(run(raw.filter(r => r.id !== "p67-p-specificity-first")).counts.fields).toBe(0);
-    expect(run([...raw, raw.find(r => r.id === "p67-p-specificity-third")]).counts.fields).toBe(0);
+    expect(run(raw.filter(r => !("id" in r) || r.id !== "p67-p-specificity-first")).counts.fields).toBe(0);
+    expect(run([...raw, raw.find(r => "id" in r && r.id === "p67-p-specificity-third")]).counts.fields).toBe(0);
   });
 
   it("keeps cases per person-time, counts and percentages separate", () => {
-    const trial = trialsSocWave.find(t => t.id === "anchor")!;
-    if (trial.kind !== "trial") throw new Error(trial.id);
+    const trial = getTrial("anchor");
     const o = structuredClone(trial.outcomes![0]);
-    const rate = anchor["35704479"][0];
+    const rate = paperResults["35704479"].find(r => "id" in r && r.id === "p99-an-rate")!;
     const run = (row: unknown = rate) => check("anchor", "35704479", o, [row]);
     expect(run().counts).toMatchObject({ fields: 9, differences: 0 });
     expect(run({ ...rate, perPersonYears: 10000 }).counts.fields).toBe(0);
@@ -593,15 +560,15 @@ describe("body-reviewed comparisons", () => {
     const count: Outcome = { endpoint: "Overall survival, abiraterone comparison", unit: "deaths",
       arms: [{ name: "Androgen deprivation alone", value: 262 },
         { name: "Androgen deprivation with abiraterone and prednisolone", value: 184 }] };
-    const evaluate = () => check("stampede", "28578639", count, deaths["28578639"]);
+    const evaluate = () => check("stampede", "28578639", count, paperResults["28578639"]);
     expect(evaluate().counts).toMatchObject({ fields: 2, differences: 0 });
     count.unit = "months";
     expect(evaluate().counts.fields).toBe(0);
   });
 
   it("requires all three distinct screening rounds even if an earlier arm disagrees", () => {
-    const o = structuredClone(trials.find(t => t.id === "nhs-galleri")!.outcomes!.find(o => o.endpoint.startsWith("Positive test results"))!);
-    const rows = screening["42773209"].filter(r => /^p67-p-signal-(first|second|third)$/.test(r.id ?? "")).reverse();
+    const o = structuredClone(getTrial("nhs-galleri").outcomes!.find(o => o.endpoint.startsWith("Positive test results"))!);
+    const rows = paperResults["42773209"].filter(r => "id" in r && /^p67-p-signal-(first|second|third)$/.test(r.id ?? "")).reverse();
     const run = (selected = rows) => check("nhs-galleri", "42773209", o, selected);
     expect(run().counts).toMatchObject({ fields: 6, differences: 0 });
     o.arms.reverse();
@@ -613,11 +580,10 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("requires an unchanged body-corroborated subgroup row and a full-text report", () => {
-    const trial = endometrial.entities.find(t => t.id === "duo-e")!;
-    if (trial.kind !== "trial") throw new Error(trial.id);
+    const trial = getTrial("duo-e");
     const o = structuredClone(trial.outcomes!.find(o => o.endpoint.includes("(dMMR, durvalumab)"))!);
-    const abstract = gyn["37864337"].find(r => r.id === "gyn-duo-d-pfs")!;
-    const body = gynBody["37864337"];
+    const abstract = paperResults["37864337"].find(r => "id" in r && r.id === "gyn-duo-d-pfs")!;
+    const body = paperResults["37864337"].filter(r => r !== abstract);
     const run = (raw: unknown[]) => check("duo-e", "37864337", o, raw);
     expect(run([abstract]).counts.compared).toBe(0);
     expect(run([abstract, ...body]).counts).toMatchObject({ fields: 3, jatsCorroborated: 1, differences: 0 });
@@ -630,17 +596,17 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("rejects the former Z0011 and ARASENS survival denominators", () => {
-    const z = breastTrialsAxilla.find(t => t.id === "acosog-z0011")!;
+    const z = getTrial("acosog-z0011");
     expect(z.outcomes!.map(o => o.arms.map(a => a.n))).toEqual([[436, 420], [436, 420]]);
     const os = structuredClone(z.outcomes![0]);
-    const zRun = () => check(z.id, "28898379", os, [...surgery["28898379"], ...surgeryBody["28898379"]]);
+    const zRun = () => check(z.id, "28898379", os, paperResults["28898379"]);
     expect(zRun().counts).toMatchObject({ compared: 1, differences: 0 });
     [os.arms[0].n, os.arms[1].n] = [446, 445];
     expect(zRun().newDifferences).toMatchObject([{ field: "n", verified: 436 }, { field: "n", verified: 420 }]);
     expect(zRun().belowFloor).toContain("New trial differences");
 
-    const arasens = structuredClone(TRIAL_OUTCOMES.arasens.outcomes![0]);
-    const aRun = () => check("arasens", "35179323", arasens, [...prostate["35179323"], ...prostateBody["35179323"]]);
+    const arasens = structuredClone(getTrial("arasens").outcomes![0]);
+    const aRun = () => check("arasens", "35179323", arasens, paperResults["35179323"]);
     expect(aRun().counts).toMatchObject({ compared: 1, differences: 0 });
     arasens.arms[1].n = 655;
     expect(aRun().newDifferences).toMatchObject([{ field: "n", verified: 654 }]);
@@ -649,8 +615,8 @@ describe("body-reviewed comparisons", () => {
 
   it.each(["anaemia", "thrombocytopenia"])("uses the treated population for MANIFEST-2 grade 3 or higher %s", event => {
     const id = "manifest-2", pmid = "40065169";
-    const o = structuredClone(trialsSubtypesWave.find(t => t.id === id)!.outcomes!.find(o => o.endpoint.endsWith(event))!);
-    const run = () => check(id, pmid, o, [...manifest[pmid], ...myeloid[pmid]]);
+    const o = structuredClone(getTrial(id).outcomes!.find(o => o.endpoint.endsWith(event))!);
+    const run = () => check(id, pmid, o, paperResults[pmid]);
     expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
     [o.arms[0].n, o.arms[1].n] = [214, 216];
     expect(run().newDifferences).toMatchObject([{ field: "n", verified: 212 }, { field: "n", verified: 214 }]);
@@ -663,10 +629,9 @@ describe("body-reviewed comparisons", () => {
 
   it("checks EURAMOS-1 group sizes only in the reviewed hazard-ratio direction", () => {
     const id = "euramos-1", pmid = "27569442";
-    const trial = paediatricFronts.find(t => t.id === id)!;
-    if (trial.kind !== "trial") throw new Error(trial.id);
+    const trial = getTrial(id);
     const o = structuredClone(trial.outcomes![0]);
-    const run = () => check(id, pmid, o, [...bone[pmid], ...myeloid[pmid]]);
+    const run = () => check(id, pmid, o, paperResults[pmid]);
     expect(run().counts).toMatchObject({ fields: 3, differences: 0 });
     [o.arms[0].n, o.arms[1].n] = [310, 308];
     expect(run().newDifferences).toMatchObject([{ arm: "MAPIE", verified: 308 }, { arm: "MAP", verified: 310 }]);
@@ -677,11 +642,11 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("allows only the named omitted dose group and rejects other IMPORT LOW discrepancies", () => {
-    const o = structuredClone(radiationTrials.find(t => t.id === "import-low")!.outcomes![0]);
-    const row = importLow["28779963"][0];
+    const o = structuredClone(getTrial("import-low").outcomes![0]);
+    const row = paperResults["28779963"].find(r => "groups" in r && r.groups.some(g => g.group.startsWith("Reduced")))!;
     const run = (raw: unknown = row) => check("import-low", "28779963", o, [raw]);
     expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
-    expect(run({ ...row, groups: row.groups!.map(g => g.group.startsWith("Reduced") ? { ...g, group: "Another dose" } : g) }).counts.fields).toBe(0);
+    expect(run({ ...row, groups: ("groups" in row ? row.groups : []).map(g => g.group.startsWith("Reduced") ? { ...g, group: "Another dose" } : g) }).counts.fields).toBe(0);
     o.arms[0].n = 674;
     expect(run().newDifferences).toMatchObject([{ field: "n", card: 674, verified: 669 }]);
     o.arms[0].n = 669;
@@ -689,8 +654,8 @@ describe("body-reviewed comparisons", () => {
   });
 
   it("checks the two evaluable denominators in NETTER-1 Table 2 independently", () => {
-    const o = structuredClone(trials.find(t => t.id === "netter-1")!.outcomes!.find(o => o.endpoint === "Objective response rate")!);
-    const run = () => check("netter-1", "28076709", o, netter["28076709"]);
+    const o = structuredClone(getTrial("netter-1").outcomes!.find(o => o.endpoint === "Objective response rate")!);
+    const run = () => check("netter-1", "28076709", o, paperResults["28076709"]);
     expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
     [o.arms[0].n, o.arms[1].n] = [116, 113];
     expect(run().newDifferences).toMatchObject([{ field: "n", verified: 101 }, { field: "n", verified: 100 }]);
@@ -700,11 +665,11 @@ describe("body-reviewed comparisons", () => {
 
   it("distinguishes the Results 90% interval from the abstract without recomputing its printed rate", () => {
     const id = "cemiplimab-kidney-transplant-cscc";
-    const o = structuredClone(skinTrialsAdvanced.find(t => t.id === id)!.outcomes!.find(o => o.endpoint === "Objective response")!);
-    const run = () => check(id, "38252908", o, [...skin["38252908"], ...skinBody["38252908"]]);
+    const o = structuredClone(getTrial(id).outcomes!.find(o => o.endpoint === "Objective response")!);
+    const run = () => check(id, "38252908", o, paperResults["38252908"]);
     expect(run().counts).toMatchObject({ fields: 5, differences: 0, conflictRows: 1, unreferenced: 0 });
     expect(o.arms[0].note).toContain("22 to 73% in the abstract");
-    const row = skin["38252908"].find(r => r.id === "csccm-ktr-orr")!;
+    const row = paperResults["38252908"].find(r => "id" in r && r.id === "csccm-ktr-orr")!;
     expect(row.source.text).toContain("90% CI, 22 to 73");
     expect(row).toMatchObject({ sourceConflict: { text: expect.stringContaining("90% CI, 20 to 73") } });
     o.arms[0].note = "5 of 11 evaluable patients; 90 per cent confidence interval 22 to 73";

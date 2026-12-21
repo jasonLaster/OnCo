@@ -184,6 +184,9 @@ jobs:
           cache: npm
       - if: steps.issue.outputs.go == 'true'
         run: npm ci
+      - name: Materialize Convex edition and site cache
+        if: steps.issue.outputs.go == 'true'
+        run: npm run convex:materialize
 
       # The read-only audit runs here, before the model has touched anything, so it runs the repository's own code.
       # The model reads the result as a file; it is given no way to run a script itself.
@@ -527,6 +530,9 @@ jobs:
           cache: npm
       - if: steps.apply.outputs.empty == 'false'
         run: npm ci
+      - name: Materialize Convex edition and site cache
+        if: steps.apply.outputs.empty == 'false'
+        run: npm run convex:materialize
 
       # What the model cannot do for itself, because it can run nothing. scripts/orphan-links.ts --papers gives each
       # new paper an inbound link from the trial, drug or cancer it names (the first papers run wrote 19 papers and 17

@@ -5,10 +5,11 @@ import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, renameSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { RawGraph } from "../../../scripts/convex/phase3-lib";
-import { encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
+import { convexEdition, encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
@@ -59,12 +60,13 @@ export function restoreOrder<T>(value: T, order: string): T {
 }
 
 async function gitCorpus() {
-  // The Git registration code runs at module initialization. Never compare the cache to itself.
-  process.env.ONCO_CONTENT_SOURCE = "git";
   const reasoning = await import("../../../src/data/reasoning/index");
-  const { cohortProtocols } = await import("../../../src/data/reasoning/enrolment-envelopes-pool-closure-2026-12");
   const { paperResults } = await import("../../../src/data/paper-results");
   const { graph } = await import("../../../src/lib/graph");
+  const cohortProtocols =
+    (reasoning as { cohortProtocols?: RawGraph["cohortProtocols"] }).cohortProtocols ??
+    convexEdition()?.graph.cohortProtocols ??
+    [];
   return { reasoning, cohortProtocols, paperResults, entities: graph().entities };
 }
 type Corpus = Awaited<ReturnType<typeof gitCorpus>>;
@@ -430,7 +432,8 @@ async function main() {
   return materialize(client, seq, values.out, Boolean(values["write-lock"]), Boolean(values.force));
 }
 
-if (import.meta.main) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {
+const isMain = import.meta.main || (Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url));
+if (isMain) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

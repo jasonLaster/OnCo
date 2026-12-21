@@ -11,8 +11,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Working in OnCo
 
 OnCo is a public oncology reference for patients and carers. Every claim needs a source.
-Convex is the content source of truth. While [cutover](docs/convex/CUTOVER.md) is in progress,
-edit the static site's records in `src/data`. See [architecture](docs/ARCHITECTURE.md).
+Convex (`expert-gazelle-103`) is the live content source of truth, materialized locally to
+`.convex-edition/` via `bun run convex:materialize` (or `npm run convex:materialize`) and pinned
+by `convex-edition.lock.json` and `convex-site.lock.json`. See [cutover](docs/convex/CUTOVER.md)
+and [architecture](docs/ARCHITECTURE.md).
 
 ## Finish the task
 

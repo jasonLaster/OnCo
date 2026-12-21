@@ -43,6 +43,7 @@ base=$(git rev-parse FETCH_HEAD)
 git merge-base --is-ancestor "$base" HEAD ||
   fail "BASE-CHANGED: integrate origin/main and rerun the checks"
 
+npm run -s convex:materialize || fail "MATERIALIZE-FAILED"
 npx tsx scripts/changelog-sync.ts "$S"
 npm run -s queue:sync || echo "Queue refresh unavailable, retaining the existing public snapshot"
 npm run -s build:api || fail "BUILD-API-FAILED"

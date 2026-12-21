@@ -42,8 +42,11 @@ import { graph } from "../src/lib/graph";
 import { companyKey, companyKeys, drugKeys, nameParts, norm } from "../src/lib/completeness";
 import { isNotAProductKey } from "./drug-key-guard";
 import type { Cancer, Company, Drug, Technology, Trial, TrialInput } from "../src/lib/schema";
-import { ENTITY_TRIAL_SKIP, entityTrialLinksWave5, entityTrialsWave5, trialsEntitiesWave5 } from "../src/data/trials-entities-wave5";
 import { today } from "./feed-utils";
+const trialsEntitiesWave5: TrialInput[] = [];
+const entityTrialsWave5: Record<string, string[]> = {};
+const entityTrialLinksWave5: Record<string, { drugs?: string[]; technologies?: string[] }> = {};
+const ENTITY_TRIAL_SKIP: Record<string, string> = {};
 import { clean, ctgovSearch, esc, houseDashes, requestCount, withUsSpelling, type CtgovStudy } from "./wave6-shared";
 
 const DATA_FILE = join(process.cwd(), "src", "data", "trials-entities-wave5.ts");

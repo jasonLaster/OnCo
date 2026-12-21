@@ -8,6 +8,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
   loadSiteTable,
@@ -268,7 +269,10 @@ async function main() {
   });
 }
 
-if (import.meta.main) {
+const isMain =
+  import.meta.main ||
+  (Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url));
+if (isMain) {
   main()
     .then(result => console.log(JSON.stringify(result, null, 2)))
     .catch(error => {

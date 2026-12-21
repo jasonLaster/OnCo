@@ -1,16 +1,19 @@
 /**
  * Single-process, in-memory Bun + TypeScript sync & verification CLI for the Convex-only OnCo Explorer.
  *
- *   bun run packages/convex-mirror/src/explorer-sync.ts sync [--skip-evidence] [--skip-edges] [--all-edges] [--workers N] [--config FILE] [--allow-remote]
+ *   bun run packages/convex-mirror/src/explorer-sync.ts sync [--promote-evidence] [--skip-evidence] [--skip-edges] [--all-edges] [--workers N] [--config FILE] [--allow-remote]
  *   bun run packages/convex-mirror/src/explorer-sync.ts status [--convex-url URL]
  *   bun run packages/convex-mirror/src/explorer-sync.ts verify [--convex-url URL]
  *
  * Zero temp files, zero gzip round-trips, zero Python/Node subprocess hops: loads `graph()`, `paperResults`,
  * and `argumentData` once in memory (~1.6s on Bun) and streams idempotent diffs straight to Convex.
+ * Evidence promotion is opt-in (`--promote-evidence`) so `edition-cutover.ts` owns the published edition.
  */
 import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { convexEdition } from "../../../src/lib/convex-edition";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
@@ -28,7 +31,28 @@ import {
   sha256Hex,
   type RpcClient,
 } from "./client";
+import { fieldOrder } from "./edition-cutover";
 import { syncEvidenceRows, type EditionSummary, type EvidenceKind, type EvidenceRow } from "./evidence";
+
+export function resolveSyncEvidenceMode(opts: { skipEvidence?: boolean; promoteEvidence?: boolean }): boolean {
+  if (opts.skipEvidence && opts.promoteEvidence) {
+    throw new Error("Cannot combine --skip-evidence and --promote-evidence");
+  }
+  return !opts.promoteEvidence;
+}
+
+export function buildSliceEvidenceBody(collections: Record<string, unknown[]>) {
+  return { collections: Object.keys(collections), _editionOrder: fieldOrder(collections) };
+}
+
+function readOptionalPaperIds(root = REPO_ROOT): Record<string, { title?: string; year?: number }> {
+  const file = path.join(root, "src", "data", "paper-ids.json");
+  if (!existsSync(file)) return {};
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as {
+    ids?: Record<string, { title?: string; year?: number }>;
+  };
+  return parsed.ids ?? {};
+}
 
 const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max - 1) + "…" : text);
 const cleanText = (parts: Array<string | number | undefined | null>, max: number) =>
@@ -660,17 +684,10 @@ function compositionSummary(g: ArgumentGraph, input: ModelInput): ClaimCompositi
   };
 }
 
-/** Keep the worked examples out of the live decision models and canonical evidence rows. */
+/** Build typed assumption and worked-composition indices from the live argument graph. */
 export async function buildTransferabilityIndex() {
-  const { argumentGraph, argumentData } = await import("../../../src/data/reasoning/index");
-  const { composedInputs, compositionClaims } = await import("../../../src/data/reasoning/tnbc-residual/compositions");
-  const { ClaimSchema, ModelInputSchema } = await import("../../../src/lib/reasoning/argument");
-  const live = argumentGraph();
-  const g = live.derive({
-    ...argumentData,
-    claims: [...argumentData.claims, ...compositionClaims.filter(c => !live.claims.has(c.id)).map(c => ClaimSchema.parse(c))],
-    inputs: [...argumentData.inputs, ...composedInputs.filter(i => !live.inputs.some(x => x.id === i.id)).map(i => ModelInputSchema.parse(i))],
-  });
+  const { argumentGraph } = await import("../../../src/data/reasoning/index");
+  const g = argumentGraph();
   const assumptions = new Map<string, ClaimAssumptionSummary[]>();
   for (const c of g.claims.values()) {
     if (!c.assumptions?.length) continue;
@@ -1192,19 +1209,19 @@ export async function buildCorpusInMemory() {
   const t0 = performance.now();
   // Load argument graph first so pool-registered papers attach to paperResults.
   const reasoning = await import("../../../src/data/reasoning/index");
-  const envelopes = await import("../../../src/data/reasoning/enrolment-envelopes-pool-closure-2026-12");
   const { paperResults } = await import("../../../src/data/paper-results");
   const { graph, outgoing } = await import("../../../src/lib/graph");
 
   const viaJson = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const g = graph();
   const rawPaperResults = viaJson(paperResults) as Record<string, Array<Record<string, unknown>>>;
-  const paperIdsRaw =
-    ((await import("../../../src/data/paper-ids.json")).default as {
-      ids?: Record<string, { title?: string; year?: number }>;
-    }).ids ?? {};
+  const paperIdsRaw = readOptionalPaperIds();
   const slices = viaJson(reasoning.namedSlices) as Array<[string, Record<string, unknown[]>]>;
-  const protocols = viaJson(envelopes.cohortProtocols) as Array<Record<string, unknown>>;
+  const rawProtocols =
+    (reasoning as { cohortProtocols?: unknown[] }).cohortProtocols ??
+    convexEdition()?.graph.cohortProtocols ??
+    [];
+  const protocols = viaJson(rawProtocols) as Array<Record<string, unknown>>;
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
 
   // Map PMID -> entityId + result/conflict/fullText counters
@@ -1543,7 +1560,7 @@ export async function buildCorpusInMemory() {
 
   slices.forEach(([sliceId, collections], sliceOrdinal) => {
     incEvidence("slice");
-    const sliceValue = { collections: Object.keys(collections) };
+    const sliceValue = buildSliceEvidenceBody(collections);
     const sliceRev = sha256Hex(canonical(sliceValue));
     evidenceRows.push({
       kind: "slice",
@@ -2990,7 +3007,8 @@ async function main() {
       config: { type: "string" },
       "convex-url": { type: "string" },
       "allow-remote": { type: "boolean", default: false },
-      "skip-evidence": { type: "boolean", default: false },
+      "skip-evidence": { type: "boolean" },
+      "promote-evidence": { type: "boolean", default: false },
       "skip-edges": { type: "boolean", default: false },
       "all-edges": { type: "boolean", default: false },
       "via-convex-cli": { type: "boolean", default: false },
@@ -3004,7 +3022,10 @@ async function main() {
     await cmdSync({
       config: values.config,
       allowRemote: Boolean(values["allow-remote"]),
-      skipEvidence: Boolean(values["skip-evidence"]),
+      skipEvidence: resolveSyncEvidenceMode({
+        skipEvidence: values["skip-evidence"],
+        promoteEvidence: values["promote-evidence"],
+      }),
       skipEdges: Boolean(values["skip-edges"]),
       allEdges: Boolean(values["all-edges"]),
       workers: Math.max(1, Number(values.workers) || 4),

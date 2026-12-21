@@ -36,6 +36,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { siteContentCategory } from "../src/lib/convex-site";
 import { graph } from "../src/lib/graph";
 import { routeFor, type Entity } from "../src/lib/schema";
 import { PRECISION_ROWS } from "../src/data/precision-matrix";
@@ -176,15 +177,18 @@ export function candidates(): Record<Stratum, Claim[]> {
 }
 
 type Card = { id: string; title: string; plain: string; detail: string; links: Array<{ label: string; url: string }> };
-/** Every exported card array in src/data/country-*.ts, by country code. */
+/** Every country card array in Convex `country` siteContent rows, by country code. */
 function countryCards(): Array<[string, Card[]]> {
-  const dir = join(process.cwd(), "src", "data");
   const out: Array<[string, Card[]]> = [];
-  for (const f of readdirSync(dir).filter((f) => /^country-[a-z]{2}\.ts$/.test(f))) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const mod = require(join(dir, f)) as Record<string, unknown>;
-    const cards = Object.values(mod).filter(Array.isArray).flat().filter((c): c is Card => !!c && typeof c === "object" && typeof (c as Card).detail === "string" && Array.isArray((c as Card).links));
-    out.push([f.slice(8, 10), cards]);
+  for (const row of siteContentCategory<Record<string, unknown>>("country")) {
+    const m = /^country\/([a-z]{2})$/.exec(row.slug);
+    if (!m || !row.data || typeof row.data !== "object") continue;
+    const sections = (row.data as { sections?: Array<{ cards?: unknown[] }> }).sections;
+    const vals = Array.isArray(sections)
+      ? sections.flatMap((s) => s.cards ?? [])
+      : Object.values(row.data).filter(Array.isArray).flat();
+    const cards = vals.filter((c): c is Card => !!c && typeof c === "object" && typeof (c as Card).detail === "string" && Array.isArray((c as Card).links));
+    if (cards.length) out.push([m[1], cards]);
   }
   return out;
 }

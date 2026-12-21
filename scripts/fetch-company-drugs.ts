@@ -26,8 +26,10 @@ import { companyKey, companyKeys, drugKeys } from "../src/lib/completeness";
 import { isNotAProductKey } from "./drug-key-guard";
 import { resolveSponsor } from "../src/data/sponsor-aliases";
 import type { Company, Drug, Trial } from "../src/lib/schema";
-import { companyDrugsWave6, trialCompaniesWave6, COMPANY_DRUG_SKIP } from "../src/data/company-drugs-wave6";
 import { ctgovStudy, mentions, recordLines, requestCount } from "./wave6-shared";
+const companyDrugsWave6: Record<string, string[]> = {};
+const trialCompaniesWave6: Record<string, string[]> = {};
+const COMPANY_DRUG_SKIP: Record<string, string> = {};
 
 const OUT_FILE = join(process.cwd(), "src", "data", "company-drugs-wave6.ts");
 const args = process.argv.slice(2);

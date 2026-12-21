@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npx tsx scripts/fetch-hta.ts
       - run: npx tsx scripts/fetch-survival.ts
       # The merge below is unattended, so the tree the pull request carries must pass what a person's branch passes.

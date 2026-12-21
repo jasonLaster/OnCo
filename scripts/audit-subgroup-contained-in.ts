@@ -21,8 +21,9 @@
  *                     matches nothing (unmatched-text).
  * Values that would also fit a later class are counted in `overlaps`, so the order's effect is visible.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { sitePaperResultReviews } from "../src/lib/convex-site";
 import { CANONICAL_ENDPOINTS, PaperReviewSchema } from "../src/lib/paper-result-v2";
 import { ENDPOINTS } from "../src/lib/reasoning/argument-schema";
 import { CANONICAL_ENDPOINT_TABLE, ENDPOINT_ORIGINS, classifyGroupCharacteristic, normaliseLabel, routeEndpointLabel } from "../src/lib/canonical-endpoints";
@@ -242,8 +243,12 @@ export function characteristicCoverage(reviews: readonly ReviewLike[]) {
   };
 }
 
-export function readReviews(dir: string): ReviewLike[] {
-  return readdirSync(dir).filter(f => f.endsWith(".json")).sort().map(f => PaperReviewSchema.parse(JSON.parse(readFileSync(join(dir, f), "utf8"))));
+export function readReviews(dir?: string): ReviewLike[] {
+  if (dir && existsSync(dir)) {
+    const files = readdirSync(dir).filter(f => f.endsWith(".json")).sort();
+    if (files.length) return files.map(f => PaperReviewSchema.parse(JSON.parse(readFileSync(join(dir, f), "utf8"))));
+  }
+  return sitePaperResultReviews().map(r => PaperReviewSchema.parse(r.payload));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -262,7 +267,7 @@ async function main() {
   }
   const cohorts: CohortIndex = { has: id => g.cohorts.has(id), chain: id => g.cohortChain(id), byDescription };
   const containedIn = auditContainedIn(paperResults, cohorts);
-  const reviews = readReviews(join(process.cwd(), "src/data/paper-result-reviews"));
+  const reviews = readReviews();
   const report = {
     taxonomy: {
       v2: CANONICAL_ENDPOINTS.length, argument: ENDPOINTS.length, unified: CANONICAL_ENDPOINT_TABLE.length,

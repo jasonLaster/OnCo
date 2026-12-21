@@ -12,7 +12,7 @@
  * Run: npx tsx scripts/people-papers-links.ts            (report only)
  *      npx tsx scripts/people-papers-links.ts --apply    (edit person records in place)
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import type { Entity } from "../src/lib/schema";
@@ -24,11 +24,12 @@ type Entry = { title: string; journal: string; year: number; doi?: string; url?:
 
 const APPLY = process.argv.includes("--apply");
 const ROOT = process.cwd();
+const PEOPLE_DIR = join(ROOT, "src/data/people");
 const PERSON_FILES = [
-  ...readdirSync(join(ROOT, "src/data/people")).filter((f) => f.endsWith(".ts") && f !== "index.ts").map((f) => join("src/data/people", f)),
+  ...(existsSync(PEOPLE_DIR) ? readdirSync(PEOPLE_DIR).filter((f) => f.endsWith(".ts") && f !== "index.ts").map((f) => join("src/data/people", f)) : []),
   "src/data/people-investigators-wave.ts",
   "src/data/institution-networks-wave.ts",
-];
+].filter((f) => existsSync(join(ROOT, f)));
 
 const g = graph();
 const people = g.kind("person");

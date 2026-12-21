@@ -38,10 +38,12 @@ import { companyKey, companyKeys, drugKeys, norm } from "../src/lib/completeness
 import { isNotAProductKey } from "./drug-key-guard";
 import { resolveSponsor } from "../src/data/sponsor-aliases";
 import type { Cancer, Company, Drug, Idea, Paper, PaperInput, Target, Trial, TrialInput } from "../src/lib/schema";
-import { trialsIdeasWave6 } from "../src/data/trials-ideas-wave6";
-import { papersIdeasWave6 } from "../src/data/papers-ideas-wave6";
-import { ideaLinksWave6, IDEA_EVIDENCE_SKIP, type IdeaLinks } from "../src/data/idea-links-wave6";
 import { today } from "./feed-utils";
+type IdeaLinks = { trials: string[]; keyPapers: string[]; why: string[] };
+const trialsIdeasWave6: TrialInput[] = [];
+const papersIdeasWave6: PaperInput[] = [];
+const ideaLinksWave6: Record<string, IdeaLinks> = {};
+const IDEA_EVIDENCE_SKIP: Record<string, string> = {};
 import { abstractParagraphs, authorsOf, cancerParts, clean, ctgovSearch, DESIGN_ABSTRACT, epmcSearch, esc, houseDashes, journalIndex, journalName, mentions, NOT_A_PAPER_TYPES, normDoi, paperLinks, paperTypeOf, recordCitations, recordLines, requestCount, RESULTS_ABSTRACT, REVIEW_TYPES, slug, writePapersFile, type CtgovStudy, type EpmcResult } from "./wave6-shared";
 
 const TRIALS_FILE = join(process.cwd(), "src", "data", "trials-ideas-wave6.ts");

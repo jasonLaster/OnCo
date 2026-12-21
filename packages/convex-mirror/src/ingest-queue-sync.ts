@@ -481,10 +481,34 @@ export async function loadCorpus(root = REPO_ROOT): Promise<Corpus> {
   // Like explorer-sync, load the reasoning graph first: it adds papers to paperResults.
   const { argumentGraph } = await import("../../../src/data/reasoning/index");
   const { paperResults } = await import("../../../src/data/paper-results");
-  const file = (await import("../../../src/data/paper-ids.json")).default as {
-    ids: Record<string, Hint>;
-    dois?: Record<string, Hint>;
-  };
+  const paperIdsPath = resolve(root, "src/data/paper-ids.json");
+  const file = existsSync(paperIdsPath)
+    ? (JSON.parse(readFileSync(paperIdsPath, "utf8")) as {
+        ids?: Record<string, Hint>;
+        dois?: Record<string, Hint>;
+      })
+    : { ids: {}, dois: {} };
+  const idsMap = new Map<string, Hint>(Object.entries(file.ids ?? {}));
+  const doisMap = new Map<string, Hint>(
+    Object.entries(file.dois ?? {}).map(([doi, hint]) => [doi.toLowerCase(), hint]),
+  );
+  if (idsMap.size === 0) {
+    const { graph: loadSiteGraph } = await import("../../../src/lib/graph");
+    for (const entity of loadSiteGraph().entities) {
+      if (entity.kind !== "paper") continue;
+      const pmid = entity.pmid ?? entity.pubmedIndex?.pmid;
+      const doi = (entity.doi ?? entity.pubmedIndex?.doi)?.toLowerCase();
+      const hint: Hint = {
+        ...(entity.name && { title: entity.name }),
+        ...(entity.journal && { journal: entity.journal }),
+        ...(entity.year !== undefined && { year: entity.year }),
+        ...(doi && { doi }),
+        ...(entity.pubmedIndex?.pmcid && { pmcid: entity.pubmedIndex.pmcid }),
+      };
+      if (pmid && /^\d{1,10}$/.test(pmid) && !idsMap.has(pmid)) idsMap.set(pmid, hint);
+      if (doi && !doisMap.has(doi)) doisMap.set(doi, hint);
+    }
+  }
   const graph = argumentGraph();
   const claimsOf = new Map<string, Set<string>>();
   for (const claim of graph.claims.values()) {
@@ -502,14 +526,14 @@ export async function loadCorpus(root = REPO_ROOT): Promise<Corpus> {
     extracted.set(pmid, {
       resultsCount: rows.length,
       claimsCount: claimsOf.get(pmid)?.size ?? 0,
-      pmcid: file.ids[pmid]?.pmcid ?? rows.map(row => pmcHint(row.source.url)).find(Boolean),
+      pmcid: idsMap.get(pmid)?.pmcid ?? rows.map(row => pmcHint(row.source.url)).find(Boolean),
       ...ledger.get(pmid),
     });
   }
   return {
     extracted,
-    ids: new Map(Object.entries(file.ids)),
-    dois: new Map(Object.entries(file.dois ?? {}).map(([doi, hint]) => [doi.toLowerCase(), hint])),
+    ids: idsMap,
+    dois: doisMap,
   };
 }
 

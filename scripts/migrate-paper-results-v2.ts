@@ -13,19 +13,31 @@
  * told where to write.
  */
 import fs from "node:fs";
+import { sitePaperResultReviews } from "../src/lib/convex-site";
 import { PaperReviewSchema, type PaperReview } from "../src/lib/paper-result-v2";
 import { migrateAll, type PaperContext } from "../src/lib/paper-result-v2-migrate";
 
 /** The reviewers' decisions, one file per paper. */
 export const REVIEW_DIR = "src/data/paper-result-reviews";
 
-/** Every reader's decisions, keyed by PubMed id. A file's name and its pmid must agree. */
-export function readReviews(dir = REVIEW_DIR): Record<string, PaperReview> {
+/** Every reader's decisions, keyed by PubMed id. Reads Convex site cache when local review JSONs are absent. */
+export function readReviews(dir?: string): Record<string, PaperReview> {
   const out: Record<string, PaperReview> = {};
-  if (!fs.existsSync(dir)) return out;
-  for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort()) {
-    const review = PaperReviewSchema.parse(JSON.parse(fs.readFileSync(`${dir}/${file}`, "utf8")));
-    if (`${review.pmid}.json` !== file) throw new Error(`${file} holds the review of ${review.pmid}`);
+  const target = dir ?? REVIEW_DIR;
+  if (fs.existsSync(target)) {
+    const files = fs.readdirSync(target).filter(f => f.endsWith(".json")).sort();
+    if (files.length || dir !== undefined) {
+      for (const file of files) {
+        const review = PaperReviewSchema.parse(JSON.parse(fs.readFileSync(`${target}/${file}`, "utf8")));
+        if (`${review.pmid}.json` !== file) throw new Error(`${file} holds the review of ${review.pmid}`);
+        out[review.pmid] = review;
+      }
+      return out;
+    }
+  }
+  if (dir !== undefined) return out;
+  for (const row of sitePaperResultReviews()) {
+    const review = PaperReviewSchema.parse(row.payload);
     out[review.pmid] = review;
   }
   return out;

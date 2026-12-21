@@ -22,9 +22,10 @@ import { gzipSync } from "node:zlib";
 import { z } from "zod";
 // The argument graph first: loading it writes more papers into `paperResults`.
 import { argumentData, argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
-import { cohortProtocols } from "@/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
 import { paperResults } from "@/data/paper-results";
+import { convexEdition } from "@/lib/convex-edition";
 import { graph } from "@/lib/graph";
+const cohortProtocols = convexEdition()?.graph.cohortProtocols ?? [];
 import { cancerParentsFrom } from "@/lib/reasoning/argument";
 import { canonical } from "../../packages/convex-mirror/convex/lib/canonical.js";
 import { COLLECTIONS } from "../../packages/convex-mirror/convex/lib/collections.js";

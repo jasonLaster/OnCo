@@ -22,7 +22,7 @@
  * - level-not-quoted: a level is stored and the quote prints none.
  * - level-omitted: the quote prints one level and the interval stores none.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { paperResults } from "../src/data/paper-results";
 import { printedIntervalInconsistencies } from "../src/data/paper-result-printed-inconsistencies";
@@ -38,14 +38,16 @@ const args = process.argv.slice(2);
 const out = args[args.indexOf("--out") + 1];
 if (!args.includes("--out") || !out) throw new Error("Usage: audit-result-intervals.ts --out <file.csv>");
 
-// Which file and row each merged result was read from.
+// Which file and row each merged result was read from (when local JSON batches exist).
 const dataDir = join(process.cwd(), "src/data");
 const raw = new Map<string, { file: string; index: number; row: Record<string, unknown>; used?: boolean }[]>();
-for (const file of readdirSync(dataDir).filter(f => /paper-results.*\.json$/.test(f)).sort()) {
-  const batch = JSON.parse(readFileSync(join(dataDir, file), "utf8")) as Record<string, Record<string, unknown>[]>;
-  for (const [pmid, rows] of Object.entries(batch)) {
-    if (!Array.isArray(rows)) continue;
-    rows.forEach((row, index) => (raw.get(pmid) ?? raw.set(pmid, []).get(pmid)!).push({ file, index, row }));
+if (existsSync(dataDir)) {
+  for (const file of readdirSync(dataDir).filter(f => /paper-results.*\.json$/.test(f)).sort()) {
+    const batch = JSON.parse(readFileSync(join(dataDir, file), "utf8")) as Record<string, Record<string, unknown>[]>;
+    for (const [pmid, rows] of Object.entries(batch)) {
+      if (!Array.isArray(rows)) continue;
+      rows.forEach((row, index) => (raw.get(pmid) ?? raw.set(pmid, []).get(pmid)!).push({ file, index, row }));
+    }
   }
 }
 const SKIPPED = new Set(["source", "context", "contextHeader", "sourceConflict"]);

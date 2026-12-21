@@ -28,6 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
       - run: npm run roadmap:watch -- --json public/roadmap-watch.json
       - name: Commit the report if the findings changed
         run: |

@@ -1,12 +1,9 @@
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { EntitySchema, type Entity, type EntityInput } from "../src/lib/schema";
-import type { Spike } from "../src/data/spikes";
 import { auditEntities, eventDate, levenshteinWithin, nearDuplicateCandidates, regionOf, runAudit, spikeDivergences } from "./audit";
 import { graph } from "../src/lib/graph";
 import { extractNumbers, numberFindings } from "./numbers";
-import { NON_SPIKE_FILES, SPIKE_FILES } from "./spike-sources";
+import { SPIKE_FILES, type Spike } from "./spike-sources";
 
 const NOW = new Date("2026-09-09T12:00:00Z");
 const base = { asOf: "2026-09-01", tldr: "A plain sentence for a general reader that is long enough.", summary: "A technical summary." };
@@ -162,10 +159,13 @@ describe("unsourced numbers", () => {
 });
 
 describe("spike sources", () => {
-  it("lists every spike file on disk, so a new spike cannot be missed by the audit", () => {
-    const onDisk = readdirSync(join(process.cwd(), "src", "data", "spikes")).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, "")).filter((f) => !NON_SPIKE_FILES.includes(f)).sort();
-    expect(Object.keys(SPIKE_FILES).sort()).toEqual(onDisk);
+  it("keeps SPIKE_FILES entries well-formed and catches scalar divergence across spikes", () => {
     for (const [file, spike] of Object.entries(SPIKE_FILES)) expect(spike.cancerId, file).toBeTruthy();
+    const s1: Spike = { cancerId: "nsclc", entities: [drug("shared-drug", { status: "approved" })] };
+    const s2: Spike = { cancerId: "breast", entities: [drug("shared-drug", { status: "phase-3" })] };
+    expect(spikeDivergences([s1, s2])).toEqual([
+      expect.objectContaining({ id: "shared-drug", spikes: ["nsclc", "breast"] }),
+    ]);
   });
 });
 

@@ -151,7 +151,16 @@ test("raw custody, pool keys and bounded batches", () => {
     [9, 130],
   ])
     expect([...batches(rows, limit, bytes)].map((b) => b.length)).toEqual([2, 2, 1]);
-  const file = join(REPO_ROOT, "src/data/paper-results-fulltext-pool373-w52-2026-12.json");
+  const file = path("paper-results-fulltext-pool373-w52-2026-12.json");
+  writeFileSync(
+    file,
+    JSON.stringify({
+      "37544479": [
+        { id: "37544479-countries-replied", kind: "other", endpoint: "Countries replied" },
+        ...Array.from({ length: 8 }, (_, idx) => ({ kind: "other", endpoint: `Row ${idx + 1}` })),
+      ],
+    }),
+  );
   expect(poolRows(file)).toHaveLength(9);
   expect(poolRows(file)[0].key).toBe("37544479/37544479-countries-replied");
   expect(poolRows(file, true)[8].key.endsWith(".json#37544479#8")).toBeTrue();

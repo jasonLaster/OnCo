@@ -106,10 +106,11 @@ const said = (c: Row) => Object.entries(c).filter(([k, v]) => k !== "evidence" &
  * record as the page's hub, so the site has one record for it rather than two. Matched on id, name or another name.
  */
 async function existing(name: string, synonyms: string[], slug: string): Promise<string | undefined> {
-  const { ALL_INPUTS } = await import("../../src/data");
-  const { GENERATED } = await import("../../src/data/rare/generated/index");
-  const mine = new Set(GENERATED.map((g) => g.slug)), want = new Set([name, ...synonyms].map((x) => x.toLowerCase()));
-  return ALL_INPUTS.find((e) => (e.kind === "cancer" || e.kind === "term") && !mine.has(e.id)
+  const { graph } = await import("../../src/lib/graph");
+  const { siteRareDossiers } = await import("../../src/lib/convex-site");
+  const mine = new Set(siteRareDossiers().filter((d) => d.sourceKind === "generated").map((d) => d.slug));
+  const want = new Set([name, ...synonyms].map((x) => x.toLowerCase()));
+  return graph().entities.find((e) => (e.kind === "cancer" || e.kind === "term") && !mine.has(e.id)
     && (e.id === slug || want.has(e.name.toLowerCase()) || (e.aka ?? []).some((a) => want.has(a.toLowerCase()))))?.id;
 }
 

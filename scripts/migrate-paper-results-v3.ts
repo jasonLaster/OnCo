@@ -8,9 +8,15 @@ import { resultNumbersV2, type PaperResultV2 } from "../src/lib/paper-result-v2"
 import { canonicalJson, migratePaper, misplaced, uncovered, type PaperContext } from "../src/lib/paper-result-v2-migrate";
 import { PaperResultsV3Schema, type PaperResultsV3 } from "../src/lib/paper-result-v3";
 import { migratePaperV3, publicationFromV3 } from "../src/lib/paper-result-v3-migrate";
-import { compileDepth } from "../src/lib/reasoning/cohort-depth";
-import { pilotPublications } from "../src/data/reasoning/cohort-pilot";
+import { siteEnrolmentEnvelopes } from "../src/lib/convex-site";
+import { compileDepth, type Publication } from "../src/lib/reasoning/cohort-depth";
 import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
+
+function loadPilotPublications(): Publication[] {
+  return siteEnrolmentEnvelopes()
+    .filter(e => e.wave === "cohort-pilot")
+    .map(e => e.payload as Publication);
+}
 
 /** Compare every normalized field against a fresh v2 conversion. Only the temporary proof
  * projection uses v2 group keys for subgroup labels. Values and number placement are also
@@ -63,6 +69,7 @@ export async function migrateCorpus(emit?: (doc: PaperResultsV3) => void) {
   const { argumentGraph } = await import("../src/data/reasoning");
   const graph = argumentGraph();
   const cohorts = new Set(graph.cohorts.keys());
+  const pilotPublications = loadPilotPublications();
   const pilots = new Map(pilotPublications.map(p => [p.pmid, p]));
   const recovered = [];
   const report = {

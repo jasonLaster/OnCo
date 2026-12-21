@@ -22,20 +22,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PersonInput } from "../src/lib/schema";
-import { ALL_INPUTS } from "../src/data";
-import { peopleInvestigatorsWave } from "../src/data/people-investigators-wave";
-import { peopleKeyOpinionLeaders } from "../src/data/people/key-opinion-leaders";
-import { peopleLeadersWave2 } from "../src/data/people/leaders-wave2";
-import { peopleLeadersWave3 } from "../src/data/people/leaders-wave3";
-import { peopleLeadersWave4 } from "../src/data/people/leaders-wave4";
-import { peopleEurope } from "../src/data/people/europe";
-import { peopleUsEast } from "../src/data/people/us-east";
-import { peopleUsWest } from "../src/data/people/us-west";
-import { peopleAsiaPacific } from "../src/data/people/asia-pacific";
-import { peopleIndia } from "../src/data/people/india";
-import { peopleChina } from "../src/data/people/china";
-import { heroes } from "../src/data/people/heroes";
-import { heroesDonors } from "../src/data/people/heroes-donors";
+import { graph } from "../src/lib/graph";
 
 const ROOT = join(__dirname, "..");
 const args = process.argv.slice(2);
@@ -49,25 +36,13 @@ const SKIP_LOGS = str("skip", OUT).split(",").filter((f) => f && existsSync(f));
 const PACE_MS = 300;
 const UA = "OnCo corpus enrichment (https://onco.world; contact via site)";
 
-/** People files in priority order; investigators first, then leaders and regional files, heroes last. */
+const g = graph();
 const FILES: { file: string; people: PersonInput[]; researchers: boolean }[] = [
-  { file: "src/data/people-investigators-wave.ts", people: peopleInvestigatorsWave, researchers: true },
-  { file: "src/data/people/key-opinion-leaders.ts", people: peopleKeyOpinionLeaders, researchers: true },
-  { file: "src/data/people/leaders-wave2.ts", people: peopleLeadersWave2, researchers: true },
-  { file: "src/data/people/leaders-wave3.ts", people: peopleLeadersWave3, researchers: true },
-  { file: "src/data/people/leaders-wave4.ts", people: peopleLeadersWave4, researchers: true },
-  { file: "src/data/people/europe.ts", people: peopleEurope, researchers: true },
-  { file: "src/data/people/us-east.ts", people: peopleUsEast, researchers: true },
-  { file: "src/data/people/us-west.ts", people: peopleUsWest, researchers: true },
-  { file: "src/data/people/asia-pacific.ts", people: peopleAsiaPacific, researchers: true },
-  { file: "src/data/people/india.ts", people: peopleIndia, researchers: true },
-  { file: "src/data/people/china.ts", people: peopleChina, researchers: true },
-  { file: "src/data/people/heroes.ts", people: heroes, researchers: false },
-  { file: "src/data/people/heroes-donors.ts", people: heroesDonors, researchers: false },
+  { file: "convex:people", people: g.kind("person") as unknown as PersonInput[], researchers: true },
 ];
 
 const institutions = new Map<string, { name: string; aka: string[] }>();
-for (const e of ALL_INPUTS) if (e.kind === "institution") institutions.set(e.id, { name: e.name, aka: e.aka ?? [] });
+for (const e of g.kind("institution")) institutions.set(e.id, { name: e.name, aka: e.aka ?? [] });
 
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const tokens = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);

@@ -9,8 +9,8 @@
  * Translations are machine-assisted and marked unreviewed until an expert or native-speaker review clears them.
  */
 import { recordEval } from "./evals/capture";
-import { readdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync } from "node:fs";
+import { siteTranslations } from "../src/lib/convex-site";
 import { graph } from "../src/lib/graph";
 import { KIND_META, KINDS, type Kind } from "../src/lib/schema";
 
@@ -18,16 +18,11 @@ const args = process.argv.slice(2);
 const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args.slice(i + 1).filter((a) => !a.startsWith("--")) : null; };
 
 async function loadTables(): Promise<Record<string, Record<string, string>>> {
-  const dir = join(process.cwd(), "src", "data", "i18n");
   const tables: Record<string, Record<string, string>> = {};
-  for (const f of readdirSync(dir).filter((x) => /^[a-z]{2}\.ts$/.test(x)).sort()) {
-    const code = f.slice(0, 2);
-    const mod = (await import(join(dir, f))) as Record<string, unknown>;
-    const table = mod[`tldr_${code}`];
-    if (table && typeof table === "object") tables[code] = table as Record<string, string>;
-    else console.warn(`i18n: ${f} does not export tldr_${code}`);
+  for (const row of siteTranslations()) {
+    (tables[row.lang] ??= {})[row.entityId] = row.text;
   }
-  return tables;
+  return Object.fromEntries(Object.entries(tables).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 async function main() {

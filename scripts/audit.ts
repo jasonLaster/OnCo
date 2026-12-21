@@ -21,8 +21,7 @@ import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import { REL_FIELDS, routeFor, type Entity } from "../src/lib/schema";
 import { regionalApprovals, type Region } from "../src/data/regional-approvals";
-import type { Spike } from "../src/data/spikes";
-import { spikeSources } from "./spike-sources";
+import { spikeSources, type Spike } from "./spike-sources";
 import { numberFindings } from "./numbers";
 
 export type Finding = { check: string; severity: "high" | "medium" | "low"; id: string; kind: string; name: string; route: string; detail: string };

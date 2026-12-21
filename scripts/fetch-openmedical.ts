@@ -18,9 +18,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { sections } from "../src/data/sections";
-import { technologies } from "../src/data/technologies";
-import { cancers } from "../src/data/cancers";
+import { graph } from "../src/lib/graph";
 import { blurbOf, licenceOf } from "../src/lib/openmedical-text";
 
 const REGISTRY_URL = "https://openmedical.sh/v1/registry.json";
@@ -207,9 +205,11 @@ async function fetchRegistry(): Promise<RegistryEntry[]> {
 }
 
 async function main() {
+  const g = graph();
+  const sections = g.kind("section");
   const sectionIds = new Set(sections.map((s) => s.id));
-  const techIds = new Set(technologies.map((t) => t.id));
-  const cancerIds = new Set(cancers.map((c) => c.id));
+  const techIds = new Set(g.kind("technology").map((t) => t.id));
+  const cancerIds = new Set(g.kind("cancer").map((c) => c.id));
   const bad: string[] = [];
   for (const [id, m] of Object.entries(CURATED)) {
     for (const s of m.sections) if (!sectionIds.has(s)) bad.push(`${id}: section ${s}`);

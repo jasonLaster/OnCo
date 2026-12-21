@@ -2,9 +2,10 @@
  * Run on Modal with npx tsx scripts/reasoning/quote-debris.ts > findings.json.
  */
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { paperResults } from "@/data/paper-results";
 import { argumentData, decisionModels } from "@/data/reasoning";
 
 const rules = {
@@ -89,12 +90,18 @@ export function scanQuotes() {
       } else if (typeof child === "object") visit(child, file, pmid, field, section, url);
     }
   }
-  for (const file of readdirSync("src/data").sort()) {
-    if (!/^((?:.*-)?paper-results.*|papers-fulltext-.*)\.json$/.test(file)) continue;
-    const data = JSON.parse(readFileSync("src/data/" + file, "utf8"));
-    if (file.includes("paper-results")) {
-      for (const [pmid, rows] of Object.entries(data)) visit(rows, file, pmid, pmid);
-    } else visit(data, file, "", "");
+  const diskFiles = existsSync("src/data")
+    ? readdirSync("src/data").filter(file => /^((?:.*-)?paper-results.*|papers-fulltext-.*)\.json$/.test(file)).sort()
+    : [];
+  if (diskFiles.length) {
+    for (const file of diskFiles) {
+      const data = JSON.parse(readFileSync("src/data/" + file, "utf8"));
+      if (file.includes("paper-results")) {
+        for (const [pmid, rows] of Object.entries(data)) visit(rows, file, pmid, pmid);
+      } else visit(data, file, "", "");
+    }
+  } else {
+    for (const [pmid, rows] of Object.entries(paperResults)) visit(rows, "paper-results", pmid, pmid);
   }
   // Include helpers that build quotes and enrolment sources from separate arguments.
   visit({ ...argumentData, decisionModels }, "reasoning", "", "");

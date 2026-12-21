@@ -3,8 +3,10 @@ import schema from "../convex/schema.js";
 import { searchClaims, searchEntities, searchEvidence, upsertClaims, upsertEvidenceIndex } from "../convex/explorer.js";
 import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
+import { restoreOrder } from "./edition-cutover";
 import {
   buildClaimFacetDoc,
+  buildSliceEvidenceBody,
   commonClaimWords,
   buildTransferabilityIndex,
   classifySourceConflict,
@@ -15,6 +17,7 @@ import {
   isSafetyResultRow,
   isZeroCountResultRow,
   normalizePayloadFamily,
+  resolveSyncEvidenceMode,
 } from "./explorer-sync";
 
 describe("client helpers", () => {
@@ -612,8 +615,8 @@ describe("Explorer claim facets and read model", () => {
     expect(transferability.compositions.get(compositions[0].baselineClaimId)).toContainEqual(compositions[0]);
     const holder = "capecitabine-ratio-carried-to-rcb2-event-free-survival";
     expect(transferability.compositions.get(holder)).toEqual(compositions);
-    expect(g.claims.has(holder)).toBe(false);
-    expect(g.inputs.some(i => i.id === compositions[0].inputId)).toBe(false);
+    expect(g.claims.has(holder)).toBe(true);
+    expect(g.inputs.some(i => i.id === compositions[0].inputId)).toBe(true);
     const page = await searchClaims._handler(from(doc), { claimKey: doc.claimKey });
     expect(page.items[0]).toMatchObject({ hasTypedAssumptions: true, assumptions, compositions });
   }, 120_000);
@@ -972,5 +975,25 @@ describe("Explorer claim facets and read model", () => {
     const pageDrug = await searchClaims._handler({ db }, { cancer: "breast-cancer", drug: "pembrolizumab", limit: 10 });
     expect(searchCancers).toEqual(["breast-cancer"]);
     expect(pageDrug.items.map((i: { key: string }) => i.key)).toEqual(["breast-tnbc/c-5"]);
+  });
+
+  test("defaults to skipping evidence promotion and preserves _editionOrder on slice rows", () => {
+    expect(resolveSyncEvidenceMode({})).toBe(true);
+    expect(resolveSyncEvidenceMode({ skipEvidence: true })).toBe(true);
+    expect(resolveSyncEvidenceMode({ promoteEvidence: true })).toBe(false);
+    expect(() => resolveSyncEvidenceMode({ skipEvidence: true, promoteEvidence: true })).toThrow(
+      /Cannot combine --skip-evidence and --promote-evidence/,
+    );
+
+    const collections = {
+      claims: [{ z: 1, a: 2 }],
+      defeaters: [],
+    };
+    const body = buildSliceEvidenceBody(collections);
+    expect(body.collections).toEqual(["claims", "defeaters"]);
+    expect(typeof body._editionOrder).toBe("string");
+    expect(body._editionOrder.length).toBeGreaterThan(0);
+    const restored = restoreOrder({ claims: [{ a: 2, z: 1 }], defeaters: [] }, body._editionOrder);
+    expect(Object.keys(restored.claims[0]!)).toEqual(["z", "a"]);
   });
 });

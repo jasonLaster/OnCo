@@ -137,10 +137,9 @@ let graphIndex: GraphIndex | undefined;
 
 async function links(): Promise<GraphIndex> {
   if (graphIndex) return graphIndex;
-  const [{ argumentGraph }, { envelopeGraph }, { resolveCohortEnvelope }, { enrolmentEnvelopesWave15 }, { enrolmentEnvelopesWave16 }] = await Promise.all([
+  const [{ argumentGraph }, { envelopeGraph }, { resolveCohortEnvelope }, { siteEnrolmentEnvelopes }] = await Promise.all([
     import("../../src/data/reasoning"), import("../../src/lib/reasoning/tumor-board"),
-    import("../../src/lib/reasoning/enrolment-envelope"), import("../../src/data/reasoning/enrolment-envelopes-wave15"),
-    import("../../src/data/reasoning/enrolment-envelopes-wave16"),
+    import("../../src/lib/reasoning/enrolment-envelope"), import("../../src/lib/convex-site"),
   ]);
   const g = argumentGraph();
   const supersession: GraphIndex["supersession"] = new Map();
@@ -182,9 +181,20 @@ async function links(): Promise<GraphIndex> {
     if (c.trial) trialCohorts.set(c.trial, [...trialCohorts.get(c.trial) ?? [], c.id]);
   }
   // Every registry envelope row, keyed by cohort, so protocol notes the board does not read are still shown.
-  // The Wave 16 export aggregates the subsequent registry waves and pool closures too.
-  const waves = new Map<string, (typeof enrolmentEnvelopesWave16)[number][]>();
-  for (const row of [...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16]) waves.set(row.cohortId, [...waves.get(row.cohortId) ?? [], row]);
+  type RegistryEnvelopeRow = {
+    cohortId: string;
+    nctId: string;
+    notes?: string;
+    unverified?: unknown;
+    qtcFMaxMs?: unknown;
+    sources: Array<{ url: string }>;
+  };
+  const waves = new Map<string, RegistryEnvelopeRow[]>();
+  for (const env of siteEnrolmentEnvelopes()) {
+    const row = env.payload as Partial<RegistryEnvelopeRow>;
+    if (typeof row.cohortId !== "string" || typeof row.nctId !== "string" || !Array.isArray(row.sources)) continue;
+    waves.set(row.cohortId, [...waves.get(row.cohortId) ?? [], row as RegistryEnvelopeRow]);
+  }
   const eg = envelopeGraph(g);
   const eligibility = (cohortId: string): Eligibility | undefined => {
     const resolved = resolveCohortEnvelope(eg, cohortId);

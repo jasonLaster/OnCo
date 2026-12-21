@@ -1,20 +1,9 @@
 /** npx tsx scripts/reasoning/source-inventory.ts --summary [--specialty GI] [--unread-queue 20] [--json] */
 import { parseArgs } from "node:util";
 import { paperResults } from "../../src/data/paper-results";
-import { papersFulltext202612 } from "../../src/data/papers-fulltext-2026-12";
-import { colorectalPaperSupplements, papersFulltextColorectal } from "../../src/data/papers-fulltext-colorectal";
-import { papersFulltextOvarian202612 } from "../../src/data/papers-fulltext-ovarian-2026-12";
-import { lungReviews } from "../../src/data/fulltext-reviews-lung";
-import { prostateFulltextPapers } from "../../src/data/prostate-fulltext";
-import prostateReadings from "../../src/data/prostate-fulltext-readings.json";
-import { papersIngestionPilot202612 } from "../../src/data/papers-ingestion-pilot-2026-12";
-import { papersLandmark202612 } from "../../src/data/papers-landmark-2026-12";
-import { papersWatch202611 } from "../../src/data/papers-watch-2026-11";
-import { papersSocWave } from "../../src/data/papers-soc-wave";
-import ovarian from "../../src/data/fulltext-ovarian-facts.json";
 import snapshots from "../../src/data/recheck/source-snapshots.json";
 import { argumentData, argumentGraph, decisionModels } from "../../src/data/reasoning";
-import { enrolmentEnvelopesWave16 } from "../../src/data/reasoning/enrolment-envelopes-wave16";
+import { siteEnrolmentEnvelopes } from "../../src/lib/convex-site";
 import { graph } from "../../src/lib/graph";
 import { envelopeNumberGrounding } from "../../src/lib/reasoning/enrolment-envelope";
 import { criteria, samplingGroups, sourceInventory, type InventoryEnvelope, type InventoryInput } from "../../src/lib/reasoning/source-inventory";
@@ -40,7 +29,10 @@ function corpus(): InventoryInput {
       protocols.set(trial, [...protocols.get(trial) ?? [], envelope]);
     }
   }
-  for (const row of enrolmentEnvelopesWave16) {
+  for (const env of siteEnrolmentEnvelopes()) {
+    if (env.wave === "cohort-pilot" || env.wave === "all-subtype-exclusions" || env.wave === "cohort-protocols" || env.wave === "flagship-2026-12") continue;
+    const row = env.payload as InventoryEnvelope & { cohortId?: string; nctId?: string };
+    if (typeof row.cohortId !== "string" || typeof row.nctId !== "string") continue;
     const trial = args.cohorts.get(row.cohortId)?.trial;
     if (!trial) continue;
     const t = g.get(trial);
@@ -53,16 +45,12 @@ function corpus(): InventoryInput {
     const decisionPhase3 = decisionTrials.has(t.id) && ["3", "2/3"].includes(t.phase);
     return { id: t.id, cancers: t.cancers, decisionPhase3, envelopes: protocols.get(t.id) };
   });
-  // Batch owners document the level of reading. An automated Europe PMC
-  // import may reproduce an abstract without an editor having read it.
-  const reads = new Set([...papersFulltext202612, ...papersFulltextColorectal, ...colorectalPaperSupplements,
-    ...papersFulltextOvarian202612, ...ovarian.paperSupplements, ...papersIngestionPilot202612,
-    ...prostateFulltextPapers].map(p => p.id));
-  for (const id of [...Object.keys(prostateReadings), ...Object.keys(lungReviews.papers)]) reads.add(id);
-  const abstractReviews = new Set([...papersLandmark202612, ...papersWatch202611, ...papersSocWave].map(p => p.id));
   const abstracts = new Set(snapshots.papers.map(p => p.pmid));
   const papers = g.kind("paper").map(p => {
     const pmid = p.pmid ?? p.pubmedIndex?.pmid;
+    const rows = pmid ? paperResults[pmid] ?? [] : [];
+    const hasFullTextResult = rows.some(r => r.source.section !== "abstract");
+    const hasAbstractResult = rows.some(r => r.source.section === "abstract");
     // Some links exist only in the opposite direction. Prefer explicit trial
     // links, then uniquely resolved registrations. Never infer a cancer from prose.
     const ncts = [...p.pubmedIndex?.registrations ?? [], ...(p.registrations ?? []).map(r => r.id)];
@@ -76,7 +64,8 @@ function corpus(): InventoryInput {
       id: p.id, name: p.name, cancers: [...p.cancers, ...cancerLinks],
       trials: p.trials.length ? p.trials : links, paperType: p.paperType,
       pmid, pmcid: p.pubmedIndex?.pmcid, doi: p.doi ?? p.pubmedIndex?.doi,
-      abstractRead: abstractReviews.has(p.id) || (!!pmid && abstracts.has(pmid)), fullTextRead: reads.has(p.id),
+      abstractRead: hasAbstractResult || (!!pmid && abstracts.has(pmid)),
+      fullTextRead: hasFullTextResult || Boolean(p.reading),
     };
   });
   return { cancers: g.kind("cancer"), trials, papers, paperResults, resultTrials,

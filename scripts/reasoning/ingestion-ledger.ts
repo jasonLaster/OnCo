@@ -33,6 +33,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { convexEdition } from "../../src/lib/convex-edition";
 import { setTimeout as delay } from "node:timers/promises";
 import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
 import { homedir } from "node:os";
@@ -101,21 +102,31 @@ const git = (...args: string[]) =>
 
 // ---------- plan ----------
 
-/** Scan every results batch once. A PMID may have both abstract and full-text evidence. */
-export function resultCoverage(dir = resolve("src/data")) {
+/** Scan every results batch once. Falls back to the materialized Convex edition when raw JSON batches are absent. */
+export function resultCoverage(dir?: string) {
   const fullText = new Set<string>(), abstract = new Set<string>();
-  for (const f of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f))) {
-    const batch = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, { source?: { section?: string } }[]>;
-    for (const [pmid, rows] of Object.entries(batch)) {
-      if (!Array.isArray(rows)) continue;
-      for (const { source } of rows) if (source?.section)
-        (source.section === "abstract" ? abstract : fullText).add(pmid);
+  const target = dir ?? resolve("src/data");
+  const files = existsSync(target) ? readdirSync(target).filter(f => /paper-results.*\.json$/.test(f)) : [];
+  if (files.length || dir !== undefined) {
+    for (const f of files) {
+      const batch = JSON.parse(readFileSync(join(target, f), "utf8")) as Record<string, { source?: { section?: string } }[]>;
+      for (const [pmid, rows] of Object.entries(batch)) {
+        if (!Array.isArray(rows)) continue;
+        for (const { source } of rows) if (source?.section)
+          (source.section === "abstract" ? abstract : fullText).add(pmid);
+      }
     }
+    return { fullText, abstract };
+  }
+  const edition = convexEdition();
+  for (const [pmid, rows] of Object.entries(edition?.paperResults ?? {})) {
+    for (const { source } of rows) if (source?.section)
+      (source.section === "abstract" ? abstract : fullText).add(pmid);
   }
   return { fullText, abstract };
 }
 
-export function fullTextPmids(dir = resolve("src/data")) {
+export function fullTextPmids(dir?: string) {
   return resultCoverage(dir).fullText;
 }
 

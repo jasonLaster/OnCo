@@ -39,9 +39,12 @@ import { graph } from "../src/lib/graph";
 import { nameParts, norm } from "../src/lib/completeness";
 import { roleBucket } from "../src/lib/person-roles";
 import type { Cancer, Institution, Paper, PaperInput, Person } from "../src/lib/schema";
-import { papersPeopleWave6 } from "../src/data/papers-people-wave6";
-import { personPapersWave6, PERSON_PAPER_SKIP, type PersonPaperEntry, type PersonPaperLinks } from "../src/data/person-papers-wave6";
 import { today } from "./feed-utils";
+type PersonPaperEntry = { title: string; journal?: string; year?: number; url?: string; doi?: string; note?: string };
+type PersonPaperLinks = { papers: PersonPaperEntry[]; keyPapers: string[] };
+const papersPeopleWave6: PaperInput[] = [];
+const personPapersWave6: Record<string, PersonPaperLinks> = {};
+const PERSON_PAPER_SKIP: Record<string, string> = {};
 import { abstractParagraphs, authorsOf, cancerParts, clean, epmcSearch, houseDashes, journalIndex, journalName, NOT_A_PAPER_TYPES, normDoi, paperLinks, paperTypeOf, recordCitations, recordLines, requestCount, slug, writePapersFile, type EpmcAuthor, type EpmcResult } from "./wave6-shared";
 
 const PAPERS_FILE = join(process.cwd(), "src", "data", "papers-people-wave6.ts");

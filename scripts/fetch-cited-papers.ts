@@ -37,9 +37,10 @@ import { graph } from "../src/lib/graph";
 import { KIND_META } from "../src/lib/kinds";
 import type { Cancer, Entity, Journal, Paper, PaperInput } from "../src/lib/schema";
 import { GLOBOCAN_MAP } from "../src/data/globocan-map";
-import { papersCitedWave7 } from "../src/data/papers-cited-wave7";
-import { citedPaperLinksWave7, CITED_PAPER_SKIP } from "../src/data/cited-paper-links-wave7";
 import { today } from "./feed-utils";
+const papersCitedWave7: PaperInput[] = [];
+const citedPaperLinksWave7: Record<string, string[]> = {};
+const CITED_PAPER_SKIP: Record<string, string> = {};
 import {
   abstractParagraphs, authorsOf, clean, epmcSearch, houseDashes, journalIndex, journalName, normDoi, paperTypeOf, recordCitations,
   recordLines, requestCount, slug, writePapersFile, type EpmcResult,

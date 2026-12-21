@@ -112,7 +112,7 @@ describe("static releases", () => {
     expect(f.tip()).not.toBe(f.base);
     expect(output).toContain("VERIFIED build " + f.tip() + " and 2 pages");
     expect(output).toContain("CHAIN-DONE");
-    for (const step of ["validate", "typecheck", "lint", "vitest run", "build:api", "change-class.ts", "--report"]) {
+    for (const step of ["convex:materialize", "validate", "typecheck", "lint", "vitest run", "build:api", "change-class.ts", "--report"]) {
       expect(calls.split("vercel deploy")[0]).toContain(step);
     }
     expect(calls).toContain("vercel deploy --prod");
@@ -121,7 +121,7 @@ describe("static releases", () => {
     expect(existsSync(join(f.root, "onco-api-build.lock"))).toBe(false);
   });
 
-  it.each(["build:api", "validate", "typecheck", "lint", "vitest", "drift", "classify", "hook"])(
+  it.each(["convex:materialize", "build:api", "validate", "typecheck", "lint", "vitest", "drift", "classify", "hook"])(
     "does not publish after a %s failure", (failure) => {
       const f = release();
       f.write("src/app/page.tsx", "product");

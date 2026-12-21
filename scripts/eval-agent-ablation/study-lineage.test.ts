@@ -1,5 +1,5 @@
 import { argumentGraph } from "../../src/data/reasoning";
-import { enrolmentEnvelopesWave16 } from "../../src/data/reasoning/enrolment-envelopes-wave16";
+import { siteEnrolmentEnvelopes } from "../../src/lib/convex-site";
 import { cohortEligibility, cohortLineage, orderReports, paperLineage, REPORT_ORDER, trialLineage, type Report } from "./study-lineage";
 
 // This repo's Vitest discovery includes scripts. Also support standalone bun test without @types/bun.
@@ -96,7 +96,10 @@ test("merged eligibility resolves inherited bounds and keeps every registry row'
   expect(own).toMatchObject({ ecogMax: 1, cns: "treated-stable-only" });
   expect(own).not.toHaveProperty("from");
   // Wave rows carry fields the board never reads (QTcF limits, unverified bounds); they are kept verbatim.
-  const row = enrolmentEnvelopesWave16.find(r => r.qtcFMaxMs)!;
+  type WaveRow = { cohortId: string; nctId: string; qtcFMaxMs?: unknown; sources: Array<{ url: string }> };
+  const row = siteEnrolmentEnvelopes()
+    .map(e => e.payload as Partial<WaveRow>)
+    .find((r): r is WaveRow => typeof r.cohortId === "string" && typeof r.nctId === "string" && Boolean(r.qtcFMaxMs) && Array.isArray(r.sources))!;
   const withQt = (await cohortEligibility(row.cohortId))!;
   expect(withQt.protocols).toContainEqual(expect.objectContaining({ nctId: row.nctId, qtcFMaxMs: row.qtcFMaxMs }));
   for (const s of row.sources) expect(withQt.sources).toContain(s.url);

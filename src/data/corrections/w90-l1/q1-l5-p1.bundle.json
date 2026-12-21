@@ -1,0 +1,629 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "q1-l5-p1",
+  "wave": "90",
+  "paperResults": {
+    "32130895": [
+      {
+        "kind": "score-difference",
+        "id": "32130895-rs3366-tfh-gwas",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of germline SNP rs3366 (3' UTR of SIK1) with bulk-tumour follicular helper T (TFH) cell infiltration",
+        "endpointDefinition": "Genome-wide significant SNP association (p = 2.99 x 10^-9, printed in PMC XML with multiplication sign encoded as '3': 'p = 2.99 3 10−9').",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (follicular helper T cells) per Table S1; the exact regression n is not printed.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "primary",
+        "biomarker": "rs3366 (SIK1 3' UTR)",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › SNP-Level Association with Follicular Helper T Cell Phenotype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "GWASs conducted on 17 immune infiltration phenotypes reveal two independent associations at genome-wide significance (p <5 3 10−8). rs3366, a variant in the 3′ untranslated region (UTR) of SIK1 (effect size = 0.155, p = 2.99 3 10−9), is associated with the amount of follicular helper T (TFH) cells in bulk tumor (Figure 1B)."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "statedSignificance": "significant",
+        "instrument": "Rank-based inverse normal transformed CIBERSORT follicular helper T (TFH) cell fraction",
+        "group": "rs3366 effect allele (3' UTR of SIK1)",
+        "referenceGroup": "rs3366 reference allele",
+        "difference": 0.155,
+        "direction": "higher"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-rs4819959-th17-gwas",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of germline SNP rs4819959 with T helper 17 (Th17) cell signature",
+        "endpointDefinition": "Th17 cell signature defined by expression of three genes including IL17RA; rs4819959 is a known IL17RA eQTL in 31 GTEx tissues.",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,969 (Th17 cells) per Table S1; the exact regression n is not printed.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 2.52e-16,
+          "relation": "equal"
+        },
+        "biomarker": "rs4819959 (IL17RA eQTL)",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › SNP-Level Association with Follicular Helper T Cell Phenotype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "rs4819959 is associated with the T helper 17 (Th17) cell signature (effect size = −0.168, p = 2.52 × 10−16). The Th17 cell signature phenotype is defined by the expression of three genes, including IL17RA."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Rank-based inverse normal transformed Th17 cell gene-expression signature",
+        "group": "rs4819959 effect allele",
+        "referenceGroup": "rs4819959 reference allele",
+        "difference": -0.168,
+        "direction": "lower"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-cd8-tcells",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating CD8+ T cells",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (CD8 T cells) per Table S1; the exact regression n is not printed.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised CD8+ T-cell infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": 0.0088,
+        "direction": "higher"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-lymphocytes",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating lymphocytes",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (lymphocytes) per Table S1; the exact regression n is not printed.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised lymphocyte infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": 0.0091,
+        "direction": "higher"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-macrophages",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating macrophages",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (macrophages) per Table S1; the exact regression n is not printed.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised macrophage infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": -0.0073,
+        "direction": "lower"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "32130895-ra-prs-lymphocytes-minus-cd8",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Sensitivity test of rheumatoid arthritis PRS vs lymphocytes after subtracting CD8+ T cells",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Table S1 prints no separate sample size for lymphocytes after subtracting CD8 T cells, so no analytic n is recorded.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.0092,
+          "relation": "equal"
+        },
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "To test whether the lymphocyte and CD8+ T cell hits were independent, we subtracted the amount of CD8+ T cells from lymphocytes and repeated the analysis. We no longer observed a significant association between this phenotype and PRS of rheumatoid arthritis (p = 0.0092), demonstrating that the association signal of the lymphocytes phenotype is driven by the CD8+ T cells phenotype."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "groups": [
+          "Rheumatoid arthritis PRS",
+          "Lymphocytes minus CD8+ T cells"
+        ]
+      }
+    ],
+    "33268821": [
+      {
+        "kind": "observed-proportion",
+        "id": "33268821-pcr-by-immune-state-transition",
+        "cohort": "p704-park-nac-immune-transition-34",
+        "endpoint": "Pathologic complete response (pCR) rate by on-treatment immune state transition",
+        "endpointType": "surrogate",
+        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24)",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "Patients with paired T1 and T2 immune state transitions",
+          "basis": "measured-characteristic",
+          "containedIn": "p704-park-nac-paired-t1t2-68"
+        },
+        "analysis": "exploratory",
+        "biomarker": "Tumour immune state transition (cold/warm/hot)",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Profound impact of NAC on the immune landscape",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "Immune state transition is also linked to pathologic response (p = 0.097). None of the ten patients with tumors that remained immune cold at T1 and T2 achieved pCR compared to 45.8% (11/24) of the cases that changed to a more immune stimulated state on-treatment."
+        },
+        "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy. Counts are descriptive. The printed p = 0.097 is Supplementary Table 6's two-sided chi-squared P = .09658 across eight transition columns (C–C, C–H, C–W, H–C, H–H, H–W, W–H, W–W) by pCR versus residual disease, not a test of this pair. C–W alone adds a further 1 pCR and 5 residual disease, so 'any stimulation' is ambiguous.",
+        "groups": [
+          {
+            "group": "Remained immune cold at T1 and T2 (C–C)",
+            "numerator": 0,
+            "denominator": 10
+          },
+          {
+            "group": "Changed to a more immune-stimulated state on-treatment (C–H plus W–H combined)",
+            "numerator": 11,
+            "denominator": 24,
+            "percent": 45.8
+          }
+        ]
+      },
+      {
+        "kind": "comparison-test",
+        "id": "33268821-tn-ie-til-pcr",
+        "cohort": "p704-park-nac-tn",
+        "endpoint": "Intraepithelial (IE) TIL distribution at T2 in pCR versus residual disease in TNBC (Figure 7d)",
+        "endpointType": "biomarker",
+        "population": "Triple-negative breast cancer patients assessed by pathologist for intraepithelial TILs at T1 and T2",
+        "groupBasis": "observed-outcome",
+        "subgroup": {
+          "definition": "Triple-negative breast cancer subtype",
+          "basis": "measured-characteristic",
+          "containedIn": "p704-park-nac-146"
+        },
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.0000406,
+          "relation": "equal",
+          "test": "one-sided chi-squared test of T2 intraepithelial TIL distributions, pCR versus RD (Figure 7d caption)"
+        },
+        "biomarker": "Intraepithelial (IE) TILs",
+        "compartment": "tumour",
+        "reader": "local",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Immune responses predicts clinical outcome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "While the stromal TILs increased from T1 to T2 regardless of pCR status, IE TILs increased only in the pCR group, revealing a link between the intratumoral localization of TILs and NAC response (p = 4.06e−05) (Fig. 7d, e)."
+        },
+        "groups": [
+          "Pathologic complete response (pCR)",
+          "Residual disease (RD)"
+        ],
+        "referenceGroup": "Residual disease (RD)",
+        "direction": "Intraepithelial TILs rose from T1 to T2 only in the pCR group (longitudinal observation); the P value compares T2 distributions and is not an interaction test",
+        "context": {
+          "location": "Figure 7 caption (d)",
+          "text": "Asterisks indicate statistical significance calculated by using one-sided Chi-squared test"
+        }
+      }
+    ],
+    "37681577": [
+      {
+        "kind": "relative-effect",
+        "measure": "risk-ratio",
+        "id": "37681577-neoadj-pcr",
+        "cohort": "p702-37681577-neoadj-pcr",
+        "endpoint": "Pathological complete response (neoadjuvant)",
+        "endpointDefinition": "No invasive carcinoma in the breast or axillary lymph nodes (ypT0/is ypN0) after neoadjuvant therapy.",
+        "endpointType": "surrogate",
+        "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 15 RCTs (16 treatment comparisons)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "nAnalysed": 3083,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Neoadjuvant therapy › Pathological complete response",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Platinum chemotherapy was associated with a large improvement in the rate of pCR (RR 1.44, 95% CI 1.31 to 1.59, P = 0.009, I2 = 52%; 15 studies, 16 treatment comparisons, 3083 participants; high‐certainty evidence; Analysis 1.3.1; Figure 5)."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 52%)"
+        },
+        "estimate": 1.44,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.31,
+          "upper": 1.59
+        },
+        "statedSignificance": "significant",
+        "sourceConflict": {
+          "text": "RR 1.44, 95% CI 1.31 to 1.59, P = 0.009, I2 = 52%",
+          "location": "Results › Effects of interventions › Neoadjuvant therapy › Pathological complete response",
+          "note": "The Results prose places P = 0.009 beside the pooled RR. The forest plot (Analysis 1.3.1, PDF pp. 22 and 98) prints P = 0.009 for heterogeneity (chi-squared 30.99, df 15, I2 52%) and P < 0.00001 for the overall effect (Z = 7.42). The row drops the misattributed P and records the authors' stated significance; the prose reading is kept here. The combined Wu subtotal is not used."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "risk-ratio",
+        "id": "37681577-treatment-related-death",
+        "cohort": "p702-37681577-all-safety",
+        "endpoint": "Treatment-related death",
+        "endpointType": "safety",
+        "population": "Early breast cancer RCTs reporting treatment-related deaths: 10 trials, 11 treatment comparisons, 3,176 reported participants (1,717 platinum and 1,459 control). Eight of the 11 comparisons had no events in either arm and were not estimable (seven trials were entirely double-zero; BrighTNess comparison 2 is double-zero but BrighTNess comparison 1 had a death). The risk ratio is weighted from three comparisons: BrighTNess comparison 1, CALGB 40603 and GeparSixto. The review's own text counts these as studies.",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.44,
+          "relation": "equal",
+          "test": "Mantel-Haenszel fixed-effect meta-analysis"
+        },
+        "nEvents": 7,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Treatment‐related death",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "This outcome was not different between platinum and non‐platinum intervention arms (RR 0.58, 95% CI 0.14 to 2.33; P = 0.44, I2 = 0; 10 studies, 11 treatment comparisons; note 8 studies reported treatment‐related deaths but recorded 0 events in both groups. Thus, the RR and CIs were calculated from 3 studies rather than 11; high‐certainty evidence; Analysis 3.11)."
+        },
+        "context": {
+          "location": "Abstract › Main results",
+          "text": "Treatment‐related death was very rare (0.2%, 7 events in 3176 participants and similar across treatment groups; RR 0.58, 95% 0.14 to 2.33; 10 studies, 11 treatment comparisons; note 8 studies reported treatment‐related deaths but recorded 0 events in both groups. Thus, the RR and CIs were calculated from 3 studies rather than 11; 3176 participants; high‐certainty evidence)."
+        },
+        "sourceConflict": {
+          "text": "Treatment‐related death was a very rare event, with seven events in 3094 participants.",
+          "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Treatment‐related death",
+          "note": "Results prose prints 3094 participants whereas Abstract and Comparison 3.11 print 3176 participants."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 0%)"
+        },
+        "estimate": 0.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.14,
+          "upper": 2.33
+        }
+      }
+    ],
+    "41832987": [
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-23",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "surrogate",
+        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Table S9 (djag070_supplementary_data.docx), Luminal A, TP53",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13453545.1/djag070_supplementary_data.docx",
+          "text": "n=1632 | (%) | n=9 | (%) | q-value1 | n=50 | (%) | q-value1 | n=34 | (%) | q-value1 | n=29 | (%) | q-value1 | n=57 | (%) | q-value1 | TP53 | 354 (21.7%) | 4 (44.4%) | >0.9 | 8 (16.0%) | >0.9 | 6 (17.6%) | >0.9 | 3 (10.3%) | 0.9 | 6 (10.5%) | 0.4"
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 10.3,
+            "numerator": 3,
+            "denominator": 29
+          },
+          {
+            "group": "Sporadic cases (Table S9 count-supported value; Results prose prints 27.7%)",
+            "percent": 21.7,
+            "numerator": 354,
+            "denominator": 1632
+          }
+        ],
+        "sourceConflict": {
+          "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively.",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "note": "Results prose gives 27.7% TP53 in sporadic luminal A tumours. Table S9 gives 354 of 1,632 (21.7%), which reproduces from its counts (354/1632 = 21.69%). The ATM figure agrees in both (3 of 29, 10.3%). No count in S9 gives 27.7%. The prose value is retained here and the count-supported table value is used in the row. Author confirmation has not been obtained, so the ATM versus sporadic contrast is qualified, not settled. The adjacent CCND1 values (31.0% and 16.6%) agree in both sources."
+        }
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "paper-mason-cochrane-platinum-early-tnbc-2023",
+      "kind": "paper",
+      "name": "Platinum-based chemotherapy for early triple-negative breast cancer",
+      "aka": [],
+      "tldr": "In a Cochrane systematic review and meta-analysis of 20 randomized controlled trials (21 treatment comparisons; 4468 participants in included efficacy populations and up to 4849 in safety analyses), platinum-based chemotherapy (predominantly carboplatin) improved disease-free survival (neoadjuvant HR 0.63; adjuvant HR 0.69), overall survival (neoadjuvant HR 0.69; adjuvant HR 0.70), and neoadjuvant pathological complete response (RR 1.44), with higher rates of chemotherapy delays, dose reductions, early cessation, and grade III/IV haematological toxicity but no clear difference in febrile neutropenia, neuropathy or treatment-related death, although an increase in each remains possible.",
+      "summary": "Mason and colleagues conducted a Cochrane systematic review and meta-analysis of randomized controlled trials evaluating neoadjuvant or adjuvant platinum-based chemotherapy versus non-platinum chemotherapy in people with early triple-negative breast cancer (TNBC), with electronic searches through 4 April 2022. Twenty published trials (21 treatment comparisons, 4468 participants; 15 neoadjuvant trials, 1 combined neoadjuvant and adjuvant trial, and 4 adjuvant trials) were included, along with 25 ongoing studies. Seventeen trials used carboplatin, two used cisplatin, and one used lobaplatin.\n\nAll trials contributing to the primary neoadjuvant and adjuvant disease-free survival (DFS) and overall survival (OS) meta-analyses used carboplatin. In the neoadjuvant setting, platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 comparisons, 1966 participants, 500 estimated events; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 comparisons, 1973 participants, 307 estimated deaths; high-certainty evidence), and pathological complete response (pCR: RR 1.44, 95% CI 1.31 to 1.59; overall effect P < 0.00001, heterogeneity P = 0.009, I2 = 52%; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence). In the adjuvant setting, platinum-based chemotherapy also improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; 4 studies, 1256 participants, 262 estimated events; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; 4 studies, 1256 participants, 153 estimated deaths; high-certainty evidence).\n\nPrespecified subgroup analyses showed no evidence of differences in DFS by BRCA mutation status (P = 0.76), homologous recombination deficiency status (P = 0.28), lymph node status (P = 0.85), or anthracycline-containing versus anthracycline-free platinum regimens (P = 0.27; OS subgroup P = 0.14). Across all studies, platinum chemotherapy increased chemotherapy delays (RR 2.23), dose reductions (RR 1.77 fixed-effect; RR 2.18 random-effects), early treatment cessation (RR 1.20), and grade III/IV neutropenia (RR 1.53 fixed-effect; RR 1.68 random-effects), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), while febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49), neuropathy (RR 1.22, 0.95 to 1.57) and treatment-related death (RR 0.58, 0.14 to 2.33; seven deaths, 3 weighted comparisons of 11) showed no clear difference, and an increase in each remains possible given the wide intervals. Grade III/IV renal impairment was rare (0.4%, 2 events in 463 participants), and none of the four studies that collected quality-of-life data reported them.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Cochrane Database of Systematic Reviews",
+          "url": "https://doi.org/10.1002/14651858.CD014805.pub2"
+        },
+        {
+          "label": "PubMed 37681577",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37681577/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "carboplatin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cochrane Database of Systematic Reviews",
+      "year": 2023,
+      "doi": "10.1002/14651858.CD014805.pub2",
+      "pmid": "37681577",
+      "authors": "Mason SR, Willson ML, Egger SJ, Beith J, Dear RF, Goodwin A",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10486188",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "meta-analysis",
+      "studyRole": "primary-report",
+      "findings": [
+        "Neoadjuvant platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001; 7 studies, 8 comparisons, 1966 participants; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001; 7 studies, 8 comparisons, 1973 participants; high-certainty evidence), and pCR (RR 1.44, 95% CI 1.31 to 1.59; overall effect P < 0.00001, heterogeneity P = 0.009; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence).",
+        "Adjuvant platinum-based chemotherapy improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003; 4 studies, 1256 participants; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03; 4 studies, 1256 participants; high-certainty evidence).",
+        "Subgroup analyses showed no statistically significant interaction for DFS by BRCA mutation status (BRCA wild-type HR 0.65 vs BRCA mutation HR 0.72; P = 0.76), HRD status (P = 0.28), lymph node status (P = 0.85), or anthracycline-free versus anthracycline-containing platinum arms (HR 0.59 vs HR 0.69; P = 0.27).",
+        "Platinum chemotherapy increased treatment delays (RR 2.23, 95% CI 1.70 to 2.94), dose reductions (RR 1.77, 95% CI 1.56 to 2.02; random-effects RR 2.18, 95% CI 1.08 to 4.41), early cessation (RR 1.20, 95% CI 1.04 to 1.38), and grade III/IV neutropenia (RR 1.53), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), with no clear difference in febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49), neuropathy (RR 1.22, 0.95 to 1.57) or treatment-related death (RR 0.58, 0.14 to 2.33; seven deaths), so an increase in each remains possible. Toxicity data came partly from mixed-subtype cohorts."
+      ],
+      "whatItMeans": "Pooled evidence from randomized trials establishes that adding carboplatin to neoadjuvant or adjuvant chemotherapy improves both disease-free survival and overall survival in early triple-negative breast cancer across tested subgroups, including both anthracycline-containing and anthracycline-free backbones, at the cost of higher haematological toxicity and dose modifications.",
+      "caveats": [
+        "Included trials recruited 6 to 16 years before the review and generally predate modern early-TNBC regimens incorporating immunotherapy (such as pembrolizumab), post-neoadjuvant capecitabine for residual disease, and adjuvant PARP inhibitors.",
+        "Several trials enrolled mixed breast cancer subtypes and reported toxicity and treatment completion for the whole study cohort rather than the TNBC subgroup alone, and no eligible trial published quality-of-life outcomes.",
+        "Subgroup analyses for BRCA mutation status (222 carriers in DFS), HRD status (120 HRD-positive participants from one trial), and lymph node status were small and may be underpowered.",
+        "Minor internal reporting discrepancies exist in the published Cochrane text: treatment-related death denominator is printed as 3176 in the Abstract and Comparison 3 versus 3094 in Results text, and three pCR risk ratios in Results prose (carboplatin, lymph node-negative, and confounding-treatment sensitivity) are misprinted with 'HR' instead of 'RR' (verified as Risk Ratio in Comparisons 6, 7, and 12)."
+      ],
+      "participants": 4468
+    },
+    {
+      "id": "paper-shahamatdar-germline-immune-infiltration-tcga-2020",
+      "kind": "paper",
+      "name": "Germline Features Associated with Immune Infiltration in Solid Tumors",
+      "aka": [],
+      "tldr": "Across 5,788 European-ancestry patients in 30 TCGA solid tumour cohorts, germline association testing across 7,070,031 variants identified rs3366 in the 3' UTR of SIK1 associated with follicular helper T-cell infiltration, 23 Bonferroni-significant candidate genes, DNA-repair and transcription-elongation subnetworks linked to leukocyte fraction, and a positive association between rheumatoid arthritis polygenic risk score and infiltrating CD8+ T cells.",
+      "summary": "Shahamatdar and colleagues analysed 7,070,031 imputed autosomal germline variants across 5,788 European-ancestry participants from 30 solid tumour cohorts in The Cancer Genome Atlas (TCGA) to test associations with 17 rank-normalised tumour immune microenvironment phenotypes derived from CIBERSORT, immune gene-expression signatures, methylation-based leukocyte fraction, and cytolytic activity.\n\nAt genome-wide significance (p < 5e-8), two single-nucleotide polymorphisms were identified: rs3366 in the 3' untranslated region of SIK1 associated with bulk-tumour follicular helper T (TFH) cell infiltration (effect size 0.155, p = 2.99e-9), and rs4819959 associated with the Th17 cell signature (effect size -0.168, p = 2.52e-16), which is a known IL17RA eQTL across 31 GTEx tissues and likely reflects the three-gene Th17 phenotype definition. Gene-level testing with PEGASUS (Bonferroni threshold p < 2.8e-6 across 17,563 autosomal genes) identified 24 candidate gene-phenotype relationships comprising 23 unique genes across 16 phenotypes, plus 54 suggestive genes (p < 2.9e-5).\n\nNetwork propagation on ReactomeFI 2016 identified significant subnetworks associated with leukocyte fraction (p < 1e-3), including a subnetwork containing ATR, HSPA2, SYCP2, FANCM, RAD51, PRIM1, and TOPBP1 (DNA repair) and a subnetwork involving transcription elongation and nucleotide excision repair. Across five autoimmune polygenic risk scores (PRSs), rheumatoid arthritis PRS was Bonferroni-significantly associated (p < 0.0029) with CD8+ T cells (effect size 0.0088), lymphocytes (effect size 0.0091), and macrophages (effect size -0.0073); after subtracting CD8+ T cells from the composite lymphocyte phenotype, the lymphocyte association was no longer Bonferroni-significant (p = 0.0092).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Cell Reports",
+          "url": "https://doi.org/10.1016/j.celrep.2020.02.039"
+        },
+        {
+          "label": "PubMed 32130895",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32130895/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "tils",
+        "germline-vs-somatic"
+      ],
+      "cancers": [],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cell Reports",
+      "year": 2020,
+      "doi": "10.1016/j.celrep.2020.02.039",
+      "pmid": "32130895",
+      "authors": "Shahamatdar S, He MX, Reyna MA, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC7082123",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In pan-cancer GWAS across 5,788 European-ancestry TCGA solid tumour samples (30 cohorts; 7,070,031 variants), rs3366 in the 3' UTR of SIK1 was associated with bulk-tumour follicular helper T-cell infiltration (effect size 0.155, p = 2.99e-9).",
+        "rs4819959 was associated with the Th17 cell signature (effect size -0.168, p = 2.52e-16), but is a known IL17RA eQTL in 31 GTEx tissues and likely a byproduct of the three-gene Th17 phenotype definition.",
+        "Gene-level PEGASUS testing identified 24 candidate gene-phenotype associations (23 unique genes across 16 phenotypes at p < 2.8e-6) and 54 suggestive genes (p < 2.9e-5); network propagation identified DNA repair and transcription elongation subnetworks associated with leukocyte fraction (p < 1e-3).",
+        "Rheumatoid arthritis polygenic risk score was Bonferroni-significantly associated (p < 0.0029) with CD8+ T-cell infiltration (effect size 0.0088), lymphocytes (effect size 0.0091), and macrophages (effect size -0.0073); removing CD8+ T cells from the lymphocyte composite eliminated Bonferroni significance (p = 0.0092)."
+      ],
+      "whatItMeans": "Inherited germline variation and autoimmune polygenic risk show measurable associations with tumour immune infiltration across solid tumours in TCGA, though individual effect sizes are small and clinical treatment-response relevance was not directly tested.",
+      "caveats": [
+        "Retrospective observational germline-to-immune-phenotype association study in TCGA without clinical survival or immunotherapy treatment-response endpoints.",
+        "Analyses were restricted to 5,788 TCGA participants of European genetic ancestry; transferability to other ancestries is not established.",
+        "The rs4819959 association with the Th17 signature is likely a technical byproduct of rs4819959 being an eQTL for IL17RA, one of the three genes defining the signature.",
+        "In the PubMed Central XML text layer, several multiplication signs in scientific notation (for example, p = 2.99 × 10^-9 and p < 5 × 10^-8) are encoded as the digit 3 ('2.99 3 10−9'); raw PMC text is preserved verbatim in source quotes.",
+        "Phenotype sample sizes in Table S1 are 4,993 for follicular helper T cells, CD8 T cells, lymphocytes and macrophages and 4,969 for the Th17 signature. The 5,788 figure is the parent genotype cohort, not the analytic n of each association."
+      ],
+      "participants": 5788
+    },
+    {
+      "id": "paper-park-nac-dynamic-immune-breast-2020",
+      "kind": "paper",
+      "name": "Chemotherapy induces dynamic immune responses in breast cancers that impact treatment outcome",
+      "aka": [],
+      "tldr": "In a prospective longitudinal cohort of 146 breast cancer patients treated with neoadjuvant chemotherapy (NCT02591966; 55/146 [38%] achieving pCR), one cycle of chemotherapy induced a surge in tumour-infiltrating lymphocytes (TILs) and immune-stimulatory T-cell fractions before residual tumours became immune-suppressed at surgery; on-treatment TIL density and intraepithelial TIL expansion in triple-negative breast cancer were associated with pCR.",
+      "summary": "Park and colleagues prospectively recruited 210 patients with invasive breast carcinoma at Samsung Medical Center (NCT02591966) treated with standard neoadjuvant chemotherapy (four cycles of doxorubicin plus cyclophosphamide followed by four cycles of docetaxel, with trastuzumab added for HER2-positive disease) and profiled 281 serial tumour biopsies from 146 patients (110 longitudinal pairs) collected pre-treatment (T1), three weeks after the first cycle (T2), and at surgery for residual disease (T3).\n\nAcross the 146 analysed patients, 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease (RD). RNA sequencing covered 227 samples from 136 patients (22% [30/136] ER+/HER2-, 20% [27/136] ER+/HER2+, 20% [27/136] HER2+/ER-, and 38% [52/136] triple-negative), including 112 baseline T1 cases (42 [37.5%] pCR, 70 [62.5%] RD) and 68 paired T1–T2 cases (21 pCR, 47 RD).\n\nDigital H&E image analysis showed TIL density rose from T1 to T2 in most tumours and fell below baseline at surgery. Among pCR cases, TIL density increased from T1 to T2 in 12 of 15 (80%) triple-negative and 14 of 21 (printed as 64%) non-triple-negative tumours; among RD cases, TILs increased in 15 of 18 (printed as 85%) triple-negative tumours but decreased in 27 of 44 (printed as 62%) non-triple-negative tumours. Relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) rose after cycle 1. Unsupervised clustering defined cold, warm, and hot immune states associated with subtype (p = 1.7e-03), timepoint (p = 9.4e-06), and response (p = 8.5e-04); 20 of 26 (77%) warm tumours turned hot at T2, and 10 of 11 (91%) hot tumours at T2 switched to warm or cold at T3. None of 10 patients whose tumours remained immune cold at T1 and T2 achieved pCR, versus 11 of 24 (45.8%) whose tumours shifted from cold to hot or from warm to hot (C–H plus W–H, descriptive counts; the printed p = 0.097 is a two-sided chi-squared test across eight transition categories in Supplementary Table 6, not a pairwise test). In triple-negative breast cancer, NAC response was associated with T1 TILs (p = 0.0071), T2 TILs (p = 0.024), delta TIL density (p = 0.038), and intraepithelial TIL levels at T2 in pCR versus residual disease (one-sided chi-squared, p = 4.06e-05), with intraepithelial TILs rising from T1 to T2 only in the pCR group.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Nature Communications",
+          "url": "https://doi.org/10.1038/s41467-020-19933-0"
+        },
+        {
+          "label": "PubMed 33268821",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33268821/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT02591966",
+          "url": "https://clinicaltrials.gov/study/NCT02591966"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "tils"
+      ],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive",
+        "breast-her2-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2020,
+      "doi": "10.1038/s41467-020-19933-0",
+      "pmid": "33268821",
+      "authors": "Park YH, Lal S, Lee JE, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC7710739",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Of 146 patients with invasive breast carcinoma profiled across 281 serial biopsies during neoadjuvant AC-T or AC-TH chemotherapy (NCT02591966), 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease.",
+        "After one cycle of neoadjuvant chemotherapy (T2), relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) increased, and 20 of 26 (77%) baseline immune-warm tumours converted to immune-hot, whereas 10 of 11 (91%) immune-hot tumours at T2 switched to warm or cold in residual disease at surgery (T3).",
+        "None of 10 patients (0/10) whose tumours remained immune cold at both T1 and T2 achieved pCR, compared with 11 of 24 (45.8%) whose tumours transitioned from cold to hot or warm to hot on-treatment (descriptive counts; p = 0.097 is a two-sided chi-squared test across eight transition categories, not a pairwise test).",
+        "In triple-negative breast cancer, pathologic response to neoadjuvant chemotherapy was associated with baseline T1 TILs (p = 0.0071), on-treatment T2 TILs (p = 0.024), T1-to-T2 delta TIL density (p = 0.038), and intraepithelial TIL levels at T2 (one-sided chi-squared test, p = 4.06e-05), with intraepithelial TILs rising from T1 to T2 only in the pCR group.",
+        "Cytolytic activity (CYT) scores were positively correlated between paired T1 and T2 biopsies overall (rho = 0.59, p = 2.8e-07), in HER2-positive tumours (rho = 0.69, p = 0.012), and in triple-negative tumours (rho = 0.52, p = 0.012)."
+      ],
+      "whatItMeans": "A single cycle of neoadjuvant chemotherapy can transiently boost intratumoral T-cell infiltration in breast cancer—especially in triple-negative disease—before residual tumours become immune-suppressed at surgery, suggesting early on-treatment biopsies capture dynamic immune predictors of pathologic response.",
+      "caveats": [
+        "Single-institution observational biomarker study (Samsung Medical Center, NCT02591966) without an immunotherapy arm or randomised comparison; long-term survival outcomes (EFS/OS) are not reported.",
+        "Of 210 recruited patients, 146 were analysed with histopathology/WTS (136 with RNA-Seq, 68 with paired T1–T2 RNA-Seq), and surgery (T3) biopsies were restricted to patients with residual disease.",
+        "Several printed TIL-change percentages in Results differ slightly from their accompanying fractions (14/21 printed as 64% [exact 66.7%], 15/18 printed as 85% [exact 83.3%], and 27/44 printed as 62% [exact 61.4%]).",
+        "Authors affiliated with Pfizer Inc. participated in the study and declared Pfizer employment/stockholdings."
+      ],
+      "participants": 146,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT02591966",
+          "url": "https://clinicaltrials.gov/study/NCT02591966"
+        }
+      ]
+    }
+  ]
+}

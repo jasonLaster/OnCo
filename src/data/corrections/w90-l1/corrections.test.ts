@@ -43,7 +43,7 @@ function current(ed: Ed, g: Guard): unknown {
 describe("Wave 90 L1 corrections replay offline", () => {
   it("has the corrections this suite expects", () => {
     expect(labels.length).toBeGreaterThan(0);
-    expect(labels[0]).toBe("p1");
+    expect(labels).toContain("p1");
   });
 
   it("applies every bundle in order at the expected old revision, adding nothing", () => {

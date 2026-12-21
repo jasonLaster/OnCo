@@ -1,0 +1,1294 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "841",
+ "wave": "90",
+ "entities": [
+  {
+   "id": "paper-davies-remodl-b-primary-bortezomib-dlbcl-lancet-oncol-2019",
+   "kind": "paper",
+   "name": "Gene-expression profiling of bortezomib added to standard chemoimmunotherapy for diffuse large B-cell lymphoma (REMoDL-B): primary report",
+   "aka": [
+    "REMoDL-B primary report"
+   ],
+   "tldr": "In REMoDL-B, 719 patients with activated or germinal centre B-cell diffuse large B-cell lymphoma were randomised to R-CHOP or R-CHOP plus bortezomib; 30-month progression-free survival was 70.1% with R-CHOP and 74.3% with bortezomib added (hazard ratio 0.86, 95% CI 0.65 to 1.13, P = 0.28), so adding bortezomib did not improve progression-free survival.",
+   "summary": "REMoDL-B (NCT01324596) was an open-label, adaptive, phase 3 superiority trial in 107 cancer centres in the UK and Switzerland. After one cycle of R-CHOP, gene-expression profiling assigned a cell-of-origin subtype, and 918 patients were randomised 1:1 to continue R-CHOP or add bortezomib (RB-CHOP) for cycles 2 to 6. The primary endpoint was 30-month progression-free survival in the combined activated and germinal centre B-cell population. Grade 3 or worse haematological toxicity occurred in 178 of 447 patients given R-CHOP and 187 of 444 given RB-CHOP, and grade 3 or worse neuropathy in 8 and 17 patients.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30948276/"
+    },
+    {
+     "label": "The Lancet Oncology 2019",
+     "url": "https://doi.org/10.1016/S1470-2045(18)30935-5"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT01324596",
+     "url": "https://clinicaltrials.gov/study/NCT01324596"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "dlbcl"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "rituximab",
+    "cyclophosphamide",
+    "doxorubicin",
+    "vincristine",
+    "bortezomib"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "remodl-b"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "The Lancet Oncology",
+   "year": 2019,
+   "doi": "10.1016/S1470-2045(18)30935-5",
+   "pmid": "30948276",
+   "authors": "Davies A, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6494978",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "findings": [
+    "At a median follow-up of 29.7 months, 30-month progression-free survival was 70.1% (95% CI 65.0 to 74.7) with R-CHOP and 74.3% (95% CI 69.3 to 78.7) with RB-CHOP in the combined activated and germinal centre B-cell population (hazard ratio 0.86, 95% CI 0.65 to 1.13, P = 0.28).",
+    "Adjusted hazard ratios for progression-free survival were 0.78 (95% CI 0.51 to 1.21) in activated B-cell, 0.85 (95% CI 0.60 to 1.20) in germinal centre B-cell and 1.29 (95% CI 0.77 to 2.16) in unclassified disease.",
+    "Grade 3 or worse haematological toxicity occurred in 178 of 447 patients given R-CHOP and 187 of 444 given RB-CHOP; serious adverse events occurred in 190 and 223 patients."
+   ],
+   "whatItMeans": "Adding bortezomib to R-CHOP did not improve progression-free survival in people with activated or germinal centre B-cell lymphoma, in a trial designed to detect a large improvement. The subtype results are secondary and their intervals are wide.",
+   "caveats": [
+    "The trial was powered for a hazard ratio of 0.56 in the combined activated and germinal centre B-cell group; the observed estimate was 0.86 with a wide interval, so it does not exclude a smaller benefit.",
+    "Efficacy analyses were repeated after additional follow-up without adjustment for multiple testing, and the comparisons of toxicity between groups were post hoc.",
+    "The text gives 186 patients with neuropathy of any grade on R-CHOP, whereas Table 3 grade 1 to 2 and grade 3 rows add to 191; only the grade 3 or worse rows are extracted.",
+    "The supplementary appendix was not read."
+   ]
+  },
+  {
+   "id": "paper-huang-eswn-01-irinotecan-s1-esophageal-cancer-commun-2019",
+   "kind": "paper",
+   "name": "Irinotecan plus S-1 versus S-1 in patients with previously treated recurrent or metastatic esophageal cancer (ESWN 01)",
+   "aka": [
+    "ESWN 01"
+   ],
+   "tldr": "In ESWN 01, 123 Chinese patients with previously treated recurrent or metastatic oesophageal squamous cell carcinoma were randomised to irinotecan plus S-1 or S-1 alone; median progression-free survival was 3.8 months with the combination and 1.7 months with S-1 alone (hazard ratio 0.58, 95% CI 0.38 to 0.86, P = 0.006), while median overall survival was 7.1 and 6.2 months (hazard ratio 0.74, 95% CI 0.49 to 1.11, P = 0.141).",
+   "summary": "ESWN 01 (NCT02319187) was a prospective, open-label, phase 3 trial in 15 centres in China. Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy were randomised 1:1 to irinotecan 160 mg/m2 on day 1 plus S-1 on days 1 to 10 every 14 days, or S-1 alone on days 1 to 14 every 21 days. Recruitment stopped early because of recruitment difficulty. Objective response was 24.6% (15 of 61) with the combination and 9.7% (6 of 62) with S-1 alone. Grade 3 or 4 leukopenia occurred in 10 of 61 patients on the combination and none of 62 on S-1 alone.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30940189/"
+    },
+    {
+     "label": "Cancer Communications 2019",
+     "url": "https://doi.org/10.1186/s40880-019-0359-7"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT02319187",
+     "url": "https://clinicaltrials.gov/study/NCT02319187"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "esophageal"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "irinotecan",
+    "tegafur-gimeracil-oteracil"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "Cancer Communications",
+   "year": 2019,
+   "doi": "10.1186/s40880-019-0359-7",
+   "pmid": "30940189",
+   "authors": "Huang J, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6444575",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "primary-report",
+   "findings": [
+    "Median progression-free survival was 3.8 months (95% CI 2.9 to 4.3) with irinotecan plus S-1 and 1.7 months (95% CI 1.4 to 2.7) with S-1 alone (hazard ratio 0.58, 95% CI 0.38 to 0.86, P = 0.006).",
+    "Median overall survival was 7.1 months (95% CI 6.0 to 9.3) with irinotecan plus S-1 and 6.2 months (95% CI 4.6 to 7.7) with S-1 alone (hazard ratio 0.74, 95% CI 0.49 to 1.11, P = 0.141).",
+    "Objective response was 24.6% (15 of 61) with irinotecan plus S-1 and 9.7% (6 of 62) with S-1 alone; grade 3 or 4 leukopenia occurred in 10 of 61 and 0 of 62 patients."
+   ],
+   "whatItMeans": "In this small, open-label trial, adding irinotecan to S-1 lengthened the time before the cancer progressed in people whose oesophageal squamous cell cancer had progressed after earlier chemotherapy, with more severe low blood counts. Overall survival did not differ clearly.",
+   "caveats": [
+    "Recruitment stopped early, with 123 patients randomised against a planned 228, and the trial was open-label.",
+    "The overall survival hazard ratio interval crosses no effect, and later treatment differed between arms: 22 of 62 patients on S-1 alone and 8 of 61 on the combination received further chemotherapy.",
+    "The disease control rates printed in the text are not extracted: the percentages differ slightly from those that Table 2 counts give.",
+    "The supplementary file is an image and was not read."
+   ]
+  },
+  {
+   "id": "paper-ribi-sole-qol-continuous-intermittent-letrozole-br-j-cancer-2019",
+   "kind": "paper",
+   "name": "Quality of life under extended continuous versus intermittent adjuvant letrozole in lymph node-positive, early breast cancer patients: the SOLE randomised phase 3 trial",
+   "aka": [
+    "SOLE quality-of-life sub-study"
+   ],
+   "tldr": "In the SOLE quality-of-life sub-study of 955 postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer, intermittent letrozole showed no difference in hot flushes at 12 months (mean difference 2 points on a 100-point scale, 95% CI -1 to 5, P = 0.11) but less worsening of vaginal problems and musculoskeletal pain than continuous letrozole; P values were not adjusted for multiple scales.",
+   "summary": "The SOLE trial randomised women who had completed 4 to 6 years of adjuvant endocrine therapy to continuous letrozole for 5 years or intermittent letrozole with 3-month breaks. This sub-study analysed patient-reported symptom scales in 955 of 956 enrolled patients (455 continuous, 500 intermittent) with repeated-measures mixed models. The prespecified primary outcome was change in hot flushes at 12 months. At 12 months the intermittent group had less worsening of vaginal problems (difference 4 points, 95% CI 1 to 8, P = 0.017) and musculoskeletal pain (3 points, 95% CI 0 to 6, P = 0.023).",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Full text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30967649/"
+    },
+    {
+     "label": "British Journal of Cancer 2019",
+     "url": "https://doi.org/10.1038/s41416-019-0435-4"
+    },
+    {
+     "label": "ClinicalTrials.gov NCT00553410",
+     "url": "https://clinicaltrials.gov/study/NCT00553410"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "breast-hr-positive"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [
+    "letrozole"
+   ],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "British Journal of Cancer",
+   "year": 2019,
+   "doi": "10.1038/s41416-019-0435-4",
+   "pmid": "30967649",
+   "authors": "Ribi K, et al.",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6734915",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+    "accessed": "2026-12-21"
+   },
+   "paperType": "rct",
+   "studyRole": "secondary-analysis",
+   "findings": [
+    "For the primary hypothesis, mean change in BCPT hot flushes at 12 months did not differ between intermittent and continuous letrozole (difference 2 points, 95% CI -1 to 5, P = 0.11).",
+    "At 12 months intermittent letrozole was associated with less worsening in BCPT vaginal problems (difference 4 points, 95% CI 1 to 8, P = 0.017) and musculoskeletal pain (difference 3 points, 95% CI 0 to 6, P = 0.023).",
+    "LASA treatment burden did not differ at 12 months (difference 3 points, 95% CI 0 to 7, P = 0.082)."
+   ],
+   "whatItMeans": "Taking planned 3-month breaks from extended letrozole was linked to somewhat less worsening of some symptoms, but the primary hot-flush comparison at 12 months showed no difference.",
+   "caveats": [
+    "The reported P values were not adjusted for testing of multiple quality-of-life scales over time.",
+    "The sub-study enrolled more patients assigned to intermittent letrozole than to continuous letrozole, because a second SOLE sub-study used 1:3 allocation at some centres.",
+    "Patients and clinicians were not blinded to the schedule, and the scores are patient-reported.",
+    "The abstract and Methods list ClinicalTrials.gov NCT00651456; a published correction (Br J Cancer 2020;122:1119) states that the correct identifier is NCT00553410, which this record uses. The supplementary tables were not read."
+   ]
+  }
+ ],
+ "paperResults": {
+  "30948276": [
+   {
+    "cohort": "p841-remodl-mitt",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of activated B-cell or germinal centre B-cell subtype in REMoDL-B, treated with R-CHOP with or without bortezomib",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "id": "30948276-pfs-30m",
+    "endpoint": "Progression-free survival at 30 months",
+    "endpointDefinition": "Time from registration to progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "landmark-rate",
+    "analysis": "primary",
+    "timeOrigin": "registration",
+    "landmark": {
+     "value": 30,
+     "unit": "months"
+    },
+    "groups": [
+     {
+      "group": "R-CHOP",
+      "percent": 70.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 65.0,
+       "upper": 74.7
+      },
+      "n": 361
+     },
+     {
+      "group": "RB-CHOP",
+      "percent": 74.3,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 69.3,
+       "upper": 78.7
+      },
+      "n": 358
+     }
+    ],
+    "context": {
+     "location": "Results",
+     "text": "The primary efficacy outcome was analysed when the combined activated and germinal centre B-cell mITT population had been followed up for a median of 30 months, as stipulated in the protocol (median follow-up 29·7 months [95% CI 29·0–32·0]; median follow-up of survivors: 29·4 months [28·6–31·1])."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "In the combined activated and germinal centre B-cell mITT population, 198 progression-free survival events (ie, progression or death) occurred (in 107 [29·6%] of 361 participants in the R-CHOP group and in 91 [25·4%] of 358 in the RB-CHOP group), giving a Kaplan-Meier estimate of 30-month progression-free survival of 70·1% (95% CI 65·0–74·7) for the R-CHOP group and 74·3% (69·3–78·7) for the RB-CHOP group."
+    }
+   },
+   {
+    "cohort": "p841-remodl-mitt",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of activated B-cell or germinal centre B-cell subtype in REMoDL-B, treated with R-CHOP with or without bortezomib",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "id": "30948276-pfs-hr",
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from registration to progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "primary",
+    "timeOrigin": "registration",
+    "group": "RB-CHOP",
+    "referenceGroup": "R-CHOP",
+    "adjustment": "unadjusted",
+    "estimate": 0.86,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.65,
+     "upper": 1.13
+    },
+    "hypothesisTest": {
+     "pValue": 0.28,
+     "relation": "equal",
+     "testType": "superiority",
+     "sidedness": "two-sided"
+    },
+    "nEvents": 198,
+    "context": {
+     "location": "Results",
+     "text": "The primary efficacy outcome was analysed when the combined activated and germinal centre B-cell mITT population had been followed up for a median of 30 months, as stipulated in the protocol (median follow-up 29·7 months [95% CI 29·0–32·0]; median follow-up of survivors: 29·4 months [28·6–31·1]).…In the combined activated and germinal centre B-cell mITT population, 198 progression-free survival events (ie, progression or death) occurred"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "We saw no difference in progression-free survival in the combined activated and germinal centre B-cell populations between the R-CHOP and RB-CHOP groups (HR 0·86, 95% CI, 95% CI 0·65–1·13; p=0·28; adjusted HR 0·84, 95% CI 0·64–1·11; p=0·23)."
+    }
+   },
+   {
+    "cohort": "p841-remodl-mitt",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of activated B-cell or germinal centre B-cell subtype in REMoDL-B, treated with R-CHOP with or without bortezomib",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "modified-intention-to-treat",
+    "id": "30948276-os-hr",
+    "endpoint": "Overall survival",
+    "endpointType": "clinical",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "secondary",
+    "timeOrigin": "not-stated",
+    "group": "RB-CHOP",
+    "referenceGroup": "R-CHOP",
+    "adjustment": "unadjusted",
+    "estimate": 0.89,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.62,
+     "upper": 1.28
+    },
+    "hypothesisTest": {
+     "pValue": 0.52,
+     "relation": "equal"
+    },
+    "nEvents": 116,
+    "context": {
+     "location": "Results",
+     "text": "The primary efficacy outcome was analysed when the combined activated and germinal centre B-cell mITT population had been followed up for a median of 30 months, as stipulated in the protocol (median follow-up 29·7 months [95% CI 29·0–32·0]; median follow-up of survivors: 29·4 months [28·6–31·1])."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "116 overall survival events (ie, deaths) occurred (62 in the R-CHOP group and 54 in the RB-CHOP group). The Kaplan-Meier estimate for 30-month overall survival was 82·7% (95% CI 78·2–86·3) for the R-CHOP group and 83·6% (79·0–87·3) for the RB-CHOP group (HR 0·89, 95% CI 0·62–1·28; p=0·52; adjusted HR 0·85, 0·59–1·23; p=0·40)."
+    }
+   },
+   {
+    "id": "30948276-pfs-hr-abc",
+    "cohort": "p841-remodl-abc",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of activated B-cell cell-of-origin subtype in REMoDL-B",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Cell-of-origin subtype activated B-cell by gene-expression profiling",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "REMoDL-B randomised population"
+    },
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 244,
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from registration to progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "secondary",
+    "timeOrigin": "registration",
+    "group": "RB-CHOP",
+    "referenceGroup": "R-CHOP",
+    "adjustment": "adjusted",
+    "estimate": 0.78,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.51,
+     "upper": 1.21
+    },
+    "hypothesisTest": {
+     "pValue": 0.27,
+     "relation": "equal"
+    },
+    "context": {
+     "location": "Results",
+     "text": "918 (85·3%) of 1076 participants were stratified by cell-of-origin subtype and IPI and randomly assigned to receive R-CHOP or RB-CHOP (figure 1). Overall, 244 (26·6%) patients had activated B-cell disease, 475 (51·7%) had germinal centre B-cell disease, and 199 (21·7%) had unclassified disease."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "Secondary analysis of subtypes by cell of origin showed that bortezomib did not significantly affect progression-free survival in either the activated B-cell (adjusted HR 0·78, 95% CI 0·51–1·21; p=0·27), germinal centre B-cell (0·85, 0·60–1·20; p=0·35), or unclassifiable participants (1·29, 95% CI 0·77–2·16; p=0·34; figure 2)."
+    }
+   },
+   {
+    "id": "30948276-pfs-hr-gcb",
+    "cohort": "p841-remodl-gcb",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of germinal centre B-cell cell-of-origin subtype in REMoDL-B",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Cell-of-origin subtype germinal centre B-cell by gene-expression profiling",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "REMoDL-B randomised population"
+    },
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 475,
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from registration to progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "secondary",
+    "timeOrigin": "registration",
+    "group": "RB-CHOP",
+    "referenceGroup": "R-CHOP",
+    "adjustment": "adjusted",
+    "estimate": 0.85,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.6,
+     "upper": 1.2
+    },
+    "hypothesisTest": {
+     "pValue": 0.35,
+     "relation": "equal"
+    },
+    "context": {
+     "location": "Results",
+     "text": "918 (85·3%) of 1076 participants were stratified by cell-of-origin subtype and IPI and randomly assigned to receive R-CHOP or RB-CHOP (figure 1). Overall, 244 (26·6%) patients had activated B-cell disease, 475 (51·7%) had germinal centre B-cell disease, and 199 (21·7%) had unclassified disease."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "Secondary analysis of subtypes by cell of origin showed that bortezomib did not significantly affect progression-free survival in either the activated B-cell (adjusted HR 0·78, 95% CI 0·51–1·21; p=0·27), germinal centre B-cell (0·85, 0·60–1·20; p=0·35), or unclassifiable participants (1·29, 95% CI 0·77–2·16; p=0·34; figure 2)."
+    }
+   },
+   {
+    "id": "30948276-pfs-hr-unc",
+    "cohort": "p841-remodl-unc",
+    "population": "Adults with previously untreated diffuse large B-cell lymphoma of unclassified cell-of-origin subtype in REMoDL-B",
+    "groupBasis": "assigned-treatment",
+    "subgroup": {
+     "definition": "Cell-of-origin subtype unclassified by gene-expression profiling",
+     "basis": "measured-characteristic",
+     "formedAt": "before-randomization",
+     "containedIn": "REMoDL-B randomised population"
+    },
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 199,
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from registration to progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "secondary",
+    "timeOrigin": "registration",
+    "group": "RB-CHOP",
+    "referenceGroup": "R-CHOP",
+    "adjustment": "adjusted",
+    "estimate": 1.29,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.77,
+     "upper": 2.16
+    },
+    "hypothesisTest": {
+     "pValue": 0.34,
+     "relation": "equal"
+    },
+    "context": {
+     "location": "Results",
+     "text": "918 (85·3%) of 1076 participants were stratified by cell-of-origin subtype and IPI and randomly assigned to receive R-CHOP or RB-CHOP (figure 1). Overall, 244 (26·6%) patients had activated B-cell disease, 475 (51·7%) had germinal centre B-cell disease, and 199 (21·7%) had unclassified disease."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "Secondary analysis of subtypes by cell of origin showed that bortezomib did not significantly affect progression-free survival in either the activated B-cell (adjusted HR 0·78, 95% CI 0·51–1·21; p=0·27), germinal centre B-cell (0·85, 0·60–1·20; p=0·35), or unclassifiable participants (1·29, 95% CI 0·77–2·16; p=0·34; figure 2)."
+    }
+   },
+   {
+    "cohort": "p841-remodl-safety",
+    "population": "Participants in REMoDL-B who received at least one dose of study treatment",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "30948276-ae-haem-g3",
+    "endpoint": "Grade 3 or worse haematological toxicity",
+    "kind": "observed-proportion",
+    "assessment": "Adverse events graded during treatment; safety population",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "R-CHOP",
+      "numerator": 178,
+      "denominator": 447,
+      "percent": 39.8
+     },
+     {
+      "group": "RB-CHOP",
+      "numerator": 187,
+      "denominator": 444,
+      "percent": 42.1
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "The most common grade 3 or worse adverse event was haematological toxicity, in 178 (39·8%) of 447 patients given R-CHOP and 187 (42·1%) of 444 given RB-CHOP."
+    }
+   },
+   {
+    "cohort": "p841-remodl-safety",
+    "population": "Participants in REMoDL-B who received at least one dose of study treatment",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "30948276-ae-neuropathy-g3",
+    "endpoint": "Grade 3 or worse neuropathy",
+    "kind": "observed-proportion",
+    "assessment": "Adverse events graded during treatment; safety population",
+    "adverseEventGrade": {
+     "minimum": 3
+    },
+    "groups": [
+     {
+      "group": "R-CHOP",
+      "numerator": 8,
+      "denominator": 447
+     },
+     {
+      "group": "RB-CHOP",
+      "numerator": 17,
+      "denominator": 444
+     }
+    ],
+    "contextHeader": {
+     "location": "Table 3",
+     "text": " | R-CHOP (n=447) | RB-CHOP (n=444)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Table 3",
+     "text": "Neuropathy | 183 (40·9%) | 8 (1·8%) | 0 | 0 | 249 (56·1%) | 17 (3·8%) | 0 | 0"
+    }
+   },
+   {
+    "cohort": "p841-remodl-safety",
+    "population": "Participants in REMoDL-B who received at least one dose of study treatment",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "safety",
+    "endpointType": "safety",
+    "analysis": "secondary",
+    "id": "30948276-sae",
+    "endpoint": "Serious adverse events",
+    "kind": "observed-proportion",
+    "assessment": "Serious adverse events during treatment; safety population",
+    "groups": [
+     {
+      "group": "R-CHOP",
+      "numerator": 190,
+      "denominator": 447,
+      "percent": 42.5
+     },
+     {
+      "group": "RB-CHOP",
+      "numerator": 223,
+      "denominator": 444,
+      "percent": 50.2
+     }
+    ],
+    "context": {
+     "location": "Results",
+     "text": "The most common grade 3 or worse adverse event was haematological toxicity, in 178 (39·8%) of 447 patients given R-CHOP and 187 (42·1%) of 444 given RB-CHOP."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494978/",
+     "location": "Results",
+     "text": "190 (42·5%) participants given R-CHOP versus 223 (50·2%) given RB-CHOP had serious adverse events."
+    }
+   }
+  ],
+  "30940189": [
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-pfs-median",
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from randomization to radiographic progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "median-time-to-event",
+    "analysis": "primary",
+    "timeOrigin": "randomization",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "n": 61,
+      "median": 3.8,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 2.9,
+       "upper": 4.3
+      }
+     },
+     {
+      "group": "S-1 monotherapy",
+      "n": 62,
+      "median": 1.7,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 1.4,
+       "upper": 2.7
+      }
+     }
+    ],
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Results › Antitumor activity",
+     "text": "The median PFS was 3.8 months (95% CI 2.9–4.3 months) in the irinotecan plus S-1 group compared with 1.7 months (95% CI 1.4–2.7 months) in the S-1 monotherapy group."
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-pfs-hr",
+    "endpoint": "Progression-free survival",
+    "endpointDefinition": "Time from randomization to radiographic progression or death from any cause",
+    "endpointType": "surrogate",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "primary",
+    "timeOrigin": "randomization",
+    "group": "Irinotecan plus S-1",
+    "referenceGroup": "S-1 monotherapy",
+    "adjustment": "unadjusted",
+    "estimate": 0.58,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.38,
+     "upper": 0.86
+    },
+    "hypothesisTest": {
+     "pValue": 0.006,
+     "relation": "equal",
+     "test": "log-rank test",
+     "testType": "superiority"
+    },
+    "nEvents": 99,
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Results › Antitumor activity",
+     "text": "Based on the 99 observed events of disease progression or death at the time of this report, PFS was significantly longer in the irinotecan plus S-1 group than in the S-1 monotherapy group (HR = 0.58, 95% CI 0.38–0.86, P = 0.006; Fig. 2)."
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-os-median",
+    "endpoint": "Overall survival",
+    "endpointDefinition": "Time from randomization to death from any cause",
+    "endpointType": "clinical",
+    "kind": "median-time-to-event",
+    "analysis": "secondary",
+    "timeOrigin": "randomization",
+    "unit": "months",
+    "estimator": "kaplan-meier",
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "n": 61,
+      "median": 7.1,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 6.0,
+       "upper": 9.3
+      }
+     },
+     {
+      "group": "S-1 monotherapy",
+      "n": 62,
+      "median": 6.2,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 4.6,
+       "upper": 7.7
+      }
+     }
+    ],
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Results › Antitumor activity",
+     "text": "The median OS was 7.1 months (95% CI 6.0–9.3 months) in the irinotecan plus S-1 group and 6.2 months (95% CI 4.6–7.7 months) in the S-1 monotherapy group (HR = 0.74, 95% CI 0.49–1.11, P = 0.141; Fig. 4)."
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-os-hr",
+    "endpoint": "Overall survival",
+    "endpointDefinition": "Time from randomization to death from any cause",
+    "endpointType": "clinical",
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "analysis": "secondary",
+    "timeOrigin": "randomization",
+    "group": "Irinotecan plus S-1",
+    "referenceGroup": "S-1 monotherapy",
+    "adjustment": "unadjusted",
+    "estimate": 0.74,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.49,
+     "upper": 1.11
+    },
+    "hypothesisTest": {
+     "pValue": 0.141,
+     "relation": "equal"
+    },
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Results › Antitumor activity",
+     "text": "The median OS was 7.1 months (95% CI 6.0–9.3 months) in the irinotecan plus S-1 group and 6.2 months (95% CI 4.6–7.7 months) in the S-1 monotherapy group (HR = 0.74, 95% CI 0.49–1.11, P = 0.141; Fig. 4)."
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-orr",
+    "endpoint": "Objective response rate",
+    "endpointType": "surrogate",
+    "kind": "observed-proportion",
+    "analysis": "secondary",
+    "assessment": "Best response, complete or partial, on CT scans; all randomized patients",
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "numerator": 15,
+      "denominator": 61,
+      "percent": 24.6
+     },
+     {
+      "group": "S-1 monotherapy",
+      "numerator": 6,
+      "denominator": 62,
+      "percent": 9.7
+     }
+    ],
+    "context": {
+     "location": "Results › Patient characteristics",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group."
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Results › Antitumor activity",
+     "text": "The ORR was 24.6% (15/61) in the irinotecan plus S-1 group, compared with 9.7% (6/62) in the S-1 monotherapy group (P = 0.002)."
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-ae-leukopenia",
+    "endpoint": "Grade 3 or 4 leukopenia",
+    "endpointType": "safety",
+    "kind": "observed-proportion",
+    "analysis": "secondary",
+    "assessment": "Treatment-related adverse events graded 3 or 4; intention-to-treat population; Fisher's exact test P value in table",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "numerator": 10,
+      "denominator": 61
+     },
+     {
+      "group": "S-1 monotherapy",
+      "numerator": 0,
+      "denominator": 62
+     }
+    ],
+    "context": {
+     "location": "Results",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group.…The rates of grade 3 or 4 adverse events are illustrated in Table 3."
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Irinotecan plus S-1 group [cases (%)] (n = 61) | S-1 monotherapy group [cases (%)] (n = 62)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Table 3",
+     "text": "Leukopenia | 10 (8.1) | 10 (16.4) | 0 (0) | 0.001"
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-ae-neutropenia",
+    "endpoint": "Grade 3 or 4 neutropenia",
+    "endpointType": "safety",
+    "kind": "observed-proportion",
+    "analysis": "secondary",
+    "assessment": "Treatment-related adverse events graded 3 or 4; intention-to-treat population; Fisher's exact test P value in table",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "numerator": 9,
+      "denominator": 61
+     },
+     {
+      "group": "S-1 monotherapy",
+      "numerator": 1,
+      "denominator": 62
+     }
+    ],
+    "context": {
+     "location": "Results",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group.…The rates of grade 3 or 4 adverse events are illustrated in Table 3."
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Irinotecan plus S-1 group [cases (%)] (n = 61) | S-1 monotherapy group [cases (%)] (n = 62)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Table 3",
+     "text": "Neutropenia | 10 (8.1) | 9 (14.8) | 1 (1.6) | 0.008"
+    }
+   },
+   {
+    "cohort": "p841-eswn01-itt",
+    "population": "Adults with recurrent or metastatic oesophageal squamous cell carcinoma resistant to platinum- or taxane-based chemotherapy, in the ESWN 01 trial of irinotecan plus S-1 versus S-1 alone",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 123,
+    "id": "30940189-ae-diarrhea",
+    "endpoint": "Grade 3 or 4 diarrhoea",
+    "endpointType": "safety",
+    "kind": "observed-proportion",
+    "analysis": "secondary",
+    "assessment": "Treatment-related adverse events graded 3 or 4; intention-to-treat population; Fisher's exact test P value in table",
+    "adverseEventGrade": {
+     "minimum": 3,
+     "maximum": 4
+    },
+    "groups": [
+     {
+      "group": "Irinotecan plus S-1",
+      "numerator": 2,
+      "denominator": 61
+     },
+     {
+      "group": "S-1 monotherapy",
+      "numerator": 1,
+      "denominator": 62
+     }
+    ],
+    "context": {
+     "location": "Results",
+     "text": "Of the 123 patients who were randomized and included in the intention-to-treat population, 61 patients were assigned to the irinotecan plus S-1 group and 62 patients to the S-1 monotherapy group.…The rates of grade 3 or 4 adverse events are illustrated in Table 3."
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Irinotecan plus S-1 group [cases (%)] (n = 61) | S-1 monotherapy group [cases (%)] (n = 62)"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6444575/",
+     "location": "Table 3",
+     "text": "Diarrhea | 3 (2.4) | 2 (3.3) | 1 (1.6) | 0.619"
+    }
+   }
+  ],
+  "30967649": [
+   {
+    "cohort": "p841-sole-qol-itt",
+    "population": "Postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer after 4 to 6 years of adjuvant endocrine therapy, in the SOLE quality-of-life sub-study",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 955,
+    "endpointType": "patient-reported",
+    "kind": "score-difference",
+    "group": "Intermittent letrozole",
+    "referenceGroup": "Continuous letrozole",
+    "direction": "higher",
+    "model": {
+     "type": "Mixed-effects linear regression for repeated measures, adjusted for patient and disease characteristics"
+    },
+    "context": {
+     "location": "Results › Patient and disease characteristics",
+     "text": "After exclusion of one patient who had QoL data completely missing, 955 patients were included in the analysis (455 from the continuous, and 500 from the intermittent letrozole group; Fig. 1)."
+    },
+    "id": "30967649-hot-flushes-12m",
+    "endpoint": "BCPT hot flushes score change at 12 months",
+    "endpointDefinition": "Mean change from baseline on a 0 to 100 scale on which higher is better, intermittent minus continuous letrozole",
+    "instrument": "BCPT hot flushes scale",
+    "timepoint": "12 months",
+    "analysis": "primary",
+    "patientReported": {
+     "instrument": "BCPT hot flushes scale",
+     "higherIsBetter": true
+    },
+    "difference": 2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1,
+     "upper": 5
+    },
+    "hypothesisTest": {
+     "pValue": 0.11,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+     "location": "Results › Treatment comparisons",
+     "text": "Regarding our primary hypothesis, we found no differences in mean changes from baseline for BCPT hot flushes between treatment groups at 12 months (mean ∆:2, 95% CI [−1 to +5]; P = 0.11)."
+    }
+   },
+   {
+    "cohort": "p841-sole-qol-itt",
+    "population": "Postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer after 4 to 6 years of adjuvant endocrine therapy, in the SOLE quality-of-life sub-study",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 955,
+    "endpointType": "patient-reported",
+    "kind": "score-difference",
+    "group": "Intermittent letrozole",
+    "referenceGroup": "Continuous letrozole",
+    "direction": "higher",
+    "model": {
+     "type": "Mixed-effects linear regression for repeated measures, adjusted for patient and disease characteristics"
+    },
+    "context": {
+     "location": "Results › Patient and disease characteristics",
+     "text": "After exclusion of one patient who had QoL data completely missing, 955 patients were included in the analysis (455 from the continuous, and 500 from the intermittent letrozole group; Fig. 1)."
+    },
+    "id": "30967649-hot-flushes-24m",
+    "endpoint": "BCPT hot flushes score change at 24 months",
+    "endpointDefinition": "Mean change from baseline on a 0 to 100 scale on which higher is better, intermittent minus continuous letrozole",
+    "instrument": "BCPT hot flushes scale",
+    "timepoint": "24 months",
+    "analysis": "secondary",
+    "patientReported": {
+     "instrument": "BCPT hot flushes scale",
+     "higherIsBetter": true
+    },
+    "difference": 3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0,
+     "upper": 6
+    },
+    "hypothesisTest": {
+     "pValue": 0.025,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+     "location": "Results › Treatment comparisons",
+     "text": "At month 24 (i.e., after the second interruption) patients assigned intermittent letrozole reported a greater improvement in hot flushes (3, 95% CI [0–6]; P = 0.025) than those assigned continuous letrozole."
+    }
+   },
+   {
+    "cohort": "p841-sole-qol-itt",
+    "population": "Postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer after 4 to 6 years of adjuvant endocrine therapy, in the SOLE quality-of-life sub-study",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 955,
+    "endpointType": "patient-reported",
+    "kind": "score-difference",
+    "group": "Intermittent letrozole",
+    "referenceGroup": "Continuous letrozole",
+    "direction": "higher",
+    "model": {
+     "type": "Mixed-effects linear regression for repeated measures, adjusted for patient and disease characteristics"
+    },
+    "context": {
+     "location": "Results › Patient and disease characteristics",
+     "text": "After exclusion of one patient who had QoL data completely missing, 955 patients were included in the analysis (455 from the continuous, and 500 from the intermittent letrozole group; Fig. 1)."
+    },
+    "id": "30967649-vaginal-12m",
+    "endpoint": "BCPT vaginal problems score change at 12 months",
+    "endpointDefinition": "Mean change from baseline on a 0 to 100 scale on which higher is better, intermittent minus continuous letrozole",
+    "instrument": "BCPT vaginal problems scale",
+    "timepoint": "12 months",
+    "analysis": "secondary",
+    "patientReported": {
+     "instrument": "BCPT vaginal problems scale",
+     "higherIsBetter": true
+    },
+    "difference": 4,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1,
+     "upper": 8
+    },
+    "hypothesisTest": {
+     "pValue": 0.017,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+     "location": "Results › Treatment comparisons",
+     "text": "At 12 months, patients receiving intermittent letrozole reported significantly less worsening in BCPT vaginal problems (mean ∆: 4 [95% CI 1–8]; P = 0.017), and musculoskeletal pain (3 [0–6]; P = 0.023) compared to patients in the continuous group (secondary hypothesis 1)."
+    }
+   },
+   {
+    "cohort": "p841-sole-qol-itt",
+    "population": "Postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer after 4 to 6 years of adjuvant endocrine therapy, in the SOLE quality-of-life sub-study",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 955,
+    "endpointType": "patient-reported",
+    "kind": "score-difference",
+    "group": "Intermittent letrozole",
+    "referenceGroup": "Continuous letrozole",
+    "direction": "higher",
+    "model": {
+     "type": "Mixed-effects linear regression for repeated measures, adjusted for patient and disease characteristics"
+    },
+    "context": {
+     "location": "Results › Patient and disease characteristics",
+     "text": "After exclusion of one patient who had QoL data completely missing, 955 patients were included in the analysis (455 from the continuous, and 500 from the intermittent letrozole group; Fig. 1)."
+    },
+    "id": "30967649-musculoskeletal-12m",
+    "endpoint": "BCPT musculoskeletal pain score change at 12 months",
+    "endpointDefinition": "Mean change from baseline on a 0 to 100 scale on which higher is better, intermittent minus continuous letrozole",
+    "instrument": "BCPT musculoskeletal pain scale",
+    "timepoint": "12 months",
+    "analysis": "secondary",
+    "patientReported": {
+     "instrument": "BCPT musculoskeletal pain scale",
+     "higherIsBetter": true
+    },
+    "difference": 3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0,
+     "upper": 6
+    },
+    "hypothesisTest": {
+     "pValue": 0.023,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+     "location": "Results › Treatment comparisons",
+     "text": "At 12 months, patients receiving intermittent letrozole reported significantly less worsening in BCPT vaginal problems (mean ∆: 4 [95% CI 1–8]; P = 0.017), and musculoskeletal pain (3 [0–6]; P = 0.023) compared to patients in the continuous group (secondary hypothesis 1)."
+    }
+   },
+   {
+    "cohort": "p841-sole-qol-itt",
+    "population": "Postmenopausal women with hormone receptor-positive, lymph node-positive early breast cancer after 4 to 6 years of adjuvant endocrine therapy, in the SOLE quality-of-life sub-study",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "nAnalysed": 955,
+    "endpointType": "patient-reported",
+    "kind": "score-difference",
+    "group": "Intermittent letrozole",
+    "referenceGroup": "Continuous letrozole",
+    "direction": "higher",
+    "model": {
+     "type": "Mixed-effects linear regression for repeated measures, adjusted for patient and disease characteristics"
+    },
+    "context": {
+     "location": "Results › Patient and disease characteristics",
+     "text": "After exclusion of one patient who had QoL data completely missing, 955 patients were included in the analysis (455 from the continuous, and 500 from the intermittent letrozole group; Fig. 1)."
+    },
+    "id": "30967649-burden-12m",
+    "endpoint": "LASA treatment burden score change at 12 months",
+    "endpointDefinition": "Mean change from baseline on a 0 to 100 scale on which higher is better, intermittent minus continuous letrozole",
+    "instrument": "LASA treatment burden scale",
+    "timepoint": "12 months",
+    "analysis": "secondary",
+    "patientReported": {
+     "instrument": "LASA treatment burden scale",
+     "higherIsBetter": true
+    },
+    "difference": 3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0,
+     "upper": 7
+    },
+    "hypothesisTest": {
+     "pValue": 0.082,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6734915/",
+     "location": "Results › Treatment comparisons",
+     "text": "No differences between groups were seen for LASA treatment burden at month 12 (3, 95% CI [0–7]; P = 0.082) or month 24 (3 [0–7]; P = 0.082; secondary hypothesis 2)."
+    }
+   }
+  ]
+ },
+ "paperResultReviews": {
+  "30948276": {
+   "pmid": "30948276",
+   "reviewedBy": "Claude",
+   "groups": {
+    "RB-CHOP": {
+     "decision": "arm",
+     "record": "remodl-b",
+     "arm": "R-CHOP plus bortezomib (RB-CHOP)",
+     "evidence": "either to receive five further cycles of R-CHOP in the control group, or five cycles of R-CHOP plus bortezomib (RB-CHOP) on days 1 and 8 (1·3 mg/m2 intravenously or 1·6 mg/m2 subcutaneously) in the experimental group"
+    }
+   },
+   "endpoints": {
+    "Grade 3 or worse haematological toxicity": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "Grade 3 or worse neuropathy": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    }
+   }
+  },
+  "30940189": {
+   "pmid": "30940189",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Irinotecan plus S-1": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Irinotecan plus S-1",
+     "drugIds": [
+      "irinotecan",
+      "tegafur-gimeracil-oteracil"
+     ],
+     "evidence": "In the irinotecan plus S-1 group, the patients received intravenous infusion of irinotecan (Jiangsu Hengrui Medicine Co. Ltd, Jiangsu, P.R. China) 160 mg/m2 on day 1, followed by oral S-1 (Jiangsu Hengrui Medicine Co. Ltd) 80–120 mg/day, on days 1–10, repeated every 14 days."
+    },
+    "S-1 monotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "S-1 monotherapy",
+     "drugIds": [
+      "tegafur-gimeracil-oteracil"
+     ],
+     "evidence": "In the S-1 monotherapy group, oral S-1 was prescribed at 80–120 mg/day on days 1–14, repeated every 21 days."
+    }
+   },
+   "endpoints": {
+    "Grade 3 or 4 leukopenia": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "Grade 3 or 4 neutropenia": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "Grade 3 or 4 diarrhoea": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    }
+   }
+  },
+  "30967649": {
+   "pmid": "30967649",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Continuous letrozole": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Continuous letrozole",
+     "drugIds": [
+      "letrozole"
+     ],
+     "evidence": "Eligible women were randomly assigned 1:1 to receive continuous (2.5 mg/day orally for 5 years) or intermittent letrozole (2.5 mg/day orally for 9 months followed by a 3-month break in years 1–4 and then 2.5 mg/day during all 12 months of year 5)."
+    },
+    "Intermittent letrozole": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Intermittent letrozole",
+     "drugIds": [
+      "letrozole"
+     ],
+     "evidence": "Eligible women were randomly assigned 1:1 to receive continuous (2.5 mg/day orally for 5 years) or intermittent letrozole (2.5 mg/day orally for 9 months followed by a 3-month break in years 1–4 and then 2.5 mg/day during all 12 months of year 5)."
+    }
+   },
+   "endpoints": {
+    "BCPT hot flushes score change at 12 months": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "BCPT hot flushes score change at 24 months": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "BCPT vaginal problems score change at 12 months": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "BCPT musculoskeletal pain score change at 12 months": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    },
+    "LASA treatment burden score change at 12 months": {
+     "decision": "none",
+     "note": "Outcome term specific to this paper; no canonical endpoint."
+    }
+   }
+  }
+ }
+}

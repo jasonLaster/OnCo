@@ -1,0 +1,178 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "748",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-matson-commensal-microbiome-anti-pd1-melanoma-2018",
+      "kind": "paper",
+      "name": "The commensal microbiome is associated with anti-PD-1 efficacy in metastatic melanoma patients",
+      "aka": [],
+      "tldr": "In 42 patients with metastatic melanoma, pretreatment gut bacterial composition differed between 16 RECIST responders and 26 nonresponders to checkpoint blockade, and responder-associated microbiota improved anti-PD-L1 efficacy in germ-free mice.",
+      "summary": "Matson and colleagues sequenced pretreatment stool from 42 patients with metastatic melanoma, most treated with anti-PD-1, and found that 16S, metagenomic and quantitative PCR assays identified bacterial species more abundant in responders or nonresponders. Fecal transfer from responders and nonresponders into germ-free mice reproduced differences in tumour growth and anti-PD-L1 efficacy.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707353/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1126/science.aao3290"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29302014/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "advanced-melanoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [
+        "pd1"
+      ],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [
+        "science"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Science",
+      "year": 2018,
+      "doi": "10.1126/science.aao3290",
+      "pmid": "29302014",
+      "authors": "Matson V, Fessler J, Bao R, et al.",
+      "reading": {
+        "version": "author-manuscript",
+        "source": "PubMed Central",
+        "pmcid": "PMC6707353",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707353/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Of 42 patients with metastatic melanoma, 16 were RECIST responders and 26 nonresponders to checkpoint blockade, a response rate of 38%.",
+        "A summation quantitative PCR score of 10 species was significantly higher in responders (P = 0.004)."
+      ],
+      "whatItMeans": "These pretreatment stool findings suggest that gut bacterial composition is associated with response to anti-PD-1 therapy, but they come from one small unvalidated cohort and the mouse experiments do not show that a change in microbiota alters response in patients.",
+      "caveats": [
+        "The patient cohort is small (42 patients, 16 responders), species were selected by combining 16S, metagenomic and quantitative PCR screens in the same patients, and no independent validation cohort was tested.",
+        "Four patients received anti-CTLA-4 rather than anti-PD-1, and the authors report that conclusions did not change when they were removed.",
+        "The germ-free mouse transfer experiments were preclinical and are not recorded as patient results."
+      ]
+    }
+  ],
+  "paperResults": {
+    "29302014": [
+      {
+        "id": "29302014-response-rate",
+        "cohort": "p748-matson-melanoma-anti-pd1-microbiome",
+        "kind": "reported-percentage",
+        "endpoint": "Objective response by RECIST 1.1 (responders)",
+        "endpointDefinition": "Clinical response determined in a blinded manner from biomarker results using RECIST version 1.1",
+        "endpointType": "surrogate",
+        "population": "Patients with metastatic melanoma who provided pretreatment stool samples before anti-PD-1 therapy (four received anti-CTLA-4)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "RECIST version 1.1, assessed blinded to biomarker results",
+        "groups": [
+          {
+            "group": "All patients",
+            "percent": 38,
+            "numerator": 16,
+            "denominator": 42
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707353/",
+          "location": "Results",
+          "text": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
+        },
+        "context": {
+          "location": "Results",
+          "text": "stool samples were collected from 42 patients before treatment as part of a multidimensional biomarker analysis in metastatic melanoma."
+        }
+      },
+      {
+        "id": "29302014-qpcr-score-response",
+        "cohort": "p748-matson-melanoma-anti-pd1-microbiome",
+        "kind": "comparison-test",
+        "endpoint": "Summation quantitative PCR score of 10 differentially abundant bacterial species, responders versus nonresponders",
+        "endpointType": "biomarker",
+        "population": "Patients with metastatic melanoma who provided pretreatment stool samples before anti-PD-1 therapy (four received anti-CTLA-4)",
+        "groupBasis": "observed-outcome",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "groups": [
+          "Responders",
+          "Nonresponders"
+        ],
+        "direction": "Higher in responders",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707353/",
+          "location": "Results",
+          "text": "Quantitative PCR results for these 10 species were integrated into a summation quantitative PCR score for each patient, which was significantly higher in responders (P = 0.004)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "29302014": {
+      "pmid": "29302014",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Responders": {
+          "decision": "none",
+          "note": "Groups are defined by RECIST response to checkpoint blockade, an observed outcome, not by a treatment arm or a named biomarker.",
+          "evidence": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
+        },
+        "Nonresponders": {
+          "decision": "none",
+          "note": "Groups are defined by RECIST response to checkpoint blockade, an observed outcome, not by a treatment arm or a named biomarker.",
+          "evidence": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
+        },
+        "All patients": {
+          "decision": "none",
+          "note": "Single cohort of patients with metastatic melanoma; no arm or biomarker stratum.",
+          "evidence": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
+        }
+      },
+      "endpoints": {
+        "Objective response by RECIST 1.1 (responders)": {
+          "decision": "canonical",
+          "canonical": "orr",
+          "evidence": "Clinical response rate was determined in a blinded manner from biomarker results by using Response Evaluation Criteria In Solid Tumors (RECIST) version 1.1."
+        },
+        "Summation quantitative PCR score of 10 differentially abundant bacterial species, responders versus nonresponders": {
+          "decision": "none",
+          "note": "A bacterial qPCR biomarker score with no canonical endpoint id.",
+          "evidence": "Quantitative PCR results for these 10 species were integrated into a summation quantitative PCR score for each patient"
+        }
+      }
+    }
+  }
+}

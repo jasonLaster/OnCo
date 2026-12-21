@@ -1908,3 +1908,56 @@ share); stopping failed jobs ($23.24/week upper bound, 19.4% share) and `@typesc
 `publicExport.js`) after live build `98fc0cb50`. Coordinator asked to deploy Convex (if not yet deployed for
 `5cf1ca4c3`) and redeploy Explorer from `main`, and to land this review delta. Next 2-hour live probe is due at
 2:00 AM PT.
+
+## Delta, 21 December 1:00 AM PT
+
+**6 of 9** curves were **ok** in the 12:00 AM to 1:00 AM PT hour (**155** Modal jobs, **$0.9832** est, **45** failed =
+**$0.2804**), with **3 regressions**: `Failed jobs $` (**$0.2804** vs $0.0898 median; 3rd consecutive regressed hour,
+rising 3 runs in a row: $0.090 -> $0.234 -> $0.280), `Failed share of Modal $` (**28.5%** vs 15.2% median; 3rd
+consecutive regressed hour, down from 41.8%), and `Tokens per verified result` (**457,095** vs 117,733 median; 1st
+regressed hour). `Mean job wall seconds` (**94.1 s** vs 84.5 s median) rose for two runs in a row (84.5 -> 84.7 ->
+94.1 s) but stayed within the 25% margin. `Modal $ per job` fell to **$0.0063** (vs $0.0090 median), `Jobs over memory
+request` stayed low at **3.9%** (6/155 jobs, 0 OOMs), `CPU used %` (**75.7%** vs 92.9% median) stayed ok, and
+`Full-suite runs` stayed at **0**.
+
+| Curve | 11 PM PT | 12 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.56 | 0.98 | 0.56 | ok (rate-gated: $/job $0.0063 vs $0.0090) |
+| Modal $ per job | 0.0070 | 0.0063 | 0.0090 | ok (falling) |
+| Failed jobs $ | 0.234 | 0.280 | 0.090 | regressed (3rd hr, rising 3 runs; brief command drift) |
+| Failed share of Modal $ | 41.8% | 28.5% | 15.2% | regressed (3rd hr, down from 41.8%; 45/155 jobs) |
+| CPU used of requested | 81.0% | 75.7% | 92.9% | ok |
+| Jobs over memory request | 3.8% | 3.9% | 23.6% | ok (0 OOMs; 5,120 MiB typecheck 3.6–4.0 GB RSS) |
+| Mean job wall seconds | 84.7 | 94.1 | 84.5 | ok (rising 2 runs within margin) |
+| Tokens per verified result | — | 457,095 | 117,733 | regressed (1st hr; low-yield 733/734 + 738/739/742 missing usage) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Post-cutover brief command drift explains 98% of failed dollars — already fixed for Pool 753+.** Forty-four of 45
+failed jobs ($0.2750 of $0.2804) occurred on Wave 90 post-cutover pools 738 and 742–748 (`pre` 10/$0.066, `eval`
+9/$0.058, `reviews` 9/$0.053, `audit` 8/$0.045, `validate` 4/$0.020, `gates` 1/$0.018, `spans` 3/$0.015), where the
+initial `onco-pool-bundle-v1` brief template named five nonexistent commands/flags (`audit-graph.ts`, `run-eval.ts`,
+`src/data/reasoning/gates.test.ts`, `--pmids`). Verified Pool 753's brief now carries all five corrected commands;
+will confirm failed share clears in the 1:00 AM PT hour.
+
+**Post-cutover typecheck resize verified across 5 runs.** All 5 passing `typecheck` jobs running at the new `5,120 MiB`
+request (`fb-9f730f2f479077caa4f204c9`) peaked at **3,570–3,981 MB** RSS (0 over-memory, 0 OOMs, median **$0.0131**).
+
+**Ledger remote-prefix bug blinds token and Modal telemetry (`fb-b59c3d15428ea47449f0cbeb`).** Pools 732–742 and 746
+landed on `main` (`f677e64f6`, `c6d53e082`). While pools 733, 734, and 736 (`branch: "t3/pool-..."`) recorded full
+`usage` and 4–5 Modal runs, pools 738, 739, and 742 on `main` (and 743, 744 on Batch 3) recorded with
+`branch: "fork/t3/pool-..."`, missing both trajectory `usage` and Modal traces (`modalRuns: 0`). That excluded 61
+verified results from the 12:00 AM PT ratio, leaving only low-yield pools 733 (`gemini-4-neon`, 3 results, 1.55M/res),
+734 (`claude-sonnet-5-5`, 23 results, 485K/res), and 736 (`gemini-4-neon`, 20 results, 238K/res). Filed
+`fb-b59c3d15428ea47449f0cbeb` and notified the Ingestion Queue Manager to pass bare `t3/pool-NNN` branch names from
+Pool 745/748+ onward.
+
+**Budget pace, feedback, and opportunities.** Monday 21 December PT Modal spend is **$0.98** across 155 jobs (well
+under the $8 hold and $10 cap). Hosted ops feedback now has 4 open and 4 in-progress items (133 total, queue pending 0)
+after filing `fb-b59c3d15428ea47449f0cbeb`. Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains
+the largest token opportunity (~72.6M uncached tokens/week, 48.3% share); stopping failed jobs ($23.24/week upper
+bound, 21.6% share) and `@typescript/native-preview` (14–38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) remain
+the largest Modal opportunities.
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `c6d53e082` (0/0), with 0
+`packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8` (Edition 38,
+verified at 12:10 AM PT). Coordinator asked to land this review delta. Next 2-hour live probe is due at 2:00 AM PT.

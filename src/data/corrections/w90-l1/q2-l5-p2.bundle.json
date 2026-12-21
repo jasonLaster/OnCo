@@ -10,7 +10,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating CD8+ T cells",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (CD8 T cells) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (CD8 T cells) per Table S1; the exact regression n is not printed. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -42,7 +42,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating lymphocytes",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (lymphocytes) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (lymphocytes) per Table S1; the exact regression n is not printed. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -74,7 +74,7 @@
         "cohort": "p704-shahamatdar-tcga-eur-5788",
         "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating macrophages",
         "endpointType": "biomarker",
-        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (macrophages) per Table S1; the exact regression n is not printed.. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts. Parent genotype cohort n = 5,788. Phenotype sample size 4,993 (macrophages) per Table S1; the exact regression n is not printed. Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
         "groupBasis": "measured-characteristic",
         "groupAscertainment": "genetic-ancestry",
         "analysis": "secondary",
@@ -164,7 +164,7 @@
         "cohort": "p704-park-nac-paired-t1t2-68",
         "endpoint": "Pathologic complete response (pCR) rate in paired T1 and T2 RNA-Seq cohort",
         "endpointType": "surrogate",
-        "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen.",
         "groupBasis": "single-group",
         "subgroup": {
           "definition": "Patients with paired T1 and T2 RNA-Seq profiling",
@@ -194,7 +194,7 @@
         "cohort": "p704-park-nac-immune-transition-34",
         "endpoint": "Pathologic complete response (pCR) rate by on-treatment immune state transition",
         "endpointType": "surrogate",
-        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen.",
         "groupBasis": "measured-characteristic",
         "subgroup": {
           "definition": "Patients with paired T1 and T2 immune state transitions",
@@ -230,7 +230,7 @@
         "cohort": "p704-park-nac-w-baseline-26",
         "endpoint": "Conversion from baseline immune-warm (W) state to immune-hot (H) state at T2",
         "endpointType": "biomarker",
-        "population": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "population": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen.",
         "groupBasis": "single-group",
         "subgroup": {
           "definition": "Baseline immune-warm (W) tumours with paired T2 profiling",
@@ -1252,7 +1252,7 @@
         "cohort": "p705-tcga",
         "endpoint": "Overall survival",
         "endpointType": "clinical",
-        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.. Table S7 prints HR 5.070, 95% CI 0.658-390, P = .119. The upper limit is markedly inconsistent with a log-symmetric Cox interval around the HR. Flagged for author or source verification; the printed values are not altered. The estimates for cg04016621 and cg23247845 are identical in S7.",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory. Table S7 prints HR 5.070, 95% CI 0.658-390, P = .119. The upper limit is markedly inconsistent with a log-symmetric Cox interval around the HR. Flagged for author or source verification; the printed values are not altered. The estimates for cg04016621 and cg23247845 are identical in S7.",
         "groupBasis": "measured-characteristic",
         "hypothesisTest": {
           "pValue": 0.119

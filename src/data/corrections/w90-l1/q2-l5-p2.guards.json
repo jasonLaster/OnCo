@@ -170,21 +170,21 @@
       "key": "33268821-pcr-paired-t1-t2-rnaseq",
       "pmid": "33268821",
       "oldSha256": "75ec8effe39607588156698784620ffc0d7041245cc5b710c720353060d7ac1c",
-      "newSha256": "2bfc2746ef6ae4227f59196876750b3be055d16393d201a01a582b0958e799b6"
+      "newSha256": "2346ef6e689b985e6100e270ad9ac8f536002cff08824d8edfeeeef66db89a7b"
     },
     {
       "kind": "paper-result",
       "key": "33268821-pcr-by-immune-state-transition",
       "pmid": "33268821",
       "oldSha256": "3281b44c4e30034655d73c5a426b8a3d11b5796e61eff04f6eedd4cc12aec3f7",
-      "newSha256": "aba14e12ccb347d37b5481f33864340b772d49e230f739629be5c495743482c6"
+      "newSha256": "77f67662077ff06240383112567475b2b0d74a96b1c5bb760ce864a295ae529e"
     },
     {
       "kind": "paper-result",
       "key": "33268821-immune-state-w-to-h-t1-t2",
       "pmid": "33268821",
       "oldSha256": "b7289cb44d1a8e7d3058fc45701929ae8d655507744cd4f639f880f93928c62f",
-      "newSha256": "8b1eb282c346c3f7be3af3d0d6b57ae2d9c17a72d916583072ee45420413c1f4"
+      "newSha256": "6109b0c50225e87e79f7ae45da79a911ddcafc4c1b48d7a5b39b8e304d845dea"
     },
     {
       "kind": "paper-result",
@@ -198,21 +198,21 @@
       "key": "32130895-ra-prs-cd8-tcells",
       "pmid": "32130895",
       "oldSha256": "03795c10014fac0f9616bb31f65c0efaa82ca31aa57f2e5dfa282dfaa338b00d",
-      "newSha256": "ee28434536819439124682f5901846e1a8eb9b9950e8edc25fadb61a910d89f0"
+      "newSha256": "f4af8e1bc20b06cd59a3d8af4f741bf21ec23c5746e00235637e8bb65d99ac69"
     },
     {
       "kind": "paper-result",
       "key": "32130895-ra-prs-lymphocytes",
       "pmid": "32130895",
       "oldSha256": "675345f7e73629ebfcde74de0393d5c2ebe7986d85984faf18644f0f83b4afe4",
-      "newSha256": "60d8dc0bfcf6ee7adfddf880c8cb5e7b2cd8e0b463e5bb040ae6201f3addcd0b"
+      "newSha256": "eedcf462948e57c5c8b1bc5c3998db7914dff53e2fbe17a975a6aec245835891"
     },
     {
       "kind": "paper-result",
       "key": "32130895-ra-prs-macrophages",
       "pmid": "32130895",
       "oldSha256": "6822c43c59c3e7ff67e234c494d3a723fb53bc8610a2666b499c26ba2153c518",
-      "newSha256": "76ab3298b590f87b83dccbe01e6dab76cce552d40789f61c3e5ea149a48aae36"
+      "newSha256": "733438c8a315af469fed12a11a14959e9019069aa344a24f1b4011c9608f6da4"
     },
     {
       "kind": "paper-result",
@@ -457,7 +457,7 @@
       "key": "40860669-os-cg02096552",
       "pmid": "40860669",
       "oldSha256": "a0ff1c1f00f06e93bfac5e2d03b10fcc0b5904f78887a9090e96fd3f95a81b7c",
-      "newSha256": "183decf8a8b823ebe9a72c4bd200624c39882065d153994a1cac5127c6d0d998"
+      "newSha256": "ce1fbf57a6972baace3c3d67203ab374009e8394acb5abf09332301f2e12b1e2"
     },
     {
       "kind": "paper-result",
@@ -791,25 +791,25 @@
       "id": "33268821-pcr-paired-t1-t2-rnaseq",
       "kind": "paper-result",
       "severity": "P2",
-      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (pCR 24, RD 44); Figure 5b label n = 71 (image, not re-read)",
+      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (cells sum to pCR 24, RD 45; printed percentages imply 44 RD); Figure 5b label n = 71",
       "before": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68)",
-      "after": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71."
+      "after": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen."
     },
     {
       "id": "33268821-pcr-by-immune-state-transition",
       "kind": "paper-result",
       "severity": "P2",
-      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (pCR 24, RD 44); Figure 5b label n = 71 (image, not re-read)",
+      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (cells sum to pCR 24, RD 45; printed percentages imply 44 RD); Figure 5b label n = 71",
       "before": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24)",
-      "after": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71."
+      "after": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen."
     },
     {
       "id": "33268821-immune-state-w-to-h-t1-t2",
       "kind": "paper-result",
       "severity": "P2",
-      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (pCR 24, RD 44); Figure 5b label n = 71 (image, not re-read)",
+      "source": "Results (68 paired samples, 21 pCR, 47 RD); Supplementary Table 6 p. 36 (cells sum to pCR 24, RD 45; printed percentages imply 44 RD); Figure 5b label n = 71",
       "before": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26)",
-      "after": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71."
+      "after": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen."
     },
     {
       "id": "33268821-til-increase-t1-t2-pcr",
@@ -1217,7 +1217,7 @@
       "severity": "P2",
       "source": "Table S7, cg02096552 row, peerj-13-19888-s001.docx",
       "before": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
-      "after": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.. Table S7 prints HR 5.070, 95% CI 0.658-390, P = .119. The upper limit is markedly inconsistent with a log-symmetric Cox interval around the HR. Flagged for author or source verification; the printed values are not altered. The estimates for cg04016621 and cg23247845 are identical in S7."
+      "after": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory. Table S7 prints HR 5.070, 95% CI 0.658-390, P = .119. The upper limit is markedly inconsistent with a log-symmetric Cox interval around the HR. Flagged for author or source verification; the printed values are not altered. The estimates for cg04016621 and cg23247845 are identical in S7."
     }
   ]
 }

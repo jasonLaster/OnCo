@@ -15,8 +15,10 @@ import { checkAbstractRow, fetchAbstract, parsePins, type AbstractRow } from "./
 import { recordEval, runKey } from "../evals/capture";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, resolve } from "node:path";
+import { convexEdition } from "../../src/lib/convex-edition";
+import { loadPoolBundles, poolOverlayPaths } from "../../src/lib/pool-bundle";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { detachTableNote, prepareTableCells, squash } from "./jats-text";
@@ -485,15 +487,41 @@ export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfT
   return undefined;
 }
 
+function appendBatch(papers: Map<string, Span[]>, batch: Record<string, Span[]>, source: string, section: "abstract" | "full-text") {
+  for (const [pmid, results] of Object.entries(batch)) {
+    const spans = results.flatMap((r, i) => r.source?.section === section
+      ? [{ ...r, id: resultLocator(r.id, source, pmid, i) }] : []);
+    if (spans.length) papers.set(pmid, [...papers.get(pmid) ?? [], ...spans]);
+  }
+}
+
 /** Upgrading an abstract row in its owning file must put it through the same checks as new pool rows. */
 export function loadPapers(dir = resolve("src/data"), section: "abstract" | "full-text" = "full-text") {
   const papers = new Map<string, Span[]>();
-  for (const file of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f)).sort()) {
+  const files = existsSync(dir) ? readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f)).sort() : [];
+  for (const file of files) {
     const batch: Record<string, Span[]> = JSON.parse(readFileSync(resolve(dir, file), "utf8"));
-    for (const [pmid, results] of Object.entries(batch)) {
-      const spans = results.flatMap((r, i) => r.source?.section === section
-        ? [{ ...r, id: resultLocator(r.id, file, pmid, i) }] : []);
-      if (spans.length) papers.set(pmid, [...papers.get(pmid) ?? [], ...spans]);
+    appendBatch(papers, batch, file, section);
+  }
+  if (resolve(dir) === resolve("src/data")) {
+    const overlay = poolOverlayPaths();
+    const hasLock = existsSync(resolve("convex-edition.lock.json"));
+    let edition: ReturnType<typeof convexEdition>;
+    if (hasLock) {
+      try {
+        edition = convexEdition();
+      } catch (error) {
+        if (!overlay.length && !files.length) throw error;
+      }
+    }
+    if (edition) {
+      appendBatch(papers, edition.paperResults as unknown as Record<string, Span[]>, "convex-edition", section);
+    } else if (overlay.length) {
+      for (const bundle of loadPoolBundles(overlay)) {
+        if (bundle.paperResults) {
+          appendBatch(papers, bundle.paperResults as unknown as Record<string, Span[]>, basename(bundle.file), section);
+        }
+      }
     }
   }
   if (!papers.size) throw new Error(`No ${section} result batches found`);

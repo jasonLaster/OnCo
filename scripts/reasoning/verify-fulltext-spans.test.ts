@@ -762,3 +762,44 @@ describe("strict abstract spans", () => {
     expect(() => selectPapers([], ["--abstract-only", "--pmid", "123", "--pins", "321:pubmed:" + doc.sha256])).toThrow("Missing abstract pin");
   });
 });
+
+describe("post-cutover pool bundle and Convex edition loading", () => {
+  it("loads full-text spans from ONCO_POOL_OVERLAY bundles even when src/data has no legacy paper-results JSON", () => {
+    const dir = mkdtempSync(join(tmpdir(), "onco-overlay-spans-"));
+    const prevCwd = process.cwd();
+    const prevOverlay = process.env.ONCO_POOL_OVERLAY;
+    try {
+      mkdirSync(join(dir, "src/data/pool-bundles"), { recursive: true });
+      const bundlePath = join(dir, "src/data/pool-bundles/pool-735.json");
+      writeFileSync(bundlePath, JSON.stringify({
+        format: "onco-pool-bundle-v1",
+        pool: "735",
+        wave: "wave90",
+        paperResults: {
+          "123": [{ id: "123-r1", source: { ...source, location: "Results", text: "Results & harms: 12 vs 21." } }],
+        },
+      }));
+      process.chdir(dir);
+      process.env.ONCO_POOL_OVERLAY = "src/data/pool-bundles/pool-735.json";
+      const loaded = loadPapers();
+      expect(loaded).toHaveLength(1);
+      expect(loaded[0][0]).toBe("123");
+      expect(loaded[0][1].map(r => r.id)).toEqual(["123-r1"]);
+
+      // Also verify the strict CLI succeeds end-to-end against the bundle without legacy JSON files.
+      const preload = join(dir, "fixture.mjs");
+      writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(article)});`);
+      const cli = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
+        join(prevCwd, "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--no-supplement", "--json"],
+      { cwd: prevCwd, encoding: "utf8", env: { ...process.env, HOME: dir, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
+        ONCO_EVAL_MODAL: "0", ONCO_EVAL_SITE: "", ONCO_EVAL_TOKEN: "", ONCO_POOL_OVERLAY: "src/data/pool-bundles/pool-735.json" } });
+      expect(cli.status, cli.stderr).toBe(0);
+      expect(JSON.parse(cli.stdout).totals).toMatchObject({ papers: 1, spans: 1, matched: 1 });
+    } finally {
+      process.chdir(prevCwd);
+      if (prevOverlay === undefined) delete process.env.ONCO_POOL_OVERLAY;
+      else process.env.ONCO_POOL_OVERLAY = prevOverlay;
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 30000);
+});

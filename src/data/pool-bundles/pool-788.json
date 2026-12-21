@@ -1,0 +1,1082 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "788",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-elliott-tumor-agnostic-mmrd-gmrd-ctdna-ebc-2025",
+      "kind": "paper",
+      "name": "Comprehensive tumor-agnostic evaluation of genomic and epigenomic-based approaches for the identification of circulating tumor DNA in early-stage breast cancer",
+      "aka": [
+        "LIBERATE early-stage breast cancer mMRD vs gMRD study"
+      ],
+      "tldr": "In 95 participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (290 plasma samples, LIBERATE cohort), post-operative and follow-up methylation-based ctDNA (mMRD, Guardant Reveal) was strongly associated with worse event-free survival (HR 17, 95% CI 6.0–48.0, P < 0.0001; 62.5% sensitivity, 100% specificity, 100% PPV, 90% NPV, median lead time 152 days) and outperformed tumor-agnostic genomic MRD even after gene-panel, VAF, baseline-informed, and CHIP filtering.",
+      "summary": "Elliott and colleagues evaluated 290 longitudinally banked plasma samples from 95 participants with early-stage ER-positive/HER2-negative (51/95, 53.7%) or triple-negative breast cancer (44/95, 46.3%) receiving standard-of-care neoadjuvant chemotherapy at Princess Margaret Cancer Centre (LIBERATE cohort, NCT03702309) using the tissue-agnostic Guardant Reveal methylation-based MRD (mMRD) assay and author-derived genomic MRD (gMRD) from the 753-gene Guardant Infinity panel. At a median follow-up of 2.9 years after surgery, 22 participants (23.3%) had clinical recurrence. Baseline mMRD was detected in 67/93 evaluable participants (ER-positive 33/49 [67%], TNBC 34/44 [77%]; P = 0.36) and associated with higher event risk (unadjusted HR 9.4, 95% CI 1.3–69.9, P = 0.0075; subtype-adjusted HR 9.4, 95% CI 1.3–70.3, P = 0.03; multivariable HR 4.6, 95% CI 1.50–14.1, P = 0.008 adjusting for RCB). Post-operative and follow-up mMRD predicted worse EFS (unadjusted HR 17, 95% CI 6.0–48.0, P < 0.0001; multivariable HR 12.6, 95% CI 3.6–43.8, P < 0.0001 adjusting for RCB and TP53) with 100% specificity and 100% PPV overall, though sensitivity was 100% in ER-positive disease versus 25% (2/8) in TNBC. Unfiltered gMRD had an 80% post-operative positivity rate due to clonal hematopoiesis; even optimal baseline-informed BC24 + VAF + CHIP-filtered gMRD remained inferior to mMRD alone, and combining mMRD with gMRD did not outperform mMRD alone.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1016/j.esmoop.2025.105286"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40472659/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "ESMO Open",
+      "year": 2025,
+      "doi": "10.1016/j.esmoop.2025.105286",
+      "pmid": "40472659",
+      "authors": "Elliott MJ, Kim J, Dou A, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12172975",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "participants": 95,
+      "biomarkerDefinitions": [
+        {
+          "name": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "method": "Analytically validated, tissue-agnostic Guardant Reveal methylation-only MRD assay on the Guardant Infinity targeted NGS platform (Guardant Health; LoD95 0.02% at minimal cfDNA input), with vendor-provided ctDNA detection and tumor fraction quantification",
+          "specimen": "Double-spun plasma cfDNA from 3x Streck tubes stored at -80C"
+        },
+        {
+          "name": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "method": "Author-derived plasma-only genomic MRD from the 753-gene Guardant Infinity NGS panel, refined with baseline-informed variants restricted to a 24-gene breast cancer driver panel (BC24), minimum VAF cut-off of 0.82%, and CHIP hotspot sequence motif filters (conservative P < 0.05 or liberal P < 0.10)",
+          "specimen": "Double-spun plasma cfDNA from 3x Streck tubes stored at -80C"
+        }
+      ],
+      "findings": [
+        "Baseline (pre-chemotherapy) methylation-based ctDNA (mMRD) was detected in 67 of 93 evaluable participants (ER-positive: 33/49 [67%]; TNBC: 34/44 [77%]; Fisher's exact P = 0.36; note abstract prints 66/91 [72.5%], ER-positive 33/48 [69%], TNBC 33/43 [77%]) and was associated with worse event-free survival (unadjusted HR 9.4, 95% CI 1.3–69.9, P = 0.0075; receptor-subtype-adjusted HR 9.4, 95% CI 1.3–70.3, P = 0.03; multivariable HR 4.6, 95% CI 1.50–14.1, P = 0.008 adjusting for RCB status).",
+        "Post-operative and follow-up mMRD detection was strongly associated with worse event-free survival (unadjusted HR 17, 95% CI 6.0–48.0, P < 0.0001) and remained the strongest predictor of disease recurrence in multivariable Cox regression adjusting for RCB status and TP53 mutation status (HR 12.6, 95% CI 3.6–43.8, P < 0.0001).",
+        "Post-operative and follow-up mMRD achieved 62.5% sensitivity, 100% specificity, 100% PPV, and 90% NPV for clinical recurrence overall (median lead time 152 days, range 15–748 days across 16 adjuvant-evaluable recurrent participants), with 100% sensitivity and 100% specificity in ER-positive disease versus 25% sensitivity (2/8) and 100% specificity in TNBC.",
+        "Tumor-agnostic gMRD was heavily confounded by clonal hematopoiesis (80% unfiltered post-operative positivity); optimal baseline-informed BC24 + VAF + CHIP-filtered gMRD identified high-risk patients (conservative CHIP filter HR 6.4, 95% CI 2.4–17.0, P < 0.0001; liberal CHIP filter HR 9.4, 95% CI 3.3–27, P < 0.0001) but remained inferior to mMRD alone, and combining mMRD with gMRD did not outperform mMRD alone."
+      ],
+      "whatItMeans": "In early-stage ER-positive/HER2-negative and triple-negative breast cancer treated with neoadjuvant chemotherapy, tumor-agnostic methylation-based ctDNA detection in the post-operative and follow-up setting showed high specificity and positive predictive value for clinical recurrence and outperformed plasma-only genomic mutation panels confounded by clonal hematopoiesis. However, low post-operative sensitivity in TNBC (25%), retrospective case-enriched sampling, and non-interventional design mean clinical utility requires prospective trials.",
+      "caveats": [
+        "Retrospective case-enriched sample selection from the LIBERATE cohort: participants who had already experienced clinical recurrence with longitudinal samples available were automatically included, so cohort recurrence prevalence (23.3%) and predictive values (PPV/NPV) do not reflect an unselected prospective population.",
+        "At the time of enrolment (2015–2021), neoadjuvant chemo-immunotherapy for TNBC and adjuvant CDK4/6 inhibitors for ER-positive breast cancer were not approved, so treatment backgrounds differ from current standard of care; four participants were reclassified as HER2-positive on surgical pathology.",
+        "Post-operative mMRD sensitivity was low in TNBC (25%, 2 of 8 recurrences; 33.3% [2 of 6] for distant recurrences), and baseline mMRD was not significantly associated with events within TNBC alone (P = 0.25).",
+        "Minor reporting discrepancy between abstract and Results text for baseline mMRD denominators (66/91 [72.5%] in abstract vs 67/93 [printed as 72.5%, arithmetic 72.0%] in Results), and research-use-only ctDNA results were not disclosed to patients or clinicians."
+      ]
+    }
+  ],
+  "paperResults": {
+    "40472659": [
+      {
+        "id": "40472659-baseline-mmrd-detection-overall",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "observed-proportion",
+        "endpoint": "Baseline methylation-based ctDNA (mMRD) detection",
+        "endpointDefinition": "Detectable ctDNA before neoadjuvant chemotherapy using the tissue-agnostic Guardant Reveal methylation-only MRD assay",
+        "endpointType": "biomarker",
+        "population": "Baseline-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer scheduled for neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Guardant Reveal methylation-only MRD assay on pre-chemotherapy plasma cfDNA",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "All baseline-evaluable participants",
+            "numerator": 67,
+            "denominator": 93
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "Of 95 participants, 93 (97.9%) were assessable for ctDNA detection at baseline, with two failed specimens. The baseline ctDNA detection rate using methylation was 72.5% (67/93 samples), with no significant difference between receptor subtypes (ER-positive: 33/49, 67%; TNBC: 34/44, 77%; Fisher’s exact P = 0.36)."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "The baseline (pre-chemotherapy) ctDNA detection (mMRD) rate was 72.5% (66/91) across all participants (ER-positive: 33/48, 69%; TNBC: 33/43, 77%).",
+          "note": "Abstract prints 66/91 (72.5%), whereas Results prints 67/93 (also printed as 72.5%, though 67/93 = 72.0%); counts from Results are recorded without the mismatched printed percentage."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-detection-by-subtype",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "observed-proportion",
+        "endpoint": "Baseline methylation-based ctDNA (mMRD) detection",
+        "endpointDefinition": "Detectable ctDNA before neoadjuvant chemotherapy using the tissue-agnostic Guardant Reveal methylation-only MRD assay",
+        "endpointType": "biomarker",
+        "population": "Baseline-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer scheduled for neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "assessment": "Guardant Reveal methylation-only MRD assay on pre-chemotherapy plasma cfDNA",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "ER-positive",
+            "numerator": 33,
+            "denominator": 49,
+            "percent": 67
+          },
+          {
+            "group": "TNBC",
+            "numerator": 34,
+            "denominator": 44,
+            "percent": 77
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.36,
+          "relation": "equal",
+          "test": "Fisher's exact"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The baseline ctDNA detection rate using methylation was 72.5% (67/93 samples), with no significant difference between receptor subtypes (ER-positive: 33/49, 67%; TNBC: 34/44, 77%; Fisher’s exact P = 0.36)."
+        },
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "The baseline (pre-chemotherapy) ctDNA detection (mMRD) rate was 72.5% (66/91) across all participants (ER-positive: 33/48, 69%; TNBC: 33/43, 77%).",
+          "note": "Abstract prints ER-positive 33/48 (69%) and TNBC 33/43 (77%), whereas Results prints ER-positive 33/49 (67%) and TNBC 34/44 (77%)."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-efs-hr",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from surgery to local or metastatic recurrence of invasive breast cancer, development of a new primary invasive breast malignancy, or death from any cause",
+        "endpointType": "clinical",
+        "population": "Baseline-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "group": "Baseline mMRD-positive",
+        "referenceGroup": "Baseline mMRD-negative",
+        "adjustment": "unadjusted",
+        "estimate": 9.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.3,
+          "upper": 69.9
+        },
+        "hypothesisTest": {
+          "pValue": 0.0075,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "Detection of ctDNA at baseline was associated with a higher risk of an event [HR 9.4, 95% confidence interval (CI) 1.3-69.9, P = 0.0075; Figure 2A]."
+        },
+        "context": {
+          "location": "Materials and methods",
+          "text": "Event-free survival (EFS) was defined as the time from surgery to local or metastatic recurrence of invasive breast cancer, the development of a new primary invasive breast malignancy, or death from any cause."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-efs-hr-subtype-adj",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from surgery to local or metastatic recurrence of invasive breast cancer, development of a new primary invasive breast malignancy, or death from any cause",
+        "endpointType": "clinical",
+        "population": "Baseline-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "group": "Baseline mMRD-positive",
+        "referenceGroup": "Baseline mMRD-negative",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Cox proportional hazards",
+          "covariates": [
+            "receptor subtype"
+          ]
+        },
+        "estimate": 9.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.3,
+          "upper": 70.3
+        },
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "When the population was analyzed as a whole, adjusting for receptor subtype, baseline ctDNA status remained a significant prognostic factor for EFS (HR 9.4, 95% CI 1.3-70.3, P = 0.03)."
+        },
+        "context": {
+          "location": "Materials and methods",
+          "text": "Event-free survival (EFS) was defined as the time from surgery to local or metastatic recurrence of invasive breast cancer, the development of a new primary invasive breast malignancy, or death from any cause."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-efs-hr-mv-rcb",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from surgery to local or metastatic recurrence of invasive breast cancer, development of a new primary invasive breast malignancy, or death from any cause",
+        "endpointType": "clinical",
+        "population": "Baseline-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "group": "Baseline mMRD-positive",
+        "referenceGroup": "Baseline mMRD-negative",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox proportional hazards",
+          "covariates": [
+            "RCB status"
+          ]
+        },
+        "estimate": 4.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.5,
+          "upper": 14.1
+        },
+        "hypothesisTest": {
+          "pValue": 0.008,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "RCB status (HR 7.8, 95% CI 1.03-59, P = 0.047) and ctDNA detection at baseline (HR 4.6, 95% CI 1.50-14.1, P = 0.008) remained a significant prognostic factor in a multivariate analysis (Supplementary Table S5, available at https://doi.org/10.1016/j.esmoop.2025.105286)."
+        },
+        "context": {
+          "location": "Materials and methods",
+          "text": "Event-free survival (EFS) was defined as the time from surgery to local or metastatic recurrence of invasive breast cancer, the development of a new primary invasive breast malignancy, or death from any cause."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-sensitivity-overall",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of baseline mMRD for clinically confirmed recurrence",
+        "endpointDefinition": "Proportion of baseline ctDNA-evaluable participants with clinically confirmed recurrence who had detectable baseline mMRD",
+        "endpointType": "biomarker",
+        "population": "Baseline ctDNA-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant Reveal methylation-only MRD assay on baseline plasma cfDNA against clinically confirmed recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "All baseline-evaluable participants",
+            "percent": 95
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The sensitivity and specificity of baseline ctDNA detection for clinically confirmed recurrence were 95% and 35%, respectively, with a positive predictive value of 69% and a negative predictive value of 96% in ctDNA-evaluable participants (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2025.105286)."
+        }
+      },
+      {
+        "id": "40472659-baseline-mmrd-specificity-overall",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity of baseline mMRD for clinically confirmed recurrence",
+        "endpointDefinition": "Proportion of baseline ctDNA-evaluable participants without clinically confirmed recurrence who were baseline mMRD-negative",
+        "endpointType": "biomarker",
+        "population": "Baseline ctDNA-evaluable participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant Reveal methylation-only MRD assay on baseline plasma cfDNA against clinically confirmed recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "All baseline-evaluable participants",
+            "percent": 35
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The sensitivity and specificity of baseline ctDNA detection for clinically confirmed recurrence were 95% and 35%, respectively, with a positive predictive value of 69% and a negative predictive value of 96% in ctDNA-evaluable participants (Supplementary Table S3, available at https://doi.org/10.1016/j.esmoop.2025.105286)."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-efs-hr",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Time from surgery to local or metastatic recurrence of invasive breast cancer, development of a new primary invasive breast malignancy, or death from any cause",
+        "endpointType": "clinical",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with post-operative and follow-up plasma samples (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "primary",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "group": "Post-operative/follow-up mMRD-positive",
+        "referenceGroup": "Post-operative/follow-up mMRD-negative",
+        "adjustment": "unadjusted",
+        "estimate": 17,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6.0,
+          "upper": 48.0
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "Detection of ctDNA (mMRD) during the post-operative and follow-up period was associated with worse EFS (Figure 4A; HR 17, 95% CI 6.0-48.0, P < 0.0001)."
+        },
+        "context": {
+          "location": "Materials and methods",
+          "text": "Event-free survival (EFS) was defined as the time from surgery to local or metastatic recurrence of invasive breast cancer, the development of a new primary invasive breast malignancy, or death from any cause."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-recurrence-hr-mv",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Disease recurrence in multivariable Cox regression adjusting for RCB status and TP53 mutation status",
+        "endpointType": "clinical",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with post-operative and follow-up plasma samples (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "group": "Post-operative/follow-up mMRD-positive",
+        "referenceGroup": "Post-operative/follow-up mMRD-negative",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox proportional hazards",
+          "covariates": [
+            "RCB status",
+            "TP53 mutation status"
+          ]
+        },
+        "estimate": 12.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 3.6,
+          "upper": 43.8
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "However, unlike in the baseline ctDNA analysis, RCB status was not independently prognostic for disease recurrence after adjusting for post-operative ctDNA detection and TP53 mutation status in multivariate analysis (Supplementary Table S5, available at https://doi.org/10.1016/j.esmoop.2025.105286, P = 0.56). Detection of ctDNA in the post-operative and follow-up settings was the strongest predictor of disease recurrence (Supplementary Table S5, available at https://doi.org/10.1016/j.esmoop.2025.105286; HR 12.6, 95% CI 3.6-43.8, P < 0.0001)."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-sensitivity-overall",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of post-operative and follow-up mMRD for clinical recurrence",
+        "endpointDefinition": "Sensitivity of post-operative and follow-up Guardant Reveal methylation-based ctDNA detection for a clinical recurrence event",
+        "endpointType": "biomarker",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with post-operative and follow-up plasma samples (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant Reveal methylation-only MRD assay on post-operative and follow-up plasma cfDNA against clinical recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "All post-operative/follow-up evaluable participants",
+            "percent": 62.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The sensitivity and specificity of ctDNA detection in all participants via mMRD for a clinical event was 62.5% and 100%, respectively, with a positive predictive value of 100% and a negative predictive value of 90% for disease recurrence."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-specificity-overall",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity of post-operative and follow-up mMRD for clinical recurrence",
+        "endpointDefinition": "Specificity of post-operative and follow-up Guardant Reveal methylation-based ctDNA detection for a clinical recurrence event",
+        "endpointType": "biomarker",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with post-operative and follow-up plasma samples (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant Reveal methylation-only MRD assay on post-operative and follow-up plasma cfDNA against clinical recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "All post-operative/follow-up evaluable participants",
+            "percent": 100
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The sensitivity and specificity of ctDNA detection in all participants via mMRD for a clinical event was 62.5% and 100%, respectively, with a positive predictive value of 100% and a negative predictive value of 90% for disease recurrence."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-sensitivity-erpos",
+        "cohort": "p788-elliott-liberate-erpos",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of post-operative and follow-up mMRD for clinical recurrence",
+        "endpointDefinition": "Sensitivity of post-operative and follow-up Guardant Reveal methylation-based ctDNA detection for clinical recurrence in ER-positive breast cancer",
+        "endpointType": "biomarker",
+        "population": "Assessable participants with early-stage ER-positive/HER2-negative breast cancer with post-operative and follow-up plasma samples (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "subgroup": {
+          "definition": "ER-positive/HER2-negative breast cancer",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "containedIn": "All LIBERATE early-stage breast cancer participants"
+        },
+        "assessment": "Guardant Reveal methylation-only MRD assay on post-operative and follow-up plasma cfDNA against clinical recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "ER-positive participants with post-operative/follow-up samples",
+            "percent": 100
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "All assessable ER-positive participants with detectable ctDNA post-operatively (n = 8) experienced disease recurrence (Figure 4B; 100% sensitivity and 100% specificity)."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-sensitivity-tnbc",
+        "cohort": "p788-elliott-liberate-tnbc",
+        "kind": "observed-proportion",
+        "endpoint": "Sensitivity of post-operative and follow-up mMRD for clinical recurrence",
+        "endpointDefinition": "Proportion of recurrent TNBC participants with detectable post-operative or follow-up Guardant Reveal methylation-based ctDNA",
+        "endpointType": "biomarker",
+        "population": "Assessable participants with early-stage triple-negative breast cancer who experienced disease recurrence (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "subgroup": {
+          "definition": "Triple-negative breast cancer (TNBC)",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "containedIn": "All LIBERATE early-stage breast cancer participants"
+        },
+        "assessment": "Guardant Reveal methylation-only MRD assay on post-operative and follow-up plasma cfDNA against clinical recurrence",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "TNBC participants with clinical recurrence",
+            "numerator": 2,
+            "denominator": 8,
+            "percent": 25
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "In contrast, only two of eight TNBC participants with recurrent disease had ctDNA detected (Figures 3B and 4C; 25% sensitivity and 100% specificity)."
+        }
+      },
+      {
+        "id": "40472659-postop-mmrd-lead-time",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "continuous-summary",
+        "endpoint": "Molecular lead time from post-operative or adjuvant mMRD detection to clinical recurrence",
+        "endpointDefinition": "Interval between the first ctDNA-positive sample in the post-operative or adjuvant setting and clinical recurrence determined by radiographic diagnosis",
+        "endpointType": "biomarker",
+        "measure": "Molecular lead time to radiographic clinical recurrence",
+        "measureUnit": "days",
+        "population": "Participants with subsequent clinical recurrence who had evaluable plasma samples collected in the adjuvant setting (LIBERATE cohort)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "Adjuvant-evaluable recurrent participants",
+            "n": 16,
+            "summary": {
+              "statistic": "median",
+              "value": 152,
+              "spread": {
+                "type": "range",
+                "lower": 15,
+                "upper": 748
+              }
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "Of the 22 participants with subsequent clinical recurrence, 16 had samples collected in the adjuvant setting that were evaluable for molecular lead time (Supplementary Table S6, available at https://doi.org/10.1016/j.esmoop.2025.105286). The median lead time for all participants was 152 days (range 15-748 days; Supplementary Table S6, available at https://doi.org/10.1016/j.esmoop.2025.105286)."
+        },
+        "context": {
+          "location": "Materials and methods",
+          "text": "Lead time was defined as the interval between the first ctDNA-positive sample in the post-operative or adjuvant setting and clinical recurrence, determined by radiographic diagnosis."
+        }
+      },
+      {
+        "id": "40472659-gmrd-optimal-conservative-hr",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Recurrence risk stratified by optimal baseline-informed BC24 + VAF + conservative CHIP-filtered gMRD (P < 0.05 motif threshold)",
+        "endpointType": "clinical",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with longitudinal plasma samples (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+        "group": "Optimal gMRD-positive (conservative CHIP filter)",
+        "referenceGroup": "Optimal gMRD-negative (conservative CHIP filter)",
+        "estimate": 6.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 2.4,
+          "upper": 17.0
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The optimal gMRD definition combined baseline-informed variants restricted to the BC24 gene list with VAF and CHIP filters, achieving the highest F1 score (Figure 5A). Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001; Supplementary Figure S4D, available at https://doi.org/10.1016/j.esmoop.2025.105286) CHIP filters identified a high-risk population likely to recur, though mMRD remained superior."
+        }
+      },
+      {
+        "id": "40472659-gmrd-optimal-liberal-hr",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Event-free survival",
+        "endpointDefinition": "Recurrence risk stratified by optimal baseline-informed BC24 + VAF + liberal CHIP-filtered gMRD (P < 0.10 motif threshold)",
+        "endpointType": "clinical",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer with longitudinal plasma samples (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+        "group": "Optimal gMRD-positive (liberal CHIP filter)",
+        "referenceGroup": "Optimal gMRD-negative (liberal CHIP filter)",
+        "estimate": 9.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 3.3,
+          "upper": 27
+        },
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "The optimal gMRD definition combined baseline-informed variants restricted to the BC24 gene list with VAF and CHIP filters, achieving the highest F1 score (Figure 5A). Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001; Supplementary Figure S4D, available at https://doi.org/10.1016/j.esmoop.2025.105286) CHIP filters identified a high-risk population likely to recur, though mMRD remained superior."
+        }
+      },
+      {
+        "id": "40472659-tp53-somatic-by-subtype",
+        "cohort": "p788-elliott-liberate-ebc",
+        "kind": "observed-proportion",
+        "endpoint": "Somatic TP53 mutation detection in baseline plasma cfDNA",
+        "endpointType": "biomarker",
+        "population": "Participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer sequenced on the 753-gene Guardant Infinity panel (LIBERATE cohort)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Guardant Infinity 753-gene targeted NGS panel on plasma cfDNA",
+        "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+        "reader": "central",
+        "groups": [
+          {
+            "group": "TNBC",
+            "numerator": 29,
+            "denominator": 44,
+            "percent": 66
+          },
+          {
+            "group": "ER-positive",
+            "numerator": 10,
+            "denominator": 51,
+            "percent": 20
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "Fisher's exact"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+          "location": "Results",
+          "text": "Notably, TP53 mutations were predominantly pathogenic or likely pathogenic (73%, 28/40) and were significantly enriched in TNBC (29/44, 66%) compared with ER-positive tumors (10/51, 20%; Fisher’s exact P < 0.0001)."
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "tnbc-residual": {
+      "cohorts": [
+        {
+          "id": "p788-elliott-liberate-ebc",
+          "n": 95,
+          "description": "Elliott and colleagues LIBERATE early-stage breast cancer cohort (NCT03702309, Princess Margaret Cancer Centre): 95 participants (51 ER-positive/HER2-negative, 44 TNBC; 290 longitudinal plasma samples) receiving standard-of-care neoadjuvant chemotherapy, with retrospective case-enriched selection of recurrent patients."
+        },
+        {
+          "id": "p788-elliott-liberate-erpos",
+          "containedIn": "p788-elliott-liberate-ebc",
+          "n": 51,
+          "description": "51 participants with early-stage ER-positive/HER2-negative breast cancer in the Elliott et al. LIBERATE cohort."
+        },
+        {
+          "id": "p788-elliott-liberate-tnbc",
+          "containedIn": "p788-elliott-liberate-ebc",
+          "n": 44,
+          "description": "44 participants with early-stage triple-negative breast cancer in the Elliott et al. LIBERATE cohort."
+        }
+      ],
+      "bindings": [
+        {
+          "result": "40472659-postop-mmrd-efs-hr",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "post-neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [],
+          "comparator": [],
+          "comparatorKind": "none"
+        },
+        {
+          "result": "40472659-postop-mmrd-recurrence-hr-mv",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "post-neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [],
+          "comparator": [],
+          "comparatorKind": "none"
+        },
+        {
+          "result": "40472659-baseline-mmrd-efs-hr",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [],
+          "comparator": [],
+          "comparatorKind": "none"
+        },
+        {
+          "result": "40472659-baseline-mmrd-efs-hr-subtype-adj",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [],
+          "comparator": [],
+          "comparatorKind": "none"
+        },
+        {
+          "result": "40472659-baseline-mmrd-efs-hr-mv-rcb",
+          "population": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "endpoint": "event-free-survival",
+          "intervention": [],
+          "comparator": [],
+          "comparatorKind": "none"
+        }
+      ],
+      "claims": [
+        {
+          "id": "p788-elliott-postop-mmrd-efs",
+          "statement": "In the Elliott et al. LIBERATE early-stage breast cancer cohort (n = 95, ER-positive/HER2-negative and triple-negative breast cancer treated with neoadjuvant chemotherapy without immunotherapy), post-operative and follow-up methylation-based ctDNA detection (Guardant Reveal mMRD) was associated with worse event-free survival (unadjusted HR 17, 95% CI 6.0 to 48.0, P < 0.0001; multivariable HR 12.6, 95% CI 3.6 to 43.8, P < 0.0001 adjusting for RCB status and TP53 mutation status).",
+          "kind": "prognosis",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "post-neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "evidence": [
+            {
+              "result": "40472659-postop-mmrd-efs-hr",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {}
+            },
+            {
+              "result": "40472659-postop-mmrd-recurrence-hr-mv",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {},
+              "overlapNote": "Same LIBERATE cohort in a multivariable Cox model adjusting for RCB status and TP53 mutation status; not independent confirmation of the unadjusted HR."
+            }
+          ]
+        },
+        {
+          "id": "p788-elliott-baseline-mmrd-efs",
+          "statement": "In the Elliott et al. LIBERATE early-stage breast cancer cohort (n = 95, ER-positive/HER2-negative and triple-negative breast cancer treated with neoadjuvant chemotherapy without immunotherapy), pre-chemotherapy baseline methylation-based ctDNA detection (Guardant Reveal mMRD) was associated with higher event risk (unadjusted HR 9.4, 95% CI 1.3 to 69.9, P = 0.0075; receptor-subtype-adjusted HR 9.4, 95% CI 1.3 to 70.3, P = 0.03; multivariable HR 4.6, 95% CI 1.50 to 14.1, P = 0.008 adjusting for RCB status).",
+          "kind": "prognosis",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "hr-positive-her2-negative",
+              "triple-negative"
+            ],
+            "clinicalStage": [
+              "I",
+              "II",
+              "III"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "evidence": [
+            {
+              "result": "40472659-baseline-mmrd-efs-hr",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {}
+            },
+            {
+              "result": "40472659-baseline-mmrd-efs-hr-subtype-adj",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {},
+              "overlapNote": "Same LIBERATE baseline cohort adjusted for receptor subtype; not independent confirmation of the unadjusted HR."
+            },
+            {
+              "result": "40472659-baseline-mmrd-efs-hr-mv-rcb",
+              "direction": "supports",
+              "inference": "prognostic-association",
+              "applicability": {},
+              "overlapNote": "Same LIBERATE baseline cohort in a multivariable Cox model with RCB status; not independent confirmation."
+            }
+          ]
+        }
+      ],
+      "defeaters": [
+        {
+          "id": "p788-elliott-postop-mmrd-case-enrichment",
+          "target": {
+            "claim": "p788-elliott-postop-mmrd-efs"
+          },
+          "basis": {
+            "result": "40472659-postop-mmrd-efs-hr"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective case-enriched cohort selection (participants with clinical recurrence and longitudinal samples were automatically included), pre-immunotherapy and pre-CDK4/6 inhibitor treatment era, low post-operative sensitivity in the triple-negative breast cancer subgroup, and non-interventional design where ctDNA results were not disclosed or used to guide treatment."
+        },
+        {
+          "id": "p788-elliott-baseline-mmrd-wide-ci",
+          "target": {
+            "claim": "p788-elliott-baseline-mmrd-efs"
+          },
+          "basis": {
+            "result": "40472659-baseline-mmrd-efs-hr"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Very wide confidence interval (1.3 to 69.9) reflecting sparse events in the baseline mMRD-negative group (only one recurrence), no statistically significant association within the triple-negative breast cancer subgroup alone, and retrospective case-enriched selection."
+        }
+      ]
+    }
+  },
+  "paperResultReviews": {
+    "40472659": {
+      "pmid": "40472659",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "All baseline-evaluable participants": {
+          "decision": "not-an-arm",
+          "note": "Single observational cohort of baseline ctDNA-evaluable early-stage breast cancer patients; not a treatment arm.",
+          "evidence": "Of 95 participants, 93 (97.9%) were assessable for ctDNA detection at baseline, with two failed specimens."
+        },
+        "All post-operative/follow-up evaluable participants": {
+          "decision": "not-an-arm",
+          "note": "Single observational cohort of participants with post-operative and follow-up plasma samples; not a treatment arm.",
+          "evidence": "The sensitivity and specificity of ctDNA detection in all participants via mMRD for a clinical event was 62.5% and 100%, respectively, with a positive predictive value of 100% and a negative predictive value of 90% for disease recurrence."
+        },
+        "ER-positive participants with post-operative/follow-up samples": {
+          "decision": "not-an-arm",
+          "note": "Receptor-subtype subset of the observational cohort with post-operative and follow-up plasma samples; not a treatment arm.",
+          "evidence": "All assessable ER-positive participants with detectable ctDNA post-operatively (n = 8) experienced disease recurrence (Figure 4B; 100% sensitivity and 100% specificity)."
+        },
+        "TNBC participants with clinical recurrence": {
+          "decision": "not-an-arm",
+          "note": "Subset of TNBC participants who experienced clinical recurrence; not a treatment arm.",
+          "evidence": "In contrast, only two of eight TNBC participants with recurrent disease had ctDNA detected (Figures 3B and 4C; 25% sensitivity and 100% specificity)."
+        },
+        "ER-positive": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Estrogen receptor / HER2 receptor subtype",
+          "evidence": "Of the 95 participants, 53.7% (51/95) had ER-positive breast cancer, while 46.3% (44/95) had TNBC"
+        },
+        "TNBC": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Estrogen receptor / HER2 receptor subtype",
+          "evidence": "Of the 95 participants, 53.7% (51/95) had ER-positive breast cancer, while 46.3% (44/95) had TNBC"
+        },
+        "Baseline mMRD-positive": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "evidence": "Detection of ctDNA at baseline was associated with a higher risk of an event [HR 9.4, 95% confidence interval (CI) 1.3-69.9, P = 0.0075; Figure 2A]."
+        },
+        "Baseline mMRD-negative": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "evidence": "Detection of ctDNA at baseline was associated with a higher risk of an event [HR 9.4, 95% confidence interval (CI) 1.3-69.9, P = 0.0075; Figure 2A]."
+        },
+        "Post-operative/follow-up mMRD-positive": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "evidence": "Detection of ctDNA (mMRD) during the post-operative and follow-up period was associated with worse EFS (Figure 4A; HR 17, 95% CI 6.0-48.0, P < 0.0001)."
+        },
+        "Post-operative/follow-up mMRD-negative": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "evidence": "Detection of ctDNA (mMRD) during the post-operative and follow-up period was associated with worse EFS (Figure 4A; HR 17, 95% CI 6.0-48.0, P < 0.0001)."
+        },
+        "Adjuvant-evaluable recurrent participants": {
+          "decision": "not-an-arm",
+          "note": "Subset of participants who experienced clinical recurrence with evaluable adjuvant plasma samples; not a treatment arm.",
+          "evidence": "Of the 22 participants with subsequent clinical recurrence, 16 had samples collected in the adjuvant setting that were evaluable for molecular lead time"
+        },
+        "Optimal gMRD-positive (conservative CHIP filter)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "evidence": "Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001"
+        },
+        "Optimal gMRD-negative (conservative CHIP filter)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "evidence": "Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001"
+        },
+        "Optimal gMRD-positive (liberal CHIP filter)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "evidence": "Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001"
+        },
+        "Optimal gMRD-negative (liberal CHIP filter)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "evidence": "Both conservative (P < 0.05; HR 6.4, 95% CI 2.4-17.0, P < 0.0001; Figure 5D) and liberal (P < 0.10; HR 9.4, 95% CI 3.3-27, P < 0.0001"
+        }
+      },
+      "endpoints": {
+        "Baseline methylation-based ctDNA (mMRD) detection": {
+          "decision": "none",
+          "note": "Baseline ctDNA biomarker positivity readout, not a canonical clinical outcome endpoint.",
+          "evidence": "The baseline ctDNA detection rate using methylation was 72.5% (67/93 samples)"
+        },
+        "Sensitivity of baseline mMRD for clinically confirmed recurrence": {
+          "decision": "none",
+          "note": "Diagnostic sensitivity metric for a ctDNA assay, not a canonical clinical outcome endpoint.",
+          "evidence": "The sensitivity and specificity of baseline ctDNA detection for clinically confirmed recurrence were 95% and 35%, respectively"
+        },
+        "Specificity of baseline mMRD for clinically confirmed recurrence": {
+          "decision": "none",
+          "note": "Diagnostic specificity metric for a ctDNA assay, not a canonical clinical outcome endpoint.",
+          "evidence": "The sensitivity and specificity of baseline ctDNA detection for clinically confirmed recurrence were 95% and 35%, respectively"
+        },
+        "Sensitivity of post-operative and follow-up mMRD for clinical recurrence": {
+          "decision": "none",
+          "note": "Diagnostic sensitivity metric for a ctDNA assay, not a canonical clinical outcome endpoint.",
+          "evidence": "The sensitivity and specificity of ctDNA detection in all participants via mMRD for a clinical event was 62.5% and 100%, respectively"
+        },
+        "Specificity of post-operative and follow-up mMRD for clinical recurrence": {
+          "decision": "none",
+          "note": "Diagnostic specificity metric for a ctDNA assay, not a canonical clinical outcome endpoint.",
+          "evidence": "The sensitivity and specificity of ctDNA detection in all participants via mMRD for a clinical event was 62.5% and 100%, respectively"
+        },
+        "Molecular lead time from post-operative or adjuvant mMRD detection to clinical recurrence": {
+          "decision": "none",
+          "note": "Biomarker lead-time interval between ctDNA detection and radiographic recurrence, not a canonical clinical outcome endpoint.",
+          "evidence": "The median lead time for all participants was 152 days (range 15-748 days"
+        },
+        "Somatic TP53 mutation detection in baseline plasma cfDNA": {
+          "decision": "none",
+          "note": "Baseline somatic mutation prevalence readout, not a canonical clinical outcome endpoint.",
+          "evidence": "TP53 mutations were predominantly pathogenic or likely pathogenic (73%, 28/40) and were significantly enriched in TNBC (29/44, 66%) compared with ER-positive tumors (10/51, 20%; Fisher’s exact P < 0.0001)."
+        }
+      }
+    }
+  }
+}

@@ -2,10 +2,12 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useAction, usePaginatedQuery, useQuery } from "convex/react";
 import { makeFunctionReference, type FunctionReference } from "convex/server";
-import { ArrowRight, ChevronDown, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Search, Sun } from "lucide-react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
+import "../editorialTokens.css";
 import "./style.css";
+import { useTheme } from "../useTheme";
 import { evals } from "../evalData";
 import type { InspectedRunSummary } from "../EvalRunPage";
 import { Copier, Reader } from "./Reader";
@@ -496,6 +498,7 @@ function Study({
 }
 
 function App() {
+  const [dark, toggleDark] = useTheme();
   const [url, set] = useState(() => {
     const redirected = resolveLegacyEvalRedirect(location.href);
     if (redirected) {
@@ -601,6 +604,15 @@ function App() {
                 <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
               </svg>
             </a>
+            <button
+              type="button"
+              className="theme-btn"
+              aria-label={dark ? "Use light mode" : "Use dark mode"}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleDark}
+            >
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <Copier key={url.href} value={url.href} title="Copy link" />
           </div>
         </nav>

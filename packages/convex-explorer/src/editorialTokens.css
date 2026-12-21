@@ -1,0 +1,106 @@
+/* Shared OnCo editorial design tokens — warm paper (light) + deep navy (dark).
+ * Imported by Evidence (/ /claims /decisions /graph /entities), Evals (/evals), and Ops (/ops).
+ * Every foreground/background token pair is held to WCAG AA (>= 4.5:1) by designTokens.test.ts.
+ */
+:root {
+  --ink: #17181d;
+  --prose: #292b33;
+  --dim: #555866;
+  --muted: #5f6370;
+  --blue: #203feb;
+  --blue-hover: #0d1b97;
+  --btn-bg: #203feb;
+  --btn-hover: #0d1b97;
+  --btn-ink: #ffffff;
+  --on-accent: #ffffff;
+  --hair: #d9d9de;
+  --hair-soft: #e8e7e2;
+  --control-border: #878995;
+  --sep: #616794;
+  --tint: #eef0ff;
+  --tint-hover: #dfe4ff;
+  --tint-hair: #c9d1ff;
+  --paper: #fdfcf9;
+  --surface: #ffffff;
+  --stone: #f4f2ec;
+  --rust: #9a420f;
+  --rust-bg: #fbf3ee;
+  --rust-hover: #f4dfd2;
+  --rust-hair: #e8ccb9;
+  --ok: #166534;
+  --ok-bg: #e8f5ee;
+  --ok-hair: #c5e1cf;
+  --bad: #9f1239;
+  --bad-bg: #ffe4e6;
+  --purple: #5b3b8c;
+  --purple-bg: #f2ecfb;
+  --purple-surface: #faf8fd;
+  --purple-hair: #dcd0ee;
+  --teal: #165a73;
+  --teal-bg: #eaf4f7;
+  --teal-hair: #bae0fd;
+  --amber-pill: #8a4b08;
+  --amber-pill-bg: #fdf3e7;
+  --amber-pill-hair: #edd4b4;
+  --ops-cache-read: #7482d8;
+  --hero-top: #fdfcf9;
+  --hero-bottom: #f4f2ec;
+  --canvas-well: #f4f2ec;
+  --canvas-card: #fdfcf9;
+  --shadow-sm: rgba(23, 24, 29, 0.06);
+  --shadow-lg: rgba(15, 17, 26, 0.16);
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --sans: "Public Sans Variable", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ececf4;
+  --prose: #d7d9e5;
+  --dim: #a4a8bc;
+  --muted: #9499b1;
+  --blue: #8a96ff;
+  --blue-hover: #b4bdfc;
+  --btn-bg: #4f46e5;
+  --btn-hover: #574fda;
+  --btn-ink: #ffffff;
+  --on-accent: #0f0f1a;
+  --hair: #36364e;
+  --hair-soft: #24243a;
+  --control-border: #6c708d;
+  --sep: #9499b1;
+  --tint: #1e1b4b;
+  --tint-hover: #2b2768;
+  --tint-hair: #433f8a;
+  --paper: #0f0f1a;
+  --surface: #161625;
+  --stone: #161625;
+  --rust: #fbbf24;
+  --rust-bg: #2a2117;
+  --rust-hover: #3b2c1d;
+  --rust-hair: #5c4324;
+  --ok: #4ade80;
+  --ok-bg: #122b20;
+  --ok-hair: #1f513b;
+  --bad: #fda4af;
+  --bad-bg: #3a1622;
+  --purple: #c4b5fd;
+  --purple-bg: #241b3a;
+  --purple-surface: #1b162d;
+  --purple-hair: #44336b;
+  --teal: #38bdf8;
+  --teal-bg: #132938;
+  --teal-hair: #1c4d70;
+  --amber-pill: #fbbf24;
+  --amber-pill-bg: #2a2117;
+  --amber-pill-hair: #5c4324;
+  --ops-cache-read: #6366f1;
+  --hero-top: #131324;
+  --hero-bottom: #0f0f1a;
+  --canvas-well: #111120;
+  --canvas-card: #19192b;
+  --shadow-sm: rgba(0, 0, 0, 0.35);
+  --shadow-lg: rgba(0, 0, 0, 0.58);
+}

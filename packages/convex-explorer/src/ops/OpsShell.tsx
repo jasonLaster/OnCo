@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Moon, Sun } from "lucide-react";
 import { HOUR_MS, opsSectionPath, whenPt, type CurvesData, type OpsSection } from "./opsModel";
+import { useTheme } from "../useTheme";
 import "./ops.css";
 
 const NAV_TABS: readonly { id: OpsSection; label: string }[] = [
@@ -98,6 +99,7 @@ export function OpsShell({
   standalone?: boolean;
   children: ReactNode;
 }) {
+  const [dark, toggleDark] = useTheme();
   const defaults = DEFAULT_HEADLINES[section];
   const now = curves ? Date.parse(curves.generatedAt) : undefined;
   const latest = curves?.latestJobAt ? Date.parse(curves.latestJobAt) : null;
@@ -176,7 +178,18 @@ export function OpsShell({
               Ops
             </a>
           </div>
-          <CopyLinkButton />
+          <div className="ops-bar-actions">
+            <button
+              type="button"
+              className="ops-theme-btn"
+              aria-label={dark ? "Use light mode" : "Use dark mode"}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleDark}
+            >
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <CopyLinkButton />
+          </div>
         </nav>
       </header>
       <main className="ops-main" tabIndex={-1}>

@@ -928,7 +928,9 @@ export function Inspector({
           ))}
         </div>
 
-        <h1 className="dossier-statement">{row.statement}</h1>
+        <h1 className={"dossier-statement" + (row.statement.length > 140 ? " is-long" : "")}>
+          {row.statement}
+        </h1>
 
         <div className="standing-strip">
           <div className="standing-cell">
@@ -942,10 +944,11 @@ export function Inspector({
             <small>Clinical role</small>
             {primaryDecision ? (
               <a
-                className="u-link"
+                className="standing-link"
                 href={decisionHref(primaryDecision.sliceId, primaryDecision.id, row.claimId)}
               >
-                {primaryDecision.title} <ArrowRight size={13} />
+                {primaryDecision.title}
+                <ArrowRight size={13} aria-hidden="true" />
               </a>
             ) : (
               <strong>{standing.detail}</strong>

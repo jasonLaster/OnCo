@@ -273,7 +273,7 @@ export function DecisionsContent({
               )}
 
               {rows.length > 1 && (
-                <div className="dossier-tabs" style={{ position: "static", marginTop: 14 }}>
+                <div className="dossier-tabs is-decisions-tabs" style={{ position: "static", marginTop: 12 }}>
                   <div className="switch" role="group" aria-label="Decision models in this slice">
                     {rows.map(r => {
                       const parsed = parseDecisionModel(r);
@@ -285,7 +285,7 @@ export function DecisionsContent({
                           aria-current={selectedRow?.key === r.key ? "page" : undefined}
                           href={decisionHref(activeSlice.id, parsed.id, traceClaimId || undefined)}
                         >
-                          {parsed.title.length > 42 ? parsed.title.slice(0, 40) + "…" : parsed.title}
+                          {parsed.title}
                         </a>
                       );
                     })}
@@ -293,7 +293,7 @@ export function DecisionsContent({
                 </div>
               )}
 
-              <div className="dossier-body" style={{ paddingTop: 20 }}>
+              <div className="dossier-body" style={{ paddingTop: 14 }}>
                 {loading && !reports.length ? (
                   <div className="loading" role="status">
                     Reading decision models…

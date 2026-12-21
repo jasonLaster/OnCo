@@ -70,24 +70,24 @@ function Header({ page }: { page: Page }) {
         <div
           role="status"
           style={{
-            background: "#f4f2ec",
-            borderBottom: "1px solid #d9d9de",
-            color: "#222",
+            background: "var(--tint)",
+            borderBottom: "1px solid var(--border)",
+            color: "var(--ink)",
             fontSize: "13px",
             padding: "8px 16px",
             textAlign: "center",
           }}
         >
           Legacy Explorer (deprecated) — use the unified{" "}
-          <a href="/claims" style={{ color: "#203feb", textDecoration: "underline" }}>
+          <a href="/claims" style={{ color: "var(--accent)", textDecoration: "underline" }}>
             Claims
           </a>
           ,{" "}
-          <a href="/entities" style={{ color: "#203feb", textDecoration: "underline" }}>
+          <a href="/entities" style={{ color: "var(--accent)", textDecoration: "underline" }}>
             Entities
           </a>
           , and{" "}
-          <a href="/evals" style={{ color: "#203feb", textDecoration: "underline" }}>
+          <a href="/evals" style={{ color: "var(--accent)", textDecoration: "underline" }}>
             Evals
           </a>{" "}
           reader.

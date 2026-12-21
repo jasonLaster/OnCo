@@ -1,0 +1,276 @@
+{
+  "40971094": [
+    {
+      "id": "40971094-early",
+      "cohort": "p712-early",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer",
+      "groups": [
+        {
+          "group": "Neoadjuvant chemotherapy with checkpoint inhibition",
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "Pathology after neoadjuvant therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "Study design and patients",
+        "text": "Two early-stage TNBC patients received neoadjuvant chemotherapy combined with immune checkpoint inhibitors (ICIs); one achieved a pathological complete response (pCR, defined as the response), and the other did not (non-pCR, defined as the no-response)."
+      }
+    },
+    {
+      "id": "40971094-advanced",
+      "cohort": "p712-advanced",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "endpoint": "Investigator-described response",
+      "endpointType": "surrogate",
+      "population": "Advanced triple-negative breast cancer",
+      "groups": [
+        {
+          "group": "First-line chemoimmunotherapy",
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "assessment": "Response during first-line treatment, criteria unspecified",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "Study design and patients",
+        "text": "Additionally, two advanced TNBC patients receiving first-line chemoimmunotherapy were included, with blood samples collected before and after treatment; one response and the other did not (Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "40971094-tcga",
+      "cohort": "p712-tcga",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer",
+      "groups": [
+        {
+          "group": "Higher CD8Teff infiltration"
+        },
+        {
+          "group": "Lower CD8Teff infiltration"
+        }
+      ],
+      "direction": "Favourable association with higher CD8Teff infiltration",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff infiltration defines \"Hot\" tumors and predicts better clinical outcomes",
+        "text": "Kaplan–Meier survival analysis demonstrated that higher levels of CD8Teff cells were significantly associated with improved progression-free survival (PFS) (Fig. 4g) in patients from the TCGA cohort and overall survival (OS) (Fig. 4h) in patients from the Sun Yat-Sen Memorial Hospital, Sun Yat-Sen University (SYSMH) cohort."
+      }
+    },
+    {
+      "id": "40971094-sysmh",
+      "cohort": "p712-sysmh",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Sun Yat-Sen Memorial Hospital breast cancer",
+      "groups": [
+        {
+          "group": "Higher CD8Teff infiltration"
+        },
+        {
+          "group": "Lower CD8Teff infiltration"
+        }
+      ],
+      "direction": "Favourable association with higher CD8Teff infiltration",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff infiltration defines \"Hot\" tumors and predicts better clinical outcomes",
+        "text": "Kaplan–Meier survival analysis demonstrated that higher levels of CD8Teff cells were significantly associated with improved progression-free survival (PFS) (Fig. 4g) in patients from the TCGA cohort and overall survival (OS) (Fig. 4h) in patients from the Sun Yat-Sen Memorial Hospital, Sun Yat-Sen University (SYSMH) cohort."
+      }
+    },
+    {
+      "id": "40971094-lung",
+      "cohort": "p712-lung",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Checkpoint inhibitor recipients with non-small cell lung cancer in GSE126044 and GSE135222",
+      "groups": [
+        {
+          "group": "Higher CD8Teff infiltration"
+        },
+        {
+          "group": "Lower CD8Teff infiltration"
+        }
+      ],
+      "direction": "Favourable association with higher CD8Teff infiltration",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff infiltration defines \"Hot\" tumors and predicts better clinical outcomes",
+        "text": "In the non-small cell lung cancer (NSCLC) ICIs cohorts (GSE126044 and GSE135222), higher CD8Teff levels were associated with improved PFS (Fig. 4i), while the melanoma ICIs (PRJEB23709) dataset confirmed a similar trend for OS (Fig. 4j)."
+      }
+    },
+    {
+      "id": "40971094-mel",
+      "cohort": "p712-mel",
+      "kind": "stated-comparison",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Checkpoint inhibitor recipients with melanoma in PRJEB23709",
+      "groups": [
+        {
+          "group": "Higher CD8Teff infiltration"
+        },
+        {
+          "group": "Lower CD8Teff infiltration"
+        }
+      ],
+      "direction": "Trend favouring higher CD8Teff infiltration",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff infiltration defines \"Hot\" tumors and predicts better clinical outcomes",
+        "text": "In the non-small cell lung cancer (NSCLC) ICIs cohorts (GSE126044 and GSE135222), higher CD8Teff levels were associated with improved PFS (Fig. 4i), while the melanoma ICIs (PRJEB23709) dataset confirmed a similar trend for OS (Fig. 4j)."
+      }
+    },
+    {
+      "id": "40971094-mel-d",
+      "cohort": "p712-mel",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Survival",
+      "endpointType": "clinical",
+      "population": "Melanoma treated with checkpoint inhibitors",
+      "groups": [
+        "Higher infiltration by dendritic cells",
+        "Lower infiltration by dendritic cells"
+      ],
+      "direction": "Longer survival with higher infiltration",
+      "hypothesisTest": {
+        "pValue": 0.0013
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+        "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+      }
+    },
+    {
+      "id": "40971094-mel-c",
+      "cohort": "p712-mel",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Survival",
+      "endpointType": "clinical",
+      "population": "Melanoma treated with checkpoint inhibitors",
+      "groups": [
+        "Higher infiltration by conventional dendritic cells",
+        "Lower infiltration by conventional dendritic cells"
+      ],
+      "direction": "Longer survival with higher infiltration",
+      "hypothesisTest": {
+        "pValue": 0.0057
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+        "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+      }
+    },
+    {
+      "id": "40971094-lung-d",
+      "cohort": "p712-lung",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Survival",
+      "endpointType": "clinical",
+      "population": "Non-small cell lung cancer treated with checkpoint inhibitors",
+      "groups": [
+        "Higher infiltration by dendritic cells",
+        "Lower infiltration by dendritic cells"
+      ],
+      "direction": "Longer survival with higher infiltration",
+      "hypothesisTest": {
+        "pValue": 0.02
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+        "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+      }
+    },
+    {
+      "id": "40971094-lung-c",
+      "cohort": "p712-lung",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Survival",
+      "endpointType": "clinical",
+      "population": "Non-small cell lung cancer treated with checkpoint inhibitors",
+      "groups": [
+        "Higher infiltration by conventional dendritic cells",
+        "Lower infiltration by conventional dendritic cells"
+      ],
+      "direction": "Longer survival with higher infiltration",
+      "hypothesisTest": {
+        "pValue": 0.024
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+        "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "ResNet with self-attention",
+      "predictionTask": "Classify tumours as enriched or sparse in CD8 effector T cells",
+      "evaluationPopulation": "TCGA triple-negative breast cancer training group",
+      "evaluationUnit": "Tumour pathology image",
+      "metric": "auroc",
+      "auroc": 0.823,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "AI-based spatial mapping of CD8Teff enables precision stratification",
+        "text": "The reliability of CD8Teff identification was validated, achieving an AUC of 0.823 in the training group and 0.805 in the validation group, confirming the accuracy of AI-driven immune cell classification (Fig. 8c, d)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "ResNet with self-attention",
+      "predictionTask": "Classify tumours as enriched or sparse in CD8 effector T cells",
+      "evaluationPopulation": "TCGA triple-negative breast cancer validation group",
+      "evaluationUnit": "Tumour pathology image",
+      "metric": "auroc",
+      "auroc": 0.805,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "location": "AI-based spatial mapping of CD8Teff enables precision stratification",
+        "text": "The reliability of CD8Teff identification was validated, achieving an AUC of 0.823 in the training group and 0.805 in the validation group, confirming the accuracy of AI-driven immune cell classification (Fig. 8c, d)."
+      }
+    }
+  ]
+}

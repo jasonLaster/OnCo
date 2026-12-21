@@ -1,0 +1,56 @@
+{
+  "pmid": "40971094",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Higher CD8Teff infiltration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8Teff",
+      "evidence": "Kaplan–Meier survival analysis demonstrated that higher levels of CD8Teff cells were significantly associated with improved progression-free survival (PFS) (Fig. 4g) in patients from the TCGA cohort and overall survival (OS) (Fig. 4h) in patients from the Sun Yat-Sen Memorial Hospital, Sun Yat-Sen University (SYSMH) cohort."
+    },
+    "Lower CD8Teff infiltration": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CD8Teff",
+      "evidence": "Kaplan–Meier survival analysis demonstrated that higher levels of CD8Teff cells were significantly associated with improved progression-free survival (PFS) (Fig. 4g) in patients from the TCGA cohort and overall survival (OS) (Fig. 4h) in patients from the Sun Yat-Sen Memorial Hospital, Sun Yat-Sen University (SYSMH) cohort."
+    },
+    "Higher infiltration by dendritic cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DC",
+      "evidence": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+    },
+    "Lower infiltration by dendritic cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "DC",
+      "evidence": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+    },
+    "Higher infiltration by conventional dendritic cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "cDC",
+      "evidence": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+    },
+    "Lower infiltration by conventional dendritic cells": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "cDC",
+      "evidence": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+    }
+  },
+  "endpoints": {
+    "Investigator-described response": {
+      "decision": "none",
+      "note": "The advanced cohort response criteria are unspecified."
+    },
+    "Survival": {
+      "decision": "none",
+      "note": "The quoted test does not identify a specific survival endpoint."
+    },
+    "Classify tumours as enriched or sparse in CD8 effector T cells": {
+      "decision": "none",
+      "note": "The image classifier measures immune cell content."
+    }
+  }
+}

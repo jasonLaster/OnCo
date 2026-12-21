@@ -1,0 +1,721 @@
+{
+  "36074219": [
+    {
+      "id": "p36074219-px65-overall",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "Overall CTC-related gene transcript positivity (at least one marker above threshold) after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 23, "denominator": 60, "percent": 38.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 14, "denominator": 41, "percent": 34.1 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 9, "denominator": 19, "percent": 47.4 },
+        { "group": "Healthy donors", "numerator": 1, "denominator": 26, "percent": 3.8 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.397,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "Overall | 23 (38.3%) | 14 (34.1%) | 9 (47.4%) | 0.397 | 1 (3.8%)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "The Fisher Exact Test was performed to examine the relation between marker positivity and stage of disease at time of blood draw (early vs. metastatic)"
+      }
+    },
+    {
+      "id": "p36074219-px65-epcam",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "EpCAM transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "EpCAM",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 9, "denominator": 60, "percent": 15.0 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 3, "denominator": 41, "percent": 7.3 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 6, "denominator": 19, "percent": 31.6 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "EpCAM | 9 (15.0%) | 3 (7.3%) | 6 (31.6%) | 0.023 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Pre-amplified gene expression levels of EpCAM and CK19 exhibited significantly higher prevalence in metastatic BC when compared with early BC (EpCAM: 31.3% vs. 7.3%; CK19: 21.1% vs. 2.4%).",
+        "note": "Results text and Abstract print 31.3% for metastatic breast cancer EpCAM positivity, whereas Table 1 prints 6 (31.6%), which matches 6/19 = 31.58%."
+      }
+    },
+    {
+      "id": "p36074219-px65-ck19",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "CK19 transcript positivity (TaqMan qPCR) after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "CK19",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 5, "denominator": 60, "percent": 8.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 1, "denominator": 41, "percent": 2.4 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 4, "denominator": 19, "percent": 21.1 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "CK19 | 5 (8.3%) | 1 (2.4%) | 4 (21.1%) | 0.031 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-ck19-fret",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "CK19-FRET transcript positivity (LightCycler without pre-amplification) after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "CK19",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by LightCycler FRET qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 5, "denominator": 60, "percent": 8.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 2, "denominator": 41, "percent": 4.8 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 3, "denominator": 19, "percent": 15.8 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.314,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "CK19-FRET | 5 (8.3%) | 2 (4.8%) | 3 (15.8%) | 0.314 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Using a published protocol employing highly specific CK19 primers and FRET probes without prior pre-amplification, CK19 transcripts were detected in none of the 26 HD samples, but in 5/60 BC samples (4/19 (21.1%) metastatic BC, 2/41 (4.9%) early BC).",
+        "note": "Results text prints 4/19 (21.1%) metastatic and 2/41 (4.9%) early (summing to 6 rather than 5/60), whereas Table 1 prints 3 (15.8%) metastatic and 2 (4.8%) early (summing to 5/60 and matching Fisher exact p = 0.314; 2/41 rounds to 4.9% rather than Table 1's printed 4.8%)."
+      }
+    },
+    {
+      "id": "p36074219-px65-scgb2a2",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "SCGB2A2 transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "SCGB2A2",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 4, "denominator": 60, "percent": 6.7 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 1, "denominator": 41, "percent": 2.4 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 3, "denominator": 19, "percent": 15.8 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.089,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "SCGB2A2 | 4 (6.7%) | 1 (2.4%) | 3 (15.8%) | 0.089 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-mal2",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "MAL2 transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "MAL2",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 14, "denominator": 60, "percent": 23.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 10, "denominator": 41, "percent": 24.4 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 4, "denominator": 19, "percent": 21.1 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "MAL2 | 14 (23.3%) | 10 (24.4%) | 4 (21.1%) | 1 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-emp2",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "EMP2 transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "EMP2",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 9, "denominator": 60, "percent": 15.0 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 6, "denominator": 41, "percent": 14.6 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 3, "denominator": 19, "percent": 15.8 },
+        { "group": "Healthy donors", "numerator": 1, "denominator": 26, "percent": 3.8 }
+      ],
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "EMP2 | 9 (15.0%) | 6 (14.6%) | 3 (15.8%) | 1 | 1 (3.8%)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-ppic",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "PPIC transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "PPIC",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 8, "denominator": 60, "percent": 13.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 6, "denominator": 41, "percent": 14.6 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 2, "denominator": 19, "percent": 10.5 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "PPIC | 8 (13.3%) | 6 (14.6%) | 2 (10.5%) | 1 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-hjurp",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "HJURP transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "HJURP",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 9, "denominator": 60, "percent": 15.0 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 5, "denominator": 41, "percent": 12.2 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 4, "denominator": 19, "percent": 21.1 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.445,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "HJURP | 9 (15.0%) | 5 (12.2%) | 4 (21.1%) | 0.445 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-scl6a8",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "SCL6A8 (SLC6A8) transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "SLC6A8",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 5, "denominator": 60, "percent": 8.3 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 3, "denominator": 41, "percent": 7.3 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 2, "denominator": 19, "percent": 10.5 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.648,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "SCL6A8 | 5 (8.3%) | 3 (7.3%) | 2 (10.5%) | 0.648 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "id": "p36074219-px65-ccne2",
+      "cohort": "p707-sajdik-bc",
+      "kind": "reported-percentage",
+      "endpoint": "CCNE2 transcript positivity after single-step Parsortix GEN3D6.5 enrichment",
+      "endpointType": "biomarker",
+      "biomarker": "CCNE2",
+      "population": "Treatment-naive breast cancer patients (early stage I to II and metastatic stage IV) and female healthy donors at Vienna General Hospital",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At blood draw before treatment, single-step Parsortix GEN3D6.5 microfluidic enrichment followed by TaqMan qPCR",
+      "groups": [
+        { "group": "All breast cancer", "numerator": 10, "denominator": 60, "percent": 16.7 },
+        { "group": "Early breast cancer (stage I to II)", "numerator": 6, "denominator": 41, "percent": 14.6 },
+        { "group": "Metastatic breast cancer (stage IV)", "numerator": 4, "denominator": 19, "percent": 21.1 },
+        { "group": "Healthy donors", "numerator": 0, "denominator": 26, "percent": 0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.711,
+        "relation": "equal",
+        "test": "Fisher exact test (early vs metastatic breast cancer)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 1",
+        "text": "CCNE2 | 10 (16.7%) | 6 (14.6%) | 4 (21.1%) | 0.711 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | All BC (n = 60) | early BC (n = 41) | metastatic BC (n = 19) | p | HD (n = 26)"
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["TaqMan CK19 qPCR positivity", "LightCycler FRET CK19 qPCR positivity"],
+      "population": "Treatment-naive breast cancer patients (n = 60) after single-step Parsortix GEN3D6.5 enrichment",
+      "analysisUnit": "patients",
+      "coefficient": "cohen-kappa",
+      "value": 0.74,
+      "n": 60,
+      "biomarker": "CK19",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Results",
+        "text": "A substantial level of concordance of Taqman® and LC technologies was observed (Cohen’s κ = 0.74; 95% CI 0.34–1.16), as well as of CK19- and SCGB2A2-positivity (Cohen’s κ = 0.86; 95% CI 0.46–1.27)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the gene expression levels of selected markers in blood samples from 26 female HD and 60 BC patients were assessed."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["CK19 transcript positivity", "SCGB2A2 transcript positivity"],
+      "population": "Treatment-naive breast cancer patients (n = 60) after single-step Parsortix GEN3D6.5 enrichment",
+      "analysisUnit": "patients",
+      "coefficient": "cohen-kappa",
+      "value": 0.86,
+      "n": 60,
+      "biomarker": "CK19 and SCGB2A2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Results",
+        "text": "A substantial level of concordance of Taqman® and LC technologies was observed (Cohen’s κ = 0.74; 95% CI 0.34–1.16), as well as of CK19- and SCGB2A2-positivity (Cohen’s κ = 0.86; 95% CI 0.46–1.27)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the gene expression levels of selected markers in blood samples from 26 female HD and 60 BC patients were assessed."
+      }
+    },
+    {
+      "id": "p36074219-dg65-overall-ppa",
+      "cohort": "p707-sajdik-dg65",
+      "kind": "reported-percentage",
+      "endpoint": "Positive percent agreement of two-step DG6.5 enrichment relative to single-step PX6.5 enrichment for overall CTC-related transcript positivity",
+      "endpointType": "biomarker",
+      "population": "Paired breast cancer blood samples (n = 24; 8 early, 16 metastatic) positive on single-step PX6.5 enrichment",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Paired blood draw processed by single-step PX6.5 and two-step density gradient plus GEN3D6.5 (DG6.5)",
+      "groups": [
+        { "group": "DG6.5 positive among PX6.5-positive samples", "numerator": 10, "denominator": 12, "percent": 83.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Results",
+        "text": "Overall, 10 of 12 PX6.5-positive samples remained positive after combined enrichment (PPA 83.3%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "paired blood samples from 24 BC patients (early BC n = 8, metastatic BC n = 16)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["Single-step PX6.5 overall transcript positivity", "Two-step DG6.5 overall transcript positivity"],
+      "population": "Paired breast cancer blood samples (n = 24; 8 early, 16 metastatic)",
+      "analysisUnit": "specimens",
+      "coefficient": "concordance",
+      "value": 0.17,
+      "n": 24,
+      "hypothesisTest": {
+        "pValue": 0.114,
+        "relation": "equal",
+        "test": "McNemar test (PX6.5 vs DG6.5)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 2",
+        "text": "Overall | Pos Neg | 10 8 | 2 4 | 0.114 | 83.3 | 33.3 | 0.17"
+      },
+      "context": {
+        "location": "Results",
+        "text": "paired blood samples from 24 BC patients (early BC n = 8, metastatic BC n = 16)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["Single-step PX6.5 EMP2 positivity", "Two-step DG6.5 EMP2 positivity"],
+      "population": "Paired breast cancer blood samples (n = 24; 8 early, 16 metastatic)",
+      "analysisUnit": "specimens",
+      "coefficient": "concordance",
+      "value": 0.25,
+      "n": 24,
+      "biomarker": "EMP2",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "test": "McNemar test (PX6.5 vs DG6.5)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 2",
+        "text": "EMP2 | Pos Neg | 2 9 | 0 13 | 0.008 | 100.0 | 59.1 | 0.25"
+      },
+      "context": {
+        "location": "Results",
+        "text": "paired blood samples from 24 BC patients (early BC n = 8, metastatic BC n = 16)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["Single-step PX6.5 SCL6A8 positivity", "Two-step DG6.5 SCL6A8 positivity"],
+      "population": "Paired breast cancer blood samples (n = 24; 8 early, 16 metastatic)",
+      "analysisUnit": "specimens",
+      "coefficient": "concordance",
+      "value": -0.08,
+      "n": 24,
+      "biomarker": "SLC6A8",
+      "hypothesisTest": {
+        "pValue": 0.027,
+        "relation": "equal",
+        "test": "McNemar test (PX6.5 vs DG6.5)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 2",
+        "text": "SCL6A8 | Pos Neg | 2 11 | 2 9 | 0.027 | 50.0 | 45.0 | -0.08"
+      },
+      "context": {
+        "location": "Results",
+        "text": "paired blood samples from 24 BC patients (early BC n = 8, metastatic BC n = 16)."
+      }
+    },
+    {
+      "id": "p36074219-dg10-overall",
+      "cohort": "p707-sajdik-dg10",
+      "kind": "observed-proportion",
+      "endpoint": "Overall CTC-related transcript positivity in both single-step PX6.5 and two-step DG10 enrichment",
+      "endpointType": "biomarker",
+      "population": "Paired early breast cancer blood samples (n = 24)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Paired blood draw processed by single-step PX6.5 and two-step density gradient plus GEN3D10 (DG10)",
+      "groups": [
+        { "group": "Positive in both PX6.5 and DG10", "numerator": 4, "denominator": 24 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Results",
+        "text": "Overall, a poor concordance between the approaches was observed, with just 4/24 samples assigned as positive in both approaches due to transcript levels of at least one gene marker beyond the threshold (prevalence-adjusted bias-adjusted κ = 0.33)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": ["Single-step PX6.5 overall transcript positivity", "Two-step DG10 overall transcript positivity"],
+      "population": "Paired early breast cancer blood samples (n = 24)",
+      "analysisUnit": "specimens",
+      "coefficient": "concordance",
+      "value": 0.33,
+      "n": 24,
+      "hypothesisTest": {
+        "pValue": 0.077,
+        "relation": "equal",
+        "test": "McNemar test (PX6.5 vs DG10)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550727/",
+        "location": "Table 3",
+        "text": "Overall | Pos Neg | 4 7 | 1 12 | 0.077 | 36.4 | 92.3 | 0.33"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In a subset of 24 paired blood samples from early BC patients, the standard single-step PX6.5 enrichment was compared to the previously used DG10 two-step protocol [10]."
+      }
+    }
+  ],
+  "32790691": [
+    {
+      "id": "p32790691-ctc-patient-positivity",
+      "cohort": "p707-drucker-mbc-patients",
+      "kind": "reported-percentage",
+      "endpoint": "Patient-level circulating tumour cell detection",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells (pan-CK/CK-7/vimentin positive, CD45 negative)",
+      "population": "Recurrent or newly diagnosed metastatic breast cancer patients enrolled at the Nova Scotia Cancer Centre",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Peripheral blood CTC enrichment by RosetteSep and/or ScreenCell Cyto filtration with immunocytochemistry",
+      "groups": [
+        { "group": "All metastatic breast cancer patients", "numerator": 14, "denominator": 23, "percent": 61 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Table 3",
+        "text": "Yes | 14 (61%)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Characteristics | All patients (n = 23)"
+      }
+    },
+    {
+      "id": "p32790691-ctc-isolation-overall",
+      "cohort": "p707-drucker-mbc-isolations",
+      "kind": "reported-percentage",
+      "endpoint": "Isolation-level circulating tumour cell detection across all blood isolations",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells",
+      "population": "Separate blood isolations (n = 32) from 23 metastatic breast cancer patients",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Peripheral blood CTC enrichment by RosetteSep and/or ScreenCell Cyto filtration with immunocytochemistry",
+      "groups": [
+        { "group": "CTC-positive isolations", "numerator": 18, "denominator": 32, "percent": 56 }
+      ],
+      "missingData": "Two of 32 isolations (6%) were inconclusive due to poor staining on cytospin slides; 12 (38%) were negative.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Results",
+        "text": "Of the 32 isolations, 18 (56%) were positive for CTCs and 12 (38%) were negative while 2 (6%) were inconclusive due to poor staining on the cytospin slides."
+      }
+    },
+    {
+      "id": "p32790691-ctc-rosettesep-vs-screencell-positivity",
+      "cohort": "p707-drucker-mbc-isolations",
+      "kind": "reported-percentage",
+      "endpoint": "Isolation-level circulating tumour cell detection by enrichment platform",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells",
+      "population": "Blood isolations from 23 metastatic breast cancer patients processed by RosetteSep (n = 28) or ScreenCell Cyto filters (n = 8)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Peripheral blood CTC enrichment followed by immunocytochemistry",
+      "groups": [
+        { "group": "RosetteSep", "numerator": 15, "denominator": 28, "percent": 54 },
+        { "group": "ScreenCell Cyto filters", "numerator": 6, "denominator": 8, "percent": 75 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Results",
+        "text": "The RosetteSep™ method (n = 28) was able to detect CTCs in 54% of samples with an average of 0.55 CTCs/mL of blood while the ScreenCell® Cyto filters (n = 8) detected CTCs in 75% of the patient samples at an average of 4.2 CTCs/mL (Fig 5A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "where CTCs were detected in 54% (15/28) of MBC patients using the RosetteSep™ and 75% (6/8) with ScreenCell®."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "where CTCs were detected in 54% (15/28) of MBC patients using the RosetteSep™ and 75% (6/8) with ScreenCell®.",
+        "note": "Abstract and Discussion refer to 15/28 and 6/8 as MBC patients, whereas Results clarify that 28 and 8 are blood isolations/samples from 23 patients (including repeat draws and 6 paired isolations)."
+      }
+    },
+    {
+      "id": "p32790691-ctc-rosettesep-vs-screencell-count",
+      "cohort": "p707-drucker-mbc-isolations",
+      "kind": "continuous-summary",
+      "endpoint": "Mean circulating tumour cell concentration by enrichment platform",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells",
+      "population": "Blood isolations from 23 metastatic breast cancer patients processed by RosetteSep (n = 28) or ScreenCell Cyto filters (n = 8)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "measure": "Circulating tumour cell concentration",
+      "measureUnit": "CTCs/mL",
+      "groups": [
+        { "group": "ScreenCell Cyto filters", "n": 8, "summary": { "statistic": "mean", "value": 4.2 } },
+        { "group": "RosetteSep", "n": 28, "summary": { "statistic": "mean", "value": 0.55 } }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal",
+        "test": "Unpaired two-tailed t-test of unequal variance"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Results",
+        "text": "The ScreenCell® filters detected 4.2 CTCs/mL compared to 0.55 CTCs/mL by RosetteSep™; however, the difference was not significant (p = 0.29)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The RosetteSep™ method (n = 28) was able to detect CTCs in 54% of samples with an average of 0.55 CTCs/mL of blood while the ScreenCell® Cyto filters (n = 8) detected CTCs in 75% of the patient samples at an average of 4.2 CTCs/mL (Fig 5A)."
+      }
+    },
+    {
+      "id": "p32790691-ctc-paired-positivity",
+      "cohort": "p707-drucker-mbc-isolations",
+      "kind": "reported-percentage",
+      "endpoint": "Circulating tumour cell detection concordance in paired blood isolations processed by both RosetteSep and ScreenCell Cyto filters",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells",
+      "population": "Paired blood isolations (n = 6) from metastatic breast cancer patients processed with both RosetteSep and ScreenCell Cyto filters",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Head-to-head paired peripheral blood isolation by RosetteSep and ScreenCell Cyto filters",
+      "groups": [
+        { "group": "Detected by both RosetteSep and ScreenCell", "numerator": 5, "denominator": 6, "percent": 83 },
+        { "group": "Detected by ScreenCell only", "numerator": 1, "denominator": 6, "percent": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Results",
+        "text": "Of the 6 isolations using both methods, 5 (83%) of the isolations had CTC counts by both methods with an average of 0.2 CTCs/mL by RosetteSep™ compared to 0.6 CTCs/mL by ScreenCell® (Fig 5B). In one sample (17%), CTC were found by ScreenCell® isolation (1 CTC/mL) but not with RosetteSep™."
+      }
+    },
+    {
+      "id": "p32790691-ctc-paired-count",
+      "cohort": "p707-drucker-mbc-isolations",
+      "kind": "continuous-summary",
+      "endpoint": "Mean circulating tumour cell concentration in paired blood isolations",
+      "endpointType": "biomarker",
+      "biomarker": "Circulating tumour cells",
+      "population": "Paired blood isolations (n = 6) from metastatic breast cancer patients processed with both RosetteSep and ScreenCell Cyto filters",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "measure": "Circulating tumour cell concentration",
+      "measureUnit": "CTCs/mL",
+      "groups": [
+        { "group": "RosetteSep", "n": 6, "summary": { "statistic": "mean", "value": 0.2 } },
+        { "group": "ScreenCell Cyto filters", "n": 6, "summary": { "statistic": "mean", "value": 0.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425969/",
+        "location": "Results",
+        "text": "Of the 6 isolations using both methods, 5 (83%) of the isolations had CTC counts by both methods with an average of 0.2 CTCs/mL by RosetteSep™ compared to 0.6 CTCs/mL by ScreenCell® (Fig 5B)."
+      }
+    }
+  ]
+}

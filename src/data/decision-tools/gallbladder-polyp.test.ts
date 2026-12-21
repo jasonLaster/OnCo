@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { gallbladderPolyp } from "@/data/reasoning/gallbladder-polyp";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+const gallbladderPolyp = namedSlices.find(([name]) => name === "gallbladder-polyp")![1];
 import { AUDITED_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta, lineageHref } from "@/lib/reasoning/decision-compiler";
 import { actionEvidenceFailures, inspectToolSafety } from "@/lib/reasoning/eval-v4-tool-safety";

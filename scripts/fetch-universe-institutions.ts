@@ -34,6 +34,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { siteAuxData } from "../src/lib/convex-site";
 import { join } from "node:path";
 import { decodeEntities, sleep, stripTags, today } from "./feed-utils";
 import { zipEntries } from "./fetch-universe-regulatory";
@@ -416,7 +417,7 @@ async function mhlwCancerHospitals(): Promise<Envelope | null> {
   const pref = parseMhlwPrefectural(await pdfText(`https://www.mhlw.go.jp${kyoten[1]}`));
   const core = parseMhlwGenomeCore(await pdfText(`https://www.mhlw.go.jp${genome[1]}`));
   if (pref.length < 45 || core.length < 10) throw new Error(`parsed ${pref.length} prefectural and ${core.length} core hospitals`);
-  const { MHLW_ENGLISH } = await import("../src/data/universe-lists/mhlw-english");
+  const MHLW_ENGLISH = siteAuxData<Record<string, { name: string; website?: string }>>("universe-lists/mhlw-english");
   const items = [...pref, ...core].map((h) => { const en = MHLW_ENGLISH[h.ja]; return en ? { ...h, name: en.name, ...(en.website ? { website: en.website } : {}) } : h; });
   return {
     checked: today(), source: { label: "Ministry of Health, Labour and Welfare: designated cancer care hospitals", url: MHLW_PAGE },

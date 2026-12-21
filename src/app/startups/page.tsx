@@ -88,7 +88,7 @@ export default function Startups() {
             <h2 className="text-lg font-semibold tracking-tight">YC oncology</h2>
             <a href="https://github.com/yc-oss/api" rel="noopener" className="text-xs text-muted underline">Source: open YC directory dataset</a>
           </div>
-          <p className="text-sm text-muted max-w-3xl mb-3">Y Combinator companies whose stated work is cancer: detection, diagnostics, therapeutics, care delivery and the tools around them. Each one was checked against its YC profile and website. Click a batch to filter the table; the snapshot with every hit and how it was classified is in <code>src/data/universe-lists/yc-oncology.json</code>.</p>
+          <p className="text-sm text-muted max-w-3xl mb-3">Y Combinator companies whose stated work is cancer: detection, diagnostics, therapeutics, care delivery and the tools around them. Each one was checked against its YC profile and website. Click a batch to filter the table; the snapshot with every hit and how it was classified is stored in Convex (<code>aux/universe-lists/yc-oncology</code>).</p>
           <div className="flex flex-wrap gap-1.5">
             {batches.map((b) => { const n = yc.filter((c) => c.ycBatch === b).length; return <Link key={b} href={`/startups/?yc=${encodeURIComponent(b)}`} className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-xs hover:shadow-sm" title={`${ycBatchLabel(b)}: ${n} oncology ${n === 1 ? "company" : "companies"}`}><span className="font-medium">{b}</span><span className="text-muted tabular-nums">{n}</span></Link>; })}
           </div>

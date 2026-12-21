@@ -6,8 +6,18 @@ import { LABEL_SPECIFIC_SAFETY_RULES } from "./label-specific-safety";
 import { agents } from "@/data/interactions";
 import { decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import ledger from "@/data/recheck/source-snapshots.json";
+import { siteAuxData } from "@/lib/convex-site";
 import { clientTool, DECISION_TOOLS, enumerateAnswers, type DecisionTool } from "@/lib/decision-tools";
+
+const ledger = siteAuxData<{
+  papers: Array<{
+    pmid: string;
+    checkedOn: string;
+    source: string;
+    abstractSha256: string;
+    spanChecks: Array<{ resultId: string; field: string; spanSha256: string; found: boolean; match?: string; location: string }>;
+  }>;
+}>("recheck/source-snapshots");
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph, CitedResult } from "./argument";
 import { buildLineageContext, pubmedUrl, regulatoryForPassage, traceLineage, walkLineage, type LineageContext } from "./lineage";

@@ -482,12 +482,20 @@ export async function loadCorpus(root = REPO_ROOT): Promise<Corpus> {
   const { argumentGraph } = await import("../../../src/data/reasoning/index");
   const { paperResults } = await import("../../../src/data/paper-results");
   const paperIdsPath = resolve(root, "src/data/paper-ids.json");
-  const file = existsSync(paperIdsPath)
-    ? (JSON.parse(readFileSync(paperIdsPath, "utf8")) as {
-        ids?: Record<string, Hint>;
-        dois?: Record<string, Hint>;
-      })
-    : { ids: {}, dois: {} };
+  let file: { ids?: Record<string, Hint>; dois?: Record<string, Hint> } = { ids: {}, dois: {} };
+  if (existsSync(paperIdsPath)) {
+    file = JSON.parse(readFileSync(paperIdsPath, "utf8")) as {
+      ids?: Record<string, Hint>;
+      dois?: Record<string, Hint>;
+    };
+  } else if (root === REPO_ROOT) {
+    try {
+      const { paperIdsSnapshot } = await import("../../../src/data/paper-ids");
+      file = paperIdsSnapshot();
+    } catch {
+      file = { ids: {}, dois: {} };
+    }
+  }
   const idsMap = new Map<string, Hint>(Object.entries(file.ids ?? {}));
   const doisMap = new Map<string, Hint>(
     Object.entries(file.dois ?? {}).map(([doi, hint]) => [doi.toLowerCase(), hint]),

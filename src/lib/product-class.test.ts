@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { PRODUCT_CLASS_META, productClass, productLabel, type ProductClass } from "./product-class";
 import { placeholderKind } from "@/components/MoleculeSlot";
-import { tests } from "@/data/tests";
-import { mcedTests } from "@/data/mced-census-tests";
 
 const g = graph();
 const drugs = g.kind("drug");
@@ -27,8 +25,8 @@ describe("product class", () => {
     expect(cls("transpara")).toBe("device");
   });
 
-  it("classes every record in the two test files as something other than a medicine", () => {
-    const ids = [...tests, ...mcedTests].filter((e) => e.kind === "drug").map((e) => e.id);
+  it("classes every test-tagged product record as something other than a medicine", () => {
+    const ids = drugs.filter((e) => e.tags.includes("test") || e.id === "cancerguard").map((e) => e.id);
     expect(ids.length).toBeGreaterThan(20);
     const wrong = ids.filter((id) => cls(id) === "medicine");
     expect(wrong, `classed as medicines: ${wrong.join(", ")}`).toEqual([]);

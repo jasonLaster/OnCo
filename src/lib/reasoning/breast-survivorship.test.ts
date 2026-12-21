@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import batch from "@/data/paper-results-breast-survivorship-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
-import papers from "@/data/spikes/breast-survivorship-papers";
 import { graph as corpus } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { gradeClaim } from "./reasoner";
@@ -108,8 +107,28 @@ describe("breast survivorship", () => {
   });
 
   it("registers the model, binds every result and gives each new paper an incoming link", () => {
+    const BSURV_BATCH_PMIDS = [
+      "7848404", "8182811", "25738668", "26720025", "27230946", "29052503", "29718793", "29863451", "30371800",
+      "31161975", "34850043", "36493334", "36521078", "37133584", "38059899", "42214557", "42229584",
+    ] as const;
+    const BSURV_PAPER_IDS = [
+      "paper-poems-ovarian-protection", "paper-poems-final", "paper-promise-gim6-recovery", "paper-promise-gim6-final",
+      "paper-gnrha-ovarian-protection-ipd", "paper-asco-fertility-preservation-2025", "paper-positive-five-year",
+      "paper-pregnancy-brca-cohort", "paper-soft-text-eight-year", "paper-soft-text-twelve-year", "paper-soft-text-final",
+      "paper-asco-follow-up-2026", "paper-givio-surveillance", "paper-del-turco-surveillance",
+      "paper-palli-surveillance-update", "paper-follow-up-evidence-review", "paper-cochrane-breast-follow-up",
+      "paper-bcsc-surveillance-mri",
+    ] as const;
     expect(reasoningSlices.find(s => s.slice === "breast-survivorship")?.decisionIds).toEqual([model.id]);
-    expect([...graph.bindings.keys()].filter(id => id.startsWith("bsurv-")).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
+    const bsurvIds = BSURV_BATCH_PMIDS
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("bsurv-") ? [r.id] : [])))
+      .sort();
+    expect(bsurvIds).toHaveLength(39);
+    expect([...graph.bindings.keys()].filter(id => id.startsWith("bsurv-")).sort()).toEqual(bsurvIds);
+    for (const id of ["p172-soft-dfs", "p172-soft-her2", "p172-soft-distant"]) {
+      expect(paperResults["29863451"]?.some(r => "id" in r && r.id === id), id).toBe(true);
+      expect(graph.bindings.has(id), id).toBe(true);
+    }
     // POSITIVE measured live births in a single group. Its no-control objection remains open below.
     expect(graph.gradeClaim("bsurv-positive-birth")).toMatchObject({ basis: "prognostic-cohort", tier: "low" });
     for (const input of graph.inputs.filter(i => i.use === model.id)) {
@@ -118,6 +137,6 @@ describe("breast survivorship", () => {
         expect(standing).toMatchObject({ verdict: "contested", unsourcedValues: [], open: ["bsurv-positive-birth: defeater bsurv-positive-no-control"] });
       } else expect(standing.verdict, input.id).toBe("traceable");
     }
-    for (const { id } of papers.entities) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
+    for (const id of BSURV_PAPER_IDS) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
   });
 });

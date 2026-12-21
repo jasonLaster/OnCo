@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { colorectalAdjuvantChemotherapyCompiledConfig as config } from "@/data/compiled-tools/colorectal-adjuvant-chemotherapy";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { colonAdjuvant } from "@/data/reasoning/colon-adjuvant";
-import { rectalNeoadjuvant } from "@/data/reasoning/rectal-neoadjuvant";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type DecisionTool } from "@/lib/decision-tools";
 import { bindingModel, buildCardEvidenceMeta, compiledModelIds, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";
@@ -43,6 +41,8 @@ const rectal = decisionModels.find(m => m.id === "rectal-neoadjuvant-decision")!
 const aid = toolById(reference.id)!;
 const answers = enumerateAnswers(reference);
 const ids = reference.cards.map(c => c.id);
+const colonAdjuvant = namedSlices.find(([name]) => name === "colon-adjuvant")![1];
+const rectalNeoadjuvant = namedSlices.find(([name]) => name === "rectal-neoadjuvant")![1];
 const consumers = [...colonAdjuvant.consumers, ...rectalNeoadjuvant.consumers].filter(u => u.tool === reference.id);
 const consumerClaims = (card: string) => consumers.find(u => u.card === card)!.claims;
 

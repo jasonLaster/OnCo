@@ -4,8 +4,18 @@ import { GENOME_WIDE_MEASUREMENTS, MEASUREMENTS } from "./schema";
 import { MEASUREMENT_META, readoutsForDrug, readoutsForTarget, siblingReadouts, trialsNaming } from "./biomarkers";
 import { TUMOUR_TESTS } from "@/data/tumour-tests";
 import { assays } from "@/data/assays";
-import { BIOMARKER_SKIPS } from "@/data/biomarker-readouts-4";
-import { CDX_DEVICE_IDS } from "@/data/biomarker-readouts";
+import { CDX_DEVICE_IDS } from "@/data/cdx-fda-rows";
+
+const BIOMARKER_SKIPS: Array<{ name: string; reason: string }> = [
+  { name: "EGFR uncommon mutations (G719X, S768I, L861Q)", reason: "Afatinib's label covers them and the cobas test row lists them, but no exact label sentence was extractable from the openFDA copy in this pass; folded into the exon 19 and L858R pages pending a direct label read." },
+  { name: "KIT exon 11 and exon 9 mutations in GIST", reason: "Imatinib dosing by KIT exon 9 status is guideline-based (NCCN, ESMO) and no FDA companion diagnostic row exists; the cancer subtype page gist-kit-exon-11 carries the guideline content." },
+  { name: "NRG1 fusion", reason: "Zenocutuzumab's label was not fetched in this pass (brand Bizengri not in the label batch); the tumour-board matrix row nrg1 remains the pointer." },
+  { name: "EZH2 mutation (follicular lymphoma)", reason: "The cobas EZH2 Mutation Test row and Tazverik label exist, but tazemetostat's indication text was not extracted in this pass." },
+  { name: "KMT2A rearrangement", reason: "Revuforj label and the Cytocell KMT2A FISH row exist; deferred to keep this wave within budget. The cancer page aml-npm1-kmt2a covers the indication." },
+  { name: "MAGE-A4 expression", reason: "Covered inside the HLA-A*02:01 record (Tecelra companion diagnostics) rather than as its own readout; a MAGE-A4 target exists (mage-a4) and a separate readout can be split out later." },
+  { name: "PD-L1 for durvalumab (EU PACIFIC >= 1%) and other EMA-only thresholds", reason: "Only US labels were read; EMA SmPC thresholds (for example durvalumab TC >= 1% after chemoradiation) need the EPAR fetch and are left for the regional-approvals pass." },
+  { name: "Homologous recombination deficiency by non-Myriad assays (FoundationOne LOH)", reason: "The rucaparib ARIEL LOH-high cut-off (16 percent) was not verified against a label sentence in this pass; the hrd-positive record covers the myChoice rule only." },
+];
 
 const g = graph();
 const readouts = g.kind("biomarker");

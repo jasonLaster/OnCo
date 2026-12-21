@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { latestOnsAllianceRelease, nhsAlliancesFromOns, parseNhsAlliances, parseOnsAlliances } from "./fetch-universe";
-import snapshot from "../src/data/universe-lists/nhs-cancer-alliances.json";
+import { siteAuxData } from "../src/lib/convex-site";
+
+const snapshot = siteAuxData<{ total: number; source: { url: string }; items: Array<{ name: string; website: string; code?: string }> }>("universe-lists/nhs-cancer-alliances");
 
 /**
  * The NHS Cancer Alliance list (issue #336): NHS England's page answers scripts with an empty bot challenge, so the

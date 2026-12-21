@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { nasopharyngealCarcinoma } from "@/data/reasoning/nasopharyngeal-carcinoma";
-import npcPapers from "@/data/spikes/nasopharyngeal-carcinoma-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -33,9 +32,22 @@ describe("Nasopharyngeal carcinoma", () => {
     }
   });
 
+const NPC_PAPER_IDS = [
+  "paper-gemcitabine-cisplatin-induction-final-survival-npc-jco-2022",
+  "paper-dipper-adjuvant-camrelizumab-npc-jama-2025",
+  "paper-gem20110714-final-survival-npc-jco-2021",
+  "paper-captain-1st-five-year-survival-npc-jama-oncol-2026",
+  "paper-rationale-309-tislelizumab-npc-cancer-cell-2023",
+  "paper-rationale-309-three-year-npc-jama-oncol-2026",
+  "paper-keynote-122-pembrolizumab-npc-ann-oncol-2023",
+  "paper-polaris-02-toripalimab-npc-jco-2021",
+] as const;
+
   it("links every new paper from a trial", () => {
-    for (const paper of npcPapers.entities.filter(e => e.kind === "paper")) {
-      const linked = graph().kind("trial").some(t => t.keyPapers?.includes(paper.id!));
+    for (const id of NPC_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      const linked = graph().kind("trial").some(t => t.keyPapers?.includes(paper.id));
       expect(linked, paper.id).toBe(true);
     }
   });

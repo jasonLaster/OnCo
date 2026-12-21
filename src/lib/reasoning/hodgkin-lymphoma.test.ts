@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { hodgkinLymphoma } from "@/data/reasoning/hodgkin-lymphoma";
 import * as s from "@/data/reasoning/hodgkin-lymphoma/situations";
-import papers from "@/data/spikes/hodgkin-lymphoma-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -12,9 +11,17 @@ const g = argumentGraph();
 const model = decisionModels.find(m => m.id === "hodgkin-lymphoma-decision")!;
 const option = (patient: Situation, id: string) => evaluateDecision(g, model, patient).find(o => o.id === id)!;
 
+const HODGKIN_PAPER_IDS = [
+  "paper-echelon-1-six-year-survival",
+  "paper-aethera-five-year-pfs",
+] as const;
+
 describe("Classical Hodgkin lymphoma", () => {
   it("links both new reports from their trials and registers every cited cohort", () => {
-    for (const paper of papers.entities) {
+    for (const id of HODGKIN_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      if (paper.kind !== "paper") continue;
       expect(paper.trials).toHaveLength(1);
       expect(graph().get(paper.trials![0])).toHaveProperty("keyPapers", expect.arrayContaining([paper.id]));
     }

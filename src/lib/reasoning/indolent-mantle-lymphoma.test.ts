@@ -4,7 +4,6 @@ import { indolentMantleLymphoma } from "@/data/reasoning/indolent-mantle-lymphom
 import {
   flAugment, flAxi, flFirst, mclEcho, mclPostBtk, mclSympatico, mclTriangle,
 } from "@/data/reasoning/indolent-mantle-lymphoma/situations";
-import papers from "@/data/spikes/indolent-mantle-lymphoma-papers";
 import { graph } from "@/lib/graph";
 import { ArgumentGraph, type Claim } from "./argument";
 import { evaluateDecision } from "./decision";
@@ -14,9 +13,18 @@ const g = argumentGraph();
 const fl = decisionModels.find(m => m.id === "follicular-lymphoma-decision")!;
 const mcl = decisionModels.find(m => m.id === "mantle-cell-lymphoma-decision")!;
 
+const IML_PAPER_IDS = [
+  "paper-gallium-final", "paper-relevance-six-year", "paper-augment-five-year", "paper-zuma-5-five-year",
+  "paper-elara-follow-up", "paper-go29781-mosunetuzumab", "paper-go29781-mosunetuzumab-follow-up",
+  "paper-triangle-updated", "paper-sympatico-primary", "paper-sympatico-final", "paper-zuma-2-three-year",
+  "paper-zuma-2-five-year", "paper-bruin-mcl-primary", "paper-bruin-mcl-final",
+] as const;
+
 describe("Follicular and mantle cell lymphoma trial reasoning", () => {
   it("links each new paper from its trial and gives each bound result a cohort", () => {
-    for (const paper of papers.entities) {
+    for (const id of IML_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
       if (paper.kind !== "paper") continue;
       expect(paper.trials, paper.id).not.toHaveLength(0);
       for (const trial of paper.trials ?? []) {

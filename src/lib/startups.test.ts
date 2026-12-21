@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { CompanySchema } from "./schema";
 import { investors, isStartup, mostActiveInvestors, portfolioOf, recentlyFunded, stageOf, startups, ycBatchLabel, ycCompanies } from "./startups";
-import snapshot from "@/data/universe-lists/yc-oncology.json";
+import { siteAuxData } from "./convex-site";
+
+type YcSnapshot = {
+  counts: { included: number; hits: number };
+  entries: Array<{ slug: string; decision: string; matchedId?: string; batchCode?: string; ycUrl?: string; reason?: string }>;
+};
+const snapshot = siteAuxData<YcSnapshot>("universe-lists/yc-oncology");
 
 const g = graph();
 const base = { kind: "company" as const, id: "test-co", name: "Test Co", tldr: "A test company that does something useful for people.", summary: "Longer technical summary.", asOf: "2026-09-10", hq: "Boston, MA", country: "US", companyType: "biotech" as const, website: "https://example.com" };

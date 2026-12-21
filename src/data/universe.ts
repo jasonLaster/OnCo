@@ -2,33 +2,56 @@
  * The universe: how much of each kind exists in the world, so OnCo can state its own completeness.
  *
  * Every denominator is a real, checkable figure from a named source, with the method that produced it
- * and the date it was checked. Fetched figures come from the snapshots in universe-lists/ (refreshed
- * weekly by `npm run fetch:universe`, scripts/fetch-universe.ts); fixed figures are typed here with
- * their citation. Where a figure is a round number, a text-search hit count or depends on name parsing,
- * `approx` is true and the UI says "about". Kinds that OnCo defines itself (fronts, technologies,
- * pairings, roadmaps, ideas, bottlenecks, collections) have no external denominator and say so.
+ * and the date it was checked. Fetched figures come from the pinned Convex site dataset
+ * (`siteContent`, `aux/universe-lists/*`, refreshed weekly by `npm run fetch:universe`,
+ * scripts/fetch-universe.ts); fixed figures are typed here with their citation. Where a figure is a
+ * round number, a text-search hit count or depends on name parsing, `approx` is true and the UI says
+ * "about". Kinds that OnCo defines itself (fronts, technologies, pairings, roadmaps, ideas,
+ * bottlenecks, collections) have no external denominator and say so.
  *
  * src/lib/completeness.ts turns each denominator into "in OnCo / of / missing" using the same scope
  * on the corpus side (approved products against an approved-drugs list, and so on).
  */
+import { siteAuxData } from "@/lib/convex-site";
 import type { Kind } from "@/lib/schema";
-import nciDrugs from "./universe-lists/nci-cancer-drugs.json";
-import nciTypes from "./universe-lists/nci-cancer-types.json";
-import globocanSites from "./universe-lists/globocan-sites.json";
-import nciCenters from "./universe-lists/nci-cancer-centers.json";
-import oeciMembers from "./universe-lists/oeci-members.json";
-import nhsAlliances from "./universe-lists/nhs-cancer-alliances.json";
-import evenone from "./universe-lists/evenone-portfolio.json";
-import uicc from "./universe-lists/uicc-members.json";
-import nlmJournals from "./universe-lists/nlm-oncology-journals.json";
-import openalexTop from "./universe-lists/openalex-top-oncology-papers.json";
-import keggCancer from "./universe-lists/kegg-cancer-pathways.json";
-import reactome from "./universe-lists/reactome-cancer-pathways.json";
-import hallmarks from "./universe-lists/hallmarks-2022.json";
-import nciDictionary from "./universe-lists/nci-dictionary.json";
-import ctgov from "./universe-lists/ctgov-oncology.json";
-import oceSponsors from "./universe-lists/fda-oce-sponsors.json";
-import chemblTargets from "./universe-lists/chembl-oncology-targets.json";
+
+type UniverseSource = { label: string; url: string };
+type UniverseEnvelope<T = unknown> = {
+  total: number;
+  source: UniverseSource;
+  method: string;
+  checked: string;
+  items: T[];
+};
+type CtgovUniverse = UniverseEnvelope<{ name: string; studies: number }> & {
+  phase3: number;
+  recruiting: number;
+  industryPhase3: { sponsors: number };
+};
+
+export function universeList<T = unknown>(name: string): T {
+  return siteAuxData<T>(`universe-lists/${name}`);
+}
+
+const nciDrugs = universeList<UniverseEnvelope<{ slug: string; url: string; names: string[] }>>("nci-cancer-drugs");
+const nciTypes = universeList<UniverseEnvelope<{ name: string; link: string }>>("nci-cancer-types");
+const globocanSites = universeList<UniverseEnvelope<{ code: number; label: string; icd: string }>>("globocan-sites");
+const nciCenters = universeList<UniverseEnvelope<{ name: string; website?: string; url?: string }>>("nci-cancer-centers");
+const oeciMembers = universeList<
+  UniverseEnvelope<{ name: string; altName?: string; country: string; membership: string; website?: string; leaders: string[] }>
+>("oeci-members");
+const nhsAlliances = universeList<UniverseEnvelope<{ name: string; website: string; code?: string; onsName?: string }>>("nhs-cancer-alliances");
+const evenone = universeList<UniverseEnvelope<{ name: string; tag?: string; website: string }>>("evenone-portfolio");
+const uicc = universeList<Omit<UniverseEnvelope, "items">>("uicc-members");
+const nlmJournals = universeList<UniverseEnvelope<{ nlmId: string; title: string; medlineTa?: string; country?: string; issn: string[] }>>("nlm-oncology-journals");
+const openalexTop = universeList<UniverseEnvelope<{ id: string; title: string; doi?: string; year: number; cited: number }>>("openalex-top-oncology-papers");
+const keggCancer = universeList<UniverseEnvelope<{ id: string; name: string; group: string }>>("kegg-cancer-pathways");
+const reactome = universeList<Omit<UniverseEnvelope, "items">>("reactome-cancer-pathways");
+const hallmarks = universeList<UniverseEnvelope<{ name: string; type: string; oncoIds: string[] }>>("hallmarks-2022");
+const nciDictionary = universeList<Omit<UniverseEnvelope, "items">>("nci-dictionary");
+const ctgov = universeList<CtgovUniverse>("ctgov-oncology");
+const oceSponsors = universeList<UniverseEnvelope<{ name: string; approvals: number; first: string; last: string }>>("fda-oce-sponsors");
+const chemblTargets = universeList<UniverseEnvelope<{ name: string; symbols: string[]; url: string; drugs: number; type: string }>>("chembl-oncology-targets");
 
 export type Denominator = {
   /** Stable id, used in URL anchors (/completeness/#<id>). */

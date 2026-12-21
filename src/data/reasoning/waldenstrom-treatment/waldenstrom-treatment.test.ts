@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { compareOptionsForBoard } from "@/lib/reasoning/tumor-board";
-import { modelId } from "./decision";
 import { first } from "./situations";
+const modelId = "waldenstrom-treatment-decision";
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === modelId)!;

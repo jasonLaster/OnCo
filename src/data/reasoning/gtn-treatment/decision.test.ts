@@ -5,7 +5,7 @@ import { evaluateDecision, optionSituations } from "@/lib/reasoning/decision";
 import { GAP_CARD_ID } from "@/lib/reasoning/decision-compiler";
 import { evaluateEligibilityLite } from "@/lib/reasoning/eligibility";
 import type { Situation } from "@/lib/reasoning/situation";
-import { cancer } from "./situations";
+const cancer = "gestational-trophoblastic";
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "gtn-treatment-decision")!;

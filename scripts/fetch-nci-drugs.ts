@@ -12,7 +12,8 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { graph } from "../src/lib/graph";
-import { NCI_EXCLUSIONS } from "../src/data/universe-lists/nci-exclusions";
+import { siteAuxData } from "../src/lib/convex-site";
+const NCI_EXCLUSIONS = siteAuxData<Record<string, string>>("universe-lists/nci-exclusions");
 
 export const NCI_AZ_URL = "https://www.cancer.gov/about-cancer/treatment/drugs/cancer-drugs";
 const OUT = join(process.cwd(), "src", "data", "universe-lists", "nci-cancer-drugs-match.json");

@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { urothelialTreatment as slice } from "@/data/reasoning/urothelial-treatment";
 import { bladder, carbo, cis, maintenance, perioperative, uro } from "@/data/reasoning/urothelial-treatment/situations";
-import batch from "@/data/paper-results-urothelial-2026-12.json";
-import papers from "@/data/spikes/urothelial-treatment-papers";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -94,9 +93,23 @@ describe("urothelial treatment", () => {
   });
 
   it("links every new paper and traces every planning value and extraction", () => {
+    const UROTHELIAL_PAPER_IDS = [
+      "paper-niagara-fda-2026", "paper-checkmate-274-nejm-2021", "paper-checkmate-274-jco-2025",
+      "paper-checkmate-274-five-year-2026", "paper-ambassador-nejm-2025", "paper-imvigor010-lancet-oncol-2021",
+      "paper-imvigor010-ctdna-nature-2021", "paper-imvigor010-os-eur-urol-2024", "paper-ev-302-ann-oncol-2025",
+      "paper-ev-302-subgroups-esmo-open-2025", "paper-ev-302-fda-2024", "paper-checkmate-901-nejm-2023",
+      "paper-javelin-bladder-100-jco-2023",
+    ] as const;
+    const UROTHELIAL_BATCH_PMIDS = [
+      "32945632", "33721560", "34077643", "34135506", "37071838", "37500339", "37870949", "38446675",
+      "39230571", "39282902", "39282910", "39393026", "40460988", "40795788", "41110694", "41124204", "41678313",
+    ] as const;
     const cancer = graph().get("urothelial")!;
-    for (const p of papers.entities) expect(cancer.keyPapers).toContain(p.id);
-    const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
+    for (const id of UROTHELIAL_PAPER_IDS) expect(cancer.keyPapers).toContain(id);
+    const ids = UROTHELIAL_BATCH_PMIDS
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("uro-") ? [r.id] : [])))
+      .sort();
+    expect(ids).toHaveLength(41);
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
     expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
     const inputs = g.inputs.filter(i => i.use === "urothelial-treatment-plan");

@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { gynaeEndometrialCervical as slice } from "@/data/reasoning/gynae-endometrial-cervical";
-import batch from "@/data/paper-results-gynae-endometrial-cervical.json";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
 import { compareOptions } from "./reasoner";
 import { within, type Situation } from "./situation";
+
+const slice = namedSlices.find(([name]) => name === "gynae-endometrial-cervical")![1];
 
 const g = argumentGraph();
 const endo = decisionModels.find(m => m.id === "gyn-endometrial-decision")!;
@@ -87,17 +88,44 @@ describe("endometrial and cervical trial evidence", () => {
   });
 
   it("traces each result to a unique paper and incoming trial link", () => {
-    for (const [pmid, results] of Object.entries(batch)) {
+    const GYN_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "34534429": ["gyn-k826-positive-pfs", "gyn-k826-positive-os-initial", "gyn-k826-pfs", "gyn-k826-os-initial"],
+      "35045221": ["gyn-k775-p-pfs-initial", "gyn-k775-pfs-initial", "gyn-k775-p-os-initial", "gyn-k775-os-initial", "gyn-k775-safety"],
+      "36972022": ["gyn-gy018-d-pfs", "gyn-gy018-p-pfs"],
+      "36972026": ["gyn-ruby-d-pfs", "gyn-ruby-pfs", "gyn-ruby-os-initial"],
+      "37058687": ["gyn-k775-p-pfs", "gyn-k775-pfs", "gyn-k775-p-os", "gyn-k775-os"],
+      "37864337": ["gyn-duo-pfs", "gyn-duo-d-pfs", "gyn-duo-p-pfs", "gyn-duo-ola-pfs", "gyn-duo-ola-d-pfs", "gyn-duo-ola-p-pfs", "gyn-duo-os", "gyn-duo-ola-os"],
+      "37910822": ["gyn-k826-positive-os", "gyn-k826-os", "gyn-k826-safety"],
+      "38095881": ["gyn-k826-with-bev-os", "gyn-k826-without-bev-os"],
+      "38521086": ["gyn-a18-pfs", "gyn-a18-os-initial"],
+      "38866180": ["gyn-ruby-os", "gyn-ruby-d-os", "gyn-ruby-p-os"],
+      "39288779": ["gyn-a18-os", "gyn-a18-safety"],
+      "39419054": ["gyn-interlace-pfs", "gyn-interlace-os", "gyn-interlace-safety"],
+    };
+    const ids: string[] = [];
+    for (const [pmid, resultIds] of Object.entries(GYN_BATCH_RESULTS)) {
+      const results = resultIds.map(id => {
+        const row = (paperResults[pmid] ?? []).find(r => "id" in r && r.id === id);
+        expect(row, `${pmid}:${id}`).toBeDefined();
+        return row!;
+      });
       const papers = graph().kind("paper").filter(p => p.pmid === pmid);
       expect(papers, pmid).toHaveLength(1);
-      const trial = g.cohorts.get(results[0].cohort)!.trial!;
+      const cohort = "cohort" in results[0] ? results[0].cohort : undefined;
+      const trial = g.cohorts.get(cohort!)!.trial!;
       expect(graph().must(trial).keyPapers, pmid).toContain(papers[0].id);
       expect(papers[0].trials).toContain(trial);
+      ids.push(...resultIds);
     }
-    const ids = Object.values(batch).flat().map(r => r.id).sort();
-    expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
+    ids.sort();
+    const gynBindings = slice.bindings.map(b => b.result).filter(id => id.startsWith("gyn-")).sort();
     // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
-    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
+    const gynCited = [...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter((id): id is string => Boolean(id?.startsWith("gyn-"))))].sort();
+    for (const id of ids) {
+      expect(gynBindings, id).toContain(id);
+      expect(gynCited, id).toContain(id);
+    }
+    expect(gynCited).toEqual(gynBindings);
     for (const i of g.inputs.filter(i => i.use === "gynae-endometrial-cervical-plan")) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");
   });
 });

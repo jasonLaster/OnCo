@@ -280,6 +280,9 @@ const rawTableCache = new Map<SiteTableName, unknown[]>();
 let contentBySlugCache: Map<string, SiteContentRawRow> | undefined;
 const contentDataCache = new Map<string, unknown>();
 const contentCategoryCache = new Map<string, Array<{ slug: string; category: string; itemCount: number; data: unknown }>>();
+const auxObjectCache = new Map<string, Record<string, unknown>>();
+const auxArrayCache = new Map<string, unknown[]>();
+const auxFilesCache = new Map<string, Array<{ name: string; data: unknown }>>();
 let paperResultReviewsCache: Array<{ pmid: string; decisionCount: number; payload: unknown }> | undefined;
 let overlaidReviews: { key: string; rows: Array<{ pmid: string; decisionCount: number; payload: unknown }> } | undefined;
 let enrolmentEnvelopesCache: Array<{ key: string; wave: string; trial?: string; payload: unknown }> | undefined;
@@ -312,6 +315,9 @@ export function resetSiteCache(): void {
   contentBySlugCache = undefined;
   contentDataCache.clear();
   contentCategoryCache.clear();
+  auxObjectCache.clear();
+  auxArrayCache.clear();
+  auxFilesCache.clear();
   paperResultReviewsCache = undefined;
   overlaidReviews = undefined;
   enrolmentEnvelopesCache = undefined;
@@ -408,6 +414,117 @@ export function siteContentCategory<T = unknown>(
     });
   }
   contentCategoryCache.set(category, out);
+  return out;
+}
+
+function normalizeAuxPrefix(prefix: string): string {
+  return prefix.replace(/^\/+|\/+$/g, "");
+}
+
+function compareSlug(a: SiteContentRawRow, b: SiteContentRawRow): number {
+  return a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0;
+}
+
+export function siteAuxData<T = unknown>(slug: string): T {
+  return siteContentData<T>(`aux/${normalizeAuxPrefix(slug)}`);
+}
+
+/**
+ * Loads an auxiliary object stored either as a single `aux/<prefix>` row or split across
+ * `aux/<prefix>/part-*` rows in sorted slug order, merged into one plain object.
+ */
+export function siteAuxObject<T extends Record<string, unknown> = Record<string, unknown>>(prefix: string): T {
+  const clean = normalizeAuxPrefix(prefix);
+  const hit = auxObjectCache.get(clean);
+  if (hit) return hit as T;
+
+  const base = `aux/${clean}`;
+  if (siteContentRow(base)) {
+    const data = siteContentData<unknown>(base);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw Error(`Expected object payload for siteContent row: ${base}`);
+    }
+    auxObjectCache.set(clean, data as Record<string, unknown>);
+    return data as T;
+  }
+
+  const partPrefix = `${base}/part-`;
+  const parts = readCachedTable<SiteContentRawRow>("siteContent")
+    .filter(row => row.slug.startsWith(partPrefix))
+    .sort(compareSlug);
+  if (parts.length === 0) {
+    throw Error(`Missing siteContent aux object: ${base}`);
+  }
+
+  const merged: Record<string, unknown> = {};
+  for (const part of parts) {
+    const chunk = siteContentData<unknown>(part.slug);
+    if (!chunk || typeof chunk !== "object" || Array.isArray(chunk)) {
+      throw Error(`Expected object payload for siteContent row: ${part.slug}`);
+    }
+    Object.assign(merged, chunk);
+  }
+  auxObjectCache.set(clean, merged);
+  return merged as T;
+}
+
+/**
+ * Loads an auxiliary array stored either as a single `aux/<prefix>` row or split across
+ * `aux/<prefix>/part-*` rows in sorted slug order, concatenated into one array.
+ */
+export function siteAuxArray<T = unknown>(prefix: string): T[] {
+  const clean = normalizeAuxPrefix(prefix);
+  const hit = auxArrayCache.get(clean);
+  if (hit) return hit as T[];
+
+  const base = `aux/${clean}`;
+  if (siteContentRow(base)) {
+    const data = siteContentData<unknown>(base);
+    if (!Array.isArray(data)) {
+      throw Error(`Expected array payload for siteContent row: ${base}`);
+    }
+    auxArrayCache.set(clean, data);
+    return data as T[];
+  }
+
+  const partPrefix = `${base}/part-`;
+  const parts = readCachedTable<SiteContentRawRow>("siteContent")
+    .filter(row => row.slug.startsWith(partPrefix))
+    .sort(compareSlug);
+  if (parts.length === 0) {
+    throw Error(`Missing siteContent aux array: ${base}`);
+  }
+
+  const out: unknown[] = [];
+  for (const part of parts) {
+    const chunk = siteContentData<unknown>(part.slug);
+    if (!Array.isArray(chunk)) {
+      throw Error(`Expected array payload for siteContent row: ${part.slug}`);
+    }
+    for (const item of chunk) out.push(item);
+  }
+  auxArrayCache.set(clean, out);
+  return out as T[];
+}
+
+/**
+ * Lists all `siteContent` rows under `aux/<prefix>/` in sorted slug order, returning each
+ * row's suffix name (after `aux/<prefix>/`) and decoded payload.
+ */
+export function siteAuxFilesByPrefix<T = unknown>(prefix: string): Array<{ name: string; data: T }> {
+  const clean = normalizeAuxPrefix(prefix);
+  const hit = auxFilesCache.get(clean);
+  if (hit) return hit as Array<{ name: string; data: T }>;
+
+  const fullPrefix = `aux/${clean}/`;
+  const rows = readCachedTable<SiteContentRawRow>("siteContent")
+    .filter(row => row.slug.startsWith(fullPrefix))
+    .sort(compareSlug);
+  const out = rows.map(row => ({
+    name: row.slug.slice(fullPrefix.length),
+    data: siteContentData<T>(row.slug),
+  }));
+  auxFilesCache.set(clean, out);
   return out;
 }
 

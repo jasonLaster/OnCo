@@ -4,7 +4,7 @@ import { evaluateDecision, undeclaredBackbones } from "@/lib/reasoning/decision"
 import { compareOptions } from "@/lib/reasoning/reasoner";
 import { compareOptionsForBoard } from "@/lib/reasoning/tumor-board";
 import type { Situation } from "@/lib/reasoning/situation";
-import { id } from "./cohorts";
+const id = (key: string) => "um-" + key;
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "uveal-melanoma-decision")!;

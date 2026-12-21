@@ -11,7 +11,74 @@
  * leukaemia).
  */
 import type { CompanionDiagnostic } from "@/lib/schema";
-import { cdx } from "./biomarker-readouts";
+
+const FDA_CDX_URL = "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-fda-authorized-companion-diagnostic-devices-in-vitro-and-imaging-tools";
+
+export const CDX_DEVICE_IDS: Record<string, string> = {
+  "Abbott RealTime IDH1": "abbott-realtime-idh1",
+  "Abbott RealTime IDH2": "abbott-realtime-idh2",
+  "Agilent Resolution ctDx FIRST assay": "resolution-ctdx-first",
+  "BRACAnalysis CDx": "bracanalysis-cdx",
+  "Bond Oracle HER2 IHC System": "bond-oracle-her2-ihc",
+  "CRCDx RAS Mutation Detection Assay Kit": "crcdx-ras",
+  "FoundationFocus CDxBRCA Assay": "foundationfocus-cdxbrca",
+  "FoundationOne CDx": "foundationone-cdx",
+  "FoundationOne Liquid CDx": "foundationone-cdx",
+  "Guardant360 CDx": "guardant360-cdx",
+  "Guardant360® Liquid CDx": "guardant360-liquid-cdx",
+  "HER2 CISH pharmDx Kit": "her2-cish-pharmdx",
+  "HER2 FISH pharmDx Kit": "her2-fish-pharmdx",
+  "HercepTest": "her2-testing-assays",
+  "Idylla CDx MSI Test": "idylla-cdx-msi",
+  "KIT D816V Assay": "arup-kit-d816v",
+  "LeukoStrat CDx FLT3 Mutation Assay": "leukostrat-cdx-flt3",
+  "MAGE-A4 IHC 1F9 pharmDx": "mage-a4-ihc-1f9-pharmdx",
+  "MI Cancer Seek (MCS)": "caris-mi-cancer-seek",
+  "MI Cancer Seek": "caris-mi-cancer-seek",
+  "MMR IHC Panel pharmDx (Dako Omnis)": "mmr-ihc-panel-pharmdx",
+  "MRDx BCR-ABL Test": "mrdx-bcr-abl",
+  "Myriad myChoice CDx": "mychoice-cdx",
+  "ONCO/Reveal Dx Lung & Colon Cancer Assay (O/RDx-LCCA)": "onco-reveal-dx-lung-colon",
+  "ONCO/Reveal Dx Lung and Colon Cancer Assay": "onco-reveal-dx-lung-colon",
+  "OncoMate MSI Dx Analysis System": "oncomate-msi-dx",
+  "Oncomine Dx Express Test": "oncomine-dx-express",
+  "Oncomine Dx Target Test": "oncomine-dx-target-test",
+  "PATHWAY anti-HER-2/neu (4B5) Rabbit Monoclonal Primary Antibody": "her2-testing-assays",
+  "PATHWAY anti-Her2/neu (4B5) Rabbit Monoclonal Primary Antibody": "her2-testing-assays",
+  "PD-L1 IHC 22C3 pharmDx": "dako-pd-l1-22c3-pharmdx",
+  "PD-L1 IHC 28-8 pharmDx": "pd-l1-ihc-28-8-pharmdx",
+  "PGDx elio tissue complete CDx": "pgdx-elio-tissue-complete-cdx",
+  "PathVysion HER-2 DNA Probe Kit": "pathvysion-her2",
+  "SeCore CDx HLA Sequencing System": "secore-cdx-hla",
+  "Signatera CDx": "signatera",
+  "THxID BRAF Kit": "thxid-braf",
+  "TruSight Oncology Comprehensive": "trusight-oncology-comprehensive",
+  "VENTANA CLDN18 (43-14A) RxDx Assay": "ventana-cldn18-43-14a",
+  "VENTANA HER2 Dual ISH DNA Probe Cocktail": "her2-testing-assays",
+  "VENTANA MET (SP44) RxDx Assay": "ventana-met-sp44",
+  "VENTANA PTEN (SP218) RxDx Assay": "ventana-pten-sp218",
+  "Ventana ALK (D5F3) CDx Assay": "ventana-alk-d5f3-cdx",
+  "Ventana FOLR1 (FOLR-2.1) RxDx Assay": "ventana-folr1-rxdx",
+  "Ventana HER2 Dual ISH DNA Probe Cocktail": "her2-testing-assays",
+  "Ventana MMR RxDx Panel": "ventana-mmr-rxdx",
+  "Ventana PD-L1 (SP142) Assay": "ventana-pd-l1-sp142",
+  "Ventana PD-L1 (SP263) Assay": "ventana-pd-l1-sp263",
+  "Vysis ALK Break Apart FISH Probe Kit": "vysis-alk-break-apart-fish",
+  "Vysis CLL FISH Probe Kit": "vysis-cll-fish",
+  "cobas 4800 BRAF V600 Mutation Test": "cobas-4800-braf-v600",
+  "cobas EGFR Mutation Test v2": "cobas-egfr-mutation-test",
+  "cobas EZH2 Mutation Test": "cobas-ezh2-mutation-test",
+  "cobas KRAS Mutation Test": "cobas-kras-mutation-test",
+  "therascreen BRAF V600E RGQ PCR Kit": "therascreen-cdx",
+  "therascreen EGFR RGQ PCR Kit": "therascreen-cdx",
+  "therascreen FGFR RGQ RT-PCR Kit": "therascreen-cdx",
+  "therascreen KRAS RGQ PCR Kit": "therascreen-cdx",
+  "therascreen PIK3CA RGQ PCR Kit": "therascreen-cdx",
+  "therascreen PDGFRA RGQ PCR Kit": "therascreen-cdx",
+  "xT CDx": "tempus-xt-cdx",
+};
+
+const cdx = (device: string, maker: string, indication: string, drugs: string[], pma: string, companyId?: string): CompanionDiagnostic => ({ device, maker, companyId, deviceId: CDX_DEVICE_IDS[device], drugs, indication, pma, source: FDA_CDX_URL });
 
 export const CDX_FDA_ROWS: Record<string, CompanionDiagnostic[]> = {
   "alk-fusion": [

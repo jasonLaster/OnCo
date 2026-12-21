@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import wave11iResults from "@/data/paper-results-backfill-wave11-breast-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph } from "@/data/reasoning";
 import { wave11iBreastBackfill } from "@/data/reasoning/ingestion-backfill-wave11-breast-2026-12";
-import { wave11BreastBackfillPapers } from "@/data/wave11-breast-backfill-papers";
 import { graph } from "@/lib/graph";
 import { PaperResultSchema, unsourcedNumbers } from "@/lib/paper-result";
 import { matchesClaim, realWorldCases, runRealWorldEval, tracedPaper } from "./eval-real-world";
@@ -15,17 +14,31 @@ const WAVE11I_PMIDS = [
   "33300950", "32101663", "37133584", "7848404",
 ] as const;
 
+const WAVE11I_BACKFILL_PAPER_IDS = [
+  "paper-alexandra-impassion030-jama-2025",
+  "paper-calgb-40603-long-term-jco-2022",
+  "paper-neostop-carboplatin-ccr-2021",
+  "paper-asco-breast-followup-guideline-jco-2013",
+  "paper-goodman-chronic-irae-melanoma-jama-netw-open-2023",
+  "paper-marhold-irae-pcr-etnbc-oncoimmunology-2023",
+] as const;
+
+const WAVE11I_RESULT_PMIDS = [
+  "7848404", "10235147", "23129741", "26242363", "30182349", "32243226", "33208340",
+  "35044810", "35809752", "37133584", "37535354", "38025838", "39883436", "40106739",
+] as const;
+
 describe("Wave 11I breast eval-real-world backfill", () => {
   const corpus = graph();
   const ag = argumentGraph();
   const additions = Object.values(wave11iBreastBackfill);
 
   it("ingests the six verified missing papers with inbound links and zero orphans", () => {
-    expect(wave11BreastBackfillPapers).toHaveLength(6);
-    for (const input of wave11BreastBackfillPapers) {
-      const entity = corpus.get(input.id);
-      expect(entity?.kind, input.id).toBe("paper");
-      expect(corpus.incoming(input.id).size, `${input.id} must have at least one inbound link`).toBeGreaterThan(0);
+    expect(WAVE11I_BACKFILL_PAPER_IDS).toHaveLength(6);
+    for (const id of WAVE11I_BACKFILL_PAPER_IDS) {
+      const entity = corpus.get(id);
+      expect(entity?.kind, id).toBe("paper");
+      expect(corpus.incoming(id).size, `${id} must have at least one inbound link`).toBeGreaterThan(0);
     }
   });
 
@@ -33,9 +46,12 @@ describe("Wave 11I breast eval-real-world backfill", () => {
     const citedByWave11i = new Set(
       additions.flatMap(s => s.claims.flatMap(c => (c.evidence ?? []).flatMap(l => (l.result ? [l.result] : [])))),
     );
-    for (const [pmid, rows] of Object.entries(wave11iResults)) {
+    let totalRows = 0;
+    for (const pmid of WAVE11I_RESULT_PMIDS) {
+      const rows = (paperResults[pmid] ?? []).filter(r => "id" in r && r.id?.startsWith("wave11i-"));
       expect(rows.length, pmid).toBeGreaterThan(0);
       for (const raw of rows) {
+        totalRows++;
         const parsed = PaperResultSchema.parse(raw);
         expect("id" in parsed && parsed.id, `${pmid} result id`).toBeTruthy();
         expect("cohort" in parsed && parsed.cohort, `${pmid} cohort`).toBeTruthy();
@@ -46,6 +62,7 @@ describe("Wave 11I breast eval-real-world backfill", () => {
         }
       }
     }
+    expect(totalRows).toBe(18);
   });
 
   it("adds zero digits in new defeater prose so free-text number debt cannot rise", () => {

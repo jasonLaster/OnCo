@@ -3,7 +3,6 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { pleuralMesothelioma } from "@/data/reasoning/pleural-mesothelioma";
 import { decisionId } from "@/data/reasoning/pleural-mesothelioma/decision";
 import { epi, first, mars, non, relapse } from "@/data/reasoning/pleural-mesothelioma/situations";
-import papers from "@/data/spikes/pleural-mesothelioma-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
@@ -15,9 +14,16 @@ const model = decisionModels.find(m => m.id === decisionId)!;
 const options = (patient: Situation) => new Map(evaluateDecision(g, model, patient).map(option => [option.id, option]));
 const result = (id: string) => g.results.get("meso-" + id)!.result;
 
+const MESO_SPIKE_ENTITY_IDS = [
+  "paper-checkmate-743-three-years", "paper-checkmate-743-five-years", "paper-maps-bevacizumab",
+  "paper-beat-meso-atezolizumab", "paper-confirm-nivolumab", "paper-confirm-long-term",
+  "paper-pre0505-durvalumab", "nct03063450", "nct02899195", "nct00005636",
+] as const;
+
 describe("Pleural mesothelioma", () => {
   it("links every new record and binds all results to cohorts with registered trials", () => {
-    for (const entity of papers.entities) {
+    for (const id of MESO_SPIKE_ENTITY_IDS) {
+      const entity = graph().must(id);
       expect(graph().incoming(entity.id).size, entity.id).toBeGreaterThan(0);
       if (entity.kind !== "paper") continue;
       expect(entity.trials?.length).toBeGreaterThan(0);

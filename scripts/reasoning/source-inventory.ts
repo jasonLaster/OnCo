@@ -1,9 +1,8 @@
 /** npx tsx scripts/reasoning/source-inventory.ts --summary [--specialty GI] [--unread-queue 20] [--json] */
 import { parseArgs } from "node:util";
 import { paperResults } from "../../src/data/paper-results";
-import snapshots from "../../src/data/recheck/source-snapshots.json";
 import { argumentData, argumentGraph, decisionModels } from "../../src/data/reasoning";
-import { siteEnrolmentEnvelopes } from "../../src/lib/convex-site";
+import { siteAuxData, siteEnrolmentEnvelopes } from "../../src/lib/convex-site";
 import { graph } from "../../src/lib/graph";
 import { envelopeNumberGrounding } from "../../src/lib/reasoning/enrolment-envelope";
 import { criteria, samplingGroups, sourceInventory, type InventoryEnvelope, type InventoryInput } from "../../src/lib/reasoning/source-inventory";
@@ -45,6 +44,7 @@ function corpus(): InventoryInput {
     const decisionPhase3 = decisionTrials.has(t.id) && ["3", "2/3"].includes(t.phase);
     return { id: t.id, cancers: t.cancers, decisionPhase3, envelopes: protocols.get(t.id) };
   });
+  const snapshots = siteAuxData<{ papers: Array<{ pmid: string }> }>("recheck/source-snapshots");
   const abstracts = new Set(snapshots.papers.map(p => p.pmid));
   const papers = g.kind("paper").map(p => {
     const pmid = p.pmid ?? p.pubmedIndex?.pmid;

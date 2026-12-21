@@ -28,6 +28,7 @@
  * Run: npm run fetch:universe:regulatory            Only some: -- --only=fda-cdx-oncology,who-eml-cancer
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { siteAuxData } from "../src/lib/convex-site";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { decodeEntities, parseLongDate, sleep, stripTags, today } from "./feed-utils";
@@ -65,8 +66,10 @@ function save(name: string, data: Envelope): void {
 }
 function previous<T = unknown>(name: string): (Omit<Envelope, "items"> & { items?: T[] }) | null {
   const p = join(OUT_DIR, `${name}.json`);
-  if (!existsSync(p)) return null;
-  try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; }
+  if (existsSync(p)) {
+    try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; }
+  }
+  try { return siteAuxData<Omit<Envelope, "items"> & { items?: T[] }>(`universe-lists/${name}`); } catch { return null; }
 }
 async function source(name: string, run: () => Promise<Envelope | null>): Promise<void> {
   if (ONLY && !ONLY.includes(name)) return;

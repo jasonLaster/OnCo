@@ -6,8 +6,10 @@
  */
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
-import snapshot from "../data/universe-lists/nci-cancer-drugs-match.json";
-import { NCI_EXCLUSIONS } from "../data/universe-lists/nci-exclusions";
+import { siteAuxData } from "./convex-site";
+
+const snapshot = siteAuxData<{ source: string; checked: string; entries: unknown[] }>("universe-lists/nci-cancer-drugs-match");
+const NCI_EXCLUSIONS = siteAuxData<Record<string, string>>("universe-lists/nci-exclusions");
 
 type Entry = { slug: string; generic: string; type: "drug" | "regimen"; matchedIds: string[]; exclusion?: string };
 const entries = snapshot.entries as Entry[];

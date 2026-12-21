@@ -3,8 +3,10 @@ import { REGIONS, REGION_META, regionalApprovals, type Region, type RegionalStat
 import { coverageUk, NICE_STATUS_LABEL } from "@/data/coverage-uk";
 import { coverageUs } from "@/data/coverage-us";
 import { COUNTRY_DIVES } from "@/data/country-dives";
-import whoEml from "@/data/universe-lists/who-eml-cancer.json";
+import { siteAuxData } from "@/lib/convex-site";
 import { countryName, countryPageFor } from "@/lib/country-pages";
+
+const whoEml = siteAuxData<{ source: { label: string; url: string }; checked: string; items: Array<{ name: string; id: string; url: string; section: string; indications: string[]; equivalentTo?: string }> }>("universe-lists/who-eml-cancer");
 
 /**
  * "Is this drug available in my country?", derived for every drug page from what the corpus already holds, with no

@@ -52,6 +52,7 @@ import { tldr_zh } from "../src/data/i18n/zh";
 import { simple } from "../src/data/simple";
 import { type RegistryStatusChange, applyRegistryStatus, registryStatusLabel } from "../src/lib/registry-status";
 import type { TrialInput } from "../src/lib/schema";
+import { siteAuxData } from "../src/lib/convex-site";
 import { contradictions } from "./recheck/status-words";
 
 const TRIAL_REGISTRY_STATUS: Record<string, RegistryStatusChange> = {};
@@ -237,7 +238,7 @@ async function labels(): Promise<CheckResult> {
   const cites = new Map<string, Array<{ id: string; asOf: string }>>();
   for (const d of graph().kind("drug")) for (const s of setIdsIn(JSON.stringify(d))) cites.set(s, [...(cites.get(s) ?? []), { id: d.id, asOf: d.asOf }]);
   const setIds = [...cites.keys()].sort();
-  const prev = readJsonFile<LabelFile>(LABEL_FILE)?.labels ?? {};
+  const prev = (readJsonFile<LabelFile>(LABEL_FILE) ?? siteAuxData<LabelFile>("recheck/label-versions"))?.labels ?? {};
   const { labels: now, failed, errors } = await readLabels(setIds, net);
   res.errors.push(...errors.map((e) => `${e}.`));
   const failedSet = new Set(failed);
@@ -272,7 +273,7 @@ async function guidelines(): Promise<CheckResult> {
     if (e) { if (!e.protocols.includes(p.id)) e.protocols.push(p.id); } else byUrl.set(s.url, { url: s.url, label: s.label, publisher: s.publisher, year: s.year, protocols: [p.id] });
   }
   const urls = [...byUrl.keys()].sort();
-  const prev = readJsonFile<HeaderFile>(HEADER_FILE)?.sources ?? {};
+  const prev = (readJsonFile<HeaderFile>(HEADER_FILE) ?? siteAuxData<HeaderFile>("recheck/guideline-headers"))?.sources ?? {};
   const readAt = Date.now();
   const results = await probeAll(net, urls, { concurrency: 4, log, label: "guidelines" });
   const next: Record<string, HeaderState> = {};

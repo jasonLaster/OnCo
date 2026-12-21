@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import results from "@/data/paper-results-oesophageal-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
 import { oesophagealTreatment as slice } from "@/data/reasoning/oesophageal-treatment";
-import papers from "@/data/spikes/oesophageal-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -109,13 +108,28 @@ describe("oesophageal and junction cancer", () => {
   });
 
   it("registers the decision, traces every input and links each paper in both directions", () => {
+    const OES_BATCH_PMIDS = [
+      "22646630", "26254683", "33789008", "33891478", "34454674", "35108470", "37080222",
+      "37734399", "38716626", "39842010", "41259897", "42575473", "42659894", "42834033",
+    ] as const;
+    const OES_PAPER_IDS = [
+      "paper-cross-lancet-oncol-2015", "paper-cross-jco-2021", "paper-esopec-nejm-2025", "paper-neo-aegis-2023",
+      "paper-checkmate-577-asco-2025", "paper-keynote-590-esmo-open-2025", "paper-checkmate-648-cancer-med-2024",
+      "paper-checkmate-648-ann-oncol-2026", "paper-rationale-306-lancet-oncol-2023",
+      "paper-rationale-306-nat-commun-2026", "paper-rationale-306-tap-2026",
+    ] as const;
     expect(reasoningSlices.find(s => s.slice === "oesophageal-treatment")?.decisionIds).toEqual([model.id]);
-    const ids = Object.values(results).flat().map(r => r.id).sort();
+    const ids = OES_BATCH_PMIDS
+      .flatMap(pmid => (paperResults[pmid] ?? []).flatMap(r => ("id" in r && r.id?.startsWith("oes-") ? [r.id] : [])))
+      .sort();
+    expect(ids).toHaveLength(71);
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
     // A null stratum is cited a second time, as a disputing line under the positive claim, so the set is compared.
     expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     for (const input of g.inputs.filter(i => i.use === model.id)) expect(g.inputStanding(input).verdict, input.id).toBe("traceable");
-    for (const p of papers.entities) {
+    for (const id of OES_PAPER_IDS) {
+      const p = graph().must(id);
+      expect(p.kind, id).toBe("paper");
       if (p.kind !== "paper") continue;
       expect(graph().incoming(p.id).size).toBeGreaterThan(0);
       expect(p.trials).toHaveLength(1);

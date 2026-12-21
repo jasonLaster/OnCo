@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { cutaneousSccMerkel } from "@/data/reasoning/cutaneous-scc-merkel";
-import skinPapers from "@/data/spikes/cutaneous-scc-merkel-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
@@ -42,10 +41,30 @@ describe("Cutaneous squamous cell and Merkel cell carcinoma", () => {
     }
   });
 
+const CSCCM_PAPER_TRIAL_IDS = [
+  "keynote-629", "neoadjuvant-cemiplimab-cscc", "javelin-merkel-200", "keynote-017",
+  "pod1um-201", "admec-o", "cemiplimab-kidney-transplant-cscc",
+] as const;
+const CSCCM_PAPER_IDS = [
+  "paper-keynote-629-cscc-hughes-ann-oncol-2021",
+  "paper-neoadjuvant-cemiplimab-cscc-follow-up-lancet-oncol-2023",
+  "paper-neoadjuvant-cemiplimab-cscc-final-jco-2026",
+  "paper-javelin-merkel-200-part-a-five-year-esmo-open-2021",
+  "paper-javelin-merkel-200-part-b-first-line-jitc-2021",
+  "paper-javelin-merkel-200-part-b-four-year-esmo-open-2024",
+  "paper-keynote-017-merkel-two-year-jco-2019",
+  "paper-pod1um-201-retifanlimab-merkel-jitc-2025",
+  "paper-admec-o-adjuvant-nivolumab-merkel-lancet-2023",
+  "paper-cemiplimab-kidney-transplant-cscc-hanna-jco-2024",
+  "paper-ici-solid-organ-transplant-ipd-meta-analysis-jama-oncol-2025",
+] as const;
+
   it("links every new paper from a trial", () => {
-    for (const paper of skinPapers.entities) {
-      const linked = (skinPapers.supplements ?? []).some(s =>
-        (s.keyPapers as string[]).includes(paper.id!) && (graph().get(s.id) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id!));
+    for (const id of CSCCM_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      const linked = CSCCM_PAPER_TRIAL_IDS.some(trialId =>
+        (graph().get(trialId) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
       expect(linked, paper.id).toBe(true);
     }
   });

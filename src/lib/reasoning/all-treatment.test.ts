@@ -3,7 +3,6 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { allTreatment } from "@/data/reasoning/all-treatment";
 import { e1910, eliana, phFirstB, relapsed, relapsedPhNegative, tAdult, tYoung } from "@/data/reasoning/all-treatment/situations";
 import { excludesAllSubtype } from "@/data/reasoning/all-treatment/subtype-exclusions";
-import papers from "@/data/spikes/all-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
@@ -14,9 +13,25 @@ const reasoning = argumentGraph();
 const decision = decisionModels.find(model => model.id === "all-treatment-decision")!;
 const options = (patient: Situation) => new Map(evaluateDecision(reasoning, decision, patient).map(option => [option.id, option]));
 
+const ALL_PAPER_IDS = [
+  "paper-phallcon-ponatinib-ph-all-jama-2024",
+  "paper-d-alba-dasatinib-blinatumomab-nejm-2020",
+  "paper-d-alba-long-term-jco-2024",
+  "paper-ino-vate-final-report-cancer-2019",
+  "paper-ino-vate-hepatic-lancet-haematol-2017",
+  "paper-zuma-3-brexucabtagene-lancet-2021",
+  "paper-zuma-3-five-year-tct-2026",
+  "paper-eliana-three-year-jco-2023",
+  "paper-eliana-five-year-jco-2026",
+  "paper-gimema-all2820-ponatinib-blinatumomab-nejm-2026",
+  "paper-ukall14-nelarabine-t-all-hemasphere-2026",
+] as const;
+
 describe("Acute lymphoblastic leukaemia trial reasoning", () => {
   it("links every paper to its trial and traces each binding to a leukaemia cohort", () => {
-    for (const paper of papers.entities) {
+    for (const id of ALL_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
       if (paper.kind !== "paper") continue;
       expect(paper.trials?.length, paper.id).toBeGreaterThan(0);
       for (const trial of paper.trials ?? []) {

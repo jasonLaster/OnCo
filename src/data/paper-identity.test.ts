@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import type { Paper } from "@/lib/schema";
-import snapshot from "./paper-ids.json";
+import snapshot from "./paper-ids";
 import { tokens } from "../../scripts/check-link-dois";
 import { normaliseDoi } from "../../scripts/lib/duplicate-records";
 

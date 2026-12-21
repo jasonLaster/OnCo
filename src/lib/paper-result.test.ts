@@ -8,8 +8,6 @@ import { paperReadings } from "../data/paper-readings";
 import { paperResults } from "../data/paper-results";
 import { applyFulltextReview, lungReviews } from "../data/fulltext-reviews-lung";
 import pool207Reviews from "../data/fulltext-reviews-pool207-2026-12.json";
-import fulltextPapers from "../data/papers-fulltext-2026-12.json";
-import reviewedResults from "../data/paper-results.json";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
 const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
@@ -1600,12 +1598,26 @@ describe("publication results read from the article's own text", () => {
   });
 
   it("links a result to a biomarker definition its paper holds, and says which text was read when known", () => {
-    const results = reviewedResults as unknown as Record<string, { biomarker?: string }[]>;
-    for (const paper of fulltextPapers as unknown as { id: string; pmid: string; biomarkerDefinitions?: { name: string }[] }[]) {
-      if (!paper.biomarkerDefinitions) continue;
-      const names = new Set(paper.biomarkerDefinitions.map(b => b.name));
-      for (const { biomarker } of results[paper.pmid] ?? []) {
-        if (biomarker) expect(names.has(biomarker), `${paper.id}: ${biomarker}`).toBe(true);
+    const FULLTEXT_BIOMARKER_PMIDS = [
+      "34173924", "41411609", "32423906", "38254917", "36405725", "42291245", "36283023", "35377948", "40833744",
+      "40421023", "32471999", "35086949", "33633150", "41707645", "32949350", "40069763", "37578666", "31717320",
+      "39308141", "29378733", "36627285", "33242536", "39213364", "29791287", "26863315", "31069589", "29228315",
+      "31162838", "33963012", "41708895", "34580291", "29980239", "39948122", "39298718", "32071339", "39266535",
+      "34638323", "39466024", "40833777", "28270498", "36056374", "40140821", "40152443", "40736162", "32592435",
+      "39762422", "38238616", "41889691", "33599688", "26931369", "34193879", "41481418", "38345692", "39478493",
+      "35970920", "31137681", "31015319", "36831368", "36230495", "34911956", "40590696", "38538867", "40009381",
+      "41662447", "41708868", "32278621", "34910554", "37377890", "37991778", "39514406", "39389969", "41530404",
+      "29298117", "40425233", "36318382", "40903191", "31796517", "42545411", "29310602", "36446780", "37674077",
+      "37882661", "32373345", "34253579", "42129561", "38111587", "39186778", "35403824", "40675986",
+    ] as const;
+    const papersByPmid = new Map(graph().kind("paper").map(p => [p.pmid ?? p.pubmedIndex?.pmid, p]));
+    for (const pmid of FULLTEXT_BIOMARKER_PMIDS) {
+      const paper = papersByPmid.get(pmid);
+      expect(paper?.biomarkerDefinitions?.length, pmid).toBeGreaterThan(0);
+      const names = new Set(paper!.biomarkerDefinitions!.map(b => b.name));
+      for (const row of paperResults[pmid] ?? []) {
+        const biomarker = "biomarker" in row ? row.biomarker : undefined;
+        if (biomarker) expect(names.has(biomarker), `${paper!.id}: ${biomarker}`).toBe(true);
       }
     }
     // PMID 42291245 was first read as a bioRxiv preprint whose figures differ from the published article.

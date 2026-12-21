@@ -5,7 +5,7 @@ import { evaluateDecision, optionSituations } from "@/lib/reasoning/decision";
 import { contraindicationAlertsFor, optionDrugs } from "@/lib/reasoning/patient-safety";
 import { compareOptions } from "@/lib/reasoning/reasoner";
 import type { Situation } from "@/lib/reasoning/situation";
-import { id } from "./cohorts";
+const id = (key: string) => "anal-scc-" + key;
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "anal-scc-decision")!;

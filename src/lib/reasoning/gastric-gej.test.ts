@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import batch from "@/data/paper-results-gastric-gej.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { gastricGejTreatment as slice } from "@/data/reasoning/gastric-gej-treatment";
 import { belowOne, claudin, doublePositive, first, negative, overlap, peri } from "@/data/reasoning/gastric-gej-treatment/situations";
-import papers from "@/data/spikes/gastric-gej-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -89,9 +88,46 @@ describe("gastric and junction adenocarcinoma", () => {
   });
 
   it("links every new paper, result and planning input", () => {
+    const GGE_PAPER_IDS = [
+      "paper-matterhorn-final-lancet-2026", "paper-keynote-585-lancet-oncol-2024", "paper-keynote-585-final-jco-2025",
+      "paper-neonipiga-jco-2023", "paper-infinity-ann-oncol-2025", "paper-checkmate-649-three-year-jco-2024",
+      "paper-checkmate-649-five-year-ann-oncol-2026", "paper-keynote-859-esmo-open-2026",
+      "paper-spotlight-glow-final-nejm-2024", "paper-toga-screening-gastric-cancer-2015",
+      "paper-keynote-811-final-nejm-2024", "paper-keynote-811-fda-2026",
+    ] as const;
+    const GGE_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "20728210": ["gge-toga-os"],
+      "25038874": ["gge-toga-high-os"],
+      "30982686": ["gge-flot-os"],
+      "31513484": ["gge-msi-os"],
+      "34102137": ["gge-cm-os-primary", "gge-cm-pfs-primary", "gge-cm-one-os-initial", "gge-cm-os-initial"],
+      "35969830": ["gge-neo-pcr"],
+      "37068504": ["gge-spot-pfs", "gge-spot-os-interim"],
+      "37524953": ["gge-glow-pfs", "gge-glow-os-interim"],
+      "37871604": ["gge-k811-pfs-interim", "gge-k811-os-interim", "gge-k811-ae"],
+      "37875143": ["gge-k859-os-initial", "gge-k859-one-os-initial", "gge-k859-high-os-initial"],
+      "38134948": ["gge-k585-pcr", "gge-k585-efs-test", "gge-k585-os-interim"],
+      "38382001": ["gge-cm-os-three", "gge-cm-pfs-three"],
+      "39282917": ["gge-k811-os", "gge-k811-pfs", "gge-k811-one-pfs"],
+      "39282934": ["gge-spot-os", "gge-glow-os", "gge-zol-os", "gge-zol-nausea", "gge-zol-vomiting"],
+      "39637944": ["gge-inf-pcr"],
+      "40454643": ["gge-mh-efs", "gge-mh-pcr", "gge-mh-ae"],
+      "40829093": ["gge-k585-os", "gge-k585-efs"],
+      "41687718": ["gge-cm-os", "gge-cm-pfs", "gge-cm-ae"],
+      "41790455": ["gge-k811-one-os", "gge-k811-low-os"],
+      "42716074": ["gge-mh-os"],
+      "42748509": ["gge-k859-os", "gge-k859-one-os", "gge-k859-high-os", "gge-k859-ae"],
+    };
     const cancer = graph().get("gastric")!;
-    for (const p of papers.entities) expect(cancer.keyPapers).toContain(p.id);
-    const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
+    for (const id of GGE_PAPER_IDS) expect(cancer.keyPapers).toContain(id);
+    const ids: string[] = [];
+    for (const [pmid, resultIds] of Object.entries(GGE_BATCH_RESULTS)) {
+      for (const id of resultIds) {
+        expect((paperResults[pmid] ?? []).some(r => "id" in r && r.id === id), `${pmid}:${id}`).toBe(true);
+        ids.push(id);
+      }
+    }
+    ids.sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
     // The original CPS ≥1 binding stays here, but the claim cites the later cut bound by Pool 522.
     expect(g.supersededBy("gge-cm-one-os-initial")).toBe("40632415-one-os");

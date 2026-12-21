@@ -5,8 +5,6 @@ import { COMPANY_TYPES } from "./schema";
 import { COMPANY_TYPE_GLYPH, COMPANY_TYPE_LABEL, COMPANY_TYPE_TIP } from "./startups";
 import { valueTone } from "./valueTone";
 import { resolveSponsor, SPONSOR_PATTERNS } from "@/data/sponsor-aliases";
-import { companiesCooperativeGroups } from "@/data/companies-cooperative-groups";
-import { companiesCooperativeGroupsMigrated } from "@/data/companies-cooperative-groups-migrated";
 import { companyKeys } from "./completeness";
 
 const g = graph();
@@ -32,8 +30,8 @@ describe("cooperative groups as company records", () => {
     }
   });
 
-  it("the records files hold only cooperative groups with a website or a registry link, a country and a description", () => {
-    for (const c of [...companiesCooperativeGroups, ...companiesCooperativeGroupsMigrated]) {
+  it("every cooperative group has a website or a registry link, a country and a description", () => {
+    for (const c of groups) {
       expect(c.companyType).toBe("cooperative-group");
       expect(c.country).toMatch(/^[A-Z]{2}$/);
       expect(c.links?.length ?? 0, c.id).toBeGreaterThan(0);

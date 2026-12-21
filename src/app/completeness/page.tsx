@@ -63,7 +63,7 @@ function Scope({ c }: { c: Coverage }) {
               ))}
             </ol>
             {c.missing.length > SHOW_MAX && c.den.list && (
-              <p className="text-xs text-muted mt-2">The full list is in <a className="underline" href={`${REPO}/blob/main/src/data/universe-lists/${c.den.list}.json`} rel="noopener">src/data/universe-lists/{c.den.list}.json</a>.</p>
+              <p className="text-xs text-muted mt-2">The full snapshot is stored in Convex (<code>aux/universe-lists/{c.den.list}</code>) and pinned by <a className="underline" href={`${REPO}/blob/main/convex-site.lock.json`} rel="noopener">convex-site.lock.json</a>.</p>
             )}
           </details>
         )
@@ -87,7 +87,7 @@ export default function CompletenessPage() {
       <Container className="pb-16">
         <p className="text-sm text-muted mb-6 max-w-3xl">
           Across the {listed.length} scopes with a public list, OnCo holds <strong className="text-foreground">{h.ours.toLocaleString("en-GB")}</strong> of <strong className="text-foreground">{h.total.toLocaleString("en-GB")}</strong> listed items ({h.pct}%).
-          Denominators come from <a className="underline" href={`${REPO}/blob/main/src/data/universe.ts`} rel="noopener">src/data/universe.ts</a>; the lists are refreshed weekly by <code>npm run fetch:universe</code> into <a className="underline" href={`${REPO}/tree/main/src/data/universe-lists`} rel="noopener">src/data/universe-lists/</a>, and the matching lives in <a className="underline" href={`${REPO}/blob/main/src/lib/completeness.ts`} rel="noopener">src/lib/completeness.ts</a>.
+          Denominators come from <a className="underline" href={`${REPO}/blob/main/src/data/universe.ts`} rel="noopener">src/data/universe.ts</a>; the lists are refreshed weekly by <code>npm run fetch:universe</code> into the pinned Convex site dataset (<a className="underline" href={`${REPO}/blob/main/convex-site.lock.json`} rel="noopener">convex-site.lock.json</a>), and the matching lives in <a className="underline" href={`${REPO}/blob/main/src/lib/completeness.ts`} rel="noopener">src/lib/completeness.ts</a>.
           &ldquo;About&rdquo; marks a denominator that is a round figure, a search hit count, or depends on name matching. A low number is not a failing: OnCo is a curated map, not a registry, and some scopes (every interventional cancer trial, every dictionary term) are shown for scale.
         </p>
         <CompletenessTable rows={rows} linkMissing />

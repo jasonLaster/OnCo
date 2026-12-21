@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import batch from "@/data/paper-results-myeloma-2026-12.json";
-import papers from "@/data/spikes/myeloma-treatment-papers";
 import { graph as corpus } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -118,8 +117,34 @@ describe("myeloma treatment evidence", () => {
     expect(graph.claims.get("mm-magnetismm-harms")?.evidence.map(l => l.result))
       .toEqual(["mm-magnetismm-infection-updated", "mm-magnetismm-crs-updated"]);
     // Later ingestion pools add extra mm-* bindings and batch includes p174-maia-* results,
-    // so check that every extracted result in this batch has a binding in the graph.
-    const ids = Object.values(batch).flat().map(row => row.id);
+    // so check that every extracted result in this batch exists in Convex paperResults and has a binding in the graph.
+    const MYELOMA_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "31141632": ["mm-maia-pfs-first"],
+      "31171419": ["mm-cassiopeia-scr"],
+      "35661166": ["mm-majestec-orr", "mm-majestec-pfs", "mm-majestec-infection", "mm-majestec-crs"],
+      "36762851": ["mm-karmma-pfs-first", "mm-karmma-crs"],
+      "37272512": ["mm-cartitude-pfs-first", "mm-cartitude-os-first", "mm-cartitude-crs", "mm-cartitude-icans", "mm-cartitude-palsy", "mm-cartitude-movement"],
+      "37582952": ["mm-magnetismm-orr", "mm-magnetismm-infection", "mm-magnetismm-crs"],
+      "38084760": ["mm-perseus-pfs-hr", "mm-perseus-pfs-48m", "mm-perseus-cr", "mm-perseus-mrd", "mm-perseus-sae"],
+      "38832972": ["mm-imroz-pfs-hr", "mm-imroz-pfs-60m", "mm-imroz-mrd-cr", "mm-imroz-sae"],
+      "39055646": ["mm-magnetismm-orr-updated", "mm-magnetismm-infection-updated", "mm-magnetismm-crs-updated", "mm-magnetismm-pfs", "mm-magnetismm-os"],
+      "39172760": ["mm-majestec-c-orr", "mm-majestec-c-pfs", "mm-majestec-c-infection"],
+      "39197072": ["mm-karmma-pfs-final", "mm-karmma-pfs-median", "mm-karmma-os-interim"],
+      "39910273": ["mm-cepheus-pfs-hr", "mm-cepheus-mrd-cr", "mm-cepheus-neutropenia"],
+      "40016302": ["mm-maia-pfs-updated", "mm-maia-pfs-median", "mm-maia-os-hr", "mm-maia-os-60m", "mm-maia-infection", "p174-maia-pfs-60m", "p174-maia-age"],
+      "41363801": ["mm-majestec-3-pfs-hr", "mm-majestec-3-pfs-36m", "mm-majestec-3-os-36m", "mm-majestec-3-sae", "mm-majestec-3-fatal-ae"],
+      "41519141": ["mm-cartitude-pfs-updated", "mm-cartitude-os-updated"],
+      "42212933": ["mm-majestec-9-pfs-hr", "mm-majestec-9-pfs-18m", "mm-majestec-9-os-hr", "mm-majestec-9-infection", "mm-majestec-9-crs"],
+      "42637879": ["mm-maia-os-final", "mm-maia-os-median", "mm-maia-os-7y"],
+      "43190629": ["mm-magnetismm-32-pfs-12m", "mm-magnetismm-32-infection", "mm-magnetismm-32-crs"],
+    };
+    const ids: string[] = [];
+    for (const [pmid, resultIds] of Object.entries(MYELOMA_BATCH_RESULTS)) {
+      for (const id of resultIds) {
+        expect((paperResults[pmid] ?? []).some(r => "id" in r && r.id === id), `${pmid}:${id}`).toBe(true);
+        ids.push(id);
+      }
+    }
     expect(ids.filter(id => !graph.bindings.has(id))).toEqual([]);
   });
 
@@ -150,6 +175,12 @@ describe("myeloma treatment evidence", () => {
     for (const input of inputs) {
       expect(graph.inputStanding(input).verdict, input.id).toBe(contested.has(input.claim!) ? "contested" : "traceable");
     }
-    for (const { id } of papers.entities) expect(corpus().incoming(id).get("trial")?.length, id).toBeGreaterThan(0);
+    const MYELOMA_PAPER_IDS = [
+      "paper-imroz-nejm-2024", "paper-maia-long-term-leukemia-2025", "paper-maia-final-leukemia-2026",
+      "paper-cartitude-4-os-lancet-oncol-2026", "paper-karmma-3-update-blood-2024",
+      "paper-majestec-1-cohort-c-blood-2024", "paper-magnetismm-3-update-hemasphere-2024",
+      "paper-majestec-3-nejm-2026", "paper-majestec-9-nejm-2026", "paper-magnetismm-32-nejm-2026",
+    ] as const;
+    for (const id of MYELOMA_PAPER_IDS) expect(corpus().incoming(id).get("trial")?.length, id).toBeGreaterThan(0);
   });
 });

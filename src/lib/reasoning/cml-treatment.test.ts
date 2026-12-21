@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from "vitest";
 import { ReasoningStandingSection } from "@/components/ReasoningStandingSection";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { cmlTreatment } from "@/data/reasoning/cml-treatment";
-import spike from "@/data/spikes/cml-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
@@ -19,6 +18,15 @@ const evaluate = (s: Situation) => evaluateDecision(g, model, s);
 const eligible = (s: Situation) => evaluate(s).filter(o => o.applies).map(o => o.id);
 const first: Situation = { cancer: "cml-chronic-phase", cmlSetting: ["newly-diagnosed"] };
 const later: Situation = { cancer: "cml-chronic-phase", cmlSetting: ["resistant-or-intolerant-after-multiple"] };
+
+const CML_SPIKE_ENTITY_IDS = [
+  "paper-cml-iris-2017", "paper-cml-dasision-2016", "paper-cml-enestnd-2016", "paper-cml-enestnd-2021",
+  "paper-cml-bfore-2022", "paper-cml-asc4first-2024", "paper-cml-ascembl-2021", "paper-cml-ascembl-2023",
+  "paper-cml-pace-2018", "paper-cml-optic-2021", "paper-cml-asciminib-t315i-2024", "paper-cml-stim1-2017",
+  "paper-cml-euro-ski-2018", "paper-cml-euro-ski-2024",
+  "cml-iris", "cml-enestnd", "cml-bfore", "cml-ascembl", "cml-pace", "cml-optic",
+  "cml-asciminib-phase-1", "cml-stim1", "cml-euro-ski",
+] as const;
 
 describe("Chronic-phase CML treatment", () => {
   it("requires chronic phase and distinguishes pooled, stratum and single-agent comparisons", () => {
@@ -95,7 +103,8 @@ describe("Chronic-phase CML treatment", () => {
 
   it("links every publication, cohort and trial in both directions without creating orphans", () => {
     const pmids = new Set<string>();
-    for (const e of spike.entities) {
+    for (const id of CML_SPIKE_ENTITY_IDS) {
+      const e = graph().must(id);
       expect(graph().incoming(e.id).size, e.id).toBeGreaterThan(0);
       if (e.kind !== "paper") continue;
       pmids.add(e.pmid!);

@@ -10,6 +10,10 @@ import {
   resetSiteCache,
   SITE_FORMAT,
   SITE_TABLES,
+  siteAuxArray,
+  siteAuxData,
+  siteAuxFilesByPrefix,
+  siteAuxObject,
   siteContentCategory,
   siteContentData,
   siteContentRow,
@@ -271,4 +275,90 @@ test("rejects missing cache directory, tampered manifest, and tampered table fil
   // Mismatched lock metadata is rejected
   const f4 = createFixture();
   expect(() => loadSiteTable(f4.cacheDir, { ...lock, rows: 999 }, "siteContent")).toThrow(/manifest/);
+});
+
+test("aux helpers read single rows, chunked objects/arrays in slug order, and prefix-listed files", () => {
+  const { root } = createFixture({
+    siteContent: [
+      {
+        slug: "aux/single-meta",
+        category: "aux-cache",
+        itemCount: 1,
+        sha256: "a1",
+        payloadJson: JSON.stringify({ readOn: "2026-12-09", count: 3 }),
+      },
+      {
+        slug: "aux/single-obj",
+        category: "aux-cache",
+        itemCount: 1,
+        sha256: "a2",
+        payloadJson: JSON.stringify({ _entries: [["é", 1]] }),
+      },
+      {
+        slug: "aux/chunked-obj/part-001",
+        category: "aux-cache",
+        itemCount: 1,
+        sha256: "a3b",
+        payloadJson: JSON.stringify({ b: 2, shared: "part-1" }),
+      },
+      {
+        slug: "aux/chunked-obj/part-000",
+        category: "aux-cache",
+        itemCount: 2,
+        sha256: "a3a",
+        payloadJson: JSON.stringify({ a: 1, shared: "part-0" }),
+      },
+      {
+        slug: "aux/single-arr",
+        category: "aux-cache",
+        itemCount: 2,
+        sha256: "a4",
+        payloadJson: JSON.stringify(["x", "y"]),
+      },
+      {
+        slug: "aux/chunked-arr/part-001",
+        category: "aux-cache",
+        itemCount: 2,
+        sha256: "a5b",
+        payloadJson: JSON.stringify([3, 4]),
+      },
+      {
+        slug: "aux/chunked-arr/part-000",
+        category: "aux-cache",
+        itemCount: 2,
+        sha256: "a5a",
+        payloadJson: JSON.stringify([1, 2]),
+      },
+      {
+        slug: "aux/universe-lists/zeta",
+        category: "aux-cache",
+        itemCount: 1,
+        sha256: "a6b",
+        payloadJson: JSON.stringify({ total: 2 }),
+      },
+      {
+        slug: "aux/universe-lists/alpha",
+        category: "aux-cache",
+        itemCount: 1,
+        sha256: "a6a",
+        payloadJson: JSON.stringify({ total: 1 }),
+      },
+    ],
+  });
+  vi.spyOn(process, "cwd").mockReturnValue(root);
+
+  expect(siteAuxData<{ readOn: string; count: number }>("single-meta")).toEqual({ readOn: "2026-12-09", count: 3 });
+  expect(siteAuxObject<Record<string, number>>("single-obj")).toEqual({ é: 1 });
+  expect(siteAuxObject<Record<string, unknown>>("chunked-obj")).toEqual({ a: 1, b: 2, shared: "part-1" });
+  expect(() => siteAuxObject("missing-obj")).toThrow(/Missing siteContent aux object/);
+
+  expect(siteAuxArray<string>("single-arr")).toEqual(["x", "y"]);
+  expect(siteAuxArray<number>("chunked-arr")).toEqual([1, 2, 3, 4]);
+  expect(() => siteAuxArray("missing-arr")).toThrow(/Missing siteContent aux array/);
+
+  expect(siteAuxFilesByPrefix<{ total: number }>("universe-lists")).toEqual([
+    { name: "alpha", data: { total: 1 } },
+    { name: "zeta", data: { total: 2 } },
+  ]);
+  expect(siteAuxFilesByPrefix("nonexistent")).toEqual([]);
 });

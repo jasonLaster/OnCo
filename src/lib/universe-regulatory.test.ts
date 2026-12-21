@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { siteAuxData } from "./convex-site";
 import { FDA_OCE_EVENTS } from "@/data/fda-oce-events";
 import { CDX_FDA_ROWS } from "@/data/cdx-fda-rows";
 import { graph } from "./graph";
@@ -58,7 +58,7 @@ describe("other list parsers", () => {
 describe("snapshots and what was written from them", () => {
   it("each new list holds as many items as its total", () => {
     for (const name of ["fda-oncology-approvals", "fda-novel-oncology", "fda-cdx-oncology", "ema-oncology", "who-eml-cancer", "civic-genes", "civic-assertions"] as const) {
-      const snap = JSON.parse(readFileSync(`src/data/universe-lists/${name}.json`, "utf8")) as { total: number; items: unknown[] };
+      const snap = siteAuxData<{ total: number; items: unknown[] }>(`universe-lists/${name}`);
       expect(snap.items.length, name).toBe(snap.total);
       expect(snap.total, name).toBeGreaterThan(50);
     }

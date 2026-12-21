@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { gistTreatment } from "@/data/reasoning/gist-treatment";
 import * as s from "@/data/reasoning/gist-treatment/situations";
-import spike from "@/data/spikes/gist-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
@@ -15,6 +14,14 @@ const g = argumentGraph();
 const model = decisionModels.find(m => m.id === "gist-treatment-decision")!;
 const evaluate = (patient: Situation) => evaluateDecision(g, model, patient);
 const eligible = (patient: Situation) => evaluate(patient).filter(o => o.eligibility === "applies").map(o => o.id);
+
+const GIST_SPIKE_ENTITY_IDS = [
+  "paper-gist-acosog-z9001", "paper-gist-imadgist", "paper-gist-eortc-62005", "paper-gist-swog-s0033",
+  "paper-gist-ssgxviii-ten-year", "paper-gist-metagist", "paper-gist-navigator-follow-up",
+  "paper-gist-voyager", "paper-gist-sunitinib-follow-up", "paper-gist-intrigue-ctdna",
+  "paper-gist-intrigue-survival", "acosog-z9001", "imadgist", "b2222", "eortc-62005",
+  "swog-s0033", "gist-sunitinib",
+] as const;
 
 describe("GIST treatment by mutation and setting", () => {
   it("rejects contradictory child diagnoses even when the patient's other answers exactly match a branch", () => {
@@ -129,7 +136,8 @@ describe("GIST treatment by mutation and setting", () => {
   });
 
   it("gives every new record an inbound link and anchors all results and current claims", () => {
-    for (const entity of spike.entities) {
+    for (const id of GIST_SPIKE_ENTITY_IDS) {
+      const entity = graph().must(id);
       expect(graph().incoming(entity.id).size, entity.id).toBeGreaterThan(0);
       if (entity.kind !== "paper") continue;
       expect(entity.trials?.length, entity.id).toBeGreaterThan(0);

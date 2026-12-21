@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { mastectomyType } from "@/data/reasoning/mastectomy-type";
-import results from "@/data/paper-results-mastectomy-type-2026-12.json";
-import spike from "@/data/spikes/mastectomy-type-papers";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { traceLineage } from "./lineage";
@@ -87,16 +86,38 @@ describe("breast surgery and contralateral prevention", () => {
   });
 
   it("links every paper, result and option to the corpus", () => {
+    const MASTECTOMY_PAPER_IDS = [
+      "paper-cochrane-nsm-2016", "paper-nsm-review-2015", "paper-nsm-update-2026", "paper-endoscopic-nsm-conservation-2017",
+      "paper-ssm-review-2010", "paper-milan-nsm-2018", "paper-asan-nsm-2019", "paper-nsm-distance-2021",
+      "paper-nsm-after-chemo-2021", "paper-nsm-mri-2019", "paper-nsm-distance-wu-letter-2021", "paper-nsm-radiation-2015",
+      "paper-brca-preventive-nsm-2018", "paper-nsm-consensus-2018", "paper-swedish-conservation-2021",
+      "paper-dutch-conservation-2016", "paper-posh-prognosis-2018", "paper-brca-conservation-2022",
+      "paper-tnbc-conservation-2021", "paper-young-conservation-2026", "paper-seer-bilateral-2024",
+      "paper-california-bilateral-2014", "paper-z11102-local-2023", "paper-young-brca-risk-surgery-2025",
+      "paper-brca-contralateral-2026",
+    ] as const;
+    const MASTECTOMY_BATCH_PMIDS = [
+      "20224371", "25182099", "25811561", "27344114", "27898991", "28361955", "28903167", "29337092",
+      "30225833", "30907805", "31461141", "32209903", "33423119", "33950173", "34057990", "34110325",
+      "34766244", "36977292", "39052262", "40347973", "41697510", "42252358", "42345010",
+    ] as const;
     const context = corpusLineageContext(g);
-    for (const p of spike.entities) {
-      expect(graph().incoming(p.id).get("roadmap")?.some(r => r.id === "surgery-roadmap"), p.id).toBe(true);
+    for (const id of MASTECTOMY_PAPER_IDS) {
+      expect(graph().incoming(id).get("roadmap")?.some(r => r.id === "surgery-roadmap"), id).toBe(true);
     }
-    for (const [pmid, rows] of Object.entries(results)) for (const r of rows) {
-      expect(g.results.get(r.id)?.pmid).toBe(pmid);
-      expect(g.bindings.has(r.id)).toBe(true);
-      expect(g.cohorts.has(r.cohort)).toBe(true);
-      expect(g.claims.get(r.id)?.evidence[0].result).toBe(r.id);
+    let checked = 0;
+    for (const pmid of MASTECTOMY_BATCH_PMIDS) {
+      const rows = (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("mst-"));
+      expect(rows.length, pmid).toBeGreaterThan(0);
+      for (const r of rows) {
+        checked++;
+        expect(g.results.get(r.id!)?.pmid).toBe(pmid);
+        expect(g.bindings.has(r.id!)).toBe(true);
+        expect("cohort" in r && r.cohort && g.cohorts.has(r.cohort)).toBe(true);
+        expect(g.claims.get(r.id!)?.evidence[0].result).toBe(r.id);
+      }
     }
+    expect(checked).toBe(28);
     for (const option of model.options) {
       const { summary } = traceLineage(g, { kind: "decision-option", modelId: model.id, optionId: option.id }, { context });
       expect(summary.broken).toEqual([]);

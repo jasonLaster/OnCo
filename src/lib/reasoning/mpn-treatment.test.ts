@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { mpnTreatment } from "@/data/reasoning/mpn-treatment";
-import mpnTreatmentPapers from "@/data/spikes/mpn-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -38,9 +37,23 @@ describe("Myelofibrosis and polycythaemia vera", () => {
     }
   });
 
+const MPN_PAPER_IDS = [
+  "paper-comfort-1-five-year-jhematol-oncol-2017", "paper-comfort-2-five-year-leukemia-2016",
+  "paper-comfort-pooled-survival-jhematol-oncol-2017", "paper-manifest-2-pelabresib-ruxolitinib-nat-med-2025",
+  "paper-momentum-week-48-lancet-haematol-2023", "paper-simplify-1-momelotinib-ruxolitinib-jco-2017",
+  "paper-persist-2-pacritinib-jama-oncol-2018", "paper-jakarta-fedratinib-jama-oncol-2015",
+  "paper-jakarta2-updated-am-j-hematol-2020", "paper-cyto-pv-haematocrit-target-nejm-2013",
+  "paper-proud-pv-five-year-leukemia-2022", "paper-response-ruxolitinib-polycythaemia-vera-nejm-2015",
+  "paper-response-five-year-lancet-haematol-2020", "paper-response-2-ruxolitinib-lancet-oncol-2017",
+  "paper-response-2-five-year-lancet-haematol-2022", "paper-verify-rusfertide-jco-2026",
+] as const;
+
   it("links every new paper from its trial", () => {
-    for (const paper of mpnTreatmentPapers.entities.filter(e => e.kind === "paper") as { id: string; trials?: string[] }[]) {
-      const linked = (paper.trials ?? []).some(id => (graph().get(id) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
+    for (const id of MPN_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      if (paper.kind !== "paper") continue;
+      const linked = (paper.trials ?? []).some(trialId => (graph().get(trialId) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
       expect(linked, paper.id).toBe(true);
     }
   });

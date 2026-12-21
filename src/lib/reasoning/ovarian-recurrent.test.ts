@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { ovarianRecurrent } from "@/data/reasoning/ovarian-recurrent";
 import { afterBev, frHigh, parpNaive, rechallenge, resistant, sensitive } from "@/data/reasoning/ovarian-recurrent/situations";
-import ovarianRecurrentPapers from "@/data/spikes/ovarian-recurrent-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -30,10 +29,23 @@ describe("Recurrent and platinum-resistant ovarian cancer", () => {
     }
   });
 
+const OVARIAN_RECURRENT_PAPER_IDS = [
+  "paper-oceans-bevacizumab-jco-2012", "paper-oceans-final-os-gynecol-oncol-2015",
+  "paper-gog0213-bevacizumab-lancet-oncol-2017", "paper-gog0213-secondary-cytoreduction-nejm-2019",
+  "paper-solo2-olaparib-tablets-lancet-oncol-2017", "paper-solo2-final-os-lancet-oncol-2021",
+  "paper-ariel3-rucaparib-lancet-2017", "paper-nova-survival-gynecol-oncol-2025",
+  "paper-oreo-olaparib-rechallenge-ann-oncol-2023", "paper-ariel4-rucaparib-chemotherapy-lancet-oncol-2022",
+  "paper-ariel4-final-os-lancet-oncol-2025", "paper-rosella-final-os-lancet-2026",
+  "paper-destiny-pantumor02-gynecologic-jgo-2026",
+] as const;
+
   it("links every new paper from a trial or from the platinum-sensitive cancer page", () => {
-    for (const paper of ovarianRecurrentPapers.entities.filter(e => e.kind === "paper") as { id: string; trials?: string[] }[]) {
+    for (const id of OVARIAN_RECURRENT_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      if (paper.kind !== "paper") continue;
       const linked = [...(paper.trials ?? []), "platinum-sensitive-ovarian-cancer"]
-        .some(id => (graph().get(id) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
+        .some(targetId => (graph().get(targetId) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
       expect(linked, paper.id).toBe(true);
     }
   });

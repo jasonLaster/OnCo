@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { hccTreatment as slice } from "@/data/reasoning/hcc-treatment";
 import { adjuvant, first, taceEligible } from "@/data/reasoning/hcc-treatment/situations";
-import batch from "@/data/paper-results-hcc.json";
-import papers from "@/data/spikes/hcc-papers";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { nonInferiority } from "./argument";
@@ -70,11 +69,14 @@ describe("hepatocellular carcinoma", () => {
   });
 
   it("keeps each failed superiority test separate and preserves the early mortality signal", () => {
-    const efficacy = batch["38039993"].filter(row => row.hypothesisTest !== undefined);
+    const efficacy = (paperResults["38039993"] ?? []).filter(
+      (row): row is Extract<(typeof paperResults)[string][number], { hypothesisTest?: { pValue?: number; prespecifiedAlpha?: number; testType?: string } }> =>
+        Boolean(row.id?.startsWith("hcc-")) && "hypothesisTest" in row && row.hypothesisTest !== undefined,
+    );
     expect(efficacy.map(row => row.id)).toEqual(["hcc-leap-os", "hcc-leap-pfs"]);
     for (const row of efficacy) {
-      expect(row.hypothesisTest.pValue).toBeGreaterThan(row.hypothesisTest.prespecifiedAlpha);
-      expect(row.hypothesisTest.testType).toBe("superiority");
+      expect(row.hypothesisTest!.pValue!).toBeGreaterThan(row.hypothesisTest!.prespecifiedAlpha!);
+      expect(row.hypothesisTest!.testType).toBe("superiority");
     }
     const leap = model.options.find(o => o.id === "hcc-lenvatinib-pembro")!;
     expect(leap.argumentsFor).toEqual([]);
@@ -96,15 +98,29 @@ describe("hepatocellular carcinoma", () => {
   });
 
   it("links every report to its trial and traces every result and input", () => {
+    const HCC_PAPER_IDS = [
+      "paper-himalaya-four-year-2024", "paper-himalaya-five-year-2025", "paper-checkmate-9dw-lancet-2025",
+      "paper-leap-002-lancet-oncol-2023", "paper-imbrave050-update-2026",
+    ] as const;
+    const HCC_BATCH_PMIDS = [
+      "29433850", "32402160", "34902530", "37871608", "38039993", "38319892",
+      "38382875", "39798579", "40222621", "40349714", "41580093",
+    ] as const;
     const corpus = graph();
-    for (const paper of papers.entities) expect(corpus.must("hcc").keyPapers).toContain(paper.id);
-    for (const [pmid, rows] of Object.entries(batch)) {
+    for (const id of HCC_PAPER_IDS) expect(corpus.must("hcc").keyPapers).toContain(id);
+    const ids: string[] = [];
+    for (const pmid of HCC_BATCH_PMIDS) {
+      const rows = (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("hcc-"));
+      expect(rows.length, pmid).toBeGreaterThan(0);
       const paper = corpus.kind("paper").find(p => p.pmid === pmid)!;
-      const trial = g.cohorts.get(rows[0].cohort)!.trial!;
+      const cohort = "cohort" in rows[0] ? rows[0].cohort : undefined;
+      const trial = g.cohorts.get(cohort!)!.trial!;
       expect(corpus.must(trial).keyPapers).toContain(paper.id);
       expect(paper.trials).toContain(trial);
+      ids.push(...rows.map(r => r.id!));
     }
-    const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
+    ids.sort();
+    expect(ids).toHaveLength(27);
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
     // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
     expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);

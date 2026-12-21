@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import batch from "@/data/paper-results-aml-mds-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
-import papers from "@/data/spikes/aml-mds-papers";
 import { graph as corpus } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { gradeClaim } from "./reasoner";
@@ -111,13 +110,43 @@ describe("acute myeloid leukaemia", () => {
   });
 
   it("registers the model, binds every cited result and gives each new paper and trial an incoming link", () => {
+    const AML_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "28644114": ["aml-ratify-os-hr-2017", "aml-ratify-efs-hr-2017", "aml-ratify-flt3-subtypes-2017", "aml-ratify-severe-ae-2017"],
+      "30024784": ["aml-cpx-351-os-hr-2018", "aml-cpx-351-os-median-2018", "aml-cpx-351-remission-2018", "aml-cpx-351-early-mortality-30d-2018", "aml-cpx-351-early-mortality-60d-2018"],
+      "31665578": ["aml-admiral-os-hr-2019", "aml-admiral-os-median-2019", "aml-admiral-efs-hr-2019", "aml-admiral-crh-2019", "aml-admiral-grade3-ae-adjusted-2019", "aml-admiral-febrile-neutropenia-2019"],
+      "32219442": ["aml-viale-c-os-hr-2020", "aml-viale-c-os-median-2020", "aml-viale-c-os-hr-2020-unplanned", "aml-viale-c-crc-2020", "aml-viale-c-neutropenia-2020", "aml-viale-c-efs-hr-2020"],
+      "32786187": ["aml-viale-a-os-hr-2020", "aml-viale-a-os-median-2020", "aml-viale-a-cr-2020", "aml-viale-a-crc-2020", "aml-viale-a-febrile-neutropenia-2020"],
+      "33369355": ["aml-quazar-os-median-2020", "aml-quazar-rfs-median-2020", "aml-quazar-neutropenia-2020"],
+      "34171279": ["aml-cpx-351-os-hr-2021", "aml-cpx-351-os-median-2021", "aml-cpx-351-os-5y-2021"],
+      "34599139": ["aml-viale-c-os-hr-2021", "aml-viale-c-os-median-2021", "aml-viale-c-efs-hr-2021", "aml-viale-c-crc-2021"],
+      "35443108": ["aml-agile-efs-hr-2022", "aml-agile-efs-12m-2022", "aml-agile-os-hr-2022", "aml-agile-os-median-2022", "aml-agile-neutropenia-2022", "aml-agile-febrile-neutropenia-2022", "aml-agile-differentiation-syndrome-2022"],
+      "37116523": ["aml-quantum-first-os-hr-2023", "aml-quantum-first-os-median-2023", "aml-quantum-first-grade3-ae-2023"],
+      "38343151": ["aml-viale-a-os-hr-2024", "aml-viale-a-os-median-2024", "aml-viale-a-os-24m-2024"],
+      "39121437": ["aml-augment-kmt2ar-crh-2025", "aml-augment-kmt2ar-orr-2025", "aml-augment-kmt2ar-mrd-2025", "aml-augment-kmt2ar-differentiation-syndrome-2025", "aml-augment-kmt2ar-qtc-2025"],
+      "40332046": ["aml-augment-npm1-crh-2025", "aml-augment-npm1-orr-2025", "aml-augment-npm1-duration-2025", "aml-augment-npm1-discontinuation-2025"],
+      "40706052": ["aml-agile-os-hr-2025", "aml-agile-os-median-2025"],
+      "42685316": ["aml-paradigm-efs-hr-2026", "aml-paradigm-efs-median-2026", "aml-paradigm-infection-2026", "aml-paradigm-hemorrhage-2026"],
+    };
+    const AML_SPIKE_ENTITY_IDS = [
+      "viale-c", "paradigm-aml",
+      "paper-viale-a-venetoclax-azacitidine-ajh-2024", "paper-agile-ivosidenib-azacitidine-blood-adv-2025",
+      "paper-viale-c-venetoclax-ldac-blood-2020", "paper-viale-c-venetoclax-ldac-blood-cancer-j-2021",
+      "paper-cpx-351-study-301-lancet-haematol-2021", "paper-augment-101-revumenib-kmt2a-jco-2025",
+      "paper-augment-101-revumenib-npm1-blood-2025", "paper-paradigm-azacitidine-venetoclax-nejm-2026",
+    ] as const;
     expect(reasoningSlices.find(s => s.slice === "aml-mds-treatment")?.decisionIds).toEqual([model.id]);
-    const ids = Object.values(batch).flat().map(r => r.id);
+    const ids: string[] = [];
+    for (const [pmid, resultIds] of Object.entries(AML_BATCH_RESULTS)) {
+      for (const id of resultIds) {
+        expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+        ids.push(id);
+      }
+    }
     expect(new Set(ids).size).toBe(ids.length);
     const cited = new Set([...graph.claims.values()].filter(c => c.id.startsWith("aml-")).flatMap(c => c.evidence.map(l => l.result).filter(Boolean)));
     for (const id of cited) expect(graph.bindings.has(id as string), id as string).toBe(true);
     for (const id of ids) expect(graph.results.has(id), id).toBe(true);
     for (const input of graph.inputs.filter(i => i.use === model.id)) expect(["traceable", "contested"], input.id).toContain(graph.inputStanding(input).verdict);
-    for (const { id } of papers.entities) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
+    for (const id of AML_SPIKE_ENTITY_IDS) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
   });
 });

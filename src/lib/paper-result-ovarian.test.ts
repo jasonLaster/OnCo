@@ -3,8 +3,14 @@ import { graph } from "./graph";
 import { PaperResultSchema, type PaperResult } from "./paper-result";
 import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
-import first from "../data/paper-results.json";
-import ovarian from "../data/paper-results-ovarian-2026-12.json";
+
+const OVARIAN_BATCH_PMIDS = [
+  "26115797", "28339098", "33610123", "34473544", "35123694", "35658487",
+  "35803835", "36082969", "36172173", "36252167", "36716407", "37440217",
+  "37581616", "37643382", "37939124", "38055253", "38129136", "38245661",
+  "38580393", "38745967", "38754056", "38755585", "40705396", "40803203",
+  "40994830", "41378992",
+] as const;
 
 const of = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
   paperResults[pmid].filter((r): r is Extract<PaperResult, { kind: K }> => r.kind === kind);
@@ -67,9 +73,13 @@ describe("what the ovarian full texts added to the result and study types", () =
     expect(pfs.every(r => r.analysis === "exploratory" && r.analysisSet === "intention-to-treat")).toBe(true);
   });
 
-  it("keeps one entry per publication across the two result files", () => {
-    // The files are spread together, so a repeated PubMed id would silently drop the first one.
-    expect(Object.keys(ovarian).filter(pmid => pmid in first)).toEqual([]);
+  it("keeps one entry per publication in the ovarian result batch", () => {
+    expect(new Set(OVARIAN_BATCH_PMIDS).size).toBe(OVARIAN_BATCH_PMIDS.length);
+    const papers = graph().kind("paper");
+    for (const pmid of OVARIAN_BATCH_PMIDS) {
+      expect(paperResults[pmid]?.length, pmid).toBeGreaterThan(0);
+      expect(papers.filter(p => (p.pmid ?? p.pubmedIndex?.pmid) === pmid), pmid).toHaveLength(1);
+    }
   });
 
   it("links every paper in the batch to its results", () => {

@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { biliaryTractTreatment as slice } from "@/data/reasoning/biliary-tract-treatment";
 import { fgfr, first, high, idh, second } from "@/data/reasoning/biliary-tract-treatment/situations";
-import papers from "@/data/spikes/biliary-tract-papers";
-import batch from "@/data/paper-results-biliary-tract.json";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
@@ -76,8 +75,33 @@ describe("advanced biliary tract treatment", () => {
   });
 
   it("links every new paper and uses every extraction and planning input", () => {
-    for (const p of papers.entities) expect(graph().incoming(p.id).size, p.id).toBeGreaterThan(0);
-    const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
+    const BTC_PAPER_IDS = [
+      "paper-keynote-966-longer-follow-up-2026", "paper-claridhy-pfs-2020", "paper-claridhy-final-os-2021",
+      "paper-fight-202-final-2024", "paper-herizon-btc-01-final-2026",
+    ] as const;
+    const BTC_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "20375404": ["btc-abc02-os"],
+      "32416072": ["btc-claridhy-pfs", "btc-claridhy-safety"],
+      "33798493": ["btc-abc06-os", "btc-abc06-safety"],
+      "34554208": ["btc-claridhy-os", "btc-claridhy-rpsft"],
+      "37075781": ["btc-keynote-os-primary"],
+      "37276871": ["btc-herizon-orr"],
+      "38319896": ["btc-topaz-os-primary"],
+      "38823398": ["btc-topaz-os-update", "btc-topaz-safety"],
+      "38838500": ["btc-fight-orr", "btc-fight-stop", "btc-fight-os"],
+      "40381735": ["btc-topaz-os"],
+      "41264278": ["btc-herizon-high-orr", "btc-herizon-safety", "btc-herizon-high-os"],
+      "42898854": ["btc-keynote-os", "btc-keynote-safety"],
+    };
+    for (const id of BTC_PAPER_IDS) expect(graph().incoming(id).size, id).toBeGreaterThan(0);
+    const ids: string[] = [];
+    for (const [pmid, resultIds] of Object.entries(BTC_BATCH_RESULTS)) {
+      for (const id of resultIds) {
+        expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+        ids.push(id);
+      }
+    }
+    ids.sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
     expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(id => id?.startsWith("btc-")).sort()).toEqual(ids);
     for (const i of g.inputs.filter(i => i.use === "biliary-tract-treatment-plan")) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");

@@ -1,6 +1,6 @@
 import { measureCheck } from "../../../scripts/evals/test-report";
 import { describe, expect, it } from "vitest";
-import batch from "@/data/paper-results-wave13b-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
@@ -126,11 +126,19 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
   });
 
   it("leaves no unsourced figures, uncited results, unanswered mandatory doubts or broken lineage", () => {
-    for (const [pmid, rows] of Object.entries(batch)) for (const row of rows) {
-      expect(unsourcedNumbers(PaperResultSchema.parse(row)), row.id).toEqual([]);
-      expect(g.results.get(row.id)?.pmid).toBe(pmid);
-      expect(g.bindings.has(row.id)).toBe(true);
-      expect(claims.some(c => c.evidence.some(l => l.result === row.id))).toBe(true);
+    const WAVE13B_RESULTS: readonly [string, string][] = [
+      ["10441603", "sclc-auperin-os"],
+      ["19230772", "mds-aza-001-os"],
+      ["37133585", "mcrc-sunlight-neutropenia"],
+      ["40215429", "mcrc-code-os"],
+    ];
+    for (const [pmid, resultId] of WAVE13B_RESULTS) {
+      const row = (paperResults[pmid] ?? []).find(r => r.id === resultId);
+      expect(row, `${pmid}:${resultId}`).toBeDefined();
+      expect(unsourcedNumbers(PaperResultSchema.parse(row)), resultId).toEqual([]);
+      expect(g.results.get(resultId)?.pmid).toBe(pmid);
+      expect(g.bindings.has(resultId)).toBe(true);
+      expect(claims.some(c => c.evidence.some(l => l.result === resultId))).toBe(true);
     }
     for (const c of claims) {
       const allowed = allowedNumbers(g, c);

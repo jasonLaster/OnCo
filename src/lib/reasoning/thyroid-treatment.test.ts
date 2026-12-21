@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { thyroidTreatment } from "@/data/reasoning/thyroid-treatment";
-import thyroidTreatmentPapers from "@/data/spikes/thyroid-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -44,9 +43,24 @@ describe("Differentiated and medullary thyroid cancer", () => {
     }
   });
 
+const THYROID_PAPER_IDS = [
+  "paper-estimabl2-five-year-lancet-diabetes-endocrinol-2025",
+  "paper-hilo-nejm-2012",
+  "paper-hilo-long-term-lancet-diabetes-endocrinol-2019",
+  "paper-ion-lancet-2025",
+  "paper-cosmic-311-lancet-oncol-2021",
+  "paper-cosmic-311-updated-cancer-2022",
+  "paper-exam-final-os-ann-oncol-2017",
+  "paper-select-age-subgroup-jco-2017",
+  "paper-libretto-531-tolerability-thyroid-2025",
+] as const;
+
   it("links every new paper from its trial", () => {
-    for (const paper of thyroidTreatmentPapers.entities.filter(e => e.kind === "paper") as { id: string; trials?: string[] }[]) {
-      const linked = (paper.trials ?? []).some(id => (graph().get(id) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
+    for (const id of THYROID_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
+      if (paper.kind !== "paper") continue;
+      const linked = (paper.trials ?? []).some(trialId => (graph().get(trialId) as { keyPapers?: string[] } | undefined)?.keyPapers?.includes(paper.id));
       expect(linked, paper.id).toBe(true);
     }
   });

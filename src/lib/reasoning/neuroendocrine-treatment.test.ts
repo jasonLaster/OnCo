@@ -5,7 +5,6 @@ import { decisionId } from "@/data/reasoning/neuroendocrine-treatment/decision";
 import {
   cabinetExtrapancreatic, cabinetPancreatic, clarinet, netter1, netter2Eligibility, oclurandom,
 } from "@/data/reasoning/neuroendocrine-treatment/situations";
-import papers from "@/data/spikes/neuroendocrine-treatment-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
@@ -15,9 +14,20 @@ const reasoning = argumentGraph();
 const decision = decisionModels.find(model => model.id === decisionId)!;
 const options = (patient: Situation) => new Map(evaluateDecision(reasoning, decision, patient).map(option => [option.id, option]));
 
+const NEUROENDOCRINE_PAPER_IDS = [
+  "paper-promid-long-term-os",
+  "paper-netter-1-final-os",
+  "paper-radiant-3-final-os",
+  "paper-sunitinib-pnet-final-os",
+  "paper-compete-edotreotide-lancet-2026",
+  "paper-oclurandom-dotatate-lancet-oncol-2026",
+] as const;
+
 describe("Neuroendocrine treatment trial reasoning", () => {
   it("links each new paper to its registered trial and traces every binding to its analysis cohort", () => {
-    for (const paper of papers.entities) {
+    for (const id of NEUROENDOCRINE_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
       if (paper.kind !== "paper") continue;
       expect(paper.trials?.length, paper.id).toBeGreaterThan(0);
       for (const trial of paper.trials ?? []) {

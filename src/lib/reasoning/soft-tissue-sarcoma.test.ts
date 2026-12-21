@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { softTissueSarcoma } from "@/data/reasoning/soft-tissue-sarcoma";
-import spike from "@/data/spikes/soft-tissue-sarcoma-papers";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
@@ -15,6 +14,13 @@ const model = decisionModels.find(m => m.id === "soft-tissue-sarcoma-decision")!
 const evaluate = (s: Situation) => evaluateDecision(g, model, s);
 const eligible = (s: Situation) => evaluate(s).filter(o => o.applies).map(o => o.id);
 const first: Situation = { cancer: "leiomyosarcoma", stsHistology: ["leiomyosarcoma"], stsSetting: ["advanced-first-line"] };
+
+const STS_SPIKE_ENTITY_IDS = [
+  "paper-isg-sts-final-2020", "paper-strass-strexit-2023", "paper-lms-04-survival-2024",
+  "paper-announce-2020", "paper-palette-2012", "paper-trabectedin-final-2019",
+  "paper-eribulin-lipo-2017", "paper-eribulin-lms-2019",
+  "geddis", "palette", "sar-3007", "eribulin-309",
+] as const;
 
 describe("Adult soft-tissue sarcoma", () => {
   it("does not admit a bone sarcoma even with a conflicting soft-tissue histology", () => {
@@ -81,7 +87,8 @@ describe("Adult soft-tissue sarcoma", () => {
   });
 
   it("gives every new record an inbound link and cites current results without unresolved overlap", () => {
-    for (const entity of spike.entities) {
+    for (const id of STS_SPIKE_ENTITY_IDS) {
+      const entity = graph().must(id);
       expect(graph().incoming(entity.id).size, entity.id).toBeGreaterThan(0);
       if (entity.kind !== "paper") continue;
       expect(entity.trials?.length).toBeGreaterThan(0);

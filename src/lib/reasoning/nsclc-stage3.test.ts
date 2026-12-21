@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { nsclcStage3 } from "@/data/reasoning/nsclc-stage3";
-import spike from "@/data/spikes/nsclc-stage3-papers";
 import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
@@ -101,8 +100,14 @@ describe("Unresectable stage III NSCLC", () => {
       expect(g.supersededBy(latest)).toBeUndefined();
     }
     for (const binding of nsclcStage3.bindings) expect(g.results.has(binding.result)).toBe(true);
-    expect(spike.entities).toHaveLength(6);
-    for (const paper of spike.entities) {
+    const NSCLC_STAGE3_PAPER_IDS = [
+      "paper-pacific-31622733", "paper-pacific-32209338", "paper-pacific-36841540",
+      "paper-pacific-38455595", "paper-pacific-2-41082707", "paper-gemstone-301-35038429",
+    ] as const;
+    expect(NSCLC_STAGE3_PAPER_IDS).toHaveLength(6);
+    for (const id of NSCLC_STAGE3_PAPER_IDS) {
+      const paper = graph().must(id);
+      expect(paper.kind, id).toBe("paper");
       const trials = graph().incoming(paper.id).get("trial") ?? [];
       expect(trials.some(t => t.kind === "trial" && t.keyPapers?.includes(paper.id)), paper.id).toBe(true);
     }

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import batch from "@/data/paper-results-hnscc.json";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
-import papers from "@/data/spikes/hnscc-papers";
 import { graph as corpus } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { gradeClaim } from "./reasoner";
@@ -99,10 +98,22 @@ describe("head and neck squamous cell carcinoma", () => {
   });
 
   it("registers the model, binds every result and gives each new paper an incoming link", () => {
+    const HNSCC_BATCH_PMIDS = [
+      "18784101", "27718784", "29884413", "30449623", "30449625", "30509740",
+      "31679945", "35333599", "36219809", "40262400", "40532178", "42433120",
+    ] as const;
+    const HNSCC_PAPER_IDS = [
+      "paper-keynote-048-jco-2022-cps", "paper-keynote-048-jco-2023", "paper-keynote-048-ejc-2025",
+      "paper-keynote-048-ijc-2026-reconstructed", "paper-checkmate-141-oral-oncol-2018",
+    ] as const;
     expect(reasoningSlices.find(s => s.slice === "hnscc-treatment")?.decisionIds).toEqual([model.id]);
-    expect([...graph.bindings.keys()].filter(id => id.startsWith("hn-")).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
+    const batchIds = HNSCC_BATCH_PMIDS
+      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("hn-")).map(r => r.id!))
+      .sort();
+    expect(batchIds).toHaveLength(66);
+    expect([...graph.bindings.keys()].filter(id => id.startsWith("hn-")).sort()).toEqual(batchIds);
     const openSurrogate = new Set(["hn-k689-cps10", "hn-k689-cps1", "hn-k689-total"]);
     for (const input of graph.inputs.filter(i => i.use === model.id)) expect(graph.inputStanding(input).verdict, input.id).toBe(openSurrogate.has(input.claim!) ? "contested" : "traceable");
-    for (const { id } of papers.entities) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
+    for (const id of HNSCC_PAPER_IDS) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
   });
 });

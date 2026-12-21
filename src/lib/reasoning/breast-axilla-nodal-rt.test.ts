@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { breastAxillaNodalRt } from "@/data/reasoning/breast-axilla-nodal-rt";
-import batch from "@/data/paper-results-breast-axilla-rt-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
@@ -18,14 +18,22 @@ const applies = (change: Partial<Situation>) => options(change).filter(o => o.ap
 
 describe("Axillary surgery and regional radiotherapy", () => {
   it("resolves each report once with an incoming link and binds every extracted result", () => {
+    const AXRT_BATCH_PMIDS = [
+      "23683750", "24101169", "24656685", "26200977", "26200978", "26598752", "26811528", "34617979", "35952707",
+      "37733364", "37931633", "38598571", "38662396", "39509672", "39665649", "40466065", "41191939",
+    ] as const;
     const papers = graph().kind("paper");
-    expect(Object.keys(batch)).toHaveLength(17);
-    for (const pmid of Object.keys(batch)) {
+    expect(AXRT_BATCH_PMIDS).toHaveLength(17);
+    for (const pmid of AXRT_BATCH_PMIDS) {
       const matches = papers.filter(p => p.pmid === pmid);
       expect(matches, pmid).toHaveLength(1);
       expect(graph().incoming(matches[0].id).size, pmid).toBeGreaterThan(0);
     }
-    expect(breastAxillaNodalRt.bindings.map(b => b.result).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
+    const batchIds = AXRT_BATCH_PMIDS
+      .flatMap(pmid => (paperResults[pmid] ?? []).filter(r => r.id?.startsWith("axrt-")).map(r => r.id!))
+      .sort();
+    expect(batchIds).toHaveLength(21);
+    expect(breastAxillaNodalRt.bindings.map(b => b.result).sort()).toEqual(batchIds);
   });
 
   it("separates clinical response, adequate negative sampling and treatment of the breast", () => {

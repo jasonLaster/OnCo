@@ -3,7 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { metastaticColorectal as slice } from "@/data/reasoning/metastatic-colorectal";
 import * as s from "@/data/reasoning/metastatic-colorectal/situations";
 import papers from "@/data/metastatic-colorectal-papers";
-import batch from "@/data/paper-results-metastatic-colorectal-2026-12.json";
+import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
@@ -111,12 +111,29 @@ describe("metastatic colorectal treatment", () => {
   });
 
   it("links all new papers from trials and traces every new and reused result", () => {
+    const MCRC_BATCH_RESULTS: Record<string, readonly string[]> = {
+      "25877855": ["mcrc-raise-os", "mcrc-raise-safety"],
+      "28407110": ["mcrc-side-interaction"],
+      "32164906": ["mcrc-tribe-pfs", "mcrc-tribe-safety"],
+      "33264544": ["mcrc-kn-pfs", "mcrc-kn-pfs-mean", "mcrc-kn-pfs-median-interim"],
+      "37071094": ["mcrc-paradigm-safety"],
+      "37133585": ["mcrc-sunlight-os", "mcrc-sunlight-pfs"],
+      "37142372": ["mcrc-mount-safety", "mcrc-mount-initial"],
+      "37331369": ["mcrc-fresco-os", "mcrc-fresco-safety"],
+      "37870968": ["mcrc-code-pfs", "mcrc-code-safety"],
+      "39602630": ["mcrc-cm-first-pfs", "mcrc-cm-first-safety"],
+      "39631622": ["mcrc-kn-os", "mcrc-kn-five-year", "mcrc-kn-switch"],
+      "39874977": ["mcrc-cm-all-pfs", "mcrc-cm-all-safety"],
+      "40444708": ["mcrc-breakwater-safety"],
+      "41526345": ["mcrc-mount-stop", "mcrc-mount-orr", "mcrc-mount-os"],
+    };
     for (const p of papers.entities) expect(graph().incoming(p.id).get("trial")?.length, p.id).toBeGreaterThan(0);
     const ids = slice.bindings.map(b => b.result).sort();
     expect(slice.claims.flatMap(c => c.evidence?.flatMap(l => l.result ? [l.result] : []) ?? []).sort()).toEqual(ids);
-    for (const [pmid, rows] of Object.entries(batch)) for (const row of rows) {
-      expect(ids).toContain(row.id);
-      expect(g.results.get(row.id)?.pmid).toBe(pmid);
+    for (const [pmid, resultIds] of Object.entries(MCRC_BATCH_RESULTS)) for (const id of resultIds) {
+      expect((paperResults[pmid] ?? []).some(r => r.id === id), `${pmid}:${id}`).toBe(true);
+      expect(ids).toContain(id);
+      expect(g.results.get(id)?.pmid).toBe(pmid);
     }
     expect(new Set(ids.map(id => g.results.get(id)!.pmid)).size).toBe(17);
     const openSurrogate = new Set(["mcrc-cm-first-pfs", "mcrc-cm-all-pfs", "mcrc-tribe-pfs"]);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { incidentalGallbladderCompiledConfig as config } from "@/data/compiled-tools/incidental-gallbladder-cancer";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { incidentalGallbladder } from "@/data/reasoning/incidental-gallbladder";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+const incidentalGallbladder = namedSlices.find(([name]) => name === "incidental-gallbladder")![1];
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type DecisionTool } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";

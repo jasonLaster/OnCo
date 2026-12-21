@@ -6,7 +6,6 @@ import { SPECIFICITY_BLURB, SPECIFICITY_GLYPH } from "@/lib/target-specificity";
 import { SpecificityGlyph } from "@/components/TargetSpecificityPills";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
-import { TARGETS_GENES_WAVE_GENERATED } from "@/data/targets-genes-wave";
 import { TIER_BLURB, tableHref } from "@/lib/genome-hub";
 import { genomeHub } from "@/lib/tables/genome";
 import { TABLE_PAGE } from "@/lib/static-tables";
@@ -23,6 +22,7 @@ export default function Genome() {
   const g = graph();
   const targets = g.kind("target") as Target[];
   const generated = targets.filter((t) => t.tags.includes("cancer-genes-wave"));
+  const generatedOn = generated.find((t) => t.provenance?.editedBy?.startsWith("scripts/fetch-cancer-genes.ts"))?.provenance?.editedOn ?? "2026-09-23";
   const hub = genomeHub();
   const total = hub.genes.length;
   const unclassified = targets.length - total;
@@ -30,7 +30,7 @@ export default function Genome() {
   return (
     <>
       <PageHeader kicker={<GroupKicker id="map" />} title="Cancer genes and proteins" seed="Cancer genes and proteins"
-        lede={`${n(total)} genes and proteins the open catalogues tie to cancer, each with its own page, registry identifiers and the sources it was read from, grouped here by what they do and by how strong the evidence is. ${n(generated.length)} were written from the catalogues on ${TARGETS_GENES_WAVE_GENERATED}; ${n(unclassified)} older target pages carry no role yet.`}
+        lede={`${n(total)} genes and proteins the open catalogues tie to cancer, each with its own page, registry identifiers and the sources it was read from, grouped here by what they do and by how strong the evidence is. ${n(generated.length)} were written from the catalogues on ${generatedOn}; ${n(unclassified)} older target pages carry no role yet.`}
         right={<Link href="/targets/" className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium">Filter the full table →</Link>} />
       <Container className="pb-16">
         <section className="card p-5 text-[15px] leading-relaxed max-w-4xl">

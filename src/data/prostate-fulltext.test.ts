@@ -2,12 +2,29 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { paperResults } from "./paper-results";
-import { applyProstateReading, prostateFulltextPapers } from "./prostate-fulltext";
-import readings from "./prostate-fulltext-readings.json";
 
 const papers = () => graph().kind("paper");
 const byPmid = (pmid: string) => papers().find(p => p.pmid === pmid)!;
-const pmids = () => [...prostateFulltextPapers.map(p => p.pmid!), ...Object.keys(readings).map(id => graph().must(id) as { pmid?: string }).map(p => p.pmid!)];
+const PROSTATE_FULLTEXT_PMIDS = [
+  "27415448", "33538782", "33634707", "33738495",
+  "34757812", "34928708", "35598359", "37269841",
+  "38664019", "39279580", "39606160", "41101975",
+  "41240091", "38440792", "39031642", "39266383",
+  "38261983", "36353661", "41198235", "39262180",
+  "41349040", "40854410", "37866028", "38814624",
+  "40680993", "42941658", "41160819", "40332939",
+  "42080884", "42890411", "42315637", "35422134",
+  "37137444", "40214032", "37404070", "42255253",
+  "41037308", "39801657", "40334149", "41851476",
+  "39255537", "41757352", "42752988", "41311640",
+  "41714267", "37399894", "36367998", "41223345",
+  "25454616", "30355464", "31329516", "31540791",
+  "32215577", "36633877", "36952634", "39293462",
+  "39839782", "41057655", "41968137", "42225101",
+  "29552975", "35671327", "41896701", "39413377",
+  "38043558", "29590007",
+] as const;
+const pmids = () => [...PROSTATE_FULLTEXT_PMIDS];
 const followUpPmids = new Set([
   "29590007", "29552975", "35671327", "41896701", "38440792", "39031642",
   "39413377", "39266383", "38261983", "38043558", "36353661",
@@ -48,12 +65,13 @@ describe("prostate papers read in full", () => {
     }));
   });
 
-  it("leaves an editor's record in its own words", () => {
-    const written = { id: "paper-ferraldeschi-pten-protein-loss-abiraterone-eur-urol-2015", kind: "paper" as const, tags: [], tldr: "The editor's sentence.", findings: ["The editor's finding."] };
-    const out = applyProstateReading(written as never) as { tldr: string; findings: string[]; biomarkerDefinitions?: unknown[] };
-    expect(out.tldr).toBe("The editor's sentence.");
-    expect(out.findings).toEqual(["The editor's finding."]);
-    expect(out.biomarkerDefinitions?.length).toBeGreaterThan(0);
+  it("leaves an editor's record in its own words while keeping full-text biomarker definitions", () => {
+    const ferraldeschi = graph().must("paper-ferraldeschi-pten-protein-loss-abiraterone-eur-urol-2015");
+    expect(ferraldeschi.kind).toBe("paper");
+    if (ferraldeschi.kind !== "paper") return;
+    expect(ferraldeschi.tags).not.toContain("europepmc-ingest");
+    expect(ferraldeschi.findings?.length).toBeGreaterThan(0);
+    expect(ferraldeschi.biomarkerDefinitions?.length).toBeGreaterThan(0);
   });
 
   it("carries the new shapes on real records", () => {

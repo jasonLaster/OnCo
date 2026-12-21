@@ -5,7 +5,6 @@ import { graph } from "@/lib/graph";
 import type { Entity } from "@/lib/schema";
 import { ChipList, Container, EntityCard, EntityLink, GroupKicker, PageHeader, Section } from "@/components/ui";
 import { CountryTrialsSection } from "@/components/TrialsHere";
-import { CHINA_FACTS } from "@/data/china";
 import { countryExtras } from "@/data/country-extras";
 import { GLOBOCAN } from "@/lib/globocan";
 import { deals, DEAL_TYPE_LABEL } from "@/data/deals";
@@ -23,6 +22,53 @@ export const metadata: Metadata = pageMeta({
 });
 
 type Raw = { years: number[]; countries: Record<string, { name: string; works: Record<string, number>; total: number; trials?: number }> };
+
+const doi = (label: string, d: string) => ({ label, url: `https://doi.org/${d}` });
+
+/** Sourced facts used by the country page. Each carries the primary link it came from. */
+const CHINA_FACTS = {
+  cancerStats: {
+    source: doi("Han B, Zheng R, Zeng H, et al. Cancer incidence and mortality in China, 2022. J Natl Cancer Cent 2024", "10.1016/j.jncc.2024.01.006"),
+    newCases: "about 4.8 million new cancer cases in 2022",
+    deaths: "about 2.6 million cancer deaths in 2022",
+    asir: "age-standardised incidence 201.61 per 100,000",
+    asmr: "age-standardised mortality 96.47 per 100,000",
+    topFive: "lung, colorectal, thyroid, liver and stomach cancers made up 57.42% of new cases",
+    trends: "from 2000 to 2018 incidence rose about 1.4% a year while mortality fell about 1.3% a year; oesophageal, stomach and liver cancer rates are falling, thyroid, prostate and cervical rates rising",
+    registries: "estimates projected from 106 registries with continuous monitoring from 2010 to 2018, among the 700 registries that reported high-quality data in 2018",
+  },
+  survival: {
+    source: doi("Cancer statistics in China: epidemiology, risk factors, and prevention. Chin J Cancer Res 2025", "10.21147/j.issn.1000-9604.2025.06.04"),
+    text: "age-standardised five-year relative survival for all cancers improved from 30.9% in 2003 to 2005 to 43.7% in 2019 to 2021",
+  },
+  healthyChina2030: {
+    source: { label: "Healthy China 2030 Planning Outline (State Council, October 2016)", url: "https://www.gov.cn/zhengce/2016-10/25/content_5124174.htm" },
+    target: "raise the overall cancer five-year survival rate by 15% by 2030 and lift life expectancy to 79.0 years",
+    secondary: doi("Investigation and analysis of the status of cancer health popularization in China, 2023. World J Clin Oncol 2024", "10.5306/wjco.v15.i10.1269"),
+  },
+  hbv: {
+    source: doi("Qu C, Chen T, Fan C, et al. Efficacy of neonatal HBV vaccination on liver cancer and other liver diseases over 30-year follow-up of the Qidong Hepatitis B Intervention Study. PLoS Med 2014", "10.1371/journal.pmed.1001774"),
+    text: "in Qidong, Jiangsu, 39,292 newborns assigned to vaccination between 1985 and 1990 (34,441 controls were not vaccinated at birth, though two thirds of them had catch-up vaccination at age 10 to 14) had 84% (95% CI 23 to 97%) protection against HBV-related primary liver cancer before age 30 and 72% lower HBsAg carriage by young adulthood",
+  },
+  nrdl: {
+    source2017: doi("Zhang Y, et al. The impacts of government reimbursement negotiation on targeted anticancer medication price, volume and spending in China. BMJ Glob Health 2021", "10.1136/bmjgh-2021-006196"),
+    text2017: "the 2017 negotiation listed 15 targeted anticancer medicines and left the cost per defined daily dose 48.9% below what the earlier trend predicted",
+    source2018: doi("Cai L, et al. Impact of the national drug price negotiation policy on the utilization, cost, and accessibility of anticancer medicines in China. J Glob Health 2022", "10.7189/jogh.12.11016"),
+    text2018: "the dedicated 2018 oncology round added 17 innovative anticancer medicines to the list",
+    sourceTrend: doi("Price trend, clinical benefit and within-class competition of drugs for metastatic non-small cell lung cancer in China. Lancet Reg Health West Pac 2026", "10.1016/j.lanwpc.2026.101915"),
+    textTrend: "for metastatic lung cancer drugs the largest price fall comes at NRDL negotiation (median 54.8% reduction)",
+    sourceRenewal: doi("Factors associated with renewal outcomes for anti-cancer drugs in China's NRDL negotiation. Expert Rev Pharmacoecon Outcomes Res 2026", "10.1080/14737167.2026.2715984"),
+    textRenewal: "of 104 anticancer drugs negotiated between 2017 and 2023, 68 were renewed",
+    nhsa: { label: "National Healthcare Security Administration (NHSA)", url: "https://www.nhsa.gov.cn/" },
+  },
+  research: {
+    source: { label: "OpenAlex works, primary topic subfield 2730 (Oncology), whole counting; ClinicalTrials.gov sites", url: "https://openalex.org" },
+  },
+  npc: {
+    source: doi("Chan KCA, Woo JKS, King A, et al. Analysis of plasma Epstein-Barr virus DNA to screen for nasopharyngeal cancer. N Engl J Med 2017", "10.1056/NEJMoa1701717"),
+    text: "plasma EBV DNA screening of 20,174 asymptomatic men in Hong Kong found 34 nasopharyngeal cancers, 71% at stage I or II versus 20% in an unscreened historical cohort",
+  },
+} as const;
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
 

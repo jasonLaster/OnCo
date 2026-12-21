@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision } from "@/lib/reasoning/decision";
-import { tgctDecisionId } from "./decision";
 import { intermediateSeminomaBleomycin, slowDeclineBleomycin, stageTwoSmallNodes } from "./situations";
+const tgctDecisionId = "testicular-gct-decision";
 
 const model = decisionModels.find(m => m.id === tgctDecisionId)!;
 

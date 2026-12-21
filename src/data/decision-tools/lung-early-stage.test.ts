@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { lungEarlyStageCompiledConfig as config } from "@/data/compiled-tools/lung-early-stage";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { nsclcEarlyLocal } from "@/data/reasoning/nsclc-early-local";
-import { nsclcResected } from "@/data/reasoning/nsclc-resected";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+const nsclcEarlyLocal = namedSlices.find(([name]) => name === "nsclc-early-local")![1];
+const nsclcResected = namedSlices.find(([name]) => name === "nsclc-resected")![1];
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type DecisionTool } from "@/lib/decision-tools";
 import { bindingModel, buildCardEvidenceMeta, compiledModelIds, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { prostateLocalisedCompiledConfig as config } from "@/data/compiled-tools/prostate-localised";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { prostateLocalised } from "@/data/reasoning/prostate-localised";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+const prostateLocalised = namedSlices.find(([name]) => name === "prostate-localised")![1];
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type DecisionTool } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta, compileDecisionModelToTool, lineageHref } from "@/lib/reasoning/decision-compiler";

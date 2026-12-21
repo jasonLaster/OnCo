@@ -8,11 +8,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
-import { companiesCooperativeGroupsMigrated } from "@/data/companies-cooperative-groups-migrated";
 import { SPONSOR_PATTERNS } from "@/data/sponsor-aliases";
 
 const g = graph();
-const MIGRATED = companiesCooperativeGroupsMigrated.map((c) => c.id);
+const MIGRATED = [
+  "swog", "nrg-oncology", "alliance-oncology", "ecog-acrin", "childrens-oncology-group",
+  "cctg", "big", "gbg", "jcog", "unicancer", "curie-nki-eortc", "abcsg", "wjog", "kcsg",
+  "trog", "anzup", "agitg", "breast-cancer-trials", "geicam", "solti", "hovon", "gimema",
+  "ielsg", "lysa", "german-lymphoma-alliance", "ghsg", "nordic-lymphoma-group", "cclg",
+  "etop-ibcsg", "ifct", "arcagy-gineco", "gog-foundation", "nsabp-foundation", "ctong", "itcc",
+] as const;
 const companyIds = new Set(g.kind("company").map((c) => c.id));
 const institutionIds = new Set(g.kind("institution").map((i) => i.id));
 /** Names that mark an academic trials group rather than a society, charity, network or alliance of hospitals. */
@@ -82,7 +87,10 @@ describe("cooperative groups have one home", () => {
   });
 
   it("migrated records keep what the institution records carried: people, links, notes from programmes, a seat and a founding year where stated", () => {
-    for (const c of companiesCooperativeGroupsMigrated) {
+    for (const id of MIGRATED) {
+      const c = g.must(id);
+      expect(c.kind, id).toBe("company");
+      if (c.kind !== "company") continue;
       expect(c.hq, c.id).toBeTruthy();
       expect(c.links?.length ?? 0, c.id).toBeGreaterThan(0);
       expect(c.drugs ?? [], `${c.id} lists products; the drugs a group tested belong in related`).toEqual([]);

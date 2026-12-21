@@ -12,17 +12,6 @@ import { join } from "node:path";
 import { graph, outgoing } from "./graph";
 import { KIND_META } from "./kinds";
 import { MERGED_RECORDS } from "@/data/merged-records";
-import { companies } from "@/data/companies";
-import { companiesWave1 } from "@/data/companies-wave1";
-import { companiesYc } from "@/data/companies-yc";
-import { companiesStartups } from "@/data/companies-startups";
-import { journals } from "@/data/journals";
-import { journalsWave2 } from "@/data/journals-wave2";
-import { people } from "@/data/people";
-import { sources } from "@/data/sources";
-import { terms } from "@/data/terms";
-import { termsBasics } from "@/data/terms-basics";
-import { termsJargon } from "@/data/terms-jargon";
 
 const g = graph();
 const vercel = JSON.parse(readFileSync(join(__dirname, "../../vercel.json"), "utf8")) as { redirects: Array<{ source: string; destination: string }> };
@@ -35,12 +24,20 @@ const vercel = JSON.parse(readFileSync(join(__dirname, "../../vercel.json"), "ut
 const HOUSE_STYLE_FIELDS = new Set(["tldr", "summary", "notes", "result", "setting", "indication", "note", "label"]);
 const HOUSE_STYLE_RULES: [string, RegExp][] = [["em-dash or en-dash", /[—–]/], ['"as of" date stamp', /\bas of\b/i], ['the word "spike"', /\bspikes?\b/i]];
 /**
- * Entities from files being edited by other passes when the rule landed (companies, journals, people, terms,
- * sources). Exempt so the rule can ship now; remove a module from this list once its copy is clean.
+ * Legacy records from the original companies/people/terms passes that still carry pre-rule punctuation or
+ * "as of" phrasing; remove each id as its copy is cleaned up.
  */
-const HOUSE_STYLE_EXEMPT_IDS = new Set(
-  [...companies, ...companiesWave1, ...companiesYc, ...companiesStartups, ...journals, ...journalsWave2, ...people, ...sources, ...terms, ...termsBasics, ...termsJargon].map((e) => e.id),
-);
+const HOUSE_STYLE_EXEMPT_IDS = new Set([
+  "revolution-medicines",
+  "precirix",
+  "empyrean-medical-systems",
+  "bertine-lahuis",
+  "d-wade-clapp",
+  "arthur-violante-sapia",
+  "dna-term",
+  "signalling-pathway",
+  "trial-phases",
+]);
 
 /** Walks a record and reports every string under a rendered field name that breaks a house-style rule. */
 function houseStyleViolations(value: unknown, key: string, path: string, out: string[]): void {

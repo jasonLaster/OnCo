@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { pancreaticFirstTreatmentCompiledConfig as config } from "@/data/compiled-tools/pancreatic-first-treatment";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { pancreaticFirst } from "@/data/reasoning/pancreatic-first";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+const pancreaticFirst = namedSlices.find(([name]) => name === "pancreatic-first")![1];
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";

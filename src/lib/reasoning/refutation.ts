@@ -181,15 +181,19 @@ export function readingOf(g: ArgumentGraph, result: string, flip = false): Readi
 
 /**
  * Bound comparisons by endpoint family and arms, as written and with the arms swapped. It reads the binding records
- * alone, so graphs holding the same binding objects share one index whatever else differs between them: a probe that
- * grades thousands of edited copies builds it once, and a copy with one binding added rebuilds it from per-binding
- * entries already worked out. Whether a result has a readable ratio, and whether a later cut replaced it, depends on
- * the graph's results and is read when a claim asks (`candidates`).
+ * alone, so it is built once for a corpus and every graph holding those binding objects reads it, whatever else differs
+ * between them: an edited copy with one binding added (a probe grades thousands) keeps the shared index and adds its
+ * own few entries, and a reduced copy reads the entries whose bindings it still holds. Whether a result has a readable
+ * ratio, and whether a later cut replaced it, depends on the graph's results and is read when a claim asks.
  */
-type ContrastIndex = { bindings: ResultBinding[]; byContrast: Map<string, { result: string; flip: boolean }[]> };
-const contrastIndexes: ContrastIndex[] = [];
-const contrastIndexOfGraph = new WeakMap<ArgumentGraph, { size: number; index: ContrastIndex }>();
+type ContrastEntry = { result: string; flip: boolean; binding: ResultBinding };
+type ContrastBase = { bindings: ResultBinding[]; members: Set<ResultBinding>; byContrast: Map<string, ContrastEntry[]> };
+type ContrastView = { size: number; base: ContrastBase; extra?: Map<string, ContrastEntry[]> };
+const contrastBases: ContrastBase[] = [];
+const contrastViews = new WeakMap<ArgumentGraph, ContrastView>();
 const contrastKeysOfBinding = new WeakMap<ResultBinding, { key: string; flip: boolean }[]>();
+/** More bindings of its own than this and a graph is another corpus, indexed for itself. */
+const MAX_OWN_BINDINGS = 256;
 
 const contrastKey = (family: string, intervention: string[], comparator: string[]) => JSON.stringify([family, intervention, comparator]);
 
@@ -216,31 +220,46 @@ function contrastKeys(b: ResultBinding): { key: string; flip: boolean }[] {
   return out;
 }
 
-/** The one index built last, kept until a second graph asks for it: an edited copy used once never displaces a shared one. */
-let contrastIndexBuiltLast: ContrastIndex | undefined;
-const indexes = (g: ArgumentGraph) => (x: ContrastIndex) => x.bindings.length === g.bindings.size && x.bindings.every(b => g.bindings.get(b.result) === b);
+function addContrasts(into: Map<string, ContrastEntry[]>, binding: ResultBinding) {
+  for (const { key, flip } of contrastKeys(binding)) {
+    const xs = into.get(key);
+    if (xs) xs.push({ result: binding.result, flip, binding }); else into.set(key, [{ result: binding.result, flip, binding }]);
+  }
+}
 
-function contrastIndex(g: ArgumentGraph): ContrastIndex {
-  const mine = contrastIndexOfGraph.get(g);
-  if (mine && mine.size === g.bindings.size) return mine.index;
-  // The same binding objects give the same index, whatever graph holds them.
-  let index = contrastIndexes.find(indexes(g));
-  if (!index && contrastIndexBuiltLast && indexes(g)(contrastIndexBuiltLast)) {
-    index = contrastIndexBuiltLast;
-    contrastIndexBuiltLast = undefined;
-    contrastIndexes.push(index);
-    if (contrastIndexes.length > 3) contrastIndexes.shift();
-  }
-  if (!index) {
-    index = { bindings: [...g.bindings.values()], byContrast: new Map() };
-    for (const b of index.bindings) for (const { key, flip } of contrastKeys(b)) {
-      const xs = index.byContrast.get(key);
-      if (xs) xs.push({ result: b.result, flip }); else index.byContrast.set(key, [{ result: b.result, flip }]);
+function contrastView(g: ArgumentGraph): ContrastView {
+  const mine = contrastViews.get(g);
+  if (mine && mine.size === g.bindings.size) return mine;
+  let view: ContrastView | undefined;
+  for (const base of contrastBases) {
+    // An edited copy lists the corpus's bindings first and in order, so most are found by position.
+    const own: ResultBinding[] = [];
+    let i = 0;
+    for (const b of g.bindings.values()) {
+      if (b !== base.bindings[i++] && !base.members.has(b)) { own.push(b); if (own.length > MAX_OWN_BINDINGS) break; }
     }
-    contrastIndexBuiltLast = index;
+    if (own.length > MAX_OWN_BINDINGS) continue;
+    view = { size: g.bindings.size, base };
+    if (own.length) { view.extra = new Map(); for (const b of own) addContrasts(view.extra, b); }
+    break;
   }
-  contrastIndexOfGraph.set(g, { size: g.bindings.size, index });
-  return index;
+  if (!view) {
+    const bindings = [...g.bindings.values()];
+    const base: ContrastBase = { bindings, members: new Set(bindings), byContrast: new Map() };
+    for (const b of bindings) addContrasts(base.byContrast, b);
+    contrastBases.push(base);
+    if (contrastBases.length > 3) contrastBases.shift();
+    view = { size: g.bindings.size, base };
+  }
+  contrastViews.set(g, view);
+  return view;
+}
+
+/** The graph's bound comparisons on one key: the shared entries whose binding the graph still holds, then its own. */
+function* contrasts(g: ArgumentGraph, key: string): Generator<ContrastEntry> {
+  const view = contrastView(g);
+  for (const e of view.base.byContrast.get(key) ?? []) if (g.bindings.get(e.result) === e.binding) yield e;
+  if (view.extra) yield* view.extra.get(key) ?? [];
 }
 
 /** The inferences claims draw from each result, and the claims that cite it as support. Read from the claims, so per graph. */
@@ -303,17 +322,25 @@ export function assertionOf(g: ArgumentGraph, claim: Claim): Assertion | NoAsser
   return out;
 }
 
+/** The comparison a claim is written on, when it is one a result could contradict: read from the claim alone. */
+function comparisonOf(claim: Claim): { endpoint: string; family: string; intervention: string[]; comparator: string[] } | Unassertable {
+  if (claim.kind !== "effect" || !claim.outcome || !claim.intervention.length) return "not-comparative";
+  const family = endpointFamily(claim.outcome.endpoint);
+  if (!family || !COMPARABLE_FAMILIES.has(family)) return "endpoint-not-comparable";
+  return { endpoint: claim.outcome.endpoint, family, intervention: keys(claim.intervention), comparator: keys(claim.comparator) };
+}
+
 function computeAssertion(g: ArgumentGraph, claim: Claim): Assertion | NoAssertion {
   const no = (unassertable: Unassertable) => ({ claim: claim.id, unassertable });
-  if (claim.kind !== "effect" || !claim.outcome || !claim.intervention.length) return no("not-comparative");
-  if (!COMPARABLE_FAMILIES.has(endpointFamily(claim.outcome.endpoint) ?? "")) return no("endpoint-not-comparable");
-  const [ci, cc] = [keys(claim.intervention), keys(claim.comparator)];
+  const comparison = comparisonOf(claim);
+  if (typeof comparison === "string") return no(comparison);
+  const { endpoint, intervention: ci, comparator: cc } = comparison;
   const witnesses: Reading[] = [];
   let strength = Infinity;
   for (const line of claim.evidence) {
     if (!line.result || line.direction !== "supports" || g.supersededForEstimand(line.result)) continue;
     const b = g.bindings.get(line.result);
-    if (!b || b.endpoint !== claim.outcome.endpoint || b.comparatorKind === "none") continue;
+    if (!b || b.endpoint !== endpoint || b.comparatorKind === "none") continue;
     const { intervention, comparator } = armsOf(b);
     if (JSON.stringify(keys(intervention)) !== JSON.stringify(ci) || JSON.stringify(keys(comparator)) !== JSON.stringify(cc)) continue;
     const reading = readingOf(g, line.result);
@@ -328,7 +355,7 @@ function computeAssertion(g: ArgumentGraph, claim: Claim): Assertion | NoAsserti
   if (established.size > 1) return no("mixed-sides");
   const [only] = [...established];
   return {
-    claim: claim.id, endpoint: claim.outcome.endpoint, intervention: ci, comparator: cc,
+    claim: claim.id, endpoint, intervention: ci, comparator: cc,
     asserts: only === undefined ? "no-difference" : "difference", side: only ?? 0, witnesses, strength,
   };
 }
@@ -427,14 +454,12 @@ type Candidate = { result: string; binding: ResultBinding; reading: Reading; rel
  * on each harder one, where only an established opposite finding counts.
  */
 function* candidates(g: ArgumentGraph, claim: Claim, assertion: Assertion): Generator<Candidate> {
-  const index = contrastIndex(g);
   const family = endpointFamily(assertion.endpoint)!;
   const own = new Set(claim.evidence.filter(l => l.result && l.direction === "supports").map(l => l.result!));
   for (const fam of [family, ...(HARDER[family] ?? [])]) {
     const harder = fam !== family;
-    for (const { result, flip } of index.byContrast.get(contrastKey(fam, assertion.intervention, assertion.comparator)) ?? []) {
-      const binding = g.bindings.get(result);
-      if (own.has(result) || !binding) continue;
+    for (const { result, flip, binding } of contrasts(g, contrastKey(fam, assertion.intervention, assertion.comparator))) {
+      if (own.has(result)) continue;
       // People the claim does not speak for at all contradict nothing: another cancer, or a disjoint value.
       if (situationGaps(claim.situation, binding.population, g.cancerParents).some(x => x.kind === "differs")) continue;
       const reading = readingOf(g, result, flip);
@@ -452,6 +477,14 @@ function* candidates(g: ArgumentGraph, claim: Claim, assertion: Assertion): Gene
  * a claim that nothing contradicts costs one lookup.
  */
 export function directRefuters(g: ArgumentGraph, claim: Claim): Refuter[] {
+  // Every claim is graded, so the common case leaves first: when no other result in the graph is bound to the claim's
+  // comparison, nothing can contradict it and its evidence need not be read.
+  const comparison = comparisonOf(claim);
+  if (typeof comparison === "string") return [];
+  const cited = new Set(claim.evidence.flatMap(l => (l.result && l.direction === "supports" ? [l.result] : [])));
+  let outside = false;
+  for (const e of contrasts(g, contrastKey(comparison.family, comparison.intervention, comparison.comparator))) if (!cited.has(e.result)) { outside = true; break; }
+  if (!outside) return [];
   const assertion = assertionOf(g, claim);
   if ("unassertable" in assertion) return [];
   const out: Refuter[] = [];

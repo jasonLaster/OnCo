@@ -1580,6 +1580,7 @@ export { default as r37071838 } from "./37071838.json";
 export { default as r37072421 } from "./37072421.json";
 export { default as r37075781 } from "./37075781.json";
 export { default as r37079312 } from "./37079312.json";
+export { default as r37079860 } from "./37079860.json";
 export { default as r37080222 } from "./37080222.json";
 export { default as r37080223 } from "./37080223.json";
 export { default as r37086595 } from "./37086595.json";

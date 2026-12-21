@@ -508,3 +508,4 @@ import { pool679 } from "./ingestion-backfill-pool679-trials-2026-12-20"; ingest
 import { pool680 } from "./ingestion-backfill-pool680-trials-2026-12-20"; ingestionPools.push(pool680);
 import { pool681 } from "./ingestion-backfill-pool681-trials-2026-12-20"; ingestionPools.push(pool681);
 import { pool682 } from "./ingestion-backfill-pool682-breast-mri-2026-12-20"; ingestionPools.push(pool682);
+import { pool683 } from "./ingestion-backfill-pool683-pdac-case-2026-12-20"; ingestionPools.push(pool683);

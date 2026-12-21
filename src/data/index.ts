@@ -132,6 +132,7 @@ import { subgroupTrials, trialSubgroupPapers } from "./papers-trial-subgroups-20
 import { papersPool492, trialsPool492 } from "./papers-trials-pool492-2026-12-18";
 import { trialOutcomePapers, trialOutcomeStudies } from "./papers-morpho-combi-icwip-2026-12-18";
 import { papersPool681, trialsPool681 } from "./papers-pool681-trials-2026-12-20";
+import { papersPool683 } from "./papers-pool683-pdac-case-2026-12-20";
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
 import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { papersPool679, trialsPool679 } from "./papers-pool679-trials-2026-12-20";
@@ -898,6 +899,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool492, ...trialsPool492,
   ...trialOutcomePapers, ...trialOutcomeStudies,
   ...papersPool681, ...trialsPool681,
+  ...papersPool683,
   ...papersPool675, hd0801,
   ...papersPool678, piscesTrial,
   ...trialsPool679, ...papersPool679,

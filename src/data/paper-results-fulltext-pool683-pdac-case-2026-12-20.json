@@ -1,0 +1,95 @@
+{
+  "37079860": [
+    {
+      "id": "37079860-ank2-cd4",
+      "cohort": "p683-king-pdac-case",
+      "kind": "reported-percentage",
+      "endpoint": "ANK2-specific CD4 T-cell response after ANK2 stimulation of PBMCs",
+      "endpointDefinition": "Percentage of ANK2-specific CD4 T cells measured by intracellular cytokine staining after ANK2 stimulation of peripheral blood mononuclear cells collected at week 17 after personalized neoantigen DNA vaccination.",
+      "endpointType": "biomarker",
+      "population": "Single patient with widely metastatic HER2-amplified pancreatic ductal adenocarcinoma receiving compassionate-use personalized neoantigen DNA vaccine alongside multimodal therapy",
+      "analysisUnit": "cells",
+      "groupBasis": "single-group",
+      "assessment": "Intracellular cytokine staining after ANK2 stimulation of in vitro cultured peripheral blood mononuclear cells collected at week 17 post-vaccination",
+      "biomarker": "ANK2-specific CD4 T cells",
+      "groups": [
+        {
+          "group": "Week 17 post-vaccination PBMCs stimulated with ANK2",
+          "percent": 9.05
+        }
+      ],
+      "comparisonContext": {
+        "attributionLimit": "Single-patient case report with concurrent multimodal treatment (stereotactic radiotherapy, ipilimumab, nivolumab, trastuzumab deruxtecan, and personalized neoantigen DNA vaccine); intracellular cytokine staining was performed on in vitro cultured PBMCs."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10309581/",
+        "location": "Correlative Molecular Analyses and Organoid Profiling",
+        "text": "Further intracellular cytokine staining demonstrated that ANK2-specific CD4 (9.05%) and CD8 (23.1%) T-cell responses were induced after ANK2 stimulation of PBMC (Figs 4D and 4E)."
+      },
+      "context": {
+        "location": "Correlative Molecular Analyses and Organoid Profiling",
+        "text": "IFNγ enzyme-linked immunosorbent spot (ELISpot) assay performed after in vitro culture of peripheral blood mononuclear cells (PBMCs) collected prevaccination and postvaccination (week 17) with pooled neoantigens indicated that the neoantigen DNA vaccine induced robust T-cell responses against three tumor neoantigens (Figs 4B-4F)."
+      }
+    },
+    {
+      "id": "37079860-ank2-cd8",
+      "cohort": "p683-king-pdac-case",
+      "kind": "reported-percentage",
+      "endpoint": "ANK2-specific CD8 T-cell response after ANK2 stimulation of PBMCs",
+      "endpointDefinition": "Percentage of ANK2-specific CD8 T cells measured by intracellular cytokine staining after ANK2 stimulation of peripheral blood mononuclear cells collected at week 17 after personalized neoantigen DNA vaccination.",
+      "endpointType": "biomarker",
+      "population": "Single patient with widely metastatic HER2-amplified pancreatic ductal adenocarcinoma receiving compassionate-use personalized neoantigen DNA vaccine alongside multimodal therapy",
+      "analysisUnit": "cells",
+      "groupBasis": "single-group",
+      "assessment": "Intracellular cytokine staining after ANK2 stimulation of in vitro cultured peripheral blood mononuclear cells collected at week 17 post-vaccination",
+      "biomarker": "ANK2-specific CD8 T cells",
+      "groups": [
+        {
+          "group": "Week 17 post-vaccination PBMCs stimulated with ANK2",
+          "percent": 23.1
+        }
+      ],
+      "comparisonContext": {
+        "attributionLimit": "Single-patient case report with concurrent multimodal treatment (stereotactic radiotherapy, ipilimumab, nivolumab, trastuzumab deruxtecan, and personalized neoantigen DNA vaccine); intracellular cytokine staining was performed on in vitro cultured PBMCs."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10309581/",
+        "location": "Correlative Molecular Analyses and Organoid Profiling",
+        "text": "Further intracellular cytokine staining demonstrated that ANK2-specific CD4 (9.05%) and CD8 (23.1%) T-cell responses were induced after ANK2 stimulation of PBMC (Figs 4D and 4E)."
+      },
+      "context": {
+        "location": "Correlative Molecular Analyses and Organoid Profiling",
+        "text": "IFNγ enzyme-linked immunosorbent spot (ELISpot) assay performed after in vitro culture of peripheral blood mononuclear cells (PBMCs) collected prevaccination and postvaccination (week 17) with pooled neoantigens indicated that the neoantigen DNA vaccine induced robust T-cell responses against three tumor neoantigens (Figs 4B-4F)."
+      }
+    },
+    {
+      "id": "37079860-organoid-tdxd-death",
+      "cohort": "p683-king-pdac-organoid",
+      "kind": "reported-percentage",
+      "endpoint": "Patient-derived organoid cell death after 6-day trastuzumab deruxtecan treatment",
+      "endpointDefinition": "Approximate percentage of patient-derived pancreatic ductal adenocarcinoma organoid cells dying (mostly by apoptotic cell death) after 6-day ex vivo trastuzumab deruxtecan exposure, printed as approximately 70% versus nearly 100% viable in vehicle-treated cells.",
+      "endpointType": "biomarker",
+      "population": "Patient-derived organoids generated from a resected hepatorenal recess peritoneal metastasis of one patient with HER2-amplified pancreatic ductal adenocarcinoma",
+      "analysisUnit": "cells",
+      "groupBasis": "single-group",
+      "assessment": "Ex vivo drug sensitivity assay in patient-derived organoids after 6-day treatment with trastuzumab deruxtecan",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan-treated patient-derived PDAC organoids",
+          "percent": 70
+        }
+      ],
+      "comparisonContext": {
+        "attributionLimit": "Ex vivo retrospective organoid correlate from a single patient; reported as an approximate percentage (approximately 70% cell death vs nearly 100% viable vehicle-treated cells) and did not prospectively guide treatment selection."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10309581/",
+        "location": "Correlative Molecular Analyses and Organoid Profiling",
+        "text": "Organoid drug testing by Memorial Sloan Kettering Cancer Center also demonstrated sensitivity to anti-HER2 therapy: After a 6-day organoid treatment with the anti-HER2 antibody drug conjugate trastuzumab deruxtecan (T-DXd), approximately 70% of cells died, an effect driven mostly by apoptotic cell death, whereas nearly 100% of vehicle-treated cells were viable (Figs 3A-3C and Data Supplement)."
+      }
+    }
+  ]
+}

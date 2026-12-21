@@ -2,7 +2,7 @@ import { defineTranslationWave, envelopeTranslation, type EnvelopeTranslationSpe
 
 // Keep the protocol wording and source check date from each resolved cohort.
 // A general exclusion of distant disease is not a separate CNS restriction.
-type Bound = { criterion: "ecog" | "cns"; trial: string; quote: {
+type Bound = { criterion: "ecog" | "cns"; trial: string; eligibility?: string; quote: {
   label: string; url: string; text: string; checkedOn: string;
 } };
 
@@ -12,9 +12,11 @@ function translate(
   premise: Pick<EnvelopeTranslationSpec, "premiseClaimId" | "premiseSituation" | "outcome" | "intervention" | "comparator" | "regimen">,
   singleArm = false,
 ) {
-  return bounds.map(({ criterion, trial, quote }) => {
+  return bounds.map(({ criterion, trial, eligibility, quote }) => {
     const ecog = criterion === "ecog";
-    const group = ecog ? "people with ECOG 2" : "people with untreated or progressing brain metastases";
+    const group = ecog ? "people with ECOG 2"
+      : eligibility ? "people with brain metastases who fall outside the trial’s stated criteria"
+      : "people with untreated or progressing brain metastases";
     const scope = ecog ? "a similar relative effect" : "the same direction of effect";
     return envelopeTranslation({
       ...premise,
@@ -22,11 +24,15 @@ function translate(
       criterion,
       carries: singleArm || !ecog ? "direction-only" : "relative-effect",
       failsTo: singleArm || !ecog ? "source-does-not-apply" : "smaller-effect",
-      statement: `${trial} leaves it uncertain whether ${finding} can guide expectations for ${group}.`,
+      statement: eligibility
+        ? `${eligibility} It is uncertain whether ${finding} applies to ${group}.`
+        : `${trial} leaves it uncertain whether ${finding} can guide expectations for ${group}.`,
       assumptionStatement: singleArm
         ? `Applying ${finding} to ${group} assumes the observation remains informative without predicting a rate or a benefit over another treatment.`
         : `Applying ${finding} to ${group} assumes ${scope} in this group.`,
-      protocolExclusionStatement: `${trial} did not directly test this assumption for ${group}. The eligibility criteria state “${quote.text}”`,
+      protocolExclusionStatement: eligibility
+        ? `${eligibility} The eligibility criteria state “${quote.text}”`
+        : `${trial} did not directly test this assumption for ${group}. The eligibility criteria state “${quote.text}”`,
       protocolBasis: { quote },
     });
   });
@@ -43,6 +49,7 @@ const rubyEcog: Bound = {
 };
 const nrgGy018Keynote868Cns: Bound = {
   trial: "NRG-GY018", criterion: "cns",
+  eligibility: "NRG-GY018 allowed people with treated brain metastases if follow-up scans showed no progression, they were clinically stable and they had been off steroids for at least four weeks before the second registration step.",
   quote: {
     label: "ClinicalTrials.gov NCT03914612, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03914612",

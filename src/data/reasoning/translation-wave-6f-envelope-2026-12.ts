@@ -2,6 +2,7 @@ import { defineTranslationWave, envelopeTranslation, type EnvelopeTranslationSpe
 
 type Bound = Pick<EnvelopeTranslationSpec, "criterion" | "targetValues"> & {
   population: string;
+  eligibility?: string;
   crossesStage?: boolean;
   quote: { label: string; url: string; text: string; checkedOn: string };
 };
@@ -12,18 +13,20 @@ function translate(
   premise: Pick<EnvelopeTranslationSpec, "premiseClaimId" | "premiseSituation" | "outcome" | "intervention" | "comparator">,
   descriptive = false,
 ) {
-  return bounds.map(({ population, quote, crossesStage, ...axis }) => {
+  return bounds.map(({ population, eligibility, quote, crossesStage, ...axis }) => {
     const claim = envelopeTranslation({
       ...premise,
       ...axis,
       id: `${premise.premiseClaimId}-to-${axis.criterion}`,
-      statement: `It is uncertain whether ${finding} applies to ${population}.`,
+      statement: `${eligibility ? eligibility + " " : ""}It is uncertain whether ${finding} applies to ${population}.`,
       assumptionStatement: descriptive
         ? `Using this observation for ${population} assumes that the outcome with this treatment remains informative without predicting a rate or comparing treatments.`
         : `Applying this comparison to ${population} assumes that the pattern of treatment effects is similar, without assuming the same size of effect.`,
       carries: "direction-only",
       failsTo: "source-does-not-apply",
-      protocolExclusionStatement: `The protocol limits what we can infer for ${population}. The source states “${quote.text}”`,
+      protocolExclusionStatement: eligibility
+        ? `${eligibility} The source states “${quote.text}”`
+        : `The protocol limits what we can infer for ${population}. The source states “${quote.text}”`,
       protocolBasis: { quote },
     });
     // S1801’s premise describes stage III. Active brain metastases also cross that stage boundary.
@@ -134,9 +137,11 @@ const peace1DocetaxelRenal: Bound = {
     checkedOn: "2026-12-12"
   }
 };
+const treatedCnsEligibility = "People with central nervous system metastases had to have received treatment, be neurologically stable and have no symptoms. They could not be taking corticosteroids to maintain neurological function.";
 const psmaforeCns: Bound = {
   criterion: "cns",
-  population: "people with untreated or progressing brain metastases",
+  population: "people with central nervous system metastases who fall outside the trial’s stated criteria",
+  eligibility: treatedCnsEligibility,
   quote: {
     label: "ClinicalTrials.gov NCT04689828, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT04689828",
@@ -166,7 +171,8 @@ const profoundCohortACns: Bound = {
 };
 const visionCns: Bound = {
   criterion: "cns",
-  population: "people with untreated or progressing brain metastases",
+  population: "people with central nervous system metastases who fall outside the trial’s stated criteria",
+  eligibility: treatedCnsEligibility,
   quote: {
     label: "ClinicalTrials.gov NCT03511664, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03511664",

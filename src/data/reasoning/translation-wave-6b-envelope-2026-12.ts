@@ -5,6 +5,7 @@ import { defineTranslationWave, envelopeTranslation, type EnvelopeTranslationSpe
 type Bound = Pick<EnvelopeTranslationSpec, "criterion" | "protocolExclusionStatement" | "protocolBasis" | "warrant"> & {
   population: string;
   crossesStage?: boolean;
+  includeEligibility?: boolean;
 };
 
 function translate(
@@ -14,12 +15,14 @@ function translate(
   bounds: Bound[],
   singleArm = false,
 ) {
-  return bounds.map(({ population, crossesStage, ...bound }) => {
+  return bounds.map(({ population, crossesStage, includeEligibility, ...bound }) => {
     const claim = envelopeTranslation({
       ...premise,
       ...bound,
       id: `${premise.premiseClaimId}-${bound.criterion}-envelope`,
-      statement: `It is uncertain whether ${finding} in ${trial} applies to ${population}.`,
+      statement: includeEligibility
+        ? `${bound.protocolExclusionStatement} It is uncertain whether ${finding} applies to ${population}.`
+        : `It is uncertain whether ${finding} in ${trial} applies to ${population}.`,
       assumptionStatement: singleArm
         ? `Using the observed rate for ${population} assumes their probability of the same outcome on this regimen matches that of the studied group.`
         : `Applying the comparison to ${population} assumes the treatments would still rank in the same order for this outcome.`,
@@ -56,7 +59,7 @@ const keynote522Ecog: Bound = {
 
 const createxEcog: Bound = {
   criterion: "ecog",
-  population: "people with ECOG 2",
+  population: "people with a performance status above one",
   protocolExclusionStatement: "CREATE-X required a performance status of 0 or 1.",
   protocolBasis: {
     quote: {
@@ -181,9 +184,10 @@ const ascentEcog: Bound = {
 };
 
 const ascentCns: Bound = {
+  includeEligibility: true,
   criterion: "cns",
-  population: "people with active brain metastases",
-  protocolExclusionStatement: "ASCENT allowed treated, non-progressive brain metastases under specific conditions, while this survival analysis concerned people without brain metastases.",
+  population: "people with brain metastases who fall outside the trial’s stated criteria",
+  protocolExclusionStatement: "ASCENT allowed people with treated brain metastases that were not progressing if they had been off high-dose steroids for at least four weeks.",
   protocolBasis: {
     quote: {
       label: "ClinicalTrials.gov NCT02574455, eligibility criteria",

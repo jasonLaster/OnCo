@@ -151,7 +151,7 @@ const postmonarchCns: Bound = {
 };
 const destinyBreast04Cns: Bound = {
   criterion: "cns",
-  population: "people with untreated or progressing brain metastases",
+  population: "people with clinically active central nervous system metastases",
   quote: {
     label: "ClinicalTrials.gov NCT03734029, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03734029",
@@ -161,7 +161,7 @@ const destinyBreast04Cns: Bound = {
 };
 const destinyBreast06Cns: Bound = {
   criterion: "cns",
-  population: "people with untreated or progressing brain metastases",
+  population: "people with clinically active central nervous system metastases",
   quote: {
     label: "ClinicalTrials.gov NCT04494425, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT04494425",

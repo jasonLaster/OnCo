@@ -12,23 +12,26 @@ type Bound = {
   criterion: keyof typeof populations;
   quote: { label: string; url: string; text: string; checkedOn: string };
   population?: string;
+  eligibility?: string;
 };
 
 type Premise = Pick<EnvelopeTranslationSpec, "premiseClaimId" | "premiseSituation" | "outcome" | "intervention" | "comparator" | "regimen">;
 
 function translate(bounds: Bound[], finding: string, premise: Premise, descriptive = false) {
-  return bounds.map(({ criterion, quote, population = populations[criterion] }) => {
+  return bounds.map(({ criterion, quote, eligibility, population = populations[criterion] }) => {
     const claim = envelopeTranslation({
       ...premise,
       id: `${premise.premiseClaimId}-to-${criterion}`,
       criterion,
       carries: "direction-only",
       failsTo: "source-does-not-apply",
-      statement: `It is uncertain whether ${finding} applies to ${population}.`,
+      statement: `${eligibility ? eligibility + " " : ""}It is uncertain whether ${finding} applies to ${population}.`,
       assumptionStatement: descriptive
         ? `For ${population}, the observation would still be informative without predicting an individual outcome or a benefit over another treatment.`
         : `For ${population}, the treatment comparison would point in the same direction as in the trial.`,
-      protocolExclusionStatement: `The trial’s eligibility criteria limit what we can infer for ${population}. ${quote.label} states “${quote.text}”`,
+      protocolExclusionStatement: eligibility
+        ? `${eligibility} ${quote.label} states “${quote.text}”`
+        : `The trial’s eligibility criteria limit what we can infer for ${population}. ${quote.label} states “${quote.text}”`,
       protocolBasis: { quote },
     });
 
@@ -132,6 +135,8 @@ const ascentEcog: Bound = {
 };
 const ascentCns: Bound = {
   criterion: "cns",
+  population: "people with brain metastases who fall outside the trial’s stated criteria",
+  eligibility: "ASCENT allowed people with treated brain metastases that were not progressing if they had been off high-dose steroids for at least four weeks.",
   quote: {
     label: "ClinicalTrials.gov NCT02574455, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT02574455",
@@ -150,6 +155,7 @@ const ascentRenal: Bound = {
 };
 const destinyBreast04Cns: Bound = {
   criterion: "cns",
+  population: "people with clinically active central nervous system metastases",
   quote: {
     label: "ClinicalTrials.gov NCT03734029, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03734029",
@@ -411,6 +417,7 @@ const rationale309Ecog: Bound = {
 };
 const rationale309Cns: Bound = {
   criterion: "cns",
+  population: "people with uncontrolled, untreated brain metastases",
   quote: {
     label: "ClinicalTrials.gov NCT03924986, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03924986",

@@ -1320,7 +1320,7 @@ export const translationWave7dPairs = defineTranslationWave({
       // wm-pirtobrutinib vs wm-venetoclax
       {
         id: "wm-pirtobrutinib-vs-venetoclax-indirect",
-        statement: "No randomised trial in this evidence compares pirtobrutinib with venetoclax after a covalent BTK inhibitor for Waldenström disease. The separate studies cannot show which treatment is more likely to produce a response.",
+        statement: "No randomised trial in this evidence compares pirtobrutinib with venetoclax after a covalent BTK inhibitor for Waldenström disease. The separate studies cannot show which treatment is more likely to produce a response, and the venetoclax result includes people who had never taken a BTK inhibitor.",
         situation: {
           cancer: "waldenstrom",
           performanceStatus: ["0-1", "2"],

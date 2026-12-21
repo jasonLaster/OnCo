@@ -328,8 +328,8 @@ const checkmate743Ecog: Bound = {
 };
 const checkmate743Cns: Bound = {
   criterion: "cns",
+  population: "people with active, untreated central nervous system metastases",
   targetValues: ["active-untreated"],
-  population: "people with untreated brain metastases",
   quote: {
     label: "ClinicalTrials.gov NCT02899299, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT02899299",
@@ -389,7 +389,7 @@ const mapsCns: Bound = {
 };
 const beatMesoEcog: Bound = {
   criterion: "ecog",
-  population: "people with ECOG 2",
+  population: "people with a performance status above one",
   quote: {
     label: "ClinicalTrials.gov NCT03762018, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT03762018",

@@ -6,6 +6,7 @@ import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel
 import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
 import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, prevalenceMidpoint } from "./entityModel";
+import { AtlasBranch } from "./AtlasGraph";
 import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
@@ -1123,5 +1124,60 @@ describe("Evidence reader rendering", () => {
       />,
     );
     expect(paperHtml).toContain("Changed practice");
+  });
+
+  it("renders both References and Options & scope graph columns with sticky headers and full scrollable lists", () => {
+    const noop = () => {};
+    const makeItems = (count: number, prefix: string, type: "claim" | "drug") =>
+      Array.from({ length: count }, (_, idx) => ({
+        key: `${type}:${prefix}-${idx + 1}`,
+        type,
+        title: `${prefix} item ${idx + 1}`,
+        relation: type === "claim" ? "For" : "Option",
+      }));
+
+    const refsHtml = renderToStaticMarkup(
+      <AtlasBranch
+        items={makeItems(10, "Reference", "claim")}
+        side="References"
+        position="left"
+        local={false}
+        type=""
+        chooseType={noop}
+        filter=""
+        chooseFilter={noop}
+        params={new URLSearchParams()}
+      />,
+    );
+    expect(refsHtml).toContain('class="atlas-branch atlas-branch-left"');
+    expect(refsHtml).toContain('class="atlas-branch-head"');
+    expect(refsHtml).toContain('class="atlas-stack atlas-stack-scroll"');
+    expect(refsHtml).toContain('data-branch-side="left"');
+    expect(refsHtml).toContain('role="region"');
+    expect(refsHtml).toContain('aria-label="References"');
+    expect(refsHtml).toContain("Reference item 1");
+    expect(refsHtml).toContain("Reference item 10");
+    expect(refsHtml).not.toContain("atlas-pager");
+
+    const optionsHtml = renderToStaticMarkup(
+      <AtlasBranch
+        items={makeItems(8, "Option", "drug")}
+        side="Options & scope"
+        position="right"
+        local={false}
+        type=""
+        chooseType={noop}
+        filter=""
+        chooseFilter={noop}
+        params={new URLSearchParams()}
+      />,
+    );
+    expect(optionsHtml).toContain('class="atlas-branch atlas-branch-right"');
+    expect(optionsHtml).toContain('class="atlas-branch-head"');
+    expect(optionsHtml).toContain('data-branch-side="right"');
+    expect(optionsHtml).toContain('aria-label="Options &amp; scope"');
+    expect(optionsHtml).toContain("Option item 1");
+    expect(optionsHtml).toContain("Option item 8");
+    expect(optionsHtml).not.toContain("atlas-pager");
   });
 });

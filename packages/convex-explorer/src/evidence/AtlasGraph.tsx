@@ -164,59 +164,89 @@ function AtlasWires({ nodeKey, viewKey }: { nodeKey: string; viewKey: string }) 
     const svg = ref.current;
     const el = svg?.parentElement;
     if (!el || typeof window === "undefined") return;
-    const stack = el.querySelector<HTMLElement>(".backlinks");
+    const stacks = Array.from(el.querySelectorAll<HTMLElement>(".atlas-stack-scroll"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = window.matchMedia("(min-width: 701px)");
 
+    type StackMetrics = {
+      el: HTMLElement;
+      top: number;
+      height: number;
+      max: number;
+    };
+
+    let rafId = 0;
     let paint = () => {};
     const measure = () => {
       const centerEl = el.querySelector(".center");
       if (!centerEl) return;
       const box = el.getBoundingClientRect();
       const center = centerEl.getBoundingClientRect();
-      const top = (stack?.getBoundingClientRect().top ?? 0) - box.top;
-      const height = stack?.clientHeight ?? 0;
-      const max = (stack?.scrollHeight ?? 0) - height;
+
+      const stackMap = new Map<HTMLElement, StackMetrics>();
+      for (const stackEl of stacks) {
+        const sr = stackEl.getBoundingClientRect();
+        const height = stackEl.clientHeight;
+        stackMap.set(stackEl, {
+          el: stackEl,
+          top: sr.top - box.top,
+          height,
+          max: Math.max(0, stackEl.scrollHeight - height),
+        });
+      }
 
       const nodes = Array.from(el.querySelectorAll<HTMLElement>(".atlas-stack .atlas-node"), node => {
         const link = node.parentElement!;
         const r = link.getBoundingClientRect();
         const left = r.left < center.left;
-        const moves = stack !== null && stack === link.parentElement;
+        const parentStack = link.parentElement ? stackMap.get(link.parentElement) ?? null : null;
         return {
           node,
-          moves,
+          parentStack,
           x: (left ? r.right : r.left) - box.left,
-          base: r.top + r.height / 2 - box.top + (moves ? stack.scrollTop : 0),
+          base: r.top + r.height / 2 - box.top + (parentStack ? parentStack.el.scrollTop : 0),
           u: (left ? center.left : center.right) - box.left,
           v: center.top + center.height / 2 - box.top,
         };
       });
 
       paint = () => {
-        const offset = stack?.scrollTop ?? 0;
-        const band = Math.min(240, height * 0.4);
-        if (stack) {
-          stack.style.setProperty("--fade-top", `${Math.min(32, offset)}px`);
-          stack.style.setProperty("--fade-bottom", `${Math.min(32, Math.max(0, max - offset))}px`);
+        for (const s of stackMap.values()) {
+          const offset = s.el.scrollTop;
+          s.el.style.setProperty("--fade-top", `${Math.min(36, offset)}px`);
+          s.el.style.setProperty("--fade-bottom", `${Math.min(36, Math.max(0, s.max - offset))}px`);
         }
+
         const next: { d: string; relation?: string; opacity: number }[] = [];
-        for (const { node, moves, x, base, u, v } of nodes) {
-          const y = base - (moves ? offset : 0);
+        for (const { node, parentStack, x, base, u, v } of nodes) {
+          const offset = parentStack ? parentStack.el.scrollTop : 0;
+          const y = base - offset;
           let opacity = 1;
-          if (moves && desktop.matches && band > 0) {
-            const edge = Math.min(y - top, top + height - y);
-            if (edge < -band) continue;
-            const depth = reduced.matches
-              ? 0
-              : Math.max(
-                  0,
-                  Math.min(1, (band - y + top) / band, offset / band),
-                  Math.min(1, (band + y - top - height) / band, (max - offset) / band),
-                );
-            opacity = (1 - 0.84 * depth * depth) * (reduced.matches ? 1 : Math.min(1, edge / 32));
+          if (parentStack && desktop.matches && parentStack.height > 0) {
+            const { top, height, max } = parentStack;
+            const band = Math.min(110, height * 0.2);
+            const topEdge = y - top;
+            const bottomEdge = top + height - y;
+            const edge = Math.min(topEdge, bottomEdge);
+            if (edge < -band) {
+              node.style.setProperty("--depth", "1");
+              continue;
+            }
+            const depth =
+              reduced.matches || band <= 0 || max <= 0
+                ? 0
+                : Math.max(
+                    0,
+                    Math.min(1, (band - topEdge) / band, offset / band),
+                    Math.min(1, (band - bottomEdge) / band, (max - offset) / band),
+                  );
             node.style.setProperty("--depth", String(depth * depth));
-            if (edge < 0) continue;
+            if (edge <= 0) continue;
+            const topClip = offset > 1 ? Math.min(1, Math.max(0, topEdge / 36)) : 1;
+            const bottomClip = max - offset > 1 ? Math.min(1, Math.max(0, bottomEdge / 36)) : 1;
+            opacity = (1 - 0.65 * depth * depth) * (reduced.matches ? 1 : Math.min(topClip, bottomClip));
+          } else {
+            node.style.setProperty("--depth", "0");
           }
           const m = (x + u) / 2;
           next.push({
@@ -230,20 +260,32 @@ function AtlasWires({ nodeKey, viewKey }: { nodeKey: string; viewKey: string }) 
       paint();
     };
 
-    const onScroll = () => paint();
+    const schedulePaint = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        paint();
+      });
+    };
+
     measure();
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     if (observer) {
       observer.observe(el);
-      if (stack) observer.observe(stack);
+      for (const stackEl of stacks) observer.observe(stackEl);
       el.querySelectorAll(".atlas-node").forEach(e => observer.observe(e));
     }
-    stack?.addEventListener("scroll", onScroll);
-    reduced.addEventListener("change", onScroll);
+    for (const stackEl of stacks) {
+      stackEl.addEventListener("scroll", schedulePaint, { passive: true });
+    }
+    reduced.addEventListener("change", schedulePaint);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
-      stack?.removeEventListener("scroll", onScroll);
-      reduced.removeEventListener("change", onScroll);
+      for (const stackEl of stacks) {
+        stackEl.removeEventListener("scroll", schedulePaint);
+      }
+      reduced.removeEventListener("change", schedulePaint);
     };
   }, [nodeKey, viewKey]);
 
@@ -256,11 +298,10 @@ function AtlasWires({ nodeKey, viewKey }: { nodeKey: string; viewKey: string }) 
   );
 }
 
-function AtlasBranch({
+export function AtlasBranch({
   items,
   side,
-  page,
-  changePage,
+  position,
   local,
   type,
   chooseType,
@@ -270,8 +311,7 @@ function AtlasBranch({
 }: {
   items: AtlasLabel[];
   side: string;
-  page: number;
-  changePage: (n: number) => void;
+  position: "left" | "right";
   local: boolean;
   type: string;
   chooseType: (s: string) => void;
@@ -279,53 +319,52 @@ function AtlasBranch({
   chooseFilter: (s: string) => void;
   params: URLSearchParams;
 }) {
-  const size = 4;
   const [types, activeType, typed] = filterByType(items, type);
   const endpoints = Array.from(new Set(typed.filter(i => i.type === "result").map(i => i.title)));
   const activeFilter = endpoints.includes(filter) ? filter : "";
   const visible = activeFilter ? typed.filter(i => i.title === activeFilter) : typed;
-  const scroll = side === "Referenced by" && visible.length > size;
-  const safePage = Math.min(page, Math.max(0, Math.ceil(visible.length / size) - 1));
-  const shownItems = scroll ? visible : visible.slice(safePage * size, safePage * size + size);
-  const hasPager = !scroll && visible.length > size;
 
   return (
-    <section className={"atlas-branch" + (hasPager ? " has-pager" : "")}>
-      <div className="atlas-caption">
-        <TypeFilter
-          title={side}
-          total={items.length}
-          shown={typed.length}
-          types={types}
-          value={activeType}
-          onChange={chooseType}
-          ariaLabel={side + " type"}
-        />
+    <section className={`atlas-branch atlas-branch-${position}`}>
+      <div className="atlas-branch-head">
+        <div className="atlas-caption">
+          <TypeFilter
+            title={side}
+            total={items.length}
+            shown={typed.length}
+            types={types}
+            value={activeType}
+            onChange={chooseType}
+            ariaLabel={side + " type"}
+          />
+        </div>
+
+        {endpoints.length > 1 && typed.length > 4 && (
+          <select
+            className="atlas-outcome-filter"
+            aria-label={"Filter " + side + " outcomes"}
+            value={activeFilter}
+            onChange={e => chooseFilter(e.target.value)}
+          >
+            <option value="">All outcomes</option>
+            {endpoints.map(t => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
-      {endpoints.length > 1 && typed.length > size && (
-        <select
-          aria-label={"Filter " + side + " outcomes"}
-          value={activeFilter}
-          onChange={e => chooseFilter(e.target.value)}
-        >
-          <option value="">All outcomes</option>
-          {endpoints.map(t => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
-      )}
-
       <div
-        key={activeType + ":" + activeFilter}
-        className={scroll ? "atlas-stack backlinks" : "atlas-stack"}
-        role={scroll ? "region" : undefined}
-        aria-label={scroll ? side : undefined}
-        tabIndex={scroll ? 0 : undefined}
+        key={side + ":" + activeType + ":" + activeFilter + ":" + items.length}
+        className="atlas-stack atlas-stack-scroll"
+        data-branch-side={position}
+        role="region"
+        aria-label={side}
+        tabIndex={0}
       >
-        {shownItems.map(i => {
+        {visible.map(i => {
           const isDefeater = i.type === "defeater";
           const href = isDefeater ? atlasNodeHref(i.key.split("#")[0]!, params) : atlasNodeHref(i.key, params);
           return (
@@ -357,32 +396,10 @@ function AtlasBranch({
 
         {!visible.length && (
           <span className="atlas-quiet">
-            {side === "References" ? "No linked sources" : "No additional backlinks"}
+            {side === "References" || side === "Option inputs" ? "No linked sources" : "No additional backlinks"}
           </span>
         )}
       </div>
-
-      {hasPager && (
-        <div className="atlas-pager">
-          <button
-            type="button"
-            disabled={!safePage}
-            aria-label={"Previous " + side}
-            onClick={() => changePage(safePage - 1)}
-          >
-            <ArrowLeft size={14} />
-          </button>
-          {safePage * size + 1}–{Math.min((safePage + 1) * size, visible.length)} of {visible.length}
-          <button
-            type="button"
-            disabled={(safePage + 1) * size >= visible.length}
-            aria-label={"Next " + side}
-            onClick={() => changePage(safePage + 1)}
-          >
-            <ArrowRight size={14} />
-          </button>
-        </div>
-      )}
     </section>
   );
 }
@@ -1119,9 +1136,8 @@ export function AtlasGraphView({
                   key={selection.label.key + ":before"}
                   items={leftItems}
                   side={selectedOption ? "Option inputs" : "References"}
+                  position="left"
                   local={selection.label.type === "paper"}
-                  page={Math.max(0, parseInt(params.get("before") || "0", 10) || 0)}
-                  changePage={n => updateParam({ before: n ? String(n) : undefined })}
                   type={params.get("beforeType") || ""}
                   chooseType={t =>
                     updateParam({
@@ -1136,29 +1152,33 @@ export function AtlasGraphView({
                 />
 
                 <section className="atlas-branch middle">
-                  <div className="atlas-caption">Selected</div>
-                  <div
-                    data-record={selection.label.key}
-                    className={"atlas-node center " + selection.label.type}
-                  >
-                    <KindBadge type={selection.label.type} />
-                    <strong>
-                      {selection.label.study && `${selection.label.study} · `}
-                      {selectedOption ? text(selectedOption.label) || selection.label.title : selection.label.title}
-                    </strong>
-                    {selection.standing ? (
-                      <span className={"atlas-standing is-" + selection.standing.tone}>
-                        {selection.standing.label} · {selection.standing.detail}
-                      </span>
-                    ) : selection.label.type === "result" ? (
-                      <span>
-                        {[selection.label.value, formatContext(selection.label.context)]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                    ) : (
-                      selection.label.detail && <span>{selection.label.detail}</span>
-                    )}
+                  <div className="atlas-branch-head">
+                    <div className="atlas-caption">Selected</div>
+                  </div>
+                  <div className="atlas-middle-body">
+                    <div
+                      data-record={selection.label.key}
+                      className={"atlas-node center " + selection.label.type}
+                    >
+                      <KindBadge type={selection.label.type} />
+                      <strong>
+                        {selection.label.study && `${selection.label.study} · `}
+                        {selectedOption ? text(selectedOption.label) || selection.label.title : selection.label.title}
+                      </strong>
+                      {selection.standing ? (
+                        <span className={"atlas-standing is-" + selection.standing.tone}>
+                          {selection.standing.label} · {selection.standing.detail}
+                        </span>
+                      ) : selection.label.type === "result" ? (
+                        <span>
+                          {[selection.label.value, formatContext(selection.label.context)]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      ) : (
+                        selection.label.detail && <span>{selection.label.detail}</span>
+                      )}
+                    </div>
                   </div>
                 </section>
 
@@ -1166,9 +1186,8 @@ export function AtlasGraphView({
                   key={selection.label.key + ":after"}
                   items={selection.right}
                   side={selection.label.type === "decision" ? "Options & scope" : "Referenced by"}
+                  position="right"
                   local={selection.label.type === "paper"}
-                  page={Math.max(0, parseInt(params.get("after") || "0", 10) || 0)}
-                  changePage={n => updateParam({ after: n ? String(n) : undefined })}
                   type={params.get("afterType") || ""}
                   chooseType={t =>
                     updateParam({

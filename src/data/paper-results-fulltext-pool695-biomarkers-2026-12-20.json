@@ -1,0 +1,986 @@
+{
+  "40570257": [
+    {
+      "id": "40570257-ddr-new-pathogenic-pct",
+      "cohort": "p695-msk-ddr-missense",
+      "kind": "reported-percentage",
+      "endpoint": "AlphaMissense newly identified pathogenic DDR missense mutations",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT advanced cancer cohort (56,965 patients) with 6,743 unique missense mutations in six DDR genes (ATM, BRCA1, BRCA2, PALB2, RAD51C, POLE)",
+      "analysisUnit": "variants",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "assessment": "Unique missense mutations classified as known pathogenic, newly identified pathogenic by AlphaMissense, or benign (ambiguous excluded)",
+      "groups": [
+        {
+          "group": "Known pathogenic",
+          "numerator": 148,
+          "denominator": 6743,
+          "percent": 2.2
+        },
+        {
+          "group": "New pathogenic (AlphaMissense)",
+          "numerator": 1182,
+          "denominator": 6743,
+          "percent": 17.5
+        },
+        {
+          "group": "Benign",
+          "numerator": 4757,
+          "denominator": 6743,
+          "percent": 70.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, AlphaMissense Classifies a High Frequency of Missense Mutations in DDR Genes as Pathogenic",
+        "text": "Applying our categorization (see Methods), 148 (2.2%) mutations were known pathogenic, 1,182 (17.5%) were new pathogenic, and 4,757 (70.5%) were benign missense mutations."
+      },
+      "context": {
+        "location": "RESULTS, AlphaMissense Classifies a High Frequency of Missense Mutations in DDR Genes as Pathogenic",
+        "text": "In the MSK-IMPACT cohort, we identified 10,305 missense mutations (6,743 unique) in six selected DDR genes (Data Supplement, Table S1)."
+      }
+    },
+    {
+      "id": "40570257-msk-hr-sig3-vs-benign",
+      "cohort": "p695-msk-bopp-hr",
+      "kind": "reported-percentage",
+      "endpoint": "Homologous recombination deficiency mutational signature 3 (Sig3) positivity",
+      "endpointDefinition": "SigMA Sig3 mutational signature exposure >20% in samples with >=5 SNVs",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT BOPP (breast, ovarian, pancreatic, prostate) cancers with biallelic core-HR (BRCA1/2, PALB2, RAD51C) missense mutations (n = 187; 18 newly pathogenic)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "assessment": "Proportion of tumours with Sig3 exposure >20% comparing newly identified pathogenic vs benign biallelic core-HR missense mutations",
+      "groups": [
+        {
+          "group": "New pathogenic core-HR missense",
+          "percent": 66.7
+        },
+        {
+          "group": "Benign core-HR missense",
+          "percent": 35.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.021,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Sig3 positivity was higher in tumors with newly identified pathogenic missense mutations in core-HR genes than in benign mutations (66.7% v 35.2%, P = .021), while not different from known pathogenic mutations (66.7% v 61.9%, P = .87, Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Among 187 patients with biallelic missense mutations, 18 (9.6%) had newly identified pathogenic mutations, including 14 in BRCA1/2, three in RAD51C, and one in PALB2 (Data Supplement, Table S3)."
+      }
+    },
+    {
+      "id": "40570257-msk-hr-sig3-vs-known",
+      "cohort": "p695-msk-bopp-hr",
+      "kind": "reported-percentage",
+      "endpoint": "Homologous recombination deficiency mutational signature 3 (Sig3) positivity (new vs known pathogenic)",
+      "endpointDefinition": "SigMA Sig3 mutational signature exposure >20% in samples with >=5 SNVs",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT BOPP cancers with biallelic core-HR mutations comparing newly identified pathogenic missense vs known pathogenic mutations",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Proportion of tumours with Sig3 exposure >20% comparing newly identified pathogenic vs known pathogenic core-HR mutations",
+      "groups": [
+        {
+          "group": "New pathogenic core-HR missense",
+          "percent": 66.7
+        },
+        {
+          "group": "Known pathogenic core-HR",
+          "percent": 61.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.87,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Sig3 positivity was higher in tumors with newly identified pathogenic missense mutations in core-HR genes than in benign mutations (66.7% v 35.2%, P = .021), while not different from known pathogenic mutations (66.7% v 61.9%, P = .87, Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Among 187 patients with biallelic missense mutations, 18 (9.6%) had newly identified pathogenic mutations, including 14 in BRCA1/2, three in RAD51C, and one in PALB2 (Data Supplement, Table S3)."
+      }
+    },
+    {
+      "id": "40570257-tcga-hr-sig3-vs-wt",
+      "cohort": "p695-tcga-pcawg-bopp-hr",
+      "kind": "reported-percentage",
+      "endpoint": "Homologous recombination deficiency mutational signature 3 (Sig3) positivity (TCGA/PCAWG validation)",
+      "endpointDefinition": "SigMA Sig3 mutational signature exposure >20%",
+      "endpointType": "biomarker",
+      "population": "TCGA/PCAWG BOPP cancer validation cohort (n = 2,076; 13 with biallelic newly identified pathogenic core-HR missense mutations)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "validation": "external",
+      "assessment": "Proportion of tumours with Sig3 exposure >20% comparing newly identified pathogenic biallelic core-HR missense mutations vs wild-type tumours",
+      "groups": [
+        {
+          "group": "New pathogenic core-HR missense",
+          "percent": 46.2
+        },
+        {
+          "group": "Wild-type core-HR",
+          "percent": 19.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Tumors from TCGA/PCAWG with new pathogenic core-HR missense mutations had higher rates of Sig3 positivity (46.2% v 19.2%, P = .036, Fig 2B) and Sig3 exposure (0.20 [0-0.42] v 0 [0-0.16], P = .01, Data Supplement, Fig S3B) than in wild-type tumors, but significantly lower Sig3 positivity (46.2% v 83.1%, P = .004, Figs 2B) and Sig3 exposure (0.20 [0-0.42] v 0.39 [0.26-0.49], P = .02, Data Supplement, Fig S3B) compared with tumors with known pathogenic mutations."
+      },
+      "context": {
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "In TCGA/PCAWG cohort, biallelic new pathogenic missense mutations in core-HR genes were identified in 13 (0.6%, WES n = 12, WGS n = 1) of 2,076 patients with BOPP cancers."
+      }
+    },
+    {
+      "id": "40570257-tcga-hr-sig3-vs-known",
+      "cohort": "p695-tcga-pcawg-bopp-hr",
+      "kind": "reported-percentage",
+      "endpoint": "Homologous recombination deficiency mutational signature 3 (Sig3) positivity (TCGA/PCAWG new vs known pathogenic)",
+      "endpointDefinition": "SigMA Sig3 mutational signature exposure >20%",
+      "endpointType": "biomarker",
+      "population": "TCGA/PCAWG BOPP cancer validation cohort comparing newly identified pathogenic biallelic core-HR missense mutations vs known pathogenic mutations",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "validation": "external",
+      "assessment": "Proportion of tumours with Sig3 exposure >20% comparing newly identified pathogenic vs known pathogenic core-HR mutations",
+      "groups": [
+        {
+          "group": "New pathogenic core-HR missense",
+          "percent": 46.2
+        },
+        {
+          "group": "Known pathogenic core-HR",
+          "percent": 83.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "Tumors from TCGA/PCAWG with new pathogenic core-HR missense mutations had higher rates of Sig3 positivity (46.2% v 19.2%, P = .036, Fig 2B) and Sig3 exposure (0.20 [0-0.42] v 0 [0-0.16], P = .01, Data Supplement, Fig S3B) than in wild-type tumors, but significantly lower Sig3 positivity (46.2% v 83.1%, P = .004, Figs 2B) and Sig3 exposure (0.20 [0-0.42] v 0.39 [0.26-0.49], P = .02, Data Supplement, Fig S3B) compared with tumors with known pathogenic mutations."
+      },
+      "context": {
+        "location": "RESULTS, Newly Identified Pathogenic Missense Mutations in HR Genes Are Characterized by Classical Mutational Signatures of HR Deficiency",
+        "text": "In TCGA/PCAWG cohort, biallelic new pathogenic missense mutations in core-HR genes were identified in 13 (0.6%, WES n = 12, WGS n = 1) of 2,076 patients with BOPP cancers."
+      }
+    },
+    {
+      "id": "40570257-pole-ed-tmb-vs-benign",
+      "cohort": "p695-msk-pole-ed",
+      "kind": "continuous-summary",
+      "endpoint": "Tumour mutation burden (TMB) in POLE exonuclease-domain missense mutations (new pathogenic vs benign)",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT microsatellite-stable cancers with POLE exonuclease-domain (ED) missense mutations (from 937 POLE missense patients; 36 newly pathogenic ED)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Tumour mutation burden",
+      "measureUnit": "mutations/Mb",
+      "groups": [
+        {
+          "group": "New pathogenic POLE ED missense",
+          "summary": {
+            "statistic": "median",
+            "value": 12.8,
+            "spread": {
+              "type": "iqr",
+              "lower": 8.6,
+              "upper": 28.8
+            }
+          }
+        },
+        {
+          "group": "Benign POLE ED missense",
+          "summary": {
+            "statistic": "median",
+            "value": 9.7,
+            "spread": {
+              "type": "iqr",
+              "lower": 6.1,
+              "upper": 17.6
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.31,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank-sum"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, AlphaMissense Does Not Reliably Identify Functional Mutations in POLE",
+        "text": "TMB and POLE signature exposure showed no difference between tumors with new pathogenic and benign missense ED mutations (TMB, 12.8 [8.6-28.8] v 9.7 [6.1-17.6], P = .31; POLE Sig, 0 [0-0.75] v 0 [0-0.30], P = .56)."
+      },
+      "context": {
+        "location": "RESULTS, AlphaMissense Does Not Reliably Identify Functional Mutations in POLE",
+        "text": "In 937 patients with POLE missense mutations in the MSK-IMPACT cohort, we identified 279 (29.8%) with newly identified pathogenic POLE missense mutations, including 36 with ED and 243 with non-ED mutations (Data Supplement, Tables S4 and S5)."
+      }
+    },
+    {
+      "id": "40570257-pole-ed-tmb-vs-known",
+      "cohort": "p695-msk-pole-ed",
+      "kind": "continuous-summary",
+      "endpoint": "Tumour mutation burden (TMB) in POLE exonuclease-domain missense mutations (new vs known pathogenic)",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT microsatellite-stable cancers with POLE exonuclease-domain (ED) missense mutations comparing new vs known pathogenic ED mutations",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Tumour mutation burden",
+      "measureUnit": "mutations/Mb",
+      "groups": [
+        {
+          "group": "New pathogenic POLE ED missense",
+          "summary": {
+            "statistic": "median",
+            "value": 12.8,
+            "spread": {
+              "type": "iqr",
+              "lower": 8.6,
+              "upper": 28.8
+            }
+          }
+        },
+        {
+          "group": "Known pathogenic POLE ED missense",
+          "summary": {
+            "statistic": "median",
+            "value": 124,
+            "spread": {
+              "type": "iqr",
+              "lower": 62,
+              "upper": 226
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank-sum"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, AlphaMissense Does Not Reliably Identify Functional Mutations in POLE",
+        "text": "New pathogenic ED mutations had lower TMB and POLE signatures than those of known pathogenic ED mutations (TMB, 12.8 [8.6-28.8] v 124 [62-226], P < .001; POLE Sig, 0 [0-0.75] v 0.64 [0.54-0.71], P < .001; Figs 3A and 3B)."
+      },
+      "context": {
+        "location": "RESULTS, AlphaMissense Does Not Reliably Identify Functional Mutations in POLE",
+        "text": "In 937 patients with POLE missense mutations in the MSK-IMPACT cohort, we identified 279 (29.8%) with newly identified pathogenic POLE missense mutations, including 36 with ED and 243 with non-ED mutations (Data Supplement, Tables S4 and S5)."
+      }
+    },
+    {
+      "id": "40570257-atm-tp53-vs-benign",
+      "cohort": "p695-msk-atm-missense",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 comutation frequency in ATM missense mutations (new pathogenic vs benign)",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT patients with ATM missense mutations (n = 2,153; 610 newly identified pathogenic)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "assessment": "Proportion of ATM-mutant tumours harbouring comutated TP53",
+      "groups": [
+        {
+          "group": "New pathogenic ATM missense",
+          "percent": 30.5
+        },
+        {
+          "group": "Benign ATM missense",
+          "percent": 54.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "Abstract, RESULTS",
+        "text": "Patients with new pathogenic ATM missense mutations had fewer TP53 mutations (30.5% v 54.6%, P < .001) and showed improved irradiated tumor control (hazard ratio, 0.58 [95% CI, 0.35 to 0.95]; P = .03) compared with those with benign missense mutations."
+      }
+    },
+    {
+      "id": "40570257-atm-tp53-vs-known",
+      "cohort": "p695-msk-atm-missense",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 comutation frequency in ATM missense mutations (new vs known pathogenic)",
+      "endpointType": "biomarker",
+      "population": "MSK-IMPACT patients with ATM missense mutations (n = 2,153; 610 newly identified pathogenic)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Proportion of ATM-mutant tumours harbouring comutated TP53 comparing newly identified pathogenic vs known pathogenic ATM mutations",
+      "groups": [
+        {
+          "group": "New pathogenic ATM missense",
+          "percent": 30.5
+        },
+        {
+          "group": "Known pathogenic ATM",
+          "percent": 31.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.72,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+        "text": "Both newly identified pathogenic mutations and known pathogenic mutations had lower rates of TP53 comutation (P < .001 for both), and rates of TP53 comutations were not different between the two (30.5% v 31.9%, P = .72, Fig 4B)."
+      },
+      "context": {
+        "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+        "text": "Among 2,153 patients with ATM missense mutations in the MSK-IMPACT cohort, 610 (28.3%) had newly identified pathogenic ATM mutations (Data Supplement, Table S6)."
+      }
+    },
+    {
+      "id": "40570257-atm-rt-progression-hr",
+      "cohort": "p695-msk-atm-rt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Irradiated tumour progression (cumulative incidence)",
+      "endpointDefinition": "Radiographic or pathologically confirmed progression and/or relapse within the radiotherapy planning target volume, with death as competing risk",
+      "endpointType": "clinical",
+      "population": "MSKCC patients with ATM missense mutations who received radiotherapy (168 patients, 343 irradiated lesions)",
+      "analysisUnit": "lesions",
+      "nAnalysed": 343,
+      "timeOrigin": "not-stated",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "New pathogenic ATM missense mutations",
+      "referenceGroup": "Benign ATM missense mutations",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "cancer types",
+          "age",
+          "TP53 mutations",
+          "gross disease",
+          "metastatic status",
+          "biological effect dose",
+          "RT sites"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203982/",
+        "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+        "text": "We found that tumors with new pathogenic ATM missense mutations were significantly associated with improved irradiated tumor control than those with benign missense mutations, according to a multivariable model (hazard ratio, 0.58 [95% CI, 0.35 to 0.95]; P = .03, Fig 4C, Data Supplement, Table S9)."
+      },
+      "context": {
+        "location": "RESULTS, Genomic and Clinical Features of New Pathogenic ATM Missense Mutations",
+        "text": "Next, we evaluated the association between ATM genotypes and irradiated tumor progression among 168 patients with ATM missense mutations who received RT to 343 lesions."
+      }
+    }
+  ],
+  "40055382": [
+    {
+      "id": "40055382-eastil-pcr-unadj",
+      "cohort": "p695-eortc10994-dtil",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathological complete response (pCR) by easTILs (unadjusted)",
+      "endpointDefinition": "Absence of residual invasive cancer (or very few scattered cancer cells left), with or without residual DCIS, and negative axillary lymph nodes (ypT0/is ypN0)",
+      "endpointType": "surrogate",
+      "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with evaluable digital TILs (n = 587)",
+      "nAnalysed": 587,
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "biomarker": "easTILs (CNN11 digital H&E TILs)",
+      "reader": "automated",
+      "perUnit": "continuous easTIL increment (as modeled in logistic regression)",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "estimate": 1.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 2.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Digital image analysis-based enumeration of TILs and correlation with outcomes",
+        "text": "Regarding associations with patient outcomes, easTILs were associated with pCR rates both in univariate (ORunadjusted = 1.73, 95% CI 1.10–2.69, p = 0.016) and multivariable (ORadjusted= 1.59, 95% CI 1.00–2.54, p = 0.05) analysis (Fig. 2E, F)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Upon staining and tissue quality assessment, 587 and 478 patients had available digital TIL (dTIL) and multiplex immunofluorescence data, respectively and included in the final analysis."
+      }
+    },
+    {
+      "id": "40055382-eastil-pcr-adj",
+      "cohort": "p695-eortc10994-dtil",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathological complete response (pCR) by easTILs (multivariable)",
+      "endpointDefinition": "ypT0/is ypN0",
+      "endpointType": "surrogate",
+      "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with evaluable digital TILs (n = 587)",
+      "nAnalysed": 587,
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "biomarker": "easTILs (CNN11 digital H&E TILs)",
+      "reader": "automated",
+      "perUnit": "continuous easTIL increment (as modeled in logistic regression)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "tumor size",
+          "nodal status",
+          "treatment"
+        ],
+        "stratifiedBy": [
+          "subtype"
+        ]
+      },
+      "estimate": 1.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.0,
+        "upper": 2.54
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Digital image analysis-based enumeration of TILs and correlation with outcomes",
+        "text": "Regarding associations with patient outcomes, easTILs were associated with pCR rates both in univariate (ORunadjusted = 1.73, 95% CI 1.10–2.69, p = 0.016) and multivariable (ORadjusted= 1.59, 95% CI 1.00–2.54, p = 0.05) analysis (Fig. 2E, F)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Upon staining and tissue quality assessment, 587 and 478 patients had available digital TIL (dTIL) and multiplex immunofluorescence data, respectively and included in the final analysis."
+      }
+    },
+    {
+      "id": "40055382-eastil-subtype-pcr-interaction",
+      "cohort": "p695-eortc10994-dtil",
+      "kind": "interaction-test",
+      "endpoint": "Pathological complete response (pCR)",
+      "endpointType": "surrogate",
+      "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with evaluable digital TILs (n = 587)",
+      "nAnalysed": 587,
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "contrast": "easTIL association with pCR",
+      "modifier": "IHC-based breast cancer subtype (TNBC, HER2+, HR+/HER2-)",
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Digital image analysis-based enumeration of TILs and correlation with outcomes",
+        "text": "There was a significant interaction between easTIL and IHC-based subtypes for pCR (p = 0.045), with the association mainly observed in the HR+/HER2- subtype."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Upon staining and tissue quality assessment, 587 and 478 patients had available digital TIL (dTIL) and multiplex immunofluorescence data, respectively and included in the final analysis."
+      }
+    },
+    {
+      "id": "40055382-cd4-total-pcr-adj",
+      "cohort": "p695-eortc10994-mif",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathological complete response (pCR) by total-area CD4+ T-helper density",
+      "endpointDefinition": "ypT0/is ypN0",
+      "endpointType": "surrogate",
+      "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with multiplex immunofluorescence data (n = 478)",
+      "nAnalysed": 478,
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "biomarker": "CD4+ T-helper cell density (cells/mm2)",
+      "compartment": "total-tumour",
+      "reader": "automated",
+      "perUnit": "continuous cell-density increment (as modeled in logistic regression)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "tumor size",
+          "nodal status",
+          "treatment"
+        ],
+        "stratifiedBy": [
+          "subtype"
+        ]
+      },
+      "estimate": 1.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.07,
+        "upper": 2.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+        "text": "Among the different cell subpopulations, CD4 + T-helpers in the total area (ORadj = 1.79, 95% CI 1.07–2.97, p = 0.026) and intra-tumoral CD8+ cytotoxic T-cells (ORadj = 1.83, 95% CI 1.05–3.20, p = 0.033) were associated with improved pCR (Fig. 3C, D)."
+      },
+      "context": {
+        "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+        "text": "Upon the application of an established workflow and tissue/staining quality control, immune cell quantification could be performed in a total of 478 patients (n = 468 for tumor area analysis; 10 patients had only stroma area for analysis)."
+      }
+    },
+    {
+      "id": "40055382-cd8-intratumoral-pcr-adj",
+      "cohort": "p695-eortc10994-mif",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Pathological complete response (pCR) by intra-tumoral CD8+ cytotoxic T-cell density",
+      "endpointDefinition": "ypT0/is ypN0",
+      "endpointType": "surrogate",
+      "population": "EORTC 10994/BIG 1-00 neoadjuvant early breast cancer translational substudy with tumour-area multiplex immunofluorescence data (n = 468)",
+      "nAnalysed": 468,
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "biomarker": "CD8+ cytotoxic T-cell density (cells/mm2)",
+      "compartment": "tumour",
+      "reader": "automated",
+      "perUnit": "continuous cell-density increment (as modeled in logistic regression)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "tumor size",
+          "nodal status",
+          "treatment"
+        ],
+        "stratifiedBy": [
+          "subtype"
+        ]
+      },
+      "estimate": 1.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 3.2
+      },
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+        "text": "Among the different cell subpopulations, CD4 + T-helpers in the total area (ORadj = 1.79, 95% CI 1.07–2.97, p = 0.026) and intra-tumoral CD8+ cytotoxic T-cells (ORadj = 1.83, 95% CI 1.05–3.20, p = 0.033) were associated with improved pCR (Fig. 3C, D)."
+      },
+      "context": {
+        "location": "Results, Immune cell landscape composition at a multiplex resolution and correlation with outcomes",
+        "text": "Upon the application of an established workflow and tissue/staining quality control, immune cell quantification could be performed in a total of 478 patients (n = 468 for tumor area analysis; 10 patients had only stroma area for analysis)."
+      }
+    },
+    {
+      "id": "40055382-estil-tp53-pfs-interaction",
+      "cohort": "p695-eortc10994-tp53-dtil",
+      "kind": "interaction-test",
+      "endpoint": "Progression-free survival (PFS)",
+      "endpointDefinition": "Time from randomization to progression on neoadjuvant therapy, locoregional relapse, first distant metastasis, invasive contralateral breast cancer, or death from any cause",
+      "endpointType": "clinical",
+      "population": "EORTC 10994/BIG 1-00 translational substudy patients with known TP53 mutational status and available dTILs (n = 497)",
+      "nAnalysed": 497,
+      "timeOrigin": "randomization",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "contrast": "esTIL abundance association with PFS",
+      "modifier": "TP53 mutational status (wild-type vs mutant)",
+      "hypothesisTest": {
+        "pValue": 0.028,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11889191/",
+        "location": "Results, Association of TP53 mutational status with immune infiltrate components",
+        "text": "Lastly, in an exploratory analysis, a significant interaction between esTIL and TP53 mutational status was noted for PFS (p = 0.028), where higher esTIL abundance was prognostic for worse PFS only in patients with TP53 wild-type tumors but not in mutant ones (Fig. 5E)."
+      },
+      "context": {
+        "location": "Results, Association of TP53 mutational status with immune infiltrate components",
+        "text": "To this end, we performed correlative analyses in the patient subgroup with known TP53 status and available dTILs (n = 497) or multiplex immunofluorescence (n = 415) data."
+      }
+    }
+  ],
+  "41491099": [
+    {
+      "kind": "model-discrimination",
+      "model": "MICA (H&E + HEX virtual spatial proteomics)",
+      "predictionTask": "Survival prognosis (RFS/DSS/OS) in early-stage NSCLC across four external validation cohorts",
+      "evaluationPopulation": "Four independent external validation cohorts of early-stage NSCLC (TCGA, PLCO, Stanford-TMA, TA-TMA; trained on NLST; 2,150 patients across all five cohorts)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.68,
+      "validation": "external",
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "less-than-or-equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon signed-rank vs H&E-only (C-index 0.56)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves prognosis prediction in early-stage lung cancer",
+        "text": "Across the four validation cohorts, MICA attained an overall adjusted C-index of 0.68 (weighted by the number of patients), significantly outperforming the H&E-only model (overall C-index: 0.56; all P ≤ 0.016) and virtual CODEX-only model (overall C-index: 0.59)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MICA + standard clinical variables (age, sex, grade, stage)",
+      "predictionTask": "Survival prognosis in early-stage NSCLC compared with clinical variables alone",
+      "evaluationPopulation": "Early-stage NSCLC external validation cohorts (TCGA, PLCO, Stanford-TMA, TA-TMA)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.71,
+      "validation": "external",
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "less-than-or-equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon signed-rank vs clinical variables alone (C-index 0.58)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves prognosis prediction in early-stage lung cancer",
+        "text": "Importantly, integrating MICA-derived scores with standard risk factors such as age, sex, grade and stage significantly enhanced the prognostic accuracy compared with clinical variables alone (overall C-index: 0.71 versus 0.58; all P ≤ 0.002) in early-stage NSCLC."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MICA (H&E + HEX virtual spatial proteomics)",
+      "predictionTask": "Objective response (CR/PR vs SD/PD) to anti-PD-1/PD-L1 immunotherapy in advanced NSCLC",
+      "evaluationPopulation": "Stanford-IO advanced (metastatic or recurrent) NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs with or without chemotherapy (n = 148)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.9
+      },
+      "validation": "cross-validated",
+      "n": 148,
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon signed-rank vs H&E-only (AUC 0.72) and virtual CODEX-only (AUC 0.75)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "For objective response prediction, MICA achieved an area under the receiver operating characteristic curve (AUC) of 0.82 (95% confidence interval (CI): 0.73–0.90), significantly outperforming the H&E-only model with an AUC of 0.72 (95% CI: 0.59–0.80) and the virtual CODEX-only model with an AUC of 0.75 (95% CI: 0.62–0.84) (all P < 0.001; Fig. 6a)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "PD-L1 expression",
+      "predictionTask": "Objective response (CR/PR vs SD/PD) to anti-PD-1/PD-L1 immunotherapy in advanced NSCLC",
+      "evaluationPopulation": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.77
+      },
+      "n": 148,
+      "biomarker": "PD-L1 expression",
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "MICA vs PD-L1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "MICA also demonstrated superior performance over clinically approved tests such as PD-L1 expression (AUC = 0.66; 95% CI: 0.54–0.77; P < 0.05) and tumor mutation burden (TMB) (AUC = 0.59; 95% CI: 0.37–0.80; P < 0.05)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Tumour mutation burden (TMB)",
+      "predictionTask": "Objective response (CR/PR vs SD/PD) to anti-PD-1/PD-L1 immunotherapy in advanced NSCLC",
+      "evaluationPopulation": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.8
+      },
+      "n": 148,
+      "biomarker": "Tumour mutation burden (TMB)",
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "MICA vs TMB"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "MICA also demonstrated superior performance over clinically approved tests such as PD-L1 expression (AUC = 0.66; 95% CI: 0.54–0.77; P < 0.05) and tumor mutation burden (TMB) (AUC = 0.59; 95% CI: 0.37–0.80; P < 0.05)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MICA (H&E + HEX virtual spatial proteomics)",
+      "predictionTask": "Progression-free survival (PFS) prediction on anti-PD-1/PD-L1 immunotherapy in advanced NSCLC",
+      "evaluationPopulation": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.76
+      },
+      "validation": "cross-validated",
+      "n": 148,
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon signed-rank vs H&E-only (0.62) and virtual CODEX-only (0.66)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "For predicting progression-free survival (PFS), MICA achieved a C-index of 0.72 (95% CI: 0.65–0.76), significantly outperforming both the H&E-only model (C-index: 0.62; 95% CI: 0.56–0.67) and the virtual CODEX-only model (C-index: 0.66; 95% CI: 0.61–0.72 (all P < 0.001; Fig. 6b)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "id": "41491099-stanford-io-pfs-mv-hr",
+      "cohort": "p695-stanford-io-nsclc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PFS) by MICA risk score (multivariable)",
+      "endpointDefinition": "Time from treatment initiation to clinical or radiographic progression or death",
+      "endpointType": "clinical",
+      "population": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "nAnalysed": 148,
+      "timeOrigin": "start-of-treatment",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "validation": "cross-validated",
+      "biomarker": "MICA multimodal risk score",
+      "reader": "automated",
+      "perUnit": "MICA risk score unit",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age",
+          "sex",
+          "body mass index",
+          "central nervous system metastases",
+          "smoking status",
+          "PD-L1 expression"
+        ]
+      },
+      "estimate": 1.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.36,
+        "upper": 2.05
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "In multivariate Cox regression analysis, MICA remained the most significant independent predictor of PFS (HR = 1.67; 95% CI: 1.36–2.05; P < 0.001)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "id": "41491099-stanford-io-pfs-km-hr",
+      "cohort": "p695-stanford-io-nsclc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PFS) by MICA high- vs low-risk group",
+      "endpointDefinition": "Time from treatment initiation to clinical or radiographic progression or death",
+      "endpointType": "clinical",
+      "population": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "nAnalysed": 148,
+      "timeOrigin": "start-of-treatment",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "validation": "cross-validated",
+      "biomarker": "MICA multimodal risk group",
+      "reader": "automated",
+      "group": "MICA high-risk",
+      "referenceGroup": "MICA low-risk",
+      "adjustment": "unadjusted",
+      "estimate": 3.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.11,
+        "upper": 4.57
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "Kaplan–Meier analysis revealed clear separation between high- and low-risk groups (HR = 3.11; 95% CI: 2.11–4.57; P < 0.001), with median PFS times of 4.4 and 15.1 months, respectively (Fig. 6c)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    },
+    {
+      "id": "41491099-stanford-io-pfs-median",
+      "cohort": "p695-stanford-io-nsclc",
+      "kind": "median-time-to-event",
+      "endpoint": "Median progression-free survival (PFS) by MICA risk group",
+      "endpointDefinition": "Time from treatment initiation to clinical or radiographic progression or death",
+      "endpointType": "clinical",
+      "population": "Stanford-IO advanced NSCLC cohort treated with anti-PD-1 or anti-PD-L1 ICIs (n = 148)",
+      "nAnalysed": 148,
+      "timeOrigin": "start-of-treatment",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "validation": "cross-validated",
+      "biomarker": "MICA multimodal risk group",
+      "reader": "automated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "MICA high-risk",
+          "median": 4.4
+        },
+        {
+          "group": "MICA low-risk",
+          "median": 15.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823406/",
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "Kaplan–Meier analysis revealed clear separation between high- and low-risk groups (HR = 3.11; 95% CI: 2.11–4.57; P < 0.001), with median PFS times of 4.4 and 15.1 months, respectively (Fig. 6c)."
+      },
+      "context": {
+        "location": "Results, HEX improves immunotherapy response prediction in advanced lung cancer",
+        "text": "We collected digitized H&E slides, clinical data and outcomes for 148 patients with advanced NSCLC treated with ICIs against programmed death-1 protein (PD-1) or programmed death ligand 1 (PD-L1)."
+      }
+    }
+  ]
+}

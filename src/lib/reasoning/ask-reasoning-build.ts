@@ -1,6 +1,7 @@
+import { armsOf } from "./argument-schema";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
-import { interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
+import { interventionDrugs, interventionKind, type InterventionItem } from "./intervention";
 import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
 import { effectTimeText } from "../effect-time";
@@ -259,7 +260,10 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   /* ---------------------------------------------------------------- the drug vocabulary */
   const drugIds = new Set<string>();
   for (const c of g.claims.values()) interventionDrugs([...c.intervention, ...c.comparator]).forEach((d) => drugIds.add(d));
-  for (const b of g.bindings.values()) interventionDrugs([...b.intervention, ...b.comparator]).forEach((d) => drugIds.add(d));
+  for (const b of g.bindings.values()) {
+    const { intervention, comparator } = armsOf(b);
+    interventionDrugs([...intervention, ...comparator]).forEach((d) => drugIds.add(d));
+  }
   for (const m of models) for (const o of m.options) interventionDrugs(o.intervention).forEach((d) => drugIds.add(d));
   const drugTerms = termRows("drug", [...drugIds].sort().map((id) => ({ id, phrases: phrasesOf(entity(id), id) })));
   // A drug with no usable term (a record the corpus lacks) is still matched by its id spelled out.

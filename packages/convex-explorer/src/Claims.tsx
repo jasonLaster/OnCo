@@ -49,10 +49,6 @@ import {
   deltaLabel,
   parseTransfer,
   transferLabel,
-  transferPage,
-  TRANSFER_CLAIM_KIND,
-  TRANSFER_PAGE,
-  TRANSFER_SCAN,
   whatIfScenarios,
 } from "./transfer";
 import { buildHash, buildUrl, setParams } from "./router";
@@ -1404,24 +1400,10 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     hasConflict: hasConflictFilter,
     hideZero: hideZero || undefined,
     inDecision: inDecisionFilter,
+    transfer,
     sort,
   };
-  // The transferability filter reads translation claims a server page at a time and keeps those with typed
-  // assumptions (see transfer.ts); every other view is one server page.
-  const transferArgs = { ...baseArgs, claimKind: active.claimKind || TRANSFER_CLAIM_KIND, limit: TRANSFER_PAGE };
-  const served = useQuery(
-    api.searchClaims,
-    transfer ? transferArgs : { ...baseArgs, offset: offset || undefined, limit: PAGE_SIZE },
-  );
-  const servedMore = useQuery(
-    api.searchClaims,
-    transfer && served?.hasMore ? { ...transferArgs, offset: TRANSFER_PAGE } : "skip",
-  );
-  const data = !transfer
-    ? served
-    : served === undefined || (served.hasMore && servedMore === undefined)
-      ? undefined
-      : transferPage([served, servedMore], transfer, offset, PAGE_SIZE);
+  const data = useQuery(api.searchClaims, { ...baseArgs, offset: offset || undefined, limit: PAGE_SIZE });
 
   const changeFilters = (changes: Record<string, string | undefined>) => setParams({ ...closedReader, ...changes });
   const applyFilter = (key: FilterKey, value: string) =>
@@ -1632,10 +1614,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     </span>
   );
   const truncationNote =
-    data?.truncated &&
-    (transfer
-      ? `The transferability filter read the first ${count(TRANSFER_SCAN)} synthesis claims for these filters; add a Cancer filter to see the rest.`
-      : "Some matches may be omitted. Narrow the filters for complete results.");
+    data?.truncated && "Some matches may be omitted. Narrow the filters for complete results.";
 
   const isPresetActive = (p: FilterPreset) => Object.entries(p.params).every(([k, v]) => params.get(k) === v);
 
@@ -1887,11 +1866,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       ) : !items.length ? (
         <div className="empty-state" role="status">
           {data.truncated
-            ? transfer
-              ? `No claims with ${transfer === "contested" ? "contested" : "typed"} transfer assumptions among the first ${count(TRANSFER_SCAN)} synthesis claims for these filters. Add a Cancer filter to search the rest. `
-              : data.truncationReason === "scan"
-                ? "Reached the 3,500-row scan window for this compound filter combination without reaching this page. Add a Cancer or Slice filter to browse all matching claims. "
-                : "No matches found within the search candidate window (up to 1,024 rows). Add a Cancer or Slice filter to search all claims completely. "
+            ? data.truncationReason === "scan"
+              ? "Reached the 3,500-row scan window for this compound filter combination without reaching this page. Add a Cancer or Slice filter to browse all matching claims. "
+              : "No matches found within the search candidate window (up to 1,024 rows). Add a Cancer or Slice filter to search all claims completely. "
             : offset > 0 && totalMatched > 0
               ? `This page is past the end of the ${count(totalMatched)} matching claims. `
               : transfer

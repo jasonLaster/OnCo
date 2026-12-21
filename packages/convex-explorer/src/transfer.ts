@@ -3,11 +3,9 @@ import type { ClaimCompositionSummary, ClaimRow } from "./api";
 /**
  * The Claims page's transferability filter (`?transfer=typed|contested`).
  *
- * The published `searchClaims` query has no transferability argument, and adding one would break every reader
- * whose deployment predates it, so this filter runs in the client. In the synced corpus every claim that carries
- * typed assumptions is a `translation` claim (53 of 98 on 17 December 2026), so the page asks the server for
- * translation claims and keeps those with typed assumptions. `TRANSFER_SCAN` bounds how many it reads; past
- * that, the page says so rather than imply it has shown every match.
+ * `searchClaims` supports server-side `transfer` filtering backed by the `by_transfer_*` indexes so the filter scales
+ * past hundreds and thousands of translation claims with exact pagination. `transferPage` remains exported as a pure
+ * client helper for callers merging paged results.
  */
 export type TransferFilter = "typed" | "contested";
 
@@ -32,11 +30,17 @@ export function hasTypedTransfer(row: Pick<ClaimRow, "hasTypedAssumptions" | "as
 }
 
 /** A contested assumption is one an open defeater argues against; unknown statuses are not counted as contested. */
-export function hasContestedAssumption(row: Pick<ClaimRow, "assumptions">): boolean {
+export function hasContestedAssumption(
+  row: Pick<ClaimRow, "assumptions" | "hasContestedAssumptions">,
+): boolean {
+  if (row.hasContestedAssumptions) return true;
   return (row.assumptions ?? []).some(a => a.status === "contested");
 }
 
-export function matchesTransfer(row: Pick<ClaimRow, "hasTypedAssumptions" | "assumptions">, filter: TransferFilter) {
+export function matchesTransfer(
+  row: Pick<ClaimRow, "hasTypedAssumptions" | "hasContestedAssumptions" | "assumptions">,
+  filter: TransferFilter,
+) {
   return filter === "contested" ? hasContestedAssumption(row) : hasTypedTransfer(row);
 }
 

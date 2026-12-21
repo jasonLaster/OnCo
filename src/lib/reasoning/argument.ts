@@ -1,12 +1,16 @@
 import { compileDepth, type Publication } from "./cohort-depth";
 import {
-  cohortParents, ENDPOINT_FAMILY, type ArgumentData, type AssumptionRef, type CitedResult, type Claim, type Cohort,
+  armsOf, cohortParents, ENDPOINT_FAMILY, type ArgumentData, type AssumptionRef, type CitedResult, type Claim, type Cohort,
   type Composition, type CompositionInput, type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
 } from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
+import { decisionGateFor } from "./decision-gate";
+import { protocolSpecsPilot } from "@/data/reasoning/protocol-specs-pilot";
+import { siteEnrolmentEnvelopes } from "../convex-site";
+import { cohortEnvelopeToSpec, waveEnvelopeToSpec, type ProtocolSpec } from "./protocol-spec";
 import { INFERENCES } from "./inferences";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
@@ -68,6 +72,8 @@ export type Doubt = {
 export type LineGap = { key: string; detail: string; population?: DimensionGap; advisory?: true };
 
 export type ArgumentGraphOptions = {
+  /** Override the standard catalog with exactly this edition's reviewed protocol evidence. */
+  protocolSpecs?: ReadonlyMap<string, ProtocolSpec>;
   /** Opt-in during the parallel cohort audit. */
   publications?: Publication[];
   /** Analysis links already compiled from the same results and cohorts: a derived graph (`derive`) reuses its source's. */
@@ -142,8 +148,30 @@ function memoSituationGaps(claim: Situation, result: SituationOrUnion, parents: 
 
 export type ClaimStanding = ReturnType<typeof computeStanding>;
 
+/** Resolve only cited envelopes. An ordinary graph never needs the site envelope table. */
+function gateSpecs(claims: Claim[], cohorts: Cohort[]) {
+  const ids = new Set(claims.flatMap(c => c.decisionGates?.flatMap(g => g.specIds) ?? []));
+  const specs = new Map(protocolSpecsPilot.map(s => [s.specId, s]));
+  for (const c of cohorts) {
+    if (!c.envelope || !ids.has(`cohort-envelope:${c.id}`)) continue;
+    const spec = cohortEnvelopeToSpec({ ...c, envelope: c.envelope });
+    specs.set(spec.specId, spec);
+  }
+  if ([...ids].some(id => /^wave1[56]:/.test(id))) {
+    for (const row of siteEnrolmentEnvelopes()) {
+      const envelope = row.payload as Parameters<typeof waveEnvelopeToSpec>[0] & { kind?: string };
+      const wave = row.wave === "wave15" ? "wave15" : envelope.kind === "wave16-envelope" ? "wave16" : undefined;
+      if (!wave || !ids.has(`${wave}:${envelope.cohortId}`)) continue;
+      const spec = waveEnvelopeToSpec(envelope, wave === "wave15" ? "wave15-envelope" : "wave16-envelope");
+      specs.set(spec.specId, spec);
+    }
+  }
+  return specs;
+}
+
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
+  private readonly protocolSpecs?: ReadonlyMap<string, ProtocolSpec>;
   readonly analysisLinks: ReadonlyMap<string, string[]>;
   readonly claims = new Map<string, Claim>();
   readonly bindings = new Map<string, ResultBinding>();
@@ -160,6 +188,17 @@ export class ArgumentGraph {
     this.paperResultsReader = options.paperResults;
     this.inputs = data.inputs ?? [];
     for (const c of data.claims) this.claims.set(c.id, c);
+    this.protocolSpecs = options.protocolSpecs;
+    // Resolve only after indexing every claim, including forward references.
+    const gated = data.claims.filter(c => c.decisionGates?.length);
+    if (gated.length) {
+      const specs = this.protocolSpecs ?? gateSpecs(gated, data.cohorts);
+      const schema = decisionGateFor({ claims: this.claims, results, specs });
+      for (const claim of gated) for (const gate of claim.decisionGates!) {
+        const checked = schema.safeParse(gate);
+        if (!checked.success) throw new Error(`Claim ${claim.id}, decision gate ${gate.id}: ${checked.error.message}`);
+      }
+    }
     for (const b of data.bindings) this.bindings.set(b.result, b);
     for (const c of data.cohorts) this.cohorts.set(c.id, c);
     this.defeaters = data.defeaters;
@@ -173,7 +212,7 @@ export class ArgumentGraph {
    */
   derive(data: ArgumentData): ArgumentGraph {
     return new ArgumentGraph(data, this.results, {
-      cancerParents: this.cancerParents, analysisLinks: this.analysisLinks, paperResults: this.paperResults(),
+      protocolSpecs: this.protocolSpecs, cancerParents: this.cancerParents, analysisLinks: this.analysisLinks, paperResults: this.paperResults(),
     });
   }
 
@@ -249,7 +288,7 @@ export class ArgumentGraph {
         const roots = new Set(this.rootCohorts(ca.id));
         if (this.rootCohorts(cb.id).some(r => roots.has(r))) return false;
       }
-      if (ca.trial !== cb.trial && ba && bb && keysOf(ba.intervention).sort().join() !== keysOf(bb.intervention).sort().join()) return false;
+      if (ca.trial !== cb.trial && ba && bb && keysOf(armsOf(ba).intervention).sort().join() !== keysOf(armsOf(bb).intervention).sort().join()) return false;
     }
     return !ba || !bb || situationBranches(ba.population).some(branch =>
       !memoSituationGaps(branch, bb.population, this.cancerParents).some(gap => gap.kind === "differs"));
@@ -308,9 +347,10 @@ export class ArgumentGraph {
       }
       gaps.push({ key: g.dimension, detail: `${g.kind}: claim ${fmt(g.claim)}, result ${fmt(g.result)}`, population: g });
     }
+    const { intervention, comparator } = armsOf(b);
     if (claim.kind === "effect" || claim.kind === "safety") {
       // Compared by kind, id and qualifier: a drug written bare or typed is the same; a radiotherapy is not a drug.
-      const [ci, cc, bi, bc] = [claim.intervention, claim.comparator, b.intervention, b.comparator].map(keysOf);
+      const [ci, cc, bi, bc] = [claim.intervention, claim.comparator, intervention, comparator].map(keysOf);
       const missing = ci.filter(d => !bi.includes(d));
       const extra = bi.filter(d => !ci.includes(d) && !cc.includes(d));
       if (missing.length || extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(bi)}` });
@@ -321,9 +361,9 @@ export class ArgumentGraph {
       // names (one of two bispecifics) or a class strategy, and its comparator does not bear on a rate; but a result
       // whose arm gives a further drug, neither the claim's nor the trial's shared backbone, measured another regimen
       // (ATLANTIS: lurbinectedin with doxorubicin, cited for single-agent lurbinectedin).
-      const [ci, cc, bc] = [claim.intervention, claim.comparator, b.comparator].map(keysOf);
-      const extra = b.intervention.filter(x => interventionKind(x) === "drug").map(interventionKey).filter(d => !ci.includes(d) && !cc.includes(d) && !bc.includes(d));
-      if (extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(keysOf(b.intervention))}: the result also gives ${fmt(extra)}` });
+      const [ci, cc, bc] = [claim.intervention, claim.comparator, comparator].map(keysOf);
+      const extra = intervention.filter(x => interventionKind(x) === "drug").map(interventionKey).filter(d => !ci.includes(d) && !cc.includes(d) && !bc.includes(d));
+      if (extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(keysOf(intervention))}: the result also gives ${fmt(extra)}` });
     }
     const cut = cutMisalignment(b);
     if (cut) gaps.push({ key: cut.dimension, detail: cut.detail, population: { dimension: cut.dimension, kind: "partial", claim: (claim.situation[cut.dimension] as readonly string[] | undefined) ?? "any", result: cut.bands } });

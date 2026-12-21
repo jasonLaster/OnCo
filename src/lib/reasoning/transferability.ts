@@ -1,6 +1,6 @@
 import type { PaperResult } from "@/lib/paper-result";
 import type { ArgumentData, ArgumentGraph, Assumption, AssumptionRef, Claim, Composition, CompositionInput, Defeater, ModelInput } from "./argument";
-import { compositionParts, CompositionSchema, ENDPOINT_FAMILY, OPERATOR_OBLIGATIONS, type CompositionIssueCode } from "./argument-schema";
+import { armsOf, compositionParts, CompositionSchema, ENDPOINT_FAMILY, OPERATOR_OBLIGATIONS, type CompositionIssueCode } from "./argument-schema";
 import type { DecisionModel } from "./decision";
 import { drugClassesOf, interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { logStandardError, Z95 } from "./interval-math";
@@ -713,12 +713,14 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (dims.length) err("stratum-double-count", m.result, `${m.result} is a ratio for ${[...new Set(concepts)].join(", ")}, and the baseline ${c.baseline.result} is already confined on ${dims.join(", ")}: the factor would be counted twice`, dims[0]);
     } else if (baseBinding && baseResult) {
       const b = g.bindings.get(m.result);
-      const control = b ? interventionDrugs([...b.comparator, ...b.background ?? []]) : [];
-      const added = b ? interventionDrugs(b.intervention).filter(d => !control.includes(d)) : [];
+      const modifier = b && armsOf(b);
+      const control = modifier ? interventionDrugs(modifier.comparator) : [];
+      const added = modifier ? interventionDrugs(modifier.intervention).filter(d => !control.includes(d)) : [];
       const groups = baseResult.groups ?? [];
       const index = groups.findIndex(x => x.group === c.baseline.group);
-      const arm = index === 0 ? baseBinding.intervention : index > 0 ? baseBinding.comparator : [];
-      const given = new Set(interventionDrugs([...arm, ...baseBinding.background ?? []]));
+      const baseline = armsOf(baseBinding);
+      const arm = index === 0 ? baseline.intervention : index > 0 ? baseline.comparator : baseBinding.background ?? [];
+      const given = new Set(interventionDrugs(arm));
       const label = c.baseline.group.toLowerCase();
       const already = added.filter(d => given.has(d) || new RegExp(`\\b${d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(label));
       if (already.length) err("treatment-already-given", m.result, `the baseline group "${c.baseline.group}" already received ${already.join(", ")}, the treatment ${m.result} measures`);
@@ -733,8 +735,9 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
     const addedItems = (resultId: string): InterventionItem[] => {
       const b = g.bindings.get(resultId);
       if (!b) return [];
-      const control = new Set([...b.comparator, ...b.background ?? []].map(interventionKey));
-      return b.intervention.filter(x => !control.has(interventionKey(x)));
+      const { intervention, comparator } = armsOf(b);
+      const control = new Set(comparator.map(interventionKey));
+      return intervention.filter(x => !control.has(interventionKey(x)));
     };
     const classes = (xs: InterventionItem[]) => new Set(xs.flatMap(x => [payloadClassOf(x), ...interventionDrugs([x]).flatMap(drugClassesOf)]).filter((k): k is string => Boolean(k)));
     for (let i = 0; i < treatments.length; i++) for (let j = i + 1; j < treatments.length; j++) {

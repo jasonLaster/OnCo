@@ -45,6 +45,8 @@ describe("transfer filter", () => {
     expect(hasTypedTransfer(row("c", []))).toBe(false);
     expect(hasContestedAssumption(row("d", [assumption("unchallenged"), assumption("contested")]))).toBe(true);
     expect(hasContestedAssumption(row("e", [assumption("qualified")]))).toBe(false);
+    expect(hasContestedAssumption({ assumptions: [], hasContestedAssumptions: true })).toBe(true);
+    expect(matchesTransfer({ hasTypedAssumptions: true, hasContestedAssumptions: true, assumptions: [] }, "contested")).toBe(true);
     expect(matchesTransfer(row("f", [assumption("qualified")]), "typed")).toBe(true);
     expect(matchesTransfer(row("f", [assumption("qualified")]), "contested")).toBe(false);
   });

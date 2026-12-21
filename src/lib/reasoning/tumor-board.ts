@@ -1,8 +1,8 @@
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
-import { enrolmentEnvelopesWave16, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
+import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
 import type { ArgumentGraph } from "./argument";
 import { HER2_DIMENSIONS, evaluateDecision, resolveHer2Reflex, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
-import { ENVELOPE_CRITERIA, PRIOR_THERAPY_EXCLUSIONS, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
+import { attachWaveEnvelopes, buildWaveEnvelopeMap, ENVELOPE_CRITERIA, PRIOR_THERAPY_EXCLUSIONS, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import {
   contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, safetyRegimens, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type SafetyContext, type UnreadFact,
@@ -514,51 +514,19 @@ export function bridgeHer2Low(patient: Situation, cancerParents?: ReadonlyMap<st
 // Enrolment envelopes and caveats
 // ---------------------------------------------------------------------------------------------------------------------
 
-type BoardEnvelope = ReadEnvelope & Pick<Wave16Envelope, "kpsMin">;
-
-/**
- * A Wave 15 or Wave 16 envelope in the `ReadEnvelope` shape `enrolment-envelope.ts` reads, forwarding exclusive lower
- * bounds, lower female clearance floors, and serum-creatinine alternatives directly to the engine.
- */
-function wave15Envelope(r: Wave16Envelope): BoardEnvelope {
-  const enrolled = Object.keys(r.enrolled).length ? { enrolled: { ...r.enrolled } } : {};
-  return {
-    ...(r.ecogMax !== undefined ? { ecogMax: r.ecogMax } : {}), ageMin: r.ageMin, ...(r.ageMax !== undefined ? { ageMax: r.ageMax } : {}), cns: r.cns,
-    ...(r.kpsMin !== undefined ? { kpsMin: r.kpsMin } : {}),
-    ...(r.renalMinCrCl !== undefined ? { renalMinCrCl: r.renalMinCrCl } : {}),
-    ...(r.renalMinCrClExclusive ? { renalMinCrClExclusive: true } : {}),
-    ...(r.renalMinCrClFemale !== undefined ? { renalMinCrClFemale: r.renalMinCrClFemale } : {}),
-    ...(r.renalSerumCreatinineAlternative ? { renalSerumCreatinineAlternative: r.renalSerumCreatinineAlternative } : {}),
-    ...(r.lvefMin !== undefined ? { lvefMin: r.lvefMin } : {}),
-    ...(r.lvefMinExclusive ? { lvefMinExclusive: true } : {}),
-    ...enrolled,
-    sources: r.sources.map(x => ({ label: x.label, url: x.url, text: x.text, checkedOn: x.checkedOn })),
-  };
-}
-
 // A protocol refresh can share a cohort with Wave 15. Preserve published enrolment
 // observations and their citations when only the registry criteria were refreshed.
-const WAVE15_ENVELOPES: ReadonlyMap<string, BoardEnvelope> = new Map([
-  ...enrolmentEnvelopesWave15.map(r => [r.cohortId, wave15Envelope(r)] as const),
-  ...enrolmentEnvelopesWave16.map(r => {
-    const previous = enrolmentEnvelopesWave15.find(p => p.cohortId === r.cohortId && p.nctId === r.nctId);
-    if (!previous || Object.keys(r.enrolled).length) return [r.cohortId, wave15Envelope(r)] as const;
-    const observations = previous.sources.filter(s => s.supports.some(key => key.startsWith("enrolled.")));
-    return [r.cohortId, wave15Envelope({ ...r, enrolled: previous.enrolled, sources: [...r.sources, ...observations] })] as const;
-  }),
-]);
+const WAVE15_ENVELOPES: ReadonlyMap<string, ReadEnvelope> = buildWaveEnvelopeMap(
+  enrolmentEnvelopesWave15,
+  enrolmentEnvelopesWave16,
+);
 const envelopeGraphs = new WeakMap<ArgumentGraph, EnvelopeGraph>();
 
-/** The graph's cohorts with the Wave 15 envelopes attached where a cohort declares none of its own. */
+/** The graph's cohorts with the Wave 15/16+ envelopes attached where a cohort declares none of its own. */
 export function envelopeGraph(g: ArgumentGraph): EnvelopeGraph {
   const cached = envelopeGraphs.get(g);
   if (cached) return cached;
-  const cohorts = new Map(g.cohorts);
-  for (const [id, envelope] of WAVE15_ENVELOPES) {
-    const c = cohorts.get(id);
-    if (c && !c.envelope) cohorts.set(id, { ...c, envelope });
-  }
-  const out: EnvelopeGraph = { cohorts, claims: g.claims, results: g.results };
+  const out = attachWaveEnvelopes(g, WAVE15_ENVELOPES);
   envelopeGraphs.set(g, out);
   return out;
 }

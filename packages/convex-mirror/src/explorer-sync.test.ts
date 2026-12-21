@@ -1035,4 +1035,109 @@ describe("Explorer claim facets and read model", () => {
     const restored = restoreOrder({ claims: [{ a: 2, z: 1 }], defeaters: [] }, body._editionOrder);
     expect(Object.keys(restored.claims[0]!)).toEqual(["z", "a"]);
   });
+
+  test("searchClaims filters typed and contested transfers server-side past 160 rows and handles pre-backfill rows", async () => {
+    // 220 typed translation claims: 120 contested (60 with hasContestedAssumptions flag, 60 legacy assumptionsJson-only),
+    // 100 unchallenged, plus 10 untyped claims.
+    const rows = Array.from({ length: 230 }, (_, i) => {
+      const isUntyped = i >= 220;
+      const isContested = i < 120;
+      const hasFlag = i < 60;
+      return {
+        claimKey: `s/c-${i}`,
+        sliceId: "s",
+        claimId: `c-${i}`,
+        rev: "r1",
+        sha256: "h1",
+        statement: `Claim ${i}`,
+        claimKind: isUntyped ? "effect" : "translation",
+        cancer: "nsclc",
+        subtypes: [],
+        settings: [],
+        stages: [],
+        rcb: [],
+        drugs: [],
+        targets: [],
+        payloads: [],
+        signal: "efficacy",
+        inDecision: false,
+        hasConflict: false,
+        hasTypedAssumptions: !isUntyped,
+        ...(hasFlag ? { hasContestedAssumptions: true } : {}),
+        ...(isUntyped
+          ? {}
+          : {
+              assumptionsJson: JSON.stringify([
+                {
+                  id: "a1",
+                  kind: "effect-homogeneity",
+                  statement: "Holds",
+                  from: ["p1"],
+                  bridges: ["performanceStatus"],
+                  carries: "relative-effect",
+                  failsTo: "smaller-effect",
+                  status: isContested ? "contested" : "unchallenged",
+                },
+              ]),
+            }),
+        priorityScore: 10000 - i,
+        paperYearSort: 2026,
+        searchText: `claim ${i}`,
+      };
+    });
+
+    const usedIndexes: string[] = [];
+    const db = {
+      query: (table: string) => ({
+        withIndex: (idx: string, fn?: (q: unknown) => void) => {
+          if (table === "explorerStats") {
+            return {
+              unique: async () => ({
+                key: "latest",
+                claimCheckpointsJson: JSON.stringify({
+                  step: 400,
+                  totals: { all: 230, claimKind: { translation: 220 }, transfer: { typed: 220, contested: 120 } },
+                }),
+              }),
+            };
+          }
+          if (table === "heads" || table === "bodies") return { unique: async () => null };
+          usedIndexes.push(idx);
+          const filters: Record<string, unknown> = {};
+          const builder = {
+            eq: (k: string, val: unknown) => {
+              filters[k] = val;
+              return builder;
+            },
+          };
+          fn?.(builder);
+          const filtered = rows.filter(r =>
+            Object.entries(filters).every(([k, val]) => (r as Record<string, unknown>)[k] === val),
+          );
+          return {
+            order: () => ({
+              async *[Symbol.asyncIterator]() {
+                for (const r of filtered) yield r;
+              },
+            }),
+          };
+        },
+      }),
+    };
+
+    // Page beyond the old 160-row client scan limit (offset 180, limit 50 -> remaining 40 of 220 typed).
+    const typedPage = await searchClaims._handler({ db }, { transfer: "typed", offset: 180, limit: 50 });
+    expect(usedIndexes).toContain("by_transfer_priority");
+    expect(typedPage.totalMatched).toBe(220);
+    expect(typedPage.items).toHaveLength(40);
+    expect(typedPage.hasMore).toBe(false);
+    expect(typedPage.truncated).toBe(false);
+
+    // Contested filter matches both flagged rows (0..59) and legacy assumptionsJson-only rows (60..119).
+    const contestedPage = await searchClaims._handler({ db }, { transfer: "contested", offset: 100, limit: 50 });
+    expect(contestedPage.totalMatched).toBe(120);
+    expect(contestedPage.items).toHaveLength(20);
+    expect(contestedPage.items.every((item: { hasContestedAssumptions?: boolean }) => item.hasContestedAssumptions)).toBe(true);
+    expect(contestedPage.truncated).toBe(false);
+  });
 });

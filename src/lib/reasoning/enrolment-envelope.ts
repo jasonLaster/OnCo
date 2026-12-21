@@ -703,3 +703,97 @@ export function auditEnvelopeSituationAgreement(g: EnvelopeGraph): { result: str
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Wave 15 / 16+ envelope attachment (shared by tumour board, candidate discovery, and enrolment-envelope translations)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Minimal shape of a Wave 15 / 16+ protocol envelope row so `enrolment-envelope.ts` stays decoupled from data facades. */
+export type WaveEnvelopeSource = {
+  readonly cohortId: string;
+  readonly nctId: string;
+  readonly ecogMax?: number;
+  readonly ageMin?: number;
+  readonly ageMax?: number;
+  readonly cns?: CnsEnvelope;
+  readonly kpsMin?: number;
+  readonly renalMinCrCl?: number;
+  readonly renalMinCrClExclusive?: boolean;
+  readonly renalMinCrClFemale?: number;
+  readonly renalSerumCreatinineAlternative?: string;
+  readonly lvefMin?: number;
+  readonly lvefMinExclusive?: boolean;
+  readonly enrolled: Readonly<Record<string, number | undefined>>;
+  readonly sources: readonly {
+    readonly label: string;
+    readonly url: string;
+    readonly text: string;
+    readonly checkedOn: string;
+    readonly supports: readonly string[];
+  }[];
+};
+
+/**
+ * Convert a Wave 15 / 16+ envelope row to the `ReadEnvelope` shape `enrolment-envelope.ts` reads, forwarding
+ * exclusive lower bounds, lower female clearance floors, Karnofsky floor, and serum-creatinine alternatives.
+ */
+export function waveEnvelopeToReadEnvelope(r: WaveEnvelopeSource): ReadEnvelope {
+  const enrolled = Object.keys(r.enrolled).length ? { enrolled: { ...r.enrolled } } : {};
+  return {
+    ...(r.ecogMax !== undefined ? { ecogMax: r.ecogMax } : {}),
+    ...(r.ageMin !== undefined ? { ageMin: r.ageMin } : {}),
+    ...(r.ageMax !== undefined ? { ageMax: r.ageMax } : {}),
+    ...(r.cns !== undefined ? { cns: r.cns } : {}),
+    ...(r.kpsMin !== undefined ? { kpsMin: r.kpsMin } : {}),
+    ...(r.renalMinCrCl !== undefined ? { renalMinCrCl: r.renalMinCrCl } : {}),
+    ...(r.renalMinCrClExclusive ? { renalMinCrClExclusive: true } : {}),
+    ...(r.renalMinCrClFemale !== undefined ? { renalMinCrClFemale: r.renalMinCrClFemale } : {}),
+    ...(r.renalSerumCreatinineAlternative ? { renalSerumCreatinineAlternative: r.renalSerumCreatinineAlternative } : {}),
+    ...(r.lvefMin !== undefined ? { lvefMin: r.lvefMin } : {}),
+    ...(r.lvefMinExclusive ? { lvefMinExclusive: true } : {}),
+    ...enrolled,
+    sources: r.sources.map(x => ({ label: x.label, url: x.url, text: x.text, checkedOn: x.checkedOn })),
+  };
+}
+
+/**
+ * Build a cohort-id → ReadEnvelope lookup merging Wave 15 and Wave 16+ envelopes. When Wave 16+ refreshes a registry
+ * criterion for a cohort already in Wave 15 without repeating published `enrolled.*` observations, preserve those
+ * observations and their citations from Wave 15.
+ */
+export function buildWaveEnvelopeMap(
+  wave15: readonly WaveEnvelopeSource[],
+  wave16: readonly WaveEnvelopeSource[],
+): Map<string, ReadEnvelope> {
+  const out = new Map<string, ReadEnvelope>();
+  for (const r of wave15) out.set(r.cohortId, waveEnvelopeToReadEnvelope(r));
+  for (const r of wave16) {
+    const previous = wave15.find(p => p.cohortId === r.cohortId && p.nctId === r.nctId);
+    if (!previous || Object.keys(r.enrolled).length) {
+      out.set(r.cohortId, waveEnvelopeToReadEnvelope(r));
+    } else {
+      const observations = previous.sources.filter(s => s.supports.some(key => key.startsWith("enrolled.")));
+      out.set(
+        r.cohortId,
+        waveEnvelopeToReadEnvelope({ ...r, enrolled: previous.enrolled, sources: [...r.sources, ...observations] }),
+      );
+    }
+  }
+  return out;
+}
+
+/**
+ * Return an `EnvelopeGraph` view over `g` with wave envelopes attached to every cohort that declares none of its own.
+ * Preserves any cohort's own envelope and never mutates `g`.
+ */
+export function attachWaveEnvelopes<G extends EnvelopeGraph>(
+  g: G,
+  waveEnvelopes: ReadonlyMap<string, ReadEnvelope>,
+): EnvelopeGraph {
+  const cohorts = new Map(g.cohorts);
+  for (const [id, envelope] of waveEnvelopes) {
+    const c = cohorts.get(id);
+    if (c && !c.envelope) cohorts.set(id, { ...c, envelope });
+  }
+  return { cohorts, claims: g.claims, results: g.results, ...(g.bindings ? { bindings: g.bindings } : {}) };
+}

@@ -295,6 +295,7 @@ function Study({
         item={selected.caseDetail}
         graphSkill={receipt.graphSkill}
         input={inputs?.find((x) => x.id === id)}
+        runKey={key}
         path={path}
         q={q}
         backLabel={report ? `Report ${report.number}` : "All cases"}

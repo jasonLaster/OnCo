@@ -198,6 +198,11 @@ export function atlasNodeHref(
   const next = new URLSearchParams();
   // Preserve tab preference across node navigation if set to json.
   if (currentParams?.get("tab") === "json") next.set("tab", "json");
+  // Preserve active eval trace dock context across graph navigation.
+  for (const k of ["run", "case", "arm", "step"] as const) {
+    const v = currentParams?.get(k);
+    if (v) next.set(k, v);
+  }
   next.set("node", nodeKey);
   if (overrides) {
     for (const [k, v] of Object.entries(overrides)) {

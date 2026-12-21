@@ -1449,3 +1449,58 @@ small {
     padding: 22px 4px;
   }
 }
+
+.reader-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.graph-trace-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #c9d1ff;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.graph-trace-link:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.trace-graph-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  border-radius: 8px;
+  border: 1px solid #c9d1ff;
+  background: var(--tint);
+  color: var(--blue);
+}
+.trace-graph-banner:hover {
+  background: #dfe4ff;
+  color: #0d1b97;
+}
+.trace-graph-banner > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.trace-graph-banner b {
+  font-weight: 640;
+  font-size: 14px;
+}
+.trace-graph-banner small {
+  color: var(--dim);
+  font-size: 12.5px;
+}

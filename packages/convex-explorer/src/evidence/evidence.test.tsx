@@ -9,6 +9,15 @@ import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, preva
 import { AtlasBranch } from "./AtlasGraph";
 import { DecisionReport } from "./DecisionReport";
 import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
+import { EvalTraceDockBody } from "./EvalTraceDock";
+import {
+  collectTraceRecordIds,
+  graphTraceHref,
+  initialGraphTargetForCase,
+  isAtlasKeyInTrace,
+  parseGraphTraceParams,
+  stepToAtlasNodeKey,
+} from "./evalTraceModel";
 import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
@@ -1281,5 +1290,133 @@ describe("Evidence reader rendering", () => {
     expect(drillHtml).toContain("Adjuvant capecitabine");
     expect(drillHtml).toContain("Findings, caveats &amp; open questions");
     expect(drillHtml).not.toContain("Switch compiled card");
+  });
+
+  it("wires Evals tool traces to the bottom Graph UI trace dock and preserves trace params across navigation", () => {
+    const runKey = "62ce620f3567e3d07125afbb2eacc8c33535afcb28687e1627e9902b11104db1";
+    const initial = initialGraphTargetForCase("colon-duration");
+    expect(initial).toEqual({
+      sliceId: "colon-adjuvant",
+      nodeKey: "decision:colon-adjuvant/colon-adjuvant-decision",
+    });
+
+    const href = graphTraceHref({
+      runKey,
+      caseId: "colon-duration",
+      arm: "guided-graph",
+      sliceId: initial.sliceId,
+      nodeKey: initial.nodeKey,
+    });
+    expect(href).toBe(
+      `/graph/colon-adjuvant?node=decision%3Acolon-adjuvant%2Fcolon-adjuvant-decision&run=${runKey}&case=colon-duration&arm=guided-graph`,
+    );
+
+    const parsedParams = new URLSearchParams(href.split("?")[1]);
+    expect(parseGraphTraceParams(parsedParams)).toEqual({
+      runKey,
+      caseId: "colon-duration",
+      arm: "guided-graph",
+      step: undefined,
+    });
+
+    // Preserves run/case/arm/step when navigating between nodes in /graph
+    const nextNodeUrl = atlasNodeHref("claim:colon-adjuvant/colon-duration-scot-whole-trial", parsedParams, {
+      step: "5",
+    });
+    expect(nextNodeUrl).toContain(`run=${runKey}`);
+    expect(nextNodeUrl).toContain("case=colon-duration");
+    expect(nextNodeUrl).toContain("arm=guided-graph");
+    expect(nextNodeUrl).toContain("step=5");
+
+    const steps = [
+      {
+        index: 1,
+        tool: "search_claims",
+        readIds: [],
+        target: { query: "SCOT colon adjuvant duration" },
+        matches: [
+          { id: "colon-duration-scot-whole-trial", kind: "effect", statement: "SCOT 3 vs 6 months non-inferiority" },
+        ],
+      },
+      {
+        index: 2,
+        tool: "get_claim",
+        readIds: ["41512219", "29611518"],
+        target: { claimId: "colon-duration-scot-whole-trial" },
+      },
+      {
+        index: 3,
+        tool: "create_claim",
+        readIds: [],
+        draft: {
+          id: "draft-colon-note",
+          statement: "Reconcile CAPOX vs FOLFOX duration.",
+          limitation: "Subgroup heterogeneity.",
+          premises: ["colon-duration-scot-whole-trial"],
+        },
+      },
+    ];
+
+    expect(stepToAtlasNodeKey(steps[1]!, "colon-adjuvant")).toBe(
+      "claim:colon-adjuvant/colon-duration-scot-whole-trial",
+    );
+    const traceIds = collectTraceRecordIds(steps);
+    expect(isAtlasKeyInTrace("claim:colon-adjuvant/colon-duration-scot-whole-trial", traceIds)).toBe(true);
+    expect(isAtlasKeyInTrace("entity:41512219", traceIds)).toBe(true);
+    expect(isAtlasKeyInTrace("claim:colon-adjuvant/unrelated-claim", traceIds)).toBe(false);
+
+    const dockHtml = renderToStaticMarkup(
+      <EvalTraceDockBody
+        trace={{ runKey, caseId: "colon-duration", arm: "guided-graph", step: 1 }}
+        summary={{
+          graphSkill: true,
+          caseDetail: {
+            id: "colon-duration",
+            title: "Do three reports support stopping now?",
+            category: "Evidence chart",
+            question: "Q",
+            arms: [
+              {
+                arm: "guided-graph",
+                modelIds: [],
+                isError: false,
+                result: "Answer",
+                grade: {
+                  overallPass: true,
+                  missingCaveats: [],
+                  missingFigures: [],
+                  traps: [],
+                  missingReferences: [],
+                  invalidCitations: [],
+                },
+                telemetry: {
+                  toolCalls: 3,
+                  toolNames: ["search_claims", "get_claim", "create_claim"],
+                  toolSteps: steps,
+                  readIds: ["41512219", "29611518"],
+                },
+              },
+            ],
+          },
+        }}
+        loading={false}
+        failed={false}
+        activeSliceId="colon-adjuvant"
+        params={parsedParams}
+        onNavigate={() => {}}
+        onClose={() => {}}
+      />,
+    );
+
+    expect(dockHtml).toContain("Eval trace");
+    expect(dockHtml).toContain("Do three reports support stopping now?");
+    expect(dockHtml).toContain("All tools");
+    expect(dockHtml).toContain("Graph nodes");
+    expect(dockHtml).toContain("Created drafts");
+    expect(dockHtml).toContain("search claims");
+    expect(dockHtml).toContain("get claim");
+    expect(dockHtml).toContain("create claim");
+    expect(dockHtml).toContain("colon-duration-scot-whole-trial");
+    expect(dockHtml).toContain(`href="/evals/${runKey}?case=colon-duration&amp;arm=guided-graph&amp;view=Tools"`);
   });
 });

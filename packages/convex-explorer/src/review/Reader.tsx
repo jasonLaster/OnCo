@@ -1,11 +1,12 @@
 import { useState } from "react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, GitFork } from "lucide-react";
 import type { InspectedCaseDetail, InspectedArm, InspectedToolStep } from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { claimHref, decisionHref } from "../evidence/links";
+import { graphTraceHref, initialGraphTargetForCase, isGraphArm } from "../evidence/evalTraceModel";
 import { RecordLink } from "./Preview";
 import { CaseJudgeSummaryCard } from "./JudgeSummary";
 import { visibleArms, label, citedLines, caseUrl, entityRecordHref, targetHref, type Scenario } from "./model";
@@ -323,12 +324,46 @@ function ClaimSearch({
   );
 }
 
-function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
+function Trace({
+  answer: a,
+  id,
+  runKey,
+  category,
+}: {
+  answer: InspectedArm;
+  id: string;
+  runKey?: string;
+  category?: string;
+}) {
   const t = a.telemetry;
   const drafts = t.toolSteps?.filter((s) => s.draft);
-  const links = graphLinksForCase(id);
+  const links = graphLinksForCase(id, category);
+  const initialTarget = initialGraphTargetForCase(id, t.toolSteps, category);
+  const traceHref =
+    runKey && (t.toolSteps?.length || isGraphArm(a.arm, t.toolSteps))
+      ? graphTraceHref({
+          runKey,
+          caseId: id,
+          arm: a.arm,
+          sliceId: initialTarget.sliceId,
+          nodeKey: initialTarget.nodeKey,
+        })
+      : undefined;
   return (
     <div>
+      {traceHref && (
+        <a className="trace-graph-banner" href={traceHref}>
+          <GitFork size={16} />
+          <span>
+            <b>Open trace in Graph UI</b>
+            <small>
+              {t.toolSteps?.length ?? 0} tool {(t.toolSteps?.length ?? 0) === 1 ? "step" : "steps"}
+              {drafts?.length ? ` · ${drafts.length} session ${drafts.length === 1 ? "draft" : "drafts"}` : ""} · step through alongside the wired graph
+            </small>
+          </span>
+          <ArrowRight size={16} />
+        </a>
+      )}
       {links && (
         <details>
           <summary>
@@ -454,10 +489,24 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
   );
 }
 
-function Answer({ a, id, tab, input }: { a: InspectedArm; id: string; tab: string; input?: EvalInput }) {
+function Answer({
+  a,
+  id,
+  tab,
+  input,
+  runKey,
+  category,
+}: {
+  a: InspectedArm;
+  id: string;
+  tab: string;
+  input?: EvalInput;
+  runKey?: string;
+  category?: string;
+}) {
   const [raw, set] = useState(false);
   if (tab === "Grading") return <Grading answer={a} input={input} />;
-  if (tab === "Tools") return <Trace answer={a} id={id} />;
+  if (tab === "Tools") return <Trace answer={a} id={id} runKey={runKey} category={category} />;
   return (
     <>
       <div className="answer">
@@ -481,6 +530,7 @@ export function Reader({
   path,
   q,
   input,
+  runKey,
   backLabel,
   change,
 }: {
@@ -490,6 +540,7 @@ export function Reader({
   path: string;
   q: URLSearchParams;
   input?: EvalInput;
+  runKey?: string;
   backLabel?: string;
   change: (url: string) => void;
 }) {
@@ -557,22 +608,46 @@ export function Reader({
             </button>
           ))}
         </div>
-        {arms.length > 1 && (
-          <button
-            onClick={() => {
-              select(
-                caseUrl(
-                  path,
-                  id,
-                  first.arm,
-                  other ? undefined : [...arms].reverse().find((a) => a !== first)?.arm,
-                ),
-              );
-            }}
-          >
-            {other ? "Single answer" : "Compare"}
-          </button>
-        )}
+        <div className="reader-actions">
+          {runKey && (() => {
+            const preferred =
+              (other && isGraphArm(other.arm, other.telemetry.toolSteps) ? other : undefined) ??
+              (isGraphArm(first.arm, first.telemetry.toolSteps) ? first : undefined) ??
+              arms.find((a) => isGraphArm(a.arm, a.telemetry.toolSteps)) ??
+              arms.find((a) => (a.telemetry.toolSteps?.length ?? 0) > 0);
+            if (!preferred) return null;
+            const target = initialGraphTargetForCase(id, preferred.telemetry.toolSteps, item.category);
+            const href = graphTraceHref({
+              runKey,
+              caseId: id,
+              arm: preferred.arm,
+              sliceId: target.sliceId,
+              nodeKey: target.nodeKey,
+            });
+            return (
+              <a className="graph-trace-link" href={href}>
+                <GitFork size={14} />
+                Open trace in Graph
+              </a>
+            );
+          })()}
+          {arms.length > 1 && (
+            <button
+              onClick={() => {
+                select(
+                  caseUrl(
+                    path,
+                    id,
+                    first.arm,
+                    other ? undefined : [...arms].reverse().find((a) => a !== first)?.arm,
+                  ),
+                );
+              }}
+            >
+              {other ? "Single answer" : "Compare"}
+            </button>
+          )}
+        </div>
       </div>
       {tab === "Answers" && (
         <CaseJudgeSummaryCard
@@ -620,11 +695,31 @@ export function Reader({
                     </button>
                   )}
                   <span>{a.telemetry.toolCalls ?? "—"} calls</span>
+                  {runKey && ((a.telemetry.toolSteps?.length ?? 0) > 0 || isGraphArm(a.arm, a.telemetry.toolSteps)) && (() => {
+                    const target = initialGraphTargetForCase(id, a.telemetry.toolSteps, item.category);
+                    const href = graphTraceHref({
+                      runKey,
+                      caseId: id,
+                      arm: a.arm,
+                      sliceId: target.sliceId,
+                      nodeKey: target.nodeKey,
+                    });
+                    return (
+                      <a
+                        className="graph-trace-link"
+                        href={href}
+                        title="Open this arm’s tool trace in the interactive Graph UI"
+                      >
+                        <GitFork size={14} />
+                        Graph
+                      </a>
+                    );
+                  })()}
                   <b className={a.grade?.overallPass ? "positive" : "negative"}>
                     {a.isError ? "Error" : verdict(a.grade?.overallPass)}
                   </b>
                 </div>
-                <Answer id={id} a={a} tab={tab} input={input} />
+                <Answer id={id} a={a} tab={tab} input={input} runKey={runKey} category={item.category} />
               </section>
             ),
         )}

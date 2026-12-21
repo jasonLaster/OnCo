@@ -51,6 +51,8 @@ import {
 } from "./atlasModel";
 import { DecisionReport } from "./DecisionReport";
 import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
+import { EvalTraceDock } from "./EvalTraceDock";
+import { isAtlasKeyInTrace, parseGraphTraceParams } from "./evalTraceModel";
 import { useSsrFallback } from "./ssr";
 import "./atlas.css";
 
@@ -343,6 +345,7 @@ export function AtlasBranch({
   chooseFilter,
   params,
   litRecordKey,
+  traceRecordIds,
 }: {
   items: AtlasLabel[];
   side: string;
@@ -354,6 +357,7 @@ export function AtlasBranch({
   chooseFilter: (s: string) => void;
   params: URLSearchParams;
   litRecordKey?: string | null;
+  traceRecordIds?: Set<string>;
 }) {
   const [types, activeType, typed] = filterByType(items, type);
   const endpoints = Array.from(new Set(typed.filter(i => i.type === "result").map(i => i.title)));
@@ -406,15 +410,17 @@ export function AtlasBranch({
           const isLit = Boolean(
             litRecordKey && (i.key === litRecordKey || i.key.endsWith("/" + litRecordKey)),
           );
+          const inTrace = Boolean(traceRecordIds && isAtlasKeyInTrace(i.key, traceRecordIds, i.pmid));
           return (
             <a key={i.key + ":" + (i.relation || "")} href={href} title={i.detail || i.title}>
               <div
-                className={"atlas-node" + (isLit ? " is-lit" : "")}
+                className={"atlas-node" + (isLit ? " is-lit" : "") + (inTrace ? " is-trace-hit" : "")}
                 data-record={i.key}
                 data-relation={i.relation}
               >
                 <div>
                   <KindBadge type={i.type} />
+                  {inTrace && <span className="atlas-trace-pill">In trace</span>}
                   <small>{local && i.type === "result" ? i.value : roleLabel(i) || i.value}</small>
                 </div>
                 <strong>{local ? i.title : resultIdentity(i, items) || i.title}</strong>
@@ -864,6 +870,11 @@ export function AtlasGraphView({
   const [situationAnswers, setSituationAnswers] = useState<Record<string, string>>({});
   const [litClaimId, setLitClaimId] = useState<string | null>(null);
   const [mobilePane, setMobilePane] = useState<"report" | "graph">("report");
+  const traceParams = useMemo(() => parseGraphTraceParams(params), [params]);
+  const [traceRecordIds, setTraceRecordIds] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    if (!traceParams) setTraceRecordIds(new Set());
+  }, [traceParams]);
 
   const slices = useMemo(
     () =>
@@ -1316,6 +1327,7 @@ export function AtlasGraphView({
                   chooseFilter={s => updateParam({ before: undefined, beforeFilter: s || undefined })}
                   params={params}
                   litRecordKey={litClaimId}
+                  traceRecordIds={traceRecordIds}
                 />
 
                 <section className="atlas-branch middle">
@@ -1373,9 +1385,28 @@ export function AtlasGraphView({
                   chooseFilter={s => updateParam({ after: undefined, afterFilter: s || undefined })}
                   params={params}
                   litRecordKey={litClaimId}
+                  traceRecordIds={traceRecordIds}
                 />
               </div>
             </div>
+
+            {traceParams && (
+              <EvalTraceDock
+                trace={traceParams}
+                activeSliceId={selection.sliceId || activeSliceId}
+                params={params}
+                onNavigate={onNavigate}
+                onTraceRecordIds={setTraceRecordIds}
+                onClose={() =>
+                  updateParam({
+                    run: undefined,
+                    case: undefined,
+                    arm: undefined,
+                    step: undefined,
+                  })
+                }
+              />
+            )}
 
             <div className="atlas-origin">
               <div className="atlas-origin-left">

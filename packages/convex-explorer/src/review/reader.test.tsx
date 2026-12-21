@@ -547,6 +547,7 @@ it("builds grounded run-level and case-level Judge's Summaries comparing two arm
       cases={runCases}
       item={detailItem}
       graphSkill
+      runKey={dev}
       path="/evals/test-run"
       q={new URLSearchParams("view=Grading")}
       change={() => {}}
@@ -555,4 +556,19 @@ it("builds grounded run-level and case-level Judge's Summaries comparing two arm
   expect(readerHtml).toContain("Judge’s summary");
   expect(readerHtml).toContain("Where the two answers diverged");
   expect(readerHtml).toContain("TRIANGLE tested superiority");
+  expect(readerHtml).toContain("Open trace in Graph");
+  expect(readerHtml).toContain(`/graph/indolent-mantle-lymphoma?node=decision%3Aindolent-mantle-lymphoma%2Fmantle-cell-lymphoma-decision&amp;run=${dev}&amp;case=mcl-transplant&amp;arm=guided-graph`);
+
+  const toolsHtml = renderToStaticMarkup(
+    <Reader
+      cases={runCases}
+      item={detailItem}
+      graphSkill
+      runKey={dev}
+      path="/evals/test-run"
+      q={new URLSearchParams("view=Tools")}
+      change={() => {}}
+    />,
+  );
+  expect(toolsHtml).toContain("Open trace in Graph UI");
 });

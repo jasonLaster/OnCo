@@ -1,0 +1,173 @@
+{
+  "34597583": [
+    {
+      "id": "34597583-cell-states-os-univariable",
+      "cohort": "p729-luca-tcga-discovery",
+      "kind": "observed-proportion",
+      "endpoint": "Cell states significantly associated with overall survival (univariable Cox regression)",
+      "endpointType": "biomarker",
+      "population": "TCGA discovery cohort across 16 human epithelial carcinomas (5,946 tumours; 69 validated EcoTyper cell states)",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "Univariable Cox proportional hazards regression integrated across 16 carcinomas in the TCGA discovery cohort (|Z| > 1.96, two-tailed P < 0.05)",
+      "groups": [
+        {
+          "group": "Validated EcoTyper cell states",
+          "numerator": 39,
+          "denominator": 69
+        }
+      ],
+      "biomarker": "EcoTyper 69 transcriptionally defined cell states",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Global View of Cell-State Prognostic Associations",
+        "text": "In the 16 epithelial cancer types surveyed in our discovery cohort, the majority of cell states (39 of 69) were significantly associated with overall survival (Figure 3A) and 49% (n = 34) were significant in multivariable analyses incorporating stage, age, and sex (Table S5)."
+      },
+      "context": {
+        "location": "Results, Atlas of Transcriptionally-Defined Cell States in 16 Carcinomas",
+        "text": "Next, we compiled a discovery cohort consisting of 16 types of human carcinoma spanning 5,946 tumor and 529 adjacent normal transcriptomes profiled by The Cancer Genome Atlas (TCGA) (Tatlow and Piccolo, 2016) (Figure 1; Tables S1 and S2)."
+      }
+    },
+    {
+      "id": "34597583-cell-states-os-multivariable",
+      "cohort": "p729-luca-tcga-discovery",
+      "kind": "reported-percentage",
+      "endpoint": "Cell states significantly associated with overall survival (multivariable Cox regression adjusted for stage, age, and sex)",
+      "endpointType": "biomarker",
+      "population": "TCGA discovery cohort across 16 human epithelial carcinomas (5,946 tumours; 69 validated EcoTyper cell states)",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "Multivariable Cox proportional hazards regression incorporating pathologic stage, age, and sex across 16 carcinomas in the TCGA discovery cohort",
+      "groups": [
+        {
+          "group": "Validated EcoTyper cell states",
+          "percent": 49,
+          "numerator": 34,
+          "denominator": 69
+        }
+      ],
+      "biomarker": "EcoTyper 69 transcriptionally defined cell states",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Global View of Cell-State Prognostic Associations",
+        "text": "In the 16 epithelial cancer types surveyed in our discovery cohort, the majority of cell states (39 of 69) were significantly associated with overall survival (Figure 3A) and 49% (n = 34) were significant in multivariable analyses incorporating stage, age, and sex (Table S5)."
+      },
+      "context": {
+        "location": "Results, Atlas of Transcriptionally-Defined Cell States in 16 Carcinomas",
+        "text": "Next, we compiled a discovery cohort consisting of 16 types of human carcinoma spanning 5,946 tumor and 529 adjacent normal transcriptomes profiled by The Cancer Genome Atlas (TCGA) (Tatlow and Piccolo, 2016) (Figure 1; Tables S1 and S2)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "TCGA discovery cohort cell-state overall survival weighted z-scores (5,946 tumours across 16 carcinomas)",
+        "PRECOG validation cohort cell-state overall survival weighted z-scores (9,062 epithelial tumours)"
+      ],
+      "population": "69 EcoTyper cell states evaluated across TCGA discovery (5,946 tumours) and PRECOG microarray validation (9,062 epithelial tumours) cohorts (15,008 tumours total)",
+      "analysisUnit": "features",
+      "coefficient": "pearson",
+      "value": 0.73,
+      "direction": "positive",
+      "n": 69,
+      "hypothesisTest": {
+        "pValue": 1.2e-12,
+        "relation": "equal"
+      },
+      "biomarker": "EcoTyper 69 transcriptionally defined cell states",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Global View of Cell-State Prognostic Associations",
+        "text": "Remarkably, survival associations were highly concordant between TCGA and PRECOG (Pearson r = 0.73, P = 1.2×10−12; Figures 3B and S4D), corroborating our findings and emphasizing the extensibility of EcoTyper to new datasets."
+      },
+      "context": {
+        "location": "Results, Global View of Cell-State Prognostic Associations",
+        "text": "To determine the generalizability of these results, we applied EcoTyper to quantitate all 69 cell states in an independent cohort of 9,062 epithelial tumor transcriptomes profiled by microarray (PRECOG), for which overall survival data are available (Gentles et al., 2015) (Figure S4B)."
+      }
+    },
+    {
+      "id": "34597583-ces-os-univariable",
+      "cohort": "p729-luca-tcga-discovery",
+      "kind": "observed-proportion",
+      "endpoint": "Carcinoma ecotypes significantly prognostic for overall survival (univariable Cox regression)",
+      "endpointType": "biomarker",
+      "population": "TCGA discovery cohort across 16 human epithelial carcinomas (5,946 tumours; 10 carcinoma ecotypes)",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "Univariable Cox proportional hazards regression across 16 carcinomas in the TCGA discovery cohort",
+      "groups": [
+        {
+          "group": "Carcinoma ecotypes (CE1 to CE10)",
+          "numerator": 8,
+          "denominator": 10
+        }
+      ],
+      "biomarker": "EcoTyper carcinoma ecotypes (CE1 to CE10)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Carcinoma Ecotype Characteristics in 6k Normal and Neoplastic Tissue Specimens",
+        "text": "Having identified ten dominant multicellular ecosystems in carcinoma, we next explored their cellular, genomic, and clinical characteristics (Figure 5A; Table S6). Across the discovery cohort, eight CEs were significantly prognostic in univariable models, and five remained significant after multivariable adjustments for stage, age, and sex (Figure 5A; Table S6)."
+      },
+      "context": {
+        "location": "Results, Large-Scale Reconstruction of Multicellular Communities In Vivo",
+        "text": "By applying this approach to tumor samples in the discovery cohort (69 states × 5,946 tumors), we identified 10 strikingly cohesive cellular communities, which we termed carcinoma ecotypes (CEs) (Figures 4A,B and S5A,B)."
+      }
+    },
+    {
+      "id": "34597583-ces-os-multivariable",
+      "cohort": "p729-luca-tcga-discovery",
+      "kind": "observed-proportion",
+      "endpoint": "Carcinoma ecotypes significantly prognostic for overall survival (multivariable Cox regression adjusted for stage, age, and sex)",
+      "endpointType": "biomarker",
+      "population": "TCGA discovery cohort across 16 human epithelial carcinomas (5,946 tumours; 10 carcinoma ecotypes)",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "Multivariable Cox proportional hazards regression adjusted for pathologic stage, age, and sex across 16 carcinomas in the TCGA discovery cohort",
+      "groups": [
+        {
+          "group": "Carcinoma ecotypes (CE1 to CE10)",
+          "numerator": 5,
+          "denominator": 10
+        }
+      ],
+      "biomarker": "EcoTyper carcinoma ecotypes (CE1 to CE10)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Carcinoma Ecotype Characteristics in 6k Normal and Neoplastic Tissue Specimens",
+        "text": "Having identified ten dominant multicellular ecosystems in carcinoma, we next explored their cellular, genomic, and clinical characteristics (Figure 5A; Table S6). Across the discovery cohort, eight CEs were significantly prognostic in univariable models, and five remained significant after multivariable adjustments for stage, age, and sex (Figure 5A; Table S6)."
+      },
+      "context": {
+        "location": "Results, Large-Scale Reconstruction of Multicellular Communities In Vivo",
+        "text": "By applying this approach to tumor samples in the discovery cohort (69 states × 5,946 tumors), we identified 10 strikingly cohesive cellular communities, which we termed carcinoma ecotypes (CEs) (Figures 4A,B and S5A,B)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "EcoTyper relative CE9 versus CE10 abundance",
+      "predictionTask": "Progression to invasive lung squamous cell carcinoma versus spontaneous regression in precancerous lesions",
+      "evaluationPopulation": "33 subjects with precancerous lesions of lung squamous cell carcinoma and known clinical outcomes (Teixeira et al., 2019; GSE94611)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.82,
+      "validation": "external",
+      "n": 33,
+      "biomarker": "Relative CE9 versus CE10 carcinoma ecotype abundance",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526411/",
+        "location": "Results, Spatiotemporal Dynamics of Proinflammatory Communities",
+        "text": "Moreover, in precancerous lesions of lung squamous cell carcinoma collected from 33 subjects with known outcomes (Teixeira et al., 2019), higher relative levels of CE10 were significantly associated with spontaneous regression whereas higher relative levels of CE9 predicted progression to invasive cancer (area under the curve = 0.82; Figure 6F)."
+      }
+    }
+  ]
+}

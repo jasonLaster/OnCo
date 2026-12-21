@@ -1,0 +1,1914 @@
+{
+  "38992094": [
+    {
+      "id": "38992094-pcr",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy",
+      "assessment": "Pathologic complete response at surgery in breast and axillary nodes",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "ARTEMIS imaging cohort",
+          "numerator": 78,
+          "denominator": 163,
+          "percent": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "Characteristic | Total (N = 163) | Non-pCR (N = 85) (52%) | pCR (N = 78) (48%) | P value",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "cohort": "p705-artemis"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, relative change from baseline to cycle two",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "evaluationUnit": "patients",
+      "auroc": 0.91,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "1 | RD, C2/BL | Minimum Maximum 5 GLCM features | 1st percentile 95th percentile Minimum Kurtosis 24 GLCM features | 0.91 | 0.84 | 0.850—0.959 | 0.80 | 0.76 | 0.674—0.930 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "apparent",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 0.959
+      },
+      "n": 109,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, relative change from baseline to cycle two",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "1 | RD, C2/BL | Minimum Maximum 5 GLCM features | 1st percentile 95th percentile Minimum Kurtosis 24 GLCM features | 0.91 | 0.84 | 0.850—0.959 | 0.80 | 0.76 | 0.674—0.930 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.84
+        }
+      ],
+      "validation": "apparent"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, relative change from baseline to cycle two",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "evaluationUnit": "patients",
+      "auroc": 0.8,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "1 | RD, C2/BL | Minimum Maximum 5 GLCM features | 1st percentile 95th percentile Minimum Kurtosis 24 GLCM features | 0.91 | 0.84 | 0.850—0.959 | 0.80 | 0.76 | 0.674—0.930 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "held-out",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.674,
+        "upper": 0.93
+      },
+      "n": 54,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, relative change from baseline to cycle two",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "1 | RD, C2/BL | Minimum Maximum 5 GLCM features | 1st percentile 95th percentile Minimum Kurtosis 24 GLCM features | 0.91 | 0.84 | 0.850—0.959 | 0.80 | 0.76 | 0.674—0.930 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.76
+        }
+      ],
+      "validation": "held-out"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, relative change from baseline to cycle two",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy",
+      "evaluationUnit": "patients",
+      "auroc": 0.75,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Performance of the radiomic models by multivariate analysis",
+        "text": "The threefold cross-validation without stratified splitting had similar and comparable AUC to training/testing-based AUC. The first model had an AUC of 0.75, the second model had an AUC of 0.78, and the third model had an AUC of 0.76 (Fig. 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "cross-validated"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "evaluationUnit": "patients",
+      "auroc": 0.9,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "2 | AD, C4/BL | 5th percentile 95th percentile 11 GLCM features | Standard deviation 95th percentile Mean 28 GLCM features | 0.90 | 0.80 | 0.847—0.960 | 0.80 | 0.76 | 0.671—0.928 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "apparent",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.847,
+        "upper": 0.96
+      },
+      "n": 109,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, absolute change from baseline to cycle four",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "2 | AD, C4/BL | 5th percentile 95th percentile 11 GLCM features | Standard deviation 95th percentile Mean 28 GLCM features | 0.90 | 0.80 | 0.847—0.960 | 0.80 | 0.76 | 0.671—0.928 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.8
+        }
+      ],
+      "validation": "apparent"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "evaluationUnit": "patients",
+      "auroc": 0.8,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "2 | AD, C4/BL | 5th percentile 95th percentile 11 GLCM features | Standard deviation 95th percentile Mean 28 GLCM features | 0.90 | 0.80 | 0.847—0.960 | 0.80 | 0.76 | 0.671—0.928 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "held-out",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.671,
+        "upper": 0.928
+      },
+      "n": 54,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, absolute change from baseline to cycle four",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "2 | AD, C4/BL | 5th percentile 95th percentile 11 GLCM features | Standard deviation 95th percentile Mean 28 GLCM features | 0.90 | 0.80 | 0.847—0.960 | 0.80 | 0.76 | 0.671—0.928 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.76
+        }
+      ],
+      "validation": "held-out"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy",
+      "evaluationUnit": "patients",
+      "auroc": 0.78,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Performance of the radiomic models by multivariate analysis",
+        "text": "The threefold cross-validation without stratified splitting had similar and comparable AUC to training/testing-based AUC. The first model had an AUC of 0.75, the second model had an AUC of 0.78, and the third model had an AUC of 0.76 (Fig. 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "cross-validated"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "evaluationUnit": "patients",
+      "auroc": 0.82,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "3 | C4 | 10 GLCM features | 3 GLCM features | 0.82 | 0.71 | 0.744—0.899 | 0.79 | 0.76 | 0.662—0.923 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "apparent",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.744,
+        "upper": 0.899
+      },
+      "n": 109,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, training set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "3 | C4 | 10 GLCM features | 3 GLCM features | 0.82 | 0.71 | 0.744—0.899 | 0.79 | 0.76 | 0.662—0.923 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.71
+        }
+      ],
+      "validation": "apparent"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "evaluationUnit": "patients",
+      "auroc": 0.79,
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "3 | C4 | 10 GLCM features | 3 GLCM features | 0.82 | 0.71 | 0.744—0.899 | 0.79 | 0.76 | 0.662—0.923 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "held-out",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.662,
+        "upper": 0.923
+      },
+      "n": 54,
+      "context": {
+        "location": "Results, Patient characteristics and pCR status",
+        "text": "Data from 109 patients were used as the training set, and data from the other 54 patients were used as the testing set, following a 2:1 training to testing sample size ratio."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four",
+      "referenceStandard": "Pathologic complete response at surgery in breast and axillary nodes",
+      "population": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy, testing set",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "3 | C4 | 10 GLCM features | 3 GLCM features | 0.82 | 0.71 | 0.744—0.899 | 0.79 | 0.76 | 0.662—0.923 | < 0.001",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.76
+        }
+      ],
+      "validation": "held-out"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four",
+      "predictionTask": "Pathologic complete response at surgery in breast and axillary nodes",
+      "evaluationPopulation": "ARTEMIS, stage I to III triple-negative breast cancer receiving neoadjuvant systemic therapy",
+      "evaluationUnit": "patients",
+      "auroc": 0.76,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Performance of the radiomic models by multivariate analysis",
+        "text": "The threefold cross-validation without stratified splitting had similar and comparable AUC to training/testing-based AUC. The first model had an AUC of 0.75, the second model had an AUC of 0.78, and the third model had an AUC of 0.76 (Fig. 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239818/"
+      },
+      "validation": "cross-validated"
+    }
+  ],
+  "40860669": [
+    {
+      "kind": "model-discrimination",
+      "model": "Eight-marker tissue methylation score",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "TCGA",
+      "evaluationUnit": "patients",
+      "auroc": 0.922,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "The MDS was significantly different between TNBC and non-TNBC tissues. (Fig. 4A), with an AUC of 0.922 (95% CI = 0.895–0.950) in the TCGA dataset (Fig. 4B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "validation": "apparent",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.895,
+        "upper": 0.95
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Eight-marker tissue methylation score",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "TCGA stage I or II cases versus other subtypes",
+      "evaluationUnit": "patients",
+      "auroc": 0.932,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "Notably, the MDS could discriminate the early-stage TNBC from non-TNBC, with an AUC of 0.932 (95% CI [0.908–0.957], Fig. S3B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "validation": "apparent",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.908,
+        "upper": 0.957
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Eight-marker tissue methylation score",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "GSE69914",
+      "evaluationUnit": "patients",
+      "auroc": 0.875,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "The MDS was then applied to the GSE69914 validation dataset, where it also showed a significant difference between TNBC and non-TNBC tissues (Fig. 4C). Using the same cutoff value of −2.51, the MDS achieved an AUC of 0.875 (95% CI [0.789–0.961], Fig. 4D), with a sensitivity of 86.70% (26/30) and a specificity of 90.2% (248/275).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "validation": "external",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.789,
+        "upper": 0.961
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Eight-marker tissue methylation score",
+      "referenceStandard": "Triple-negative versus other breast cancer subtypes",
+      "population": "GSE69914",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "The MDS was then applied to the GSE69914 validation dataset, where it also showed a significant difference between TNBC and non-TNBC tissues (Fig. 4C). Using the same cutoff value of −2.51, the MDS achieved an AUC of 0.875 (95% CI [0.789–0.961], Fig. 4D), with a sensitivity of 86.70% (26/30) and a specificity of 90.2% (248/275).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 86.7
+        },
+        {
+          "measure": "specificity",
+          "percent": 90.2
+        }
+      ],
+      "validation": "external",
+      "threshold": "−2.51"
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Eight-marker tissue methylation score",
+      "referenceStandard": "Triple-negative versus other breast cancer subtypes",
+      "population": "TCGA, Stage I or II triple-negative tumours",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "Using the cutoff value of −2.51, the MDS yielded a sensitivity of 93.8% (61/65) in stage I/II, 82.4% (14/17) in stage III/IV at a specificity of 84.9% (587/691, Table S6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 93.8
+        }
+      ],
+      "threshold": "−2.51",
+      "validation": "apparent"
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Eight-marker tissue methylation score",
+      "referenceStandard": "Triple-negative versus other breast cancer subtypes",
+      "population": "TCGA, Stage III or IV triple-negative tumours",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "Using the cutoff value of −2.51, the MDS yielded a sensitivity of 93.8% (61/65) in stage I/II, 82.4% (14/17) in stage III/IV at a specificity of 84.9% (587/691, Table S6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 82.4
+        }
+      ],
+      "threshold": "−2.51",
+      "validation": "apparent"
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Eight-marker tissue methylation score",
+      "referenceStandard": "Triple-negative versus other breast cancer subtypes",
+      "population": "TCGA, Other breast cancer subtypes",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Diagnostic performance of candidate markers in tissues",
+        "text": "Using the cutoff value of −2.51, the MDS yielded a sensitivity of 93.8% (61/65) in stage I/II, 82.4% (14/17) in stage III/IV at a specificity of 84.9% (587/691, Table S6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 84.9
+        }
+      ],
+      "threshold": "−2.51",
+      "validation": "apparent"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "cg06268921",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "Plasma cell-free DNA cohort",
+      "evaluationUnit": "patients",
+      "auroc": 0.719,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Validation the diagnostic effect of methylated markers detected with mddPCR in cfDNA cohort",
+        "text": "However, the number of methylated molecular copies of cg06268921 was significantly higher in TNBC than in non-TNBC subtypes with AUC of 0.719 (95% CI [0.614–0.823]), but cg23247845 was not significantly different between two groups (Fig. S9).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.614,
+        "upper": 0.823
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Two-marker plasma score",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "Plasma cell-free DNA cohort",
+      "evaluationUnit": "patients",
+      "auroc": 0.728,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Validation the diagnostic effect of methylated markers detected with mddPCR in cfDNA cohort",
+        "text": "We incorporated these two markers to construct the cfDNA-based MDS (cf-MDS), which was significantly different between TNBC and non-TNBC groups in cfDNA and achieved a sensitivity of 54.5%, a specificity of 82.5%, and an AUC of 0.728 (95% CI [0.618–0.839], Figs. 6B, 6C).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.618,
+        "upper": 0.839
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Two-marker plasma score",
+      "referenceStandard": "Triple-negative versus other breast cancer subtypes",
+      "population": "Plasma cell-free DNA cohort",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Validation the diagnostic effect of methylated markers detected with mddPCR in cfDNA cohort",
+        "text": "We incorporated these two markers to construct the cfDNA-based MDS (cf-MDS), which was significantly different between TNBC and non-TNBC groups in cfDNA and achieved a sensitivity of 54.5%, a specificity of 82.5%, and an AUC of 0.728 (95% CI [0.618–0.839], Figs. 6B, 6C).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 54.5
+        },
+        {
+          "measure": "specificity",
+          "percent": 82.5
+        }
+      ]
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Two-marker plasma score",
+      "predictionTask": "Triple-negative versus other breast cancer subtypes",
+      "evaluationPopulation": "Plasma cell-free DNA cohort, stage I or II cases versus other subtypes",
+      "evaluationUnit": "patients",
+      "auroc": 0.701,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Validation the diagnostic effect of methylated markers detected with mddPCR in cfDNA cohort",
+        "text": "In addition, the cf-MDS could distinguish stage I/II TNBC from non-TNBC, with an AUC of 0.701 (95% CI [0.578–0.825], Fig. S10).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.578,
+        "upper": 0.825
+      }
+    },
+    {
+      "id": "40860669-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg06268921 methylation",
+      "referenceGroup": "Low cg06268921 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.249,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.064,
+        "upper": 0.966
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Prognostic effect of candidate markers in tissues",
+        "text": "Among them, only cg06268921 (≥0.50 vs. <0.50) was significantly associated with both OS and DFS in univariate Cox regression analysis (P < 0.10; Tables S7 and S9). After adjusting for age and stage in multivariate Cox regression analysis, cg06268921 remained significantly associated with OS (HR: 0.249, 95% CI [0.064–0.966], P = 0.044) and DFS (HR: 0.194, 95% CI [0.052–0.727], P = 0.015), suggesting that it served as an independent prognostic factor for TNBC (Tables S8 and S10).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariable Cox regression",
+        "covariates": [
+          "Age",
+          "Stage"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.044
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "cg06268921 methylation",
+      "predictionTask": "Overall survival",
+      "evaluationPopulation": "TCGA triple-negative breast cancer tissue cohort",
+      "evaluationUnit": "patients",
+      "auroc": 0.521,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Prognostic effect of candidate markers in tissues",
+        "text": "The prognostic performance of cg06268921 was evaluated using time-dependent ROC analysis, yielding AUCs of 0.521 and 0.422 for 3-year OS and DFS, respectively (Figs. S4A, S4B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "horizon": {
+        "value": 3,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "40860669-os-cg19758859",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg19758859 methylation",
+      "referenceGroup": "Low cg19758859 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.672,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.233,
+        "upper": 1.94
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg19758859 | High (≥ 0.53) vs. Low (< 0.53) | 0.672 | 0.233-1.940 | 0.461",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.461
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg01095157",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg01095157 methylation",
+      "referenceGroup": "Low cg01095157 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.827,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.296,
+        "upper": 2.31
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg01095157 | High (≥ 0.48) vs. Low (< 0.48) | 0.827 | 0.296-2.310 | 0.717",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.717
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg14534279",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg14534279 methylation",
+      "referenceGroup": "Low cg14534279 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.553,
+        "upper": 4.71
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg14534279 | High (≥ 0.43) vs. Low (< 0.43) | 1.610 | 0.553-4.710 | 0.381",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.381
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg17588293",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg17588293 methylation",
+      "referenceGroup": "Low cg17588293 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.833,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.185,
+        "upper": 3.74
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg17588293 | High (≥ 0.43) vs. Low (< 0.43) | 0.833 | 0.185-3.740 | 0.812",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.812
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg06268921",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg06268921 methylation",
+      "referenceGroup": "Low cg06268921 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.329,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.099,
+        "upper": 1.09
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg06268921 | High (≥ 0.50) vs. Low (< 0.50) | 0.329 | 0.099-1.090 | 0.069",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.069
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg04016621",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg04016621 methylation",
+      "referenceGroup": "Low cg04016621 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.351,
+        "upper": 3.6
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg04016621 | High (≥ 0.67) vs. Low (< 0.67) | 1.120 | 0.351-3.600 | 0.843",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.843
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg23247845",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg23247845 methylation",
+      "referenceGroup": "Low cg23247845 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.351,
+        "upper": 3.6
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg23247845 | High (≥ 0.58) vs. Low (< 0.58) | 1.120 | 0.351-3.600 | 0.843",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.843
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-os-cg02096552",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg02096552 methylation",
+      "referenceGroup": "Low cg02096552 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 5.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.658,
+        "upper": 390.0
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, page 1",
+        "text": "cg02096552 | High (≥ 0.36) vs. Low (< 0.36) | 5.070 | 0.658-390 | 0.119",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.119
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg06268921 methylation",
+      "referenceGroup": "Low cg06268921 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.194,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.052,
+        "upper": 0.727
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Prognostic effect of candidate markers in tissues",
+        "text": "Among them, only cg06268921 (≥0.50 vs. <0.50) was significantly associated with both OS and DFS in univariate Cox regression analysis (P < 0.10; Tables S7 and S9). After adjusting for age and stage in multivariate Cox regression analysis, cg06268921 remained significantly associated with OS (HR: 0.249, 95% CI [0.064–0.966], P = 0.044) and DFS (HR: 0.194, 95% CI [0.052–0.727], P = 0.015), suggesting that it served as an independent prognostic factor for TNBC (Tables S8 and S10).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "analysis": "secondary",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Multivariable Cox regression",
+        "covariates": [
+          "Age",
+          "Stage"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.015
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "cg06268921 methylation",
+      "predictionTask": "Disease-free survival",
+      "evaluationPopulation": "TCGA triple-negative breast cancer tissue cohort",
+      "evaluationUnit": "patients",
+      "auroc": 0.422,
+      "source": {
+        "section": "full-text",
+        "location": "Results, Prognostic effect of candidate markers in tissues",
+        "text": "The prognostic performance of cg06268921 was evaluated using time-dependent ROC analysis, yielding AUCs of 0.521 and 0.422 for 3-year OS and DFS, respectively (Figs. S4A, S4B).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "horizon": {
+        "value": 3,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "40860669-dfs-cg19758859",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg19758859 methylation",
+      "referenceGroup": "Low cg19758859 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.667,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.248,
+        "upper": 1.79
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg19758859 | High (≥ 0.53) vs. Low (< 0.53) | 0.667 | 0.248-1.790 | 0.422",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.422
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg01095157",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg01095157 methylation",
+      "referenceGroup": "Low cg01095157 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.548,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.201,
+        "upper": 1.49
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg01095157 | High (≥ 0.48) vs. Low (< 0.48) | 0.548 | 0.201-1.490 | 0.239",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.239
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg14534279",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg14534279 methylation",
+      "referenceGroup": "Low cg14534279 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 3.23
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg14534279 | High (≥ 0.43) vs. Low (< 0.43) | 1.160 | 0.420-3.230 | 0.771",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.771
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg17588293",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg17588293 methylation",
+      "referenceGroup": "Low cg17588293 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.621,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.176,
+        "upper": 2.2
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg17588293 | High (≥ 0.43) vs. Low (< 0.43) | 0.621 | 0.176-2.200 | 0.460",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.46
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg06268921",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg06268921 methylation",
+      "referenceGroup": "Low cg06268921 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 0.292,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.093,
+        "upper": 0.923
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg06268921 | High (≥ 0.50) vs. Low (< 0.50) | 0.292 | 0.093-0.923 | 0.036",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.036
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg04016621",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg04016621 methylation",
+      "referenceGroup": "Low cg04016621 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.401,
+        "upper": 3.34
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg04016621 | High (≥ 0.67) vs. Low (< 0.67) | 1.160 | 0.401-3.340 | 0.788",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.788
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg23247845",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg23247845 methylation",
+      "referenceGroup": "Low cg23247845 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 1.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.411,
+        "upper": 3.42
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg23247845 | High (≥ 0.58) vs. Low (< 0.58) | 1.190 | 0.411-3.420 | 0.752",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.752
+      },
+      "cohort": "p705-tcga"
+    },
+    {
+      "id": "40860669-dfs-cg02096552",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "TCGA triple-negative breast cancer tissue cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "High cg02096552 methylation",
+      "referenceGroup": "Low cg02096552 methylation",
+      "measure": "hazard-ratio",
+      "estimate": 2.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.537,
+        "upper": 10.4
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, page 1",
+        "text": "cg02096552 | High (≥ 0.36) vs. Low (< 0.36) | 2.360 | 0.537-10.400 | 0.255",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/"
+      },
+      "timeOrigin": "surgery",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox",
+        "name": "Univariate Cox regression"
+      },
+      "hypothesisTest": {
+        "pValue": 0.255
+      },
+      "cohort": "p705-tcga"
+    }
+  ],
+  "41832987": [
+    {
+      "id": "41832987-luminal",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Metastatic luminal A breast cancer",
+      "groupBasis": "measured-characteristic",
+      "group": "Germline CHEK2 carriers",
+      "referenceGroup": "Sporadic cases",
+      "measure": "hazard-ratio",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 1.05
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Overall survival",
+        "text": "Among metastatic breast cancer cases, overall survival did not differ in clinical or PAM50 subtypes by GPV status compared with sporadic tumors, except a trend toward improved overall survival was noted for gCHEK2 carriers within luminal A (hazard ratio = 0.55, 95% CI = 0.28 to 1.05) and hormone receptor–positive/ERBB2-negative (hazard ratio = 0.52, 95% CI = 0.19 to 1.39) subtypes (Figure 3).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "timeOrigin": "diagnosis",
+      "analysis": "exploratory",
+      "model": {
+        "type": "cox",
+        "name": "Cox regression with delayed entry at diagnosis or first sequencing, whichever came later"
+      },
+      "cohort": "p705-luminal"
+    },
+    {
+      "id": "41832987-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Metastatic hormone receptor-positive and ERBB2-negative breast cancer",
+      "groupBasis": "measured-characteristic",
+      "group": "Germline CHEK2 carriers",
+      "referenceGroup": "Sporadic cases",
+      "measure": "hazard-ratio",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 1.39
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Overall survival",
+        "text": "Among metastatic breast cancer cases, overall survival did not differ in clinical or PAM50 subtypes by GPV status compared with sporadic tumors, except a trend toward improved overall survival was noted for gCHEK2 carriers within luminal A (hazard ratio = 0.55, 95% CI = 0.28 to 1.05) and hormone receptor–positive/ERBB2-negative (hazard ratio = 0.52, 95% CI = 0.19 to 1.39) subtypes (Figure 3).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "timeOrigin": "diagnosis",
+      "analysis": "exploratory",
+      "model": {
+        "type": "cox",
+        "name": "Cox regression with delayed entry at diagnosis or first sequencing, whichever came later"
+      },
+      "cohort": "p705-hr"
+    },
+    {
+      "id": "41832987-tumour-1",
+      "kind": "reported-percentage",
+      "endpoint": "Basal PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "All breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 74.7
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-2",
+      "kind": "reported-percentage",
+      "endpoint": "Luminal A PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "All breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline ATM carriers",
+          "percent": 62
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-3",
+      "kind": "reported-percentage",
+      "endpoint": "Luminal A PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "All breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline CHEK2 carriers",
+          "percent": 75
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-4",
+      "kind": "reported-percentage",
+      "endpoint": "Basal PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 45.5
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 11.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-5",
+      "kind": "reported-percentage",
+      "endpoint": "Luminal A PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline CHEK2 carriers",
+          "percent": 80.4
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 60.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-6",
+      "kind": "reported-percentage",
+      "endpoint": "Luminal A PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 22.7
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 60.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-7",
+      "kind": "reported-percentage",
+      "endpoint": "Basal PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "Triple-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 91.5
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 80.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "Among triple-negative breast cancer cases, 91.5% of gBRCA1-associated tumors were basal compared with 80.6% in sporadic tumors (P = .06) (Figure 1, C and Table S4).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-8",
+      "kind": "reported-percentage",
+      "endpoint": "Basal PAM50 subtype",
+      "endpointType": "surrogate",
+      "population": "Black women with breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 66.7
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 36.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+        "text": "A trend toward enrichment of basal subtype was noted among Black BRCA1 carriers vs sporadic cases (66.7% vs 36.4%; P = .06).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-9",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 84.6
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 29.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-10",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR1 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline ATM carriers",
+          "percent": 35.4
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 12.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-11",
+      "kind": "reported-percentage",
+      "endpoint": "APC somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 10.1
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 1.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-12",
+      "kind": "reported-percentage",
+      "endpoint": "PIK3CA somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 13
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 34.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "In contrast, a lower prevalence of PIK3CA alterations was noted in gBRCA2 carriers (34.1% vs 13.0%; q = 0.005) and of TP53 alterations in gCHEK2 carriers (29.8% vs 8.0%; q = 0.02).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-13",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline CHEK2 carriers",
+          "percent": 8
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 29.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "In contrast, a lower prevalence of PIK3CA alterations was noted in gBRCA2 carriers (34.1% vs 13.0%; q = 0.005) and of TP53 alterations in gCHEK2 carriers (29.8% vs 8.0%; q = 0.02).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-14",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline ATM carriers",
+          "percent": 6.5
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 29.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-15",
+      "kind": "reported-percentage",
+      "endpoint": "CCND1 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 4.3
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 17.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-16",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR1 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 4.3
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 12.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-17",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Triple-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 94.6
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 68.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "Among triple-negative breast cancer cases, gBRCA1-associated tumors had a significantly higher proportion of somatic TP53 (68.2% vs 94.6%; q < 0.001) and KMT2D (2.1% vs 12.5%; q = 0.01) alterations compared with sporadic tumors (Figure 2 and Table S8).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-18",
+      "kind": "reported-percentage",
+      "endpoint": "KMT2D somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Triple-negative breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 12.5
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 2.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+        "text": "Among triple-negative breast cancer cases, gBRCA1-associated tumors had a significantly higher proportion of somatic TP53 (68.2% vs 94.6%; q < 0.001) and KMT2D (2.1% vs 12.5%; q = 0.01) alterations compared with sporadic tumors (Figure 2 and Table S8).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-19",
+      "kind": "reported-percentage",
+      "endpoint": "APC somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Luminal A breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 12
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 1.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-20",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Basal breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 96.7
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 73.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-21",
+      "kind": "reported-percentage",
+      "endpoint": "KMT2D somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Basal breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA1 carriers",
+          "percent": 11.3
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 2.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-22",
+      "kind": "reported-percentage",
+      "endpoint": "PIK3CA somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Luminal A breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline BRCA2 carriers",
+          "percent": 18
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 41.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "In contrast, PIK3CA alterations were significantly lower in gBRCA2-associated vs sporadic luminal A tumors (41.4% vs 18.0%; q = 0.02).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-23",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Luminal A breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline ATM carriers",
+          "percent": 10.3
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 27.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-24",
+      "kind": "reported-percentage",
+      "endpoint": "CCND1 somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Luminal A breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline ATM carriers",
+          "percent": 31
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 16.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    },
+    {
+      "id": "41832987-tumour-25",
+      "kind": "reported-percentage",
+      "endpoint": "PTEN somatic alteration",
+      "endpointType": "surrogate",
+      "population": "Basal breast cancer cases in the Tempus cohort",
+      "assessment": "Tumour profiling at sequencing",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Germline PALB2 carriers",
+          "percent": 43.7
+        },
+        {
+          "group": "Sporadic cases",
+          "percent": 12.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+        "text": "Similarly, although not statistically significant (q = 0.06), gPALB2-associated basal tumors were enriched for PTEN alterations (12.3% vs 43.7%) (Table S9).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/"
+      },
+      "cohort": "p705-tempus"
+    }
+  ]
+}

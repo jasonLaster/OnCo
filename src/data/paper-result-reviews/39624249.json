@@ -1,0 +1,30 @@
+{
+  "pmid": "39624249",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "KRAS-mutant NSCLC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS mutation",
+      "evidence": "In univariable analysis, the presence of a KRAS mutation was associated with a trend for improved OS (hazard ratio for mortality = 0.2, 95% confidence interval: 0.1–1.4, p = 0.15)."
+    },
+    "KRAS wild-type NSCLC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "KRAS mutation",
+      "evidence": "In univariable analysis, the presence of a KRAS mutation was associated with a trend for improved OS (hazard ratio for mortality = 0.2, 95% confidence interval: 0.1–1.4, p = 0.15)."
+    }
+  },
+  "endpoints": {
+    "Time on treatment": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "In the overall population, the median time on treatment was 3 months (range: 1 to 22 mo) (Fig. 1)."
+    },
+    "Pembrolizumab interruption for immune-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "None of the patients required pembrolizumab interruption or systemic corticosteroid treatment for irAEs."
+    }
+  }
+}

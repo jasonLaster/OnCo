@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
+import * as paths from "./convex-root";
 import {
   convexEdition,
   encodeArtifact,
@@ -67,7 +68,7 @@ test("Convex edition is the default, Git opt-out skips the cache, and missing lo
   const { root, dir } = fixture("workspace");
 
   // Explicit Git opt-out never touches the cache
-  vi.spyOn(process, "cwd").mockReturnValue(join(root, "missing"));
+  vi.spyOn(paths, "convexRoot").mockReturnValue(join(root, "missing"));
   vi.stubEnv("ONCO_CONTENT_SOURCE", "git");
   expect(convexEdition()).toBeUndefined();
 
@@ -82,7 +83,7 @@ test("Convex edition is the default, Git opt-out skips the cache, and missing lo
 
   // Present lock + present cache loads by default
   delete process.env.ONCO_CONTENT_SOURCE;
-  vi.spyOn(process, "cwd").mockReturnValue(root);
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
   const loaded = convexEdition();
   expect(loaded?.entities).toHaveLength(2);
 

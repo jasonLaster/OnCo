@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { convexRoot } from "./convex-root";
 import type { Entity } from "./schema";
 import type { PaperResult } from "./paper-result";
 import { applyPoolBundles, loadPoolBundles, poolOverlayPaths } from "./pool-bundle";
@@ -113,7 +114,7 @@ export function resetEditionCache() {
 export function convexEditionBase(): Edition | undefined {
   if (process.env.ONCO_CONTENT_SOURCE === "git") return;
   if (!cached) {
-    const root = process.cwd();
+    const root = convexRoot();
     const lock = readLock(root);
     const dir = join(root, ".convex-edition", lock.manifestSha256);
     if (!existsSync(dir)) {

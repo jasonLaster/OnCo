@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { convexRoot } from "./convex-root";
 import { applyReviewBundles, loadPoolBundles, poolOverlayPaths } from "./pool-bundle";
 
 export const SITE_FORMAT = "onco-site-v1" as const;
@@ -332,7 +333,7 @@ export function resetSiteCache(): void {
 }
 
 function resolveSiteContext(): { lock: SiteLock; dir: string } {
-  const root = process.cwd();
+  const root = convexRoot();
   if (cachedRoot !== root) {
     resetSiteCache();
     cachedRoot = root;

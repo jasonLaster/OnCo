@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as paths from "./convex-root";
 import { convexEdition, convexEditionBase, encodeArtifact, resetEditionCache, type Edition } from "./convex-edition";
 import {
   applyPoolBundles, applyReviewBundles, bundleProblems, loadPoolBundles, poolOverlayPaths, validatePoolBundle,
@@ -77,6 +78,7 @@ describe("overlay loading and isolation", () => {
   const cwd = process.cwd();
   const saved = process.env.ONCO_POOL_OVERLAY;
   afterEach(() => {
+    vi.restoreAllMocks();
     process.chdir(cwd);
     if (saved === undefined) delete process.env.ONCO_POOL_OVERLAY; else process.env.ONCO_POOL_OVERLAY = saved;
     resetEditionCache();
@@ -88,7 +90,11 @@ describe("overlay loading and isolation", () => {
     const root = mkdtempSync(join(tmpdir(), "pool-overlay-"));
     dirs.push(root);
     const e = edition();
-    const entities = e.entities.map(x => { const { reportedResults: _r, ...rest } = x as Record<string, unknown>; return rest; });
+    const entities = e.entities.map(entity => {
+      const copy: Record<string, unknown> = { ...entity };
+      delete copy.reportedResults;
+      return copy;
+    });
     const files: Record<string, string> = {
       "entities.json": encodeArtifact(entities), "paper-results.json": encodeArtifact(e.paperResults), "graph.json": encodeArtifact(e.graph),
     };
@@ -103,6 +109,7 @@ describe("overlay loading and isolation", () => {
     writeFileSync(join(root, "convex-edition.lock.json"), JSON.stringify({ format: "onco-edition-v1", seq: 1, manifestSha256,
       contentSha256: "a".repeat(64), rows: 4, bytes: 4, kinds, cutAt: "", sourceCommit: "",
       artifacts: Object.fromEntries(Object.entries(files).map(([f, t]) => [f, sha(t)])) }));
+    vi.spyOn(paths, "convexRoot").mockReturnValue(root);
     process.chdir(root);
     resetEditionCache();
     return root;

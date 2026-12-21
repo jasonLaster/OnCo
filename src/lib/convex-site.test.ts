@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
+import * as paths from "./convex-root";
 import {
   decodeConvexSafe,
   loadSiteTable,
@@ -195,7 +196,7 @@ test("decodeConvexSafe recursively decodes { _entries } objects while preserving
 
 test("typed lazy accessors read and decode all 9 site tables", () => {
   const { root } = createFixture();
-  vi.spyOn(process, "cwd").mockReturnValue(root);
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
 
   expect(siteContentRow("country/gb")?.category).toBe("country");
   expect(siteContentRow("missing/slug")).toBeUndefined();
@@ -245,7 +246,7 @@ test("lazy loading one table never reads or fails on unrelated tables", () => {
   const { root, cacheDir } = createFixture();
   // Remove unrelated large table `siteTranslations.json`
   rmSync(join(cacheDir, "siteTranslations.json"));
-  vi.spyOn(process, "cwd").mockReturnValue(root);
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
 
   // Reading `siteSimpleSummaries` succeeds without touching `siteTranslations.json`
   expect(siteSimpleSummaries()).toEqual({ tnbc: "Triple-negative breast cancer in plain English." });
@@ -259,7 +260,7 @@ test("rejects missing cache directory, tampered manifest, and tampered table fil
 
   // Missing cache directory produces actionable materialize instruction
   rmSync(cacheDir, { recursive: true, force: true });
-  vi.spyOn(process, "cwd").mockReturnValue(root);
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
   expect(() => siteSimpleSummaries()).toThrow(/Missing Convex site cache.*bun run convex:materialize/);
 
   // Tampered table file is rejected by SHA-256 / byte check
@@ -345,7 +346,7 @@ test("aux helpers read single rows, chunked objects/arrays in slug order, and pr
       },
     ],
   });
-  vi.spyOn(process, "cwd").mockReturnValue(root);
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
 
   expect(siteAuxData<{ readOn: string; count: number }>("single-meta")).toEqual({ readOn: "2026-12-09", count: 3 });
   expect(siteAuxObject<Record<string, number>>("single-obj")).toEqual({ é: 1 });

@@ -37,7 +37,6 @@ import { join } from "node:path";
 import { ACCELERATED_APPROVALS, ACCELERATED_UNMATCHED } from "../src/data/accelerated-approvals";
 import { regionalApprovals } from "../src/data/regional-approvals";
 import { TRIAL_PARTICIPATION } from "../src/data/trial-participation";
-import { TRIAL_REGISTRY_STATUS } from "../src/data/trial-registry-status";
 import { graph } from "../src/lib/graph";
 import { collectUrls } from "./check-links";
 import { euDrift, readEmaTable } from "./recheck/approvals-eu";
@@ -54,6 +53,8 @@ import { simple } from "../src/data/simple";
 import { type RegistryStatusChange, applyRegistryStatus, registryStatusLabel } from "../src/lib/registry-status";
 import type { TrialInput } from "../src/lib/schema";
 import { contradictions } from "./recheck/status-words";
+
+const TRIAL_REGISTRY_STATUS: Record<string, RegistryStatusChange> = {};
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);

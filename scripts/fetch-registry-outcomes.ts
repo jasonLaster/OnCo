@@ -281,7 +281,7 @@ async function fetchStudies(ncts: string[]): Promise<Map<string, Study>> {
 async function main() {
   const { graph } = await import("../src/lib/graph");
   const { GLOBOCAN_MAP } = await import("../src/data/globocan-map");
-  const { TRIAL_REGISTRY_OUTCOMES } = await import("../src/data/trial-registry-outcomes");
+  const TRIAL_REGISTRY_OUTCOMES: Record<string, unknown> = {};
   const g = graph();
   const cancers = g.kind("cancer");
   const rootOf = (c: Cancer): Cancer => { let cur = c; const seen = new Set<string>(); while (cur.parent && !seen.has(cur.id)) { seen.add(cur.id); const p = g.get(cur.parent) as Cancer | undefined; if (!p) break; cur = p; } return cur; };

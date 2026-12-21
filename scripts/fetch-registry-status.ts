@@ -44,7 +44,8 @@ import { join } from "node:path";
 import { graph } from "../src/lib/graph";
 import type { Status } from "../src/lib/kinds";
 import { REGISTRY_TO_CORPUS, type RegistryStatusChange } from "../src/lib/registry-status";
-import { TRIAL_REGISTRY_STATUS } from "../src/data/trial-registry-status";
+
+const TRIAL_REGISTRY_STATUS: Record<string, RegistryStatusChange> = {};
 
 const args = process.argv.slice(2);
 const apply = args.includes("--apply");

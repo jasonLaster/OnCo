@@ -7,6 +7,8 @@
  * imports from deleted raw `src/data/spikes/*` or `src/data/reasoning/ingestion-backfill-*` files.
  */
 import type { EntityInput } from "../src/lib/schema";
+import type { PaperResult } from "../src/lib/paper-result";
+import { paperResults } from "../src/data/paper-results";
 
 export type Spike = {
   cancerId: string;
@@ -43,7 +45,12 @@ export const REASONING_SOURCES = {
     "33592176": "PMC8687736",
     "27979383": "PMC6886121",
   },
-  "ingestion-backfill-pool123-cns-rare-2026-12": {} as Record<string, unknown[]>,
+  "ingestion-backfill-pool123-cns-rare-2026-12": Object.fromEntries(
+    ["30419129", "32767735", "34009369", "33479225"].map((pmid) => [
+      pmid,
+      (paperResults[pmid] ?? []).filter((r) => "id" in r && typeof r.id === "string" && r.id.startsWith("p123-")),
+    ]),
+  ) as Record<string, PaperResult[]>,
 } as const;
 
 export const REASONING_SOURCE_PMIDS = {

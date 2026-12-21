@@ -226,7 +226,7 @@ export async function measure(c: Scenario, arm: Arm, root: string, out: string) 
     selected = -1,
     grounded = false,
     error: string | undefined;
-  let evidence: Record<string, number[]> = Object.fromEntries(checks.map(([k]) => [k, []]));
+  const evidence: Record<string, number[]> = Object.fromEntries(checks.map(([k]) => [k, []]));
   let commitment: Commitment | undefined;
   try {
     const final = await answer("initial", question, true);

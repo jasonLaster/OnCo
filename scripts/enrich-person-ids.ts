@@ -250,7 +250,7 @@ async function main() {
   }
   if (prior.length) console.log(`skipping ${tried.orcid.size} people already tried for ORCID and ${tried.wikipedia.size} for Wikipedia (${SKIP_LOGS.join(", ")})`);
   // heroes lacking Wikipedia are the likeliest to have articles: place them right after the investigators
-  const invCount = peopleInvestigatorsWave.filter((p) => !p.wikipedia).length;
+  const invCount = 0;
   const heroesFirst = wikiQueue.filter((x) => x.file.includes("heroes"));
   const others = wikiQueue.filter((x) => !x.file.includes("heroes"));
   const wikiOrdered = [...others.slice(0, invCount), ...heroesFirst, ...others.slice(invCount)];

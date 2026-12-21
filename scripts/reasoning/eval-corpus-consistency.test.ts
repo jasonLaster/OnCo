@@ -159,7 +159,8 @@ describe("Check D: reader-facing paper prose", () => {
     const id = "paper-nala-j-clin-oncol-2020";
     const summary = "The OS HR was 0.88 (95% CI, 0.72 to 1.07; P =. 2098).";
     const report = testPaper({ id, summary });
-    expect(report.newPaperDifferences).toMatchObject([{ field: "summary", row: nala.id, statistic: "P", reported: "0.2098", verified: "0.2086" }]);
+    const nalaId = "id" in nala ? nala.id : undefined;
+    expect(report.newPaperDifferences).toMatchObject([{ field: "summary", row: nalaId, statistic: "P", reported: "0.2098", verified: "0.2086" }]);
     expect(report.belowFloor).toContain("New paper differences");
     expect(testPaper({ summary, caveats: ["The abstract gives P = .2098 but the Results give P = .2086."] }).paperDifferences).toEqual([]);
     expect(testPaper({ summary, findings: ["Overall survival P = 0.2086 in the paper."] }).paperDifferences).toEqual([]);
@@ -643,10 +644,11 @@ describe("body-reviewed comparisons", () => {
 
   it("allows only the named omitted dose group and rejects other IMPORT LOW discrepancies", () => {
     const o = structuredClone(getTrial("import-low").outcomes![0]);
-    const row = paperResults["28779963"].find(r => "groups" in r && r.groups.some(g => g.group.startsWith("Reduced")))!;
+    const row = paperResults["28779963"].find(r => "groups" in r && Array.isArray(r.groups) && r.groups.some(g => typeof g === "object" && g !== null && "group" in g && typeof g.group === "string" && g.group.startsWith("Reduced")))!;
     const run = (raw: unknown = row) => check("import-low", "28779963", o, [raw]);
     expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
-    expect(run({ ...row, groups: ("groups" in row ? row.groups : []).map(g => g.group.startsWith("Reduced") ? { ...g, group: "Another dose" } : g) }).counts.fields).toBe(0);
+    const groups = "groups" in row && Array.isArray(row.groups) ? row.groups : [];
+    expect(run({ ...row, groups: groups.map(g => typeof g === "object" && g !== null && "group" in g && typeof g.group === "string" && g.group.startsWith("Reduced") ? { ...g, group: "Another dose" } : g) }).counts.fields).toBe(0);
     o.arms[0].n = 674;
     expect(run().newDifferences).toMatchObject([{ field: "n", card: 674, verified: 669 }]);
     o.arms[0].n = 669;

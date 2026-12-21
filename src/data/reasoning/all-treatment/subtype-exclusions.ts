@@ -29,6 +29,7 @@ if (!rulePayload) {
   throw new Error("Missing all-subtype-exclusions/all-leukemia row in Convex site cache");
 }
 
+const TARGET_CANCER = rulePayload.cancer;
 const RULES_BY_SUBTYPE = new Map(rulePayload.rules.map((r) => [r.subtype, r]));
 
 function disjoint(values: Values, allowed: readonly string[]): boolean {
@@ -37,7 +38,7 @@ function disjoint(values: Values, allowed: readonly string[]): boolean {
 }
 
 export function excludesAllSubtype(branch: Branch, cancer: string): boolean {
-  if (branch.cancer !== rulePayload.cancer) return false;
+  if (branch.cancer !== TARGET_CANCER) return false;
   const rule = RULES_BY_SUBTYPE.get(cancer);
   if (!rule) return false;
   for (const [field, allowed] of Object.entries(rule.requiresAny) as Array<[keyof SubtypeRule["requiresAny"], readonly string[] | undefined]>) {

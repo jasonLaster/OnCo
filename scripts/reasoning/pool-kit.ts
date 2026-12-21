@@ -23,7 +23,9 @@ import { z } from "zod";
 import { convexEdition } from "../../src/lib/convex-edition";
 import { extractStatementNumbers } from "../../src/lib/reasoning/number-parser";
 import { PaperResultSchema, numericText, resultNumbers, type PaperResult } from "../../src/lib/paper-result";
-import { ClaimSchema, ResultBindingSchema, DefeaterSchema, ENDPOINTS, GAP_KEYS, type Claim, type ClaimInput, type Cohort, type DefeaterInput, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
+import { ClaimSchema, ResultBindingSchema, DefeaterSchema, ENDPOINTS, GAP_KEYS, type Claim, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
+
+type DefeaterInput = z.input<typeof DefeaterSchema>;
 
 type SliceAddition = {
   cohorts: Cohort[];

@@ -203,8 +203,10 @@ async function links(): Promise<GraphIndex> {
     if (!resolved.envelope && !rows.length && resolved.reason !== "ambiguous" && resolved.reason !== "cycle") return undefined;
     const { sources = [], ...bounds } = (found?.envelope ?? {}) as Record<string, unknown> & { sources?: { url: string }[] };
     const protocols = rows.map(({ nctId, notes, unverified, ...row }) => ({
-      nctId, ...(notes && { notes }), ...(unverified && { unverified }),
-      ...("qtcFMaxMs" in row && row.qtcFMaxMs && { qtcFMaxMs: row.qtcFMaxMs }),
+      nctId,
+      ...(typeof notes === "string" && notes ? { notes } : {}),
+      ...(unverified ? { unverified } : {}),
+      ...("qtcFMaxMs" in row && row.qtcFMaxMs ? { qtcFMaxMs: row.qtcFMaxMs } : {}),
     }));
     const urls = [...new Set([...sources.map(s => s.url), ...rows.flatMap(r => r.sources.map(s => s.url))])];
     return {

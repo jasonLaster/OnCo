@@ -1,77 +1,75 @@
-# Schema v3: one `ProtocolSpec`, and the retirement of `protocols.ts`
+# Schema v3 protocol specification and migration plan
 
 Workstream 1D of Schema v3 and Eval Unification. Written 20 December 2026 against `43b3c7f8e` on
 `t3/schema-v3-protocol-spec`. The code is in `src/lib/reasoning/protocol-spec.ts` and its test, and the ten-study pilot
 is in `src/data/reasoning/protocol-specs-pilot.ts`. Nothing is wired into the site or the eval harness yet, and
 neither `src/lib/reasoning/enrolment-envelope.ts` nor `scripts/eval-agent-ablation/protocols.ts` is changed.
 
-## 1. The decision in one page
+## 1. Decision
 
-What a protocol, label, guideline or vote required of a patient lives in six places that do not read each other. This
-change adds one typed, source-quoted record for all of it, adapts every existing row into it without loss, and shows
-that the ten hardcoded paragraphs of `protocols.ts` can be replaced by it with more structure and the same text.
+Use `ProtocolSpec` to record who could enter a study, what treatment the protocol specified and what
+authority a recommendation carries. The adapter covers the wave and cohort-protocol datasets and prior
+therapy exclusions. The pilot preserves all ten judgment paragraphs while adding structured fields and
+quotations. Existing readers continue to use their current inputs.
 
 | Today | Where | What it holds |
 | --- | --- | --- |
 | `EnrolmentEnvelopeSchema` | `argument-schema.ts`, `Cohort.envelope` and the cohort-protocol rows | ECOG, age, CNS, clearance, LVEF, organ notes, enrolled actuals |
-| Wave 15 envelope dataset | `enrolment-envelopes-wave15.ts` | the same, keyed by cohort and registry id |
-| `Wave16EnvelopeSchema` | `enrolment-envelopes-wave16.ts`, every wave 23 to 26 file, the pool-closure rows | adds `kpsMin`, `renalMinCrClExclusive`, `qtcFMaxMs`, `notes`, `unverified` |
+| Wave 15 envelope dataset | `enrolment-envelopes-wave15.ts` | performance, age, CNS, renal and cardiac criteria, actuals, notes and caveats by cohort and registry ID |
+| `Wave16EnvelopeSchema` | `enrolment-envelopes-wave16.ts`, every wave 23 to 26 file, the pool-closure rows | extends Wave 15 with `kpsMin`, `renalMinCrClExclusive` and `qtcFMaxMs` and allows documented age and CNS gaps |
 | `PRIOR_THERAPY_EXCLUSIONS` | `enrolment-envelope.ts` | a bar on prior treatment, read from a history atom |
-| `Trial.eligibility` | `schema.ts` | structured on 2 trial records |
+| `Trial.eligibility` | `schema.ts` | structured trial criteria outside this adapter |
 | `methods` | `scripts/eval-agent-ablation/protocols.ts` | ten paragraphs of prose for the judgment snapshot |
-
-`ProtocolSpec` is the target shape. `enrolment-envelope.ts` keeps evaluating a patient against the legacy shapes until
-a later workstream moves it; the adapter is pure and has an exact inverse, so that move can happen one reader at a
-time behind a mechanical parity check, the pattern Paper Result v2 used.
 
 ## 2. Schema design
 
-One strict object, `ProtocolSpecSchema`, in blocks. Every figure must appear in a quotation
-(`protocolSpecNumberGrounding`), as it already must for envelopes.
+The strict `ProtocolSpecSchema` groups related fields. A separate check, `protocolSpecNumberGrounding`, looks
+for the numeric fields in quotations. It cannot verify the meaning of a quotation or figures embedded in prose.
 
 | Block | Fields | Source of the design |
 | --- | --- | --- |
 | Identity | `specId`, `origin`, `cohortIds`, `trialId`, `nctId`, `pmid`, `studyLabel`, `summary` | envelope rows, cohort-protocol rows, `protocols.ts` keys |
 | Normative provenance | `authorityKind`, `gateStrength`, `consensusLevel`, `consensusStatements[]`, `amendments[]`, `sources[]` | blueprint pillar 2 |
-| Fitness and organs | `fitness` (`ecogMax`, `kpsMin`, `ageMin`, `ageMax`), `cns` (`policy`, `leptomeningeal`), `renal` (`minCrCl`, `exclusive`, `female`, `serumCrAlt`), `cardiac` (`lvefMin`, `lvefExclusive`, `qtcFMaxMs`), `hepatic` (`childPugh`), `pulmonary` (`priorIldPneumonitis`, `radiationFibrosisAllowed`), `organNotes`, `enrolled` | the two envelope schemas, plus hepatic and pulmonary, which no dataset carries yet |
+| Fitness and organs | `fitness` (`ecogMax`, `kpsMin`, `ageMin`, `ageMax`), `cns` (`policy`, `leptomeningeal`), `renal` (`minCrCl`, `exclusive`, `female`, `serumCrAlt`), `cardiac` (`lvefMin`, `lvefExclusive`, `qtcFMaxMs`), `hepatic` (`childPugh`), `pulmonary` (`priorIldPneumonitis`, `radiationFibrosisAllowed`), `organNotes`, `enrolled` | the two envelope schemas, plus hepatic and pulmonary, which neither envelope schema structures |
 | Disease gates | `stageAtEntry`, `operability`, `residualDiseaseRule`, `vascularInvasion`, `imagingSelection[]`, `histologyRequired`, `marginRule`, `otherCriteria[]` | blueprint pillar 2, plus `marginRule` and `otherCriteria` |
 | Biomarker gates | `biomarkerGates[]`: `marker`, `requirement`, `specimen`, `collectionTiming`, `assay`, `positivityRule`, `requiredConfirmed` | blueprint pillar 2 |
 | Therapy | `therapyRules[]` (`agentOrClass`, `phase`, `rule`, `washoutWindow`, `note`), `crossover`, `responseAdaptedBranches[]`, `arms[]` with `schedules[]` carrying `cycles`, `fractions` and `calendarDuration` | `PRIOR_THERAPY_EXCLUSIONS` plus blueprint pillar 2 |
-| Caveats | `notes`, `unverified`, keyed by the legacy field name | both envelope schemas |
+| Caveats | `notes`, `unverified`, legacy keys on adapted rows and descriptive keys on the pilot | wave datasets |
 
-Cross-field checks: a randomized or single-arm protocol speaks as trial eligibility; a regulatory label as a label
-indication or a safety contraindication; a consensus vote as a consensus recommendation; a consensus level belongs only
-to a vote or a guideline; a single-arm protocol has no control arm; `ageMin` is not above `ageMax`; a window has a
-minimum or a maximum, in order; a schedule states something; a crossover rate needs crossover.
+### Authority and evidence
+
+Authored records require an authority. Trials specify eligibility. Labels specify indications or safety
+contraindications. Guidelines may carry recommendations or safety contraindications. A consensus vote
+supports a recommendation. Only guidelines and votes can contain consensus levels.
+
+The pilot needs three distinctions beyond the original authority and consensus vocabulary.
+
+1. The [OPBC panel](https://pmc.ncbi.nlm.nih.gov/articles/PMC6245050/) distinguished majority agreement
+   from consensus above 75%. The `consensus` level records that distinction without implying unanimity.
+2. The [Wu study](https://pubmed.ncbi.nlm.nih.gov/33423119/) was an `observational-cohort`.
+3. Its `conclusion-condition` records the circumstances under which the authors drew their conclusion.
+   It carries no prescriptive force.
+
+The biomarker vocabulary also distinguishes a required test from a required result. EA1131 required
+PAM50 testing and included both subtypes. ASPRIA describes a blood sample for ctDNA, so the pilot
+uses `blood-ctdna` and leaves the specific blood fraction open.
 
 ### Calendar duration
 
-`calendarDuration` (`value`, `unit`) sits beside `cycles` and `fractions` and is never computed from them. The
-brief-reconstruction miss (three of three) came from reading fractions as weeks. The pilot holds both where the sources
-give both: ASPRIA is 6 cycles and 18 weeks (the registry says "6 cycles (18 total weeks)"), the B-51 whole-breast course
-is 25 fractions over 5 weeks, then a boost over 1.5 weeks, and OlympiA's tablets are 52 weeks. EA1131's platinum arm is
-4 cycles with no calendar duration, because the sources give "every 3 weeks for 4 courses" and not a total.
+The schema keeps `calendarDuration` alongside `cycles` and `fractions`. It never calculates elapsed
+time from treatment counts. [ASPRIA](https://clinicaltrials.gov/study/NCT04434040) gives both six cycles
+and 18 weeks. The [B-51 report](https://pmc.ncbi.nlm.nih.gov/articles/PMC12269788/) describes 25 fractions
+and the [registry](https://clinicaltrials.gov/study/NCT01872975) gives five weeks plus a 1.5-week boost
+after lumpectomy. [OlympiA](https://pmc.ncbi.nlm.nih.gov/articles/PMC9126186/) specifies 52 weeks.
+The [EA1131 platinum schedule](https://clinicaltrials.gov/study/NCT02445391) gives four courses and
+their spacing. The pilot leaves total calendar duration unset.
 
-### Three additions to the blueprint's vocabularies
+### Quotations and field references
 
-Each is a value the pilot could not be filed without misstating a source.
-
-1. `consensusLevel` gains **`consensus`**. The OPBC panel defined a simple majority as 51 to 75% agreement and consensus
-   as agreement above 75%, and calls several results "consensus" and one "strong consensus". These labels do not establish unanimity. Filing
-   them under `unanimous` would invent a vote the paper does not report.
-2. `authorityKind` gains **`observational-cohort`**. One of the ten studies (the Wu matched cohort) has no protocol,
-   guideline or vote.
-3. `gateStrength` gains **`conclusion-condition`**, the only strength an observational report's conclusion can carry:
-   "as long as there is no involvement of NAC clinically or on imaging and if retroareolar margins are confirmed to be
-   negative". It binds nobody, which is the point of separating it from `safety-contraindication`.
-
-### `sources` is a superset of `QuoteSchema`
-
-`ProtocolSourceSchema` extends `QuoteSchema` with the three fields the envelope datasets already add to a quotation:
-`supports` (the field it carries), `section` (inclusion or exclusion) and `derivation`. A `QuoteSchema` object is a valid
-source (tested). `supports` keeps the legacy names on adapted rows (`ageMin`, `enrolled.cnsPercent`, `notes.cns`);
-`LEGACY_FIELD_TO_SPEC_PATH` and `specPathOfLegacyField` map them to spec paths. On the pilot, `supports` holds spec
-paths and the test checks that each one resolves to a value.
+`ProtocolSourceSchema` accepts a plain `QuoteSchema` object. Optional `supports`, `section` and
+`derivation` preserve the field names, inclusion or exclusion context and calculations in the wave
+data. `specPathOfLegacyField` translates those names into spec paths. Pilot quotations use spec
+paths directly. The test checks that each pilot path resolves.
 
 ## 3. Migration parity
 
@@ -82,38 +80,48 @@ row of the live data, so a field the adapter forgot would fail it.
 | Input | Rows | Specs |
 | --- | ---: | ---: |
 | Wave 15 envelopes | 18 | 18 |
-| Wave 16 envelopes (includes waves 23 to 26 and the pool-closure rows) | 675 | 675 |
-| Cohort-protocol rows (37 cohorts in 35 rows) | 35 | 35 |
+| Wave 16 aggregate excluding `poolEnvelopes` (includes waves 23 to 26) | 668 | 668 |
+| Cohort protocols (37 cohorts in 35 rows) | 35 | 35 |
+| **Subtotal outside `poolEnvelopes`** | **721** | **721** |
+| Additional `poolEnvelopes` within the Wave 16 aggregate | 7 | 7 |
 | `PRIOR_THERAPY_EXCLUSIONS` | 1 | 0 new, attached to `wave16:gyn-a18` |
 | **Total specs** | | **728** |
 
-**The 721 in the audit.** One way to reproduce the audit figure is to add 684 `cohortId:` lines across `*envelope*.ts` to the 37
-cohorts of the cohort-protocol rows. The audit does not specify its counting method. Parsed, the live data is 693 envelope rows (18 + 675) and 35 cohort-protocol rows
-covering 37 cohorts, 728 specs, naming 715 distinct cohorts. All 728 convert. The 684 and the 693
-differ because the 684 counts lines of source and the rows are parsed: some are built by a helper (the wave 23 thoracic
-file derives rows from Wave 15 protocols and maps one protocol over several cohort ids). The line count is the same at
-the audited commit `c667a362d` and at this base.
+**Counting the rows.** The audit gives 721 without a row manifest. The test reproduces 721/721 using the
+partition above and separately round-trips all seven pool envelopes. The actual wave arrays contain 693 rows
+(18 Wave 15 and 675 Wave 16, including the seven). Adding the 35 cohort protocols gives 728/728 rows across
+715 distinct cohorts. The raw Wave 24 NOA-08 capture gets its own round-trip check before the Wave 16
+supplement. These two versions represent one exported row. Counting source lines misses generated rows.
 
-**Fifteen cohorts have both a Wave 15 and a Wave 16 row.** None of the pairs is identical (seven differ only in their
-quotations, the rest also in `enrolled`, `notes`, `unverified` or a bound), and the adapter does not pick one: each stays a
-spec of its own (`wave15:<cohort>`, `wave16:<cohort>`), so the conversion loses nothing. Which row wins for those fifteen
-is an editorial decision for the owner of the envelope data, and a follow-up.
+Fifteen cohorts have a row in each wave array. Each capture keeps its own spec ID
+(`wave15:<cohort>` or `wave16:<cohort>`) and its own quotations and bounds.
 
-Across the 728 specs, 2,303 quotations carry over unchanged. Fields present: `fitness` 659, `cns` 397, `renal` 121,
-`cardiac` 87, `enrolled` 693, `notes` 174, `unverified` 489, `therapyRules` 1, `organNotes` 1.
+The 728 specs preserve 2,303 envelope quotations plus one quotation on the prior-therapy rule. The adapter
+attaches an exclusion only on a matching cohort and registry ID, preferring Wave 16. Otherwise it keeps a
+standalone spec so the exclusion cannot spread to another cohort sharing a protocol. The inverse restores
+the original order from each rule's source index.
 
-The adapter adds `gateStrength: "trial-eligibility"` to each, since an entry bar is that by definition, and leaves
-`authorityKind` unset: a registry envelope row does not say whether the trial randomised, and the adapter does not guess.
+The adapter sets `gateStrength` to `trial-eligibility` and leaves `authorityKind` unset because
+the envelope fields do not establish whether allocation was randomized.
 The strict `AuthoredProtocolSpecSchema` requires it, and the pilot meets it.
 
-Grounding parity: the spec's number guard is a superset of `envelopeNumberGrounding` (it also reads number words and
-mixed fractions), and the test requires that it grounds every figure the envelope guard grounds, on all 693 rows.
+The grounding test compares the legacy numeric fields on all 693 wave rows. Every figure grounded by
+`envelopeNumberGrounding` still passes. On authored specs, a quotation with `supports` must cover the
+field or a parent path. A therapy rule's own quotations only support that rule. The reader recognises
+number words through twelve and mixed fractions such as `1-1/2`.
+
+To reproduce the count report and typecheck together, run from the repository root.
+
+```sh
+uv run --script ~/.claude/skills/onco-modal-runner/scripts/onco_modal.py run --worktree "$PWD" \
+  --gates typecheck --cmd "parity=PROTOCOL_SPEC_PARITY=1 npx vitest run src/lib/reasoning/protocol-spec.test.ts"
+```
 
 ## 4. The ten-study pilot
 
 `protocolSpecsPilot` holds the ten studies of `protocols.ts`. Each carries the legacy paragraph unchanged as `summary`,
 typed fields, and verbatim quotations. `PILOT_LEGACY_PARITY` splits each paragraph into sentences (61 in all) and names
-the spec paths that carry each; the test checks that the sentences rejoin to the paragraph and that every path holds a
+the spec paths that carry each. The test checks that the sentences rejoin to the paragraph and that every path holds a
 value. `methodsFromSpecs(protocolSpecsPilot)` equals the legacy `methods` map.
 
 | Key | Study | `authorityKind` | Read for the quotations |
@@ -129,10 +137,10 @@ value. `methodsFromSpecs(protocolSpecsPilot)` equals the legacy `methods` map.
 | NCT04434040 | ASPRIA | single-arm-protocol | NCT04434040 |
 | NCT05633654 | ASCENT-05 | randomized-protocol | NCT05633654 |
 
-The pilot has 101 quotations. On 20 December 2026, 98 matched the retrieved Europe PMC, NCBI efetch and
-ClinicalTrials.gov v2 texts after Unicode normalization, removal of markdown escapes and whitespace normalization.
-Three more were checked against the published methods and guideline linked below.
-Z11102 is registered as NCT01556243 (its secondary id is ACOSOG-Z11102); the NCT numbers for B-51 and EA1131
+All 110 pilot quotations matched the cited PMC articles, PubMed abstracts (NCBI efetch) or
+ClinicalTrials.gov v2 fields on 20 December 2026 after removing Markdown escapes and collapsing whitespace.
+The source check was separate from Vitest, which checks the local data and its field references.
+Z11102 is registered as NCT01556243. The NCT numbers for B-51 and EA1131
 agree with the envelope rows already in the wave data, and the test checks the pilot against those rows' registry ids,
 ECOG bounds and clearance bounds.
 
@@ -143,49 +151,40 @@ The [EA1131 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC8577688/) specify 
 that the registry describes qualitatively. The [invasive cancer guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC4790083/)
 confirms the margin definition referenced by the DCIS guideline.
 
-Two limitations remain in `unverified`.
+The [EA1131 registry](https://clinicaltrials.gov/study/NCT02445391) lists the basal-like comparison under
+primary objectives and the non-basal-like comparison under exploratory objectives. The publication also
+confirms the postoperative chemotherapy restriction. The [Z11102 paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10256355/)
+describes an amendment reducing separation on imaging to 2 cm. Its registry uses a strict preoperative
+threshold and an inclusive final pathology threshold. The pilot preserves the distinction.
 
-- **EA1131.** The paper reports nonbasal outcomes. The legacy paragraph calls that analysis exploratory, a
-  designation we could not verify. The parity map retains that caveat.
-- **CREATE-X.** The pilot used the abstract. The separate `create-x-itt` cohort protocol carries age,
+Two entry questions remain in `unverified`.
+
+- **CREATE-X** uses the abstract. The separate `create-x-itt` cohort protocol carries age,
   performance status and clearance bounds.
-
-The pilot preserves three differences between the sources and the paragraphs.
-Z11102's registry gives "more than 2 cm" of normal tissue before surgery and "a minimum of 2 cm" on final pathology (the
-paragraph says at least 2 cm); EA1131 bars "adjuvant chemotherapy after surgery other than that specified in this
-protocol" (the paragraph says no postoperative chemotherapy before entry); ASCENT-05's registry says "Age > 18 years" and
-the minimum-age field says 18, so the pilot records no age floor for it.
+- **ASCENT-05** lists 18 years in its minimum-age field and requires age over 18 in its inclusion text.
+  The pilot leaves the inclusive floor unset and links both fields.
 
 The pilot also records what the paragraphs omit and the sources state: Z11102's ECOG 0 to 2, ASPRIA's clearance floor,
 OlympiA's capecitabine bar, EA1131's observation arm closed to accrual in 2016, and ASCENT-05's LVEF floor.
 
 ## 5. Retiring `protocols.ts`
 
-`protocols.ts` is imported by `scripts/eval-agent-ablation/corpus.ts` (the `methods` map behind the `protocols` flag) and
-by `ablation.test.ts`. The steps, none taken here:
+1. In `scripts/eval-agent-ablation/corpus.ts`, import the pilot and `methodsFromSpecs`. Initialise
+   `const methods = methodsFromSpecs(protocolSpecsPilot)` and keep the current opt-in lookup.
+2. Update the dynamic import in `ablation.test.ts`. Check opt-in behaviour and source restrictions,
+   then verify that the judgment input bundle is unchanged.
+3. Keep the comparison against `protocols.ts` for one release. Before deleting it, snapshot the
+   legacy keys and paragraphs independently and switch the parity test to that fixture.
+4. Remove the legacy module once all consumers have switched. Rendering new prose from structured
+   data would change the judgment input and would require a fresh eval receipt.
 
-1. In `corpus.ts`, replace `import { methods } from "./protocols"` with
-   `methodsFromSpecs(protocolSpecsPilot)`. The map is identical, so the judgment snapshot's input bundle is unchanged and
-   no eval receipt is invalidated.
-2. Change `ablation.test.ts` to import the same.
-3. Keep the parity tests in `protocol-spec.test.ts` for one release. They compare against `protocols.ts`, so they go with
-   it: delete the file and the `legacyMethods` import together and the parity check becomes a snapshot of the summaries.
-4. Delete `protocols.ts`.
+## 6. Boundaries
 
-What the replacement serves that the file could not: each study's gates, rules and arms as typed fields; the verbatim
-quotation behind each; the distinction between a vote, a guideline, a cohort and a trial's entry bar; and an explicit list
-of what was not confirmed. A later change can serve `protocolSpecsPilot` through `get_entity` and `get_cohort` and drop the
-paragraph for a rendering of the structure. Doing that would change the snapshot text and needs a fresh eval receipt, which
-is why it is separate from the retirement.
-
-## 6. What is not done
-
-- No reader moves to `ProtocolSpec`. `enrolment-envelope.ts` still reads the legacy shapes.
-- `Trial.eligibility` and `Cohort.envelope` are not yet joined to a spec, and `get_entity` and `get_cohort` do not serve
-  it. Joining is by `cohortIds` and `trialId`, which the adapter fills.
-- The fifteen cohorts with two rows need an editorial decision.
-- Hepatic, pulmonary, `crossover` and `responseAdaptedBranches` are in the schema and tested on synthetic data. Only
-  ASPRIA has a pulmonary block, and no source in the pilot states a Child-Pugh class, a crossover rate or a
-  response-adapted branch, so none is invented.
-- The enrolled figures of the pilot studies are not encoded: none is needed by the paragraphs.
-- Convex edition storage (Pillar 7 of the audit) is out of scope.
+- `enrolment-envelope.ts` still evaluates the legacy data. No patient evaluation changes here.
+- Joining to `Trial.eligibility`, `Cohort.envelope`, `get_entity` and `get_cohort` remains future work.
+  Wave rows carry `cohortIds` and `nctId`. Cohort protocols carry `cohortIds` and `trialId`.
+  A reader must decide how to present the fifteen overlapping captures.
+- Synthetic tests cover hepatic, pulmonary, crossover and response-adapted fields. The pilot
+  includes ASPRIA's pulmonary criteria and leaves the other three blocks unset.
+- The pilot focuses on the ten methods paragraphs. Enrolled actuals remain on legacy records and
+  their adapted specs. Convex edition storage is outside this change.

@@ -17,15 +17,14 @@ import {
  * the legacy summaries. Every quotation was matched on 20 December 2026
  * against the text retrieved that day (markdown escapes removed, spaces collapsed).
  *
- * WHAT COULD NOT BE VERIFIED is in `unverified`, keyed by a short name, and is carried by the parity map like any other
- * path so that the paragraph's claim is neither dropped nor passed off as sourced:
- *   - EA1131 reports nonbasal results but we could not verify the exploratory designation.
+ * CREATE-X bounds beyond the abstract and the conflicting ASCENT-05 age fields are flagged separately.
  */
 
 const CHECKED_ON = "2026-12-20";
 
 const registry = (nct: string, field: string, supports: string[], text: string): ProtocolSource => ({
   label: `ClinicalTrials.gov ${nct}, ${field}`, url: `https://clinicaltrials.gov/study/${nct}`, text, checkedOn: CHECKED_ON, supports,
+  ...(/inclusion criteria/.test(field) ? { section: "inclusion" } : /exclusion criteria/.test(field) ? { section: "exclusion" } : {}),
 });
 const pmc = (id: string, label: string, supports: string[], text: string): ProtocolSource => ({
   label, url: `https://pmc.ncbi.nlm.nih.gov/articles/${id}/`, text, checkedOn: CHECKED_ON, supports,
@@ -95,7 +94,11 @@ const z11102: ProtocolSpecInput = {
   studyLabel: "ACOSOG Z11102 (Alliance): breast-conserving therapy for multiple ipsilateral breast cancer",
   summary: "Z11102 as amended. Age at least 40, two or three biopsy-proven ipsilateral sites in up to two quadrants, at least one invasive and others invasive or DCIS. Largest single lesion up to 5 cm, at least 2 cm normal tissue between sites. cN0–1. No known BRCA mutation, current implant, contralateral disease or neoadjuvant systemic treatment. MRI became optional. Whole-breast irradiation with boosts to each bed. Single arm with exploratory MRI analysis.",
   authorityKind: "single-arm-protocol", gateStrength: "trial-eligibility",
-  amendments: [{ label: "MRI optional", change: "Preoperative MRI became optional in May 2015.", affects: ["diseaseGates.imagingSelection[0].requirement"] }],
+  amendments: [
+    { label: "MRI optional", change: "Preoperative MRI became optional in May 2015.", affects: ["diseaseGates.imagingSelection[0].requirement"] },
+    { label: "Separation on imaging", change: "In September 2013 the protocol reduced the separation from 3 cm to 2 cm.", affects: ["diseaseGates.otherCriteria[1]"] },
+  ],
+  notes: { mriAnalysis: "The analysis by preoperative MRI use was exploratory." },
   fitness: { ageMin: 40, ecogMax: 2 },
   diseaseGates: {
     stageAtEntry: { basis: "clinical", stages: ["cN0", "cN1"], text: "cN0 or cN1 disease" },
@@ -105,7 +108,7 @@ const z11102: ProtocolSpecInput = {
     imagingSelection: [{ modality: "MRI", requirement: "optional", text: "mammogram +/- MRI" }],
     otherCriteria: [
       { criterion: "Two or three biopsy-proven foci in no more than two quadrants", requirement: "required" },
-      { criterion: "Normal breast tissue between foci (more than 2 cm before surgery, a minimum of 2 cm on final pathology)", requirement: "required" },
+      { criterion: "The amended protocol describes 2 cm between sites on imaging. The registry specifies more than 2 cm before surgery and at least 2 cm on final pathology.", requirement: "required" },
       { criterion: "Largest single focus over 5 cm on preoperative imaging", requirement: "excluded" },
       { criterion: "Breast implants at the time of diagnosis", requirement: "excluded" },
       { criterion: "Lobular carcinoma in situ, DCIS or invasive cancer in the opposite breast", requirement: "excluded" },
@@ -143,13 +146,15 @@ const z11102: ProtocolSpecInput = {
     registry("NCT01556243", "exclusion criteria", ["therapyRules[1]"], "Partial Breast Radiation - Planned partial breast radiation."),
     registry("NCT01556243", "exclusion criteria", ["biomarkerGates[0]"],
       "Known BRCA Mutations - Patients with known BRCA mutations. Patients who are not tested or whose testing result is not returned at the time of registration are not excluded from registering to this study."),
-    pmc("PMC10256355", "Boughey et al., J Clin Oncol 2023 (ACOSOG Z11102), abstract", ["authorityKind", "therapyRules[2]", "arms[0]"],
+    pmc("PMC10256355", "Boughey et al., J Clin Oncol 2023 (ACOSOG Z11102), abstract", ["authorityKind", "arms[0]"],
       "ACOSOG Z11102 (Alliance) is a phase II, single-arm, prospective trial designed to evaluate oncologic outcomes in patients undergoing BCT for MIBC."),
     pmc("PMC10256355", "Boughey et al., J Clin Oncol 2023 (ACOSOG Z11102), abstract", ["therapyRules[2]", "arms[0]"],
       "Patients underwent lumpectomies with negative margins followed by whole breast radiation with boost to all lumpectomy beds."),
+    pmc("PMC10256355", "Boughey et al., ACOSOG Z11102, Patients and Methods", ["amendments[1]", "diseaseGates.otherCriteria[1]"],
+      "The original Protocol (online only) required 3 cm of normal tissue between the sites of disease on imaging, and this was decreased to 2 cm with an amendment in September 2013."),
     pmc("PMC10256355", "Boughey et al., ACOSOG Z11102, Patients and Methods", ["amendments[0]", "diseaseGates.imagingSelection[0]"],
       "The preoperative breast MRI was made optional with an amendment in May 2015 to enhance accrual."),
-    pmc("PMC10256355", "Boughey et al., J Clin Oncol 2023 (ACOSOG Z11102), abstract", ["diseaseGates.imagingSelection[0]"],
+    pmc("PMC10256355", "Boughey et al., J Clin Oncol 2023 (ACOSOG Z11102), abstract", ["notes.mriAnalysis"],
       "Exploratory analysis showed that the 5-year LR rate in patients without preoperative magnetic resonance imaging (MRI; n = 15) was 22.6% compared with 1.7% in patients with a preoperative MRI (n = 189; P = .002)."),
   ],
 };
@@ -169,7 +174,7 @@ const dcis: ProtocolSpecInput = {
     marginRule: { rule: "minimum-negative-width", minWidthMm: 2, appliesTo: "DCIS treated with breast-conserving surgery and whole-breast irradiation" },
     otherCriteria: [
       { criterion: "Ink on DCIS is a positive margin", requirement: "excluded" },
-      { criterion: "Negative margins under 2 mm are not on their own an indication for mastectomy; re-excision is a judgment weighing recurrence risk, cosmetic impact and life expectancy", requirement: "permitted" },
+      { criterion: "Negative margins under 2 mm are not on their own an indication for mastectomy; weigh residual calcifications, extent of DCIS near the margin, remaining breast tissue, cosmetic impact and life expectancy when considering re-excision", requirement: "permitted" },
       { criterion: "Invasive carcinoma with a DCIS component, regardless of extent: the invasive cancer margin guideline applies (no ink on tumor)", requirement: "required" },
     ],
   },
@@ -188,7 +193,7 @@ const dcis: ProtocolSpecInput = {
     pmc("PMC4790083", "SSO-ASTRO invasive breast cancer margin guideline, recommendations", ["diseaseGates.otherCriteria[2]"],
       "Negative margins (no ink on tumor) minimize the risk of IBTR."),
     pmc("PMC5477830", "SSO–ASTRO–ASCO DCIS margin guideline, discussion", ["diseaseGates.otherCriteria[2]"],
-      "when considering margin width for an invasive cancer with a DCIS component, regardless of extent, the MP felt that the invasive cancer guideline"),
+      "when considering margin width for an invasive cancer with a DCIS component, regardless of extent, the MP felt that the invasive cancer guideline33 was applicable"),
   ],
 };
 
@@ -230,7 +235,10 @@ const b51: ProtocolSpecInput = {
     {
       key: "rni", label: "Regional nodal irradiation", role: "experimental",
       regimen: "Chest-wall plus regional nodal irradiation after mastectomy, or regional nodal irradiation added to whole-breast irradiation after lumpectomy",
-      schedules: [{ fractions: 25, calendarDuration: { value: 5, unit: "weeks" }, description: "50 Gy in 25 fractions" }],
+      schedules: [
+        { fractions: 25, calendarDuration: { value: 5, unit: "weeks" }, description: "50 Gy in 25 fractions" },
+        { calendarDuration: { value: 1.5, unit: "weeks" }, description: "Boost to the lumpectomy cavity after lumpectomy" },
+      ],
     },
   ],
   notes: { residualDiseaseRule: "ypN0(i+) status was not collected at enrolment, so the share of such patients and their outcomes are not known." },
@@ -254,7 +262,7 @@ const b51: ProtocolSpecInput = {
       "Lumpectomy patients undergo whole breast radiation therapy using IMRT or 3D-CRT once daily 5 days a week for 5 weeks followed by a radiation therapy boost to the lumpectomy cavity once daily 5 days a week for 1-1/2 weeks."),
     pmc("PMC12269788", "NSABP B-51 (Mamounas et al.), methods, radiotherapy", ["arms[1]"],
       "Patients assigned to receive regional nodal irradiation received 50 Gy in 25 fractions delivered to the retained portion of level I to III axillary nodes after sentinel-lymph-node biopsy or axillary-lymph-node dissection, supraclavicular nodes, and internal mammary nodes within the first three to four intercostal spaces, along with the chest wall after mastectomy or the whole breast after lumpectomy."),
-    registry("NCT01872975", "arm group 2A", ["arms[1].schedules[0]"],
+    registry("NCT01872975", "arm group 2A", ["arms[1].schedules[0]", "arms[1].schedules[1]"],
       "Lumpectomy patients undergo regional nodal radiation therapy with whole breast radiation therapy using IMRT or 3D-CRT once daily 5 days a week for 5 weeks followed by a radiation therapy boost to the lumpectomy cavity once daily 5 days a week for 1-1/2 weeks."),
   ],
 };
@@ -275,7 +283,7 @@ const olympia: ProtocolSpecInput = {
     },
     { marker: "HER2", requirement: "required-negative" },
     {
-      marker: "ER and PR (hormone-receptor status)", requirement: "permitted",
+      marker: "ER or PR (hormone-receptor status)", requirement: "permitted",
       positivityRule: { text: "Hormone-receptor positivity cutoff, local results", comparator: ">=", thresholdPercent: 1 },
     },
   ],
@@ -317,7 +325,7 @@ const olympia: ProtocolSpecInput = {
     pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.residualDiseaseRule"],
       "Patients who were treated with neoadjuvant chemotherapy were required to have residual invasive breast cancer in the breast or resected lymph nodes (i.e., no pathological complete response from neoadjuvant therapy)."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), methods, patients and eligibility criteria", ["diseaseGates.otherCriteria[0]"],
-      "Those who were treated with neoadjuvant chemotherapy were required to have not had a pathological complete response with a CPS+EG score of 3 or higher."),
+      "Patients who were treated with adjuvant chemotherapy for hormone-receptor–positive, HER2negative breast cancer were required to have at least four pathologically confirmed positive lymph nodes. Those who were treated with neoadjuvant chemotherapy were required to have not had a pathological complete response with a CPS+EG score of 3 or higher."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), discussion", ["therapyRules[4]"], "Postneoadjuvant capecitabine was not permitted in the OlympiA trial, because this therapy was not the standard of care when the trial was designed."),
     pmc("PMC9126186", "OlympiA (Tutt et al.), methods, randomization and treatment", ["arms[0]", "arms[1]"],
       "Patients were randomly assigned in a 1:1 ratio to receive olaparib (300 mg) or matching placebo tablets taken orally twice daily for 52 weeks."),
@@ -375,8 +383,8 @@ const ea1131: ProtocolSpecInput = {
     },
     { marker: "HER2", requirement: "required-negative" },
     {
-      marker: "PAM50 subtype (basal or nonbasal) of the residual disease", requirement: "permitted", specimen: "tumour-tissue", collectionTiming: "post-neoadjuvant",
-      assay: "PAM50 analysis by digital mRNA quantitation on the formalin-fixed paraffin-embedded residual tumour", requiredConfirmed: true,
+      marker: "PAM50 subtype (basal or nonbasal) of the residual disease", requirement: "testing-required", specimen: "tumour-tissue", collectionTiming: "post-neoadjuvant",
+      assay: "PAM50 analysis by digital mRNA quantitation on the formalin-fixed paraffin-embedded residual tumour",
     },
   ],
   therapyRules: [
@@ -395,8 +403,8 @@ const ea1131: ProtocolSpecInput = {
       schedules: [{ cycles: 6, description: "Every 3 weeks for up to 6 courses" }],
     },
   ],
-  unverified: {
-    nonbasalAnalysis: "The paper reports nonbasal results. We could not verify that the authors classified this analysis as exploratory.",
+  notes: {
+    analysis: "The platinum versus capecitabine comparison of invasive disease-free survival was primary in residual basal-like disease and exploratory in residual non-basal-like disease.",
   },
   sources: [
     registry("NCT02445391", "inclusion criteria", ["fitness.ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status 0 or 1 within 2 weeks prior to screening"),
@@ -424,7 +432,13 @@ const ea1131: ProtocolSpecInput = {
     registry("NCT02445391", "arm groups", ["arms[0]"], "Arm A (observation) (closed to accrual 05/16/2016)"),
     registry("NCT02445391", "arm groups", ["arms[1]"], "Patients receive cisplatin IV or carboplatin IV on day 1. Treatment repeats every 3 weeks for 4 courses in the absence of disease progression or unacceptable toxicity."),
     registry("NCT02445391", "arm groups", ["arms[2]"], "Patients receive capecitabine PO BID on days 1-14. Treatment repeats every 3 weeks for up to 6 courses in the absence of disease progression or unacceptable toxicity."),
-    pmc("PMC8577688", "Mayer et al., J Clin Oncol 2021 (EA1131), abstract", ["arms[1]", "arms[2]", "unverified.nonbasalAnalysis"],
+    registry("NCT02445391", "detailed description", ["notes.analysis", "arms[1]", "arms[2]", "authorityKind"],
+      "PRIMARY OBJECTIVES: I. To compare the invasive disease-free survival (IDFS) in triple-negative breast cancer (TNBC) patients with residual basal-like disease after neoadjuvant chemotherapy who are randomized to post-preoperative platinum based chemotherapy with those who are randomized to capecitabine."),
+    registry("NCT02445391", "detailed description", ["notes.analysis", "arms[1]", "arms[2]"],
+      "EXPLORATORY OBJECTIVES: I. To compare the IDFS in TNBC patients with residual non-basal-like disease after neoadjuvant chemotherapy who are randomized to post-preoperative platinum based chemotherapy with those who are randomized to capecitabine."),
+    pmc("PMC8577688", "Mayer et al., EA1131, eligibility", ["therapyRules[1]", "therapyRules[2]"],
+      "No chemotherapy or investigational agents after surgery and no capecitabine or platinum chemotherapy before surgery was allowed."),
+    pmc("PMC8577688", "Mayer et al., J Clin Oncol 2021 (EA1131), abstract", ["biomarkerGates[2]"],
       "TNBC subtype (basal v nonbasal) was determined by PAM50 in the residual disease."),
   ],
 };
@@ -459,7 +473,7 @@ const asp: ProtocolSpecInput = {
       assay: "Local pathology per ASCO/CAP: in situ hybridization non-amplified, or IHC 0 or 1+", requiredConfirmed: false,
     },
     {
-      marker: "ctDNA (any tumour-specific mutation)", requirement: "required-positive", specimen: "plasma-ctdna", collectionTiming: "post-all-local-therapy",
+      marker: "ctDNA (any tumour-specific mutation)", requirement: "required-positive", specimen: "blood-ctdna", collectionTiming: "post-all-local-therapy",
       assay: "Blood sample after completion of all local and systemic neoadjuvant therapy (preoperative chemotherapy, surgery and radiation); detection of any tumour-specific mutation is positive",
       requiredConfirmed: true,
     },
@@ -490,6 +504,8 @@ const asp: ProtocolSpecInput = {
     registry("NCT04434040", "inclusion criteria", ["biomarkerGates[0]"],
       "ER and PR negative in primary tumor pre-treatment defined as < 10% of cells expressing hormonal receptors via IHC analysis by local laboratory assessment."),
     registry("NCT04434040", "inclusion criteria", ["biomarkerGates[1]"], "HER2 negative in primary tumor pre-treatment by local pathology assessed according to current ASCO/CAP guidelines:"),
+    registry("NCT04434040", "inclusion criteria", ["biomarkerGates[1]"], "In situ hybridization non-amplified (ratio of HER2 to CEP17 < 2.0 or single probe average HER2 gene copy number < 4 signals/cell), OR"),
+    registry("NCT04434040", "inclusion criteria", ["biomarkerGates[1]"], "Immunohistochemistry (IHC) 0 or IHC 1+."),
     registry("NCT04434040", "inclusion criteria", ["therapyRules[0]"], "Patients must have received neoadjuvant chemotherapy prior to breast surgery."),
     registry("NCT04434040", "inclusion criteria", ["therapyRules[4]", "diseaseGates.marginRule"],
       "Patients must be within 4 months of completion of all locoregional therapy (either last surgery or last dose of radiation, whichever is later) . Definitive breast surgery must have been performed and includes lumpectomy or mastectomy with pathologically clear margins (i.e. no ink on tumor)."),
@@ -502,6 +518,8 @@ const asp: ProtocolSpecInput = {
     registry("NCT04434040", "exclusion criteria", ["diseaseGates.otherCriteria[0]"], "Clinical or radiographic evidence of metastatic disease"),
     registry("NCT04434040", "exclusion criteria", ["pulmonary"],
       "History of idiopathic pulmonary fibrosis, organizing pneumonia (e.g., bronchiolitis obliterans), drug-induced pneumonitis, or idiopathic pneumonitis, or evidence of active pneumonitis on screening chest computed tomography scan. History of radiation pneumonitis in the radiation field (fibrosis) is permitted."),
+    registry("NCT04434040", "arm groups", ["arms[0].regimen"], "Atezolizumab intravenously (IV) at a pre-determined dose on day 1 in a 21-day cycle"),
+    registry("NCT04434040", "arm groups", ["arms[0].regimen"], "Sacituzumab govitecan: intravenously (IV) at a pre-determined dose on days 1 and 8 in a 21-day cycle"),
     registry("NCT04434040", "arm groups", ["arms[0]"], "Atezolizumab and Sacituzumab govitecan treatment will continue for 6 cycles (18 total weeks)."),
   ],
 };
@@ -516,6 +534,7 @@ const ascent05: ProtocolSpecInput = {
   authorityKind: "randomized-protocol", gateStrength: "trial-eligibility",
   fitness: { ecogMax: 1 },
   cardiac: { lvefMin: 50 },
+  unverified: { ageMin: "The registry minimum age is 18 years, but the inclusion text says over 18. The boundary is unresolved." },
   diseaseGates: {
     residualDiseaseRule: {
       requirement: "required", after: "neoadjuvant therapy and surgery",
@@ -554,7 +573,8 @@ const ascent05: ProtocolSpecInput = {
   sources: [
     registry("NCT05633654", "official title", ["studyLabel", "authorityKind"],
       "A Randomized, Open-label, Phase 3 Study of Adjuvant Sacituzumab Govitecan and Pembrolizumab Versus Treatment of Physician's Choice in Patients With Triple Negative Breast Cancer Who Have Residual Invasive Disease After Surgery and Neoadjuvant Therapy"),
-    registry("NCT05633654", "key inclusion criteria", ["diseaseGates.residualDiseaseRule"],
+    registry("NCT05633654", "minimum age field", ["unverified.ageMin"], "18 Years"),
+    registry("NCT05633654", "key inclusion criteria", ["diseaseGates.residualDiseaseRule", "unverified.ageMin"],
       "Age > 18 years, with residual invasive triple negative breast cancer (TNBC) in the breast or lymph nodes after neoadjuvant therapy and surgery:"),
     registry("NCT05633654", "key inclusion criteria", ["biomarkerGates[0]", "biomarkerGates[1]"],
       "TNBC criteria for the study is defined as estrogen receptor (ER) and progesterone receptor (PR) ≤ 10%, human epidermal growth factor receptor 2 (HER2)-negative per American Society of Clinical Oncology and College of American Pathologists (ASCO/CAP) guidelines (immunohistochemistry (IHC) and/or in situ hybridization (ISH))."),
@@ -618,12 +638,12 @@ export const PILOT_LEGACY_PARITY: Readonly<Record<string, readonly LegacyClause[
   "36977292": [
     clause("Z11102 as amended.", "studyLabel", "amendments[0]"),
     clause("Age at least 40, two or three biopsy-proven ipsilateral sites in up to two quadrants, at least one invasive and others invasive or DCIS.", "fitness.ageMin", "diseaseGates.histologyRequired", "diseaseGates.otherCriteria[0]"),
-    clause("Largest single lesion up to 5 cm, at least 2 cm normal tissue between sites.", "diseaseGates.otherCriteria[1]", "diseaseGates.otherCriteria[2]"),
+    clause("Largest single lesion up to 5 cm, at least 2 cm normal tissue between sites.", "diseaseGates.otherCriteria[1]", "amendments[1]", "diseaseGates.otherCriteria[2]"),
     clause("cN0–1.", "diseaseGates.stageAtEntry"),
     clause("No known BRCA mutation, current implant, contralateral disease or neoadjuvant systemic treatment.", "biomarkerGates[0]", "diseaseGates.otherCriteria[3]", "diseaseGates.otherCriteria[4]", "therapyRules[0]"),
     clause("MRI became optional.", "amendments[0]", "diseaseGates.imagingSelection[0]"),
     clause("Whole-breast irradiation with boosts to each bed.", "therapyRules[2]", "arms[0]"),
-    clause("Single arm with exploratory MRI analysis.", "authorityKind", "diseaseGates.imagingSelection[0]"),
+    clause("Single arm with exploratory MRI analysis.", "authorityKind", "notes.mriAnalysis"),
   ],
   "27528719": [
     clause("Joint guideline, whole-breast irradiation.", "studyLabel", "authorityKind"),
@@ -660,7 +680,7 @@ export const PILOT_LEGACY_PARITY: Readonly<Record<string, readonly LegacyClause[
     clause("EA1131.", "studyLabel"),
     clause("Stage II–III TNBC after taxane-based treatment, no preoperative platinum or capecitabine, no postoperative chemotherapy before entry.", "diseaseGates.stageAtEntry", "biomarkerGates[0]", "biomarkerGates[1]", "therapyRules[0]", "therapyRules[1]", "therapyRules[2]"),
     clause("Required a contiguous residual invasive breast focus at least 1 cm with over 20% of nucleated cells malignant, regardless of nodes.", "diseaseGates.residualDiseaseRule.minInvasiveSizeCm", "diseaseGates.residualDiseaseRule.text", "diseaseGates.residualDiseaseRule.minCellularityPercent", "diseaseGates.residualDiseaseRule.cellularityExclusive"),
-    clause("Primary platinum vs capecitabine analysis in PAM50 basal disease, nonbasal exploratory.", "biomarkerGates[2]", "arms[1]", "arms[2]", "unverified.nonbasalAnalysis"),
+    clause("Primary platinum vs capecitabine analysis in PAM50 basal disease, nonbasal exploratory.", "biomarkerGates[2]", "arms[1]", "arms[2]", "notes.analysis"),
   ],
   NCT04434040: [
     clause("ASPRIA.", "studyLabel"),

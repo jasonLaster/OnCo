@@ -21,7 +21,7 @@ import type { Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-schema
  *
  * Conventions kept from the envelopes:
  *  - Bounds are inclusive unless an `exclusive` flag says the floor itself is out (`CrCl > 60`, `LVEF <= 45` excluded).
- *  - Every figure must appear in a quotation (`protocolSpecNumberGrounding`). A default is not a quotation.
+ *  - Check numeric fields against quotations separately (`protocolSpecNumberGrounding`). A default is not a quotation.
  *  - `unverified` says where a limit must exist but could not be read. It is never a place to park a guess.
  *  - `ProtocolSource.supports` names the legacy field a quotation carries (`ageMin`, `enrolled.cnsPercent`, `notes.cns`).
  *    `LEGACY_FIELD_TO_SPEC_PATH` maps each of them to its place in the spec.
@@ -29,7 +29,6 @@ import type { Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-schema
 
 const label = z.string().min(1);
 const percent = z.number().min(0).max(100);
-const isoDate = z.iso.date();
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Normative provenance
@@ -112,7 +111,7 @@ export const TIME_UNITS = ["days", "weeks", "months", "years"] as const;
 
 /**
  * Elapsed calendar time, never converted from cycles or fractions. A radiotherapy course of 15 fractions is not "3
- * weeks" unless the source says so, and the brief-reconstruction eval failed three of three times on exactly that.
+ * weeks" unless the source says so, so brief reconstruction must keep both measures separate.
  */
 export const CalendarDurationSchema = z.strictObject({
   value: z.number().positive(),
@@ -172,7 +171,7 @@ export const TherapyRuleSchema = z.strictObject({
   rule: z.enum(THERAPY_RULE_KINDS),
   washoutWindow: TimeWindowSchema.optional(),
   note: label.optional(),
-  historyAtom: z.strictObject({ atom: label, outside: z.array(label).min(1), bound: label }).optional(),
+  historyAtom: z.strictObject({ atom: label, outside: z.array(label).min(1), bound: label, sourceIndex: z.number().int().nonnegative().optional() }).optional(),
   sources: z.array(ProtocolSourceSchema).min(1).optional(),
 });
 export type TherapyRule = z.infer<typeof TherapyRuleSchema>;
@@ -246,13 +245,13 @@ export const DiseaseGatesSchema = z.strictObject({
 });
 export type DiseaseGates = z.infer<typeof DiseaseGatesSchema>;
 
-export const SPECIMENS = ["germline-blood", "tumour-tissue", "plasma-ctdna", "other"] as const;
+export const SPECIMENS = ["germline-blood", "tumour-tissue", "blood-ctdna", "plasma-ctdna", "other"] as const;
 export const COLLECTION_TIMINGS = ["pretreatment", "at-diagnosis", "post-neoadjuvant", "post-all-local-therapy", "other"] as const;
 
 /** A marker gate: what is tested, in what, when, by which assay, and by what cut-off a result counts as positive. */
 export const BiomarkerGateSchema = z.strictObject({
   marker: label,
-  requirement: z.enum(["required-positive", "required-negative", "excluded", "permitted"]),
+  requirement: z.enum(["required-positive", "required-negative", "testing-required", "excluded", "permitted"]),
   specimen: z.enum(SPECIMENS).optional(),
   collectionTiming: z.enum(COLLECTION_TIMINGS).optional(),
   assay: label.optional(),
@@ -335,7 +334,7 @@ export const ProtocolSpecBaseSchema = z.strictObject({
   nctId: z.string().regex(/^NCT\d{8}$/).optional(),
   pmid: z.string().regex(/^\d{1,9}$/).optional(),
   studyLabel: label.optional(),
-  /** A short human summary. The structured fields are normative; the summary only reads them back. */
+  /** Legacy prose for snapshot parity. Use structured fields and caveats for interpretation. */
   summary: label.optional(),
 
   // Normative provenance.
@@ -378,6 +377,11 @@ export const ProtocolSpecBaseSchema = z.strictObject({
 function authorityIssues(s: z.infer<typeof ProtocolSpecBaseSchema>): string[] {
   const out: string[] = [];
   const kind = s.authorityKind;
+  if (s.origin === "authored" && !kind) out.push("An authored spec names its authority kind.");
+  if (s.origin !== "authored" && s.gateStrength !== "trial-eligibility") out.push("Legacy envelopes encode trial eligibility.");
+  if (kind === "guideline" && s.gateStrength !== "consensus-recommendation" && s.gateStrength !== "safety-contraindication") {
+    out.push("A guideline states a recommendation or safety contraindication.");
+  }
   if ((kind === "randomized-protocol" || kind === "single-arm-protocol") && s.gateStrength !== "trial-eligibility") {
     out.push(`A ${kind} speaks as trial eligibility, not ${s.gateStrength}.`);
   }
@@ -411,7 +415,7 @@ export type ProtocolSpecInput = z.input<typeof ProtocolSpecSchema>;
  * A spec that names its authority kind: what every hand-encoded study must do. Adapted envelopes cannot (the legacy
  * row does not say whether the trial randomised), so `ProtocolSpecSchema` leaves it optional.
  */
-export const AuthoredProtocolSpecSchema = ProtocolSpecSchema.refine(s => s.authorityKind !== undefined, "An authored spec names its authority kind.");
+export const AuthoredProtocolSpecSchema = ProtocolSpecSchema.safeExtend({ origin: z.literal("authored"), authorityKind: z.enum(AUTHORITY_KINDS) });
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Legacy shapes and the field map
@@ -435,7 +439,7 @@ export function specPathOfLegacyField(field: string): string | undefined {
   const [head, ...rest] = field.split(".");
   if (head === "notes" || head === "unverified") return field;
   const mapped = LEGACY_FIELD_TO_SPEC_PATH[head];
-  return mapped === undefined ? undefined : [mapped, ...(head === "enrolled" ? rest : [])].join(".");
+  return mapped === undefined ? undefined : [mapped, ...rest].join(".");
 }
 
 type EnvelopeSource = Wave16Envelope["sources"][number];
@@ -502,11 +506,11 @@ export function cohortProtocolToSpec(row: CohortProtocolRow): ProtocolSpec {
  * A prior-therapy bar as a therapy rule. `agentOrClass` is the bar's own words without the leading "no": the legacy row
  * has no separate agent field, and a name made up here would be a claim the source does not make.
  */
-export function priorTherapyExclusionToRule(x: PriorTherapyExclusion): TherapyRule {
+export function priorTherapyExclusionToRule(x: PriorTherapyExclusion, sourceIndex?: number): TherapyRule {
   return TherapyRuleSchema.parse({
     agentOrClass: x.bound.replace(/^no\s+/i, ""), phase: "prior", rule: "excluded",
-    historyAtom: { atom: x.atom, outside: [...x.outside], bound: x.bound },
-    sources: x.sources.map(s => sourceOf(s as EnvelopeSourceLike)),
+    historyAtom: { atom: x.atom, outside: [...x.outside], bound: x.bound, sourceIndex },
+    sources: x.sources.map(sourceOf),
   });
 }
 
@@ -530,8 +534,8 @@ export type ProtocolSpecBuild = {
 /**
  * Every legacy row as a validated spec, one spec per envelope row (a cohort with both a Wave 15 and a Wave 16 row keeps
  * both: each is a distinct captured record and the adapter does not choose between them). A prior-therapy exclusion is
- * attached to the Wave 16 spec for the same cohort and registry id, else to a Wave 15 or cohort-protocol spec for it,
- * else it becomes a spec of its own.
+ * attached only on an exact cohort and registry match, preferring Wave 16. A cohort protocol lacks a registry
+ * id and may cover other cohorts. Keep the rule standalone in that case so it cannot apply to a sibling cohort.
  */
 export function buildProtocolSpecs(input: ProtocolSpecInputs): ProtocolSpecBuild {
   const specs: ProtocolSpec[] = [
@@ -540,16 +544,20 @@ export function buildProtocolSpecs(input: ProtocolSpecInputs): ProtocolSpecBuild
     ...input.cohortProtocols.map(cohortProtocolToSpec),
   ];
   const exclusionPlacement: ProtocolSpecBuild["exclusionPlacement"] = [];
-  const order: ProtocolOrigin[] = ["wave16-envelope", "wave15-envelope", "cohort-protocol"];
-  for (const x of input.priorTherapyExclusions) {
-    const rule = priorTherapyExclusionToRule(x);
-    const host = order.flatMap(o => specs.filter(s => s.origin === o && s.cohortIds?.includes(x.cohortId) && (s.nctId === undefined || s.nctId === x.nctId)))[0];
+  // Wave 16 follows Wave 15 in specs, so a repeated pair uses the later capture.
+  const hosts = new Map<string, ProtocolSpec>();
+  for (const spec of specs) {
+    if (spec.nctId && spec.cohortIds?.length === 1) hosts.set(`${spec.nctId}:${spec.cohortIds[0]}`, spec);
+  }
+  for (const [index, x] of input.priorTherapyExclusions.entries()) {
+    const rule = priorTherapyExclusionToRule(x, index);
+    const host = hosts.get(`${x.nctId}:${x.cohortId}`);
     if (host) {
       host.therapyRules = [...(host.therapyRules ?? []), rule];
       exclusionPlacement.push({ cohortId: x.cohortId, atom: x.atom, specId: host.specId, standalone: false });
     } else {
       const spec = ProtocolSpecSchema.parse({
-        specId: `prior-therapy:${x.cohortId}:${x.atom}`, origin: "prior-therapy-exclusion", cohortIds: [x.cohortId], nctId: x.nctId,
+        specId: `prior-therapy:${x.cohortId}:${x.nctId}:${x.atom}:${index}`, origin: "prior-therapy-exclusion", cohortIds: [x.cohortId], nctId: x.nctId,
         gateStrength: "trial-eligibility", therapyRules: [rule], sources: rule.sources,
       });
       specs.push(spec);
@@ -608,15 +616,22 @@ export function toCohortProtocol(s: ProtocolSpec): CohortProtocolRow {
   return { trial: s.trialId, cohorts: [...s.cohortIds], envelope: { ...legacyFieldsOf(s), sources: s.sources.map(legacySource) } as CohortEnvelope };
 }
 
-/** The prior-therapy exclusions the specs hold, in spec order. */
+/** Rebuild in input order, even when the rules were attached to specs in a different order. */
 export function priorTherapyExclusionsFromSpecs(specs: readonly ProtocolSpec[]): PriorTherapyExclusion[] {
-  return specs.flatMap(s => (s.therapyRules ?? []).flatMap(r => {
-    if (!r.historyAtom || !s.cohortIds || !s.nctId || !r.sources) return [];
-    return [{
-      cohortId: s.cohortIds.find(id => id) ?? "", nctId: s.nctId, atom: r.historyAtom.atom, outside: [...r.historyAtom.outside], bound: r.historyAtom.bound,
-      sources: r.sources.map(legacySource),
-    } as PriorTherapyExclusion];
-  }));
+  const rows: { index: number; row: PriorTherapyExclusion }[] = [];
+  for (const s of specs) {
+    for (const r of s.therapyRules ?? []) {
+      if (!r.historyAtom) continue;
+      if (s.cohortIds?.length !== 1 || !s.nctId || !r.sources || r.phase !== "prior" || r.rule !== "excluded") {
+        throw new Error(`${s.specId} cannot identify a prior-therapy exclusion.`);
+      }
+      const { atom, outside, bound, sourceIndex } = r.historyAtom;
+      rows.push({ index: sourceIndex ?? rows.length, row: {
+        cohortId: s.cohortIds[0], nctId: s.nctId, atom, outside: [...outside], bound, sources: r.sources.map(legacySource),
+      } });
+    }
+  }
+  return rows.sort((a, b) => a.index - b.index).map(x => x.row);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -630,7 +645,7 @@ const NUMBER_WORDS: Readonly<Record<string, number>> = {
 /**
  * The figures written in a quotation: everything `quoteNumbers` in enrolment-envelope.ts reads (NFKC, a middle dot or
  * decimal comma as a point, grouped thousands joined), a mixed fraction as one figure, and number words up to twelve. A
- * superset of `quoteNumbers`, so a figure grounded there is grounded here.
+ * mixed fraction contributes only its value, not its component digits.
  */
 export function quoteFigures(text: string): number[] {
   const t = text.normalize("NFKC").replace(/·/g, ".").replace(/(\d),(\d{3})(?!\d)/g, "$1$2").replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2");
@@ -675,10 +690,17 @@ export function protocolSpecNumbers(s: ProtocolSpec): SpecNumber[] {
  * and the spec's for the rest). Empty when every figure is written in a source. A default is not a quotation.
  */
 export function protocolSpecNumberGrounding(s: ProtocolSpec): SpecNumber[] {
-  const spec = s.sources.flatMap(x => quoteFigures(x.text));
-  const rules = (s.therapyRules ?? []).flatMap(r => (r.sources ?? []).flatMap(x => quoteFigures(x.text)));
-  const quoted = [...spec, ...rules];
-  return protocolSpecNumbers(s).filter(n => !quoted.some(q => Math.abs(q - n.value) < 1e-9));
+  const quotes = s.sources.map(source => ({ paths: source.supports, values: quoteFigures(source.text) }));
+  return protocolSpecNumbers(s).filter(({ field, value }) => {
+    const path = specPathOfLegacyField(field) ?? field;
+    const matches = (q: number) => Math.abs(q - value) < 1e-9;
+    const rule = /^therapyRules\[(\d+)\]/.exec(path);
+    if (rule && s.therapyRules?.[Number(rule[1])]?.sources?.some(src => quoteFigures(src.text).some(matches))) return false;
+    // Legacy parity uses the whole envelope, as envelopeNumberGrounding does. In a hand-authored spec a
+    // quotation assigned to one field (e.g. age) cannot substantiate an unrelated number (e.g. duration).
+    return !quotes.some(({ paths, values }) => (s.origin !== "authored" || !paths ||
+      paths.some(p => p === path || path.startsWith(p + ".") || path.startsWith(p + "["))) && values.some(matches));
+  });
 }
 
 /** A value at a spec path such as `biomarkerGates[0].marker` or `diseaseGates.residualDiseaseRule.minNodalDepositMm`. */

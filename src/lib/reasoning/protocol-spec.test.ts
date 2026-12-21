@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
-import { cohortProtocols } from "@/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
+import { envelopesWave24CnsSarcomaRare } from "@/data/reasoning/envelopes-wave24-cns-sarcoma-rare";
+import { cohortProtocols, poolEnvelopes } from "@/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
 import { PILOT_LEGACY_PARITY, protocolSpecsPilot, splitLegacyClauses } from "@/data/reasoning/protocol-specs-pilot";
 import { methods as legacyMethods } from "../../../scripts/eval-agent-ablation/protocols";
 import { QuoteSchema } from "./argument-schema";
@@ -19,8 +20,8 @@ const build = buildProtocolSpecs({
   wave15: enrolmentEnvelopesWave15, wave16: enrolmentEnvelopesWave16, cohortProtocols, priorTherapyExclusions: PRIOR_THERAPY_EXCLUSIONS,
 });
 
-const quote = { label: "ClinicalTrials.gov NCT00000001, eligibility criteria", url: "https://clinicaltrials.gov/study/NCT00000001", text: "ECOG 0-1.", checkedOn: "2026-12-20" };
-const base: ProtocolSpecInput = { specId: "t:1", origin: "authored", gateStrength: "trial-eligibility", sources: [quote] };
+const quote = { label: "Synthetic test fixture", url: "https://example.org/fixture", text: "ECOG 0-1.", checkedOn: "2026-12-20" };
+const base: ProtocolSpecInput = { specId: "t:1", origin: "authored", authorityKind: "single-arm-protocol", gateStrength: "trial-eligibility", sources: [quote] };
 
 describe("ProtocolSpecSchema", () => {
   it("takes a spec that uses every block the v3 blueprint names", () => {
@@ -53,6 +54,26 @@ describe("ProtocolSpecSchema", () => {
     expect(() => ProtocolSpecSchema.parse({ ...base, ecogMax: 1 })).toThrow();
     expect(() => ProtocolSpecSchema.parse({ ...base, madeUp: true })).toThrow();
     expect(() => ProtocolSpecSchema.parse({ ...base, sources: [] })).toThrow();
+  });
+
+  it("requires authority on authored specs and separates guidelines from trial entry", () => {
+    expect(ProtocolSpecSchema.safeParse({ ...base, authorityKind: undefined }).success).toBe(false);
+    expect(ProtocolSpecSchema.safeParse({ ...base, authorityKind: "guideline" }).success).toBe(false);
+    expect(AuthoredProtocolSpecSchema.safeParse({ ...base, origin: "wave15-envelope" }).success).toBe(false);
+  });
+
+  it("does not ground a number with a quotation assigned to another field or rule", () => {
+    const spec = ProtocolSpecSchema.parse({
+      ...base, fitness: { ecogMax: 1, ageMin: 18 }, sources: [{ ...quote, supports: ["fitness.ecogMax"] }],
+      therapyRules: [
+        { agentOrClass: "A", phase: "prior", rule: "excluded", sources: [{ ...quote, text: "18 weeks" }] },
+        { agentOrClass: "B", phase: "prior", rule: "excluded", washoutWindow: { min: 18, unit: "weeks", relativeTo: "entry" } },
+      ],
+      arms: [{ key: "a", label: "A", role: "single-arm", schedules: [{ cycles: 1 }] }],
+    });
+    expect(protocolSpecNumberGrounding(spec).map(n => n.field)).toEqual([
+      "ageMin", "therapyRules[1].washoutWindow.min", "arms[0].schedules[0].cycles",
+    ]);
   });
 
   it("keeps each authority kind to the gate strength it can speak with", () => {
@@ -129,6 +150,52 @@ describe("lossless adapter over the live envelope data", () => {
     }
   });
 
+  it("keeps exclusions in source order and isolates unmatched registrations and shared cohorts", () => {
+    const [x] = PRIOR_THERAPY_EXCLUSIONS;
+    const shared = cohortProtocols.find(row => row.cohorts.length > 1)!;
+    const exclusions = [
+      { ...x, cohortId: shared.cohorts[1] }, x, { ...x, nctId: "NCT00000001" },
+    ];
+    const result = buildProtocolSpecs({
+      wave15: [], wave16: enrolmentEnvelopesWave16.filter(row => row.cohortId === x.cohortId),
+      cohortProtocols: [shared], priorTherapyExclusions: exclusions,
+    });
+    expect(result.exclusionPlacement.map(p => p.standalone)).toEqual([true, false, true]);
+    expect(result.specs.find(s => s.origin === "cohort-protocol")?.therapyRules).toBeUndefined();
+    expect(priorTherapyExclusionsFromSpecs(result.specs)).toStrictEqual(plain(exclusions));
+  });
+
+  it("also preserves the raw Wave 24 capture before the NOA-08 supplement", () => {
+    const original = envelopesWave24CnsSarcomaRare.find(row => row.cohortId === "gbm-noa")!;
+    const supplemented = enrolmentEnvelopesWave16.find(row => row.cohortId === original.cohortId)!;
+    expect(original).not.toEqual(supplemented);
+    expect(toWaveEnvelope(waveEnvelopeToSpec(original, "wave16-envelope"))).toStrictEqual(plain(original));
+  });
+
+  it("round-trips the 721 rows outside poolEnvelopes plus all 7 pool rows", () => {
+    const pool = new Set(poolEnvelopes.map(r => r.cohortId));
+    const wave = build.specs.filter(s => s.origin === "wave15-envelope" || s.origin === "wave16-envelope").map(toWaveEnvelope);
+    const protocols = build.specs.filter(s => s.origin === "cohort-protocol").map(toCohortProtocol);
+    const other = wave.filter(r => !pool.has(r.cohortId));
+    expect(other).toStrictEqual(plain([
+      ...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16.filter(r => !pool.has(r.cohortId)),
+    ]));
+    expect(protocols).toStrictEqual(plain(cohortProtocols));
+    expect(wave.filter(r => pool.has(r.cohortId))).toStrictEqual(plain(poolEnvelopes));
+    expect(other.length + protocols.length).toBeGreaterThanOrEqual(721);
+    expect(pool.size).toBeGreaterThanOrEqual(7);
+    if (process.env.PROTOCOL_SPEC_PARITY) {
+      console.log(JSON.stringify({
+        ...build.counts, nonPoolWave: other.length, nonPoolTotal: other.length + protocols.length, pool: pool.size,
+        cohorts: new Set(build.specs.flatMap(s => s.cohortIds ?? [])).size,
+        envelopeQuotes: build.specs.flatMap(s => s.sources).length,
+        ruleQuotes: build.specs.flatMap(s => s.therapyRules?.flatMap(r => r.sources ?? []) ?? []).length,
+        studies: protocolSpecsPilot.length, clauses: Object.values(PILOT_LEGACY_PARITY).flat().length,
+        pilotQuotes: protocolSpecsPilot.flatMap(s => s.sources).length,
+      }));
+    }
+  });
+
   it("changes no input row", () => {
     const before = JSON.stringify(enrolmentEnvelopesWave16);
     enrolmentEnvelopesWave16.map(r => waveEnvelopeToSpec(r, "wave16-envelope"));
@@ -147,6 +214,7 @@ describe("lossless adapter over the live envelope data", () => {
     expect([...unmapped]).toEqual([]);
     expect(specPathOfLegacyField("renalMinCrClExclusive")).toBe("renal.exclusive");
     expect(specPathOfLegacyField("enrolled.cnsPercent")).toBe("enrolled.cnsPercent");
+    expect(specPathOfLegacyField("qtcFMaxMs.female")).toBe("cardiac.qtcFMaxMs.female");
     expect(specPathOfLegacyField("notes.cns")).toBe("notes.cns");
   });
 
@@ -198,14 +266,20 @@ describe("the ten-study pilot that retires scripts/eval-agent-ablation/protocols
     }
   });
 
-  it("flags as unverified exactly the claims no source read for this task confirmed", () => {
+  it("separates unresolved entry bounds from verified analysis objectives and amendments", () => {
     const flagged = protocolSpecsPilot.flatMap(s => Object.keys(s.unverified ?? {}).map(k => `${s.pmid ?? s.nctId}:${k}`));
-    expect(flagged.sort()).toEqual([
-      "28564564:entryBeyondAbstract", "34092112:nonbasalAnalysis",
-    ].sort());
-    const used = new Set(protocolSpecsPilot.flatMap(s => PILOT_LEGACY_PARITY[(s.pmid ?? s.nctId)!].flatMap(p => p.coveredBy.filter(c => c.startsWith("unverified.")).map(c => `${s.pmid ?? s.nctId}:${c.slice("unverified.".length)}`))));
-    // Each claim the summary makes that no source confirmed is carried by a flagged path, not dropped.
-    expect([...used].sort()).toEqual(["34092112:nonbasalAnalysis"]);
+    expect(flagged.sort()).toEqual(["28564564:entryBeyondAbstract", "NCT05633654:ageMin"]);
+    const ea = protocolSpecsPilot.find(s => s.pmid === "34092112")!;
+    expect(ea.diseaseGates?.residualDiseaseRule).toMatchObject({ minCellularityPercent: 20, cellularityExclusive: true });
+    expect(ea.biomarkerGates?.[2].requirement).toBe("testing-required");
+    expect(ea.sources.filter(q => q.supports?.includes("notes.analysis")).map(q => q.text.split(":")[0]))
+      .toEqual(["PRIMARY OBJECTIVES", "EXPLORATORY OBJECTIVES"]);
+    for (const spec of protocolSpecsPilot) {
+      spec.amendments?.forEach((amendment, index) => {
+        expect(spec.sources.some(q => q.supports?.includes(`amendments[${index}]`))).toBe(true);
+        for (const path of amendment.affects ?? []) expect(specPathValue(spec, path)).toBeDefined();
+      });
+    }
   });
 
   it("grounds every figure in a quotation and points every quotation at a path that exists", () => {
@@ -246,7 +320,7 @@ describe("the ten-study pilot that retires scripts/eval-agent-ablation/protocols
     expect(kind("30182349").consensusStatements?.map(c => c.level)).toEqual(["consensus", "majority", "consensus", "consensus", "no-consensus", "majority", "no-consensus"]);
     expect(kind("27528719")).toMatchObject({ authorityKind: "guideline", diseaseGates: { marginRule: { minWidthMm: 2 } } });
     expect(kind("33423119")).toMatchObject({ authorityKind: "observational-cohort", gateStrength: "conclusion-condition" });
-    expect(kind("NCT04434040").biomarkerGates?.[2]).toMatchObject({ specimen: "plasma-ctdna", collectionTiming: "post-all-local-therapy", requiredConfirmed: true });
+    expect(kind("NCT04434040").biomarkerGates?.[2]).toMatchObject({ specimen: "blood-ctdna", collectionTiming: "post-all-local-therapy", requiredConfirmed: true });
     expect(kind("NCT04434040").pulmonary).toMatchObject({ priorIldPneumonitis: "excluded", radiationFibrosisAllowed: true });
     expect(kind("34081848").biomarkerGates?.[2].positivityRule).toMatchObject({ comparator: ">=", thresholdPercent: 1 });
     expect(kind("NCT05633654").biomarkerGates?.[0].positivityRule).toMatchObject({ comparator: "<=", thresholdPercent: 10 });

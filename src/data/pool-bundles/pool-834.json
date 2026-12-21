@@ -2880,26 +2880,206 @@
   "30508196": {
    "pmid": "30508196",
    "reviewedBy": "Claude",
-   "groups": {},
-   "endpoints": {}
+   "groups": {
+    "Osimertinib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Osimertinib",
+     "drugIds": [
+      "osimertinib"
+     ],
+     "evidence": "randomized 1:1 to either oral osimertinib 80 mg once daily or a standard EGFR-TKI (gefitinib 250 mg once daily or erlotinib 150 mg once daily)"
+    },
+    "Gefitinib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Gefitinib",
+     "drugIds": [
+      "gefitinib"
+     ],
+     "evidence": "randomized 1:1 to either oral osimertinib 80 mg once daily or a standard EGFR-TKI (gefitinib 250 mg once daily or erlotinib 150 mg once daily)"
+    }
+   },
+   "endpoints": {
+    "QTc prolongation": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; no canonical endpoint."
+    },
+    "Dermatitis acneiform": {
+     "decision": "none",
+     "note": "Adverse event term specific to this paper; no canonical endpoint."
+    }
+   }
   },
   "30515674": {
    "pmid": "30515674",
    "reviewedBy": "Claude",
-   "groups": {},
-   "endpoints": {}
+   "groups": {
+    "Palbociclib plus letrozole": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Palbociclib plus letrozole",
+     "drugIds": [
+      "palbociclib",
+      "letrozole"
+     ],
+     "evidence": "randomized 2:1 to receive palbociclib 125 mg QD (3/1 schedule) plus daily letrozole 2.5 mg or matching placebo plus letrozole"
+    },
+    "Placebo plus letrozole": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Placebo plus letrozole",
+     "drugIds": [
+      "letrozole"
+     ],
+     "evidence": "randomized 2:1 to receive palbociclib 125 mg QD (3/1 schedule) plus daily letrozole 2.5 mg or matching placebo plus letrozole"
+    }
+   },
+   "endpoints": {
+    "Grade 3 or 4 neutropenia": {
+     "decision": "none",
+     "note": "Specific adverse event grade band; no canonical endpoint."
+    },
+    "Neutropenia, any grade": {
+     "decision": "none",
+     "note": "Specific adverse event term; no canonical endpoint."
+    },
+    "Palbociclib dose reduction": {
+     "decision": "none",
+     "note": "Treatment modification outcome; no canonical endpoint."
+    }
+   }
   },
   "30523055": {
    "pmid": "30523055",
    "reviewedBy": "Claude",
-   "groups": {},
-   "endpoints": {}
+   "groups": {
+    "Daunorubicin": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Daunorubicin",
+     "drugIds": [
+      "daunorubicin",
+      "cytarabine",
+      "etoposide"
+     ],
+     "evidence": "patients 15-60 years old were randomized to receive either daunorubicin (50 mg/m2), mitoxantrone (12 mg/m2), or idarubicin (10 mg/m2) on days 1, 3 and 5"
+    },
+    "Mitoxantrone": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Mitoxantrone",
+     "drugIds": [
+      "mitoxantrone",
+      "cytarabine",
+      "etoposide"
+     ],
+     "evidence": "patients 15-60 years old were randomized to receive either daunorubicin (50 mg/m2), mitoxantrone (12 mg/m2), or idarubicin (10 mg/m2) on days 1, 3 and 5"
+    },
+    "Idarubicin": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Idarubicin",
+     "drugIds": [
+      "idarubicin",
+      "cytarabine",
+      "etoposide"
+     ],
+     "evidence": "patients 15-60 years old were randomized to receive either daunorubicin (50 mg/m2), mitoxantrone (12 mg/m2), or idarubicin (10 mg/m2) on days 1, 3 and 5"
+    },
+    "Standard-dose cytarabine": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Standard-dose cytarabine",
+     "drugIds": [
+      "cytarabine",
+      "daunorubicin",
+      "etoposide"
+     ],
+     "evidence": "patients 15-60 years old were randomized between standard-dose cytarabine induction: daunorubicin (50 mg/m2 per day on days 1, 3, and 5) plus etoposide (50 mg/m2 per day on days 1-5) plus 10 days of cytarabine (100 mg/m2 per day as a continuous intravenous infusion) and high-dose cytarabine induction"
+    },
+    "High-dose cytarabine": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "High-dose cytarabine",
+     "drugIds": [
+      "cytarabine",
+      "daunorubicin",
+      "etoposide"
+     ],
+     "evidence": "patients 15-60 years old were randomized between standard-dose cytarabine induction: daunorubicin (50 mg/m2 per day on days 1, 3, and 5) plus etoposide (50 mg/m2 per day on days 1-5) plus 10 days of cytarabine (100 mg/m2 per day as a continuous intravenous infusion) and high-dose cytarabine induction"
+    },
+    "NotAdvMK−": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "patients without MK and without adverse-risk cytogenetics (NotAdvMK−, n=1,584), those without MK but with adverse-risk cytogenetics (AdvMK−, n=218) and those with a MK (MK+, n=188)"
+    },
+    "AdvMK−": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "patients without MK and without adverse-risk cytogenetics (NotAdvMK−, n=1,584), those without MK but with adverse-risk cytogenetics (AdvMK−, n=218) and those with a MK (MK+, n=188)"
+    },
+    "MK+": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "MK was defined as the presence of two or more autosomal monosomies or a single monosomy in the presence of structural abnormalities, as introduced by Breems et al."
+    },
+    "MK− (NotAdvMK− or AdvMK−)": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "patients without MK and without adverse-risk cytogenetics (NotAdvMK−, n=1,584), those without MK but with adverse-risk cytogenetics (AdvMK−, n=218) and those with a MK (MK+, n=188)"
+    },
+    "HLA-identical related donor available": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "Among them, 35 patients had and 55 did not have an HLA-identical related donor"
+    },
+    "No HLA-identical related donor": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "Among them, 35 patients had and 55 did not have an HLA-identical related donor"
+    }
+   },
+   "endpoints": {
+    "Failure to achieve CR/CRi after induction": {
+     "decision": "none",
+     "note": "Complement of CR/CRi achievement, expressed as odds of not reaching remission; no canonical endpoint."
+    }
+   }
   },
   "30566590": {
    "pmid": "30566590",
    "reviewedBy": "Claude",
-   "groups": {},
-   "endpoints": {}
+   "groups": {
+    "Nivolumab plus SOX": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Nivolumab plus SOX",
+     "drugIds": [
+      "nivolumab",
+      "tegafur-gimeracil-oteracil",
+      "oxaliplatin"
+     ],
+     "evidence": "patients were randomized 1 : 1 using an interactive web response system to receive nivolumab with S-1 (tegafur–gimeracil–oteracil potassium) plus oxaliplatin (SOX) or nivolumab with capecitabine plus oxaliplatin (CapeOX)"
+    },
+    "Nivolumab plus CapeOX": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Nivolumab plus CapeOX",
+     "drugIds": [
+      "nivolumab",
+      "capecitabine",
+      "oxaliplatin"
+     ],
+     "evidence": "patients were randomized 1 : 1 using an interactive web response system to receive nivolumab with S-1 (tegafur–gimeracil–oteracil potassium) plus oxaliplatin (SOX) or nivolumab with capecitabine plus oxaliplatin (CapeOX)"
+    }
+   },
+   "endpoints": {
+    "Grade 3 or higher treatment-related neutropenia": {
+     "decision": "none",
+     "note": "Specific adverse event term and grade; no canonical endpoint."
+    }
+   }
   }
  }
 }

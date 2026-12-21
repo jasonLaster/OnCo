@@ -713,10 +713,12 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
       if (dims.length) err("stratum-double-count", m.result, `${m.result} is a ratio for ${[...new Set(concepts)].join(", ")}, and the baseline ${c.baseline.result} is already confined on ${dims.join(", ")}: the factor would be counted twice`, dims[0]);
     } else if (baseBinding && baseResult) {
       const b = g.bindings.get(m.result);
-      const added = b ? interventionDrugs(b.intervention).filter(d => !interventionDrugs(b.comparator).includes(d)) : [];
+      const control = b ? interventionDrugs([...b.comparator, ...b.background ?? []]) : [];
+      const added = b ? interventionDrugs(b.intervention).filter(d => !control.includes(d)) : [];
       const groups = baseResult.groups ?? [];
       const index = groups.findIndex(x => x.group === c.baseline.group);
-      const given = new Set(index === 0 ? interventionDrugs(baseBinding.intervention) : index > 0 ? interventionDrugs(baseBinding.comparator) : []);
+      const arm = index === 0 ? baseBinding.intervention : index > 0 ? baseBinding.comparator : [];
+      const given = new Set(interventionDrugs([...arm, ...baseBinding.background ?? []]));
       const label = c.baseline.group.toLowerCase();
       const already = added.filter(d => given.has(d) || new RegExp(`\\b${d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(label));
       if (already.length) err("treatment-already-given", m.result, `the baseline group "${c.baseline.group}" already received ${already.join(", ")}, the treatment ${m.result} measures`);
@@ -731,7 +733,7 @@ export function composeEstimate(g: ArgumentGraph, source: ModelInput | Compositi
     const addedItems = (resultId: string): InterventionItem[] => {
       const b = g.bindings.get(resultId);
       if (!b) return [];
-      const control = new Set(b.comparator.map(interventionKey));
+      const control = new Set([...b.comparator, ...b.background ?? []].map(interventionKey));
       return b.intervention.filter(x => !control.has(interventionKey(x)));
     };
     const classes = (xs: InterventionItem[]) => new Set(xs.flatMap(x => [payloadClassOf(x), ...interventionDrugs([x]).flatMap(drugClassesOf)]).filter((k): k is string => Boolean(k)));

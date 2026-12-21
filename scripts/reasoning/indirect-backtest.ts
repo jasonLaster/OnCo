@@ -12,10 +12,11 @@
  *   candidates       the comparisons the proposal names, computed
  *
  * It reads the graph and changes nothing. A triangle found here is found mechanically: same endpoint, same cancer, both
- * arms of every result named. Whether its three results really share an anchor is a judgement, and the report says
+ * arms of every result named (including any shared background). Whether its three results really share an anchor is a judgement, and the report says
  * which rows a person has confirmed.
  *
  *   npx tsx scripts/reasoning/indirect-backtest.ts            print the report
+ *   npx tsx scripts/reasoning/indirect-backtest.ts --anchor-audit   compare matching rules
  *   npx tsx scripts/reasoning/indirect-backtest.ts --write    write docs/proposals/indirect-backtest.md
  */
 import { recordEval } from "../evals/capture";
@@ -23,7 +24,7 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { argumentGraph } from "@/data/reasoning";
-import type { ArgumentGraph } from "@/lib/reasoning/argument";
+import type { ArgumentGraph, ResultBinding } from "@/lib/reasoning/argument";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import { decimalsOf, logStandardError, Z95, type LogStandardErrorIssue } from "@/lib/reasoning/interval-math";
 import { situationCancers } from "@/lib/reasoning/situation";
@@ -67,7 +68,7 @@ export function indirect(left: Leg, right: Leg): Indirect {
   return { ok: true, estimate: Math.exp(theta), ...wide, printed: span(Math.hypot(a.printed, b.printed)), verdict: verdictOf(wide.lower, wide.upper) };
 }
 
-type Ratio = { kind?: string; measure?: string; estimate?: number; confidenceInterval?: { levelPercent?: number; lower: number; upper: number }; perUnit?: string; hazards?: string; effectTime?: unknown; subgroup?: unknown };
+type Ratio = { endpoint?: string; analysisSet?: string; kind?: string; measure?: string; estimate?: number; confidenceInterval?: { levelPercent?: number; lower: number; upper: number }; perUnit?: string; hazards?: string; effectTime?: unknown; subgroup?: unknown };
 const ratioOf = (g: ArgumentGraph, id: string) => g.results.get(id)?.result as Ratio | undefined;
 
 /** A graph result as a leg, or undefined when it is not a hazard ratio with a two-sided interval. */
@@ -112,7 +113,24 @@ export function intervalCensus(g: ArgumentGraph): IntervalCensus {
   return out;
 }
 
-const arms = (xs: readonly Parameters<typeof interventionKey>[0][]) => [...new Set(xs.map(interventionKey))].sort().join(" + ");
+// Escape the separator inside free-text qualifiers before joining the sorted set.
+const arms = (xs: readonly Parameters<typeof interventionKey>[0][]) =>
+  [...new Set(xs.map(x => interventionKey(x).replaceAll("%", "%25").replaceAll("+", "%2B")))].sort().join(" + ");
+
+/** Compare complete regimens. An empty list alone identifies no control. */
+export function comparisonArms(binding: ResultBinding): [string, string] | undefined {
+  const { intervention, comparator, comparatorKind: kind, background } = binding;
+  if (kind === "none" || !intervention.length) return;
+  if (!comparator.length && (background === undefined || !kind)) return;
+  const a = arms([...intervention, ...background ?? []]);
+  const control = arms([...comparator, ...background ?? []]);
+  // Both arms receiving exactly the same active treatment is not a contrast.
+  if (a === control) return;
+  if (kind === "placebo" || kind === "observation") {
+    return [a, control ? `${kind}: ${control}` : kind + ":"];
+  }
+  if (control) return [a, control];
+}
 
 export type ArmCensus = { randomised: number; bothArmsNamed: number; comparatorEmpty: number };
 
@@ -123,8 +141,8 @@ export function armCensus(g: ArgumentGraph): ArmCensus {
     const r = ratioOf(g, id), b = g.bindings.get(id);
     if (!b || !legOf(g, id) || inference !== "randomized-comparison" || r!.perUnit || r!.subgroup) continue;
     out.randomised++;
-    if (!b.comparator.length) out.comparatorEmpty++;
-    else if (b.intervention.length && arms(b.intervention) !== arms(b.comparator)) out.bothArmsNamed++;
+    if (comparisonArms(b)) out.bothArmsNamed++;
+    else if (!b.comparator.length) out.comparatorEmpty++;
   }
   return out;
 }
@@ -136,30 +154,42 @@ export type Triangle = {
   a: string; b: string; c: string;
   direct: string; left: string; right: string;
   /** within-trial: all three from one report of one trial, so the legs share a control arm. cross-trial: the direct contrast and the legs are different trials. */
-  setting: "within-trial" | "cross-trial";
+  setting: "within-trial" | "within-trial-restricted" | "cross-trial";
   /** Whether the two legs are independent samples, which the formula's standard error assumes. */
   independentLegs: boolean;
 };
 
-/**
- * Every triangle the graph holds: a direct contrast of A with B and both legs against a third arm C, on one endpoint
- * in one cancer, where each of the three is a whole-population randomised hazard ratio with both arms named, an
- * interval, and no sign that one ratio does not hold across follow-up. An empty comparator is "the control was not
- * named", never "the control was the same", so a result without a named comparator forms no triangle. A within-trial
- * triangle is three results of one report: two data cuts of one trial are not one comparison.
- */
-export function findTriangles(g: ArgumentGraph): Triangle[] {
-  type Edge = { id: string; a: string; b: string; endpoint: string; cancer: string };
+type Edge = { id: string; a: string; b: string; endpoint: string; cancer: string };
+type ArmReader = (binding: ResultBinding) => [string, string] | undefined;
+
+/** Hold all non-arm filters fixed across the audit and the back-test. */
+function comparisonEdges(g: ArgumentGraph, read: ArmReader): Edge[] {
   const edges: Edge[] = [];
   for (const [id, inference] of citedResults(g)) {
     const r = ratioOf(g, id), b = g.bindings.get(id);
     if (!b || !legOf(g, id) || inference !== "randomized-comparison" || r!.perUnit || r!.subgroup || r!.effectTime || r!.hazards === "non-proportional") continue;
     const cancers = situationCancers(b.population);
-    const x = arms(b.intervention), y = arms(b.comparator);
-    if (!x || !y || x === y || cancers.length !== 1) continue;
-    edges.push({ id, a: x, b: y, endpoint: b.endpoint, cancer: cancers[0] });
+    const pair = read(b);
+    if (!pair || cancers.length !== 1) continue;
+    edges.push({ id, a: pair[0], b: pair[1], endpoint: b.endpoint, cancer: cancers[0] });
   }
-  const key = (e: { endpoint: string; cancer: string }, a: string, b: string) => `${e.endpoint}|${e.cancer}|${a}|${b}`;
+  return edges;
+}
+
+/** A vs B, A vs C, B vs C. Match the entire arm at all three vertices. */
+export function findTriangles(g: ArgumentGraph): Triangle[] {
+  return triangles(g, comparisonEdges(g, comparisonArms));
+}
+
+// A quality-of-life family may contain several instruments and subscales in
+// the same report. An emotional-function contrast cannot close a global-health loop.
+function sameOutcome(g: ArgumentGraph, t: Triangle) {
+  return t.endpoint !== "quality-of-life" ||
+    new Set([t.direct, t.left, t.right].map(id => ratioOf(g, id)?.endpoint)).size === 1;
+}
+
+function triangles(g: ArgumentGraph, edges: Edge[], checkOutcome = true): Triangle[] {
+  const key = (e: Edge, a: string, b: string) => JSON.stringify([e.endpoint, e.cancer, a, b]);
   const by = new Map<string, Edge[]>();
   for (const e of edges) by.set(key(e, e.a, e.b), [...(by.get(key(e, e.a, e.b)) ?? []), e]);
   const out: Triangle[] = [];
@@ -170,10 +200,64 @@ export function findTriangles(g: ArgumentGraph): Triangle[] {
       const one = pmid(d.id) === pmid(l.id) && pmid(d.id) === pmid(r.id);
       const apart = !g.sameProvenance(d.id, l.id) && !g.sameProvenance(d.id, r.id);
       if (!one && !apart) continue;   // shares people with a leg and is not the same report: neither a clean check nor a clean fixture
-      out.push({ endpoint: d.endpoint, cancer: d.cancer, a: d.a, b: d.b, c: l.b, direct: d.id, left: l.id, right: r.id, setting: one ? "within-trial" : "cross-trial", independentLegs: !g.sameProvenance(l.id, r.id) });
+      // Keep restricted analyses visible, but distinguish them from the whole-randomised-population check.
+      const restricted = [d, l, r].some(e => {
+        const analysis = ratioOf(g, e.id)?.analysisSet;
+        return analysis && analysis !== "intention-to-treat";
+      });
+      const t: Triangle = {
+        endpoint: d.endpoint, cancer: d.cancer, a: d.a, b: d.b, c: l.b, direct: d.id, left: l.id, right: r.id,
+        setting: !one ? "cross-trial" : restricted ? "within-trial-restricted" : "within-trial",
+        independentLegs: !g.sameProvenance(l.id, r.id),
+      };
+      if (!checkOutcome || sameOutcome(g, t)) out.push(t);
     }
   }
   return out.sort((x, y) => `${x.setting}${x.direct}${x.left}${x.right}`.localeCompare(`${y.setting}${y.direct}${y.left}${y.right}`));
+}
+
+/**
+ * The proposal's unsafe key scan and the pre-v3 back-test are different baselines.
+ * Count result pairs once, and count a loop only when a direct contrast closes it.
+ * "Unsupported" means a shared control cannot be established from the bindings.
+ */
+export function anchorAudit(g: ArgumentGraph) {
+  const naive = comparisonEdges(g, b => {
+    const a = arms(b.intervention), c = arms(b.comparator);
+    return a && a !== c ? [a, c] : undefined;
+  });
+  const before = triangles(g, naive.filter(e => e.b), false);
+  // Independent of comparisonArms: detect any join through an undocumented empty
+  // control even if a future matcher accidentally starts accepting them again.
+  function unspecified(id: string) {
+    const b = g.bindings.get(id)!;
+    return !b.comparator.length && b.background === undefined;
+  }
+  function count(edges: Edge[]) {
+    let pairs = 0, unsupportedPairs = 0;
+    const groups = new Map<string, Edge[]>();
+    for (const e of edges) {
+      const key = JSON.stringify([e.endpoint, e.cancer, e.b]);
+      const group = groups.get(key) ?? [];
+      for (const other of group) {
+        if (e.a === other.a) continue;
+        pairs++;
+        if (unspecified(e.id) || unspecified(other.id)) unsupportedPairs++;
+      }
+      group.push(e);
+      groups.set(key, group);
+    }
+    const loops = triangles(g, edges, false);
+    const unsupportedLoops = loops.filter(t => unspecified(t.left) || unspecified(t.right)).length;
+    return { legs: edges.length, pairs, unsupportedPairs, loops: loops.length, unsupportedLoops };
+  }
+  const current = findTriangles(g);
+  const eligible = before.filter(t => sameOutcome(g, t));
+  const lost = eligible.filter(t => !current.some(u => u.direct === t.direct && u.left === t.left && u.right === t.right));
+  return {
+    naive: count(naive), previousBacktest: before.length, current: count(comparisonEdges(g, comparisonArms)),
+    outcomeMismatches: before.length - eligible.length, retained: current.length, lost,
+  };
 }
 
 export type BacktestRow = Triangle & {
@@ -239,6 +323,7 @@ export function measureBacktest(g: ArgumentGraph) {
   const confirmed = (r: BacktestRow) => CONFIRMED_TRIANGLES.some(c => c.direct === r.direct && c.left === r.left && r.right === c.right);
   const usable = rows.filter(r => r.indirect.ok);
   const within = usable.filter(r => r.setting === "within-trial"), cross = usable.filter(r => r.setting === "cross-trial");
+  const restricted = usable.filter(r => r.setting === "within-trial-restricted");
   const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN; };
   const lines: string[] = [];
   const p = (...xs: string[]) => lines.push(...xs);
@@ -267,11 +352,12 @@ export function measureBacktest(g: ArgumentGraph) {
     "More than four stored decimal places is a number that was computed and not transcribed, and belongs in an extraction review.", "");
 
   p("## 2. Triangles: a direct contrast beside the indirect one", "",
-    "A triangle is three cited whole-population randomised hazard ratios on one endpoint in one cancer: A against B, A",
+    "A triangle is three cited randomised hazard ratios on one endpoint in one cancer: A against B, A",
     "against C and B against C, each with both arms named. The indirect estimate of A against B is the second divided by",
     `the third. The graph holds ${rows.length} by this mechanical match, ${usable.length} with a standard error for both legs.`, "",
     `- **Within one trial** (${within.length}). The legs share the control arm, so the formula's standard error is too wide. The point`,
     "  estimate should agree with the direct one, which tests the algebra and the orientation of each ratio.",
+    `- **Within one trial, restricted analysis set** (${restricted.length}). Shown separately from whole-population checks.`,
     `- **Across trials** (${cross.length}). The direct contrast comes from a different trial than the legs. This is the test of`,
     "  whether trials can be compared through a shared control at all.", "");
   const table = (set: BacktestRow[]) => {
@@ -290,6 +376,11 @@ export function measureBacktest(g: ArgumentGraph) {
       `${f2(Math.max(...within.map(r => (r.indirect.ok ? Math.abs(r.indirect.estimate - r.directEstimate) : 0))))}. The ratio of standard errors runs from ${f2(Math.min(...ratios))} to ${f2(Math.max(...ratios))} (median ${f2(median(ratios))}): treating two legs that`,
       "share a control arm as independent overstates the uncertainty by that factor. This is why the proposal refuses",
       "a shared control (`shared-control-double-count`) and cites the within-trial contrast.", "");
+  }
+  if (restricted.length) {
+    p("### Within one trial, restricted analysis set", "",
+      "At least one contrast specifies an analysis set other than intention to treat. The legs share a control arm.", "");
+    table(restricted);
   }
   if (cross.length) {
     p("### Across trials", "");
@@ -324,16 +415,22 @@ export function measureBacktest(g: ArgumentGraph) {
     p(`| ${c.label} (${c.anchor}) | \`${c.left}\`, \`${c.right}\` | ${cell} | ${ind?.ok ? `${ind.printed.lower.toFixed(3)} to ${ind.printed.upper.toFixed(3)}` : ""} | ${ind?.ok ? VERDICT[ind.verdict] : ""} | ${c.caveat} |`);
   }
   p("", "\"Not distinguished\" means the interval contains 1. It does not mean the two treatments are equivalent.", "");
-  return { text: lines.join("\n"), census, rows, within: within.length, cross: cross.length };
+  return { text: lines.join("\n"), census, rows, within: within.length, restricted: restricted.length, cross: cross.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const result = measureBacktest(argumentGraph());
-  recordEval(result);
-  const { text } = result;
-  if (process.argv.includes("--write")) {
-    const out = resolve(fileURLToPath(import.meta.url), "../../../docs/proposals/indirect-backtest.md");
-    writeFileSync(out, text);
-    console.log(`wrote ${out}`);
-  } else console.log(text);
+  if (process.argv.includes("--anchor-audit")) {
+    const audit = anchorAudit(argumentGraph());
+    console.log(JSON.stringify(audit));
+    if (audit.lost.length || audit.current.unsupportedLoops || audit.current.unsupportedPairs) process.exitCode = 1;
+  } else {
+    const result = measureBacktest(argumentGraph());
+    recordEval(result);
+    const { text } = result;
+    if (process.argv.includes("--write")) {
+      const out = resolve(fileURLToPath(import.meta.url), "../../../docs/proposals/indirect-backtest.md");
+      writeFileSync(out, text);
+      console.log(`wrote ${out}`);
+    } else console.log(text);
+  }
 }

@@ -252,6 +252,19 @@ describe("5 and 6. two treatments' ratios", () => {
 });
 
 describe("7. two ratios for one drug or one class are not two effects", () => {
+  it("counts background as already given on either arm, never as the added treatment", () => {
+    // Perturb copies only. These are double-counting probes, not edits to the trials.
+    const c = TNBC.composition!;
+    const withBackground = (result: string) => edit(g, data => {
+      data.bindings = data.bindings.map(b => b.result === result ? { ...b, background: ["capecitabine"] } : b);
+    });
+    expect(codes(withBackground(c.baseline.result), c)).toContain("treatment-already-given");
+    const both = edit(withBackground(c.baseline.result), data => {
+      data.bindings = data.bindings.map(b => b.result === c.modifiers[0].result ? { ...b, background: ["capecitabine"] } : b);
+    });
+    expect(codes(both, c)).not.toContain("treatment-already-given");
+  });
+
   it("refuses trastuzumab deruxtecan beside sacituzumab govitecan: one payload class", () => {
     const two = variant(TDXD, c => { c.modifiers!.push({ claim: "sacituzumab-metastatic-effect", result: "ascent-pfs-hr-brain-metastasis-negative", role: "treatment-effect", via: [] }); });
     const hit = g.composeEstimate(two).errors.filter(e => e.code === "mechanism-overlap");

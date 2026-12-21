@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
+import { ResultBindingSchema, type ResultBinding } from "@/lib/reasoning/argument-schema";
 import { logStandardError, Z95 } from "@/lib/reasoning/interval-math";
 import { testMeasurement } from "../evals/test-report";
-import { armCensus, backtest, CANDIDATES, CONFIRMED_TRIANGLES, findTriangles, indirect, intervalCensus, legOf, measureBacktest, report, type Leg } from "./indirect-backtest";
+import { anchorAudit, armCensus, comparisonArms, backtest, CANDIDATES, CONFIRMED_TRIANGLES, findTriangles, indirect, intervalCensus, legOf, measureBacktest, report, type Leg } from "./indirect-backtest";
 
 const g = argumentGraph();
 /** `levelPercent: null` is an interval that states no level. */
@@ -77,8 +78,76 @@ describe("the indirect formula", () => {
   });
 });
 
+describe("complete comparator identity", () => {
+  const { direct, left, right } = CONFIRMED_TRIANGLES[0]!;
+  const base = g.bindings.get(left)!;
+  const empty = { ...base, comparator: [], comparatorKind: "active" as const };
+
+  it("distinguishes absent, explicitly untreated, and background-only controls", () => {
+    expect(ResultBindingSchema.parse(empty)).not.toHaveProperty("background");
+    expect(ResultBindingSchema.safeParse({ ...empty, background: [" "] }).success).toBe(false);
+    expect(comparisonArms(empty)).toBeUndefined();
+    expect(comparisonArms({ ...empty, background: [] })).toBeUndefined();
+    expect(comparisonArms({ ...empty, comparatorKind: "placebo" })).toBeUndefined();
+    expect(comparisonArms({ ...empty, comparatorKind: "none", background: base.comparator })).toBeUndefined();
+    const placebo = comparisonArms({ ...empty, comparatorKind: "placebo", background: [] });
+    expect(placebo).toBeDefined();
+    expect(placebo).not.toEqual(comparisonArms({ ...empty, comparatorKind: "observation", background: [] }));
+    expect(comparisonArms({ ...empty, intervention: base.comparator, background: base.comparator })).toBeUndefined();
+  });
+
+  it("recovers the same contrast whether the shared component is repeated or factored out", () => {
+    const binding = g.bindings.get(direct)!;
+    const factored = ResultBindingSchema.parse({
+      ...binding, intervention: ["ipilimumab"], comparator: [], comparatorKind: "active",
+      background: [{ kind: "drug", id: "nivolumab" }],
+    });
+    expect(comparisonArms(factored)).toEqual(comparisonArms(binding));
+    expect(comparisonArms({ ...factored, background: binding.comparator })).toEqual(comparisonArms(binding));
+  });
+
+  it("needs a complete three-arm match, including the backbone on the direct contrast", () => {
+    // Structural perturbations of a known triangle, never written to the source graph.
+    const triangle = (a: Partial<ResultBinding>, b: Partial<ResultBinding>, c: Partial<ResultBinding>) => {
+      const bindings = [direct, left, right].map((id, i) => ({ ...g.bindings.get(id)!, ...[a, b, c][i] }));
+      const copy = g.derive({ claims: [...g.claims.values()], bindings, cohorts: [...g.cohorts.values()], defeaters: [], consumers: [] });
+      return findTriangles(copy);
+    };
+    const control = { comparator: [], comparatorKind: "active" as const };
+    const shared = { background: ["backbone"] };
+    expect(triangle({}, control, control)).toHaveLength(0);
+    expect(triangle({}, { ...control, ...shared }, { ...control, ...shared })).toHaveLength(0);
+    expect(triangle(shared, { ...control, ...shared }, { ...control, ...shared })).toHaveLength(1);
+    expect(triangle(shared, shared, { background: ["different"] })).toHaveLength(0);
+    expect(triangle(shared, shared, shared)).toHaveLength(1);
+  });
+});
+
 describe("the back-test on the live graph", () => {
   const rows = backtest(g);
+
+  it("keeps all matching outcome triples and never joins undocumented controls", () => {
+    const audit = anchorAudit(g);
+    expect(audit.naive.unsupportedPairs).toBeGreaterThan(0);
+    expect(audit.naive.unsupportedLoops).toBeGreaterThan(0);
+    expect(audit.current.unsupportedPairs).toBe(0);
+    expect(audit.current.unsupportedLoops).toBe(0);
+    expect(audit.lost).toEqual([]);
+    expect(rows.some(t => t.direct === "35653981-eortc-emotional-triplet-vs-doublet-hr")).toBe(false);
+  });
+
+  it("keeps the treated-population contrasts and exposes both discrepancies", () => {
+    const restricted = rows.filter(t => t.setting === "within-trial-restricted");
+    expect(restricted.map(t => [t.direct, t.directEstimate, t.indirect.ok && t.indirect.estimate.toFixed(3)])).toEqual([
+      ["41819560-maintenance-overall-os", 1.02, "1.000"],
+      ["41819560-maintenance-overall-pfs", 0.92, "0.851"],
+    ]);
+    for (const t of restricted) {
+      expect(t.covers).toBe(true);
+      expect(t.independentLegs).toBe(false);
+      expect(t.seRatio!).toBeGreaterThan(1);
+    }
+  });
 
   it("recovers CheckMate 067's direct contrast from its two legs, and shows why a shared control is refused", () => {
     const c = CONFIRMED_TRIANGLES[0]!;

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TIME_ORIGINS, type PaperResult } from "../paper-result";
+import { DecisionGateSchema } from "./decision-gate";
 import { INFERENCES } from "./inferences";
 import { InterventionSchema } from "./intervention";
 import { DIMENSION_NAMES, SituationSchema, SituationOrUnionSchema, type Dimension } from "./situation";
@@ -95,6 +96,8 @@ export const ResultBindingSchema = z.strictObject({
   intervention: InterventionSchema.default([]),
   /** What the reference group was given; empty with `comparatorKind` for placebo or no treatment. */
   comparator: InterventionSchema.default([]),
+  /** Shared by both arms. An explicit empty list states that neither received a backbone. */
+  background: InterventionSchema.optional(),
   comparatorKind: z.enum(["placebo", "observation", "active", "none"]).optional(),
   /**
    * The strategy or schedule compared when the drug lists cannot tell the arms apart: IDEA and SCOT give the same
@@ -332,6 +335,8 @@ export const ClaimSchema = z.strictObject({
    * either in the legacy `assumption` sentence or typed here, never both.
    */
   assumptions: z.array(AssumptionSchema).min(1).optional(),
+  /** Pivotal conditions on the claim, separate from the evidence lines that support it. */
+  decisionGates: z.array(DecisionGateSchema).min(1).refine(gates => new Set(gates.map(g => g.id)).size === gates.length, "Duplicate decision gate").optional(),
   searches: z.array(SearchSchema).default([]),
 }).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it")
   .refine(c => c.assumption === undefined || c.assumptions === undefined, "A claim states its assumption as a sentence or typed, not both");

@@ -1,0 +1,1403 @@
+{
+  "31388834": [
+    {
+      "id": "31388834-eval-completion",
+      "cohort": "p682-dalonzo-mri-all",
+      "kind": "observed-proportion",
+      "endpoint": "Successful 3D automated tumour-to-NAC distance computation",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer patients undergoing total or skin-sparing mastectomy with preoperative breast MRI (n = 77)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "validation": "external",
+      "reader": "automated",
+      "assessment": "Preoperative breast MRI automated 3D segmentation and tumour-to-NAC distance computation",
+      "nAnalysed": 77,
+      "groups": [
+        {
+          "group": "All eligible preoperative MRI cases",
+          "numerator": 72,
+          "denominator": 77,
+          "percent": 93.5
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Abstract › Results",
+        "text": "The 3D tumour-to-NAC distance was correctly computed for 72/77 patients (93.5%); tumour and NAC segmentation method failed in two and three cases, respectively."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "From the raw series of 77 patients with 77 tumour lesions, 2 were excluded because the tumour lesion was not correctly detected by the algorithm (97% per-lesion sensitivity, 95% confidence interval 91–100%), 2 because of an error in the segmentation or malposition of the nipple, and 1 because the possible NAC involvement at the final pathology examination was not specified in the report.",
+        "note": "Abstract attributes the 5 excluded cases to 2 tumour and 3 NAC segmentation failures, whereas Results states 2 tumour detection failures, 2 nipple segmentation or malposition errors, and 1 case with unspecified NAC pathology."
+      }
+    },
+    {
+      "id": "31388834-tumour-detection",
+      "cohort": "p682-dalonzo-mri-all",
+      "kind": "reported-percentage",
+      "endpoint": "Automated algorithm per-lesion tumour detection sensitivity",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer patients with 77 tumour lesions on preoperative breast MRI (n = 77)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "validation": "external",
+      "reader": "automated",
+      "assessment": "Automated tumour lesion detection on preoperative axial DCE-MRI",
+      "nAnalysed": 77,
+      "groups": [
+        {
+          "group": "Preoperative MRI tumour lesions",
+          "percent": 97,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 91,
+            "upper": 100
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "From the raw series of 77 patients with 77 tumour lesions, 2 were excluded because the tumour lesion was not correctly detected by the algorithm (97% per-lesion sensitivity, 95% confidence interval 91–100%), 2 because of an error in the segmentation or malposition of the nipple, and 1 because the possible NAC involvement at the final pathology examination was not specified in the report."
+      }
+    },
+    {
+      "id": "31388834-nipple-segmentation",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Automated algorithm bilateral nipple segmentation sensitivity",
+      "endpointDefinition": "Proportion of tested nipples properly segmented by the automated algorithm; Results refers to both nipples for each of the 72 patients while printing a denominator of 154 (77 × 2).",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: bilateral nipples tested on preoperative breast MRI (154 nipples)",
+      "analysisUnit": "regions",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "validation": "external",
+      "reader": "automated",
+      "assessment": "Automated bilateral nipple segmentation on preoperative T2-weighted breast MRI",
+      "nAnalysed": 154,
+      "groups": [
+        {
+          "group": "Tested bilateral nipples",
+          "numerator": 141,
+          "denominator": 154,
+          "percent": 92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 86,
+            "upper": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "Thus, we tested the algorithm on both nipples for each of the 72 patients, and the nipples properly segmented were 141/154 (sensitivity 92%, 95% confidence interval 86–95%)."
+      }
+    },
+    {
+      "id": "31388834-nac-involvement-prevalence",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Occult nipple-areola complex tumour involvement at final mastectomy pathology",
+      "endpointDefinition": "Presence of invasive ductal or lobular carcinoma and/or ductal carcinoma in situ (DIN1c–DIN3) within the retro-areolar margin (2–3 mm below the areola-nipple junction); LCIS/LIN1–LIN3 excluded.",
+      "endpointType": "clinical",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "validation": "external",
+      "assessment": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "nAnalysed": 72,
+      "groups": [
+        {
+          "group": "Evaluated mastectomy patients",
+          "numerator": 23,
+          "denominator": 72,
+          "percent": 32
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "Of the 72 patients with evaluated tumour-to-NAC distance, 23 (32%) showed tumour infiltration of the nipple at final pathology."
+      }
+    },
+    {
+      "id": "31388834-3d-greater-than-2d",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Cases with 3D automated tumour-to-NAC distance greater than 2D manual distance",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "validation": "external",
+      "assessment": "Comparison of 3D automated versus 2D manual tumour-to-NAC distance on preoperative breast MRI",
+      "nAnalysed": 72,
+      "groups": [
+        {
+          "group": "Evaluated mastectomy patients",
+          "numerator": 55,
+          "denominator": 72,
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Discussion",
+        "text": "In fact, the distance calculated by the automated algorithm was greater than that manually calculated in 55/72 cases (76%)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "3D automated tumour-to-NAC distance on preoperative breast MRI",
+      "predictionTask": "Occult nipple-areola complex tumour involvement at final mastectomy pathology",
+      "evaluationPopulation": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.76,
+      "validation": "external",
+      "n": 72,
+      "reader": "automated",
+      "hypothesisTest": {
+        "pValue": 0.431,
+        "relation": "equal",
+        "test": "ROC AUC comparison versus 2D manual axial distance"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "Overall, the diagnostic performance of the automated tumour-to-NAC distance (area under the curve [AUC] = 0.76) was slightly superior to manual axial distance (AUC = 0.72). However, the difference between them was not statistically significant (p = 0.431)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 72 patients with evaluated tumour-to-NAC distance, 23 (32%) showed tumour infiltration of the nipple at final pathology."
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "The diagnostic performance of the 3D automated method at best cut-off values was consistently better than that of the 2D manual method (sensitivity 78.3%, specificity 71.4%, positive predictive value 87.5%, negative predictive value 56.3%, and AUC 0.77 versus 73.9%, 61.2%, 47.2%, 83.3%, and 0.72, respectively), even if the difference did not reach statistical significance (p = 0.431).",
+        "note": "Abstract prints automated AUC 0.77 whereas Results prints AUC = 0.76."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "2D manual axial tumour-to-NAC distance on preoperative breast MRI",
+      "predictionTask": "Occult nipple-areola complex tumour involvement at final mastectomy pathology",
+      "evaluationPopulation": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.72,
+      "validation": "external",
+      "n": 72,
+      "reader": "local",
+      "hypothesisTest": {
+        "pValue": 0.431,
+        "relation": "equal",
+        "test": "ROC AUC comparison versus 3D automated distance"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "Overall, the diagnostic performance of the automated tumour-to-NAC distance (area under the curve [AUC] = 0.76) was slightly superior to manual axial distance (AUC = 0.72). However, the difference between them was not statistically significant (p = 0.431)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 72 patients with evaluated tumour-to-NAC distance, 23 (32%) showed tumour infiltration of the nipple at final pathology."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (best cut-off <= 30 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 30 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "sensitivity", "percent": 78.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (best cut-off <= 30 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 30 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "specificity", "percent": 71.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (best cut-off <= 30 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 30 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 56.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "The diagnostic performance of the 3D automated method at best cut-off values was consistently better than that of the 2D manual method (sensitivity 78.3%, specificity 71.4%, positive predictive value 87.5%, negative predictive value 56.3%, and AUC 0.77 versus 73.9%, 61.2%, 47.2%, 83.3%, and 0.72, respectively), even if the difference did not reach statistical significance (p = 0.431).",
+        "note": "Abstract swaps PPV (87.5%) and NPV (56.3%) for the automated method; Table 2 (and Table 3 rounded to 56% and 88%) gives PPV 56.3% and NPV 87.5%, consistent with 23 positive and 49 negative cases."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (best cut-off <= 30 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 30 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 87.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "The diagnostic performance of the 3D automated method at best cut-off values was consistently better than that of the 2D manual method (sensitivity 78.3%, specificity 71.4%, positive predictive value 87.5%, negative predictive value 56.3%, and AUC 0.77 versus 73.9%, 61.2%, 47.2%, 83.3%, and 0.72, respectively), even if the difference did not reach statistical significance (p = 0.431).",
+        "note": "Abstract swaps PPV (87.5%) and NPV (56.3%) for the automated method; Table 2 gives NPV 87.5%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (best cut-off <= 30 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 30 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "accuracy", "percent": 73.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "sensitivity", "percent": 8.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "specificity", "percent": 100.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 100 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 70.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "accuracy", "percent": 70.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "sensitivity", "percent": 26.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "specificity", "percent": 100.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 100.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 74.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "accuracy", "percent": 76.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "sensitivity", "percent": 34.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Considering the 20 mm cut-off, which is currently the most widely used in clinical practice, the sensitivity of the automated method was significantly higher than that of the manual method (p < 0.001).",
+        "note": "Results text states automated sensitivity was significantly higher than manual at the 20 mm cut-off, contradicting Table 2 which reports automated sensitivity 34.8% versus manual 73.9%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "specificity", "percent": 85.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 53.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 73.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "3D automated tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "automated",
+      "measures": [
+        { "measure": "accuracy", "percent": 69.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (best cut-off <= 21 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 21 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "sensitivity", "percent": 73.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (best cut-off <= 21 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 21 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "specificity", "percent": 61.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (best cut-off <= 21 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 21 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 47.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (best cut-off <= 21 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 21 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 83.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (best cut-off <= 21 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "Best cut-off <= 21 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "accuracy", "percent": 65.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "sensitivity", "percent": 43.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "specificity", "percent": 95.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 83.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 78.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 5 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 5 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "accuracy", "percent": 79.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "sensitivity", "percent": 43.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "specificity", "percent": 85.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 58.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 76.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 10 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 10 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "accuracy", "percent": 72.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "sensitivity", "percent": 73.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Considering the 20 mm cut-off, which is currently the most widely used in clinical practice, the sensitivity of the automated method was significantly higher than that of the manual method (p < 0.001).",
+        "note": "Results text states automated sensitivity was higher than manual at the 20 mm cut-off, contradicting Table 2 which reports manual sensitivity 73.9% versus automated 34.8%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "specificity", "percent": 61.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "positive-predictive-value", "percent": 47.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "negative-predictive-value", "percent": 83.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "2D manual axial tumour-to-NAC distance (cut-off <= 20 mm)",
+      "referenceStandard": "Final paraffin-embedded histological examination of the removed nipple-areola complex",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72; 23 positive)",
+      "analysisUnit": "patients",
+      "threshold": "<= 20 mm",
+      "validation": "external",
+      "reader": "local",
+      "measures": [
+        { "measure": "accuracy", "percent": 65.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-best-sensitivity-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Sensitivity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "validation": "external",
+      "groups": ["3D automated (<= 30 mm)", "2D manual (<= 21 mm)"],
+      "referenceGroup": "2D manual (<= 21 mm)",
+      "hypothesisTest": {
+        "pValue": 0.537,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-best-specificity-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Specificity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "validation": "external",
+      "groups": ["3D automated (<= 30 mm)", "2D manual (<= 21 mm)"],
+      "referenceGroup": "2D manual (<= 21 mm)",
+      "hypothesisTest": {
+        "pValue": 0.197,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-best-ppv-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Positive predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "validation": "external",
+      "groups": ["3D automated (<= 30 mm)", "2D manual (<= 21 mm)"],
+      "referenceGroup": "2D manual (<= 21 mm)",
+      "hypothesisTest": {
+        "pValue": 0.276,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-best-npv-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Negative predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "validation": "external",
+      "groups": ["3D automated (<= 30 mm)", "2D manual (<= 21 mm)"],
+      "referenceGroup": "2D manual (<= 21 mm)",
+      "hypothesisTest": {
+        "pValue": 0.477,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-best-accuracy-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Overall diagnostic accuracy comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "validation": "external",
+      "groups": ["3D automated (<= 30 mm)", "2D manual (<= 21 mm)"],
+      "referenceGroup": "2D manual (<= 21 mm)",
+      "hypothesisTest": {
+        "pValue": 0.281,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Table 2",
+        "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+      }
+    },
+    {
+      "id": "31388834-20mm-sensitivity-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Sensitivity comparison at <= 20 mm cut-off (3D automated versus 2D manual)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "secondary",
+      "validation": "external",
+      "groups": ["3D automated (<= 20 mm)", "2D manual (<= 20 mm)"],
+      "referenceGroup": "2D manual (<= 20 mm)",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "Considering the 20 mm cut-off, which is currently the most widely used in clinical practice, the sensitivity of the automated method was significantly higher than that of the manual method (p < 0.001)."
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537",
+        "note": "Results text states automated sensitivity was significantly higher than manual at the 20 mm cut-off (p < 0.001), whereas Table 2 prints automated sensitivity 34.8% versus manual 73.9% (direction reversed in text)."
+      }
+    },
+    {
+      "id": "31388834-20mm-specificity-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Specificity comparison at <= 20 mm cut-off (3D automated versus 2D manual)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "secondary",
+      "validation": "external",
+      "groups": ["3D automated (<= 20 mm)", "2D manual (<= 20 mm)"],
+      "referenceGroup": "2D manual (<= 20 mm)",
+      "direction": "Higher specificity with 3D automated method (85.7% versus 61.2%)",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "However, the manual method showed a lower specificity than the automated method (p < 0.001)."
+      }
+    },
+    {
+      "id": "31388834-20mm-ppv-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Positive predictive value comparison at <= 20 mm cut-off (3D automated versus 2D manual)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "secondary",
+      "validation": "external",
+      "groups": ["3D automated (<= 20 mm)", "2D manual (<= 20 mm)"],
+      "referenceGroup": "2D manual (<= 20 mm)",
+      "hypothesisTest": {
+        "pValue": 0.471,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "At the bottom line, the difference between the two methods as regards PPV (p = 0.471) and PNV (p = 0.164) was not significant."
+      }
+    },
+    {
+      "id": "31388834-20mm-npv-p",
+      "cohort": "p682-dalonzo-mri-eval",
+      "kind": "comparison-test",
+      "endpoint": "Negative predictive value comparison at <= 20 mm cut-off (3D automated versus 2D manual)",
+      "endpointType": "surrogate",
+      "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "secondary",
+      "validation": "external",
+      "groups": ["3D automated (<= 20 mm)", "2D manual (<= 20 mm)"],
+      "referenceGroup": "2D manual (<= 20 mm)",
+      "hypothesisTest": {
+        "pValue": 0.164,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+        "location": "Results",
+        "text": "At the bottom line, the difference between the two methods as regards PPV (p = 0.471) and PNV (p = 0.164) was not significant."
+      }
+    }
+  ]
+}

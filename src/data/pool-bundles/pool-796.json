@@ -1,0 +1,713 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "796",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-schwaederle-ctdna-guardant360-diverse-cancers-2016",
+      "kind": "paper",
+      "name": "Detection rate of actionable mutations in diverse cancers using a biopsy-free (blood) circulating tumor cell DNA assay",
+      "aka": [],
+      "tldr": "In 171 patients with diverse, mostly advanced cancers tested with a 54-gene plasma cell-free DNA panel (Guardant360), 99 (58%) had at least one detectable alteration and 69 (40%) had a potentially actionable one; 9 of 33 glioblastoma patients (27%) had a detectable alteration.",
+      "summary": "Schwaederle and colleagues retrospectively reviewed the Guardant360 results of 171 consecutive de-identified patients seen at UC San Diego Moores Cancer Center between June 2014 and January 2015. The most represented cancers were lung (23%), breast (23%) and glioblastoma (19%), and the authors report that about 95% of patients tested at their institution had advanced or metastatic disease. At least one alteration was detected in 99 patients (58%), including 90 of 138 patients (65%) with cancers other than glioblastoma and 9 of 33 (27%) with glioblastoma. Sixty-nine patients (40%) had a potentially actionable alteration, 68 of whom had a matched FDA-approved drug, although only 9 had an on-label match. Clinical annotation, tissue concordance and treatment response were not available.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26848768/"
+        },
+        {
+          "label": "Oncotarget 2016",
+          "url": "https://doi.org/10.18632/oncotarget.7110"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [],
+      "sections": [],
+      "technologies": [
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Oncotarget",
+      "year": 2016,
+      "doi": "10.18632/oncotarget.7110",
+      "pmid": "26848768",
+      "authors": "Schwaederle M, Husain H, Fanta PT, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC4891078",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "participants": 171,
+      "findings": [
+        "At least one detectable ctDNA alteration was found in 99 of 171 patients (58%): 90 of 138 (65%) with cancers other than glioblastoma and 9 of 33 (27%) with glioblastoma.",
+        "Sixty-nine patients (40%) had a potentially actionable alteration; 68 of them (40% of all patients) had at least one matched FDA-approved drug and 9 had an on-label match."
+      ],
+      "whatItMeans": "A blood-based 54-gene panel found a tumour alteration in most patients with non-brain cancers, and in roughly a quarter of patients with glioblastoma, and many alterations had a matched drug. The study cannot show whether matched treatment helped patients.",
+      "caveats": [
+        "Retrospective, de-identified series from one centre with mostly advanced disease; clinical annotation, tissue-test concordance and treatment outcomes were not available, so the study says nothing about whether matched drugs worked.",
+        "Actionability was defined by the authors, including investigational drugs and pathway components up to four signals from the altered gene, and most matched approved drugs were off-label (9 patients had an on-label match).",
+        "The assay covered 54 genes, with copy numbers in only three, and did not include indels or fusions at that time; several authors are employees or co-founders of the assay company, Guardant Health.",
+        "Each cancer type contributed few patients, and 99 patients with no detectable alteration do not show that no alteration was present."
+      ]
+    },
+    {
+      "id": "paper-tan-mutation-profiling-pre-post-chemotherapy-breast-2015",
+      "kind": "paper",
+      "name": "High-throughput mutation profiling changes before and 3 weeks after chemotherapy in newly diagnosed breast cancer patients",
+      "aka": [],
+      "tldr": "In 40 paired breast tumour biopsies taken before and about 3 weeks after one cycle of doxorubicin or docetaxel, mutation status changed in 11 (28%); all 6 tumours that acquired a mutation had received docetaxel, and mutation-transition group was not associated with progression-free or overall survival.",
+      "summary": "Tan and colleagues analysed paired core biopsies from 40 treatment-naive Southeast Asian patients with stage II-IV breast cancer enrolled in a phase II randomised study (NCT00212082) of alternating doxorubicin and docetaxel, using the Sequenom OncoCarta panel (238 mutations in 19 genes). Mutations were detected in 10 of 40 pre-treatment samples (25%) and 11 of 40 post-treatment samples (28%). Samples fell into four groups: wild type to wild type 24 (60%), mutant to mutant 5 (13%), mutant to wild type 5 (13%) and wild type to mutant 6 (15%). Patients in treatment arm B were more likely than arm A to show a change in mutation profile (adjusted odds ratio 12.00, 95% CI 1.11-129.87). Wild-type-to-wild-type status was not associated with progression-free survival (HR 1.10, 95% CI 0.51-2.35) or overall survival (HR 1.43, 95% CI 0.63-3.25).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26630576/"
+        },
+        {
+          "label": "PLoS ONE 2015",
+          "url": "https://doi.org/10.1371/journal.pone.0142466"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "doxorubicin",
+        "docetaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "PLoS ONE",
+      "year": 2015,
+      "doi": "10.1371/journal.pone.0142466",
+      "pmid": "26630576",
+      "authors": "Tan SH, Sapari NS, Miao H, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC4667877",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "biomarker-substudy",
+      "participants": 40,
+      "findings": [
+        "Mutations were detected in 10 of 40 pre-treatment (25%) and 11 of 40 post-treatment (28%) breast tumour samples; 6 of 30 initially wild-type tumours (20%) acquired a mutation, and all 6 had been exposed to docetaxel.",
+        "Mutation-transition group (wild type to wild type versus the rest) was not significantly associated with progression-free survival (HR 1.10, 95% CI 0.51-2.35; P = 0.81) or overall survival (HR 1.43, 95% CI 0.63-3.25; P = 0.39)."
+      ],
+      "whatItMeans": "Tumour mutation results from a single core biopsy can differ from the same tumour only three weeks later, which may reflect tumour heterogeneity, sampling or treatment effect. This small study does not show that such changes alter prognosis or should guide treatment.",
+      "caveats": [
+        "Small substudy: paired samples from 61 other randomised patients were unusable (samples unavailable in 39, inadequate DNA in 22), so the 40 may not represent the trial.",
+        "The OncoCarta assay covers 238 mutations in 19 genes (TP53 not included) and detects mutations only when they make up roughly 5-10% of the DNA, and one core biopsy per time point may miss heterogeneity.",
+        "Mutation changes cannot be attributed to treatment alone: sampling bias and clonal heterogeneity are alternatives, and all 6 newly detected mutations occurred in docetaxel-exposed tumours in a very small group.",
+        "The adjusted odds ratio for arm B versus arm A has a very wide interval (1.11-129.87) from few events."
+      ]
+    }
+  ],
+  "paperResults": {
+    "26848768": [
+      {
+        "id": "26848768-any-alteration-all",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with at least one detectable ctDNA alteration",
+        "endpointType": "biomarker",
+        "population": "Patients with diverse cancers, 95% of whom had advanced or metastatic disease, tested with Guardant360 at UC San Diego Moores Cancer Center (blood collected June 2014 to January 2015)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "All 171 patients",
+            "numerator": 99,
+            "denominator": 171,
+            "percent": 58
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Circulating tumor DNA (ctDNA) sequencing results",
+          "text": "Of the total, 99 patients (58%) had at least one detectable alteration(s)."
+        },
+        "context": {
+          "location": "Results, Patient characteristics",
+          "text": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        }
+      },
+      {
+        "id": "26848768-any-alteration-non-gbm",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with at least one detectable ctDNA alteration",
+        "endpointType": "biomarker",
+        "population": "Patients with diverse cancers, 95% of whom had advanced or metastatic disease, tested with Guardant360 at UC San Diego Moores Cancer Center (blood collected June 2014 to January 2015), excluding glioblastoma",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "Patients with cancers other than glioblastoma",
+            "numerator": 90,
+            "denominator": 138,
+            "percent": 65
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Circulating tumor DNA (ctDNA) sequencing results",
+          "text": "This includes 65% (90/138) of patients with cancers other than glioblastoma, and 27% (9/33 of glioblastoma cases)."
+        },
+        "context": {
+          "location": "Results, Patient characteristics",
+          "text": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        }
+      },
+      {
+        "id": "26848768-any-alteration-gbm",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with at least one detectable ctDNA alteration",
+        "endpointType": "biomarker",
+        "population": "Patients with glioblastoma tested with Guardant360 at UC San Diego Moores Cancer Center",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "Patients with glioblastoma",
+            "numerator": 9,
+            "denominator": 33,
+            "percent": 27
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Circulating tumor DNA (ctDNA) sequencing results",
+          "text": "This includes 65% (90/138) of patients with cancers other than glioblastoma, and 27% (9/33 of glioblastoma cases)."
+        },
+        "context": {
+          "location": "Results, Patient characteristics",
+          "text": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        }
+      },
+      {
+        "id": "26848768-actionable-alteration",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with a potentially actionable ctDNA alteration",
+        "endpointType": "biomarker",
+        "population": "Patients with diverse cancers, 95% of whom had advanced or metastatic disease, tested with Guardant360 at UC San Diego Moores Cancer Center (blood collected June 2014 to January 2015)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "All 171 patients",
+            "numerator": 69,
+            "denominator": 171,
+            "percent": 40
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Actionability of the detected alterations",
+          "text": "Of the total of 171 analyzed patients, 69 had potentially actionable alterations (40% of total, 70% of the patients with alterations detected)."
+        },
+        "context": {
+          "location": "Materials and Methods, Definition of actionability",
+          "text": "An actionable alteration was defined as an alteration that was either the direct target (such as an EGFR inhibitor targeting an EGFR mutation), or a pathway component (such as an mTOR inhibitor for a PIK3CA mutation (since mTor is downstream of PIK3CA)) that could be targeted by at least one approved (by the Food and Drug Administration) or investigational drug in a clinical trial."
+        }
+      },
+      {
+        "id": "26848768-fda-approved-match",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with an alteration matched to an FDA-approved drug",
+        "endpointType": "biomarker",
+        "population": "Patients with diverse cancers, 95% of whom had advanced or metastatic disease, tested with Guardant360 at UC San Diego Moores Cancer Center (blood collected June 2014 to January 2015)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "All 171 patients",
+            "numerator": 68,
+            "denominator": 171,
+            "percent": 40
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Actionability of the detected alterations",
+          "text": "Among these 69 patients, 68 patients (99% of 69 or 40% of total patients) also had a least one matched FDA- approved drug (n=9 patients with on-label use)"
+        },
+        "context": {
+          "location": "Results, Patient characteristics",
+          "text": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        }
+      },
+      {
+        "id": "26848768-on-label-match",
+        "cohort": "p796-schwaederle-ucsd-guardant360-171",
+        "kind": "observed-proportion",
+        "endpoint": "Patients with an alteration matched to an FDA-approved drug for their own cancer type (on-label)",
+        "endpointType": "biomarker",
+        "population": "Patients with diverse cancers, 95% of whom had advanced or metastatic disease, tested with Guardant360 at UC San Diego Moores Cancer Center (blood collected June 2014 to January 2015)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Guardant360 54-gene cell-free DNA next-generation sequencing of plasma",
+        "groups": [
+          {
+            "group": "All 171 patients",
+            "numerator": 9,
+            "denominator": 171
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4891078/",
+          "location": "Results, Actionability of the detected alterations",
+          "text": "Among these 69 patients, 68 patients (99% of 69 or 40% of total patients) also had a least one matched FDA- approved drug (n=9 patients with on-label use)"
+        },
+        "context": {
+          "location": "Results, Patient characteristics",
+          "text": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        }
+      }
+    ],
+    "26630576": [
+      {
+        "id": "26630576-mutation-pre-treatment",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "observed-proportion",
+        "endpoint": "Tumours with a detectable mutation before chemotherapy",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "OncoCarta 238-mutation panel (Sequenom MassARRAY) on DNA from core biopsies taken at baseline and about 3 weeks after cycle 1",
+        "groups": [
+          {
+            "group": "All 40 paired patients",
+            "numerator": 10,
+            "denominator": 40,
+            "percent": 25
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Mutation Analysis",
+          "text": "Mutations were detected in 25% (10/40) of pre-treatment samples"
+        },
+        "context": {
+          "location": "Results, Clinical Characteristics",
+          "text": "Matched pre- and post-chemotherapy tumor DNA samples from 40 patients who were randomised between 26th April 2002 and 3rd June 2005 were available for mutation analyses (Arm A: n = 18, Arm B: n = 22)."
+        }
+      },
+      {
+        "id": "26630576-mutation-post-treatment",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "observed-proportion",
+        "endpoint": "Tumours with a detectable mutation after one cycle of chemotherapy",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "OncoCarta 238-mutation panel (Sequenom MassARRAY) on DNA from core biopsies taken at baseline and about 3 weeks after cycle 1",
+        "groups": [
+          {
+            "group": "All 40 paired patients",
+            "numerator": 11,
+            "denominator": 40,
+            "percent": 28
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Mutation Analysis",
+          "text": "A total of 28% (11/40) of post-treatment samples had mutations"
+        }
+      },
+      {
+        "id": "26630576-mutation-status-transitions",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "observed-proportion",
+        "endpoint": "Tumour mutation status before and after one cycle of chemotherapy",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "repeated-measurement",
+        "analysisUnit": "patients",
+        "assessment": "OncoCarta 238-mutation panel (Sequenom MassARRAY) on DNA from core biopsies taken at baseline and about 3 weeks after cycle 1",
+        "groups": [
+          {
+            "group": "WT→WT",
+            "numerator": 24,
+            "denominator": 40,
+            "percent": 60
+          },
+          {
+            "group": "MT→MT",
+            "numerator": 5,
+            "denominator": 40,
+            "percent": 13
+          },
+          {
+            "group": "MT→WT",
+            "numerator": 5,
+            "denominator": 40,
+            "percent": 13
+          },
+          {
+            "group": "WT→MT",
+            "numerator": 6,
+            "denominator": 40,
+            "percent": 15
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Mutation Analysis",
+          "text": "(1) WT→WT (24/40, 60%), (2) MT→MT (5/40, 13%), (3) MT→WT (5/40, 13%), (4) WT→MT (6/40, 15%)"
+        }
+      },
+      {
+        "id": "26630576-new-mutation-baseline-wildtype",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "observed-proportion",
+        "endpoint": "Baseline wild-type tumours with a new mutation after one cycle of chemotherapy",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082), baseline wild-type tumours only",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "OncoCarta 238-mutation panel (Sequenom MassARRAY) on DNA from core biopsies taken at baseline and about 3 weeks after cycle 1",
+        "groups": [
+          {
+            "group": "Baseline wild-type tumours",
+            "numerator": 6,
+            "denominator": 30,
+            "percent": 20
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Discussion",
+          "text": "Overall, the majority of baseline samples were WT at baseline (30/40; 75%), and 6/30 (20%) of these originally WT samples had new mutations detected in the corresponding post-treatment sample."
+        }
+      },
+      {
+        "id": "26630576-tumour-reduction-cycle1",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "observed-proportion",
+        "endpoint": "Tumour reduction of at least 25% after cycle 1 chemotherapy",
+        "endpointType": "surrogate",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Bidimensional tumour assessment after cycle 1",
+        "groups": [
+          {
+            "group": "All 40 paired patients",
+            "numerator": 24,
+            "denominator": 40,
+            "percent": 60
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Clinical Characteristics",
+          "text": "Sixty percent of patients (24/40) achieved at least 25% tumor reduction after cycle 1 chemotherapy."
+        },
+        "context": {
+          "location": "Materials and Methods, Patients and tissues",
+          "text": "Tumors were deemed to be intrinsically sensitive or resistant to cycle 1 chemotherapy if they demonstrated ≥25% or < 25% reduction in tumor dimensions respectively after cycle 1."
+        }
+      },
+      {
+        "id": "26630576-pfs-hr-wtwt-vs-rest",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "WT→WT",
+        "referenceGroup": "Other mutation-transition groups combined (MT→MT, MT→WT or WT→MT)",
+        "adjustment": "unadjusted",
+        "estimate": 1.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.51,
+          "upper": 2.35
+        },
+        "hypothesisTest": {
+          "pValue": 0.81,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Association with Clinical Features",
+          "text": "The PFS of WT→WT patients was not significantly different compared to the other 3 subgroups (hazard ratio {HR} 1.10 [95% CI 0.51–2.35]; P = 0.81)"
+        },
+        "context": {
+          "location": "Materials and Methods, Patients and tissues",
+          "text": "Patients were recruited from our institution and randomised at a ratio of 1:1 to one of two alternating sequences of doxorubicin (A) and docetaxel (T), starting with either doxorubicin 75mg/m2 or docetaxel 75mg/m2 every 3 weeks for 6 cycles (Arm A: A→T→A→T→A→T; Arm B: T→A→T→A→T→A) as primary systemic therapy."
+        }
+      },
+      {
+        "id": "26630576-os-hr-wtwt-vs-rest",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "WT→WT",
+        "referenceGroup": "Other mutation-transition groups combined (MT→MT, MT→WT or WT→MT)",
+        "adjustment": "unadjusted",
+        "estimate": 1.43,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.63,
+          "upper": 3.25
+        },
+        "hypothesisTest": {
+          "pValue": 0.39,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Association with Clinical Features",
+          "text": "Similarly, no significant difference in OS was observed between WT→WT and the other 3 subgroups (HR 1.43 [95% CI 0.63–3.25]; P = 0.39)"
+        },
+        "context": {
+          "location": "Materials and Methods, Patients and tissues",
+          "text": "Patients were recruited from our institution and randomised at a ratio of 1:1 to one of two alternating sequences of doxorubicin (A) and docetaxel (T), starting with either doxorubicin 75mg/m2 or docetaxel 75mg/m2 every 3 weeks for 6 cycles (Arm A: A→T→A→T→A→T; Arm B: T→A→T→A→T→A) as primary systemic therapy."
+        }
+      },
+      {
+        "id": "26630576-mutation-change-or-arm-b-vs-a",
+        "cohort": "p796-tan-nci-singapore-paired-biopsies-40",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Change in tumour mutation status after cycle 1 (MT→WT or WT→MT)",
+        "endpointType": "biomarker",
+        "population": "Treatment-naive patients with stage II-IV breast cancer and a measurable primary tumour, with paired pre-treatment and post-cycle 1 tumour DNA, from a phase II randomised study of doxorubicin and docetaxel (NCT00212082)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "exploratory",
+        "group": "Arm B (docetaxel first)",
+        "referenceGroup": "Arm A (doxorubicin first)",
+        "adjustment": "adjusted",
+        "estimate": 12.0,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.11,
+          "upper": 129.87
+        },
+        "statedSignificance": "significant",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "pre-chemotherapy mutation profile",
+            "presence of distant metastasis",
+            "ER status"
+          ]
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667877/",
+          "location": "Results, Association with Clinical Features",
+          "text": "Cases from treatment arm B were significantly more likely to have change in mutation profile (MT→WT or WT→MT) than arm A, after adjustment for pre-chemotherapy mutation profile, presence of distant metastasis and ER status (adjusted odds ratio 12.00 [95% CI 1.11–129.87])."
+        },
+        "context": {
+          "location": "Materials and Methods, Patients and tissues",
+          "text": "Patients were recruited from our institution and randomised at a ratio of 1:1 to one of two alternating sequences of doxorubicin (A) and docetaxel (T), starting with either doxorubicin 75mg/m2 or docetaxel 75mg/m2 every 3 weeks for 6 cycles (Arm A: A→T→A→T→A→T; Arm B: T→A→T→A→T→A) as primary systemic therapy."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "26848768": {
+      "pmid": "26848768",
+      "reviewedBy": "Claude",
+      "groups": {
+        "All 171 patients": {
+          "decision": "not-an-arm",
+          "note": "The whole single-centre ctDNA series; there is no treatment comparison.",
+          "evidence": "Our population comprised 171 patients with diverse cancers who had a biopsy-free next-generation sequencing ctDNA test performed on their blood."
+        },
+        "Patients with cancers other than glioblastoma": {
+          "decision": "not-an-arm",
+          "note": "A tumour-type subset of the ctDNA series, not a treatment arm.",
+          "evidence": "This includes 65% (90/138) of patients with cancers other than glioblastoma, and 27% (9/33 of glioblastoma cases)."
+        },
+        "Patients with glioblastoma": {
+          "decision": "not-an-arm",
+          "note": "A tumour-type subset of the ctDNA series, not a treatment arm.",
+          "evidence": "This includes 65% (90/138) of patients with cancers other than glioblastoma, and 27% (9/33 of glioblastoma cases)."
+        }
+      },
+      "endpoints": {
+        "Patients with at least one detectable ctDNA alteration": {
+          "decision": "none",
+          "note": "A detection rate of the plasma assay in a descriptive series, not a clinical outcome endpoint."
+        },
+        "Patients with a potentially actionable ctDNA alteration": {
+          "decision": "none",
+          "note": "An author-defined actionability count, not a clinical outcome endpoint."
+        },
+        "Patients with an alteration matched to an FDA-approved drug": {
+          "decision": "none",
+          "note": "An author-defined drug-matching count, not a clinical outcome endpoint."
+        },
+        "Patients with an alteration matched to an FDA-approved drug for their own cancer type (on-label)": {
+          "decision": "none",
+          "note": "An author-defined drug-matching count, not a clinical outcome endpoint."
+        }
+      }
+    },
+    "26630576": {
+      "pmid": "26630576",
+      "reviewedBy": "Claude",
+      "groups": {
+        "All 40 paired patients": {
+          "decision": "not-an-arm",
+          "note": "The whole paired-biopsy substudy; there is no treatment comparison within it.",
+          "evidence": "Matched pre- and post-chemotherapy tumor DNA samples from 40 patients who were randomised between 26th April 2002 and 3rd June 2005 were available for mutation analyses (Arm A: n = 18, Arm B: n = 22)."
+        },
+        "Baseline wild-type tumours": {
+          "decision": "not-an-arm",
+          "note": "A subset defined by baseline mutation status, not a treatment arm.",
+          "evidence": "Overall, the majority of baseline samples were WT at baseline (30/40; 75%), and 6/30 (20%) of these originally WT samples had new mutations detected in the corresponding post-treatment sample."
+        },
+        "WT→WT": {
+          "decision": "not-an-arm",
+          "note": "Group defined by tumour mutation status before and after cycle 1, not by a treatment arm.",
+          "evidence": "Based on tumor mutation status before and after one cycle of chemotherapy, patient samples were divided into 4 categories: (1) WT→WT (24/40, 60%), (2) MT→MT (5/40, 13%), (3) MT→WT (5/40, 13%), (4) WT→MT (6/40, 15%)."
+        },
+        "MT→MT": {
+          "decision": "not-an-arm",
+          "note": "Group defined by tumour mutation status before and after cycle 1, not by a treatment arm.",
+          "evidence": "Based on tumor mutation status before and after one cycle of chemotherapy, patient samples were divided into 4 categories: (1) WT→WT (24/40, 60%), (2) MT→MT (5/40, 13%), (3) MT→WT (5/40, 13%), (4) WT→MT (6/40, 15%)."
+        },
+        "MT→WT": {
+          "decision": "not-an-arm",
+          "note": "Group defined by tumour mutation status before and after cycle 1, not by a treatment arm.",
+          "evidence": "Based on tumor mutation status before and after one cycle of chemotherapy, patient samples were divided into 4 categories: (1) WT→WT (24/40, 60%), (2) MT→MT (5/40, 13%), (3) MT→WT (5/40, 13%), (4) WT→MT (6/40, 15%)."
+        },
+        "WT→MT": {
+          "decision": "not-an-arm",
+          "note": "Group defined by tumour mutation status before and after cycle 1, not by a treatment arm.",
+          "evidence": "Based on tumor mutation status before and after one cycle of chemotherapy, patient samples were divided into 4 categories: (1) WT→WT (24/40, 60%), (2) MT→MT (5/40, 13%), (3) MT→WT (5/40, 13%), (4) WT→MT (6/40, 15%)."
+        },
+        "Other mutation-transition groups combined (MT→MT, MT→WT or WT→MT)": {
+          "decision": "not-an-arm",
+          "note": "Pooled mutation-transition groups, defined by tumour mutation status, not by a treatment arm.",
+          "evidence": "Progression-free survival (PFS) and overall survival (OS) of the WT→WT subgroup was compared with the other subgroups (MT→MT, MT→WT or WT→MT) using the Kaplan Meier method and logrank test."
+        },
+        "Arm B (docetaxel first)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Arm B: docetaxel then doxorubicin alternating",
+          "drugIds": [
+            "docetaxel",
+            "doxorubicin"
+          ],
+          "evidence": "Arm A: A→T→A→T→A→T; Arm B: T→A→T→A→T→A"
+        },
+        "Arm A (doxorubicin first)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Arm A: doxorubicin then docetaxel alternating",
+          "drugIds": [
+            "doxorubicin",
+            "docetaxel"
+          ],
+          "evidence": "Arm A: A→T→A→T→A→T; Arm B: T→A→T→A→T→A"
+        }
+      },
+      "endpoints": {
+        "Tumours with a detectable mutation before chemotherapy": {
+          "decision": "none",
+          "note": "A mutation detection rate in baseline biopsies, not a clinical outcome endpoint."
+        },
+        "Tumours with a detectable mutation after one cycle of chemotherapy": {
+          "decision": "none",
+          "note": "A mutation detection rate in post-cycle 1 biopsies, not a clinical outcome endpoint."
+        },
+        "Tumour mutation status before and after one cycle of chemotherapy": {
+          "decision": "none",
+          "note": "A paired biomarker status category, not a clinical outcome endpoint."
+        },
+        "Baseline wild-type tumours with a new mutation after one cycle of chemotherapy": {
+          "decision": "none",
+          "note": "A within-patient change in a biomarker result, not a clinical outcome endpoint."
+        },
+        "Tumour reduction of at least 25% after cycle 1 chemotherapy": {
+          "decision": "none",
+          "note": "An early tumour-size response defined by the authors after one cycle, not a standard response endpoint."
+        },
+        "Change in tumour mutation status after cycle 1 (MT→WT or WT→MT)": {
+          "decision": "none",
+          "note": "A within-patient change in a biomarker result, not a clinical outcome endpoint."
+        }
+      }
+    }
+  }
+}

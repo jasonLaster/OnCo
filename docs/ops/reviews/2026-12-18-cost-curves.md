@@ -2152,3 +2152,52 @@ remain the largest Modal opportunities.
 **Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `3580fc7f5` (0/0), with 0
 `packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8`. Coordinator asked
 to land this review delta. Next 2-hour live probe is due at 6:00 AM PT.
+
+## Delta, 21 December 6:00 AM PT
+
+**9 of 9** curves were **ok** in the 5:00 AM to 6:00 AM PT hour (**134** Modal jobs, **$0.9292** est, **25** failed =
+**$0.1298**). `Tokens per verified result` (**186,345** vs 160,478 median) **cleared** its 5-hour regression after
+falling for a 5th straight hour (476,968 -> 329,774 -> 215,120 -> 193,922 -> 186,345). One curve rose for two
+consecutive hours: `Estimated Modal $` (**$0.8465** at 3:00 AM -> **$0.9033** at 4:00 AM -> **$0.9292** at 5:00 AM PT),
+driven by job volume (134 jobs; `Modal $ per job` fell to **$0.0069**, below the $0.0070 median) and well within the
+25% margin. `Jobs over memory request` stayed at **0.0%** (0/134 jobs, 0 OOMs), `Mean job wall seconds` fell to **97.3 s**,
+`CPU used %` improved to **75.7%**, and `Full-suite runs` stayed at **0**.
+
+| Curve | 4 AM PT | 5 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.90 | 0.93 | 0.87 | ok (rising 2nd hr, volume; within margin) |
+| Modal $ per job | 0.0071 | 0.0069 | 0.0070 | ok (falling) |
+| Failed jobs $ | 0.105 | 0.130 | 0.136 | ok (1st rise, below median) |
+| Failed share of Modal $ | 11.6% | 14.0% | 15.2% | ok (1st rise, below median) |
+| CPU used of requested | 71.7% | 75.7% | 77.5% | ok (improving) |
+| Jobs over memory request | 0.0% | 0.0% | 20.6% | ok (0/134 jobs; 13/13 typecheck <=3.99 GB) |
+| Mean job wall seconds | 106.6 | 97.3 | 87.5 | ok (falling) |
+| Tokens per verified result | 193,922 | 186,345 | 160,478 | ok (cleared; falling 5th hr) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Clean Step 2 and low-cost Step 1 failures.** Zero `typecheck`, `gates`, `spans`, `eval`, or `audit` jobs failed in the
+5:00 AM PT hour. All 25 failures (**$0.1298**) were cheap Step 1 checks: `reviews` (18/$0.0985), `validate`
+(4/$0.0181), `open` (2/$0.0068), and `pre` (1/$0.0064). All **13/13** `typecheck` jobs passed (at 4,096–10,240 MiB) with
+peak RSS **3,256–3,987 MB** (median **3,344 MB**), median wall **142.9 s**, median cost **$0.0095**, and 0 OOMs.
+
+**Ledger, pools, and token ratio.** Batches 16–17 (`18d02afe6`, `7243a6aa3`) landed 12 Wave 90 post-cutover pools
+(`822–831, 833, 834`) on `main`; all 12/12 carry complete `assign`/`run`/`merge` events, bare `t3/pool-NNN` branches,
+full usage, full verification, and 2–5 `modalRuns` each. Together they yielded **518** verified results (22–67/pool)
+across 5 Gemini Neon runs (`823, 824, 827, 828, 831`: 96K–122K total tokens/result, 16.5–21.4 min/pool) and 7 Claude
+Sonnet 5.5 runs (`822, 825, 826, 829, 830, 833, 834`: 174K–469K total tokens/result, 12.6–21.6 min/pool) while Codex
+stays held until Monday 21 December 9:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Monday 21 December PT Modal spend is **$6.04** across 909 jobs
+(`typecheck` 85 jobs = **$0.98** = **16.2%** of spend), under the $8 hold and $10 daily cap. Hosted ops feedback is
+unchanged (3 open, 4 in-progress; queue pending 0, delivered 3,948). Routing pools to Codex after tonight's 9:00 PM PT
+reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3% share); stopping failed jobs
+($23.24/week upper bound, 19.4% share) and `@typescript/native-preview` (`fb-31e9b10077b2327be28c76ae`, awaiting owner)
+remain the largest Modal opportunities.
+
+**2-hour live probe (6:00 AM PT) and branches.** `https://onco.jlast.io/` (HTTP 200), `/ops` (HTTP 200), and
+`/build-id.txt` (`f863be9d8`, HTTP 200, ancestor of `main` `7243a6aa3` with 0 `packages/convex-explorer/` or
+`packages/convex-mirror/convex/` changes since) are all green. Hosted Convex `explorer:overview` (98.9 KB),
+`searchClaims` (`pembrolizumab`, 166.2 KB), and `searchEntities` (`breast`, 17.0 KB) succeeded; the 5 fixed
+`aiSearch:parseClaimQuery` questions returned **0/5 fallbacks** (all `google/gemini-2.5-flash`, 2.32–7.06 s; HPV no
+wrong endpoint, ctDNA `colorectal`/`prognosis`/`resected` ok). Local `main`, `fork/main`, and PR 571 are all equal at
+`7243a6aa3` (0/0). Coordinator asked to land this review delta. Next 2-hour live probe is due at 8:00 AM PT.

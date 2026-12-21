@@ -1652,8 +1652,92 @@
   "33471974": {
    "pmid": "33471974",
    "reviewedBy": "claude-sonnet-5-5",
-   "groups": {},
-   "endpoints": {}
+   "groups": {
+    "Carriers of a pathogenic variant in ATM": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in ATM",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BARD1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BARD1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BRCA1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BRCA1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BRCA2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BRCA2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in CDH1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in CDH1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in CHEK2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in CHEK2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in NF1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in NF1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in PALB2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in PALB2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in RAD51C": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in RAD51C",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in RAD51D": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in RAD51D",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Women without a pathogenic variant in the gene": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "No germline pathogenic variant in the gene tested",
+     "note": "Reference group in each gene-specific logistic regression."
+    }
+   },
+   "endpoints": {
+    "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "ER-positive breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "ER-negative breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    }
+   }
   }
  }
 }

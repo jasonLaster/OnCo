@@ -1,0 +1,116 @@
+{
+  "pmid": "37681577",
+  "reviewedBy": "Antigravity (pool 702)",
+  "groups": {
+    "Platinum-based chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Platinum-based chemotherapy",
+      "evidence": "Platinum‐based chemotherapy improved DFS compared to non‐platinum‐containing chemotherapy (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.1; Figure 3)."
+    },
+    "Non-platinum-containing chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Non-platinum-containing chemotherapy",
+      "evidence": "Platinum‐based chemotherapy improved DFS compared to non‐platinum‐containing chemotherapy (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.1; Figure 3)."
+    },
+    "Platinum-based chemotherapy (lobaplatin)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Lobaplatin",
+      "evidence": "The remaining study reporting DFS assessed a novel platinum compound, lobaplatin, given both before and after surgery."
+    },
+    "Anthracycline-containing platinum chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Anthracycline-containing platinum",
+      "evidence": "9.1.1 Anthracycline‐containing platinum | 7 | 1740 | Hazard Ratio (IV, Fixed, 95% CI) | 0.69 [0.57, 0.83]"
+    },
+    "Anthracycline-free platinum chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Anthracycline-free platinum",
+      "evidence": "9.1.2 Anthracycline‐free platinum | 6 | 1607 | Hazard Ratio (IV, Fixed, 95% CI) | 0.59 [0.47, 0.73]"
+    },
+    "Carboplatin-based chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Carboplatin",
+      "drugIds": ["carboplatin"],
+      "evidence": "7.3.1 Carboplatin | 13 | 2801 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.45 [1.32, 1.60]"
+    },
+    "Cisplatin-based chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Cisplatin",
+      "evidence": "7.3.2 Cisplatin | 2 | 222 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.00 [0.58, 1.75]"
+    }
+  },
+  "endpoints": {
+    "Participants requiring chemotherapy delays": {
+      "decision": "none",
+      "evidence": "Participants receiving platinum chemotherapy were more than twice as likely to have delay in starting the next cycle of chemotherapy (RR 2.23, 95% CI 1.70 to 2.94; P < 0.001, I2 = 70%; 4 studies, 5 treatment comparisons; moderate‐certainty evidence; Analysis 3.1).",
+      "note": "All-cause cycle delay under regimen completion, not restricted to adverse-event-only dose interruption."
+    },
+    "Participants requiring dose reductions (fixed-effect)": {
+      "decision": "none",
+      "evidence": "Participants receiving platinum chemotherapy were also more likely to require dose reductions (RR 1.77, 95% CI 1.56 to 2.02; P < 0.001; I2 = 91%; 7 studies, 8 treatment comparisons; moderate‐certainty evidence; Analysis 3.2).",
+      "note": "All-cause chemotherapy dose reduction under regimen completion, not restricted to adverse-event-only dose reduction."
+    },
+    "Participants requiring dose reductions (random-effects sensitivity)": {
+      "decision": "none",
+      "evidence": "3.12 Participants requiring dose reduction – random effects | 8 | 2055 | Risk Ratio (M‐H, Random, 95% CI) | 2.18 [1.08, 4.41]",
+      "note": "Random-effects sensitivity analysis for all-cause chemotherapy dose reduction."
+    },
+    "Early cessation of treatment": {
+      "decision": "none",
+      "evidence": "Participants receiving platinum chemotherapy were 20% more likely to require early cessation of treatment (RR 1.20, 95% CI 1.04 to 1.38; P = 0.01; I2 = 15%; 16 studies, 17 treatment comparisons; high‐certainty evidence; Analysis 3.3; Figure 6). This was not always due to toxicity",
+      "note": "All-cause early cessation including disease progression, withdrawal of consent, and toxicity."
+    },
+    "Grade III/IV neutropenia (fixed-effect)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Participants receiving platinum‐based chemotherapy were more likely to have grade III/IV neutropenia (RR 1.53, 95% CI 1.43 to 1.63; P < 0.001; I2 = 97%; 19 studies, 20 treatment comparisons; moderate‐certainty evidence; Analysis 3.4)."
+    },
+    "Grade III/IV neutropenia (random-effects sensitivity)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "3.13 Neutropenia – random effects | 20 | 4849 | Risk Ratio (M‐H, Random, 95% CI) | 1.68 [1.12, 2.52]"
+    },
+    "Grade III/IV febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Participants receiving platinum‐based chemotherapy were unlikely to have higher rates of grade III/IV febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49; P = 0.27, I2 = 69%; 11 studies, 12 treatment comparisons; moderate‐certainty evidence; Analysis 3.5)."
+    },
+    "Grade III/IV anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For platinum recipients, there were considerably higher risks of anaemia (RR 8.20, 95% CI 5.66 to 11.89; P < 0.001; I2 = 42%; 18 studies, 19 treatment comparisons; moderate‐certainty evidence; Analysis 3.6)."
+    },
+    "Grade III/IV thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There is likely to be a much higher risk of thrombocytopenia in participants receiving platinum chemotherapy (RR 7.59, 95% CI 5.10 to 11.29; P < 0.001, I2 = 44%; 18 studies, 19 treatment comparisons; moderate‐certainty evidence; Analysis 3.7)."
+    },
+    "Grade III/IV neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There is likely little to no difference in rates of grade III/IV neuropathy associated with platinum chemotherapy (RR 1.22, 95% CI 0.95 to 1.57; P = 0.12, I2 = 0; 14 studies, 15 treatment comparisons; moderate‐certainty evidence; Analysis 3.8)."
+    },
+    "Grade III/IV nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Participants receiving platinum chemotherapy had a higher rate of grade III/IV nausea (RR 1.89, 95% CI 1.30 to 2.74; P < 0.001; I2 = 0; 16 studies, 17 treatment comparisons; high‐certainty evidence; Analysis 3.9)."
+    },
+    "Grade III/IV renal impairment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Renal impairment was very rare (0.4%, 2 events in 463 participants; note 3 studies reported 0 events in both arms; 4 studies; high‐certainty evidence)."
+    },
+    "Treatment-related death": {
+      "decision": "none",
+      "evidence": "Treatment‐related death was a very rare event, with seven events in 3094 participants. This outcome was not different between platinum and non‐platinum intervention arms (RR 0.58, 95% CI 0.14 to 2.33; P = 0.44, I2 = 0; 10 studies, 11 treatment comparisons; note 8 studies reported treatment‐related deaths but recorded 0 events in both groups. Thus, the RR and CIs were calculated from 3 studies rather than 11; high‐certainty evidence; Analysis 3.11).",
+      "note": "Fatal treatment-related toxicity (no separate canonical endpoint id distinct from all-cause mortality)."
+    }
+  }
+}

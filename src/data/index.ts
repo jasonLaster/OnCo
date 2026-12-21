@@ -162,6 +162,7 @@ import { papersWave90Pool695 } from "./papers-wave90-pool695-2026-12-20";
 import { papersWave90Pool696 } from "./papers-wave90-pool696-2026-12-20";
 import { papersWave90Pool698 } from "./papers-wave90-pool698-2026-12-20";
 import { papersWave90Pool701 } from "./papers-wave90-pool701-2026-12-20";
+import { papersWave90Pool702 } from "./papers-wave90-pool702-2026-12-20";
 import { papersPembroVaccine202612, trialsPembroVaccine202612 } from "./papers-tnbc-pembro-vaccine-2026-12-19";
 import { papersWave84Pool463 } from "./papers-wave84-pool463-2026-12";
 import { papersPool502, trialsPool502 } from "./papers-pool502-trials-2026-12-18";
@@ -951,6 +952,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersWave90Pool696,
   ...papersWave90Pool698,
   ...papersWave90Pool701,
+  ...papersWave90Pool702,
   ...trialsPembroVaccine202612, ...papersPembroVaccine202612,
   ...papersWave84Pool463,
   ...papersPool495, ...trialsPool495,

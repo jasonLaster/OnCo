@@ -1587,3 +1587,48 @@ December 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached
 HTTP 200 at `fa0bde4cb`. Coordinator asked to fast-forward local `main` and PR 571 to `fork/main` and land this review
 delta. Next 2-hour live probe is due at 6:00 PM PT.
 
+
+## Delta, 20 December 6:00 PM PT
+
+All **8 of 9** active curves were **ok** in the 5:00 PM to 6:00 PM PT hour (83 Modal jobs across 10 branches, $0.5121
+est, 3 failed), with `Tokens per verified result` **insufficient** (0 ledger merges in the hour) and **0 regressions**.
+Every multi-run rise and regression from 4:00 PM PT cleared: `Failed share of Modal $` dropped from 15.2% to **1.02%**
+(ending its 6-hour regression), `Jobs over memory request` dropped from 42.9% to **21.7%** (ending its 3-run rise; 0
+OOMs), `Modal $ per job` fell from $0.0110 to **$0.0062** (ending its 2-run rise), and `Mean job wall seconds` fell from
+91.7 s to **68.6 s** (ending its 2-run rise).
+
+| Curve | 4 PM PT | 5 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.08 | 0.51 | 0.51 | ok |
+| Modal $ per job | 0.0110 | 0.0062 | 0.0111 | ok (cleared 2-run rise) |
+| Failed jobs $ | 0.01 | 0.005 | 0.03 | ok (3 cheap Step 1 checks) |
+| Failed share of Modal $ | 15.2% | 1.0% | 8.9% | ok (cleared 6-hr regression) |
+| CPU used of requested | 112.3% | 109.8% | 96.7% | ok |
+| Jobs over memory request | 42.9% | 21.7% | 33.3% | ok (cleared 3-run rise; 0 OOMs) |
+| Mean job wall seconds | 91.7 | 68.6 | 91.7 | ok (cleared 2-run rise) |
+| Tokens per verified result | — | — | 137,401 | insufficient (no merges) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Job breakdown.** Pools `682–690` accounted for 77 of 83 jobs alongside `t3/wire-protocol-spec-eval-corpus`
+(3 green jobs, $0.0483) and `t3/paper-results-v3-taxonomy-reader` (3 green jobs, $0.0458). All 3 failed jobs were cheap
+Step 1 review checks (`t3/pool-687` `reviews` $0.0016, `t3/pool-688` `open-reviews` x2 $0.0036; 0 Step 2 failures). Over-
+memory jobs were `typecheck`, `gates`, `tests`, and `targeted` with 0 OOMs.
+
+**Ledger, budget pace, and opportunities.** Zero new ledger events landed on `main` or `fork/main`. Estimated Sunday 20
+December PT spend is **$9.50** across 1,373 jobs (`typecheck` 169 jobs = $3.50 = 36.9%), $1.50 over the $8 hold and
+$0.50 under the $10 cap; the loop launches no Modal-heavy work until midnight PT. Routing pools to Codex after the
+Monday 21 December 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3% share);
+`@typescript/native-preview` (14 to 38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) and stopping failed jobs
+($23.24/week upper bound, 19.4% share) remain the largest Modal opportunities.
+
+**Branches and 2-hour live probe.** `fork/main` (`e539f6e63`) is **14 commits ahead, 0 behind** local `main` and PR 571
+(`a6f05f31b`): `967f2dcdf..e539f6e63` (decision report & right-panel UI, resizable eval trace dock, additive Convex site
+tables & sync CLIs, DOI-only article backfill, CheckMate-227 cohort check; product 2, data 6, neither 46). Full 2-hour
+live probe green at 6:00 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HTTP 200 at `1582a522b` (ancestor of
+`fork/main` with 0 `packages/convex-explorer/` changes since); hosted Convex `overview` (97.9 KB), `searchClaims`
+(`pembrolizumab`, 164.6 KB), and `searchEntities` (`breast`, 17.0 KB) all 200; five fixed `aiSearch` questions 5/5
+`ai-gateway` (`google/gemini-2.5-flash`, 2.25–4.84 s, 0/5 fallbacks; HPV no wrong endpoint; ctDNA ok). Coordinator asked
+to fast-forward local `main` and PR 571 to `fork/main` and land this review delta. Next 2-hour live probe is due at
+8:00 PM PT.
+
+

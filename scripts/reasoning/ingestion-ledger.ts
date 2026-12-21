@@ -588,8 +588,15 @@ export function resultDelta(before: Record<string, ResultRow[]>, after: Record<s
   return { added, changed, pmids: [...pmids] };
 }
 
+/** Result files a pool changes: legacy paper-results batches and, since the Convex cutover, pool bundles. */
+export const RESULT_FILE = /^src\/data\/(?:.*paper-results.*|pool-bundles\/pool-[^/]+)\.json$/;
+
+/** The results of one file at a ref. A pool bundle (src/lib/pool-bundle.ts) keeps them under paperResults. */
 function gitJson(ref: string, path: string): Record<string, ResultRow[]> {
-  try { return JSON.parse(git("show", `${ref}:${path}`)); } catch { return {}; }
+  try {
+    const parsed = JSON.parse(git("show", `${ref}:${path}`));
+    return parsed?.format === "onco-pool-bundle-v1" ? parsed.paperResults ?? {} : parsed;
+  } catch { return {}; }
 }
 
 export function transcriptsFor(worktree: string) {
@@ -614,7 +621,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   const files = git("diff", "--name-only", base, commit).split("\n").filter(Boolean);
   let added = 0, changed = 0;
   const pmids = new Set<string>();
-  for (const f of files.filter(f => /^src\/data\/.*paper-results.*\.json$/.test(f))) {
+  for (const f of files.filter(f => RESULT_FILE.test(f))) {
     const d = resultDelta(gitJson(base, f), gitJson(commit, f), changes, f);
     added += d.added; changed += d.changed; d.pmids.forEach(p => pmids.add(p));
   }
@@ -694,7 +701,20 @@ export function unaccounted(events: LedgerEvent[], merge: Merge) {
   return related.flatMap(e => e.event === "assign" ? e.pmids.filter(id => !known.has(id)) : []);
 }
 
+/** Deleted by the Convex cutover (29d30ead5). Kept so a checkout that still has it is read. */
 export const POOL_REGISTRY = resolve("src/data/reasoning/ingestion-pools.ts");
+export const POOL_BUNDLE_DIR = resolve("src/data/pool-bundles");
+
+/** Pool numbers of the bundles in src/data/pool-bundles: the registry of a post-cutover pool. */
+export function poolBundlePools(dir = POOL_BUNDLE_DIR): string[] {
+  return existsSync(dir) ? readdirSync(dir).flatMap(f => /^pool-(\d+)\.json$/.exec(f)?.[1] ?? []) : [];
+}
+
+/** Registered pools: those the legacy registry imports (when it exists) and those with a bundle. */
+export function registeredPoolsSource(registry = POOL_REGISTRY, dir = POOL_BUNDLE_DIR) {
+  return (existsSync(registry) ? readFileSync(registry, "utf8") : "") + "\n"
+    + poolBundlePools(dir).map(n => `import { pool${n} } from "pool-bundles/pool-${n}.json";`).join("\n");
+}
 // Registered before the ledger existed (December 2026); every later pool went through plan, record and merge.
 const PRE_LEDGER_POOLS = new Set(["168", "169"]);
 
@@ -1026,7 +1046,7 @@ async function main() {
     const cols = ["pool", "mode", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "quotedPaperPct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     if (r.unaccounted.length) console.error("Missing dispositions", r.unaccounted.join(", "));
-    const unrecorded = existsSync(POOL_REGISTRY) ? unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), events) : [];
+    const unrecorded = unrecordedPools(registeredPoolsSource(), events);
     if (unrecorded.length) console.error("Registered pools with no ledger events: " +
       unrecorded.map(u => `${u.pool} (${u.missing.join(", ")})`).join("; ") + ". Record them before merging the wave.");
     console.log(cols.join("\t"));

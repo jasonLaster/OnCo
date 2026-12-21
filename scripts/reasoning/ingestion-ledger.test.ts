@@ -345,10 +345,47 @@ it("names every registered pool that is missing an assign, run or merge event", 
 });
 
 it("has an assign, run and merge event for every pool in the registry", async () => {
-  const { POOL_REGISTRY, readLedger, unrecordedPools } = await import("./ingestion-ledger");
+  const { readLedger, registeredPoolsSource, unrecordedPools } = await import("./ingestion-ledger");
   // A wave briefed or merged without the ledger fails here. Record it (record and merge, or plan/record/merge
   // with --reconstructed --at for a wave already merged) rather than editing this test.
-  expect(unrecordedPools(readFileSync(POOL_REGISTRY, "utf8"), readLedger())).toEqual([]);
+  expect(unrecordedPools(registeredPoolsSource(), readLedger())).toEqual([]);
+});
+
+it("counts results and PMIDs in a post-cutover pool bundle and registers its pool from the file name", async () => {
+  const { RESULT_FILE, poolBundlePools, registeredPoolsSource, unrecordedPools } = await import("./ingestion-ledger");
+  const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const dir = mkdtempSync(tmpdir() + "/pool-bundles-");
+  try {
+    writeFileSync(dir + "/pool-901.json", "{}");
+    writeFileSync(dir + "/notes.json", "{}");
+    expect(poolBundlePools(dir)).toEqual(["901"]);
+    const source = registeredPoolsSource(dir + "/missing-registry.ts", dir);
+    expect(unrecordedPools(source, [assign("901", ["10"])])).toEqual([{ pool: "901", missing: ["run", "merge"] }]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  expect(["src/data/pool-bundles/pool-901.json", "src/data/paper-results-x.json"].every(f => RESULT_FILE.test(f))).toBe(true);
+  expect(RESULT_FILE.test("src/data/pool-bundles/README.md")).toBe(false);
+});
+
+it("reads a bundle's paperResults when the run is recorded", async () => {
+  const { record } = await import("./ingestion-ledger");
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const repo = mkdtempSync(tmpdir() + "/bundle-record-");
+  const cwd = process.cwd();
+  const git = (...a: string[]) => execFileSync("git", a, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    git("init", "-q"); git("config", "user.email", "t@t"); git("config", "user.name", "t");
+    mkdirSync(repo + "/src/data/pool-bundles", { recursive: true });
+    writeFileSync(repo + "/README", "x"); git("add", "."); git("commit", "-qm", "base");
+    const base = git("rev-parse", "HEAD");
+    const bundle = { format: "onco-pool-bundle-v1", pool: "901", wave: "w", paperResults: { "10": [{ id: "10-a", source: { text: "x" } }, { id: "10-b", source: { text: "y" } }], "11": [{ id: "11-a", source: { text: "z" } }] } };
+    writeFileSync(repo + "/src/data/pool-bundles/pool-901.json", JSON.stringify(bundle)); git("add", "."); git("commit", "-qm", "pool");
+    process.chdir(repo);
+    const run = record({ pool: "901", branch: "bundle-test-901", commit: "HEAD", base, worktree: repo }, []);
+    expect(run).toMatchObject({ pmids: ["10", "11"], resultsAdded: 3, resultsChanged: 0, filesChanged: 1 });
+  } finally { process.chdir(cwd); rmSync(repo, { recursive: true, force: true }); }
 });
 
 it("accepts the reconstructed marker on the events a rebuilt pool writes, and nowhere else", async () => {

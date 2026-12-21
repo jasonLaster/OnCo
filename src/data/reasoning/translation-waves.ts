@@ -8,6 +8,7 @@ import { translationWave5dGuGyn } from "./translation-wave-5d-gu-gyn-2026-12";
 import { translationWave5bGi } from "./translation-wave-5b-gi-2026-12";
 import { translationWave5eThoracicNeuroSkinSarcoma } from "./translation-wave-5e-thoracic-neuro-skin-sarcoma-2026-12";
 import { translationWave5aBreast } from "./translation-wave-5a-breast-2026-12";
+import { translationWave6aEnvelope } from "./translation-wave-6a-envelope-2026-12";
 
 /**
  * Append-only registry of typed translation waves overlaid onto materialized Convex slices
@@ -23,4 +24,5 @@ export const TRANSLATION_WAVES: readonly TranslationWave[] = [
   translationWave5bGi,
   translationWave5eThoracicNeuroSkinSarcoma,
   translationWave5aBreast,
+  translationWave6aEnvelope,
 ];

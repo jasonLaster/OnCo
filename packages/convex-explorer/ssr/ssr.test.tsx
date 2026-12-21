@@ -309,7 +309,11 @@ describe("SSR handler & renderer", () => {
     expect(home.html).toContain("<title>OnCo · Total information dominance on cancer</title>");
     expect(home.html).toContain('rel="canonical" href="https://onco.jlast.io/"');
     expect(home.html).toContain("Total information dominance");
+    expect(home.html).toContain("land-hero-bg");
+    expect(home.html).not.toContain("land-hero-github");
     expect(home.html).toContain("There is rarely a trial for exactly your situation.");
+    expect(home.html).toContain("direct claims");
+    expect(home.html).toContain("everything knowable in oncology");
     expect(home.html).toContain("From papers to decisions.");
     expect(home.html).toContain("7,139");
     expect(home.html).toContain("/entities/papers?full=1");

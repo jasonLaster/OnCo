@@ -1018,42 +1018,89 @@ export function LandingPage({
   );
 
   const publishedSeq = overview?.tip.published ?? stats?.editionSeq ?? null;
+  const problemCounts = useMemo(() => {
+    if (!stats) return null;
+    const translation =
+      stats.claimFacets?.claimKinds?.find(k => k.value === "translation")?.count ?? 0;
+    const direct = Math.max(0, stats.totalClaims - translation);
+    const papers = stats.entityCounts?.find(c => c.kind === "paper")?.count ?? 0;
+    const results = stats.totalPaperResults ?? 0;
+    if (direct === 0 || papers === 0) return null;
+    return { direct, translation, papers, results };
+  }, [stats]);
 
   return (
     <div className="landing">
       {/* Section 1: Hero + Entity Search + 21-Kind Corpus Grid */}
       <section className="land-hero" aria-labelledby="land-hero-title">
-        <div className="shell">
-          <div className="land-hero-top">
-            <div className="kicker">
-              OnCo
-              {publishedSeq != null && (
-                <>
-                  <span>/</span>
-                  Edition #{publishedSeq}
-                </>
-              )}
-              {stats && (
-                <>
-                  <span>/</span>
-                  {count(stats.totalEntities)} records · {count(stats.totalEdges)} links
-                </>
-              )}
-            </div>
-            <a
-              href="https://github.com/judegomila/OnCo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="land-hero-github"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
-              </svg>
-              <span>GitHub</span>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          </div>
+        <div className="land-hero-bg" aria-hidden="true">
+          <svg
+            className="land-hero-motif"
+            viewBox="0 0 680 340"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Subtle curved graph links */}
+            <path
+              d="M90 238 C 190 238, 225 148, 336 148 C 435 148, 470 86, 588 86"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeOpacity="0.22"
+            />
+            <path
+              d="M148 92 C 235 92, 260 148, 336 148 C 420 148, 468 214, 566 214"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeOpacity="0.18"
+            />
+            <path
+              d="M210 290 C 278 290, 290 148, 336 148"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="4 5"
+              strokeOpacity="0.22"
+            />
+            <path
+              d="M336 148 C 402 148, 428 156, 514 156 C 562 156, 594 128, 636 128"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeOpacity="0.16"
+            />
+            <path
+              d="M446 42 C 492 42, 526 86, 588 86"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="3 4"
+              strokeOpacity="0.18"
+            />
+            {/* Delicate forest-plot interval hairlines */}
+            <g stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.1">
+              <line x1="468" y1="262" x2="612" y2="262" />
+              <line x1="468" y1="258" x2="468" y2="266" />
+              <line x1="612" y1="258" x2="612" y2="266" />
+              <line x1="504" y1="286" x2="634" y2="286" />
+              <line x1="504" y1="282" x2="504" y2="290" />
+              <line x1="634" y1="282" x2="634" y2="290" />
+              <line x1="556" y1="244" x2="556" y2="306" strokeDasharray="2 3" strokeOpacity="0.22" />
+            </g>
+            {/* Central and satellite graph nodes */}
+            <circle cx="336" cy="148" r="22" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" />
+            <circle cx="336" cy="148" r="7" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" />
+            <circle cx="588" cy="86" r="14" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" />
+            <circle cx="588" cy="86" r="4.5" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeOpacity="0.42" strokeWidth="1.2" />
+            <circle cx="566" cy="214" r="4.5" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeOpacity="0.34" strokeWidth="1.2" />
+            <circle cx="514" cy="156" r="3.5" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeOpacity="0.34" strokeWidth="1.1" />
+            <circle cx="148" cy="92" r="3.5" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.1" />
+            <circle cx="90" cy="238" r="3.5" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeOpacity="0.26" strokeWidth="1.1" />
+            <circle cx="210" cy="290" r="3" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeOpacity="0.26" strokeWidth="1" />
+            <circle cx="446" cy="42" r="3" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1" />
+            <circle cx="636" cy="128" r="3" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
+            <rect x="525" y="259" width="6" height="6" rx="1" fill="currentColor" fillOpacity="0.28" />
+            <rect x="564" y="283" width="6" height="6" rx="1" fill="currentColor" fillOpacity="0.22" />
+          </svg>
+        </div>
 
+        <div className="shell">
           <div className="land-hero-copy">
             <h1 id="land-hero-title" className="land-display">
               Total information dominance <em>on cancer</em>
@@ -1097,9 +1144,40 @@ export function LandingPage({
             <div className="kicker">Problem statement</div>
             <h2 id="land-engine-title">There is rarely a trial for exactly your situation.</h2>
             <p className="land-lede">
-              OnCo builds claims around your situation by translating the closest published trials.
-              It writes down every step: who was studied, which outcomes were measured, and what has
-              to be assumed to carry the results over to you.
+              {problemCounts ? (
+                <>
+                  OnCo has built{" "}
+                  <strong>{count(problemCounts.direct)} direct claims</strong>
+                  {problemCounts.translation > 0 && (
+                    <>
+                      {" "}and{" "}
+                      <strong>{count(problemCounts.translation)} translation claims</strong>
+                    </>
+                  )}
+                  {problemCounts.results > 0 ? (
+                    <>
+                      {" "}from <strong>{count(problemCounts.results)} extracted results</strong>{" "}
+                      across <strong>{count(problemCounts.papers)} published papers</strong>
+                    </>
+                  ) : (
+                    <>
+                      {" "}across <strong>{count(problemCounts.papers)} published papers</strong>
+                    </>
+                  )}
+                  , so that regardless of which situation you are in, there is a set of claims
+                  relevant to you based on everything knowable in oncology. Every step is written
+                  down: who was studied, which outcomes were measured, and what has to be assumed to
+                  carry the results over to you.
+                </>
+              ) : (
+                <>
+                  OnCo compiles direct claims and translation claims across the published oncology
+                  literature, so that regardless of which situation you are in, there is a set of
+                  claims relevant to you based on everything knowable in oncology. Every step is
+                  written down: who was studied, which outcomes were measured, and what has to be
+                  assumed to carry the results over to you.
+                </>
+              )}
             </p>
             <div className="land-engine-ctas">
               <a

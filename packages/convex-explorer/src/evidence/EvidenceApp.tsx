@@ -9,6 +9,7 @@ import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
+import { LandingPage } from "./LandingPage";
 import { FilterBar, LedgerList } from "./Ledger";
 import {
   buildEvidenceUrl,
@@ -160,7 +161,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   };
 
   useEffect(() => {
-    if (route.view === "decisions") {
+    if (route.view === "home") {
+      document.title = "OnCo · Total information dominance on cancer";
+    } else if (route.view === "decisions") {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
       document.title = "Reasoning Graph · OnCo Evidence";
@@ -326,7 +329,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       </header>
 
       <main tabIndex={-1}>
-        {route.view === "entities" ? (
+        {route.view === "home" ? (
+          <LandingPage overview={overview} onNavigate={go} />
+        ) : route.view === "entities" ? (
           route.entityId ? (
             <EntityDossier
               entityId={route.entityId}
@@ -467,11 +472,13 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       {route.view !== "graph" && (
         <footer>
           OnCo ·{" "}
-          {route.view === "entities"
-            ? "Entities"
-            : route.view === "decisions"
-              ? "Decisions"
-              : "Claims"}{" "}
+          {route.view === "home"
+            ? "Knowledge graph & claims engine"
+            : route.view === "entities"
+              ? "Entities"
+              : route.view === "decisions"
+                ? "Decisions"
+                : "Claims"}{" "}
           <span>Cited clinical claims, records &amp; decisions · Research only</span>
         </footer>
       )}

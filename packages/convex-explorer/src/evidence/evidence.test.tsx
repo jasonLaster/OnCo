@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { Article, ClaimRow, EntityDetail, Row, Slice } from "../api";
+import type { Article, ClaimRow, EntityDetail, Row, Slice, Stats } from "../api";
 import { annotation } from "../annotations";
+import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
+import { buildEntityGrid, buildPipelineRows } from "./landingModel";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
 import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
@@ -427,8 +429,9 @@ describe("Evidence reader rendering", () => {
     expect(html).toContain("Matched in Abstract");
   });
 
-  it("parses canonical top-level and legacy /evidence paths for claims, decisions, and graph views", () => {
-    expect(parseEvidencePath("/")).toEqual({ view: "claims", sliceId: "" });
+  it("parses canonical top-level and legacy /evidence paths for home, claims, decisions, and graph views", () => {
+    expect(parseEvidencePath("/")).toEqual({ view: "home", sliceId: "" });
+    expect(buildEvidencePath("home")).toBe("/");
     expect(parseEvidencePath("/claims")).toEqual({ view: "claims", sliceId: "" });
     expect(parseEvidencePath("/decisions/dlbcl-treatment")).toEqual({
       view: "decisions",
@@ -1490,5 +1493,131 @@ describe("Evidence reader rendering", () => {
     writeStoredTraceHeight(undefined, storage);
     expect(map.has(TRACE_HEIGHT_STORAGE_KEY)).toBe(false);
     expect(readStoredTraceHeight(storage)).toBeUndefined();
+  });
+
+  it("builds the landing page entity grid, 5-stage pipeline table, and Capecitabine walkthrough", () => {
+    const sampleStats: Stats = {
+      commit: "536665c16",
+      syncedAt: "2026-12-20T00:00:00Z",
+      editionSeq: 37,
+      editionManifestSha256: null,
+      editionContentSha256: null,
+      totalEntities: 27857,
+      totalEdges: 402932,
+      totalEvidenceRows: 213699,
+      totalPaperResults: 90029,
+      totalClaims: 37919,
+      totalDefeaters: 37254,
+      totalOpenDefeaters: 15986,
+      totalBindings: 37593,
+      totalCohorts: 9649,
+      totalDecisionModels: 77,
+      totalSlices: 72,
+      totalConflicts: 3261,
+      conflictPapers: 860,
+      fullTextPapers: 2311,
+      entityCounts: [
+        { kind: "trial", count: 7285 },
+        { kind: "paper", count: 5117 },
+        { kind: "cancer", count: 476 },
+        { kind: "drug", count: 1770 },
+      ],
+      evidenceCounts: [
+        { kind: "paper-result", count: 90029 },
+        { kind: "model-input", count: 930 },
+        { kind: "consumer", count: 141 },
+      ],
+      slices: [
+        {
+          id: "tnbc-residual",
+          title: "Residual TNBC",
+          claims: 200,
+          defeaters: 40,
+          openDefeaters: 12,
+          bindings: 120,
+          cohorts: 30,
+          decisions: 1,
+          inputs: 14,
+          consumers: 2,
+        },
+      ],
+      claimFacets: {
+        cancers: [{ value: "breast-cancer", label: "Breast cancer", count: 5000 }],
+        subtypes: [{ value: "triple-negative", label: "Triple-negative", count: 2000 }],
+        settings: [{ value: "adjuvant", label: "Adjuvant", count: 3000 }],
+        stages: [{ value: "III", label: "Stage III", count: 1200 }],
+        rcb: [],
+        drugs: [{ value: "capecitabine", label: "Capecitabine", count: 400 }],
+        targets: [{ value: "trop2", label: "TROP2", count: 300 }],
+        payloads: [],
+        endpoints: [{ value: "overall-survival", label: "Overall survival", count: 4200 }],
+        claimKinds: [
+          { value: "effect", label: "Effect", count: 6643 },
+          { value: "safety", label: "Safety", count: 13682 },
+          { value: "translation", label: "Translation", count: 87 },
+        ],
+      },
+    };
+
+    const grid = buildEntityGrid(sampleStats);
+    expect(grid.map(g => g.kind)).toEqual(["cancer", "drug", "trial", "paper"]);
+    expect(grid[0]).toMatchObject({ label: "Cancers", count: 476, href: "/entities/cancers" });
+
+    const rows = buildPipelineRows(
+      sampleStats,
+      {
+        queue: {
+          total: 26581,
+          fullTextReady: 2072,
+          pdfStored: 1889,
+          pendingFullText: 246,
+          byStatus: { verified: 1154, extracted: 1978, pending: 23449 },
+          byBucket: {},
+          commit: "abc",
+          updatedAt: 0,
+        },
+        ledger: { events: 50, kinds: {}, waves: [], lastAt: null },
+        feedback: { open: 3, byStatus: {} },
+      },
+      [
+        { id: "a11y", name: "Accessibility", family: "Operations", count: 62, testCount: 94 },
+        { id: "agent-ablation", name: "Agent ablation", family: "Clinical", count: 40, testCount: 186 },
+      ],
+    );
+
+    expect(rows.map(r => r.id)).toEqual(["ingestion", "evidence", "reasoning", "decisions", "evals"]);
+    // Row 1 (Ingestion) focuses on papers & paper types, without extracted result counts
+    expect(rows[0]!.metrics.some(m => m.label.includes("indexed papers"))).toBe(true);
+    expect(rows[0]!.metrics.some(m => m.label.includes("extracted results"))).toBe(false);
+    expect(rows[0]!.links.map(l => l.href)).toContain("/entities/papers?full=1");
+    expect(rows[0]!.links.map(l => l.href)).toContain("/entities/papers?paperType=rct");
+    // Row 2 (Evidence) includes extracted results, schema facets, and conflicts
+    expect(rows[1]!.metrics[0]!.value).toBe("90,029");
+    expect(rows[1]!.chips?.map(c => c.label)).toEqual([
+      "cancers",
+      "settings",
+      "subtypes",
+      "stages",
+      "endpoints",
+      "drugs",
+      "targets",
+    ]);
+    // Row 3 (Reasoning) covers claims, defeaters, and translation claims
+    expect(rows[2]!.metrics[0]!.value).toBe("37,919");
+    expect(rows[2]!.metrics[1]!.label).toContain("15,986 open");
+    expect(rows[2]!.chips?.map(c => c.label)).toEqual(["Effect", "Safety", "Translation"]);
+    // Row 4 (Decisions) and Row 5 (Evals)
+    expect(rows[3]!.metrics[0]!.value).toBe("77");
+    expect(rows[4]!.metrics[0]!.value).toBe("2");
+    expect(rows[4]!.metrics[1]!.value).toBe("102");
+
+    const wtHtml = renderToStaticMarkup(<ClaimsWalkthrough />);
+    expect(wtHtml).toContain("CREATE-X");
+    expect(wtHtml).toContain("HR 0.52");
+    expect(wtHtml).toContain("SYSUCC-001");
+    expect(wtHtml).toContain("GEICAM/CIBOMA");
+    expect(wtHtml).toContain("Lower hazard of death with capecitabine");
+    expect(wtHtml).toContain("Prior immunotherapy");
+    expect(wtHtml).toContain("Adjuvant capecitabine");
   });
 });

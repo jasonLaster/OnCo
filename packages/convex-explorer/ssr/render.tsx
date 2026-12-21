@@ -120,7 +120,23 @@ export async function renderEvidenceSsr(opts: {
   let fetchedPrimary = false;
 
   try {
-    if (route.view === "entities" && route.entityId) {
+    if (route.view === "home") {
+      const [overview, ingestSummary, evalCatalog] = await Promise.all([
+        query<OverviewData>("explorer:overview", {}),
+        query("ingestQueue:summary", {}),
+        query("evals:catalog", {}),
+      ]);
+      record("overview", {}, overview);
+      record("ingestQueue:summary", {}, ingestSummary);
+      record("evals:catalog", {}, evalCatalog);
+      if (overview?.stats) fetchedPrimary = true;
+      meta = {
+        title: "OnCo · Total information dominance on cancer",
+        description:
+          "Every cancer, drug, target, trial, and paper in one linked graph, compiled into source-verified claims. Built to answer what works, for whom, and where the evidence stops.",
+        canonicalPath: "/",
+      };
+    } else if (route.view === "entities" && route.entityId) {
       const entityArgs = { entityId: route.entityId };
       const [overview, entity] = await Promise.all([
         query<OverviewData>("explorer:overview", {}),

@@ -7,11 +7,13 @@ export function evidencePath(
   params: Record<string, string | undefined> = {},
 ): string {
   const base =
-    view === "claims"
-      ? "/claims"
-      : view === "entities"
-        ? "/entities"
-        : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+    view === "home"
+      ? "/"
+      : view === "claims"
+        ? "/claims"
+        : view === "entities"
+          ? "/entities"
+          : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);

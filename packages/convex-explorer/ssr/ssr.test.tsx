@@ -251,6 +251,27 @@ describe("SSR handler & renderer", () => {
       if (path === "explorer:getSlice") {
         return { sliceId: "breast-tnbc", sections: { "decision-model": [SAMPLE_DECISION_ROW] } } as never;
       }
+      if (path === "ingestQueue:summary") {
+        return {
+          queue: {
+            total: 26581,
+            fullTextReady: 2072,
+            pdfStored: 1889,
+            pendingFullText: 246,
+            byStatus: { verified: 1154 },
+            byBucket: {},
+            commit: "abc123",
+            updatedAt: 0,
+          },
+          ledger: { events: 50, kinds: {}, waves: [], lastAt: null },
+          feedback: { open: 3, byStatus: {} },
+        } as never;
+      }
+      if (path === "evals:catalog") {
+        return [
+          { id: "a11y", name: "Accessibility", family: "Operations", count: 62, testCount: 94 },
+        ] as never;
+      }
       return undefined;
     };
 
@@ -271,7 +292,13 @@ describe("SSR handler & renderer", () => {
       queryFn,
     });
     expect(home.status).toBe(200);
-    expect(home.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
+    expect(home.html).toContain("<title>OnCo · Total information dominance on cancer</title>");
+    expect(home.html).toContain('rel="canonical" href="https://onco.jlast.io/"');
+    expect(home.html).toContain("Total information dominance");
+    expect(home.html).toContain("There is rarely a trial for exactly your situation.");
+    expect(home.html).toContain("From papers to decisions.");
+    expect(home.html).toContain("7,139");
+    expect(home.html).toContain("/entities/papers?full=1");
     expect(home.html).toContain('href="/evals"');
 
     const claims = await renderEvidenceSsr({

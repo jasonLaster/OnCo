@@ -11,7 +11,7 @@ import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "claims" | "decisions" | "graph" | "entities";
+export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -25,7 +25,10 @@ export interface EvidenceRoute {
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
   const clean = pathname.replace(/\/+$/, "");
-  if (!clean || clean === "/claims" || clean.startsWith("/claims/")) {
+  if (!clean) {
+    return { view: "home", sliceId: "" };
+  }
+  if (clean === "/claims" || clean.startsWith("/claims/")) {
     return { view: "claims", sliceId: "" };
   }
   if (clean === "/decisions" || clean.startsWith("/decisions/")) {
@@ -73,11 +76,13 @@ export function buildEvidencePath(
   params: Record<string, string | undefined> = {},
 ): string {
   const base =
-    view === "claims"
-      ? "/claims"
-      : view === "entities"
-        ? "/entities"
-        : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+    view === "home"
+      ? "/"
+      : view === "claims"
+        ? "/claims"
+        : view === "entities"
+          ? "/entities"
+          : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);

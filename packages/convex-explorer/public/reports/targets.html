@@ -24,7 +24,7 @@ try {
   --paper:var(--background,#fff); --line:var(--border,#e5e7eb);
   --band:var(--secondary,#f1f2f6); --blue:#4f46e5; --teal:#087c76;
   --violet:#a3337a; --warm:#b34626; --ref:#6b7080;
-  --mast-bg:#1a1a2e; --mast-ink:#c7c9dc; --mast-rule:#3d3d5c; --mast-mark:#a5b4fc;
+  --mast-bg:var(--paper); --mast-ink:var(--ink); --mast-rule:var(--line); --mast-mark:var(--blue); --mast-chip:var(--band); --mast-hover:var(--band);
   --hint:color-mix(in srgb,var(--blue) 6%,var(--paper));
   --mono:var(--font-mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);
   --type:var(--font-sans,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);
@@ -36,7 +36,7 @@ try {
   --paper:var(--background,#0f0f1a); --line:var(--border,#2d2d44);
   --band:var(--secondary,#1e1e32); --blue:#818cf8; --teal:#55d6c3;
   --violet:#f08cc8; --warm:#ff9976; --ref:#8f93a8;
-  --mast-bg:#161625; --mast-rule:#2d2d44;
+  --mast-bg:#161625; --mast-ink:#c7c9dc; --mast-rule:#2d2d44; --mast-mark:#a5b4fc; --mast-chip:#ffffff1a; --mast-hover:#ffffff0f;
   color-scheme:dark;
 }
 *,*::before,*::after {box-sizing:border-box}
@@ -67,7 +67,7 @@ b,strong {font-weight:650}
   display:flex;align-items:center
 }
 .mast,.fig-header,.modal-head,.caption {justify-content:space-between}
-.mast {position:sticky;top:0;z-index:10;min-height:var(--mast);gap:14px;color:#fff;background:var(--mast-bg);
+.mast {position:sticky;top:0;z-index:10;min-height:var(--mast);gap:14px;color:var(--mast-ink);background:var(--mast-bg);
   box-shadow:0 0 0 100vmax var(--mast-bg),0 1px 0 100vmax var(--mast-rule);clip-path:inset(0 -100vmax -1px)}
 .mast :focus-visible {outline-color:var(--mast-mark)}
 .brand,.toc a {text-decoration:none;color:inherit}
@@ -82,7 +82,7 @@ b,strong {font-weight:650}
 .action:last-child {padding-right:5px}
 .plain {color:var(--blue);justify-content:flex-start}
 .plain .icon {width:17px;height:17px}
-.action .count {font:12px var(--mono);color:var(--mast-ink);padding:.24em .42em;background:#ffffff1a;border-radius:.35em}
+.action .count {font:12px var(--mono);color:var(--mast-ink);padding:.24em .42em;background:var(--mast-chip);border-radius:.35em}
 /* Leave the full reading width to the report when there isn't room for an index. */
 .section-nav {display:none}
 @media screen and (min-width:1180px) and (min-height:240px) {
@@ -155,7 +155,7 @@ b,strong {font-weight:650}
 .hit:active {background:var(--hint)}
 @media(hover:hover) {
   .close:hover,.toc a:hover,.tag:hover,.choice:hover {background:var(--band);color:var(--blue)}
-  .mast .action:hover {background:#ffffff0f;color:#fff}
+  .mast .action:hover {background:var(--mast-hover);color:var(--mast-ink)}
   .plain:hover,.link-icon:hover {text-decoration:underline;text-underline-offset:4px}
   .hit:hover::before {background:var(--hint)}
   .hit:hover .arrow {color:var(--blue)}

@@ -538,3 +538,4 @@ import { pool714 } from "./ingestion-backfill-pool714-breast-msight-2026-12-20";
 import { pool717 } from "./ingestion-backfill-pool717-imaging-prognosis-2026-12-20"; ingestionPools.push(pool717);
 import { pool718 } from "./ingestion-backfill-pool718-cryovate-2026-12-20"; ingestionPools.push(pool718);
 import { pool720 } from "./ingestion-backfill-pool720-theranostics-trop2-2026-12-20"; ingestionPools.push(pool720);
+import { pool723 } from "./ingestion-backfill-pool723-imaging-biomarkers-2026-12-20"; ingestionPools.push(pool723);

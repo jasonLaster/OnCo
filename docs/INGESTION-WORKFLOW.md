@@ -513,6 +513,11 @@ missing predecessor triggers a checked file import. If a job cannot be queued, r
 repeat the import from the integrated ledger and run parity. Never reorder or overwrite divergent histories.
 Each row uses SHA-256 of canonical JSON for identity and retains its original line and sequence for export.
 
+When a batch of pool commits is cherry-picked onto `main`, every one after the first conflicts in `ledger.jsonl`,
+because each pool appends at the end of the file. Resolve by keeping both sides in pick order and deleting only the
+conflict marker lines. Then confirm that every line parses as JSON, that the diff against the base is additions only,
+and that `ingestion-ledger.test.ts` passes before the combined Modal batch.
+
 `record` sends the linked verifier checks with the queued event. For historical runs, `import --write --spans`
 looks only for receipts named by the ledger digest under `~/.onco-modal/span-traces`. It verifies the checks
 digest and count and reports missing receipts separately. Only result identifiers, locations, statuses, hashes

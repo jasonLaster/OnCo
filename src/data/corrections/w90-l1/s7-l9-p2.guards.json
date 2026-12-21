@@ -1,0 +1,98 @@
+{
+  "format": "onco-correction-guards-v1",
+  "label": "s7-l9-p2",
+  "bundle": "s7-l9-p2.bundle.json",
+  "removals": [],
+  "guards": [
+    {
+      "kind": "paper-result",
+      "key": "34136522-tumour-volume-preop",
+      "pmid": "34136522",
+      "oldSha256": "84074838c5433f7341f65f9af0c544ad99c18386b8bc8d111dc2befd3bca41d2",
+      "newSha256": "3a6be5b9c163a91ad934db56c3c20168a1651ea22a50f50b4a75fd4559dfac48"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34136522-volume-doubling-time",
+      "pmid": "34136522",
+      "oldSha256": "aa290eaa0d20e59083be80866f09530f0a3b40dcb33a21b70a9fd620873d7102",
+      "newSha256": "1eaf945fef98cf19ad7400a96424114cdbb9495f78f94f37ef6d5428ff2b48ee"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34136522-os-from-diagnosis",
+      "pmid": "34136522",
+      "oldSha256": "1242a3538e6cd517104f04bac125c2cff12e827ada47335ddcaaeab761d1e272",
+      "newSha256": "8ec4f5e53d71f31dc6fddb52b430f62cae73fe2218315d451f84ad8c7e4f9791"
+    },
+    {
+      "kind": "paper-result",
+      "key": "20510208-coverage-23",
+      "pmid": "20510208",
+      "oldSha256": "5d72996aec2a2de36695acbecca4f5cab5fd6ee01f33b49322cf9d7fb5f82325",
+      "newSha256": "3379e5a3fb11a877b8ad5b0ab85be892127b7ac1c59d1442e363411c9bce4c07"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-morse-pancreatic-cell-surface-targets-2010",
+      "oldSha256": "3c5147fc847262d45030e37a63e376f1bbe51dae36039e1fb442ace95a1bf999",
+      "newSha256": "419fdb8337b7a3df3abbc0c634b92e9d562a2828d1eb80f35340f0b671057728"
+    },
+    {
+      "kind": "entity",
+      "key": "paper-lyu-pd1-subtotal-thermal-ablation-hcc-fonc-2020",
+      "oldSha256": "cd6fad4549aab1ec7a565706a50a47b31718682c23b974e5f76e2f8c2a0a69bc",
+      "newSha256": "91ecbef419e165fd2df824dc1f2669a1629bff06cfefeb0a1eb686621895fc19"
+    }
+  ],
+  "changes": [
+    {
+      "id": "34136522-tumour-volume-preop",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Discussion and Figure 1 legend (PMC8200410): 'at the time of the preoperative scan (April 2017), a 32-month time interval' against 'the last follow-up MRI examination (December 2016) prior to surgical excision'",
+      "before": "no conflict recorded",
+      "after": "sourceConflict added; printed 432 days and 32 months kept"
+    },
+    {
+      "id": "34136522-volume-doubling-time",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Discussion and Figure 1 legend (PMC8200410): 'at the time of the preoperative scan (April 2017), a 32-month time interval' against 'the last follow-up MRI examination (December 2016) prior to surgical excision'",
+      "before": "no conflict recorded",
+      "after": "sourceConflict added; printed 432 days and 32 months kept"
+    },
+    {
+      "id": "34136522-os-from-diagnosis",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Discussion: 'now at 80 months'; Case Report: the patient is active at the time of this report (alive), so 80 months is a lower bound",
+      "before": "{\"kind\":\"continuous-summary\",\"measure\":\"Observed survival duration from diagnosis (patient alive at report)\",\"groups\":[{\"group\":\"Ketogenic metabolic therapy plus delayed surgical debulking\",\"summary\":{\"statistic\":\"observed\",\"value\":80}}]}",
+      "after": "{\"kind\":\"duration-bound\",\"relation\":\"greater-than\",\"value\":80,\"unit\":\"months\"}"
+    },
+    {
+      "id": "20510208-coverage-23",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Results and Table 1 (PMC2914681): printed 79% against the union of the Table 1 sample lists",
+      "before": "no conflict recorded",
+      "after": "sourceConflict added; printed 79% kept"
+    },
+    {
+      "id": "paper-morse-pancreatic-cell-surface-targets-2010",
+      "kind": "entity",
+      "severity": "P2",
+      "source": "Table 1 (PMC2914681)",
+      "before": "[\"The two genes together covered 79% of the tumour samples in the expression screen.\",\"At a staining score of 2+ or higher, TLR2 stained 70% of tumour samples and 10% of adjacent normal samples. For ABCC3 the figures were 37% and 29%.\"]",
+      "after": "[\"The two genes together covered 79% of the tumour samples in the expression screen as printed; the sample lists in Table 1 give 23 of 28 (82.1%).\",\"At a staining score of 2+ or higher, TLR2 stained 70% of tumour samples and 10% of adjacent normal samples. For ABCC3 the figures were 37% and 29%.\"]"
+    },
+    {
+      "id": "paper-lyu-pd1-subtotal-thermal-ablation-hcc-fonc-2020",
+      "kind": "entity",
+      "severity": "P2",
+      "source": "Results (PMC7581675): 'One patient experienced grade four pneumonitis, which occurred after the third dose of pembrolizumab and died after 4 weeks of immunotherapy discontinuation.' The cause of death is not stated; separately 'Two patients (4%) died before the first image examination due to serious AEs'",
+      "before": "{\"summary\":\"Lyu and colleagues conducted a prospective, three-centre, single-arm proof-of-concept trial in China (NCT03939975) enrolling 50 patients with advanced hepatocellular carcinoma (HCC) after sorafenib failure or intolerance between July 2015 and November 2017. Forty-six patients (92%) had hepatitis B virus infection, 46 (92%) had Child-Pugh A liver function (4 had Child-Pugh B), all 50 had Eastern Cooperative Oncology Group performance status 0 or 1, and 45 (90%) had macrovascular invasion or extrahepatic metastases. Patients received intravenous nivolumab (3 mg/kg every 2 weeks) or pembrolizumab (3 mg/kg every 3 weeks). Those with stable disease (21 patients) or atypical progression (16 patients, defined as mixed responses across lesions) were offered computed tomography-guided subtotal radiofrequency or microwave ablation of up to two lesions while continuing the same anti-PD-1 agent.\\n\\nThirty-three of the 37 eligible candidates underwent 47 subtotal thermal ablation sessions (technical success rate 100%); three had no lesions suitable for ablation and one declined. Anti-PD-1 monotherapy alone produced 5 objective responses in 50 patients (10%; 2 complete, 3 partial). Among the 33 patients who received additional subtotal ablation, 7 (21.2%) achieved an improved response (2 complete [6.1%] and 5 partial [15.1%]), increasing the overall objective response rate to 12 of 50 (24%; 4 complete, 8 partial) and disease control (at least 3 months) to 30 of 50 (60%). Median duration of response among the 12 responders was 21.4 months (95% CI 14.7 to 28.1).\\n\\nAt a median follow-up of 17.9 months (range 4.6 to 41.6; data cutoff 31 March 2019), 41 patients (82%) had progressed or died and 32 (64%) had died. Median time to progression was 6.1 months (95% CI 2.6 to 11.2), median progression-free survival was 5 months (95% CI 2.9 to 7.1; 6-, 12-, and 24-month rates 44%, 34%, and 11.9%), and median overall survival was 16.9 months (95% CI 7.7 to 26.1; 6-, 12-, and 24-month rates 78%, 56%, and 35.9%). Forty-one patients (82%) experienced at least one anti-PD-1-related adverse event, 7 (14%) had serious adverse events, and 4 (8%) discontinued immunotherapy because of adverse events (including one fatal grade 4 pneumonitis). Across 47 ablation sessions, no grade E severe complications, ablation-related deaths (grade F), or ablation-attributed immunotherapy interruptions occurred; grade C transaminase increase occurred in 9 of 47 sessions (19.1%).\",\"findings\":4,\"tldr\":\"In a single-arm multicentre proof-of-concept trial (NCT03939975) of 50 patients with advanced hepatocellular carcinoma previously treated with sorafenib, anti-PD-1 monotherapy (nivolumab or pembrolizumab) produced an objective response in 5 of 50 patients (10%), and adding subtotal thermal ablation in 33 patients with stable disease or atypical progression yielded 7 additional responses (2 complete, 5 partial), bringing the overall objective response rate to 12 of 50 (24%), median progression-free survival to 5 months, and median overall survival to 16.9 months.\"}",
+      "after": "{\"summary\":\"reworded\",\"findings\":\"reworded\",\"tldr\":\"In a single-arm multicentre proof-of-concept trial (NCT03939975) of 50 patients with advanced hepatocellular carcinoma previously treated with sorafenib, anti-PD-1 monotherapy (nivolumab or pembrolizumab) produced an objective response in 5 of 50 patients (10%), and adding subtotal thermal ablation in 33 patients with stable disease or atypical progression yielded 7 additional responses (2 complete, 5 partial), for an overall objective response rate of 12 of 50 (24%), median progression-free survival of 5 months and median overall survival of 16.9 months across the whole strategy.\"}"
+    }
+  ]
+}

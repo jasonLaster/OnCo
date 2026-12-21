@@ -1,0 +1,289 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s7-l9-p2",
+  "wave": "90",
+  "paperResults": {
+    "20510208": [
+      {
+        "kind": "reported-percentage",
+        "id": "20510208-coverage-23",
+        "cohort": "p723-array",
+        "endpoint": "Either ABCC3 or TLR2 gene expression coverage",
+        "endpointType": "biomarker",
+        "population": "Pancreatic tumour samples profiled by DNA microarray",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/",
+          "text": "The relative coverage of the 28 pancreatic tumor samples based on the two targets identified in this study was evaluated using the DNA microarray expression data. The analysis revealed distinct differences in tumor coverage amongst the two targets. ABCC3 covered the broadest range of tumors and many, but not all (2, 10, 16) overlapped with tissues expressing TLR2 (Table 1). Hence, in combination, the two targets cover 79% of the tumor samples surveyed."
+        },
+        "assessment": "Gene expression profiling by DNA microarray",
+        "groups": [
+          {
+            "group": "Pancreatic tumour samples",
+            "percent": 79,
+            "denominator": 28
+          }
+        ],
+        "sourceConflict": {
+          "text": "Hence, in combination, the two targets cover 79% of the tumor samples surveyed.",
+          "location": "Results",
+          "note": "Table 1 lists the samples each target covers: ABCC3 1-3, 5, 8, 9, 11-13, 15, 17-25, 27, 28 (21 of 28, 75%) and TLR2 2, 3, 9, 10, 12, 15-25, 27, 28 (18 of 28, 64%). TLR2 adds samples 10 and 16 to the ABCC3 list, so the union is 23 of 28 (82.1%). 79% would be 22 of 28. The text's 'many, but not all (2, 10, 16) overlapped' also names sample 2, which is in both lists. The printed 79% is kept."
+        }
+      }
+    ],
+    "34136522": [
+      {
+        "kind": "continuous-summary",
+        "id": "34136522-tumour-volume-preop",
+        "cohort": "p724-seyfried-case",
+        "endpoint": "MRI tumour volume before debulking surgery",
+        "endpointType": "surrogate",
+        "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) on self-administered ketogenic metabolic therapy prior to surgical debulking",
+        "groupBasis": "repeated-measurement",
+        "source": {
+          "section": "full-text",
+          "location": "Discussion",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+          "text": "The patient's tumor measured 1.25 mL at diagnosis (August, 2014) and grew to 5.97 mL at the time of the preoperative scan (April 2017), a 32-month time interval (Figure 5)."
+        },
+        "measure": "Tumour volume (ABC/2 formula)",
+        "measureUnit": "mL",
+        "timepoint": "Diagnosis (August 2014) and preoperative scan (April 2017; 32-month interval)",
+        "groups": [
+          {
+            "group": "At diagnosis (August 2014)",
+            "summary": {
+              "statistic": "observed",
+              "value": 1.25
+            }
+          },
+          {
+            "group": "Preoperative scan (April 2017)",
+            "summary": {
+              "statistic": "observed",
+              "value": 5.97
+            }
+          }
+        ],
+        "sourceConflict": {
+          "text": "at the last follow-up MRI examination (December 2016) prior to surgical excision of the enhancing nodule",
+          "location": "Figure 1 caption (Panel 1)",
+          "note": "The Discussion dates the 5.97 mL preoperative scan to April 2017 (a 32-month interval from August 2014, about 974 days). The Figure 1 legend places the follow-up MRI that shows the 5.97 mL enhancing lesion at the last examination before excision in December 2016 (the Case Report gives December 15, 2016), and dates the surgery to May 2017 where the text says April 2017. On a December 2016 scan the interval is about 28 months (about 852 days). The printed 432 days equals 974 days over log2(5.97/1.25) = 2.26 doublings; 852 days would give about 378. The 432 is therefore an estimate that depends on the scan date."
+        }
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34136522-volume-doubling-time",
+        "cohort": "p724-seyfried-case",
+        "endpoint": "Estimated tumour volume doubling time",
+        "endpointType": "surrogate",
+        "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) during 32-month pre-resection ketogenic metabolic therapy period",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "Discussion",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+          "text": "The estimated volume doubling time for the patient's tumor was 432 days and his survival time, after resection, is now over 1,400 days."
+        },
+        "measure": "Estimated tumour volume doubling time",
+        "measureUnit": "days",
+        "groups": [
+          {
+            "group": "Pre-resection period (August 2014 to April 2017)",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 432
+            }
+          }
+        ],
+        "sourceConflict": {
+          "text": "at the last follow-up MRI examination (December 2016) prior to surgical excision of the enhancing nodule",
+          "location": "Figure 1 caption (Panel 1)",
+          "note": "The Discussion dates the 5.97 mL preoperative scan to April 2017 (a 32-month interval from August 2014, about 974 days). The Figure 1 legend places the follow-up MRI that shows the 5.97 mL enhancing lesion at the last examination before excision in December 2016 (the Case Report gives December 15, 2016), and dates the surgery to May 2017 where the text says April 2017. On a December 2016 scan the interval is about 28 months (about 852 days). The printed 432 days equals 974 days over log2(5.97/1.25) = 2.26 doublings; 852 days would give about 378. The 432 is therefore an estimate that depends on the scan date."
+        }
+      },
+      {
+        "kind": "duration-bound",
+        "id": "34136522-os-from-diagnosis",
+        "timeOrigin": "diagnosis",
+        "cohort": "p724-seyfried-case",
+        "endpoint": "Overall survival from diagnosis",
+        "endpointType": "clinical",
+        "population": "Single patient with IDH1 (R132H)-mutant, MGMT-unmethylated glioblastoma (WHO Grade 4) managed with self-administered ketogenic metabolic therapy and delayed awake debulking craniotomy without chemotherapy or radiotherapy",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "Discussion",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8200410/",
+          "text": "Several factors could contribute to the long-term and continued survival of this patient (now at 80 months)."
+        },
+        "context": {
+          "location": "Case Report",
+          "text": "At the time of this report (April 2021), the patient is active with a good quality of life, except for occasional tonic-clonic seizures and no signs of increased intracranial pressure."
+        },
+        "relation": "greater-than",
+        "value": 80,
+        "unit": "months"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "paper-morse-pancreatic-cell-surface-targets-2010",
+      "kind": "paper",
+      "name": "Identification of novel pancreatic adenocarcinoma cell-surface targets by gene expression profiling and tissue microarray",
+      "aka": [],
+      "tldr": "Researchers found a clearer contrast between pancreatic cancer tissue and nearby normal tissue for the protein TLR2 than for ABCC3.",
+      "summary": "Morse and colleagues screened gene activity in 28 pancreatic tumours and four normal pancreas samples. They then used tissue staining to examine two possible targets for imaging pancreatic adenocarcinoma.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Biochemical Pharmacology",
+          "url": "https://doi.org/10.1016/j.bcp.2010.05.018"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20510208/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Biochemical Pharmacology",
+      "year": 2010,
+      "doi": "10.1016/j.bcp.2010.05.018",
+      "pmid": "20510208",
+      "authors": "Morse DL, Balagurunathan Y, Hostetter G, et al.",
+      "reading": {
+        "version": "accepted-manuscript",
+        "source": "PubMed Central",
+        "pmcid": "PMC2914681",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2914681/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "The two genes together covered 79% of the tumour samples in the expression screen as printed; the sample lists in Table 1 give 23 of 28 (82.1%).",
+        "At a staining score of 2+ or higher, TLR2 stained 70% of tumour samples and 10% of adjacent normal samples. For ABCC3 the figures were 37% and 29%."
+      ],
+      "whatItMeans": "These findings identify proteins for further imaging research. The study did not test how accurately a scan detects cancer in patients.",
+      "caveats": [
+        "Some tissue samples could not be scored. The percentages describe tissue samples and do not measure patient response to treatment."
+      ]
+    },
+    {
+      "id": "paper-lyu-pd1-subtotal-thermal-ablation-hcc-fonc-2020",
+      "kind": "paper",
+      "name": "Ablation Reboots the Response in Advanced Hepatocellular Carcinoma With Stable or Atypical Response During PD-1 Therapy: A Proof-of-Concept Study",
+      "aka": [],
+      "tldr": "In a single-arm multicentre proof-of-concept trial (NCT03939975) of 50 patients with advanced hepatocellular carcinoma previously treated with sorafenib, anti-PD-1 monotherapy (nivolumab or pembrolizumab) produced an objective response in 5 of 50 patients (10%), and adding subtotal thermal ablation in 33 patients with stable disease or atypical progression yielded 7 additional responses (2 complete, 5 partial), for an overall objective response rate of 12 of 50 (24%), median progression-free survival of 5 months and median overall survival of 16.9 months across the whole strategy.",
+      "summary": "Lyu and colleagues conducted a prospective, three-centre, single-arm proof-of-concept trial in China (NCT03939975) enrolling 50 patients with advanced hepatocellular carcinoma (HCC) after sorafenib failure or intolerance between July 2015 and November 2017. Forty-six patients (92%) had hepatitis B virus infection, 46 (92%) had Child-Pugh A liver function (4 had Child-Pugh B), all 50 had Eastern Cooperative Oncology Group performance status 0 or 1, and 45 (90%) had macrovascular invasion or extrahepatic metastases. Patients received intravenous nivolumab (3 mg/kg every 2 weeks) or pembrolizumab (3 mg/kg every 3 weeks). Those with stable disease (21 patients) or atypical progression (16 patients, defined as mixed responses across lesions) were offered computed tomography-guided subtotal radiofrequency or microwave ablation of up to two lesions while continuing the same anti-PD-1 agent.\n\nThirty-three of the 37 eligible candidates underwent 47 subtotal thermal ablation sessions (technical success rate 100%); three had no lesions suitable for ablation and one declined. Anti-PD-1 monotherapy alone produced 5 objective responses in 50 patients (10%; 2 complete, 3 partial). Among the 33 patients who received additional subtotal ablation, 7 (21.2%) achieved an improved response (2 complete [6.1%] and 5 partial [15.1%]), increasing the overall objective response rate to 12 of 50 (24%; 4 complete, 8 partial) and disease control (at least 3 months) to 30 of 50 (60%). Median duration of response among the 12 responders was 21.4 months (95% CI 14.7 to 28.1).\n\nAt a median follow-up of 17.9 months (range 4.6 to 41.6; data cutoff 31 March 2019), 41 patients (82%) had progressed or died and 32 (64%) had died. Median time to progression was 6.1 months (95% CI 2.6 to 11.2), median progression-free survival was 5 months (95% CI 2.9 to 7.1; 6-, 12-, and 24-month rates 44%, 34%, and 11.9%), and median overall survival was 16.9 months (95% CI 7.7 to 26.1; 6-, 12-, and 24-month rates 78%, 56%, and 35.9%). Forty-one patients (82%) experienced at least one anti-PD-1-related adverse event, 7 (14%) had serious adverse events, and 4 (8%) discontinued immunotherapy because of adverse events (including one grade 4 pneumonitis after which the patient died four weeks later; the paper does not state the cause of death). Across 47 ablation sessions, no grade E severe complications, ablation-related deaths (grade F), or ablation-attributed immunotherapy interruptions occurred; grade C transaminase increase occurred in 9 of 47 sessions (19.1%).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Frontiers in Oncology",
+          "url": "https://doi.org/10.3389/fonc.2020.580241"
+        },
+        {
+          "label": "PubMed 33163408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33163408/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT03939975",
+          "url": "https://clinicaltrials.gov/study/NCT03939975"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "hcc"
+      ],
+      "sections": [],
+      "technologies": [
+        "microwave-rf-ablation"
+      ],
+      "targets": [],
+      "drugs": [
+        "nivolumab",
+        "pembrolizumab",
+        "sorafenib"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Frontiers in Oncology",
+      "year": 2020,
+      "doi": "10.3389/fonc.2020.580241",
+      "pmid": "33163408",
+      "authors": "Lyu N, Kong Y, Li X, Mu L, Deng H, Chen H, He M, Lai J, Li J, Tang H, Lin Y, Zhao M",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC7581675",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7581675/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "nonrandomized-trial",
+      "studyRole": "primary-report",
+      "findings": [
+        "Anti-PD-1 monotherapy (nivolumab or pembrolizumab) achieved an objective response in 5 of 50 patients (10%; 2 complete, 3 partial); adding subtotal thermal ablation in 33 patients with stable disease or atypical progression yielded 7 additional responses (21.2%: 2 complete, 5 partial), raising overall objective response to 12 of 50 (24%) and disease control to 30 of 50 (60%).",
+        "At a median follow-up of 17.9 months (range 4.6 to 41.6), median time to progression was 6.1 months (95% CI 2.6 to 11.2), median progression-free survival was 5 months (95% CI 2.9 to 7.1), and median overall survival was 16.9 months (95% CI 7.7 to 26.1); median duration of response among the 12 responders was 21.4 months (95% CI 14.7 to 28.1).",
+        "Anti-PD-1-related adverse events occurred in 41 of 50 patients (82%), serious adverse events in 7 (14%), and adverse-event discontinuations in 4 (8%), including one grade 4 pneumonitis after which the patient died four weeks later (cause of death not stated); no grade E or F complications or immunotherapy interruptions were attributed to the 47 subtotal ablation sessions.",
+        "In post-hoc comparisons by achieved disease control (at least 3 months), patients with disease control had longer median progression-free survival (16.4 versus 2.6 months) and median overall survival (27 versus 6.6 months; HR 0.228, 95% CI 0.109 to 0.478, P < 0.001) than those without."
+      ],
+      "whatItMeans": "This small single-arm proof-of-concept study suggests that adding subtotal thermal ablation during anti-PD-1 therapy is technically feasible and may convert some patients with stable or atypically progressing advanced hepatocellular carcinoma into objective responders without adding severe ablation-related mortality. Without a randomised control arm, it cannot show whether ablation improves survival over continuing anti-PD-1 therapy alone or switching systemic therapy.",
+      "caveats": [
+        "Single-arm, non-randomised proof-of-concept study with 50 patients (33 receiving ablation); cannot separate the effect of subtotal thermal ablation from delayed responses to ongoing anti-PD-1 therapy or patient selection.",
+        "Ninety-two percent of enrolled patients had hepatitis B virus-associated hepatocellular carcinoma treated at three hospitals in China, and 44% received other therapies (hepatic arterial infusion chemotherapy, TACE, or lenvatinib) as their most recent line after sorafenib, limiting generalisability to non-HBV or strictly second-line post-sorafenib populations.",
+        "Post-hoc survival comparisons between patients who achieved disease control for at least 3 months and those who did not compare groups defined by a post-treatment outcome and are subject to immortal-time and responder bias; in addition, the published 95% confidence interval for the progression-free survival hazard ratio (HR 0.181; printed 95% CI 0.9 to 0.364) has an inverted lower bound and was not silently altered.",
+        "Patients received either nivolumab or pembrolizumab without separate efficacy or safety breakdowns by agent."
+      ],
+      "participants": 50,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT03939975",
+          "url": "https://clinicaltrials.gov/study/NCT03939975",
+          "relation": "primary-study",
+          "statedIn": "methods"
+        }
+      ]
+    }
+  ]
+}

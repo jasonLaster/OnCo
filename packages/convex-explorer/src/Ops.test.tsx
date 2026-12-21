@@ -276,25 +276,30 @@ describe("opsModel helpers", () => {
 });
 
 describe("dedicated Admin & Ops pages", () => {
-  it("renders OpsShell navigation with badges and active section", () => {
+  it("renders editorial OpsShell with unified OnCo nav, section subbar, and attention badges", () => {
     const html = renderToStaticMarkup(
-      <OpsShell section="feedback" curves={data} openFeedback={3} regressedCount={1}>
+      <OpsShell section="feedback" curves={data} openFeedback={3} regressedCount={1} standalone>
         <div>body</div>
       </OpsShell>,
     );
-    for (const label of ["Overview", "Modal &amp; Compute", "Token Usage", "Feedback", "Ingest Pipeline", "Schema", "Data Quality", "Coverage"])
+    expect(html).toContain('href="/claims"');
+    expect(html).toContain('href="/entities"');
+    expect(html).toContain('href="/evals"');
+    expect(html).toContain('href="/ops" aria-current="page"');
+    for (const label of ["Briefing", "Compute", "Tokens", "Feedback", "Ingest", "Schema", "Quality", "Coverage"])
       expect(html).toContain(label);
     expect(html).toContain('href="/ops/feedback" aria-current="page"');
     expect(html).toContain(">3<");
     expect(html).toContain(">1<");
   });
 
-  it("renders the Admin & Ops Overview hub with regression banner and section cards", () => {
+  it("renders the Briefing overview with an opinionated attention queue and progressive disclosures", () => {
     const html = renderToStaticMarkup(
       <OpsOverviewPage curves={data} summary={summaryData} ingestSummary={ingestSummary} overview={overviewData} />,
     );
-    expect(html).toContain("1 hourly metric regressed");
-    expect(html).toContain("Modal $ per job");
+    expect(html).toContain("Needs attention now");
+    expect(html).toContain("Modal $ per job regressed this hour");
+    expect(html).toContain("Shard vitest failures early");
     expect(html).toContain('href="/ops/compute"');
     expect(html).toContain('href="/ops/tokens"');
     expect(html).toContain('href="/ops/feedback"');
@@ -302,56 +307,66 @@ describe("dedicated Admin & Ops pages", () => {
     expect(html).toContain('href="/ops/schema"');
     expect(html).toContain('href="/ops/quality"');
     expect(html).toContain('href="/ops/coverage"');
+    expect(html).toContain("<details class=\"ops-disclosure\">");
     expect(html).toContain("https://onco.cc/schema/");
     expect(html).toContain("https://onco.cc/audit/");
     expect(html).toContain("https://onco.cc/completeness/");
   });
 
-  it("renders Modal & Compute with daily spend chart, curves, job kinds, and branch classes", () => {
+  it("renders Modal & Compute promoting regressed signals and disclosing secondary tables", () => {
     const html = renderToStaticMarkup(<OpsComputePage curves={data} summary={summaryData} days={14} />);
-    expect(html).toContain("Hourly &amp; 14-day compute curves");
+    expect(html).toContain("Key hourly &amp; 14-day signals");
+    expect(html).toContain("Show remaining 3 hourly compute metrics");
     expect(html).toContain("Daily Modal spend (2 UTC days)");
-    expect(html).toContain("Where the compute went");
+    expect(html).toContain("Daily UTC breakdown table");
+    expect(html).toContain("Top cost drivers");
     expect(html).toContain("vitest");
     expect(html).toContain("worker");
     expect(html).toContain("over cap");
   });
 
-  it("renders Token Usage with yield KPIs, stacked chart, provider/model table, and task kinds", () => {
+  it("renders Token Usage leading with provider/model volume and disclosing task breakdown", () => {
     const html = renderToStaticMarkup(<OpsTokensPage curves={data} summary={summaryData} days={14} />);
     expect(html).toContain("Tokens / verified result");
     expect(html).toContain("Daily token volume (2 active days)");
     expect(html).toContain("gpt-6.3-astra");
     expect(html).toContain("gemini-4-neon");
-    expect(html).toContain("By task kind");
+    expect(html).toContain("Breakdown by task kind");
   });
 
-  it("renders Feedback page with status counts, breakdowns, and filtered cards", () => {
-    const html = renderToStaticMarkup(
+  it("renders Feedback defaulting to the active queue and letting users switch to done", () => {
+    const activeHtml = renderToStaticMarkup(<OpsFeedbackPage summary={summaryData} />);
+    expect(activeHtml).toContain("Active queue (1)");
+    expect(activeHtml).toContain("Shard vitest failures early");
+    expect(activeHtml).not.toContain("Compact pool brief headers");
+
+    const doneHtml = renderToStaticMarkup(
       <OpsFeedbackPage summary={summaryData} params={new URLSearchParams("status=done")} />,
     );
-    expect(html).toContain("Feedback queue · 1 shown of 2");
-    expect(html).toContain("Compact pool brief headers");
-    expect(html).toContain("Cut uncached tokens per verified result from 1800 to 1300");
-    expect(html).toContain("abcdef123");
-    expect(html).not.toContain("Shard vitest failures early");
+    expect(doneHtml).toContain("Done (1)");
+    expect(doneHtml).toContain("Compact pool brief headers");
+    expect(doneHtml).toContain("Cut uncached tokens per verified result from 1800 to 1300");
+    expect(doneHtml).toContain("abcdef123");
+    expect(doneHtml).not.toContain("Shard vitest failures early");
   });
 
-  it("renders Schema page with entity kinds, evidence kinds, edition digest, and Zod links", () => {
+  it("renders Schema with entity and evidence kinds and edition digests in a disclosure", () => {
     const html = renderToStaticMarkup(<OpsSchemaPage overview={overviewData} />);
     expect(html).toContain("Catalogue entity kinds (3)");
     expect(html).toContain("Evidence &amp; argument-graph kinds (3)");
+    expect(html).toContain("Edition SHA-256 digests &amp; Zod data dictionary");
     expect(html).toContain("134f9599f19084149fbdc3d7fd7aed24409c5281ba1779f88cd359675bf23427");
     expect(html).toContain("https://onco.cc/schema/#trial");
     expect(html).toContain("https://onco.cc/api/v1/schema.json");
   });
 
-  it("renders Data Quality page with conflicts, open defeaters, sync health, and audit deep-links", () => {
+  it("renders Data Quality with conflicts, open defeaters, compact health row, and audit disclosure", () => {
     const html = renderToStaticMarkup(
       <OpsQualityPage curves={data} summary={summaryData} ingestSummary={ingestSummary} overview={overviewData} />,
     );
     expect(html).toContain("3,044");
     expect(html).toContain("14,582");
+    expect(html).toContain("Highest-friction clinical slices");
     expect(html).toContain("Stage IV NSCLC");
     expect(html).toContain("in sync");
     expect(html).toContain("https://onco.cc/audit/");
@@ -359,13 +374,14 @@ describe("dedicated Admin & Ops pages", () => {
     expect(html).toContain("https://onco.cc/status/");
   });
 
-  it("renders Coverage page with full-text depth, claim facets, slice matrix, and completeness links", () => {
+  it("renders Coverage highlighting slices without decision models first alongside claim facets", () => {
     const html = renderToStaticMarkup(<OpsCoveragePage ingestSummary={ingestSummary} overview={overviewData} />);
     expect(html).toContain("40.1%");
     expect(html).toContain("Breast cancer");
     expect(html).toContain("5,744");
-    expect(html).toContain("Stage IV NSCLC");
+    expect(html).toContain("Needs decision model (1)");
     expect(html).toContain("Soft-tissue sarcoma");
+    expect(html).not.toContain("Stage IV NSCLC");
     expect(html).toContain("https://onco.cc/completeness/");
     expect(html).toContain("https://onco.cc/gaps/");
   });

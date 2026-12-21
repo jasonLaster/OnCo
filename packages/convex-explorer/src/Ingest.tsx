@@ -515,11 +515,29 @@ export function Ingest({ params, embedded = false }: { params?: URLSearchParams;
       ) : (
         <>
           <Funnel data={data} />
-          <PipelineOverview
-            data={data}
-            activeBucket={bucket}
-            onSelectBucket={next => setParams({ bucket: next === "all" ? undefined : next })}
-          />
+          {embedded ? (
+            <details className="ops-disclosure" style={{ marginBottom: 18 }}>
+              <summary>
+                <span>Source buckets &amp; recent ingestion waves</span>
+                <span className="ops-disclosure-hint">
+                  {count(Object.keys(data.queue.byBucket).length)} buckets · {count(data.ledger.waves.length)} recent waves
+                </span>
+              </summary>
+              <div className="ops-disclosure-body">
+                <PipelineOverview
+                  data={data}
+                  activeBucket={bucket}
+                  onSelectBucket={next => setParams({ bucket: next === "all" ? undefined : next })}
+                />
+              </div>
+            </details>
+          ) : (
+            <PipelineOverview
+              data={data}
+              activeBucket={bucket}
+              onSelectBucket={next => setParams({ bucket: next === "all" ? undefined : next })}
+            />
+          )}
           <div className="ing-filters">
             <SearchBox value={q} onChange={setQ} placeholder="PMID, DOI, title, journal, pool, wave…" />
             <div className="ing-rows">

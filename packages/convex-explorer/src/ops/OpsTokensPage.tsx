@@ -25,7 +25,7 @@ function niceMax(v: number): number {
 
 function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
   if (!days.length) return null;
-  const W = 640, H = 205, L = 58, R = 12, T = 14, B = 28;
+  const W = 640, H = 200, L = 58, R = 12, T = 14, B = 28;
   const top = niceMax(Math.max(1, ...days.map(d => d.total)) * 1.08);
   const y = (v: number) => T + (H - T - B) * (1 - v / top);
   const slot = (W - L - R) / days.length;
@@ -35,19 +35,19 @@ function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
   const summary = days.map(d => `${shortDay(d.day)}: ${formatTokens(d.total)} total`).join("; ");
 
   return (
-    <div className="panel pad">
+    <div className="ops-box pad">
       <div className="ops-chart-legend">
         <strong style={{ color: "var(--ink)" }}>Daily token volume ({days.length} active days)</strong>
         <span>
-          <i className="ops-swatch" style={{ background: "var(--blue)" }} />
+          <i className="ops-swatch" style={{ background: "#8b98e8" }} />
           Cache reads
         </span>
         <span>
-          <i className="ops-swatch" style={{ background: "var(--accent)" }} />
+          <i className="ops-swatch" style={{ background: "var(--blue)" }} />
           Uncached input
         </span>
         <span>
-          <i className="ops-swatch" style={{ background: "var(--amber)" }} />
+          <i className="ops-swatch" style={{ background: "var(--rust)" }} />
           Output
         </span>
       </div>
@@ -59,7 +59,7 @@ function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
       >
         {ticks.map(v => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeOpacity={v === 0 ? 1 : 0.6} />
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--hair-soft)" strokeOpacity={v === 0 ? 1 : 0.8} />
             <text x={L - 7} y={y(v)} textAnchor="end" dominantBaseline="middle" fontSize={11} fill="var(--muted)">
               {formatTokens(v)}
             </text>
@@ -76,17 +76,17 @@ function DailyTokensChart({ days }: { days: DailyTokenTotal[] }) {
           return (
             <g key={d.day}>
               {hCache > 0 && (
-                <rect x={x} y={yCache} width={bw} height={hCache} fill="var(--blue)">
+                <rect x={x} y={yCache} width={bw} height={hCache} fill="#8b98e8">
                   <title>{`${shortDay(d.day)} cache reads: ${formatTokens(d.cacheRead)}`}</title>
                 </rect>
               )}
               {hUncached > 0 && (
-                <rect x={x} y={yUncached} width={bw} height={hUncached} fill="var(--accent)">
+                <rect x={x} y={yUncached} width={bw} height={hUncached} fill="var(--blue)">
                   <title>{`${shortDay(d.day)} uncached input: ${formatTokens(d.uncached)}`}</title>
                 </rect>
               )}
               {hOutput > 0 && (
-                <rect x={x} y={yOutput} width={bw} height={hOutput} fill="var(--amber)">
+                <rect x={x} y={yOutput} width={bw} height={hOutput} fill="var(--rust)">
                   <title>{`${shortDay(d.day)} output: ${formatTokens(d.output)}`}</title>
                 </rect>
               )}
@@ -124,7 +124,7 @@ export function OpsTokensPage({
 
   return (
     <>
-      <div className="ops-toolbar">
+      <div className="ops-controls">
         <div className="ops-pills" role="group" aria-label="Time window">
           {WINDOW_OPTIONS.map(n => (
             <button
@@ -138,89 +138,62 @@ export function OpsTokensPage({
           ))}
         </div>
         {totals && (
-          <span className="meta">
-            {count(totals.requests)} recorded requests across {count(totals.tasks)} ledger tasks
+          <span className="ops-meta">
+            {formatTokens(totals.total)} total tokens · {count(totals.requests)} requests · {count(totals.tasks)} tasks
           </span>
         )}
       </div>
 
-      <div className="ops-kpis cols-5">
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Tokens / verified result</div>
-          <div className="ops-kpi-value is-accent">
+      <div className="ops-strip">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Tokens / verified result</div>
+          <div className="ops-metric-value is-blue">
             {summary ? formatTokens(summary.yield.tokensPerVerifiedResult) : "—"}
           </div>
-          <div className="ops-kpi-note">includes cache reads and output</div>
+          <div className="ops-metric-note">includes cache reads and output</div>
         </div>
 
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Modal $ / verified result</div>
-          <div className="ops-kpi-value">{summary ? usdSmall(summary.yield.costPerVerifiedResultUsd) : "—"}</div>
-          <div className="ops-kpi-note">traced Modal spend across window</div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Modal $ / verified result</div>
+          <div className="ops-metric-value">{summary ? usdSmall(summary.yield.costPerVerifiedResultUsd) : "—"}</div>
+          <div className="ops-metric-note">traced compute across window</div>
         </div>
 
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Total tokens ({days}d)</div>
-          <div className="ops-kpi-value">{totals ? formatTokens(totals.total) : "—"}</div>
-          <div className="ops-kpi-note">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Cache read share</div>
+          <div className="ops-metric-value">{totals ? pct(totals.cacheHitShare, 1) : "—"}</div>
+          <div className="ops-metric-note">
             {totals ? `${formatTokens(totals.uncached)} uncached · ${formatTokens(totals.output)} out` : "Loading…"}
           </div>
         </div>
 
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Cache read share</div>
-          <div className="ops-kpi-value">{totals ? pct(totals.cacheHitShare, 1) : "—"}</div>
-          <div className="ops-kpi-note">
-            {totals ? `${formatTokens(totals.cacheRead)} cached input tokens` : "Loading…"}
-          </div>
-        </div>
-
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Verified results</div>
-          <div className="ops-kpi-value">{totals ? count(totals.verifiedResults) : "—"}</div>
-          <div className="ops-kpi-note">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Verified results</div>
+          <div className="ops-metric-value">{totals ? count(totals.verifiedResults) : "—"}</div>
+          <div className="ops-metric-note">
             {totals ? `${pct(totals.verifyShare, 1)} of ${count(totals.resultsAdded)} added` : "Loading…"}
           </div>
         </div>
       </div>
 
-      {curves && (
-        <OpsCurvesTable
-          data={curves}
-          only={["tokensPerVerified"]}
-          title="Token efficiency trend"
-          note="Hourly and 14-day Pacific trend for total tokens (including cache reads) divided by verified results from runs with verification records."
-        />
-      )}
-
-      {daily.length > 0 && (
-        <section>
-          <div className="ops-section-head">
-            <h2>Daily token breakdown</h2>
-            <span className="meta">Aggregated across providers and models · UTC days</span>
-          </div>
-          <DailyTokensChart days={daily} />
-        </section>
-      )}
-
       {models.length > 0 && (
         <section>
-          <div className="ops-section-head">
+          <div className="ops-sec-head">
             <h2>By provider &amp; model</h2>
-            <span className="meta">Heaviest total volume first · allow-listed models</span>
+            <span className="ops-meta">Heaviest total volume first</span>
           </div>
-          <div className="panel ops-table-wrap">
+          <div className="ops-box ops-table-wrap">
             <table className="ops-table">
               <thead>
                 <tr>
                   <th>Provider</th>
                   <th>Model</th>
                   <th className="num">Requests</th>
-                  <th className="num">Uncached input</th>
+                  <th className="num">Uncached</th>
                   <th className="num">Cache reads</th>
                   <th className="num">Output</th>
                   <th className="num">Cache share</th>
-                  <th>Total volume</th>
+                  <th>Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -251,13 +224,35 @@ export function OpsTokensPage({
         </section>
       )}
 
-      {tasks.length > 0 && (
+      {daily.length > 0 && (
         <section>
-          <div className="ops-section-head">
-            <h2>By task kind</h2>
-            <span className="meta">Ledger runs grouped by task classification</span>
+          <div className="ops-sec-head">
+            <h2>Daily token volume</h2>
+            <span className="ops-meta">Stacked across providers and models · UTC days</span>
           </div>
-          <div className="panel ops-table-wrap">
+          <DailyTokensChart days={daily} />
+        </section>
+      )}
+
+      {curves && (
+        <details className="ops-disclosure">
+          <summary>
+            <span>Hourly &amp; 14-day token efficiency trend</span>
+            <span className="ops-disclosure-hint">Tokens per verified result sparklines (PT)</span>
+          </summary>
+          <div className="ops-disclosure-body flush">
+            <OpsCurvesTable data={curves} only={["tokensPerVerified"]} />
+          </div>
+        </details>
+      )}
+
+      {tasks.length > 0 && (
+        <details className="ops-disclosure">
+          <summary>
+            <span>Breakdown by task kind</span>
+            <span className="ops-disclosure-hint">{tasks.map(t => `${t.kind} (${count(t.tasks)})`).join(" · ")}</span>
+          </summary>
+          <div className="ops-disclosure-body flush ops-table-wrap">
             <table className="ops-table">
               <thead>
                 <tr>
@@ -266,7 +261,7 @@ export function OpsTokensPage({
                   <th className="num">Uncached</th>
                   <th className="num">Cache reads</th>
                   <th className="num">Output</th>
-                  <th className="num">Results added</th>
+                  <th className="num">Added</th>
                   <th className="num">Verified</th>
                   <th className="num">Tokens / verified</th>
                 </tr>
@@ -293,7 +288,7 @@ export function OpsTokensPage({
               </tbody>
             </table>
           </div>
-        </section>
+        </details>
       )}
 
       {summary && !models.length && !tasks.length && (

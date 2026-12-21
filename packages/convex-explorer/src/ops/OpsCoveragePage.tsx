@@ -1,26 +1,24 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import type { ClaimFacets, OverviewData } from "../api";
 import { decisionHref, graphHref } from "../evidence/links";
 import { count } from "../format";
 import type { IngestSummary } from "../Ingest";
 import { buildUrl } from "../router";
-import { Empty, SearchBox, Skeleton } from "../ui";
+import { Empty, Skeleton } from "../ui";
 import { corpusIntegritySummary, opsSectionPath, pct, STATIC_COVERAGE_LINKS } from "./opsModel";
 
 type FacetKey = keyof ClaimFacets;
-type DecisionFilter = "all" | "with" | "without" | "consumers";
+type SliceMode = "without" | "with" | "all";
 
 const FACET_TABS: readonly { key: FacetKey; label: string; param: string }[] = [
   { key: "cancers", label: "Cancers", param: "cancer" },
   { key: "claimKinds", label: "Claim kinds", param: "claimKind" },
   { key: "endpoints", label: "Endpoints", param: "endpoint" },
   { key: "settings", label: "Settings", param: "setting" },
-  { key: "stages", label: "Stages", param: "stage" },
   { key: "targets", label: "Targets", param: "target" },
   { key: "drugs", label: "Drugs", param: "drug" },
   { key: "payloads", label: "Payloads", param: "payload" },
-  { key: "subtypes", label: "Subtypes", param: "subtype" },
 ];
 
 export function OpsCoveragePage({
@@ -31,29 +29,35 @@ export function OpsCoveragePage({
   overview?: OverviewData;
 }) {
   const [facet, setFacet] = useState<FacetKey>("cancers");
+  const [showAllFacets, setShowAllFacets] = useState(false);
   const [q, setQ] = useState("");
-  const [decisionFilter, setDecisionFilter] = useState<DecisionFilter>("all");
+  const [sliceMode, setSliceMode] = useState<SliceMode>("without");
+  const [showAllSlices, setShowAllSlices] = useState(false);
 
   if (overview === undefined) return <Skeleton />;
   const corpus = corpusIntegritySummary(overview);
   if (!corpus) return <Empty>No synced corpus coverage statistics are available yet.</Empty>;
 
   const { stats, paperCount, fullTextPct, slicesWithDecisions } = corpus;
+  const withoutDecisions = stats.slices.length - slicesWithDecisions;
   const resultsPerFullText = stats.fullTextPapers > 0 ? stats.totalPaperResults / stats.fullTextPapers : null;
+
   const activeFacetMeta = FACET_TABS.find(f => f.key === facet) ?? FACET_TABS[0]!;
-  const facetRows = stats.claimFacets?.[facet]?.slice(0, 15) ?? [];
-  const maxFacetCount = Math.max(1, ...facetRows.map(r => r.count));
+  const allFacetRows = stats.claimFacets?.[facet] ?? [];
+  const visibleFacetRows = showAllFacets ? allFacetRows.slice(0, 25) : allFacetRows.slice(0, 8);
+  const maxFacetCount = Math.max(1, ...visibleFacetRows.map(r => r.count));
 
   const needle = q.trim().toLowerCase();
-  const slices = [...stats.slices]
+  const effectiveMode: SliceMode = needle ? "all" : withoutDecisions === 0 && sliceMode === "without" ? "all" : sliceMode;
+  const matchingSlices = [...stats.slices]
     .filter(s => {
-      if (decisionFilter === "with") return s.decisions > 0;
-      if (decisionFilter === "without") return s.decisions === 0;
-      if (decisionFilter === "consumers") return s.consumers > 0;
+      if (effectiveMode === "with") return s.decisions > 0;
+      if (effectiveMode === "without") return s.decisions === 0;
       return true;
     })
     .filter(s => !needle || s.id.toLowerCase().includes(needle) || s.title.toLowerCase().includes(needle))
     .sort((a, b) => b.claims - a.claims);
+  const visibleSlices = showAllSlices || needle ? matchingSlices : matchingSlices.slice(0, 10);
 
   const buckets = ingestSummary
     ? Object.entries(ingestSummary.queue.byBucket)
@@ -64,67 +68,69 @@ export function OpsCoveragePage({
 
   return (
     <>
-      <div className="ops-kpis cols-5">
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Full-text papers</div>
-          <div className="ops-kpi-value is-accent">{pct(fullTextPct, 1)}</div>
-          <div className="ops-kpi-note">
-            {count(stats.fullTextPapers)} of {count(paperCount)} paper entities
+      <div className="ops-strip">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Full-text papers</div>
+          <div className="ops-metric-value is-blue">{pct(fullTextPct, 1)}</div>
+          <div className="ops-metric-note">
+            {count(stats.fullTextPapers)} of {count(paperCount)} papers
           </div>
         </div>
-
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Paper results</div>
-          <div className="ops-kpi-value">{count(stats.totalPaperResults)}</div>
-          <div className="ops-kpi-note">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Slices with decisions</div>
+          <div className="ops-metric-value">
+            {count(slicesWithDecisions)} / {count(stats.totalSlices)}
+          </div>
+          <div className="ops-metric-note">{count(stats.totalDecisionModels)} decision models compiled</div>
+        </div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Paper results</div>
+          <div className="ops-metric-value">{count(stats.totalPaperResults)}</div>
+          <div className="ops-metric-note">
             {resultsPerFullText !== null ? `${resultsPerFullText.toFixed(1)} avg / full-text paper` : "—"}
           </div>
         </div>
-
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Clinical slices</div>
-          <div className="ops-kpi-value">{count(stats.totalSlices)}</div>
-          <div className="ops-kpi-note">
-            {count(slicesWithDecisions)} with decision models ({pct(slicesWithDecisions / Math.max(1, stats.totalSlices), 0)})
-          </div>
-        </div>
-
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Decision models</div>
-          <div className="ops-kpi-value">{count(stats.totalDecisionModels)}</div>
-          <div className="ops-kpi-note">{count(stats.totalCohorts)} cohorts · {count(stats.totalBindings)} bindings</div>
-        </div>
-
-        <div className="ops-kpi">
-          <div className="ops-kpi-label">Structured claims</div>
-          <div className="ops-kpi-value">{count(stats.totalClaims)}</div>
-          <div className="ops-kpi-note">
-            <a href="/claims">Browse claims index</a>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Structured claims</div>
+          <div className="ops-metric-value">{count(stats.totalClaims)}</div>
+          <div className="ops-metric-note">
+            <a href="/claims">Browse claims →</a>
           </div>
         </div>
       </div>
 
       {stats.claimFacets && (
-        <section className="panel pad">
-          <div className="ops-section-head">
+        <section className="ops-box pad" style={{ display: "grid", gap: 14 }}>
+          <div className="ops-sec-head" style={{ marginBottom: 0 }}>
             <h2>Claim coverage by facet</h2>
-            <span className="meta">Top {facetRows.length} values · click any row to inspect claims</span>
+            {allFacetRows.length > 8 && (
+              <button
+                type="button"
+                className="text"
+                onClick={() => setShowAllFacets(v => !v)}
+              >
+                {showAllFacets ? "Show top 8" : `Show top ${Math.min(25, allFacetRows.length)}`}
+              </button>
+            )}
           </div>
-          <div className="ops-pills" role="group" aria-label="Claim coverage facet" style={{ marginBottom: 16 }}>
+          <div className="ops-pills" role="group" aria-label="Claim coverage facet">
             {FACET_TABS.map(tab => (
               <button
                 key={tab.key}
                 type="button"
                 aria-pressed={facet === tab.key}
-                onClick={() => setFacet(tab.key)}
+                onClick={() => {
+                  setFacet(tab.key);
+                  setShowAllFacets(false);
+                }}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-          {facetRows.length > 0 ? (
+          {visibleFacetRows.length > 0 ? (
             <div className="ops-bars">
-              {facetRows.map(row => (
+              {visibleFacetRows.map(row => (
                 <div key={row.value} className="ops-bar-row">
                   <a
                     className="ops-bar-label"
@@ -141,73 +147,44 @@ export function OpsCoveragePage({
               ))}
             </div>
           ) : (
-            <p className="meta">No facet counts recorded for {activeFacetMeta.label.toLowerCase()}.</p>
+            <p className="ops-meta">No facet counts recorded for {activeFacetMeta.label.toLowerCase()}.</p>
           )}
         </section>
       )}
 
-      {ingestSummary && buckets.length > 0 && (
-        <section className="panel pad">
-          <div className="ops-section-head">
-            <h2>Ingestion backlog coverage</h2>
-            <a href={opsSectionPath("ingest")}>Open Ingest Pipeline →</a>
-          </div>
-          <div className="ops-bars">
-            {buckets.map(([name, n]) => (
-              <div key={name} className="ops-bar-row">
-                <a
-                  className="ops-bar-label"
-                  href={name === "extracted" ? opsSectionPath("ingest", { status: "extracted" }) : opsSectionPath("ingest", { bucket: name })}
-                >
-                  {name}
-                </a>
-                <div className="ops-bar-track">
-                  <i className="is-blue" style={{ width: `${Math.max(3, (100 * n) / maxBucket)}%` }} />
-                </div>
-                <strong>{count(n)}</strong>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section>
-        <div className="ops-section-head">
-          <h2>Clinical slice coverage ({count(slices.length)})</h2>
-          <span className="meta">Claims, cohorts, bindings, decision models, inputs, and consumers</span>
+      <section style={{ display: "grid", gap: 12 }}>
+        <div className="ops-sec-head" style={{ marginBottom: 0 }}>
+          <h2>Clinical slice coverage ({count(matchingSlices.length)})</h2>
+          <span className="ops-meta">Sorted by claims · gaps without decision models shown first</span>
         </div>
 
-        <div className="panel pad" style={{ marginBottom: 14 }}>
-          <div className="ops-toolbar">
-            <div style={{ flex: "1 1 280px", maxWidth: 440 }}>
-              <SearchBox value={q} onChange={setQ} placeholder="Search clinical slices…" />
-            </div>
-            <div className="ops-pills" role="group" aria-label="Slice decision coverage filter">
-              {(
-                [
-                  ["all", `All (${stats.slices.length})`],
-                  ["with", `With decision model (${slicesWithDecisions})`],
-                  ["without", `No decision model (${stats.slices.length - slicesWithDecisions})`],
-                  ["consumers", "With consumers"],
-                ] as const
-              ).map(([id, text]) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={decisionFilter === id}
-                  onClick={() => setDecisionFilter(id)}
-                >
-                  {text}
-                </button>
-              ))}
-            </div>
+        <div className="ops-controls">
+          <div className="ops-pills" role="group" aria-label="Slice decision coverage filter">
+            <button type="button" aria-pressed={effectiveMode === "without"} onClick={() => setSliceMode("without")}>
+              Needs decision model ({count(withoutDecisions)})
+            </button>
+            <button type="button" aria-pressed={effectiveMode === "with"} onClick={() => setSliceMode("with")}>
+              With decision model ({count(slicesWithDecisions)})
+            </button>
+            <button type="button" aria-pressed={effectiveMode === "all"} onClick={() => setSliceMode("all")}>
+              All ({count(stats.slices.length)})
+            </button>
           </div>
+          <label className="ops-search">
+            <Search size={16} aria-hidden="true" />
+            <input
+              type="search"
+              value={q}
+              placeholder="Search slices…"
+              onChange={e => setQ(e.target.value)}
+            />
+          </label>
         </div>
 
-        {slices.length === 0 ? (
-          <Empty>No clinical slices match these filters.</Empty>
+        {visibleSlices.length === 0 ? (
+          <Empty>No clinical slices match this filter.</Empty>
         ) : (
-          <div className="panel ops-table-wrap">
+          <div className="ops-box ops-table-wrap">
             <table className="ops-table">
               <thead>
                 <tr>
@@ -216,13 +193,11 @@ export function OpsCoveragePage({
                   <th className="num">Cohorts</th>
                   <th className="num">Bindings</th>
                   <th className="num">Decisions</th>
-                  <th className="num">Inputs</th>
-                  <th className="num">Consumers</th>
                   <th>Explore</th>
                 </tr>
               </thead>
               <tbody>
-                {slices.map(s => (
+                {visibleSlices.map(s => (
                   <tr key={s.id}>
                     <td>
                       <strong>{s.title}</strong>
@@ -235,13 +210,11 @@ export function OpsCoveragePage({
                     <td className="num">{count(s.bindings)}</td>
                     <td className="num">
                       {s.decisions > 0 ? (
-                        <span className="ops-status is-ok">{count(s.decisions)}</span>
+                        <span className="ops-pill is-ok">{count(s.decisions)}</span>
                       ) : (
                         <span className="meta">0</span>
                       )}
                     </td>
-                    <td className="num">{count(s.inputs)}</td>
-                    <td className="num">{count(s.consumers)}</td>
                     <td style={{ whiteSpace: "nowrap" }}>
                       {s.decisions > 0 && (
                         <>
@@ -257,31 +230,72 @@ export function OpsCoveragePage({
             </table>
           </div>
         )}
+
+        {!needle && matchingSlices.length > 10 && (
+          <div>
+            <button type="button" className="ops-action-btn" onClick={() => setShowAllSlices(v => !v)}>
+              {showAllSlices ? "Show top 10 slices" : `Show all ${count(matchingSlices.length)} slices`}
+            </button>
+          </div>
+        )}
       </section>
 
-      <section>
-        <div className="ops-section-head">
-          <h2>World-denominator completeness &amp; gap reports</h2>
-          <span className="meta">External benchmark coverage on onco.cc</span>
+      {ingestSummary && buckets.length > 0 && (
+        <details className="ops-disclosure">
+          <summary>
+            <span>Ingestion backlog by source bucket</span>
+            <span className="ops-disclosure-hint">{count(ingestSummary.queue.total)} papers tracked</span>
+          </summary>
+          <div className="ops-disclosure-body">
+            <div className="ops-bars">
+              {buckets.map(([name, n]) => (
+                <div key={name} className="ops-bar-row">
+                  <a
+                    className="ops-bar-label"
+                    href={
+                      name === "extracted"
+                        ? opsSectionPath("ingest", { status: "extracted" })
+                        : opsSectionPath("ingest", { bucket: name })
+                    }
+                  >
+                    {name}
+                  </a>
+                  <div className="ops-bar-track">
+                    <i style={{ width: `${Math.max(3, (100 * n) / maxBucket)}%` }} />
+                  </div>
+                  <strong>{count(n)}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      )}
+
+      <details className="ops-disclosure">
+        <summary>
+          <span>World-denominator completeness &amp; gap reports on onco.cc</span>
+          <span className="ops-disclosure-hint">/completeness/, /gaps/ &amp; /data-sources/</span>
+        </summary>
+        <div className="ops-disclosure-body">
+          <div className="ops-ref-grid">
+            {STATIC_COVERAGE_LINKS.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ops-ref-card"
+              >
+                <div className="ops-ref-head">
+                  <span>{link.title}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </div>
+                <p>{link.description}</p>
+              </a>
+            ))}
+          </div>
         </div>
-        <div className="ops-ref-grid">
-          {STATIC_COVERAGE_LINKS.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ops-ref-card"
-            >
-              <div className="ops-ref-card-head">
-                <span>{link.title}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </div>
-              <p>{link.description}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+      </details>
     </>
   );
 }

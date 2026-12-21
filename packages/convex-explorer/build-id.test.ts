@@ -50,6 +50,7 @@ describe("Explorer build id", () => {
       expect(readFileSync(join(outDir, "build-id.txt"), "utf8")).toBe(`${SHA}\n`);
       expect(existsSync(join(outDir, "app.html"))).toBe(true);
       expect(existsSync(join(outDir, "evals.html"))).toBe(true);
+      expect(existsSync(join(outDir, "ops.html"))).toBe(true);
       expect(existsSync(join(outDir, "index.html"))).toBe(false);
       const report = "reports/targets.html";
       expect(readFileSync(join(outDir, report), "utf8")).toBe(readFileSync(join(root, "public", report), "utf8"));
@@ -116,11 +117,12 @@ describe("Explorer public reports", () => {
     expect(matches("/evals/reports/complex-charts-graph-skill")[0]?.destination).toBe("/evals.html");
     expect(matches("/evals/runs")[0]?.destination).toBe("/evals.html");
     expect(matches("/research")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/ops")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/ops/compute")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/ops/feedback")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/admin")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/admin/quality")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/ops")[0]?.destination).toBe("/ops.html");
+    expect(matches("/ops/compute")[0]?.destination).toBe("/ops.html");
+    expect(matches("/ops/feedback")[0]?.destination).toBe("/ops.html");
+    expect(matches("/admin")[0]?.destination).toBe("/ops.html");
+    expect(matches("/admin/quality")[0]?.destination).toBe("/ops.html");
+    expect(matches("/ingest")[0]?.destination).toBe("/ops.html");
     expect(matches("/ask")[0]?.destination).toBe("/legacy.html");
     expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/app.html"]);
   });

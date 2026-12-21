@@ -58,16 +58,16 @@
     },
     { "source": "/research", "destination": "/legacy.html" },
     { "source": "/research/:path*", "destination": "/legacy.html" },
-    { "source": "/ops", "destination": "/legacy.html" },
-    { "source": "/ops/:path*", "destination": "/legacy.html" },
-    { "source": "/admin", "destination": "/legacy.html" },
-    { "source": "/admin/:path*", "destination": "/legacy.html" },
-    { "source": "/ingest", "destination": "/legacy.html" },
+    { "source": "/ops", "destination": "/ops.html" },
+    { "source": "/ops/:path*", "destination": "/ops.html" },
+    { "source": "/admin", "destination": "/ops.html" },
+    { "source": "/admin/:path*", "destination": "/ops.html" },
+    { "source": "/ingest", "destination": "/ops.html" },
     { "source": "/editions", "destination": "/legacy.html" },
     { "source": "/ask", "destination": "/legacy.html" },
     { "source": "/design", "destination": "/legacy.html" },
     {
-      "source": "/((?!api/|app\\.html$|evals\\.html$|legacy\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
+      "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|legacy\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
       "destination": "/app.html"
     }
   ],

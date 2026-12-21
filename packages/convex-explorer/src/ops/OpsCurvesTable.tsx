@@ -36,7 +36,7 @@ function Sparkline({
   return (
     <div className="ops-curve">
       <svg viewBox="0 0 250 48" role="img" aria-label={points.map(p => p?.text).filter(Boolean).join(", ")}>
-        <path d="M5 43H245" stroke="var(--border)" />
+        <path d="M5 43H245" stroke="var(--hair)" />
         <path
           d={points.map((p, i) => (p ? (points[i - 1] ? "L" : "M") + p.x + "," + p.y : "")).join("")}
           fill="none"
@@ -47,7 +47,7 @@ function Sparkline({
         {points.map(
           (p, i) =>
             p && (
-              <circle key={i} cx={p.x} cy={p.y} r={i === points.length - 1 ? 3.6 : 2.3} fill={color}>
+              <circle key={i} cx={p.x} cy={p.y} r={i === points.length - 1 ? 3.5 : 2.2} fill={color}>
                 <title>{p.text}</title>
               </circle>
             ),
@@ -81,21 +81,19 @@ export function OpsCurvesTable({
   return (
     <section>
       {title && (
-        <div className="ops-section-head">
+        <div className="ops-sec-head">
           <h2>{title}</h2>
-          <span className="meta">
-            Current partial hour vs median of active hours in prior 24 · Pacific time
-          </span>
+          <span className="ops-meta">Current partial hour vs 24h active-hour median · PT</span>
         </div>
       )}
-      <div className="panel">
+      <div className="ops-box">
         <div className="ops-grid ops-head">
           <b>Metric</b>
           <div>
             Current hour
             <div className="meta">{ptHourLabel(start)} · partial</div>
           </div>
-          <div>Median, active hours in prior 24</div>
+          <div>24h active median</div>
           <div>
             Last 24 hours
             <div className="meta">
@@ -120,12 +118,12 @@ export function OpsCurvesTable({
                 <b>{formatCurveValue(current?.[key], unit)}</b>
                 {check && (
                   <div style={{ marginTop: 3 }}>
-                    <span className={`ops-status is-${check.status}`}>{check.status}</span>
+                    <span className={`ops-pill is-${check.status}`}>{check.status}</span>
                   </div>
                 )}
               </div>
               <div>
-                <span className="ops-small meta">Median, active hours in prior 24</span>
+                <span className="ops-small meta">24h active median</span>
                 {formatCurveValue(median, unit)}
                 {check && (
                   <div className="meta">
@@ -135,20 +133,25 @@ export function OpsCurvesTable({
               </div>
               <div className="ops-plot">
                 <span className="ops-small meta">Last 24 hours · PT</span>
-                <Sparkline rows={hours.slice(1)} metric={key} unit={unit} color="var(--accent)" />
+                <Sparkline
+                  rows={hours.slice(1)}
+                  metric={key}
+                  unit={unit}
+                  color={check?.status === "regressed" ? "var(--rust)" : "var(--blue)"}
+                />
               </div>
               <div className="ops-plot">
                 <span className="ops-small meta">
                   {days[0]!.label} to {days.at(-1)!.label}
                 </span>
-                <Sparkline rows={days} metric={key} unit={unit} color="var(--blue)" />
+                <Sparkline rows={days} metric={key} unit={unit} color="var(--dim)" />
               </div>
             </div>
           );
         })}
       </div>
       {note && (
-        <p className="meta" style={{ marginTop: 8 }}>
+        <p className="ops-meta" style={{ marginTop: 8 }}>
           {note}
         </p>
       )}

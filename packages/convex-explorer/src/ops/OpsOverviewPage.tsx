@@ -1,15 +1,4 @@
-import {
-  AlertTriangle,
-  ArrowRight,
-  ArrowUpRight,
-  Coins,
-  Cpu,
-  Database,
-  MessageSquareWarning,
-  PieChart,
-  ShieldCheck,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { OverviewData } from "../api";
 import { count } from "../format";
 import type { IngestSummary } from "../Ingest";
@@ -21,6 +10,7 @@ import {
   FEEDBACK_STATUS_LABEL,
   formatCurveValue,
   formatTokens,
+  HOUR_MS,
   modalHeadline,
   opsSectionPath,
   pct,
@@ -48,283 +38,286 @@ export function OpsOverviewPage({
 }) {
   if (!curves && !summary && !overview) return <Skeleton />;
 
-  const regressed = curves?.check.filter(c => c.status === "regressed") ?? [];
   const periods = curves ? computePeriods(curves) : null;
   const todaySpend = periods?.days.at(-1)?.point?.estUsd;
   const cap = curves?.budget.modalDailyUsd ?? summary?.budget.modalDailyUsd ?? 10;
+  const now = curves ? Date.parse(curves.generatedAt) : Date.now();
+  const latestJobMs = curves?.latestJobAt ? Date.parse(curves.latestJobAt) : null;
+  const stale = latestJobMs !== null && now - latestJobMs > HOUR_MS / 2;
+
   const h = summary ? modalHeadline(summary) : null;
   const tok = summary ? tokenTotals(summary) : null;
   const corpus = corpusIntegritySummary(overview);
-  const topFeedback = summary
-    ? sortFeedback(summary.feedback.items).filter(i => i.status === "open" || i.status === "in_progress").slice(0, 3)
-    : [];
+  const regressed = curves?.check.filter(c => c.status === "regressed") ?? [];
   const labelForMetric = new Map<string, string>(CURVE_METRICS.map(([k, label]) => [k, label]));
+  const unitForMetric = new Map<string, string>(CURVE_METRICS.map(([k, , unit]) => [k, unit]));
   const currentHour = periods?.hours.at(-1)?.point;
+
+  const openFeedbackItems = summary
+    ? sortFeedback(summary.feedback.items).filter(i => i.status === "open" || i.status === "in_progress")
+    : [];
+  const openCount = summary?.feedback.open ?? curves?.feedback.open ?? 0;
+
+  // Build an opinionated attention queue: only surface items that actually need action.
+  const attention: { id: string; text: string; detail: string; href: string; cta: string }[] = [];
+  if (todaySpend != null && todaySpend > cap) {
+    attention.push({
+      id: "over-cap",
+      text: `Today's Modal spend (${usd(todaySpend)}) exceeded the ${usd(cap, 0)} daily cap.`,
+      detail: `${pct(todaySpend / cap, 0)} of daily budget`,
+      href: opsSectionPath("compute"),
+      cta: "Inspect Compute",
+    });
+  }
+  for (const c of regressed) {
+    const label = labelForMetric.get(c.key) ?? c.key;
+    const unit = unitForMetric.get(c.key) ?? "";
+    const cur = formatCurveValue(currentHour?.[c.key], unit);
+    const med = c.samples >= 4 ? formatCurveValue(c.median24, unit) : "—";
+    attention.push({
+      id: `reg-${c.key}`,
+      text: `${label} regressed this hour (${cur} vs ${med} 24h median).`,
+      detail: `${c.samples} active hours sampled`,
+      href: opsSectionPath(c.key === "tokensPerVerified" ? "tokens" : "compute"),
+      cta: c.key === "tokensPerVerified" ? "Tokens" : "Compute",
+    });
+  }
+  if (corpus && !corpus.editionMatchesPublished) {
+    attention.push({
+      id: "edition-drift",
+      text: `Catalogue edition (#${corpus.stats.editionSeq ?? "?"}) trails published edition #${corpus.tip.published ?? "?"}.`,
+      detail: "Explorer sync needed",
+      href: opsSectionPath("quality"),
+      cta: "Data Quality",
+    });
+  }
+  if (stale) {
+    attention.push({
+      id: "stale-jobs",
+      text: "Modal runner telemetry is older than 30 minutes.",
+      detail: "Idle runner or delayed sync",
+      href: opsSectionPath("quality"),
+      cta: "Sync health",
+    });
+  }
+  for (const item of openFeedbackItems.slice(0, 3)) {
+    attention.push({
+      id: item.id,
+      text: item.title,
+      detail: `${FEEDBACK_STATUS_LABEL[item.status]} · ${item.area} · ${item.severity}`,
+      href: opsSectionPath("feedback", { status: item.status }),
+      cta: "Feedback",
+    });
+  }
 
   return (
     <>
-      {regressed.length > 0 && (
-        <div className="ops-alert" role="status">
-          <AlertTriangle size={18} aria-hidden="true" />
-          <div>
-            <strong>
-              {regressed.length} hourly {regressed.length === 1 ? "metric" : "metrics"} regressed
-            </strong>{" "}
-            against the prior 24 active-hour median:{" "}
-            {regressed.map(c => labelForMetric.get(c.key) ?? c.key).join(", ")}.
+      <div className="ops-strip">
+        <div className="ops-metric">
+          <div className="ops-metric-label">Today&apos;s Modal spend</div>
+          <div className={`ops-metric-value${todaySpend != null && todaySpend > cap ? " is-rust" : ""}`}>
+            {formatCurveValue(todaySpend, "$")}
           </div>
-          <a href={opsSectionPath("compute")}>Inspect Modal &amp; Compute →</a>
+          <div className="ops-metric-note">of {usd(cap, 0)} daily cap (PT)</div>
         </div>
-      )}
-
-      <div className="ops-cards">
-        {/* Modal & Compute */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <Cpu size={17} aria-hidden="true" />
-              Modal &amp; Compute
-            </span>
-            <a className="ops-card-link" href={opsSectionPath("compute")}>
-              Open <ArrowRight size={14} aria-hidden="true" />
-            </a>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Tokens / verified</div>
+          <div className="ops-metric-value is-blue">
+            {summary ? formatTokens(summary.yield.tokensPerVerifiedResult) : "—"}
           </div>
-          <div>
-            <div className="ops-stat-row">
-              <div>
-                <strong>{formatCurveValue(todaySpend, "$")}</strong>
-                <span>today (PT) of {usd(cap, 0)} cap</span>
-              </div>
-              <div>
-                <strong>{h ? usd(h.estTotal) : "—"}</strong>
-                <span>14d estimated</span>
-              </div>
-              <div>
-                <strong>{h ? pct(h.failedShare, 1) : "—"}</strong>
-                <span>failed share</span>
-              </div>
-            </div>
-            {todaySpend != null && (
-              <div className="ops-progress" style={{ marginTop: 10 }}>
-                <i
-                  className={todaySpend > cap ? "is-amber" : undefined}
-                  style={{ width: `${Math.min(100, (100 * todaySpend) / cap)}%` }}
-                />
-              </div>
-            )}
+          <div className="ops-metric-note">
+            {summary ? `${usdSmall(summary.yield.costPerVerifiedResultUsd)} Modal / result` : "Loading…"}
           </div>
-          <p className="meta" style={{ margin: 0 }}>
-            {h
-              ? `${count(h.jobs)} traced jobs · ${h.billedTotal !== null ? `${usd(h.billedTotal)} billed` : "no bill in window"} · ${count(h.interrupted)} interrupted`
-              : "Loading 14-day compute totals…"}
-          </p>
-        </section>
-
-        {/* Token Usage */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <Coins size={17} aria-hidden="true" />
-              Token Usage
-            </span>
-            <a className="ops-card-link" href={opsSectionPath("tokens")}>
-              Open <ArrowRight size={14} aria-hidden="true" />
-            </a>
+        </div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Open feedback</div>
+          <div className={`ops-metric-value${openCount > 0 ? " is-rust" : ""}`}>{count(openCount)}</div>
+          <div className="ops-metric-note">
+            {summary ? `${count(summary.feedback.byStatus.in_progress ?? 0)} in progress · ${count(summary.feedback.byStatus.done ?? 0)} done` : "Loading…"}
           </div>
-          <div className="ops-stat-row">
-            <div>
-              <strong>{summary ? formatTokens(summary.yield.tokensPerVerifiedResult) : "—"}</strong>
-              <span>tokens / verified</span>
-            </div>
-            <div>
-              <strong>{summary ? usdSmall(summary.yield.costPerVerifiedResultUsd) : "—"}</strong>
-              <span>Modal $ / verified</span>
-            </div>
-            <div>
-              <strong>{tok ? pct(tok.cacheHitShare, 1) : "—"}</strong>
-              <span>cache read share</span>
-            </div>
+        </div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Published edition</div>
+          <div className="ops-metric-value">{corpus?.tip.published != null ? `#${corpus.tip.published}` : "—"}</div>
+          <div className="ops-metric-note">
+            {corpus ? `${count(corpus.stats.totalConflicts)} conflicts · ${count(corpus.stats.totalOpenDefeaters ?? 0)} open doubts` : "Loading…"}
           </div>
-          <p className="meta" style={{ margin: 0 }}>
-            {tok
-              ? `${formatTokens(tok.total)} total tokens · ${count(tok.verifiedResults)} verified results across ${count(tok.tasks)} tasks`
-              : "Loading 14-day token breakdown…"}
-          </p>
-        </section>
-
-        {/* Feedback */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <MessageSquareWarning size={17} aria-hidden="true" />
-              Feedback
-            </span>
-            <a className="ops-card-link" href={opsSectionPath("feedback")}>
-              Open <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="ops-stat-row">
-            <div>
-              <strong style={{ color: (summary?.feedback.open ?? curves?.feedback.open ?? 0) > 0 ? "var(--amber)" : undefined }}>
-                {count(summary?.feedback.open ?? curves?.feedback.open ?? 0)}
-              </strong>
-              <span>open</span>
-            </div>
-            <div>
-              <strong>{summary ? count(summary.feedback.byStatus.in_progress ?? 0) : "—"}</strong>
-              <span>in progress</span>
-            </div>
-            <div>
-              <strong>{summary ? count(summary.feedback.byStatus.done ?? 0) : "—"}</strong>
-              <span>done</span>
-            </div>
-          </div>
-          {topFeedback.length > 0 ? (
-            <ul className="ops-mini-list">
-              {topFeedback.map(item => (
-                <li key={item.id}>
-                  <span className={`ops-status is-${item.status}`}>{FEEDBACK_STATUS_LABEL[item.status]}</span>
-                  <span>{item.title}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="meta" style={{ margin: 0 }}>
-              {summary ? "No open or in-progress feedback items." : "Loading feedback queue…"}
-            </p>
-          )}
-        </section>
-
-        {/* Ingest Pipeline */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <Workflow size={17} aria-hidden="true" />
-              Ingest Pipeline
-            </span>
-            <a className="ops-card-link" href={opsSectionPath("ingest")}>
-              Open <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="ops-stat-row">
-            <div>
-              <strong>{ingestSummary ? count(ingestSummary.queue.total) : "—"}</strong>
-              <span>queued papers</span>
-            </div>
-            <div>
-              <strong>{ingestSummary ? count(ingestSummary.queue.byStatus.extracted ?? 0) : "—"}</strong>
-              <span>extracted</span>
-            </div>
-            <div>
-              <strong>{ingestSummary ? count(ingestSummary.queue.byStatus.verified ?? 0) : "—"}</strong>
-              <span>verified</span>
-            </div>
-          </div>
-          <p className="meta" style={{ margin: 0 }}>
-            {ingestSummary
-              ? `${count(ingestSummary.queue.fullTextReady)} full-text cached · ${count(ingestSummary.queue.pdfStored)} PDFs${
-                  ingestSummary.ledger.waves[0] ? ` · latest wave ${ingestSummary.ledger.waves[0].wave}` : ""
-                }`
-              : ingestSummary === null
-                ? "Ingest queue has not been synced yet."
-                : "Loading ingest queue…"}
-          </p>
-        </section>
-
-        {/* Schema & Data Quality */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <ShieldCheck size={17} aria-hidden="true" />
-              Schema &amp; Data Quality
-            </span>
-            <span style={{ display: "inline-flex", gap: 10 }}>
-              <a className="ops-card-link" href={opsSectionPath("schema")}>
-                Schema
-              </a>
-              <a className="ops-card-link" href={opsSectionPath("quality")}>
-                Quality <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </span>
-          </div>
-          <div className="ops-stat-row">
-            <div>
-              <strong>{corpus ? count(corpus.stats.totalConflicts) : "—"}</strong>
-              <span>source conflicts</span>
-            </div>
-            <div>
-              <strong>
-                {corpus?.stats.totalOpenDefeaters != null ? count(corpus.stats.totalOpenDefeaters) : "—"}
-              </strong>
-              <span>open defeaters</span>
-            </div>
-            <div>
-              <strong>{corpus?.tip.published != null ? `#${corpus.tip.published}` : "—"}</strong>
-              <span>published edition</span>
-            </div>
-          </div>
-          <p className="meta" style={{ margin: 0 }}>
-            {corpus
-              ? `${corpus.stats.entityCounts.length} entity kinds · ${corpus.stats.evidenceCounts.length} evidence kinds · ${count(corpus.stats.conflictPapers)} papers with conflicts`
-              : "Loading corpus integrity…"}
-          </p>
-        </section>
-
-        {/* Coverage */}
-        <section className="ops-card">
-          <div className="ops-card-head">
-            <span className="ops-card-title">
-              <PieChart size={17} aria-hidden="true" />
-              Coverage
-            </span>
-            <a className="ops-card-link" href={opsSectionPath("coverage")}>
-              Open <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="ops-stat-row">
-            <div>
-              <strong>{corpus ? pct(corpus.fullTextPct, 1) : "—"}</strong>
-              <span>full-text papers</span>
-            </div>
-            <div>
-              <strong>{corpus ? count(corpus.stats.totalSlices) : "—"}</strong>
-              <span>clinical slices</span>
-            </div>
-            <div>
-              <strong>{corpus ? count(corpus.stats.totalDecisionModels) : "—"}</strong>
-              <span>decision models</span>
-            </div>
-          </div>
-          <p className="meta" style={{ margin: 0 }}>
-            {corpus
-              ? `${count(corpus.stats.fullTextPapers)} of ${count(corpus.paperCount)} papers · ${count(corpus.stats.totalPaperResults)} results · ${count(corpus.stats.totalClaims)} claims`
-              : "Loading corpus coverage…"}
-          </p>
-        </section>
+        </div>
       </div>
 
+      <section className={`ops-callout${attention.length === 0 ? " is-calm" : ""}`} aria-label="Attention queue">
+        <div className="ops-callout-head">
+          <span>
+            {attention.length > 0
+              ? `Needs attention now · ${attention.length} ${attention.length === 1 ? "item" : "items"}`
+              : "All clear"}
+          </span>
+          {openFeedbackItems.length > 3 && (
+            <a href={opsSectionPath("feedback")}>See all {count(openFeedbackItems.length)} active feedback →</a>
+          )}
+        </div>
+        {attention.length === 0 ? (
+          <p style={{ fontSize: 14, color: "var(--dim)" }}>
+            Spend is under cap, no hourly metrics are regressed, editions are in sync, and no feedback is waiting.
+          </p>
+        ) : (
+          <ul className="ops-attention-list">
+            {attention.map(item => (
+              <li key={item.id}>
+                <div>
+                  <strong>{item.text}</strong> <span className="ops-meta">· {item.detail}</span>
+                </div>
+                <a href={item.href}>{item.cta} →</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section>
+        <div className="ops-sec-head">
+          <h2>Dedicated workspaces</h2>
+          <span className="ops-meta">Open any area for charts, breakdowns, and filters</span>
+        </div>
+        <div className="ops-directory">
+          <a className="ops-dir-row" href={opsSectionPath("compute")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Modal &amp; Compute</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {h ? `${usd(h.estTotal)} estimated (14d) · ${pct(h.failedShare, 1)} on failed jobs` : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Daily spend vs cap, hourly regression curves, job-kind and branch-class costs.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("tokens")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Token Usage</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {tok ? `${formatTokens(tok.total)} tokens · ${pct(tok.cacheHitShare, 1)} cache read share` : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Provider and model totals, daily stacked volume, and verified-result yield.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("feedback")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Feedback</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {summary
+                ? `${count(openCount)} open · ${count(summary.feedback.byStatus.in_progress ?? 0)} in progress · ${count(summary.feedback.byStatus.done ?? 0)} done`
+                : `${count(openCount)} open`}
+            </div>
+            <div className="ops-dir-sub">
+              Active friction queue first, with status, area, severity filters and measured effects.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("ingest")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Ingest Pipeline</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {ingestSummary
+                ? `${count(ingestSummary.queue.total)} papers · ${count(ingestSummary.queue.byStatus.verified ?? 0)} verified${
+                    ingestSummary.ledger.waves[0] ? ` · ${ingestSummary.ledger.waves[0].wave}` : ""
+                  }`
+                : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Paper queue funnel, full-text readiness, recent waves, and searchable extraction log.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("schema")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Schema</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {corpus
+                ? `${corpus.stats.entityCounts.length} entity kinds · ${corpus.stats.evidenceCounts.length} evidence kinds · ${count(corpus.stats.totalEdges)} edges`
+                : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Catalogue and argument-graph record counts, edition SHA-256 digests, and Zod links.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("quality")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Data Quality</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {corpus
+                ? `${count(corpus.stats.totalConflicts)} source conflicts · ${count(corpus.stats.totalOpenDefeaters ?? 0)} open defeaters`
+                : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Highest-friction clinical slices, sync health, and links to audit and freshness gates.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href={opsSectionPath("coverage")}>
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Coverage</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">
+              {corpus
+                ? `${pct(corpus.fullTextPct, 1)} full-text papers · ${count(corpus.slicesWithDecisions)} of ${count(corpus.stats.totalSlices)} slices with decisions`
+                : "Loading…"}
+            </div>
+            <div className="ops-dir-sub">
+              Claim facet coverage, clinical slice decision matrix, and world-denominator reports.
+            </div>
+          </a>
+
+          <a className="ops-dir-row" href="/evals">
+            <div className="ops-dir-head">
+              <span className="ops-dir-title">Evaluations</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </div>
+            <div className="ops-dir-stat">Suites, ablation runs &amp; case traces</div>
+            <div className="ops-dir-sub">
+              Inspect clinical judgment, graph skill impact, and ratcheted test floors.
+            </div>
+          </a>
+        </div>
+      </section>
+
       {curves && (
-        <section>
-          <div className="ops-section-head">
-            <h2>Live hourly checks</h2>
-            <a href={opsSectionPath("compute")}>Full 24h &amp; 14d curves →</a>
-          </div>
-          <div className="panel ops-table-wrap">
+        <details className="ops-disclosure">
+          <summary>
+            <span>All 9 live hourly checks</span>
+            <span className="ops-disclosure-hint">
+              {regressed.length > 0 ? `${regressed.length} regressed` : "All ok"} · expand table
+            </span>
+          </summary>
+          <div className="ops-disclosure-body flush ops-table-wrap">
             <table className="ops-table">
               <thead>
                 <tr>
                   <th>Metric</th>
-                  <th className="num">Current hour (partial)</th>
-                  <th className="num">24h active median</th>
+                  <th className="num">Current hour</th>
+                  <th className="num">24h median</th>
                   <th className="num">Samples</th>
                   <th>Status</th>
-                  <th>Drill down</th>
                 </tr>
               </thead>
               <tbody>
                 {CURVE_METRICS.map(([key, label, unit]) => {
                   const check = curves.check.find(c => c.key === key);
-                  const dest = key === "tokensPerVerified" ? "tokens" : "compute";
                   return (
                     <tr key={key}>
                       <td>
@@ -336,10 +329,7 @@ export function OpsOverviewPage({
                       </td>
                       <td className="num">{check ? count(check.samples) : "—"}</td>
                       <td>
-                        {check ? <span className={`ops-status is-${check.status}`}>{check.status}</span> : "—"}
-                      </td>
-                      <td>
-                        <a href={opsSectionPath(dest)}>{dest === "tokens" ? "Token Usage" : "Modal & Compute"}</a>
+                        {check ? <span className={`ops-pill is-${check.status}`}>{check.status}</span> : "—"}
                       </td>
                     </tr>
                   );
@@ -347,20 +337,24 @@ export function OpsOverviewPage({
               </tbody>
             </table>
           </div>
-        </section>
+        </details>
       )}
 
-      <section>
-        <div className="ops-section-head">
-          <h2>Build-time reference reports on onco.cc</h2>
-          <span className="meta">
-            <Database size={13} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />
-            Static build audits, Zod data dictionary, and world denominators
-          </span>
-        </div>
-        <div className="ops-ref-grid">
-          {[STATIC_SCHEMA_LINKS[0]!, STATIC_QUALITY_LINKS[0]!, STATIC_QUALITY_LINKS[1]!, STATIC_QUALITY_LINKS[2]!, STATIC_COVERAGE_LINKS[0]!, STATIC_COVERAGE_LINKS[1]!].map(
-            link => (
+      <details className="ops-disclosure">
+        <summary>
+          <span>Build-time reference reports on onco.cc</span>
+          <span className="ops-disclosure-hint">Schema, audit, freshness, completeness, gaps &amp; status</span>
+        </summary>
+        <div className="ops-disclosure-body">
+          <div className="ops-ref-grid">
+            {[
+              STATIC_SCHEMA_LINKS[0]!,
+              STATIC_QUALITY_LINKS[0]!,
+              STATIC_QUALITY_LINKS[1]!,
+              STATIC_QUALITY_LINKS[2]!,
+              STATIC_COVERAGE_LINKS[0]!,
+              STATIC_COVERAGE_LINKS[1]!,
+            ].map(link => (
               <a
                 key={link.href}
                 href={link.href}
@@ -368,16 +362,16 @@ export function OpsOverviewPage({
                 rel="noopener noreferrer"
                 className="ops-ref-card"
               >
-                <div className="ops-ref-card-head">
+                <div className="ops-ref-head">
                   <span>{link.title}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </div>
                 <p>{link.description}</p>
               </a>
-            ),
-          )}
+            ))}
+          </div>
         </div>
-      </section>
+      </details>
     </>
   );
 }

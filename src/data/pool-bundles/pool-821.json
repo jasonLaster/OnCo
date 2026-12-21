@@ -2050,25 +2050,16 @@
       "reviewedBy": "Claude",
       "groups": {
         "UDCA 300 mg daily": {
-          "decision": "arm",
-          "record": "article",
-          "arm": "UDCA 300 mg daily",
-          "drugIds": [],
-          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+          "decision": "unsure",
+          "note": "Ursodeoxycholic acid has no drug record in the corpus, so the arm cannot be linked to a drug id; the label is an assigned trial arm (300 mg daily for 52 weeks)."
         },
         "UDCA 600 mg daily": {
-          "decision": "arm",
-          "record": "article",
-          "arm": "UDCA 600 mg daily",
-          "drugIds": [],
-          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+          "decision": "unsure",
+          "note": "Ursodeoxycholic acid has no drug record in the corpus, so the arm cannot be linked to a drug id; the label is an assigned trial arm (600 mg daily for 52 weeks)."
         },
         "Placebo": {
-          "decision": "arm",
-          "record": "article",
-          "arm": "Placebo",
-          "drugIds": [],
-          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+          "decision": "unsure",
+          "note": "Placebo arm with no active drug, so there is no drug id to link."
         }
       },
       "endpoints": {

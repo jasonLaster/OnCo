@@ -1,0 +1,246 @@
+{
+  "39392882": [
+    {
+      "kind": "continuous-summary",
+      "population": "Fan and colleagues, metastatic gastric cancer treated with LPP-PCV, pembrolizumab and another agent",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11468906/",
+        "location": "RESULTS",
+        "text": "However, with the combined administration of LPP-PCV, vedolizumab (a humanized anti-human epidermal growth factor receptor 2 antibody conjugated with monomethyl auristatin E) and pembrolizumab since 03 February 2022, this patient achieved a progression-free survival of 8.4 months."
+      },
+      "measure": "Individual progression-free survival",
+      "measureUnit": "months",
+      "timepoint": "During combination therapy",
+      "timeOrigin": "start-of-treatment",
+      "id": "39392882-gastric-pfs",
+      "cohort": "p685-gastric",
+      "endpoint": "Progression-free survival in the gastric cancer case",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Gastric cancer case",
+          "summary": {
+            "statistic": "observed",
+            "value": 8.4
+          }
+        }
+      ],
+      "groupBasis": "single-group"
+    },
+    {
+      "kind": "continuous-summary",
+      "population": "Fan and colleagues, metastatic gastric cancer treated with LPP-PCV, pembrolizumab and another agent",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11468906/",
+        "location": "RESULTS",
+        "text": "Periodic radiographic imaging showed a substantial reduction in tumor size at the 6th month (target lesion maximal diameter of 107 mm) compared to baseline (target lesion maximal diameter of 178 mm) (Fig. 10D)."
+      },
+      "measure": "Maximum diameter on imaging",
+      "measureUnit": "mm",
+      "timepoint": "Baseline and month six",
+      "id": "39392882-gastric-diameter",
+      "cohort": "p685-gastric",
+      "endpoint": "Maximum target lesion diameter",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Baseline",
+          "summary": {
+            "statistic": "observed",
+            "value": 178
+          }
+        },
+        {
+          "group": "Month six",
+          "summary": {
+            "statistic": "observed",
+            "value": 107
+          }
+        }
+      ],
+      "groupBasis": "measured-characteristic"
+    },
+    {
+      "kind": "observed-proportion",
+      "population": "Fan and colleagues, resected luminal B breast cancer treated with LPP-PCV, letrozole and fulvestrant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11468906/",
+        "location": "RESULTS",
+        "text": "After six cycles of LPP-PCV immunization, we observed a robust specific T cell response to 11 of the 20 neoantigens"
+      },
+      "assessment": "After six vaccination cycles",
+      "analysisUnit": "peptides",
+      "id": "39392882-breast-reactivity",
+      "cohort": "p685-breast-peptides",
+      "endpoint": "Neoantigens eliciting a specific T cell response",
+      "endpointType": "biomarker",
+      "groups": [
+        {
+          "group": "Neoantigens tested in the breast cancer case",
+          "numerator": 11,
+          "denominator": 20
+        }
+      ],
+      "groupBasis": "single-group"
+    }
+  ],
+  "39394480": [
+    {
+      "kind": "correlation",
+      "population": "Huber and colleagues, NCI tumour cohort",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "First, we demonstrated on 68 samples of the NCI cohort that NeoDisc’s HLA CN estimates strongly correlated with both LOHHLA for HLA-I (Pearson’s r = 0.871, P < 0.0001) and with Sequenza for HLA-I (Pearson’s r = 0.863, P < 0.0001) (Fig. 4a,b)."
+      },
+      "variables": [
+        "NeoDisc HLA-I copy number",
+        "LOHHLA HLA-I copy number"
+      ],
+      "coefficient": "pearson",
+      "value": 0.871,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "n": 68,
+      "analysisUnit": "specimens"
+    },
+    {
+      "kind": "correlation",
+      "population": "Huber and colleagues, NCI tumour cohort",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "First, we demonstrated on 68 samples of the NCI cohort that NeoDisc’s HLA CN estimates strongly correlated with both LOHHLA for HLA-I (Pearson’s r = 0.871, P < 0.0001) and with Sequenza for HLA-I (Pearson’s r = 0.863, P < 0.0001) (Fig. 4a,b)."
+      },
+      "variables": [
+        "NeoDisc HLA-I copy number",
+        "Sequenza HLA-I copy number"
+      ],
+      "coefficient": "pearson",
+      "value": 0.863,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "n": 68,
+      "analysisUnit": "specimens"
+    },
+    {
+      "kind": "correlation",
+      "population": "Huber and colleagues, NCI tumour cohort",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "A similar analysis on HLA-II alleles showed relatively good agreement between NeoDisc and Sequenza (Pearson’s r = 0.751, P < 0.0001; Fig. 4e–g)."
+      },
+      "variables": [
+        "NeoDisc HLA-II copy number",
+        "Sequenza HLA-II copy number"
+      ],
+      "coefficient": "pearson",
+      "value": 0.751,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "kind": "observed-proportion",
+      "population": "Huber and colleagues, NCI tumour cohort",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "In total, 25 of the 37 HLA-I LOH events identified in 17 participants were common between NeoDisc and LOHHLA and were in agreement with Sequenza’s estimated minor allele CN (Fig. 4c)."
+      },
+      "assessment": "Comparison of tumour copy number calls",
+      "analysisUnit": "features",
+      "id": "39394480-hla-overlap",
+      "cohort": "p685-nci-loh",
+      "endpoint": "HLA-I loss of heterozygosity events shared by NeoDisc and LOHHLA with supporting Sequenza estimates",
+      "endpointType": "biomarker",
+      "groups": [
+        {
+          "group": "HLA-I loss events",
+          "numerator": 25,
+          "denominator": 37
+        }
+      ],
+      "groupBasis": "single-group"
+    },
+    {
+      "kind": "continuous-summary",
+      "population": "Huber and colleagues, specimens from a single melanoma-bearing lymph node",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "A remarkable finding was the identification of B2M LOH and a frameshift mutation (p.Glu67fs) with a cancer cell fraction (CCF) of 0.88, 0.79 and 0.02 in samples MEL-3-A, MEL-3-B and MEL-3-C, respectively (Fig. 5e,g)."
+      },
+      "measure": "Cancer cell fraction",
+      "measureUnit": "fraction",
+      "timepoint": "Tumour sampling",
+      "analysisUnit": "specimens",
+      "id": "39394480-b2m-fraction",
+      "cohort": "p685-mel-three",
+      "endpoint": "Cancer cell fraction of the B2M frameshift mutation",
+      "endpointType": "biomarker",
+      "groups": [
+        {
+          "group": "MEL-3-A",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.88
+          }
+        },
+        {
+          "group": "MEL-3-B",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.79
+          }
+        },
+        {
+          "group": "MEL-3-C",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.02
+          }
+        }
+      ],
+      "groupBasis": "measured-characteristic"
+    },
+    {
+      "kind": "observed-proportion",
+      "population": "Huber and colleagues, NCI tumour cohort participants with HLA-I loss of heterozygosity",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339364/",
+        "location": "Results",
+        "text": "Next, in five NCI cohort participants with HLA-I LOH events, eight immunogenic neoantigens were reported, of which five were restricted to alleles impacted by the LOH."
+      },
+      "assessment": "HLA restriction analysis",
+      "analysisUnit": "peptides",
+      "id": "39394480-hla-restriction",
+      "cohort": "p685-nci-peptides",
+      "endpoint": "Immunogenic neoantigens restricted to alleles affected by HLA-I loss",
+      "endpointType": "biomarker",
+      "groups": [
+        {
+          "group": "Immunogenic neoantigens",
+          "numerator": 5,
+          "denominator": 8
+        }
+      ],
+      "groupBasis": "single-group"
+    }
+  ]
+}

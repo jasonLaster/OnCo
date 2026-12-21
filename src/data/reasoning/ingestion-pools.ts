@@ -507,3 +507,4 @@ import { pool678 } from "./ingestion-backfill-pool678-trials-2026-12-20"; ingest
 import { pool679 } from "./ingestion-backfill-pool679-trials-2026-12-20"; ingestionPools.push(pool679);
 import { pool680 } from "./ingestion-backfill-pool680-trials-2026-12-20"; ingestionPools.push(pool680);
 import { pool681 } from "./ingestion-backfill-pool681-trials-2026-12-20"; ingestionPools.push(pool681);
+import { pool685 } from "./ingestion-backfill-pool685-neoantigens-2026-12-20"; ingestionPools.push(pool685);

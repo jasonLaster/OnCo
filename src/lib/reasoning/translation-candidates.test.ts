@@ -1,3 +1,5 @@
+import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
+import { translationPairSkips } from "@/data/reasoning/translation-pair-skips";
 import { describe, expect, it } from "vitest";
 import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import type { DecisionModel } from "./decision";
@@ -379,5 +381,58 @@ describe("envelopeSourceNamesAxis", () => {
     expect(envelopeSourceNamesAxis("ecog", [{ text: "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1" }])).toBe(true);
     expect(envelopeSourceNamesAxis("renal", [{ text: "Calculated creatinine clearance >= 30 mL/min" }])).toBe(true);
     expect(envelopeSourceNamesAxis("cardiac", [{ text: "Age >= 18 years" }])).toBe(false);
+  });
+});
+
+describe("written pair skips", () => {
+  it("keeps a reviewed pair out of drug-only coverage and open priority", () => {
+    const { data, results, models } = buildFixture();
+    data.claims.push({
+      id: "other-decision",
+      kind: "translation",
+      statement: "The same drugs are compared at a different decision point.",
+      situation: { cancer: "nsclc" },
+      outcome: { endpoint: "overall-survival" },
+      intervention: ["osimertinib"],
+      comparator: ["amivantamab"],
+      premises: ["claim-a-os"],
+      evidence: [],
+      searches: [],
+      assumptions: [],
+    });
+    const g = new ArgumentGraph(data, results);
+    const skip = translationPairSkips[0]!;
+    const model = models[0]!;
+    const reviewed = {
+      ...model,
+      options: model.options.map((o, i) => ({ ...o, id: i ? skip.optionB : skip.optionA })),
+    };
+    const baseline = discoverTranslationCandidates(g, [reviewed]);
+    expect(baseline.summary.competingOptionPairsClosedByClaim).toBe(1);
+    const report = discoverTranslationCandidates(g, [reviewed], {
+      sliceByModel: new Map([[model.id, skip.slice]]),
+    });
+    expect(report.competingOptionPairs).toMatchObject([{ triage: "written-skip", skipReason: skip.reason }]);
+    expect(report.summary.competingOptionPairsClosedByClaim).toBe(0);
+    expect(report.summary.competingOptionPairsOpen).toBe(0);
+    expect(report.summary.competingOptionPairsWrittenSkip).toBe(1);
+  });
+
+  it("resolves each unique, explained registry entry to a census pair", () => {
+    const sliceByModel = new Map<string, string>();
+    for (const { slice, decisionIds } of reasoningSlices) {
+      for (const id of decisionIds) sliceByModel.set(id, slice);
+    }
+    const report = discoverTranslationCandidates(argumentGraph(), decisionModels, { sliceByModel });
+    const key = ({ slice, optionA, optionB }: { slice: string; optionA: string; optionB: string }) =>
+      JSON.stringify([slice, optionA, optionB]);
+    const resolved = new Map(report.competingOptionPairs.filter(p => p.triage === "written-skip")
+      .map(p => [key(p), p.skipReason]));
+    expect(new Set(translationPairSkips.map(key)).size).toBe(translationPairSkips.length);
+    expect(resolved.size).toBe(translationPairSkips.length);
+    for (const entry of translationPairSkips) {
+      expect(entry.reason.trim()).not.toBe("");
+      expect(resolved.get(key(entry)), key(entry)).toBe(entry.reason);
+    }
   });
 });

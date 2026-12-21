@@ -1,3 +1,4 @@
+import { translationPairSkips } from "@/data/reasoning/translation-pair-skips";
 import type { ArgumentGraph, Claim, Endpoint } from "./argument";
 import type { DecisionModel, DecisionOption } from "./decision";
 import {
@@ -64,9 +65,18 @@ export type CompetingOptionPairCandidate = {
    *   evidence (ingestion), not a missing bridge.
    */
   triage: PairTriage | null;
+  skipReason?: string;
 };
 
-export type PairTriage = "process-option" | "no-lead-evidence";
+export type PairTriage = "process-option" | "no-lead-evidence" | "written-skip";
+
+function skipKey(slice: string, a: string, b: string): string {
+  return JSON.stringify([slice, ...[a, b].sort()]);
+}
+
+const writtenSkips = new Map(
+  translationPairSkips.map(({ slice, optionA, optionB, reason }) => [skipKey(slice, optionA, optionB), reason]),
+);
 
 /** Option labels that name a process step instead of an intervention. Anchored at the start so a
  * drug "following" another therapy is not caught. */
@@ -168,6 +178,8 @@ export type TranslationDiscoveryReport = {
     competingOptionPairs: number;
     /** Pairs with no triage reason: the ones a translation claim can close. */
     competingOptionPairsOpen: number;
+    competingOptionPairsWrittenSkip: number;
+    competingOptionPairsClosedByClaim: number;
     competingOptionPairsProcessOption: number;
     competingOptionPairsNoLeadEvidence: number;
     envelopeHotspots: number;
@@ -467,6 +479,7 @@ export function discoverTranslationCandidates(
   };
 
   const competingOptionPairs: CompetingOptionPairCandidate[] = [];
+  let competingOptionPairsClosedByClaim = 0;
   for (const m of scopedModels) {
     const s = modelSlice(m);
     const opts = m.options.filter(o => o.intervention.length > 0 && o.argumentsFor.length > 0);
@@ -493,7 +506,12 @@ export function discoverTranslationCandidates(
           return (ci === sigA && cc === sigB) || (ci === sigB && cc === sigA);
         });
         if (directBetween) continue;
-        if (translationCoversPair(m.situation.cancer, sigA, sigB, claimsA, claimsB)) continue;
+        // The same drugs may appear at different decision points. Honour the pair review first.
+        const skipReason = writtenSkips.get(skipKey(s, oa.id, ob.id));
+        if (!skipReason && translationCoversPair(m.situation.cancer, sigA, sigB, claimsA, claimsB)) {
+          competingOptionPairsClosedByClaim++;
+          continue;
+        }
 
         const sharedAbsenceIds = [...new Set([...oa.uncertainties, ...ob.uncertainties])].filter(uid => {
           const u = g.claims.get(uid);
@@ -510,7 +528,7 @@ export function discoverTranslationCandidates(
 
         const leadA = leadOf(oa);
         const leadB = leadOf(ob);
-        const triage: PairTriage | null =
+        const triage: PairTriage | null = skipReason ? "written-skip" :
           isProcessOptionLabel(oa.label) || isProcessOptionLabel(ob.label)
             ? "process-option"
             : !leadA.length || !leadB.length
@@ -530,6 +548,7 @@ export function discoverTranslationCandidates(
           leadPremisesB: leadB,
           sharedAbsenceIds,
           triage,
+          ...(skipReason ? { skipReason } : {}),
         });
       }
     }
@@ -782,6 +801,8 @@ export function discoverTranslationCandidates(
       unbridgedAbsences: unbridgedAbsences.length,
       unbridgedAbsencesWithOngoing: unbridgedAbsences.filter(x => x.hasOngoingTrials).length,
       competingOptionPairs: competingOptionPairs.length,
+      competingOptionPairsClosedByClaim,
+      competingOptionPairsWrittenSkip: competingOptionPairs.filter(x => x.triage === "written-skip").length,
       competingOptionPairsOpen: competingOptionPairs.filter(x => !x.triage).length,
       competingOptionPairsProcessOption: competingOptionPairs.filter(x => x.triage === "process-option").length,
       competingOptionPairsNoLeadEvidence: competingOptionPairs.filter(x => x.triage === "no-lead-evidence").length,

@@ -172,3 +172,70 @@ export function RecordLink({
     </Preview>
   );
 }
+
+function LiveRecordMeta({ id, claim, sliceId }: { id: string; claim?: boolean; sliceId?: string }) {
+  const claims = useQuery(api.searchClaims, claim ? { claimId: id, sliceId, limit: 2 } : "skip");
+  const records = useQuery(api.searchEntities, claim ? "skip" : { q: id, limit: 2 });
+  if (claim) {
+    const matches = claims?.items.filter((c) => c.claimId === id && (!sliceId || c.sliceId === sliceId)) ?? [];
+    const c = matches[0];
+    if (!c || matches.length !== 1) return null;
+    return (
+      <div className="trace-inline-summary">
+        <p>{c.statement}</p>
+        {(c.paperTitle || c.openDefeatersCount > 0) && (
+          <small>
+            {[
+              c.claimKind,
+              c.paperTitle,
+              c.openDefeatersCount > 0
+                ? `${c.openDefeatersCount} open ${c.openDefeatersCount === 1 ? "objection" : "objections"}`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </small>
+        )}
+      </div>
+    );
+  }
+  const r = records?.items.find((x) => [x.entityId, x.pmid, x.nctId].includes(id));
+  if (!r) return null;
+  const meta = [r.journal, r.year, r.phase ? `Phase ${r.phase}` : "", r.resultCount ? `${r.resultCount} results` : ""]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <div className="trace-inline-summary">
+      <p>{r.name}</p>
+      {meta && <small>{meta}</small>}
+    </div>
+  );
+}
+
+/** Client-only inline title/statement resolver so users don't have to hover to see what a claim or paper is. */
+export function InlineRecordMeta({
+  id,
+  claim,
+  sliceId,
+  fallbackStatement,
+  fallbackKind,
+}: {
+  id: string;
+  claim?: boolean;
+  sliceId?: string;
+  fallbackStatement?: string;
+  fallbackKind?: string;
+}) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (fallbackStatement) {
+    return (
+      <div className="trace-inline-summary">
+        <p>{fallbackStatement}</p>
+        {fallbackKind && <small>{fallbackKind}</small>}
+      </div>
+    );
+  }
+  if (!mounted) return null;
+  return <LiveRecordMeta id={id} claim={claim} sliceId={sliceId} />;
+}

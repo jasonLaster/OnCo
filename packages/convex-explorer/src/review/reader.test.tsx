@@ -572,3 +572,86 @@ it("builds grounded run-level and case-level Judge's Summaries comparing two arm
   );
   expect(toolsHtml).toContain("Open trace in Graph UI");
 });
+
+it("renders clean trace cards without raw byte noise, deduplicates PMIDs, and surfaces claim statements inline", () => {
+  const toolSteps = [
+    {
+      index: 1,
+      tool: "search_claims",
+      target: { query: "nipple margin DCIS" },
+      readIds: [],
+      resultBytes: 2036,
+      matches: [
+        {
+          id: "wave11i-opbc-nipple-margin-consensus",
+          kind: "consensus",
+          statement: "OPBC consensus supports nipple excision when DCIS is at ink.",
+        },
+      ],
+    },
+    {
+      index: 2,
+      tool: "search_entities",
+      target: { query: "nipple-sparing mastectomy" },
+      readIds: [],
+      resultBytes: 2754,
+    },
+    {
+      index: 3,
+      tool: "get_claim",
+      target: { claimId: "wave11i-opbc-nipple-margin-consensus", view: "map" },
+      readIds: ["30182349"],
+      resultBytes: 1784,
+    },
+    {
+      index: 4,
+      tool: "get_paper_results",
+      target: { pmid: "30182349", view: "full" },
+      readIds: ["30182349"],
+      resultBytes: 12073,
+    },
+    {
+      index: 5,
+      tool: "get_paper_results",
+      target: { pmid: "30182349", view: "full" },
+      readIds: [],
+      found: false,
+      resultBytes: 77,
+    },
+  ];
+  const item = {
+    ...cases[0]!,
+    arms: [
+      {
+        arm: "full-graph",
+        modelIds: [],
+        isError: false,
+        result: "",
+        telemetry: { toolNames: [], readIds: [], toolSteps },
+      },
+    ],
+  };
+  const html = renderToStaticMarkup(
+    <Reader
+      cases={cases}
+      item={item}
+      path="/evals"
+      q={new URLSearchParams("view=Tools")}
+      change={() => {}}
+    />,
+  );
+  expect(html).toContain("Search claims");
+  expect(html).toContain("Search entities");
+  expect(html).toContain("Get claim");
+  expect(html).toContain("Get paper results");
+  expect(html).toContain("OPBC consensus supports nipple excision when DCIS is at ink.");
+  expect(html).toContain("PMID 30182349");
+  expect(html).toContain("Empty");
+  // No raw byte sizes cluttering rows
+  expect(html).not.toContain("2,754 B");
+  expect(html).not.toContain("12,073 B");
+  expect(html).not.toContain("1,784 B");
+  // Step 4 target PMID should not be repeated in an extra Read row
+  const step4Html = html.slice(html.indexOf('id="full-graph-step-4"'), html.indexOf('id="full-graph-step-5"'));
+  expect(step4Html).not.toContain("trace-reads-row");
+});

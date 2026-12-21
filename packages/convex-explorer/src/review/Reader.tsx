@@ -7,7 +7,7 @@ import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { claimHref, decisionHref } from "../evidence/links";
 import { graphTraceHref, initialGraphTargetForCase, isGraphArm } from "../evidence/evalTraceModel";
-import { RecordLink } from "./Preview";
+import { InlineRecordMeta, RecordLink } from "./Preview";
 import { CaseJudgeSummaryCard } from "./JudgeSummary";
 import { visibleArms, label, citedLines, caseUrl, entityRecordHref, targetHref, type Scenario } from "./model";
 
@@ -156,6 +156,30 @@ function StepLink({ arm, index, label }: { arm: string; index: number; label: st
   );
 }
 
+function formatRecordLabel(raw: string): string {
+  const clean = raw.trim().replace(/^PMID\s*/i, "");
+  return /^\d+$/.test(clean) ? `PMID ${clean}` : clean;
+}
+
+function humanizeSlug(raw: string): string {
+  const clean = raw.replace(/[-_]+/g, " ").trim();
+  return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : raw;
+}
+
+function toolTone(tool: string, isDraft = false): string {
+  if (isDraft || tool === "create_claim" || tool === "create_decision") return "is-draft";
+  if (tool.startsWith("search_")) return "is-search";
+  if (tool === "evaluate_decision") return "is-decision";
+  if (tool === "get_claim" || tool === "get_cohort" || tool === "get_supersession") return "is-claim";
+  if (tool === "ask_care_team") return "is-care";
+  return "is-entity";
+}
+
+function formatToolName(tool: string): string {
+  const clean = tool.replaceAll("_", " ").trim();
+  return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : tool;
+}
+
 function DraftRecord({
   step,
   steps,
@@ -186,26 +210,33 @@ function DraftRecord({
   if (!d) {
     const id = step.target?.modelId || step.target?.id;
     return (
-      <>
-        <b>{step.tool.replaceAll("_", " ")}</b> · Session draft<div>{id && ref(id)}</div>
-      </>
+      <div className="trace-step-card">
+        <div className="trace-step-head">
+          <span className={"trace-tool-pill " + toolTone(step.tool, true)}>{formatToolName(step.tool)}</span>
+          <span className="trace-status-tag is-draft">Session draft</span>
+        </div>
+        {id && <div className="trace-step-target">{ref(id)}</div>}
+      </div>
     );
   }
   return (
     <div className="draft-record">
-      <div className="hit-kind">Session draft · Unreviewed</div>
-      <b>{step.tool.replaceAll("_", " ")}</b> · {d.id}
+      <div className="trace-step-head">
+        <span className={"trace-tool-pill " + toolTone(step.tool, true)}>{formatToolName(step.tool)}</span>
+        <span className="trace-status-tag is-draft">Session draft · Unreviewed</span>
+      </div>
+      <div className="draft-id">{d.id}</div>
       {"statement" in d ? (
         <>
-          <p>{d.statement}</p>
-          <p>
+          <p className="draft-statement">{d.statement}</p>
+          <p className="draft-limit">
             <b>Limitation</b> · {d.limitation}
           </p>
           {links("Based on", d.premises)}
         </>
       ) : (
         <>
-          <p>{d.title}</p>
+          <p className="draft-statement">{d.title}</p>
           {d.revises && links("Revises", [d.revises])}
           {!!d.patientQuestions?.length && (
             <details className="patient-questions">
@@ -262,26 +293,34 @@ function ClaimSearch({
   });
   const opened = hits?.filter((hit) => hit.opened).length;
   const heading = (
-    <span>
-      <b>search claims</b>
-      {target?.query && <span className="search-query">“{target.query}”</span>}
-      {filters.length > 0 && <span className="search-filters">{filters.join("  /  ")}</span>}
-    </span>
+    <div className="search-head-main">
+      <div className="trace-step-head">
+        <span className="trace-tool-pill is-search">Search claims</span>
+        {filters.map((f) => (
+          <span key={f} className="trace-param-chip">
+            {f}
+          </span>
+        ))}
+      </div>
+      {target?.query && <div className="search-query">“{target.query}”</div>}
+    </div>
   );
   if (!hits || step.blocked || step.isError) {
     return (
-      <>
-        <small>
-          {step.blocked
-            ? "Blocked"
-            : step.isError
-              ? "Error"
-              : step.found === false
-                ? "Empty"
-                : "Results unavailable"}
-        </small>
-        {heading}
-      </>
+      <div className="trace-step-card">
+        <div className="trace-step-row-top">
+          {heading}
+          <span className="trace-status-tag is-warn">
+            {step.blocked
+              ? "Blocked"
+              : step.isError
+                ? "Error"
+                : step.found === false
+                  ? "Empty"
+                  : "Results unavailable"}
+          </span>
+        </div>
+      </div>
     );
   }
   return (
@@ -289,32 +328,33 @@ function ClaimSearch({
       <summary>
         {heading}
         <span className="match-count">
-          {hits.length === 0 ? "No matches" : hits.length === 1 ? "1 match" : hits.length + " matches"}
+          <b>{hits.length === 0 ? "No matches" : hits.length === 1 ? "1 match" : hits.length + " matches"}</b>
           {!!opened && <span>{opened} opened later</span>}
         </span>
         <ChevronDown size={15} />
       </summary>
       <div className="search-origin">
         {replayed
-          ? "Replayed on the original graph revision. Response size matched the log."
+          ? "Replayed on the original graph revision. Response matched the archived log."
           : "Recorded during the run."}
-        {step.resultBytes != null && " · " + step.resultBytes.toLocaleString() + " B"}
       </div>
       {hits.length > 0 && (
         <ol>
           {hits.map(({ id, kind, statement, opened }, i) => (
             <li key={i}>
               <div className="hit-kind">
-                {kind}
+                <span className="hit-kind-pill">{kind}</span>
                 {opened && (
                   <StepLink arm={arm} index={opened.index} label={"Opened at step " + opened.index + " ↓"} />
                 )}
               </div>
-              {kind === "model" || kind === "cohort" || steps.some((s) => s.draft?.id === id) ? (
-                <b>{id}</b>
-              ) : (
-                <RecordLink claim id={id} href={targetHref({ claimId: id })!} />
-              )}
+              <div className="hit-id">
+                {kind === "model" || kind === "cohort" || steps.some((s) => s.draft?.id === id) ? (
+                  <b>{id}</b>
+                ) : (
+                  <RecordLink claim id={id} href={targetHref({ claimId: id })!} />
+                )}
+              </div>
               <p>{statement}</p>
             </li>
           ))}
@@ -411,77 +451,157 @@ function Trace({
             </div>
           )}
           <ol className="trace">
-            {t.toolSteps.map((s, i, steps) => {
-              if (s.draft || s.draftRead)
+            {(() => {
+              const knownClaims = new Map<string, { statement: string; kind: string }>();
+              for (const st of t.toolSteps) {
+                for (const m of st.matches ?? []) {
+                  if (m.id && m.statement && !knownClaims.has(m.id)) {
+                    knownClaims.set(m.id, { statement: m.statement, kind: m.kind });
+                  }
+                }
+              }
+              return t.toolSteps.map((s, i, steps) => {
+                const stepNum = <span className="trace-step-index">#{s.index}</span>;
+                if (s.draft || s.draftRead)
+                  return (
+                    <li key={i} className="trace-step" id={a.arm + "-step-" + s.index} tabIndex={-1}>
+                      {stepNum}
+                      <div className="trace-step-content">
+                        <DraftRecord step={s} steps={steps} arm={a.arm} />
+                      </div>
+                    </li>
+                  );
+                if (s.tool === "search_claims")
+                  return (
+                    <li key={i} className="trace-step" id={a.arm + "-step-" + s.index} tabIndex={-1}>
+                      {stepNum}
+                      <div className="trace-step-content">
+                        <ClaimSearch step={s} steps={steps} arm={a.arm} />
+                      </div>
+                    </li>
+                  );
+
+                const href = targetHref(s.target);
+                const claim = s.target?.claimId;
+                const pmidTarget = s.target?.pmid?.trim().replace(/^PMID\s*/i, "");
+                const entityTarget = s.target?.entityId?.trim();
+                const record =
+                  claim ||
+                  pmidTarget ||
+                  entityTarget ||
+                  (s.tool === "get_paper_results" && s.readIds.length === 1 ? s.readIds[0] : undefined);
+                const statusBadge = s.blocked
+                  ? "Blocked"
+                  : s.isError
+                    ? "Error"
+                    : s.found === false
+                      ? "Empty"
+                      : "";
+                const extraReads = s.readIds.filter((rid) => {
+                  const clean = rid.trim().replace(/^PMID\s*/i, "");
+                  return clean !== pmidTarget && clean !== entityTarget;
+                });
+                const known = claim ? knownClaims.get(claim) : undefined;
+                const fallbackName =
+                  s.target?.cohortId || s.target?.resultId || s.target?.id || s.target?.modelId;
+
                 return (
-                  <li key={i} id={a.arm + "-step-" + s.index} tabIndex={-1}>
-                    <DraftRecord step={s} steps={steps} arm={a.arm} />
-                  </li>
-                );
-              if (s.tool === "search_claims")
-                return (
-                  <li key={i}>
-                    <ClaimSearch step={s} steps={steps} arm={a.arm} />
-                  </li>
-                );
-              const href = targetHref(s.target);
-              const name =
-                s.target?.claimId ||
-                s.target?.modelId ||
-                s.target?.entityId ||
-                s.target?.pmid ||
-                s.target?.query;
-              const claim = s.target?.claimId;
-              const record =
-                claim ||
-                s.target?.pmid ||
-                s.target?.entityId ||
-                (s.tool === "get_paper_results" && s.readIds.length === 1 ? s.readIds[0] : undefined);
-              const title = <b>{s.tool.replaceAll("_", " ")}</b>;
-              return (
-                <li key={i} id={a.arm + "-step-" + s.index} tabIndex={-1}>
-                  {record ? (
-                    <RecordLink
-                      id={record}
-                      claim={!!claim}
-                      sliceId={s.target?.sliceId}
-                      href={href ?? entityRecordHref(record)}
-                    >
-                      {title}
-                    </RecordLink>
-                  ) : (
-                    title
-                  )}{" "}
-                  <small>
-                    {s.blocked
-                      ? "Blocked"
-                      : s.isError
-                        ? "Error"
-                        : s.found === false
-                          ? "Empty"
-                          : s.resultBytes != null
-                            ? s.resultBytes.toLocaleString() + " B"
-                            : ""}
-                  </small>
-                  {href ? (
-                    <div>
-                      {record ? (
-                        <RecordLink id={record} claim={!!claim} sliceId={s.target?.sliceId} href={href}>
-                          {name}
-                        </RecordLink>
-                      ) : (
-                        <a href={href}>{name}</a>
-                      )}
+                  <li key={i} className="trace-step" id={a.arm + "-step-" + s.index} tabIndex={-1}>
+                    {stepNum}
+                    <div className="trace-step-content">
+                      <div className="trace-step-card">
+                        <div className="trace-step-row-top">
+                          <div className="trace-step-head">
+                            <span className={"trace-tool-pill " + toolTone(s.tool)}>
+                              {formatToolName(s.tool)}
+                            </span>
+                            {s.target?.view && <span className="trace-param-chip">{s.target.view}</span>}
+                            {s.target?.kind && <span className="trace-param-chip">{s.target.kind}</span>}
+                          </div>
+                          {statusBadge && <span className="trace-status-tag is-warn">{statusBadge}</span>}
+                        </div>
+
+                        {s.tool === "search_entities" || s.tool === "search_papers" ? (
+                          s.target?.query && (
+                            <div className="trace-step-target">
+                              {href ? (
+                                <a className="search-query-link" href={href}>
+                                  “{s.target.query}”
+                                </a>
+                              ) : (
+                                <span className="search-query">“{s.target.query}”</span>
+                              )}
+                            </div>
+                          )
+                        ) : s.tool === "ask_care_team" ? (
+                          <div className="trace-inline-summary">
+                            <p>Submitted provisional choice, one care-team question, and two-way forecast.</p>
+                          </div>
+                        ) : s.tool === "evaluate_decision" && s.target?.modelId ? (
+                          <div className="trace-step-target">
+                            {href ? (
+                              <a className="trace-primary-link" href={href}>
+                                {humanizeSlug(s.target.modelId)}
+                              </a>
+                            ) : (
+                              <span className="trace-primary-text">{humanizeSlug(s.target.modelId)}</span>
+                            )}
+                            <code className="trace-slug">{s.target.modelId}</code>
+                          </div>
+                        ) : record ? (
+                          <>
+                            <InlineRecordMeta
+                              id={record}
+                              claim={!!claim}
+                              sliceId={s.target?.sliceId}
+                              fallbackStatement={known?.statement}
+                              fallbackKind={known?.kind}
+                            />
+                            <div className="trace-step-target">
+                              <RecordLink
+                                id={record}
+                                claim={!!claim}
+                                sliceId={s.target?.sliceId}
+                                className="trace-record-pill"
+                                href={href ?? entityRecordHref(record)}
+                              >
+                                {claim ? claim : formatRecordLabel(record)}
+                              </RecordLink>
+                            </div>
+                          </>
+                        ) : href && s.target?.query ? (
+                          <div className="trace-step-target">
+                            <a className="search-query-link" href={href}>
+                              “{s.target.query}”
+                            </a>
+                          </div>
+                        ) : fallbackName ? (
+                          <div className="trace-step-target">
+                            <code className="trace-slug">{fallbackName}</code>
+                          </div>
+                        ) : null}
+
+                        {extraReads.length > 0 && (
+                          <div className="trace-reads-row">
+                            <span className="trace-reads-label">Read</span>
+                            {extraReads.map((x) => (
+                              <RecordLink
+                                key={x}
+                                id={x}
+                                className="trace-read-chip"
+                                href={entityRecordHref(x)}
+                              >
+                                {formatRecordLabel(x)}
+                              </RecordLink>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  ) : (
-                    <div>{s.target?.cohortId || s.target?.resultId || s.target?.id || s.target?.modelId}</div>
-                  )}
-                  {s.readIds.map((x) => (
-                    <RecordLink key={x} id={x} href={entityRecordHref(x)} />
-                  ))}
-                </li>
-              );
-            })}
+                  </li>
+                );
+              });
+            })()}
           </ol>
         </>
       )}

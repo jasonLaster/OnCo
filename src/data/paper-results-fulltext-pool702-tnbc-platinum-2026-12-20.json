@@ -1,0 +1,1479 @@
+{
+  "37681577": [
+    {
+      "id": "37681577-neoadj-dfs",
+      "cohort": "p702-37681577-neoadj-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (neoadjuvant)",
+      "endpointDefinition": "Time from surgery to first local, regional, or distant relapse, diagnosis of a second primary cancer, or death from any cause (includes PFS and TTP).",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 7 RCTs (8 treatment comparisons; all using carboplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "surgery",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.75
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fixed-effect inverse-variance meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (I2 = 30%)"
+      },
+      "nAnalysed": 1966,
+      "nEvents": 500,
+      "maturity": {
+        "eventsObserved": 500,
+        "note": "Median follow-up across included trials ranged from 36 to 94.8 months; high-certainty GRADE evidence."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Disease‐free survival",
+        "text": "Platinum‐based chemotherapy improved DFS compared to non‐platinum‐containing chemotherapy (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.1; Figure 3). A total of 1966 people were included in the analysis with an estimated 500 DFS events."
+      },
+      "context": {
+        "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+        "text": "Disease‐free survival (DFS), time‐to‐event outcome defined as time from surgery (in neoadjuvant setting) or randomisation (in adjuvant setting) to first date of a local, regional or distant relapse; diagnosis of a second primary cancer; or death from any cause."
+      }
+    },
+    {
+      "id": "37681577-neoadj-adj-dfs-wu",
+      "cohort": "p702-37681577-neoadj-adj-wu",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (combined neoadjuvant and adjuvant therapy, Wu 2018)",
+      "endpointDefinition": "DFS following combined neoadjuvant and adjuvant lobaplatin-based chemotherapy vs non-platinum chemotherapy in Wu 2018.",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer in 1 RCT combining neoadjuvant and adjuvant therapy (Wu 2018; lobaplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "surgery",
+      "group": "Platinum-based chemotherapy (lobaplatin)",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.05,
+        "upper": 0.97
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (single study)"
+      },
+      "nAnalysed": 125,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Disease‐free survival",
+        "text": "One other study reported on DFS following neoadjuvant and adjuvant treatment, but results could not be separated for neoadjuvant therapy alone (Wu 2018). Based on this one study, the results suggested an improvement in DFS in the platinum‐based chemotherapy group (HR 0.21, 95% CI 0.05 to 0.97; 1 study, 125 participants)."
+      }
+    },
+    {
+      "id": "37681577-neoadj-os",
+      "cohort": "p702-37681577-neoadj-os",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (neoadjuvant)",
+      "endpointDefinition": "Time from randomisation or study entry until death from any cause.",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 7 RCTs (8 treatment comparisons; all using carboplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.86
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "Fixed-effect inverse-variance meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (I2 = 29%)"
+      },
+      "nAnalysed": 1973,
+      "nEvents": 307,
+      "maturity": {
+        "eventsObserved": 307,
+        "note": "Median follow-up across included trials ranged from 36 to 94.8 months; high-certainty GRADE evidence."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Overall survival",
+        "text": "Platinum chemotherapy reduced mortality (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.2; Figure 4). A total of 1973 participants were involved in these studies, with an estimated 307 deaths."
+      },
+      "context": {
+        "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+        "text": "Overall survival (OS), time‐to‐event outcome defined as the time from randomisation or study entry until death from any cause."
+      }
+    },
+    {
+      "id": "37681577-adj-dfs",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (adjuvant)",
+      "endpointDefinition": "Time from randomisation to first local, regional, or distant relapse, diagnosis of a second primary cancer, or death from any cause.",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer receiving adjuvant chemotherapy across 4 RCTs (all using carboplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.88
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Fixed-effect inverse-variance meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (I2 = 38%)"
+      },
+      "nAnalysed": 1256,
+      "nEvents": 262,
+      "maturity": {
+        "eventsObserved": 262,
+        "note": "Median follow-up across included trials ranged from 52 to 97.6 months; high-certainty GRADE evidence."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Adjuvant therapy › Disease‐free survival",
+        "text": "Platinum chemotherapy improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; high‐certainty evidence; Analysis 2.1; Figure 3). These studies included 1256 participants, with an estimated 262 DFS events."
+      },
+      "context": {
+        "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+        "text": "Disease‐free survival (DFS), time‐to‐event outcome defined as time from surgery (in neoadjuvant setting) or randomisation (in adjuvant setting) to first date of a local, regional or distant relapse; diagnosis of a second primary cancer; or death from any cause."
+      }
+    },
+    {
+      "id": "37681577-adj-os",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (adjuvant)",
+      "endpointDefinition": "Time from randomisation or study entry until death from any cause.",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer receiving adjuvant chemotherapy across 4 RCTs (all using carboplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Fixed-effect inverse-variance meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (I2 = 53%)"
+      },
+      "nAnalysed": 1256,
+      "nEvents": 153,
+      "maturity": {
+        "eventsObserved": 153,
+        "note": "Median follow-up across included trials ranged from 52 to 97.6 months; high-certainty GRADE evidence."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Adjuvant therapy › Overall survival",
+        "text": "Adjuvant platinum chemotherapy extended OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; high‐certainty evidence; Analysis 2.2; Figure 4). A total of 1256 participants were included in this analysis, with an estimated 153 deaths."
+      },
+      "context": {
+        "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+        "text": "Overall survival (OS), time‐to‐event outcome defined as the time from randomisation or study entry until death from any cause."
+      }
+    },
+    {
+      "id": "37681577-neoadj-pcr",
+      "cohort": "p702-37681577-neoadj-pcr",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (neoadjuvant)",
+      "endpointDefinition": "No invasive carcinoma in the breast or axillary lymph nodes (ypT0/is ypN0) after neoadjuvant therapy.",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 15 RCTs (16 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.31,
+        "upper": 1.59
+      },
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 52%)"
+      },
+      "nAnalysed": 3083,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Pathological complete response",
+        "text": "Platinum chemotherapy was associated with a large improvement in the rate of pCR (RR 1.44, 95% CI 1.31 to 1.59, P = 0.009, I2 = 52%; 15 studies, 16 treatment comparisons, 3083 participants; high‐certainty evidence; Analysis 1.3.1; Figure 5)."
+      }
+    },
+    {
+      "id": "37681577-neoadj-pcr-no-ispy2",
+      "cohort": "p702-37681577-neoadj-pcr",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (neoadjuvant, sensitivity excluding I-SPY2)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy excluding I-SPY2 adjusted probabilities (14 RCTs, 15 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 1.58
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect sensitivity meta-analysis"
+      },
+      "nAnalysed": 3023,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Pathological complete response",
+        "text": "One study reported adjusted probabilities of pCR rather than discrete numbers and a sensitivity analysis (removing the adjusted values) gave a very similar result for pCR (RR 1.43, 95% CI 1.30 to 1.58; 3023 participants) (I‐SPY2)."
+      }
+    },
+    {
+      "id": "37681577-neoadj-adj-pcr-wu",
+      "cohort": "p702-37681577-neoadj-adj-wu",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (combined neoadjuvant and adjuvant therapy, Wu 2018)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer in 1 RCT combining neoadjuvant and adjuvant therapy (Wu 2018; lobaplatin)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy (lobaplatin)",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 3.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.48,
+        "upper": 6.26
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (single study)"
+      },
+      "nAnalysed": 125,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › Neoadjuvant therapy › Pathological complete response",
+        "text": "One other study that combined neoadjuvant and adjuvant therapy also showed an improvement in tumour response (RR 3.05, 95% CI 1.48 to 6.26; 125 participants) (Wu 2018)."
+      }
+    },
+    {
+      "id": "37681577-chemo-delays",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Participants requiring chemotherapy delays",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (4 studies, 5 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 2.23,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.7,
+        "upper": 2.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 70%)"
+      },
+      "nAnalysed": 1053,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Completion of regimens",
+        "text": "Participants receiving platinum chemotherapy were more than twice as likely to have delay in starting the next cycle of chemotherapy (RR 2.23, 95% CI 1.70 to 2.94; P < 0.001, I2 = 70%; 4 studies, 5 treatment comparisons; moderate‐certainty evidence; Analysis 3.1)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.1 Participants requiring chemotherapy delays | 5 | 1053 | Risk Ratio (M‐H, Fixed, 95% CI) | 2.23 [1.70, 2.94]"
+      }
+    },
+    {
+      "id": "37681577-dose-reductions",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Participants requiring dose reductions (fixed-effect)",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (7 studies, 8 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.56,
+        "upper": 2.02
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 91%)"
+      },
+      "nAnalysed": 2055,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Completion of regimens",
+        "text": "Participants receiving platinum chemotherapy were also more likely to require dose reductions (RR 1.77, 95% CI 1.56 to 2.02; P < 0.001; I2 = 91%; 7 studies, 8 treatment comparisons; moderate‐certainty evidence; Analysis 3.2)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.2 Participants requiring dose reduction | 8 | 2055 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.77 [1.56, 2.02]"
+      }
+    },
+    {
+      "id": "37681577-dose-reductions-re",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Participants requiring dose reductions (random-effects sensitivity)",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (7 studies, 8 treatment comparisons; random-effects sensitivity for I2 = 91%)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 2.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.08,
+        "upper": 4.41
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel random-effects sensitivity meta-analysis"
+      },
+      "nAnalysed": 2055,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 3",
+        "text": "3.12 Participants requiring dose reduction – random effects | 8 | 2055 | Risk Ratio (M‐H, Random, 95% CI) | 2.18 [1.08, 4.41]"
+      }
+    },
+    {
+      "id": "37681577-early-cessation",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Early cessation of treatment",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (16 studies, 17 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 1.38
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 15%)"
+      },
+      "nAnalysed": 4178,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Completion of regimens",
+        "text": "Participants receiving platinum chemotherapy were 20% more likely to require early cessation of treatment (RR 1.20, 95% CI 1.04 to 1.38; P = 0.01; I2 = 15%; 16 studies, 17 treatment comparisons; high‐certainty evidence; Analysis 3.3; Figure 6)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.3 Early cessation of treatment | 17 | 4178 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.20 [1.04, 1.38]"
+      }
+    },
+    {
+      "id": "37681577-neutropenia",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV neutropenia (fixed-effect)",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (19 studies, 20 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.43,
+        "upper": 1.63
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 97%)"
+      },
+      "nAnalysed": 4849,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Haematological toxicity",
+        "text": "Participants receiving platinum‐based chemotherapy were more likely to have grade III/IV neutropenia (RR 1.53, 95% CI 1.43 to 1.63; P < 0.001; I2 = 97%; 19 studies, 20 treatment comparisons; moderate‐certainty evidence; Analysis 3.4)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.4 Neutropenia | 20 | 4849 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.53 [1.43, 1.63]"
+      }
+    },
+    {
+      "id": "37681577-neutropenia-re",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV neutropenia (random-effects sensitivity)",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (19 studies, 20 treatment comparisons; random-effects sensitivity for I2 = 97%)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 2.52
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel random-effects sensitivity meta-analysis"
+      },
+      "nAnalysed": 4849,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 3",
+        "text": "3.13 Neutropenia – random effects | 20 | 4849 | Risk Ratio (M‐H, Random, 95% CI) | 1.68 [1.12, 2.52]"
+      }
+    },
+    {
+      "id": "37681577-febrile-neutropenia",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV febrile neutropenia",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (11 studies, 12 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.49
+      },
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 69%)"
+      },
+      "nAnalysed": 3771,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Haematological toxicity",
+        "text": "Participants receiving platinum‐based chemotherapy were unlikely to have higher rates of grade III/IV febrile neutropenia (RR 1.16, 95% CI 0.89 to 1.49; P = 0.27, I2 = 69%; 11 studies, 12 treatment comparisons; moderate‐certainty evidence; Analysis 3.5)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.5 Febrile neutropenia | 12 | 3771 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.16 [0.89, 1.49]"
+      }
+    },
+    {
+      "id": "37681577-anaemia",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV anaemia",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (18 studies, 19 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 8.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.66,
+        "upper": 11.89
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 42%)"
+      },
+      "nAnalysed": 4757,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Haematological toxicity",
+        "text": "For platinum recipients, there were considerably higher risks of anaemia (RR 8.20, 95% CI 5.66 to 11.89; P < 0.001; I2 = 42%; 18 studies, 19 treatment comparisons; moderate‐certainty evidence; Analysis 3.6)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.6 Anaemia | 19 | 4757 | Risk Ratio (M‐H, Fixed, 95% CI) | 8.20 [5.66, 11.89]"
+      }
+    },
+    {
+      "id": "37681577-thrombocytopenia",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV thrombocytopenia",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (18 studies, 19 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 7.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.1,
+        "upper": 11.29
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 44%)"
+      },
+      "nAnalysed": 4731,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Haematological toxicity",
+        "text": "There is likely to be a much higher risk of thrombocytopenia in participants receiving platinum chemotherapy (RR 7.59, 95% CI 5.10 to 11.29; P < 0.001, I2 = 44%; 18 studies, 19 treatment comparisons; moderate‐certainty evidence; Analysis 3.7)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.7 Thrombocytopenia | 19 | 4731 | Risk Ratio (M‐H, Fixed, 95% CI) | 7.59 [5.10, 11.29]"
+      }
+    },
+    {
+      "id": "37681577-neuropathy",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV neuropathy",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (14 studies, 15 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 1.57
+      },
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 0%)"
+      },
+      "nAnalysed": 4312,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Non‐haematological toxicity",
+        "text": "There is likely little to no difference in rates of grade III/IV neuropathy associated with platinum chemotherapy (RR 1.22, 95% CI 0.95 to 1.57; P = 0.12, I2 = 0; 14 studies, 15 treatment comparisons; moderate‐certainty evidence; Analysis 3.8)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.8 Neuropathy | 15 | 4312 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.22 [0.95, 1.57]"
+      }
+    },
+    {
+      "id": "37681577-nausea",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Grade III/IV nausea",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (16 studies, 17 treatment comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 2.74
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 0%)"
+      },
+      "nAnalysed": 4228,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Non‐haematological toxicity",
+        "text": "Participants receiving platinum chemotherapy had a higher rate of grade III/IV nausea (RR 1.89, 95% CI 1.30 to 2.74; P < 0.001; I2 = 0; 16 studies, 17 treatment comparisons; high‐certainty evidence; Analysis 3.9)."
+      },
+      "context": {
+        "location": "Comparison 3",
+        "text": "3.9 Nausea | 17 | 4228 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.89 [1.30, 2.74]"
+      }
+    },
+    {
+      "id": "37681577-renal-impairment",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade III/IV renal impairment",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs reporting renal impairment (4 studies: INFORM, Li 2020, Wu 2018, Zhao 2014)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "During chemotherapy follow-up (range 6 to 16 weeks); 3 of 4 studies recorded 0 events in both arms; 1 study recorded 2/60 (3%) in platinum vs 0/57 in non-platinum",
+      "groups": [
+        {
+          "group": "All participants across 4 reporting studies",
+          "numerator": 2,
+          "denominator": 463,
+          "percent": 0.4
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Abstract › Main results",
+        "text": "Renal impairment was very rare (0.4%, 2 events in 463 participants; note 3 studies reported 0 events in both arms; 4 studies; high‐certainty evidence)."
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Non‐haematological toxicity",
+        "text": "Four studies reported data on renal impairment (INFORM; Li 2020; Wu 2018; Zhao 2014). One study reported two events in 60 people in the platinum arm (3%) and no events in 57 people in the non‐platinum arm. None of the other studies reported any grade III/IV renal impairment (Analysis 3.10)."
+      }
+    },
+    {
+      "id": "37681577-treatment-related-death",
+      "cohort": "p702-37681577-all-safety",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Treatment-related death",
+      "endpointType": "safety",
+      "population": "Early breast cancer RCTs reporting treatment-related deaths (10 studies, 11 treatment comparisons; 8 studies reported 0 events in both arms so RR calculated from 3 studies)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 2.33
+      },
+      "hypothesisTest": {
+        "pValue": 0.44,
+        "relation": "equal",
+        "test": "Mantel-Haenszel fixed-effect meta-analysis"
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 0%)"
+      },
+      "nAnalysed": 3176,
+      "nEvents": 7,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Treatment‐related death",
+        "text": "This outcome was not different between platinum and non‐platinum intervention arms (RR 0.58, 95% CI 0.14 to 2.33; P = 0.44, I2 = 0; 10 studies, 11 treatment comparisons; note 8 studies reported treatment‐related deaths but recorded 0 events in both groups. Thus, the RR and CIs were calculated from 3 studies rather than 11; high‐certainty evidence; Analysis 3.11)."
+      },
+      "context": {
+        "location": "Abstract › Main results",
+        "text": "Treatment‐related death was very rare (0.2%, 7 events in 3176 participants and similar across treatment groups; RR 0.58, 95% 0.14 to 2.33; 10 studies, 11 treatment comparisons; note 8 studies reported treatment‐related deaths but recorded 0 events in both groups. Thus, the RR and CIs were calculated from 3 studies rather than 11; 3176 participants; high‐certainty evidence)."
+      },
+      "sourceConflict": {
+        "location": "Results › Effects of interventions › All studies › Any grade III/IV toxicity › Treatment‐related death",
+        "text": "Treatment‐related death was a very rare event, with seven events in 3094 participants.",
+        "note": "Results prose prints 3094 participants whereas Abstract and Comparison 3.11 print 3176 participants."
+      }
+    },
+    {
+      "id": "37681577-dfs-brca-wt",
+      "cohort": "p702-37681577-all-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (BRCA wild-type subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer with BRCA wild-type across 4 RCTs (BrighTNess, GeparSixto, PATTERN, Zheng 2022)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "BRCA wild-type",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-dfs"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.85
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.76)"
+      },
+      "nAnalysed": 1230,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 4",
+        "text": "4.1.1 BRCA wildtype | 4 | 1230 | Hazard Ratio (IV, Fixed, 95% CI) | 0.65 [0.50, 0.85]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › BRCA mutation status",
+        "text": "There was no evidence of a difference in DFS outcomes based on BRCA mutation status (BRCA wild‐type: HR 0.65, 95% CI 0.50 to 0.85; BRCA mutation: HR 0.72, 95% CI 0.41 to 1.25; P = 0.76; Analysis 4.1)."
+      }
+    },
+    {
+      "id": "37681577-dfs-brca-mut",
+      "cohort": "p702-37681577-all-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (BRCA mutation subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer with BRCA pathogenic variant across 4 RCTs (BrighTNess, GeparSixto, PATTERN, Zheng 2022)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "BRCA mutation carrier",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-dfs"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 1.25
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.76)"
+      },
+      "nAnalysed": 222,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 4",
+        "text": "4.1.2 BRCA mutation | 4 | 222 | Hazard Ratio (IV, Fixed, 95% CI) | 0.72 [0.41, 1.25]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › BRCA mutation status",
+        "text": "There was no evidence of a difference in DFS outcomes based on BRCA mutation status (BRCA wild‐type: HR 0.65, 95% CI 0.50 to 0.85; BRCA mutation: HR 0.72, 95% CI 0.41 to 1.25; P = 0.76; Analysis 4.1)."
+      }
+    },
+    {
+      "id": "37681577-dfs-hrd-pos",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (HRD-positive subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer with homologous recombination deficiency (12-gene HRR panel) in PATTERN adjuvant RCT",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "HRD-positive (12-gene HRR panel)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-adj"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.15,
+        "upper": 1
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (single study; subgroup interaction P = 0.28)"
+      },
+      "nAnalysed": 120,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 5",
+        "text": "5.1.1 HRD positive | 1 | 120 | Hazard Ratio (IV, Fixed, 95% CI) | 0.39 [0.15, 1.00]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+        "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants (HRD‐positive: HR 0.39, 95% CI 0.15 to 1.00; HRD negative: HR 0.70, 95% CI 0.42 to 1.15; Analysis 5.1) with no subgroup difference (P = 0.28)."
+      }
+    },
+    {
+      "id": "37681577-dfs-hrd-neg",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (HRD-negative subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer without homologous recombination deficiency (12-gene HRR panel) in PATTERN adjuvant RCT",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "HRD-negative (12-gene HRR panel)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-adj"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.15
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (single study; subgroup interaction P = 0.28)"
+      },
+      "nAnalysed": 401,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 5",
+        "text": "5.1.2 HRD negative | 1 | 401 | Hazard Ratio (IV, Fixed, 95% CI) | 0.70 [0.42, 1.15]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+        "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants (HRD‐positive: HR 0.39, 95% CI 0.15 to 1.00; HRD negative: HR 0.70, 95% CI 0.42 to 1.15; Analysis 5.1) with no subgroup difference (P = 0.28)."
+      }
+    },
+    {
+      "id": "37681577-dfs-node-pos",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (lymph node-positive subgroup)",
+      "endpointType": "clinical",
+      "population": "Lymph node-positive early triple-negative breast cancer across 3 adjuvant RCTs (Li 2020, PATTERN, Zheng 2022)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Lymph node-positive",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-adj"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.37
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.85)"
+      },
+      "nAnalysed": 323,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 6",
+        "text": "6.1.1 Lymph node positive | 3 | 323 | Hazard Ratio (IV, Fixed, 95% CI) | 0.86 [0.54, 1.37]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Lymph node status",
+        "text": "There was a trend towards benefit for the addition of platinum in both subgroups (lymph node‐positive: HR 0.86, 95% CI 0.54 to 1.37; lymph node‐negative: HR 0.82, 95% CI 0.55 to 1.22; Analysis 6.1); there was no subgroup difference (P = 0.85)."
+      }
+    },
+    {
+      "id": "37681577-dfs-node-neg",
+      "cohort": "p702-37681577-adj",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (lymph node-negative subgroup)",
+      "endpointType": "clinical",
+      "population": "Lymph node-negative early triple-negative breast cancer across 3 adjuvant RCTs (Li 2020, PATTERN, Zheng 2022)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Lymph node-negative",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-adj"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.22
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.85)"
+      },
+      "nAnalysed": 774,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 6",
+        "text": "6.1.2 Lymph node negative | 3 | 774 | Hazard Ratio (IV, Fixed, 95% CI) | 0.82 [0.55, 1.22]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Lymph node status",
+        "text": "There was a trend towards benefit for the addition of platinum in both subgroups (lymph node‐positive: HR 0.86, 95% CI 0.54 to 1.37; lymph node‐negative: HR 0.82, 95% CI 0.55 to 1.22; Analysis 6.1); there was no subgroup difference (P = 0.85)."
+      }
+    },
+    {
+      "id": "37681577-dfs-anthracycline-free",
+      "cohort": "p702-37681577-all-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (anthracycline-free platinum arm subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer in 6 treatment comparisons with anthracycline-free platinum intervention arms",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Anthracycline-free platinum intervention arm",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-dfs"
+      },
+      "group": "Anthracycline-free platinum chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 0.73
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.27)"
+      },
+      "nAnalysed": 1607,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 9",
+        "text": "9.1.2 Anthracycline‐free platinum | 6 | 1607 | Hazard Ratio (IV, Fixed, 95% CI) | 0.59 [0.47, 0.73]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Anthracycline‐free platinum arm",
+        "text": "Both subgroups had a similar impact on DFS (anthracycline‐free intervention: HR 0.59, 95% CI 0.47 to 0.73; anthracycline‐containing intervention: HR 0.69, 95% CI 0.57 to 0.83; Analysis 9.1); there was little evidence of a subgroup difference (P = 0.27)."
+      }
+    },
+    {
+      "id": "37681577-dfs-anthracycline-containing",
+      "cohort": "p702-37681577-all-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (anthracycline-containing platinum arm subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer in 7 treatment comparisons with anthracycline-containing platinum intervention arms",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Anthracycline-containing platinum intervention arm",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-dfs"
+      },
+      "group": "Anthracycline-containing platinum chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.83
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.27)"
+      },
+      "nAnalysed": 1740,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 9",
+        "text": "9.1.1 Anthracycline‐containing platinum | 7 | 1740 | Hazard Ratio (IV, Fixed, 95% CI) | 0.69 [0.57, 0.83]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Anthracycline‐free platinum arm",
+        "text": "Both subgroups had a similar impact on DFS (anthracycline‐free intervention: HR 0.59, 95% CI 0.47 to 0.73; anthracycline‐containing intervention: HR 0.69, 95% CI 0.57 to 0.83; Analysis 9.1); there was little evidence of a subgroup difference (P = 0.27)."
+      }
+    },
+    {
+      "id": "37681577-os-anthracycline-free",
+      "cohort": "p702-37681577-all-os",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (anthracycline-free platinum arm subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer in 6 treatment comparisons with anthracycline-free platinum intervention arms",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Anthracycline-free platinum intervention arm",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-os"
+      },
+      "group": "Anthracycline-free platinum chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.78
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.14)"
+      },
+      "nAnalysed": 1607,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 9",
+        "text": "9.2.2 Anthracycline‐free platinum | 6 | 1607 | Hazard Ratio (IV, Fixed, 95% CI) | 0.57 [0.41, 0.78]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Overall survival › Anthracycline‐free platinum arm",
+        "text": "There was a survival benefit in both subgroups (anthracycline‐free studies: HR 0.57, 95% CI 0.41 to 0.78; 1607 participants; anthracycline‐containing studies: HR 0.77, 95% CI 0.61 to 0.96; 1622 participants); there was no difference between groups (P = 0.14; Analysis 9.2)."
+      }
+    },
+    {
+      "id": "37681577-os-anthracycline-containing",
+      "cohort": "p702-37681577-all-os",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (anthracycline-containing platinum arm subgroup)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer in 6 treatment comparisons (5 studies) with anthracycline-containing platinum intervention arms",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Anthracycline-containing platinum intervention arm",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-all-os"
+      },
+      "group": "Anthracycline-containing platinum chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.96
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.14)"
+      },
+      "nAnalysed": 1622,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 9",
+        "text": "9.2.1 Anthracycline‐containing platinum | 6 | 1622 | Hazard Ratio (IV, Fixed, 95% CI) | 0.77 [0.61, 0.96]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Overall survival › Anthracycline‐free platinum arm",
+        "text": "There was a survival benefit in both subgroups (anthracycline‐free studies: HR 0.57, 95% CI 0.41 to 0.78; 1607 participants; anthracycline‐containing studies: HR 0.77, 95% CI 0.61 to 0.96; 1622 participants); there was no difference between groups (P = 0.14; Analysis 9.2)."
+      }
+    },
+    {
+      "id": "37681577-pcr-brca-wt",
+      "cohort": "p702-37681577-neoadj-pcr",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (BRCA wild-type subgroup)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer with BRCA wild-type across 5 treatment comparisons (BrighTNess, GeparOcto, GeparOLA, GeparSixto)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "BRCA wild-type",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-neoadj-pcr"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.21,
+        "upper": 1.63
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (subgroup interaction P = 0.07)"
+      },
+      "nAnalysed": 1145,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 4",
+        "text": "4.2.1 BRCA wildtype | 5 | 1145 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.40 [1.21, 1.63]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Overall survival › Pathological complete response › BRCA mutation status",
+        "text": "There was no evidence of a difference between groups (BRCA wild‐type: RR 1.40, 95% CI 1.21 to 1.63; BRCA mutation: RR 1.11, 95% CI 0.91 to 1.36; P = 0.07; Analysis 4.2)."
+      }
+    },
+    {
+      "id": "37681577-pcr-brca-mut",
+      "cohort": "p702-37681577-neoadj-pcr",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (BRCA mutation subgroup)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer with BRCA mutation across 6 treatment comparisons (BrighTNess, GeparOcto, GeparOLA, GeparSixto, INFORM)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "BRCA mutation carrier",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-neoadj-pcr"
+      },
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.91,
+        "upper": 1.36
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (subgroup interaction P = 0.07)"
+      },
+      "nAnalysed": 333,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 4",
+        "text": "4.2.2 BRCA mutation | 6 | 333 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.11 [0.91, 1.36]"
+      },
+      "context": {
+        "location": "Results › Effects of interventions › All studies › Overall survival › Pathological complete response › BRCA mutation status",
+        "text": "There was no evidence of a difference between groups (BRCA wild‐type: RR 1.40, 95% CI 1.21 to 1.63; BRCA mutation: RR 1.11, 95% CI 0.91 to 1.36; P = 0.07; Analysis 4.2)."
+      }
+    },
+    {
+      "id": "37681577-pcr-carboplatin",
+      "cohort": "p702-37681577-neoadj-pcr-all",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (carboplatin subgroup)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer in 13 treatment comparisons (12 studies) using carboplatin",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Carboplatin trials",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-neoadj-pcr-all"
+      },
+      "group": "Carboplatin-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.32,
+        "upper": 1.6
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (subgroup interaction P = 0.07)"
+      },
+      "nAnalysed": 2801,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 7",
+        "text": "7.3.1 Carboplatin | 13 | 2801 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.45 [1.32, 1.60]"
+      },
+      "sourceConflict": {
+        "location": "Results › Effects of interventions › All studies › Overall survival › Pathological complete response › Type of platinum agent used",
+        "text": "In the pCR analysis, there was a clear benefit in the studies using carboplatin (HR 1.45, 95% CI 1.32 to 1.60; 12 studies, 2801 participants)",
+        "note": "Results prose misprints 'HR 1.45' for the carboplatin pCR effect; Comparison 7.3.1 confirms this is a Mantel-Haenszel Risk Ratio (1.45, 95% CI 1.32 to 1.60)."
+      }
+    },
+    {
+      "id": "37681577-pcr-cisplatin",
+      "cohort": "p702-37681577-neoadj-pcr-all",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (cisplatin subgroup)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer in 2 RCTs using cisplatin (INFORM, TBCRC 030)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Cisplatin trials",
+        "basis": "assigned-strategy",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p702-37681577-neoadj-pcr-all"
+      },
+      "group": "Cisplatin-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.75
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect meta-analysis (subgroup interaction P = 0.07)"
+      },
+      "nAnalysed": 222,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 7",
+        "text": "7.3.2 Cisplatin | 2 | 222 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.00 [0.58, 1.75]"
+      }
+    },
+    {
+      "id": "37681577-dfs-sens-no-confound",
+      "cohort": "p702-37681577-all-dfs",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (sensitivity excluding potentially confounding extra treatments)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer excluding Nasr 2015, BrighTNess comparison 1, and bevacizumab arm of CALGB 40603 (11 comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.71
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance sensitivity meta-analysis"
+      },
+      "nAnalysed": 2572,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 12",
+        "text": "12.1 Disease‐free survival | 11 | 2572 | Hazard Ratio (IV, Fixed, 95% CI) | 0.60 [0.50, 0.71]"
+      }
+    },
+    {
+      "id": "37681577-os-sens-no-confound",
+      "cohort": "p702-37681577-all-os",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (sensitivity excluding potentially confounding extra treatments)",
+      "endpointType": "clinical",
+      "population": "Early triple-negative breast cancer excluding Nasr 2015 and BrighTNess comparison 1 (10 comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.79
+      },
+      "model": {
+        "type": "other",
+        "name": "Fixed-effect inverse-variance sensitivity meta-analysis"
+      },
+      "nAnalysed": 2454,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 12",
+        "text": "12.2 Overall survival | 10 | 2454 | Hazard Ratio (IV, Fixed, 95% CI) | 0.64 [0.52, 0.79]"
+      }
+    },
+    {
+      "id": "37681577-pcr-sens-no-confound",
+      "cohort": "p702-37681577-neoadj-pcr-all",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Pathological complete response (sensitivity excluding potentially confounding extra treatments)",
+      "endpointType": "surrogate",
+      "population": "Early triple-negative breast cancer excluding BrighTNess comparison 1 (15 comparisons)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Platinum-based chemotherapy",
+      "referenceGroup": "Non-platinum-containing chemotherapy",
+      "estimate": 1.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.35,
+        "upper": 1.63
+      },
+      "model": {
+        "type": "other",
+        "name": "Mantel-Haenszel fixed-effect sensitivity meta-analysis"
+      },
+      "nAnalysed": 2959,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "location": "Comparison 12",
+        "text": "12.3 Pathological complete response | 15 | 2959 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.49 [1.35, 1.63]"
+      },
+      "sourceConflict": {
+        "location": "Results › Effects of interventions › All studies › Sensitivity analyses › Potentially confounding treatments in intervention arm",
+        "text": "The likelihood of pCR was similar when one study with potentially confounding extra treatment (BrighTNess comparison 1) was removed (HR 1.49, 95% CI 1.35 to 1.63).",
+        "note": "Results prose misprints 'HR 1.49' for the sensitivity pCR effect; Comparison 12.3 confirms this is a Mantel-Haenszel Risk Ratio (1.49, 95% CI 1.35 to 1.63)."
+      }
+    }
+  ]
+}

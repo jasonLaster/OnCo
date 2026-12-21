@@ -1,0 +1,490 @@
+{
+  "25754329": [
+    {
+      "id": "25754329-dlt",
+      "cohort": "p694-radvax",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "Clinical trial patients and study design",
+        "text": "If 0–1 patients out of the 6 had a DLT at DL1, escalation to DL2 would proceed. No DLTs were observed, defined by the protocol as any treatment-related grade 4 or higher immune-related toxicity (NCI CTC Version 4.0) or grade 3 or higher non-immune related toxicity experienced during study treatment or within 30 days after the last injection of ipilimumab."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "analysis": "primary",
+      "nAnalysed": 22,
+      "endpointDefinition": "During treatment or within 30 days after the last ipilimumab injection"
+    },
+    {
+      "id": "25754329-pr",
+      "cohort": "p694-radvax",
+      "endpoint": "Partial response in unirradiated lesions",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "percent": 18,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "Evaluation of the unirradiated lesions by CT imaging using Response Evaluation Criteria in Solid Tumors (RECIST) demonstrated that 18% of patients had a partial response (PR) as best response, 18% had stable disease (SD), and 64% had progressive disease (PD) (Fig. 1a)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "assessment": "Best response on CT by RECIST",
+      "analysis": "secondary"
+    },
+    {
+      "id": "25754329-sd",
+      "cohort": "p694-radvax",
+      "endpoint": "Stable disease in unirradiated lesions",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "percent": 18,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "Evaluation of the unirradiated lesions by CT imaging using Response Evaluation Criteria in Solid Tumors (RECIST) demonstrated that 18% of patients had a partial response (PR) as best response, 18% had stable disease (SD), and 64% had progressive disease (PD) (Fig. 1a)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "assessment": "Best response on CT by RECIST",
+      "analysis": "secondary"
+    },
+    {
+      "id": "25754329-pd",
+      "cohort": "p694-radvax",
+      "endpoint": "Progressive disease in unirradiated lesions",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "percent": 64,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "Evaluation of the unirradiated lesions by CT imaging using Response Evaluation Criteria in Solid Tumors (RECIST) demonstrated that 18% of patients had a partial response (PR) as best response, 18% had stable disease (SD), and 64% had progressive disease (PD) (Fig. 1a)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "assessment": "Best response on CT by RECIST",
+      "analysis": "secondary"
+    },
+    {
+      "id": "25754329-pfs",
+      "cohort": "p694-radvax",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "median": 3.8,
+          "n": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "The median progression-free survival (PFS) and overall survival (OS) was 3.8 and 10.7 months with median follow-up of 18.4 and 21.3 months (18.0 and 21.3 for patients without event), respectively (Fig. 1c)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "25754329-os",
+      "cohort": "p694-radvax",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "median": 10.7,
+          "n": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "The median progression-free survival (PFS) and overall survival (OS) was 3.8 and 10.7 months with median follow-up of 18.4 and 21.3 months (18.0 and 21.3 for patients without event), respectively (Fig. 1c)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "25754329-pet",
+      "cohort": "p694-pet",
+      "endpoint": "Progressive metabolic disease in the irradiated lesion",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases, PET-evaluable subset",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "numerator": 0,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "None of the 12 patients evaluated by PET had progressive metabolic disease in the irradiated lesion (Extended Data Fig. 1b, Extended Data Table 3)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "assessment": "PET after treatment"
+    },
+    {
+      "id": "25754329-blood",
+      "cohort": "p694-blood",
+      "endpoint": "Partial response in unirradiated lesions among patients with paired blood samples",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases, paired blood samples",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "numerator": 2,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "For all 10 patients with available pre- and post-treatment blood, two had PRs in unirradiated tumors and PFS significantly longer than the median."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "assessment": "Best response on CT by RECIST"
+    },
+    {
+      "id": "25754329-high",
+      "cohort": "p694-high",
+      "endpoint": "Complete or partial response among patients with high melanoma cell PD-L1 expression",
+      "endpointType": "surrogate",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases, high melanoma cell PD-L1 expression on optional biopsy",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "(body)",
+        "text": "None of the patients with PD-L1hi on melanoma cells had a CR/PR, and all rapidly progressed and died (Fig. 4f–g)."
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      },
+      "subgroup": {
+        "definition": "High PD-L1 expression on melanoma cells in a pretreatment biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p694-radvax"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases, radiotherapy dose schedules followed by ipilimumab",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "6Gy x 2",
+          "denominator": 6
+        },
+        {
+          "group": "8Gy x 2",
+          "denominator": 6
+        },
+        {
+          "group": "6Gy x 3",
+          "denominator": 6
+        },
+        {
+          "group": "8Gy x 3",
+          "denominator": 4
+        }
+      ],
+      "events": [
+        {
+          "term": "Edema",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Anaphylaxis",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Hypotension",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 2
+            },
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            },
+            {
+              "group": "6Gy x 3",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Gastric hemorrhage",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Wound infection",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Cholecystitis",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Weight loss",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Colitis",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "6Gy x 2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Pneumothorax",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "8Gy x 3",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "Extended Data Table 2",
+        "text": "Edema 1 1 Anaphylaxis 1 1 Hypotension 1 1 Fatigue 1 1 Anemia 2 1 1 4 Gastric hemorrhage 1 1 Wound infection 1 1 Diarrhea 1 1 Cholecystitis 1 1 Weight loss 1 1 Colitis 1 1 Pneumothorax 1 1"
+      },
+      "context": {
+        "location": "Extended Data Table 2",
+        "text": "Grade 3 Toxicities * 6Gy x 2 8Gy x 2 6Gy x 3 8Gy x 3 n=6 n=6 n=6 n=4 Total"
+      }
+    },
+    {
+      "id": "25754329-grade-four",
+      "cohort": "p694-radvax",
+      "endpoint": "Grade 4 toxicity",
+      "endpointType": "safety",
+      "population": "RADVAX phase I, adults with stage IV melanoma and multiple metastases",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Radiotherapy followed by ipilimumab",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401634/",
+        "location": "Extended Data Table 2",
+        "text": "No Grade 4 toxicities were observed"
+      },
+      "context": {
+        "location": "(body)",
+        "text": "To examine the feasibility and efficacy of RT combined with immune checkpoint blockade, we initiated a phase I clinical trial of 22 patients with multiple melanoma metastases (Extended Data Table 1)."
+      }
+    }
+  ]
+}

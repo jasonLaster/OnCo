@@ -226,6 +226,7 @@ export { default as r25680375 } from "./25680375.json";
 export { default as r25716362 } from "./25716362.json";
 export { default as r25733162 } from "./25733162.json";
 export { default as r25738668 } from "./25738668.json";
+export { default as r25754329 } from "./25754329.json";
 export { default as r25760355 } from "./25760355.json";
 export { default as r25795408 } from "./25795408.json";
 export { default as r25796459 } from "./25796459.json";

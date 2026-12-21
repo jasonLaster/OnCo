@@ -56,6 +56,8 @@ function renderMarkdown(report: TranslationDiscoveryReport, top: number, family?
     `| — triaged: an option is a process step (Review, Discuss, Stop ...) | ${s.competingOptionPairsProcessOption} |`,
     `| — triaged: an option has no effect or rate claim (missing evidence, not a missing bridge) | ${s.competingOptionPairsNoLeadEvidence} |`,
     `| Enrolment-envelope exclusion hotspots (decision-linked claims) | ${s.envelopeHotspots} |`,
+    `| — open: a protocol source names the exclusion, so a claim can quote it | ${s.envelopeHotspotsOpen} |`,
+    `| — triaged: no protocol source names the exclusion (for example a CNS flag whose only wording is M0 or metastatic disease) | ${s.envelopeHotspotsNoAxisQuote} |`,
     `| — ECOG 2 excluded (protocol <= 1) | ${s.envelopeHotspotsByCriterion.ecog} |`,
     `| — Active CNS metastases excluded | ${s.envelopeHotspotsByCriterion.cns} |`,
     `| — Moderate renal impairment CrCl 30–59 excluded | ${s.envelopeHotspotsByCriterion.renal} |`,

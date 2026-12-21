@@ -100,7 +100,29 @@ export type EnvelopeHotspotCandidate = {
   protocolBound: string;
   enrolledNote?: string;
   sourcesCount: number;
+  /**
+   * "no-axis-quote": none of the envelope's quoted protocol sources names this exclusion (for example a
+   * CNS flag whose only wording is "metastatic disease" or "M0"), so a translation claim would have to stretch
+   * a quote. Null when at least one source states the axis.
+   */
+  triage: HotspotTriage | null;
 };
+
+export type HotspotTriage = "no-axis-quote";
+
+const AXIS_QUOTE: Record<EnvelopeCriterion, RegExp> = {
+  ecog: /ECOG|performance (status|score)|Zubrod|WHO\b|Karnofsky|\bPS\b/i,
+  age: /\bage[ds]?\b|\byears?\b|elderly|older|\bover\s+\d|\d\s*(-|to)\s*\d+\s*y/i,
+  cns: /brain|\bCNS\b|central nervous|intracranial|leptomening|cerebral|\bLMD\b/i,
+  renal: /creatinine|CrCl|renal|kidney|\bGFR\b|clearance/i,
+  cardiac: /LVEF|ejection fraction|cardiac|cardio|heart|myocard/i,
+};
+
+/** True when at least one quoted protocol source names the exclusion axis. */
+export const envelopeSourceNamesAxis = (
+  criterion: EnvelopeCriterion,
+  sources: readonly { readonly text: string }[],
+): boolean => sources.some(src => AXIS_QUOTE[criterion].test(src.text));
 
 export type AnchoredIndirectCandidate = {
   slice: string;
@@ -149,6 +171,9 @@ export type TranslationDiscoveryReport = {
     competingOptionPairsProcessOption: number;
     competingOptionPairsNoLeadEvidence: number;
     envelopeHotspots: number;
+    /** Hotspots whose protocol sources name the axis: the ones a translation claim can close. */
+    envelopeHotspotsOpen: number;
+    envelopeHotspotsNoAxisQuote: number;
     envelopeHotspotsByCriterion: Record<EnvelopeCriterion, number>;
     anchoredIndirectPairs: number;
     emptyComparatorRandomizedHrs: number;
@@ -583,6 +608,7 @@ export function discoverTranslationCandidates(
         protocolBound: axis.protocolBound,
         ...(axis.enrolledNote ? { enrolledNote: axis.enrolledNote } : {}),
         sourcesCount: chosenEnv.sources.length,
+        triage: envelopeSourceNamesAxis(axis.criterion, chosenEnv.sources) ? null : "no-axis-quote",
       });
     }
   }
@@ -708,7 +734,7 @@ export function discoverTranslationCandidates(
     const sDirect = sClaims.length - sTrans;
     const sUnbridged = unbridgedAbsences.filter(x => x.slice === slice).length;
     const sPairs = competingOptionPairs.filter(x => x.slice === slice && !x.triage).length;
-    const sEnv = envelopeHotspots.filter(x => x.slice === slice).length;
+    const sEnv = envelopeHotspots.filter(x => x.slice === slice && !x.triage).length;
     const sAnch = anchoredIndirectPairs.filter(x => x.slice === slice).length;
     const sEmptyCmp = emptyComparatorBySlice.get(slice) ?? 0;
     const optionCount = sModels.reduce((n, m) => n + m.options.length, 0);
@@ -760,6 +786,8 @@ export function discoverTranslationCandidates(
       competingOptionPairsProcessOption: competingOptionPairs.filter(x => x.triage === "process-option").length,
       competingOptionPairsNoLeadEvidence: competingOptionPairs.filter(x => x.triage === "no-lead-evidence").length,
       envelopeHotspots: envelopeHotspots.length,
+      envelopeHotspotsOpen: envelopeHotspots.filter(h => !h.triage).length,
+      envelopeHotspotsNoAxisQuote: envelopeHotspots.filter(h => h.triage).length,
       envelopeHotspotsByCriterion,
       anchoredIndirectPairs: anchoredIndirectPairs.length,
       emptyComparatorRandomizedHrs: totalEmptyComparator,

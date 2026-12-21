@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import type { DecisionModel } from "./decision";
-import { discoverTranslationCandidates, excludedEnvelopeAxes, isProcessOptionLabel, optionsCanCoapply } from "./translation-candidates";
+import { discoverTranslationCandidates, envelopeSourceNamesAxis, excludedEnvelopeAxes, isProcessOptionLabel, optionsCanCoapply } from "./translation-candidates";
 
 const quote = {
   label: "Protocol",
@@ -369,5 +369,15 @@ describe("isProcessOptionLabel", () => {
     for (const l of ["Sacituzumab govitecan following two to four metastatic chemotherapies", "Adjuvant tamoxifen with ovarian suppression", "Capivasertib plus fulvestrant after ribociclib"]) {
       expect(isProcessOptionLabel(l)).toBe(false);
     }
+  });
+});
+
+describe("envelopeSourceNamesAxis", () => {
+  it("accepts a source that names the axis and rejects stage-only wording for CNS", () => {
+    expect(envelopeSourceNamesAxis("cns", [{ text: "Patients with untreated brain metastases were excluded." }])).toBe(true);
+    expect(envelopeSourceNamesAxis("cns", [{ text: "Has previously untreated locally advanced non-metastatic (M0) TNBC" }, { text: "Metastatic disease or node-negative disease." }])).toBe(false);
+    expect(envelopeSourceNamesAxis("ecog", [{ text: "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1" }])).toBe(true);
+    expect(envelopeSourceNamesAxis("renal", [{ text: "Calculated creatinine clearance >= 30 mL/min" }])).toBe(true);
+    expect(envelopeSourceNamesAxis("cardiac", [{ text: "Age >= 18 years" }])).toBe(false);
   });
 });

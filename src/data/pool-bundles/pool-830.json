@@ -1417,16 +1417,7 @@
           "evidence": "Patients were treated with three cycles of FEC (500/100/500 mg/m2) followed by either three cycles of docetaxel (100 mg/m2, q3w) (FEC → Doc) or gemcitabine (1000 mg/m2 on days 1 and 8) and docetaxel (75 mg/m2, q3w) (FEC → Doc/Gem)."
         }
       },
-      "endpoints": {
-        "Distant metastasis-free survival": {
-          "decision": "none",
-          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
-        },
-        "Breast cancer-specific survival": {
-          "decision": "none",
-          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
-        }
-      }
+      "endpoints": {}
     },
     "33119477": {
       "pmid": "33119477",
@@ -1455,6 +1446,10 @@
         }
       },
       "endpoints": {
+        "Grade 3-4 adverse events": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
         "Leukopenia, grade 3-4": {
           "decision": "none",
           "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."

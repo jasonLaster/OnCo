@@ -1544,3 +1544,46 @@ live probe green at 4:00 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HT
 (96.5 KB), `searchClaims` (`pembrolizumab`, 164.8 KB), and `searchEntities` (`breast`, 16.9 KB) all 200; five fixed
 `aiSearch` questions 5/5 `ai-gateway` (`google/gemini-2.5-flash`, 2.47–5.73 s, 0/5 fallbacks; HPV no wrong endpoint;
 ctDNA ok). Next 2-hour live probe is due at 6:00 PM PT.
+
+
+## Delta, 20 December 5:00 PM PT
+
+The 4:00 PM to 5:00 PM PT hour was quiet (7 Modal jobs across 2 dev runs, $0.0768 est, 1 failed) while ingestion stayed
+paused for Schema v3. Six of nine curves were **ok** (`Failed jobs $` cleared its 5-hour regression at $0.0117 vs
+$0.0292 median), `Tokens per verified result` was **insufficient** (no ledger merges in the hour), and two curves
+regressed on the small sample: `Failed share of Modal $` (15.2% vs 8.4% median, **6th hour**, falling from 17.3%) and
+`Jobs over memory request` (42.9% vs 31.3% median, **1st regressed hour**, rising **3 runs in a row** from 13.7% →
+16.6% → 26.9% → 42.9%, 0 OOMs). `Modal $ per job` ($0.0059 → $0.0070 → $0.0110) and `Mean job wall seconds` (70.2 →
+73.5 → 91.7 s) also rose **2 runs in a row** on the 2-of-7 `typecheck` job mix while remaining under their 24-hour
+medians.
+
+| Curve | 3 PM PT | 4 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.40 | 0.08 | 0.51 | ok |
+| Modal $ per job | 0.0070 | 0.0110 | 0.0113 | ok (rising 2 runs; job mix) |
+| Failed jobs $ | 0.24 | 0.01 | 0.03 | ok (cleared 5-hr regression; 1 of 7) |
+| Failed share of Modal $ | 17.3% | 15.2% | 8.4% | regressed (6th hr, falling; 1 of 7) |
+| CPU used of requested | 106.6% | 112.3% | 96.5% | ok |
+| Jobs over memory request | 26.9% | 42.9% | 31.3% | regressed (1st hr; rising 3 runs; 0 OOMs) |
+| Mean job wall seconds | 73.5 | 91.7 | 92.8 | ok (rising 2 runs; job mix) |
+| Tokens per verified result | 115,989 | — | 158,812 | insufficient (no merges) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Job breakdown.** `t3/integrate-schema-v3-wave-1` ran 4 green jobs ($0.0478: `typecheck` 211.9 s / 11.2 GB vs 10.75 GiB,
+`vitest` 157.0 s / 8.0 GB vs 4 GiB, `eslint` 7.0 s, `gitleaks` 1.3 s). `t3/fix-checkmate-227-envelope-test` ran 3 jobs
+($0.0290: `typecheck` 128.7 s / 11.0 GB vs 10.75 GiB exit 0, `lint` 131.6 s / $0.0117 exit 1 same-base known failure,
+`eslint` 4.7 s exit 0). All 3 over-memory jobs were `typecheck` (2) and `vitest` (1) with 0 OOMs.
+
+**Ledger, budget pace, and opportunities.** Zero new ledger events landed on `main` or `fork/main`. Estimated Sunday 20
+December PT spend is **$8.99** across 1,290 jobs (`typecheck` 160 jobs = $3.32 = 36.9%), above the $8 hold and $1.01
+under the $10 cap; the loop launches no Modal-heavy work until midnight PT. Routing pools to Codex after the Monday 21
+December 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached tokens/week, 48.3% share);
+`@typescript/native-preview` (14 to 38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) and stopping failed jobs
+($23.24/week upper bound, 21.6% share) remain the largest Modal opportunities.
+
+**Branches and live build.** `fork/main` (`fa0bde4cb`) is **11 commits ahead** of local `main` and PR 571 (`b281410c2`,
+0 behind): Explorer Admin/Ops split, Atlas V2 `/graph` + column scrolling, evals reports UI, editorial `/ops`/`/admin`/
+`/ingest`, ablation tools, and Schema v3 Wave 1 (`4a98130ab..fa0bde4cb`). `onco.jlast.io/build-id.txt` already serves
+HTTP 200 at `fa0bde4cb`. Coordinator asked to fast-forward local `main` and PR 571 to `fork/main` and land this review
+delta. Next 2-hour live probe is due at 6:00 PM PT.
+

@@ -1,0 +1,337 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "743",
+ "wave": "90",
+ "entities": [
+  {
+   "id": "paper-formisano-fgfr-cdk46-resistance-er-breast-nature-communications-2019",
+   "kind": "paper",
+   "name": "Aberrant FGFR signaling mediates resistance to CDK4/6 inhibitors in ER+ breast cancer",
+   "tldr": "Mostly laboratory work, with a small human part. Cancer cells with extra copies of the FGFR1 gene resisted fulvestrant plus a CDK4/6 drug until an FGFR blocker was added. In blood tests from 34 women whose cancer had grown on palbociclib, 14 had FGFR changes. In the ribociclib trial MONALEESA-2, extra FGFR1 copies in blood pointed to shorter progression-free survival, but the difference could be chance.",
+   "summary": "Translational study. An ORF kinome screen in MCF-7 cells treated with ribociclib plus fulvestrant identified FGFR1 as a resistance driver. FGFR1-amplified, ER-positive cell lines and FGFR1-transduced MCF-7 cells resisted fulvestrant with or without a CDK4/6 inhibitor, and the FGFR inhibitor lucitanib reversed this. Adding erdafitinib to palbociclib plus fulvestrant produced complete responses in FGFR1-amplified patient-derived xenografts. The human data are small. Plasma ctDNA from 34 patients with ER-positive, HER2-negative breast cancer who progressed on palbociclib plus endocrine therapy showed FGFR alterations in 14 (41%). In MONALEESA-2, region 8p11.23 was altered in baseline ctDNA in 20 of 427 patients (5%). Among 212 patients given ribociclib plus letrozole, median progression-free survival was 10.61 months with FGFR1/ZNF703 amplification and 24.84 months without it (p = 0.075). Higher FGFR1 mRNA was also linked to shorter progression-free survival with ribociclib plus letrozole.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "Nature Communications 2019",
+     "url": "https://doi.org/10.1038/s41467-019-09068-2"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30914635/"
+    }
+   ],
+   "journal": "Nature Communications",
+   "year": 2019,
+   "doi": "10.1038/s41467-019-09068-2",
+   "pmid": "30914635",
+   "authors": "Formisano L, Lu Y, Servetto A, et al.",
+   "paperType": "translational",
+   "studyRole": "biomarker-substudy",
+   "reading": {
+    "version": "published",
+    "source": "PubMed Central",
+    "pmcid": "PMC6435685",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+    "accessed": "2026-12-21"
+   },
+   "findings": [
+    "FGFR alterations in post-progression plasma ctDNA of 14 of 34 patients (41%) who progressed on palbociclib plus endocrine therapy.",
+    "FGFR1 amplification in 9 of the 34; PIK3CA mutations in 15 of 34 and ESR1 mutations in 11 of 34.",
+    "MONALEESA-2: region 8p11.23 altered in baseline ctDNA in 20 of 427 patients (5%).",
+    "MONALEESA-2 ribociclib plus letrozole (n = 212): progression-free survival 10.61 months with FGFR1/ZNF703 amplification versus 24.84 months without (p = 0.075)."
+   ],
+   "whatItMeans": "Changes in the FGFR1 gene may be one way breast cancers stop responding to CDK4/6 drugs plus hormone therapy. The patient data are small and the trial finding could be due to chance, so this is a lead for future trials and cannot guide treatment today.",
+   "caveats": [
+    "Most of the paper is cell-line and mouse work, which does not show how people respond. Only the ctDNA and MONALEESA-2 results involve patients, and they are extracted here.",
+    "The 34-patient ctDNA cohort had no comparison group, and 14 of 34 is a description of changes seen at progression, not proof that FGFR caused resistance.",
+    "The MONALEESA-2 comparison of 10.61 versus 24.84 months had p = 0.075, which the authors call a trend. Few patients had the amplification, and the paper does not give the number in each group.",
+    "The MONALEESA-2 biomarker analyses were exploratory. FGFR1 mRNA data were available for 391 of 668 randomised patients (58.5%).",
+    "The paper reports the progression-free survival figures as PFS values without the word median for the ctDNA split; they are recorded as medians following the Fig. 7b description and the paper's Discussion."
+   ],
+   "participants": 34,
+   "aka": [],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "breast-hr-positive"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": []
+  }
+ ],
+ "paperResults": {
+  "30914635": [
+   {
+    "id": "30914635-ctdna-fgfr-alteration",
+    "cohort": "p743-postprogression-ctdna",
+    "kind": "reported-percentage",
+    "endpoint": "FGFR alteration in post-progression plasma ctDNA",
+    "endpointType": "biomarker",
+    "population": "Patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy, post-progression plasma ctDNA, three US centres",
+    "groupBasis": "single-group",
+    "analysisUnit": "patients",
+    "assessment": "Guardant360 digital sequencing of post-progression plasma ctDNA (114 mutations and copy number alterations and six gene fusions)",
+    "timeOrigin": "not-stated",
+    "biomarker": "FGFR1 or FGFR2 amplification or activating mutation",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "In 14/34 (41%) post-progression specimens, we detected FGFR alterations consisting on FGFR1 amplification (n = 9), FGFR2 amplification (n = 2), FGFR1 N546K (n = 1), FGFR2 N549K (n = 1), and FGFR2 V395D (n = 1) mutations."
+    },
+    "context": {
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "we analyzed post-progression circulating tumor DNA (ctDNA) from 34 patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy"
+    },
+    "groups": [
+     {
+      "group": "All patients with post-progression ctDNA",
+      "percent": 41,
+      "numerator": 14,
+      "denominator": 34
+     }
+    ]
+   },
+   {
+    "id": "30914635-ctdna-fgfr1-amplification-post",
+    "cohort": "p743-postprogression-ctdna",
+    "kind": "observed-proportion",
+    "endpoint": "FGFR1 amplification in post-progression plasma ctDNA",
+    "endpointType": "biomarker",
+    "population": "Patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy, post-progression plasma ctDNA, three US centres",
+    "groupBasis": "single-group",
+    "analysisUnit": "patients",
+    "assessment": "Guardant360 digital sequencing of post-progression plasma ctDNA (114 mutations and copy number alterations and six gene fusions)",
+    "timeOrigin": "not-stated",
+    "biomarker": "FGFR1 amplification",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "In 14/34 (41%) post-progression specimens, we detected FGFR alterations consisting on FGFR1 amplification (n = 9), FGFR2 amplification (n = 2), FGFR1 N546K (n = 1), FGFR2 N549K (n = 1), and FGFR2 V395D (n = 1) mutations."
+    },
+    "context": {
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "we analyzed post-progression circulating tumor DNA (ctDNA) from 34 patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy"
+    },
+    "groups": [
+     {
+      "group": "All patients with post-progression ctDNA",
+      "numerator": 9,
+      "denominator": 34
+     }
+    ]
+   },
+   {
+    "id": "30914635-ctdna-pik3ca-mutation-post",
+    "cohort": "p743-postprogression-ctdna",
+    "kind": "reported-percentage",
+    "endpoint": "PIK3CA mutation in post-progression plasma ctDNA",
+    "endpointType": "biomarker",
+    "population": "Patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy, post-progression plasma ctDNA, three US centres",
+    "groupBasis": "single-group",
+    "analysisUnit": "patients",
+    "assessment": "Guardant360 digital sequencing of post-progression plasma ctDNA (114 mutations and copy number alterations and six gene fusions)",
+    "timeOrigin": "not-stated",
+    "biomarker": "PIK3CA mutation",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "A significant number of the plasma samples harbored PIK3CA (15/34; 44%) and ESR1 (11/34; 32%) mutations."
+    },
+    "context": {
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "we analyzed post-progression circulating tumor DNA (ctDNA) from 34 patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy"
+    },
+    "groups": [
+     {
+      "group": "All patients with post-progression ctDNA",
+      "percent": 44,
+      "numerator": 15,
+      "denominator": 34
+     }
+    ]
+   },
+   {
+    "id": "30914635-ctdna-esr1-mutation-post",
+    "cohort": "p743-postprogression-ctdna",
+    "kind": "reported-percentage",
+    "endpoint": "ESR1 mutation in post-progression plasma ctDNA",
+    "endpointType": "biomarker",
+    "population": "Patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy, post-progression plasma ctDNA, three US centres",
+    "groupBasis": "single-group",
+    "analysisUnit": "patients",
+    "assessment": "Guardant360 digital sequencing of post-progression plasma ctDNA (114 mutations and copy number alterations and six gene fusions)",
+    "timeOrigin": "not-stated",
+    "biomarker": "ESR1 mutation",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "A significant number of the plasma samples harbored PIK3CA (15/34; 44%) and ESR1 (11/34; 32%) mutations."
+    },
+    "context": {
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "we analyzed post-progression circulating tumor DNA (ctDNA) from 34 patients with ER+/HER2− breast cancer treated with palbociclib plus endocrine therapy"
+    },
+    "groups": [
+     {
+      "group": "All patients with post-progression ctDNA",
+      "percent": 32,
+      "numerator": 11,
+      "denominator": 34
+     }
+    ]
+   },
+   {
+    "id": "30914635-m2-baseline-8p1123-alteration",
+    "cohort": "p743-monaleesa2-ctdna",
+    "kind": "reported-percentage",
+    "endpoint": "FGFR1/ZNF703 region (8p11.23) alteration in baseline plasma ctDNA",
+    "endpointType": "biomarker",
+    "population": "MONALEESA-2 patients with ER+/HER2− advanced breast cancer, baseline plasma ctDNA, both arms",
+    "groupBasis": "single-group",
+    "analysisUnit": "patients",
+    "assessment": "Baseline ctDNA analysis of region 8p11.23",
+    "timeOrigin": "not-stated",
+    "biomarker": "8p11.23 (FGFR1/ZNF703) alteration",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "Region 8p11.23, where FGFR1/ZNF703 resides, was investigated in baseline ctDNA and found to be altered in 20 out of 427 patients (5%)."
+    },
+    "groups": [
+     {
+      "group": "MONALEESA-2 patients with baseline ctDNA",
+      "percent": 5,
+      "numerator": 20,
+      "denominator": 427
+     }
+    ]
+   },
+   {
+    "id": "30914635-m2-ribociclib-pfs-fgfr1-znf703-ctdna",
+    "cohort": "p743-monaleesa2-ribociclib-ctdna",
+    "kind": "median-time-to-event",
+    "timeOrigin": "not-stated",
+    "endpoint": "Progression-free survival by baseline FGFR1/ZNF703 amplification in ctDNA",
+    "endpointType": "clinical",
+    "population": "MONALEESA-2 patients with ER+/HER2− advanced breast cancer treated with ribociclib plus letrozole",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "Baseline FGFR1/ZNF703 amplification in ctDNA versus wild-type",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "analysisUnit": "patients",
+    "unit": "months",
+    "nAnalysed": 212,
+    "hypothesisTest": {
+     "pValue": 0.075,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "A subgroup analysis of patients treated with ribociclib plus letrozole (n = 212) showed a PFS of 10.61 months in patients with FGFR1/ZNF703 amplification vs. 24.84 months in those with wild-type FGFR1/ZNF703 (p = 0.075; Fig. 7b)."
+    },
+    "groups": [
+     {
+      "group": "FGFR1/ZNF703 amplification",
+      "median": 10.61
+     },
+     {
+      "group": "Wild-type FGFR1/ZNF703",
+      "median": 24.84
+     }
+    ]
+   },
+   {
+    "id": "30914635-m2-ribociclib-pfs-high-fgfr1-mrna",
+    "cohort": "p743-monaleesa2-ribociclib-mrna",
+    "kind": "median-time-to-event",
+    "timeOrigin": "not-stated",
+    "endpoint": "Median progression-free survival with high baseline FGFR1 mRNA",
+    "endpointType": "clinical",
+    "population": "MONALEESA-2 patients with ER+/HER2− advanced breast cancer treated with ribociclib plus letrozole",
+    "groupBasis": "measured-characteristic",
+    "subgroup": {
+     "definition": "High FGFR1 mRNA expression, above the median of baseline archival tumour samples",
+     "basis": "measured-characteristic",
+     "prespecified": false,
+     "formedAt": "before-randomization"
+    },
+    "analysis": "exploratory",
+    "analysisUnit": "patients",
+    "unit": "months",
+    "biomarker": "FGFR1 mRNA expression",
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "Patients with high FGFR1 mRNA expression that were treated with ribociclib plus letrozole showed a median PFS of 22.21 months."
+    },
+    "context": {
+     "location": "Results, FGFR pathway alterations are associated with poor outcome",
+     "text": "Evaluable mRNA expression data from baseline tumor samples were obtained from 391 of 668 (58.5%) randomized patients."
+    },
+    "groups": [
+     {
+      "group": "High FGFR1 mRNA, ribociclib plus letrozole",
+      "median": 22.21
+     }
+    ]
+   }
+  ]
+ },
+ "paperResultReviews": {
+  "30914635": {
+   "pmid": "30914635",
+   "reviewedBy": "Claude Sonnet 5.5 (pool 743)",
+   "groups": {
+    "FGFR1/ZNF703 amplification": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "A subgroup analysis of patients treated with ribociclib plus letrozole (n = 212) showed a PFS of 10.61 months in patients with FGFR1/ZNF703 amplification vs. 24.84 months in those with wild-type FGFR1/ZNF703 (p = 0.075; Fig. 7b).",
+     "note": "Baseline ctDNA copy-number state; not a named paper biomarker definition."
+    },
+    "Wild-type FGFR1/ZNF703": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "A subgroup analysis of patients treated with ribociclib plus letrozole (n = 212) showed a PFS of 10.61 months in patients with FGFR1/ZNF703 amplification vs. 24.84 months in those with wild-type FGFR1/ZNF703 (p = 0.075; Fig. 7b).",
+     "note": "Baseline ctDNA copy-number state; not a named paper biomarker definition."
+    },
+    "High FGFR1 mRNA, ribociclib plus letrozole": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "Patients with high FGFR1 mRNA expression that were treated with ribociclib plus letrozole showed a median PFS of 22.21 months.",
+     "note": "FGFR1 mRNA above the median of baseline archival tumour samples; not a named paper biomarker definition."
+    }
+   },
+   "endpoints": {
+    "Median progression-free survival with high baseline FGFR1 mRNA": {
+     "decision": "none",
+     "note": "This row is a biomarker subgroup median of progression-free survival; the paper does not define it as a separate registry endpoint."
+    }
+   }
+  }
+ }
+}

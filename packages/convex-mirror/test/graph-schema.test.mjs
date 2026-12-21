@@ -28,10 +28,19 @@ test("what the deployment imports is the schema modules and nothing of the corpu
   assert.deepEqual(inputs.filter(path => /patient-safety|\/(argument|decision)\.ts$/.test(path)), []);
   const src = inputs.filter(path => path.startsWith("src/"));
   assert.deepEqual(src.filter(path => !path.startsWith("src/lib/")), []);
-  for (const path of ["src/lib/reasoning/schemas.ts", "src/lib/reasoning/argument-schema.ts",
-    "src/lib/reasoning/decision-schema.ts", "src/lib/paper-result.ts"]) assert.ok(src.includes(path), path);
-  assert.ok(src.length < 20, src.join(", "));
-  assert.ok(src.reduce((sum, path) => sum + metafile.inputs[path].bytes, 0) < 400_000);
+  // Situation now splits dimension definitions across 13 files. Check the actual schema dependencies
+  // instead of counting files, so the Situation barrel cannot bring in comparison code or the cancer hierarchy.
+  const expected = [
+    ...["effect-time", "kinds", "paper-result", "schema", "scoped-evidence", "year-groups"]
+      .map(name => `src/lib/${name}.ts`),
+    ...["argument-schema", "decision-schema", "inferences", "intervention", "schemas"]
+      .map(name => `src/lib/reasoning/${name}.ts`),
+    ...["breast", "cns", "core", "criteria", "dimensions", "endocrine", "gi", "gu", "gynae", "head-neck",
+      "heme", "other", "sarcoma", "schema", "skin", "thoracic"].map(name => `src/lib/reasoning/situation/${name}.ts`),
+  ];
+  assert.deepEqual(src.sort(), expected.sort());
+  const bytes = src.reduce((sum, path) => sum + metafile.inputs[path].bytes, 0);
+  assert.ok(bytes < 400_000, `Schema inputs total ${bytes} bytes`);
   // No path alias: Convex's own typecheck reads convex/tsconfig.json, which has none.
   assert.deepEqual(Object.entries(metafile.inputs).flatMap(([path, file]) =>
     file.imports.filter(i => i.original?.startsWith("@/")).map(i => path + " imports " + i.original)), []);

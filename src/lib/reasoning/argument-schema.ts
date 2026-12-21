@@ -3,7 +3,8 @@ import { TIME_ORIGINS, type PaperResult } from "../paper-result";
 import type { AuthorityKind, GateStrength } from "./protocol-spec";
 import { INFERENCES } from "./inferences";
 import { InterventionSchema } from "./intervention";
-import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, SituationOrUnionSchema, type Dimension } from "./situation";
+import { DIMENSIONS, DIMENSION_NAMES, type Dimension } from "./situation/dimensions";
+import { SituationSchema, SituationOrUnionSchema } from "./situation/schema";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);

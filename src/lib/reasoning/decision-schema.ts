@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { InterventionSchema, PRIOR_OUTCOMES } from "./intervention";
-import { DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema } from "./situation";
+import { RequirementSchema } from "./situation/criteria";
+import { DIMENSION_NAMES } from "./situation/dimensions";
+import { SituationOrUnionSchema, SituationSchema } from "./situation/schema";
 
 /**
  * DECISIONS AS DATA (Strategy 10).

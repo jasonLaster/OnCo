@@ -8,7 +8,7 @@ export * from "./decision-schema";
 export { PaperResultSchema, type PaperResult, type PaperResultInput } from "../paper-result";
 export { INFERENCES } from "./inferences";
 export { InterventionItemSchema, InterventionSchema, PriorLineSchema } from "./intervention";
-export { SituationSchema, SituationOrUnionSchema } from "./situation";
+export { SituationSchema, SituationOrUnionSchema } from "./situation/schema";
 
 /** Collections under a single slice name, before protocol envelopes are joined. */
 export const SliceSchema = z.strictObject({

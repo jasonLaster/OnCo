@@ -1,0 +1,67 @@
+{
+  "pmid": "31388834",
+  "reviewedBy": "Antigravity (pool 682)",
+  "groups": {},
+  "endpoints": {
+    "Successful 3D automated tumour-to-NAC distance computation": {
+      "decision": "none",
+      "evidence": "The 3D tumour-to-NAC distance was correctly computed for 72/77 patients (93.5%); tumour and NAC segmentation method failed in two and three cases, respectively."
+    },
+    "Automated algorithm per-lesion tumour detection sensitivity": {
+      "decision": "none",
+      "evidence": "From the raw series of 77 patients with 77 tumour lesions, 2 were excluded because the tumour lesion was not correctly detected by the algorithm (97% per-lesion sensitivity, 95% confidence interval 91–100%), 2 because of an error in the segmentation or malposition of the nipple, and 1 because the possible NAC involvement at the final pathology examination was not specified in the report."
+    },
+    "Automated algorithm bilateral nipple segmentation sensitivity": {
+      "decision": "none",
+      "evidence": "Thus, we tested the algorithm on both nipples for each of the 72 patients, and the nipples properly segmented were 141/154 (sensitivity 92%, 95% confidence interval 86–95%)."
+    },
+    "Occult nipple-areola complex tumour involvement at final mastectomy pathology": {
+      "decision": "none",
+      "evidence": "Of the 72 patients with evaluated tumour-to-NAC distance, 23 (32%) showed tumour infiltration of the nipple at final pathology."
+    },
+    "Cases with 3D automated tumour-to-NAC distance greater than 2D manual distance": {
+      "decision": "none",
+      "evidence": "In fact, the distance calculated by the automated algorithm was greater than that manually calculated in 55/72 cases (76%)."
+    },
+    "Final paraffin-embedded histological examination of the removed nipple-areola complex": {
+      "decision": "none",
+      "evidence": "The pathological sections were used as the reference standard for the diagnostic performance of the two methods of calculation of tumour-to-NAC distance on MRI."
+    },
+    "Sensitivity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)": {
+      "decision": "none",
+      "evidence": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+    },
+    "Specificity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)": {
+      "decision": "none",
+      "evidence": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+    },
+    "Positive predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)": {
+      "decision": "none",
+      "evidence": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+    },
+    "Negative predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)": {
+      "decision": "none",
+      "evidence": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+    },
+    "Overall diagnostic accuracy comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)": {
+      "decision": "none",
+      "evidence": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+    },
+    "Sensitivity comparison at <= 20 mm cut-off (3D automated versus 2D manual)": {
+      "decision": "none",
+      "evidence": "Considering the 20 mm cut-off, which is currently the most widely used in clinical practice, the sensitivity of the automated method was significantly higher than that of the manual method (p < 0.001)."
+    },
+    "Specificity comparison at <= 20 mm cut-off (3D automated versus 2D manual)": {
+      "decision": "none",
+      "evidence": "However, the manual method showed a lower specificity than the automated method (p < 0.001)."
+    },
+    "Positive predictive value comparison at <= 20 mm cut-off (3D automated versus 2D manual)": {
+      "decision": "none",
+      "evidence": "At the bottom line, the difference between the two methods as regards PPV (p = 0.471) and PNV (p = 0.164) was not significant."
+    },
+    "Negative predictive value comparison at <= 20 mm cut-off (3D automated versus 2D manual)": {
+      "decision": "none",
+      "evidence": "At the bottom line, the difference between the two methods as regards PPV (p = 0.471) and PNV (p = 0.164) was not significant."
+    }
+  }
+}

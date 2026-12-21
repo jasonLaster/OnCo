@@ -14,7 +14,7 @@ import type { PaperResult } from "./paper-result";
 import { asksForSafety, safetyConflict, stopped, adverse } from "./ask-safety";
 import { trialFigures, trialConflict, asksForTrialFigure, matchingOutcomes } from "./ask-trial-results";
 import { populationLabel } from "./ask-paper-results";
-import { composeAnswer, supplementResults, recordFromEntity, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
+import { composeAnswer, supplementResults, recordFromEntity, rowRegistry, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
 import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from "./ask-index";
 import { INTENT_LABEL, type Intent } from "./ask-intent";
 import { GRADE_META, gradeFromTags, type EvidenceGrade } from "./complementary";
@@ -1138,7 +1138,7 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
     !["evidence", "approval", "regional-approvals"].includes(template) &&
     (!["side-effects", "treatments", "mechanism", "prognosis"].includes(template) || study || primary?.entity.kind === "paper");
   supplementResults(input.question, answer, all.map(r => ({
-    ...toSource(r), rows: r.entity.reportedResults, reports: r.neighbours.paper?.map(p => p.id),
+    ...toSource(r), rows: r.entity.reportedResults, reports: r.neighbours.paper?.map(p => p.id), registry: rowRegistry(r.entity),
   })), allowFigures);
 
   // Read more: named records first, then the pages the template pointed at.

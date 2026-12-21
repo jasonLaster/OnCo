@@ -4,6 +4,7 @@ import { graph } from "@/lib/graph";
 import type { Paper, Trial } from "@/lib/schema";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { resultRegistries, type ResultRegistry } from "@/lib/ask-paper-results";
+import { paperResultsV3Reader } from "@/lib/paper-results-v3";
 import type { CanonicalCode } from "@/lib/canonical-endpoints";
 import type { PaperResultsV3 } from "@/lib/paper-result-v3";
 import { evaluateConsistency } from "./eval-corpus-consistency";
@@ -761,9 +762,11 @@ describe("version 3 registry retry: canonical endpoints, linked arms, subgroups 
     const coded = pfs("trial-nsq", "Stratum B", [10.4, 6.9]);
     expect(run(card, [itt, coded], [label, { ...label, strata: ["Non-squamous histology"] }]).counts.compared).toBe(1);
     expect(run(card, [itt, coded], [label, label]).counts.compared).toBe(0);
-    // A nested subset also names non-squamous tumours: two cohorts are ambiguous, never a choice.
-    const aga = pfs("trial-aga", "Nonsquamous tumours with actionable genomic alterations", [10.4, 6.9]);
-    expect(run(card, [itt, nsq, aga], [label, label, label]).skipped).toMatchObject({ endpoint: 1 });
+    // A nested subset also contains the words, but it is a narrower stratum, never this card's.
+    const aga = pfs("trial-aga", "Nonsquamous tumours with actionable genomic alterations", [12.6, 5.1]);
+    const both = run(card, [itt, nsq, aga], [label, label, label]);
+    expect(both.counts).toMatchObject({ compared: 1, differences: 0 });
+    expect(run(card, [itt, aga], [label, label]).skipped).toMatchObject({ endpoint: 1 });
     // A slice the row's subgroup does not name stays skipped, and the whole-population row is never used for it.
     expect(run(pfsCard("Progression-free survival, squamous"), [itt, nsq], [label, label]).counts.compared).toBe(0);
   });
@@ -775,6 +778,17 @@ describe("version 3 registry retry: canonical endpoints, linked arms, subgroups 
     expect(run(card, [pfs("trial-itt")], [central]).counts.compared).toBe(1);
     expect(run(card, [pfs("trial-itt")], [local]).counts.compared).toBe(0);
     expect(run(card, [pfs("trial-itt")], [{ endpoint: { ...central.endpoint, modifiers: undefined } }]).counts.compared).toBe(0);
+    // A structured reader counts like a label or modifier, and the two sides must agree.
+    const plain = { endpoint: { ...central.endpoint, modifiers: undefined } };
+    expect(run(card, [{ ...pfs("trial-itt"), reader: "central" }], [plain]).counts.compared).toBe(1);
+    expect(run(card, [{ ...pfs("trial-itt"), reader: "local" }], [plain]).counts.compared).toBe(0);
+    // Contradictory evidence within the row stops the comparison.
+    expect(run(card, [{ ...pfs("trial-itt"), reader: "local" }], [central]).counts.compared).toBe(0);
+    // An unlabelled card is not a central-only row, and investigator assessment is not independent central RECIST.
+    const unlabelled = pfsCard("Progression-free survival, non-squamous");
+    expect(run(unlabelled, [pfs("trial-nsq", "Non-squamous histology")], [central]).counts.compared).toBe(0);
+    expect(run(pfsCard("Investigator-assessed progression-free survival"), [pfs("trial-itt")], [central]).counts.compared).toBe(0);
+    expect(run(pfsCard("Investigator-assessed progression-free survival"), [{ ...pfs("trial-itt"), reader: "local" }], [plain]).counts.compared).toBe(1);
   });
 
   it("aligns arms through a reviewed arm link or same-as decision, never through a near name", () => {
@@ -789,14 +803,37 @@ describe("version 3 registry retry: canonical endpoints, linked arms, subgroups 
     // One label linked to both card arms is no alignment.
     const both = { ...groups, "Supportive care alone": { arm: { record: "article", name: "Optimal supportive care plus WBRT", by: "review" as const } } };
     expect(run(osCard, [os], [{ groups: both }]).counts.compared).toBe(0);
+    // An arm link keeps its owner: an arm of another trial is never this card's arm.
+    const linkTo = (record: string) => ({ ...groups,
+      "Supportive care plus whole-brain radiotherapy": { arm: { record, name: "Optimal supportive care plus WBRT", by: "review" as const } } });
+    expect(run(osCard, [os], [{ groups: linkTo("other-trial") }]).counts.compared).toBe(0);
+    expect(run(osCard, [os], [{ groups: linkTo("test") }]).counts.compared).toBe(1);
   });
 
-  it("leaves every outcome the labels already settle exactly as before", () => {
-    const view = [reviewed(response.endpoint, "orr")];
-    const before = compare(rate, [response]);
-    const rows = [PaperResultSchema.parse(response)];
-    const after = evaluateConsistency([{ id: "test", outcomes: [rate], keyPapers: [paper.id], links: [] }],
-      [{ ...paper, trials: ["test"], reportedResults: rows }], { [pmid]: rows }, () => view);
-    expect(after.counts).toMatchObject({ compared: before.counts.compared, fields: before.counts.fields, registryCompared: 0 });
+  // Real corpus rows with the registry views the v3 migration builds for them, pinned. Without the registry the
+  // I-PREDICT outcomes compare 3 rows and 12 fields (above); with it they must compare exactly the same.
+  const v3 = (id: string) => resultRegistries(paperResultsV3Reader(new Set<string>()).get(id)!);
+  it("leaves real outcomes the labels already settle exactly as they were", () => {
+    const views = v3(pmid);
+    expect(views).toHaveLength(results.length);
+    const report = evaluateConsistency([card()], [paper], { [pmid]: results }, () => views);
+    expect(report.counts).toMatchObject({ compared: 3, fields: 12, differences: 0, registryCompared: 0 });
+  });
+
+  it("compares the RADICALS-HD toxicity card through its reviewed id on the migrated registry", () => {
+    const id = "38763153";
+    const rows = paperResults[id].map(r => PaperResultSchema.parse(r));
+    const views = v3(id);
+    const row = rows.findIndex(r => "endpoint" in r && r.endpoint === "Any RTOG grade 3 or higher adverse event");
+    expect(views[row].endpoint).toMatchObject({ code: "adverse-events", codeFrom: "review" });
+    const outcome = structuredClone(getTrial("radicals-hd").outcomes!.find(o => o.endpoint === "Grade 3 or higher toxicity")!);
+    const article = graph().kind("paper").find(p => p.pmid === id)!;
+    const evaluate = (o: Outcome, list?: typeof views) => evaluateConsistency([{ id: "radicals-hd", outcomes: [o], keyPapers: [article.id], links: [] }],
+      [{ ...article, reportedResults: rows }], { [id]: rows }, list && (() => list));
+    expect(evaluate(outcome).skipped).toMatchObject({ endpoint: 1 });
+    expect(evaluate(outcome, views).counts).toMatchObject({ compared: 1, registryCompared: 1, registryFields: 5, differences: 0 });
+    const wrong = structuredClone(outcome);
+    wrong.arms[0].value = (wrong.arms[0].value ?? 0) + 5;
+    expect(evaluate(wrong, views).differences).toMatchObject([{ field: "value", card: wrong.arms[0].value }]);
   });
 });

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { answerText, composeAnswer, recordFromEntity, retrieveIds } from "./ask";
 import { composeTemplated, type AskEntityRecord } from "./ask-compose";
 import {
-  attributionOf, decidedEndpointCode, endpointCodesIn, linkedGroupNames, paperFigures, resultRegistries, rowEndpointCode,
-  type ResultRegistry,
+  answersEndpoint, attributionConflict, attributionOf, compactRegistries, decidedEndpointCode, endpointCodesIn, expandRegistries,
+  linkedGroupNames, paperFigures, resultRegistries, rowEndpointCode, subgroupHits, type ResultRegistry,
 } from "./ask-paper-results";
 import { canonicalEndpoint, codeForSlug, slugForCode } from "./canonical-endpoints";
 import type { PaperResult } from "./paper-result";
@@ -14,12 +14,13 @@ const conflict = (note: string) => ({ note, location: "Abstract", text: "Differe
 const base = { population: "Regional registry", groupBasis: "single-group", source } as const;
 const percent = (endpoint: string, group: string, value: number): Extract<PaperResult, { kind: "reported-percentage" }> =>
   ({ ...base, kind: "reported-percentage", endpoint, assessment: "At entry", groups: [{ group, percent: value }] });
-const paper = (rows: PaperResult[], tldr = ""): AskEntityRecord => ({
-  entity: { id: "report", kind: "paper", paperType: "cohort", name: "Registry report", tldr, summary: "", reportedResults: rows },
+const paper = (rows: PaperResult[], tldr = "", registries?: (ResultRegistry | undefined)[]): AskEntityRecord => ({
+  entity: { id: "report", kind: "paper", paperType: "cohort", name: "Registry report", tldr, summary: "", reportedResults: rows,
+    ...(registries ? { resultRegistries: compactRegistries(registries.map(r => r ?? {})) } : {}) },
   route: "/papers/report/", neighbours: {},
 });
-const extract = (question: string, rows: PaperResult[], tldr = "") => {
-  const r = paper(rows, tldr);
+const extract = (question: string, rows: PaperResult[], tldr = "", registries?: (ResultRegistry | undefined)[]) => {
+  const r = paper(rows, tldr, registries);
   return answerText(composeAnswer(question, [recordFromEntity(r.entity, r.route)], { maxSentences: 1 }));
 };
 const compose = (question: string, primary: AskEntityRecord, retrieved: AskEntityRecord[] = []) =>
@@ -273,7 +274,89 @@ describe("version 3 registries: canonical endpoints, linked arms, subgroups and 
     expect(attributionOf(bare.endpoint, decided)).toBe("any-cause");
     expect(texts(q, [bare])[0]).toContain("1.7");
     expect(texts(q, [bare], () => decided)).toEqual([]);
-    expect(attributionOf("Grade 3 uterine bleeding unrelated to treatment")).toBeUndefined();
+    expect(attributionOf("Grade 3 uterine bleeding unrelated to treatment")).toBe("unrelated");
+  });
+
+  it("takes no row whose decided endpoint does not answer the one asked, whatever the measure", () => {
+    const os = hazard("Overall survival", 0.71), rpfsHr = hazard("Radiographic progression-free survival", 0.44);
+    const pfsHr = hazard("Progression-free survival", 0.52);
+    // HR for rPFS: the OS hazard ratio is never the answer.
+    expect(texts("What was the hazard ratio for rPFS?", [os, rpfsHr]).join(" ")).not.toContain("0.71");
+    expect(texts("What was the hazard ratio for rPFS?", [os])).toEqual([]);
+    // HR for DoR: a PFS hazard ratio is not one.
+    expect(texts("What was the hazard ratio for DoR?", [pfsHr])).toEqual([]);
+    // Median PFS: PFS2 is a later progression, not PFS.
+    const pfs2 = median("Second progression-free survival", [["Drug", 21.4]]), pfs = median("Progression-free survival", [["Drug", 8.1]]);
+    expect(texts("What was the median PFS?", [pfs2])).toEqual([]);
+    expect(texts("What was the median PFS?", [pfs2, pfs])).toEqual(["Progression-free survival: Drug, median 8.1 months."]);
+    // Median rPFS: ordinary PFS is not radiographic PFS.
+    expect(texts("What was the median rPFS?", [pfs])).toEqual([]);
+    expect(answersEndpoint("pfs", "rpfs")).toBe(true);
+    expect(answersEndpoint("rpfs", "pfs")).toBe(false);
+    expect(answersEndpoint("pfs", "pfs2")).toBe(false);
+    expect(answersEndpoint("dor", "pfs")).toBe(false);
+  });
+
+  it("matches long and short forms both ways, without a literal \"survival\" on the row", () => {
+    const rpfs = median("rPFS", [["Drug", 11.3]]), dmfs = median("DMFS", [["Drug", 40.2]]);
+    expect(texts("What was the median radiographic progression-free survival?", [rpfs])[0]).toContain("11.3 months");
+    expect(texts("What was the median distant metastasis-free survival?", [dmfs])[0]).toContain("40.2 months");
+    expect(texts("What was the median DMFS?", [median("Distant metastasis-free survival", [["Drug", 40.2]])])[0]).toContain("40.2 months");
+  });
+
+  it("treats unrelated as an attribution and filters safety counts by it", () => {
+    const q = "What was the hazard ratio for treatment-related grade 3 or higher adverse events?";
+    expect(texts(q, [hazard("Grade 3 or higher adverse events unrelated to treatment", 0.9)])).toEqual([]);
+    expect(attributionConflict(q, "Grade 3 or higher adverse events unrelated to treatment")).toBe(true);
+    const count = (endpoint: string, n: number) => ({ ...trialBase, kind: "observed-proportion", endpoint, endpointType: "safety",
+      analysisSet: "safety", assessment: "On treatment", groups: [{ group: "Drug", numerator: n, denominator: 120 }] }) as PaperResult;
+    const rows = [count("Any-cause grade 3 or higher adverse events", 61), count("Treatment-related grade 3 or higher adverse events", 37)];
+    const answer = extract("How many grade 3 or higher adverse events were related to treatment?", rows);
+    expect(answer).toContain("37 of 120");
+    expect(answer).not.toContain("61 of 120");
+    // The attribution decided in the registry applies to a count whose label is silent.
+    const silent = [count("Grade 3 or higher adverse events", 61), count("Treatment-related grade 3 or higher adverse events", 37)];
+    const anyCause: ResultRegistry = { endpoint: { label: silent[0].kind === "observed-proportion" ? silent[0].endpoint : "", code: "adverse-events", codeFrom: "label", modifiers: ["any-cause"] } };
+    expect(extract("How many grade 3 or higher adverse events were related to treatment?", silent, "", [anyCause, undefined])).not.toContain("61 of 120");
+  });
+
+  it("never takes a non-squamous stratum for a squamous question", () => {
+    expect(subgroupHits("What was PFS in squamous patients?", "Non-squamous histology")).toEqual([]);
+    expect(subgroupHits("What was PFS in non-squamous patients?", "Non-squamous histology")).toEqual(["nonsquamous"]);
+    expect(subgroupHits("What was PFS in nonsquamous patients?", "Non squamous histology")).toEqual(["nonsquamous"]);
+    const itt = median("Progression-free survival", [["Drug", 6.1]]);
+    const sub = (definition: string, m: number) => median("Progression-free survival", [["Drug", m]], { subgroup: { definition, basis: "measured-characteristic" } });
+    const nsq = sub("Non-squamous histology", 9.8), sq = sub("Squamous histology", 4.2);
+    expect(paperFigures("What was median progression-free survival in squamous histology?", [nsq, sq])[0].row).toBe(sq);
+    expect(paperFigures("What was median progression-free survival in squamous histology?", [nsq, itt])[0].row).toBe(itt);
+    expect(paperFigures("What was median progression-free survival in squamous histology?", [nsq])).toEqual([]);
+    expect(paperFigures("What was median progression-free survival in non-squamous histology?", [sq])).toEqual([]);
+  });
+
+  it("keeps an arm link's owning record", () => {
+    const groups = { "Arm A": { arm: { record: "trial-x", name: "Olaparib maintenance", by: "review" as const } } };
+    expect(linkedGroupNames("Arm A", { groups }, record => record === "trial-x")).toEqual(["Olaparib maintenance"]);
+    expect(linkedGroupNames("Arm A", { groups }, record => record === "trial-y")).toEqual([]);
+  });
+
+  it("reads registry views carried on the entity record, in production composition", () => {
+    const row = median("Freedom from progression", [["Drug", 9.4]]);
+    const reviewed: ResultRegistry = { endpoint: { label: row.endpoint, code: "ttp", codeFrom: "review" } };
+    const views = expandRegistries(compactRegistries([reviewed]));
+    expect(views[0].endpoint).toEqual(reviewed.endpoint);
+    expect(extract("What was the median TTP?", [row])).not.toContain("9.4");
+    expect(extract("What was the median TTP?", [row], "", [reviewed])).toContain("Drug, median 9.4 months");
+    // The template composer reads the same views (src/lib/ask-compose.ts supplementResults).
+    const linked = median("Progression-free survival", [["Arm A", 19.1], ["Arm B", 5.5]], { population: "Randomised cohort" });
+    const pooled = median("Progression-free survival", [["Pooled", 7.2]], { population: "Maintenance cohort, pooled" });
+    const groups = { "Arm A": { arm: { record: "trial-x", name: "Olaparib maintenance", by: "review" as const } } };
+    const q = "What was median progression-free survival with olaparib maintenance?";
+    const a = answerText(compose(q, paper([pooled, linked], "", [{ groups }, { groups }])));
+    expect(a).toContain("Arm A, median 19.1 months");
+    // A view of another row count is not used.
+    const wrong = paper([row]);
+    wrong.entity.resultRegistries = compactRegistries([reviewed, reviewed]);
+    expect(answerText(composeAnswer("What was the median TTP?", [recordFromEntity(wrong.entity, wrong.route)], { maxSentences: 1 }))).not.toContain("9.4");
   });
 });
 

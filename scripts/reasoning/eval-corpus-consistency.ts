@@ -359,7 +359,7 @@ type Skip = typeof skipReasons[number];
 type Registry = (row: PaperResult) => ResultRegistry | undefined;
 /** What a canonical match established beyond the endpoint: a card's slice that names the row's own subgroup, and
  * who read the outcome on each side. */
-type Linked = { scoped?: boolean; cardReader?: "local" | "central"; rowReader?: "local" | "central" };
+type Linked = { scoped?: boolean; rowModifiers?: readonly string[] };
 
 // Words that decide which outcome a label means beyond its id. A reviewed id carries no modifiers, so these are
 // read off both labels and must agree: a treatment-related card never matches an any-cause row.
@@ -388,17 +388,22 @@ function residualScope(scope?: string) {
     .replace(/\b(?:at |through )?(?:\d+(?:\.\d+)? (?:months?|years?|weeks?|days?)|(?:month|year|week|day) \d+)\b/g, " ")
     .replace(/\b(?:median|rate|by|per|on|according to)\b/g, " ").replace(/[(),;:]/g, " ").replace(/\s+/g, " ").trim();
 }
-// "Non-squamous", "non squamous" and "nonsquamous" are one word here, on both sides.
-const scopeWords = (s: string) => s.toLowerCase().replace(/[‐‑–-]/g, " ").replace(/\bnon\s+(?=[a-z])/g, "non")
-  .split(/[^a-z0-9≥≤<>+%.]+/).filter(w => w && !/^(?:and|or|the|of|with|a|an|in|patients|participants)$/.test(w));
+// "Non-squamous", "non squamous" and "nonsquamous" are one word here, on both sides. Words that only say a level is
+// a group of patients carry no stratum: "Non-squamous histology" and "non-squamous" name the same level.
+const scopeWords = (s: string) => new Set(s.toLowerCase().replace(/[‐‑–-]/g, " ").replace(/\bnon\s+(?=[a-z])/g, "non")
+  .split(/[^a-z0-9≥≤<>+%.]+/).filter(w => w && !/^(?:and|or|the|of|a|an|in|patients|participants|histology|histologic(?:al)?|tumou?rs?|cohort|subgroup|subset|population|disease|cancers?|group|only)$/.test(w)));
+const sameWords = (a: Set<string>, b: Set<string>) => a.size > 0 && a.size === b.size && [...a].every(w => b.has(w));
 
-function readerOfModifiers(modifiers?: readonly string[]): Linked["rowReader"] {
-  return modifiers?.includes("centrally-assessed") ? "central" : modifiers?.includes("investigator-assessed") ? "local" : undefined;
+// Who read an outcome, from any label, field or modifier, by one rule on both sides. A label naming both readers, or
+// two sources that disagree, is contradictory evidence.
+const centralWords = /\b(?:bicr|birc|ircs?|(?:blinded )?independent(?:ly)?(?: central| radiology| radiological)?(?: review(?: committee)?| assess\w*| read\w*| recist| committee)|central(?:ly)? (?:review|assess\w*|read\w*|recist|radiology|imaging))\b/i;
+const localWords = /\b(?:investigators?(?: assess\w*| review\w*| read\w*| determined| reported)?|local(?:ly)? (?:review|assess\w*|read\w*))\b/i;
+function readersIn(text?: string): ("local" | "central")[] {
+  const t = (text ?? "").replace(/[‐‑–-]/g, " ");
+  return [...(centralWords.test(t) ? ["central" as const] : []), ...(localWords.test(t) ? ["local" as const] : [])];
 }
-function cardReader(label: string): Linked["cardReader"] {
-  const text = label.replace(/[‐‑–-]/g, " ");
-  return readerOf(text) ?? (/\b(?:independent(?:ly)?|central(?:ly)?|bicr|birc)\b/i.test(text) ? "central"
-    : /\binvestigator\b/i.test(text) ? "local" : undefined);
+function readersOfModifiers(modifiers?: readonly string[]): ("local" | "central")[] {
+  return [...(modifiers?.includes("centrally-assessed") ? ["central" as const] : []), ...(modifiers?.includes("investigator-assessed") ? ["local" as const] : [])];
 }
 
 /**
@@ -418,12 +423,14 @@ function canonicalMatch(card: string, r: Result, registry: ResultRegistry | unde
     || (parsed.grade.maximum ?? 5) !== (rowGrade.maximum ?? 5)))) return;
   // A reviewed id says which outcome a label is, not what slice of it the label prints.
   if (e.codeFrom === "review" ? /\b(?:by|in|among|after|before|according to|stratified|versus|vs)\b/i.test(r.endpoint) : residualScope(e.scope)) return;
-  const readers = { cardReader: cardReader(card), rowReader: readerOfModifiers(e.modifiers) };
+  const linked = { rowModifiers: e.modifiers };
   const slice = residualScope(parsed.scope);
-  if (!slice) return readers;
-  const definition = new Set(scopeWords([r.subgroup?.definition ?? "", ...registry?.strata ?? []].join(" ")));
+  if (!slice) return linked;
+  // The slice must be one of the row's own levels, the same stratum: never a narrower one that also contains its
+  // words ("non-squamous" is not "nonsquamous tumours with actionable genomic alterations").
   const words = scopeWords(slice);
-  return r.subgroup && words.length && words.every(w => definition.has(w)) ? { ...readers, scoped: true } : undefined;
+  const levels = [r.subgroup?.definition ?? "", ...registry?.strata ?? []].map(scopeWords);
+  return r.subgroup && levels.some(level => sameWords(words, level)) ? { ...linked, scoped: true } : undefined;
 }
 
 const digest = (text: string) => createHash("sha256").update(text).digest("base64");
@@ -504,14 +511,21 @@ function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Artic
     && !(rowSet === "evaluable" && /by matching score/i.test(o.endpoint))) return false;
   if (explicit === "intention-to-treat" && /\b(?:evaluable|modified.intention|mITT|as.treated)\b/i.test(r.population)) return false;
   if (o.analysis && r.nAnalysed !== undefined && o.analysis.n !== r.nAnalysed) return false;
-  const reader = readerOf(o.endpoint) ?? readerOf(terms?.endpoints?.[o.endpoint] ?? "") ?? terms?.reader ?? linked?.cardReader;
-  if (r.reader && readerOf(r.endpoint) && r.reader !== readerOf(r.endpoint)) return false;
-  const observed = r.reader ?? readerOf(r.endpoint) ?? ("assessment" in r ? readerOf(r.assessment ?? "") : undefined) ?? linked?.rowReader;
-  if (reader && observed && reader !== observed) return false;
-  if (!review && readerOf(o.endpoint) && !observed && reader !== terms?.reader) return false;
-  // A card that names its reader is compared only with a row that states the same one.
-  if (linked?.cardReader && !observed) return false;
-  if (!reader && observed && !terms?.endpoints?.[o.endpoint]) return false;
+  if (linked) {
+    // A registry match reads both sides by one rule: the card's words and vocabulary, the row's label, structured
+    // reader, assessment and modifiers. Each side names at most one reader, and the same one (or none on both).
+    const card = new Set([...readersIn(o.endpoint), ...readersIn(terms?.endpoints?.[o.endpoint]), ...(terms?.reader ? [terms.reader] : [])]);
+    const row = new Set<string>([...(r.reader ? [r.reader] : []), ...readersIn(r.endpoint), ...readersIn("assessment" in r ? r.assessment : undefined),
+      ...readersOfModifiers(linked.rowModifiers)]);
+    if (card.size > 1 || row.size > 1 || [...card].join() !== [...row].join()) return false;
+  } else {
+    const reader = readerOf(o.endpoint) ?? readerOf(terms?.endpoints?.[o.endpoint] ?? "") ?? terms?.reader;
+    if (r.reader && readerOf(r.endpoint) && r.reader !== readerOf(r.endpoint)) return false;
+    const observed = r.reader ?? readerOf(r.endpoint) ?? ("assessment" in r ? readerOf(r.assessment ?? "") : undefined);
+    if (reader && observed && reader !== observed) return false;
+    if (!review && readerOf(o.endpoint) && !observed && reader !== terms?.reader) return false;
+    if (!reader && observed && !terms?.endpoints?.[o.endpoint]) return false;
+  }
   const description = [o.endpoint, ...o.arms.map(a => a.note)].join(" ");
   if (/\b(?:interim|final)\b/i.test(description) && /\b(?:interim|final)\b/i.test(r.endpoint)
     && /\bfinal\b/i.test(description) !== /\bfinal\b/i.test(r.endpoint)) return false;
@@ -569,13 +583,13 @@ function compatibleMeasure(o: Outcome, r: Result, endpoint: string, review?: Rev
   return time === rowTime && (!assessment || assessment === time);
 }
 
-function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = [], registry?: ResultRegistry) {
+function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = [], registry?: ResultRegistry, armRecord?: (record: string) => boolean) {
   const keys = o.arms.map(a => armKey(terms?.arms?.[a.name] ?? a.name));
   if (!keys.length || keys.some(k => !k) || new Set(keys).size !== keys.length) return;
   // The card arm a group is: by its label, or by the designed arm or same-as label a reviewer or the arm's exact
   // name linked it to. A group that could be two card arms is no alignment.
   const armOf = (group: string) => {
-    const names = new Set([armKey(group), ...linkedGroupNames(group, registry).map(armKey)]);
+    const names = new Set([armKey(group), ...linkedGroupNames(group, registry, armRecord).map(armKey)]);
     const found = keys.flatMap((k, i) => names.has(k) ? [i] : []);
     return found.length === 1 ? found[0] : found.length ? -2 : -1;
   };
@@ -725,6 +739,9 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     return total;
   }
   const vocabulary = terminology.filter(t => t.trial === trial && t.pmid === pmid);
+  // A designed-arm link names the record that owns the arm: this trial, or the paper or article when the paper
+  // reports this trial alone. An arm of another trial in a multi-trial paper is never this card's arm.
+  const armRecord = (record: string) => record === trial || (!multipleTrials && (record === "paper" || record === "article"));
   const review = member ?? reviewedAnalyses.find(a => a.trial === trial && a.pmid === pmid && a.card === o.endpoint);
   const matched: Candidate[] = [];
   const evidence = review?.jats;
@@ -757,7 +774,7 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     if (!review && !o.analysis && !populationOf(o.endpoint) && !terms?.set && !r.subgroup && r.analysisSet
       && ["modified-intention-to-treat", "as-treated", "evaluable", "per-protocol"].includes(r.analysisSet)
       && !(o.primary && r.analysisSet === "per-protocol" && r.analysis !== "primary" && r.analysis !== "co-primary")
-      && !/by matching score/i.test(o.endpoint) && compatibleMeasure(o, r, o.endpoint) && armIndices(o, r, terms, [], reg)) {
+      && !/by matching score/i.test(o.endpoint) && compatibleMeasure(o, r, o.endpoint) && armIndices(o, r, terms, [], reg, armRecord)) {
       competingSet = true;
     }
     if (!compatibleAnalysis(o, r, terms, timing, review, linked)) continue;
@@ -766,7 +783,7 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     const endpoint = alias && (/follow.up|update|final, /i.test(o.endpoint) || review?.definition) && r.kind !== "landmark-rate" ? alias : o.endpoint;
     if (!compatibleMeasure(o, r, endpoint, review)) continue;
     stage = Math.max(stage, 3);
-    const indices = armIndices(o, r, terms, review?.omitGroups, reg);
+    const indices = armIndices(o, r, terms, review?.omitGroups, reg, armRecord);
     if (indices) matched.push({ row: r, indices });
   }
   if (!matched.length) return skipReasons[stage];

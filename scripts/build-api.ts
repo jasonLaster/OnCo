@@ -11,6 +11,8 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:
 import { join } from "node:path";
 import { z } from "zod";
 import { graph } from "../src/lib/graph";
+import { entityResultRegistries } from "../src/lib/ask-result-registries";
+import type { EntityLike } from "../src/lib/ask";
 import { EntitySchema, KIND_META, KINDS, routeFor } from "../src/lib/schema";
 import { siteSearchDocs } from "../src/lib/search-index";
 import { toNameDoc } from "../src/lib/search-names";
@@ -71,11 +73,21 @@ for (const k of KINDS) {
   const rows = list.map((e) => flattenForCsv({ ...(e as unknown as Record<string, unknown>), route: routeFor(e) }));
   writeText(`${KIND_META[k].plural}.csv`, toCsv(rows));
 }
+const registryFailures: string[] = [];
 for (const e of g.entities) {
   const neighbours: Record<string, Array<{ id: string; kind: string; name: string; route: string }>> = {};
   for (const [k, list] of g.neighbours(e.id)) neighbours[k] = list.map((x) => ({ id: x.id, kind: x.kind, name: x.name, route: routeFor(x) }));
-  write(`entities/${e.id}.json`, { entity: e, route: routeFor(e), neighbours });
+  // Ask in the browser reads each paper's reviewed registry views beside its rows (src/lib/ask-result-registries.ts).
+  let resultRegistries: ReturnType<typeof entityResultRegistries>;
+  try {
+    resultRegistries = e.kind === "paper" ? entityResultRegistries(e as unknown as EntityLike) : undefined;
+  } catch (error) {
+    // Ask then reads the paper's labels alone. scripts/migrate-paper-results-v3.test.ts fails on the same paper.
+    registryFailures.push(e.id + ": " + (error as Error).message);
+  }
+  write(`entities/${e.id}.json`, { entity: resultRegistries ? { ...e, resultRegistries } : e, route: routeFor(e), neighbours });
 }
+if (registryFailures.length) console.warn(`api: ${registryFailures.length} papers without Ask registry views: ${registryFailures.slice(0, 5).join("; ")}`);
 // For me situation view (roadmap item 101): one file per cancer, fetched by the browser when the reader opens the situation form.
 for (const c of g.kind("cancer")) write(`for-me/${c.id}.json`, buildSituationData(c, g));
 // For me picker: everything touching one cancer, fetched when the reader chooses it (the page used to carry all 328 cancers' lists, 9.7 MB).

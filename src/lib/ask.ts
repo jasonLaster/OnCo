@@ -10,7 +10,10 @@
  */
 import type { Kind } from "./kinds";
 import type { PaperResult } from "./paper-result";
-import { asksForPaperResult, paperFigures, populationLabel, resultConflicts, resultWords } from "./ask-paper-results";
+import {
+  asksForPaperResult, attributionConflict, expandRegistries, paperFigures, populationLabel, resultConflicts, resultWords,
+  type PaperResultRegistries, type ResultRegistry,
+} from "./ask-paper-results";
 import { asksForSafety, safetyFigures } from "./ask-safety";
 import { normaliseName } from "./search-rank";
 import { regionFromQuestion } from "./ask-index";
@@ -31,7 +34,11 @@ export type Conflict = { text: string; field: string; figures: string[]; scope: 
  * states the paper's own figure for a measure from one that rounds it or happens to share a number.
  */
 export type VerifiedResult = { kind: string; figures: string[]; measures: string[] };
-export type AskRecord = { id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[]; conflicts?: Conflict[]; results?: VerifiedResult[]; rows?: readonly PaperResult[] };
+export type AskRecord = {
+  id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[]; conflicts?: Conflict[]; results?: VerifiedResult[]; rows?: readonly PaperResult[];
+  /** The version 3 registry view of each row: decided endpoint ids, linked arms, subgroup levels, attribution. */
+  registry?: (row: PaperResult) => ResultRegistry | undefined;
+};
 export type Cited = { text: string; cite: number; field: string; score: number };
 export type Source = { id: string; kind: Kind; name: string; route: string };
 export type Answer = { sentences: Cited[]; sources: Source[]; confidence: "high" | "medium" | "low"; note?: string };
@@ -49,7 +56,30 @@ export type EntityLike = ScopedFields & {
   dosing?: { route: string; schedule: string };
   /** A paper's reviewed result rows (src/data/paper-results.ts); Ask reads their kind, endpoint, quoted source and any recorded conflict. */
   reportedResults?: ReadonlyArray<PaperResult | { kind?: string; endpoint?: string; source?: { text: string }; sourceConflict?: { text: string; location: string; note: string } }>;
+  /** The version 3 registry views of `reportedResults`, one per row in order (src/lib/ask-result-registries.ts). */
+  resultRegistries?: PaperResultRegistries;
 };
+
+/**
+ * Where a server-side caller with the corpus supplies registry views for an entity that does not carry them. The
+ * browser never sets it: its entity records carry `resultRegistries`, written by scripts/build-api.ts. Kept as an
+ * injected function so this browser-safe module never imports the corpus (src/lib/client-bundle.test.ts).
+ */
+let registrySource: ((e: EntityLike) => PaperResultRegistries | undefined) | undefined;
+export function setResultRegistrySource(source: typeof registrySource) {
+  registrySource = source;
+}
+
+/** The registry view of each row, matched by the row object itself. A view of a different row count is not used. */
+export function rowRegistry(e: EntityLike): AskRecord["registry"] {
+  const results = e.reportedResults;
+  if (!results?.length) return;
+  const paper = e.resultRegistries ?? registrySource?.(e);
+  if (!paper || paper.rows.length !== results.length) return;
+  const views = expandRegistries(paper);
+  const byRow = new Map<unknown, ResultRegistry>(results.map((r, i) => [r, views[i]] as const));
+  return row => byRow.get(row);
+}
 
 /** Split prose into sentences; keeps abbreviations like "vs." and decimals intact well enough for display. */
 export function sentences(text: string): string[] {
@@ -107,7 +137,9 @@ export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   const rows = e.reportedResults?.filter((r): r is PaperResult => "population" in r);
   const results: VerifiedResult[] = (e.reportedResults ?? []).map((r) => ({ kind: r.kind ?? "", figures: figuresOf(r.source?.text ?? ""),
     measures: measureWords("endpoint" in r ? r.endpoint ?? "" : "") })).filter((r) => r.figures.length && r.measures.length);
-  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p, ...(rows?.length ? { rows } : {}), ...(conflicts.length ? { conflicts } : {}), ...(results.length ? { results } : {}) };
+  const registry = rows?.length ? rowRegistry(e) : undefined;
+  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p, ...(rows?.length ? { rows } : {}), ...(registry ? { registry } : {}),
+    ...(conflicts.length ? { conflicts } : {}), ...(results.length ? { results } : {}) };
 }
 
 /**
@@ -270,7 +302,7 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
   return answer;
 }
 
-type ResultSource = Source & { rows?: readonly PaperResult[]; reports?: string[] };
+type ResultSource = Source & { rows?: readonly PaperResult[]; reports?: string[]; registry?: AskRecord["registry"] };
 
 /** Run after prose limits and template filters. A paper can be among the records read
  * without contributing a single snippet. Never use another paper's prose as evidence
@@ -290,8 +322,9 @@ export function supplementResults(question: string, answer: Answer, records: Res
   if (allowFigures && (asksForFigure(question) || asksForPaperResult(question) || asksForSafety(question))) {
     const asked = new Set(resultWords(question));
     const reports = papers.flatMap(record => {
-      const rows = paperFigures(question, record.rows!);
-      const events = safetyFigures(question, record.rows!).map(item => ({
+      const rows = paperFigures(question, record.rows!, record.registry);
+      // A question about treatment-related events takes no any-cause or unrelated count, and the reverse.
+      const events = safetyFigures(question, record.rows!).filter(item => !attributionConflict(question, item.endpoint, record.registry?.(item.row))).map(item => ({
         ...item, hits: resultWords(item.endpoint).filter(t => asked.has(t)),
         context: resultWords(item.row.population).filter(t => asked.has(t)),
       }));
@@ -337,7 +370,7 @@ export function supplementResults(question: string, answer: Answer, records: Res
       const targeted = lines(record.id).some(s => s.field === "reported result") ||
         asksForSafety(question) || asksForFigure(question) || asksForPaperResult(question);
       const disclosures = new Set([...direct, ...resultConflicts(source.rows ?? [], spoken,
-        source === record || (record.kind === "trial" && linked.length === 1), targeted, question)]);
+        source === record || (record.kind === "trial" && linked.length === 1), targeted, question, source.registry)]);
       for (const disclosure of disclosures) {
         const existing = lines(source.id);
         if (existing.some(s => s.text.includes(disclosure))) continue;

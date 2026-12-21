@@ -2,6 +2,7 @@ import type { OverviewData } from "../api";
 
 export const OPS_SECTIONS = [
   "overview",
+  "workstreams",
   "compute",
   "tokens",
   "feedback",
@@ -19,6 +20,7 @@ export const WINDOW_OPTIONS: readonly WindowDays[] = [7, 14, 30, 90];
 export function resolveOpsSection(rawId: string): OpsSection {
   const clean = rawId.trim().toLowerCase().replace(/^\/+|\/+$/g, "").replace(/^ops\/+/, "");
   if (!clean || clean === "overview" || clean === "ops") return "overview";
+  if (clean === "workstreams") return "workstreams";
   if (clean === "compute" || clean === "modal" || clean === "modal-compute") return "compute";
   if (clean === "tokens" || clean === "token-usage" || clean === "usage") return "tokens";
   if (clean === "feedback" || clean === "improvements") return "feedback";

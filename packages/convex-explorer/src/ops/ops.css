@@ -1137,3 +1137,34 @@ button.text:hover {
     grid-column: 1 / -1;
   }
 }
+
+.ws-report {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.ws-report table { margin: 12px 0 36px; }
+.ws-report a { color: var(--blue); font-weight: 600; }
+.ws-report a:hover { text-decoration: underline; }
+.ws-detail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5%;
+  border-top: 1px solid var(--hair);
+  padding: 36px 0;
+  scroll-margin-top: 64px;
+}
+.ws-detail h2 { font: 520 30px/1.15 var(--serif); margin: 8px 0 16px; }
+.ws-detail h3 { font-size: 18px; margin: 24px 0 8px; }
+.ws-detail h3:first-child { margin-top: 0; }
+.ws-detail p { margin: 6px 0; }
+.ws-goal { padding: 14px 0; border-top: 1px solid var(--hair-soft); }
+.ws-goal progress { width: 100%; height: 12px; accent-color: var(--blue); }
+.ws-note, .ws-detail a { color: var(--dim); font-size: 14px; }
+@media (max-width: 680px) {
+  .ws-detail { grid-template-columns: 1fr; gap: 20px; }
+  .ws-report .ops-table :is(th, td) { padding: 9px 4px; }
+  .ws-report .ops-table :is(th, td:not(:nth-child(2))) { white-space: nowrap; }
+  .ws-report .ops-table th { font-size: 10px; letter-spacing: 0; }
+  .ws-report .ops-table td { font-size: 12px; }
+}

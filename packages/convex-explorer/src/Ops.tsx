@@ -1,3 +1,4 @@
+import { OpsWorkstreamsPage } from "./ops/OpsWorkstreamsPage";
 import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
 import { makeFunctionReference } from "convex/server";
@@ -316,7 +317,7 @@ export default function Ops({
     <OpsShell
       section={section}
       headline={headline}
-      curves={curves}
+      curves={section === "workstreams" ? undefined : curves}
       openFeedback={openFeedback}
       regressedCount={regressedCount}
       standalone={standalone}
@@ -328,6 +329,7 @@ export default function Ops({
       {section === "tokens" && <OpsTokensPage curves={curves} summary={summary} days={days} />}
       {section === "feedback" && <OpsFeedbackPage summary={summary} params={params} />}
       {section === "ingest" && <Ingest params={params} embedded />}
+      {section === "workstreams" && <OpsWorkstreamsPage />}
       {section === "schema" && <OpsSchemaPage overview={overview} />}
       {section === "quality" && (
         <OpsQualityPage curves={curves} summary={summary} ingestSummary={ingestSummary} overview={overview} />

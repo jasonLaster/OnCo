@@ -83,3 +83,29 @@ The privacy policy lives in `packages/convex-mirror/convex/opsPrivacy.json` and 
 - [Convex operations](../convex/OPERATIONS.md)
 - [Eval registry and floors](../evals/README.md)
 - [Optional proposals at `/admin/`](../PRODUCT-APPROVAL.md#optional-review)
+
+## Explorer workstreams
+
+The portfolio manager runs `python3 scripts/ops/publish_workstreams.py` after each tick
+that changes the reports. Run locally from the repo root with Python 3.9 or later, never
+in CI. Set `ONCO_PORTFOLIO_HOME` to override the default `~/.onco-modal` directory.
+
+The script reads the problem statements and goal mappings in `pace-governor/prd.json`,
+names, priorities and dated facts in `pace-governor/portfolio.json`, and only the latest
+activity states from `portfolio/portfolio.db` (read-only). Counts and estimates use the
+goal-linked entries in `portfolio/milestones/{schema,translation,ingestion}.json`.
+Shared milestones count once per workstream. Missing estimates stay unknown.
+The sum measures work left, not a promised completion date. Plans without a unit use
+the milestone format’s default of wall-clock hours.
+
+Review new wording locally before repeating the command with the printed
+`--reviewed` digest. Keep private projects, personal information, account details,
+operational notes and stale status updates out. A digest cannot override the leak check.
+If a new estimate lacks a public basis, select the measurement only in the generator.
+Run `python3 -B scripts/ops/test_workstreams.py` and inspect the diff. Unchanged data
+leaves the Pacific timestamp untouched. Commit only the reviewed snapshot for refreshes.
+
+The JSON is a literal in `packages/convex-explorer/src/ops/workstreams.generated.ts`.
+This keeps the data inside the Explorer build without a JSON import, extra query or new
+public API. Landing on fork/main triggers [deployment](DEPLOY.md). Check the live build
+ID and the date, counts and links on [/ops/workstreams](https://onco.jlast.io/ops/workstreams).

@@ -6,6 +6,7 @@ import "./ops.css";
 
 const NAV_TABS: readonly { id: OpsSection; label: string }[] = [
   { id: "overview", label: "Briefing" },
+  { id: "workstreams", label: "Workstreams" },
   { id: "compute", label: "Compute" },
   { id: "tokens", label: "Tokens" },
   { id: "feedback", label: "Feedback" },
@@ -20,6 +21,11 @@ const DEFAULT_HEADLINES: Record<OpsSection, { kicker: string; title: string; led
     kicker: "Operations briefing",
     title: "Operations & data health",
     lede: "What needs attention now across Modal compute, token efficiency, feedback, ingestion, and corpus quality.",
+  },
+  workstreams: {
+    kicker: "Project progress",
+    title: "Workstreams",
+    lede: "Problems and goals were drafted by the portfolio manager. Each workstream’s manager estimates the time left. Milestones can serve several goals and count once in the overview.",
   },
   compute: {
     kicker: "Modal & compute",

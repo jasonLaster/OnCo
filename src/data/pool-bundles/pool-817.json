@@ -954,16 +954,70 @@
  },
  "paperResultReviews": {
   "32240454": {
-   "pmid": "32240454"
+   "pmid": "32240454",
+   "reviewedBy": "Claude"
   },
   "32265508": {
-   "pmid": "32265508"
+   "pmid": "32265508",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Lenvatinib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Lenvatinib",
+     "drugIds": [
+      "lenvatinib"
+     ],
+     "evidence": "Patients were randomly assigned in a 1:1 ratio to treatment with either lenvatinib 12 mg (if baseline bodyweight was ≥60 kg) or 8 mg (if baseline bodyweight was <60 kg) given once daily orally, or sorafenib 400 mg given twice daily orally."
+    },
+    "Sorafenib": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Sorafenib",
+     "drugIds": [
+      "sorafenib"
+     ],
+     "evidence": "Patients were randomly assigned in a 1:1 ratio to treatment with either lenvatinib 12 mg (if baseline bodyweight was ≥60 kg) or 8 mg (if baseline bodyweight was <60 kg) given once daily orally, or sorafenib 400 mg given twice daily orally."
+    }
+   }
   },
   "32314038": {
-   "pmid": "32314038"
+   "pmid": "32314038",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Obinutuzumab plus chemotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Obinutuzumab plus chemotherapy",
+     "drugIds": [
+      "obinutuzumab"
+     ],
+     "evidence": "1202 patients with FL were randomized to receive either G-chemo (n = 601) or R-chemo (n = 601) in the GALLIUM trial"
+    },
+    "Rituximab plus chemotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Rituximab plus chemotherapy",
+     "drugIds": [
+      "rituximab"
+     ],
+     "evidence": "1202 patients with FL were randomized to receive either G-chemo (n = 601) or R-chemo (n = 601) in the GALLIUM trial"
+    }
+   }
   },
   "32315295": {
-   "pmid": "32315295"
+   "pmid": "32315295",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Real-world letrozole": {
+     "decision": "not-an-arm",
+     "note": "Flatiron Health real-world cohort of women on first-line letrozole; A cohort compared by data source, not a randomised arm or a patient characteristic."
+    },
+    "PALOMA-2 letrozole plus placebo": {
+     "decision": "not-an-arm",
+     "note": "Letrozole-plus-placebo arm of PALOMA-2 used as an external comparison cohort; A cohort compared by data source, not a randomised arm or a patient characteristic."
+    }
+   }
   }
  }
 }

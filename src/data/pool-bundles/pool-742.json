@@ -1,0 +1,1743 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "742",
+ "wave": "90",
+ "entities": [
+  {
+   "id": "paper-hu-carriers-population-based-breast-cancer-genes-nejm-2021",
+   "kind": "paper",
+   "name": "A Population-Based Study of Genes Previously Implicated in Breast Cancer",
+   "aka": [
+    "CARRIERS consortium"
+   ],
+   "tldr": "In a population-based comparison of 32,247 women with breast cancer and 32,544 without, inherited faults in BRCA1, BRCA2 and PALB2 carried the largest breast cancer risks, while many genes tested on cancer panels showed no clear link.",
+   "summary": "Case-control study within the CARRIERS consortium. Germline pathogenic variants in 28 cancer-predisposition genes were sequenced with a custom multigene amplicon panel in 32,247 women with breast cancer and 32,544 unaffected controls from 12 population-based studies. Pathogenic variants in 12 established genes were found in 5.03 percent of case patients and 1.63 percent of controls. Odds ratios for breast cancer were 7.62 (95 percent CI 5.33 to 11.27) for BRCA1, 5.23 (4.09 to 6.77) for BRCA2 and 3.83 (2.68 to 5.63) for PALB2. BARD1, RAD51C and RAD51D variants were linked to oestrogen-receptor-negative and triple-negative disease, while ATM, CDH1 and CHEK2 variants were linked to oestrogen-receptor-positive disease. None of 16 candidate genes was associated with increased risk.",
+   "asOf": "2026-12-21",
+   "links": [
+    {
+     "label": "NEJM 2021",
+     "url": "https://doi.org/10.1056/NEJMoa2005936"
+    },
+    {
+     "label": "PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33471974/"
+    },
+    {
+     "label": "PubMed Central",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "tnbc",
+    "breast-hr-positive"
+   ],
+   "sections": [],
+   "technologies": [],
+   "targets": [],
+   "drugs": [],
+   "companies": [],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "journal": "The New England journal of medicine",
+   "year": 2021,
+   "doi": "10.1056/NEJMoa2005936",
+   "pmid": "33471974",
+   "authors": "Hu C, Hart SN, Gnanaolivu R, et al.",
+   "paperType": "observational",
+   "studyRole": "primary-report",
+   "reading": {
+    "version": "accepted-manuscript",
+    "source": "PubMed Central",
+    "pmcid": "PMC8127622",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+    "accessed": "2026-12-21",
+    "note": "Author manuscript read from PubMed Central; Tables S5 to S15 and the supplementary appendix were not extracted."
+   },
+   "findings": [
+    "Pathogenic variants in 12 established genes: 5.03% of case patients and 1.63% of controls.",
+    "BRCA1 odds ratio 7.62 (5.33 to 11.27); BRCA2 5.23 (4.09 to 6.77); PALB2 3.83 (2.68 to 5.63).",
+    "BARD1, RAD51C and RAD51D variants were associated with oestrogen-receptor-negative and triple-negative breast cancer; ATM, CDH1 and CHEK2 with oestrogen-receptor-positive disease."
+   ],
+   "whatItMeans": "Having an inherited BRCA1, BRCA2 or PALB2 fault raises breast cancer risk far more than a fault in ATM, CHEK2 or most other panel genes, and some commonly tested genes showed no clear link, which matters when deciding how to counsel carriers.",
+   "caveats": [
+    "Case-control odds ratios estimate relative risk, not the chance that a given carrier develops breast cancer; the paper derives lifetime absolute risk separately.",
+    "Odds ratios for PTEN and TP53 were not calculated because fewer than five events occurred.",
+    "Results come mainly from US studies; the paper notes a lower prevalence among Asian American participants."
+   ],
+   "participants": 64791
+  }
+ ],
+ "paperResults": {
+  "33471974": [
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-atm-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, ATM",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "ATM | 253 (0.78) | 134 (0.41) | 1.82 (1.46–2.27) | <0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in ATM",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.82,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.46,
+     "upper": 2.27
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-bard1-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.18,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, BARD1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BARD1 | 49 (0.15) | 35 (0.11) | 1.37 (0.87–2.16) | 0.18"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in BARD1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.37,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.87,
+     "upper": 2.16
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-brca1-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, BRCA1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA1 | 275 (0.85) | 37 (0.11) | 7.62 (5.33–11.27) | <0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 7.62,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 5.33,
+     "upper": 11.27
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-brca2-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, BRCA2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA2 | 417 (1.29) | 78 (0.24) | 5.23 (4.09–6.77) | <0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 5.23,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4.09,
+     "upper": 6.77
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-cdh1-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.06,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, CDH1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CDH1 | 17 (0.05) | 6 (0.02) | 2.50 (1.01–7.07) | 0.06"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in CDH1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 2.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.01,
+     "upper": 7.07
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-chek2-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, CHEK2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CHEK2 | 349 (1.08) | 138 (0.42) | 2.47 (2.02–3.05) | <0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in CHEK2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 2.47,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.02,
+     "upper": 3.05
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-nf1-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.09,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, NF1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "NF1 ‡ | 19 (0.06) | 11 (0.03) | 1.93 (0.91–4.31) | 0.09"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in NF1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.93,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.91,
+     "upper": 4.31
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-palb2-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.001,
+     "relation": "less-than"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, PALB2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "PALB2 | 148 (0.46) | 38 (0.12) | 3.83 (2.68–5.63) | <0.001"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in PALB2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.83,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.68,
+     "upper": 5.63
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-rad51c-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.44,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, RAD51C",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51C | 41 (0.13) | 35 (0.11) | 1.20 (0.75–1.93) | 0.44"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51C",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.2,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.75,
+     "upper": 1.93
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t2-rad51d-or",
+    "endpoint": "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "primary",
+    "hypothesisTest": {
+     "pValue": 0.12,
+     "relation": "equal"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, RAD51D",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51D | 26 (0.08) | 14 (0.04) | 1.72 (0.88–3.51) | 0.12"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51D",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.72,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.88,
+     "upper": 3.51
+    },
+    "cohort": "p742-carriers-population"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-atm-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, ATM",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "ATM | 151 (0.82) | 1.96 (1.52–2.53) | 19 (0.50) | 1.04 (0.59–1.72) | 5 (0.34) | 0.50 (0.12–1.36)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in ATM",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.96,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.52,
+     "upper": 2.53
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-atm-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, ATM",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "ATM | 151 (0.82) | 1.96 (1.52–2.53) | 19 (0.50) | 1.04 (0.59–1.72) | 5 (0.34) | 0.50 (0.12–1.36)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in ATM",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.04,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.59,
+     "upper": 1.72
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-atm-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, ATM",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "ATM | 151 (0.82) | 1.96 (1.52–2.53) | 19 (0.50) | 1.04 (0.59–1.72) | 5 (0.34) | 0.50 (0.12–1.36)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in ATM",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 0.5,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.12,
+     "upper": 1.36
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-bard1-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BARDI",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BARDI | 20 (0.11) | 0.91 (0.49–1.64) | 11 (0.29) | 2.52 (1.18–5.00) | 6 (0.41) | 3.18 (1.16–7.42)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BARD1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 0.91,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.49,
+     "upper": 1.64
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-bard1-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BARDI",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BARDI | 20 (0.11) | 0.91 (0.49–1.64) | 11 (0.29) | 2.52 (1.18–5.00) | 6 (0.41) | 3.18 (1.16–7.42)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BARD1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 2.52,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.18,
+     "upper": 5
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-bard1-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BARDI",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BARDI | 20 (0.11) | 0.91 (0.49–1.64) | 11 (0.29) | 2.52 (1.18–5.00) | 6 (0.41) | 3.18 (1.16–7.42)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BARD1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.18,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.16,
+     "upper": 7.42
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca1-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA1 | 73 (0.40) | 3.39 (2.17–5.45) | 114 (3.00) | 26.33 (17.28–41.52) | 65 (4.44) | 42.88 (26.56–71.25)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.39,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.17,
+     "upper": 5.45
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca1-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA1 | 73 (0.40) | 3.39 (2.17–5.45) | 114 (3.00) | 26.33 (17.28–41.52) | 65 (4.44) | 42.88 (26.56–71.25)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 26.33,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 17.28,
+     "upper": 41.52
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca1-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA1 | 73 (0.40) | 3.39 (2.17–5.45) | 114 (3.00) | 26.33 (17.28–41.52) | 65 (4.44) | 42.88 (26.56–71.25)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 42.88,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 26.56,
+     "upper": 71.25
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca2-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA2 | 201 (1.09) | 4.66 (3.52–6.23) | 82 (2.16) | 8.89 (6.36–12.47) | 30 (2.05) | 9.70 (5.97–15.47)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 4.66,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 3.52,
+     "upper": 6.23
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca2-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA2 | 201 (1.09) | 4.66 (3.52–6.23) | 82 (2.16) | 8.89 (6.36–12.47) | 30 (2.05) | 9.70 (5.97–15.47)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 8.89,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 6.36,
+     "upper": 12.47
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-brca2-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, BRCA2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "BRCA2 | 201 (1.09) | 4.66 (3.52–6.23) | 82 (2.16) | 8.89 (6.36–12.47) | 30 (2.05) | 9.70 (5.97–15.47)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in BRCA2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 9.7,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 5.97,
+     "upper": 15.47
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-cdh1-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, CDH1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CDH1 | 13 (0.07) | 3.37 (1.24–10.72) | 3 (0.08) | NA | 1 (0.07) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in CDH1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.37,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.24,
+     "upper": 10.72
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-chek2-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, CHEK2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CHEK2 | 205 (1.11) | 2.60 (2.05–3.31) | 20 (0.53) | 1.40 (0.83–2.25) | 8 (0.55) | 1.63 (0.72–3.20)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in CHEK2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 2.6,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.05,
+     "upper": 3.31
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-chek2-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, CHEK2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CHEK2 | 205 (1.11) | 2.60 (2.05–3.31) | 20 (0.53) | 1.40 (0.83–2.25) | 8 (0.55) | 1.63 (0.72–3.20)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in CHEK2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.4,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.83,
+     "upper": 2.25
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-chek2-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, CHEK2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "CHEK2 | 205 (1.11) | 2.60 (2.05–3.31) | 20 (0.53) | 1.40 (0.83–2.25) | 8 (0.55) | 1.63 (0.72–3.20)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in CHEK2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.63,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.72,
+     "upper": 3.2
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-nf1-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, NF1 ‡",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "NF1 ‡ | 10 (0.05) | 1.63 (0.65–4.03) | 2 (0.05) | NA | 1 (0.07) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in NF1",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.63,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.65,
+     "upper": 4.03
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-palb2-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, PALB2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "PALB2 | 64 (0.35) | 3.13 (2.02–4.96) | 42 (1.10) | 9.22 (5.63–15.25) | 24 (1.64) | 13.03 (7.08–23.75)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in PALB2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.13,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.02,
+     "upper": 4.96
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-palb2-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, PALB2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "PALB2 | 64 (0.35) | 3.13 (2.02–4.96) | 42 (1.10) | 9.22 (5.63–15.25) | 24 (1.64) | 13.03 (7.08–23.75)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in PALB2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 9.22,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 5.63,
+     "upper": 15.25
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-palb2-tnbc-or",
+    "endpoint": "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, triple-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "Triple-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, PALB2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "PALB2 | 64 (0.35) | 3.13 (2.02–4.96) | 42 (1.10) | 9.22 (5.63–15.25) | 24 (1.64) | 13.03 (7.08–23.75)"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in PALB2",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 13.03,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 7.08,
+     "upper": 23.75
+    },
+    "cohort": "p742-carriers-triple-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-rad51c-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, RAD51C",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51C | 16 (0.09) | 0.83 (0.44–1.54) | 9 (0.24) | 2.19 (0.97–4.49) | 4 (0.27) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51C",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 0.83,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.44,
+     "upper": 1.54
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-rad51c-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, RAD51C",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51C | 16 (0.09) | 0.83 (0.44–1.54) | 9 (0.24) | 2.19 (0.97–4.49) | 4 (0.27) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51C",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 2.19,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.97,
+     "upper": 4.49
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-rad51d-er-pos-or",
+    "endpoint": "ER-positive breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-positive breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-positive breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, RAD51D",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51D | 13 (0.07) | 1.61 (0.71–3.70) | 7 (0.18) | 3.93 (1.40–10.29) | 1 (0.07) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51D",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 1.61,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.71,
+     "upper": 3.7
+    },
+    "cohort": "p742-carriers-er-positive"
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "odds-ratio",
+    "id": "33471974-t3-rad51d-er-neg-or",
+    "endpoint": "ER-negative breast cancer, odds ratio for carrying a pathogenic variant",
+    "endpointType": "clinical",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls, er-negative breast cancer case patients versus all controls",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "analysis": "secondary",
+    "subgroup": {
+     "definition": "ER-negative breast cancer (tumour receptor status)",
+     "basis": "measured-characteristic"
+    },
+    "source": {
+     "section": "full-text",
+     "location": "Table 3, RAD51D",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "RAD51D | 13 (0.07) | 1.61 (0.71–3.70) | 7 (0.18) | 3.93 (1.40–10.29) | 1 (0.07) | NA"
+    },
+    "contextHeader": {
+     "location": "Table 3",
+     "text": "Breast Cancer–Predisposition Gene | ER-Positive Breast Cancer (N = 18,428) | ER-Negative Breast Cancer (N = 3805) | Triple-Negative Breast Cancer (N = 1463)"
+    },
+    "group": "Carriers of a pathogenic variant in RAD51D",
+    "referenceGroup": "Women without a pathogenic variant in the gene",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "logistic",
+     "name": "Logistic regression adjusted for study, age, family history of breast cancer, and race or ethnic group",
+     "covariates": [
+      "study",
+      "age",
+      "first-degree family history of breast cancer",
+      "race or ethnic group"
+     ]
+    },
+    "estimate": 3.93,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 1.4,
+     "upper": 10.29
+    },
+    "cohort": "p742-carriers-er-negative"
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "33471974-t2-any-pv-prevalence",
+    "cohort": "p742-carriers-population",
+    "endpoint": "Pathogenic variant in any of 12 established breast cancer–predisposition genes",
+    "endpointType": "biomarker",
+    "population": "Women in the population-based CARRIERS analysis (12 population-based US studies), breast cancer case patients and unaffected controls",
+    "analysisUnit": "patients",
+    "groupBasis": "observed-outcome",
+    "analysis": "secondary",
+    "source": {
+     "section": "full-text",
+     "location": "Table 2, Total",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127622/",
+     "text": "Total | 1621 (5.03) | 531 (1.63) | — | —"
+    },
+    "contextHeader": {
+     "location": "Table 2",
+     "text": "Breast Cancer–Predisposition Gene 1,2,7 | Case Patients (N = 32,247) | Controls (N = 32,544) | Odds Ratio (95% CI) † | P Value"
+    },
+    "assessment": "Germline multigene amplicon-panel sequencing of the 12 established genes (ATM, BARD1, BRCA1, BRCA2, CDH1, CHEK2, NF1, PALB2, PTEN, RAD51C, RAD51D, TP53)",
+    "groups": [
+     {
+      "group": "Breast cancer case patients",
+      "percent": 5.03,
+      "numerator": 1621,
+      "denominator": 32247
+     },
+     {
+      "group": "Unaffected controls",
+      "percent": 1.63,
+      "numerator": 531,
+      "denominator": 32544
+     }
+    ]
+   }
+  ]
+ },
+ "graphSlices": {},
+ "paperResultReviews": {
+  "33471974": {
+   "pmid": "33471974",
+   "reviewedBy": "claude-sonnet-5-5",
+   "groups": {
+    "Carriers of a pathogenic variant in ATM": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in ATM",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BARD1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BARD1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BRCA1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BRCA1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in BRCA2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in BRCA2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in CDH1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in CDH1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in CHEK2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in CHEK2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in NF1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in NF1",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in PALB2": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in PALB2",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in RAD51C": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in RAD51C",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Carriers of a pathogenic variant in RAD51D": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "Germline pathogenic variant in RAD51D",
+     "note": "Measured by germline multigene panel sequencing; not assigned."
+    },
+    "Women without a pathogenic variant in the gene": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "No germline pathogenic variant in the gene tested",
+     "note": "Reference group in each gene-specific logistic regression."
+    }
+   },
+   "endpoints": {
+    "Breast cancer (any subtype), odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "ER-positive breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "ER-negative breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    },
+    "Triple-negative breast cancer, odds ratio for carrying a pathogenic variant": {
+     "decision": "none",
+     "note": "Case-control odds ratio for being a breast cancer case, not an incidence or time-to-event outcome, so no canonical endpoint fits."
+    }
+   }
+  }
+ }
+}

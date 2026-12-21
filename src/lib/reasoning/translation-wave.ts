@@ -315,17 +315,43 @@ type SliceEntry = readonly [
   },
 ];
 
-/**
- * Overlay registered translation waves onto materialized slices idempotently: any claim or defeater
- * whose id is already present in the slice (e.g. after promotion into a newer Convex edition) is
- * skipped rather than duplicated. Fails if a wave targets an unknown slice name.
- */
+export type TranslationRevision = {
+  kind: "claim" | "defeater";
+  id: string;
+  reason: string;
+};
+
+function overlayRecords<R extends { id: string }>(
+  edition: readonly R[],
+  records: readonly R[],
+  kind: TranslationRevision["kind"],
+  pending: Set<string>,
+): readonly R[] {
+  const positions = new Map(edition.map((record, index) => [record.id, index]));
+  let result: R[] | undefined;
+  for (const record of records) {
+    const index = positions.get(record.id);
+    const key = `${kind}:${record.id}`;
+    if (index === undefined) {
+      if (pending.has(key)) throw new Error(`Translation revision ${key} missing from edition`);
+      result ??= [...edition];
+      positions.set(record.id, result.length);
+      result.push(record);
+    } else if (pending.delete(key)) {
+      result ??= [...edition];
+      result[index] = record;
+    }
+  }
+  return result ?? edition;
+}
+
+/** Append new records and preserve published positions. Only explicit revisions override the edition. */
 export function applyTranslationWaves<T extends SliceEntry>(
   slices: readonly T[],
   waves: readonly TranslationWave[],
+  revisions: readonly TranslationRevision[] = [],
 ): T[] {
-  if (!waves.length) return [...slices];
-
+  const pending = new Set(revisions.map(r => `${r.kind}:${r.id}`));
   const byName = new Map(slices.map(([name, data]) => [name, data]));
   for (const w of waves) {
     for (const sliceName of Object.keys(w.slices)) {
@@ -335,39 +361,16 @@ export function applyTranslationWaves<T extends SliceEntry>(
     }
   }
 
-  return slices.map(entry => {
+  const overlaid = slices.map(entry => {
     const [name, data] = entry;
     const additions = waves.map(w => w.slices[name]).filter((x): x is BuiltSliceTranslation => Boolean(x));
     if (!additions.length) return entry;
 
-    const existingClaims = new Set(data.claims.map(c => c.id));
-    const existingDefeaters = new Set(data.defeaters.map(d => d.id));
-    const newClaims: ClaimInput[] = [];
-    const newDefeaters: z.input<typeof DefeaterSchema>[] = [];
-
-    for (const add of additions) {
-      for (const c of add.claims) {
-        if (!existingClaims.has(c.id)) {
-          existingClaims.add(c.id);
-          newClaims.push(c);
-        }
-      }
-      for (const d of add.defeaters) {
-        if (!existingDefeaters.has(d.id)) {
-          existingDefeaters.add(d.id);
-          newDefeaters.push(d);
-        }
-      }
-    }
-
-    if (!newClaims.length && !newDefeaters.length) return entry;
-    return [
-      name,
-      {
-        ...data,
-        claims: [...data.claims, ...newClaims],
-        defeaters: [...data.defeaters, ...newDefeaters],
-      },
-    ] as unknown as T;
+    const claims = overlayRecords(data.claims, additions.flatMap(a => a.claims), "claim", pending);
+    const defeaters = overlayRecords(data.defeaters, additions.flatMap(a => a.defeaters), "defeater", pending);
+    if (claims === data.claims && defeaters === data.defeaters) return entry;
+    return [name, { ...data, claims, defeaters }] as unknown as T;
   });
+  if (pending.size) throw new Error(`Translation revisions missing from waves: ${[...pending].join(", ")}`);
+  return overlaid;
 }

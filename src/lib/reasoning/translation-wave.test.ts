@@ -1,3 +1,8 @@
+import { isDeepStrictEqual } from "node:util";
+import type { NamedSlice } from "@/data/reasoning";
+import { TRANSLATION_REVISIONS } from "@/data/reasoning/translation-revisions-2026-12";
+import { TRANSLATION_WAVES } from "@/data/reasoning/translation-waves";
+import { convexEdition } from "@/lib/convex-edition";
 import { describe, expect, it } from "vitest";
 import { ArgumentGraph, ClaimSchema, DefeaterSchema, type ArgumentData, type CitedResult } from "./argument";
 import { assumptionStatus } from "./transferability";
@@ -239,5 +244,53 @@ describe("defineTranslationWave & envelopeTranslation", () => {
         }),
       ]),
     ).toThrow(/unknown slice/);
+  });
+});
+
+describe("published translation revisions", () => {
+  const wave = TRANSLATION_WAVES[0]!;
+  const [name, slice] = Object.entries(wave.slices)[0]!;
+  const published = {
+    claims: slice.claims.map(c => ({ ...c, statement: "Published claim." })),
+    defeaters: slice.defeaters.map(d => ({ ...d, statement: "Published defeater." })),
+  };
+  const revision = { kind: "claim", id: slice.claims[1]!.id, reason: "Correct wording." } as const;
+  const single = { ...wave, slices: { [name]: slice } };
+
+  it("replaces only listed claims and defeaters at their published positions", () => {
+    const reversed = { claims: [...published.claims].reverse(), defeaters: [...published.defeaters].reverse() };
+    const updated = applyTranslationWaves([[name, reversed] as const], [single], [
+      revision,
+      { kind: "defeater", id: slice.defeaters[0]!.id, reason: "Correct wording." },
+    ])[0]![1];
+    expect(updated.claims).toEqual(reversed.claims.map(c => c.id === revision.id ? slice.claims[1] : c));
+    expect(updated.defeaters).toEqual(reversed.defeaters.map(d => d.id === slice.defeaters[0]!.id ? slice.defeaters[0] : d));
+    expect(reversed.claims.every(c => c.statement === "Published claim.")).toBe(true);
+  });
+
+  it("rejects revisions missing from either the edition or the waves", () => {
+    expect(() => applyTranslationWaves([[name, { ...published, claims: [] }] as const], [single], [revision]))
+      .toThrow(/missing from edition/);
+    expect(() => applyTranslationWaves([[name, published] as const], [], [revision])).toThrow(/missing from waves/);
+  });
+
+  it("lists exactly the published records whose JSON differs from the registered waves", () => {
+    const edition = new Map(convexEdition()!.graph.slices as unknown as readonly NamedSlice[]);
+    const differences: string[] = [];
+    for (const wave of TRANSLATION_WAVES) {
+      for (const [name, slice] of Object.entries(wave.slices)) {
+        const base = edition.get(name)!;
+        for (const [kind, plural] of [["claim", "claims"], ["defeater", "defeaters"]] as const) {
+          const records = new Map(base[plural].map(row => [row.id, row] as const));
+          for (const row of slice[plural]) {
+            const published = records.get(row.id);
+            if (published && !isDeepStrictEqual(JSON.parse(JSON.stringify(row)), JSON.parse(JSON.stringify(published)))) {
+              differences.push(`${kind}:${row.id}`);
+            }
+          }
+        }
+      }
+    }
+    expect(differences.sort()).toEqual(TRANSLATION_REVISIONS.map(r => `${r.kind}:${r.id}`).sort());
   });
 });

@@ -21,6 +21,7 @@ import {
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { applyTranslationWaves } from "@/lib/reasoning/translation-wave";
+import { TRANSLATION_REVISIONS } from "./translation-revisions-2026-12";
 import { TRANSLATION_WAVES } from "./translation-waves";
 
 export type SliceAdditions = Record<
@@ -60,6 +61,7 @@ export const cohortProtocols = edition.graph.cohortProtocols;
 const selectedSlices = applyTranslationWaves(
   edition.graph.slices as unknown as readonly NamedSlice[],
   TRANSLATION_WAVES,
+  TRANSLATION_REVISIONS,
 ) as readonly NamedSlice[];
 export { selectedSlices as namedSlices };
 const slices = selectedSlices.map(([, slice]) => slice);

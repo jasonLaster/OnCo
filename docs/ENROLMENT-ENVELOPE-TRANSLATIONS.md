@@ -50,3 +50,5 @@ Group new translation claims into modular wave files under `src/data/reasoning/`
 1. `src/data/reasoning/index.ts` overlays `TRANSLATION_WAVES` onto the materialized Convex slices via `applyTranslationWaves()` with idempotent ID deduplication.
 2. Every wave claim is immediately active in `argumentGraph()` and verified by `gates.test.ts` (`assumptionAudit()`, unsourced-number checks, cycle checks, lineage) on Modal.
 3. Because `edition-cutover.ts` and `explorer-sync.ts` read `reasoning.namedSlices`, registered translation waves flow automatically into the next Convex edition cut and into Explorer's indexed `by_transfer_*` queries (`transfer: "typed" | "contested"`).
+
+To edit a published wave claim or defeater, update its wave definition and add its kind, id and reason to `src/data/reasoning/translation-revisions-2026-12.ts`. Otherwise the graph keeps the published entry and ignores the edit. Remove the revision when the pinned edition includes the change.

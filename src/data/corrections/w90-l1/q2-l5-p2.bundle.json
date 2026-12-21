@@ -1,0 +1,2834 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "q2-l5-p2",
+  "wave": "90",
+  "paperResults": {
+    "32130895": [
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-cd8-tcells",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating CD8+ T cells",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "nAnalysed": 5788,
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised CD8+ T-cell infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": 0.0088,
+        "direction": "higher"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-lymphocytes",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating lymphocytes",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "nAnalysed": 5788,
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised lymphocyte infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": 0.0091,
+        "direction": "higher"
+      },
+      {
+        "kind": "score-difference",
+        "id": "32130895-ra-prs-macrophages",
+        "cohort": "p704-shahamatdar-tcga-eur-5788",
+        "endpoint": "Association of rheumatoid arthritis polygenic risk score (PRS) with infiltrating macrophages",
+        "endpointType": "biomarker",
+        "population": "European-ancestry TCGA solid tumour participants across 30 cohorts (n = 5,788). Continuous association of the rheumatoid arthritis polygenic risk score with the phenotype (signed inverse-variance weighted coefficient); the high and lower groups in the structured fields are not a split with a stated cut point.",
+        "groupBasis": "measured-characteristic",
+        "groupAscertainment": "genetic-ancestry",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.0029,
+          "relation": "less-than",
+          "prespecifiedAlpha": 0.0029
+        },
+        "nAnalysed": 5788,
+        "biomarker": "Rheumatoid arthritis polygenic risk score",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › Autoimmune Disease Polygenic Risk Associated with Immune Infiltration Patterns",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082123/",
+          "text": "We identified statistically significant associations (p < 0.0029, Bonferroni corrected for 17 immune infiltration phenotypes) between PRS for rheumatoid arthritis and phenotypes: lymphocytes, CD8+ T cells, and macrophages (Figure 4B). The effect sizes are as follows: CD8+ T cells = 0.0088, lymphocytes = 0.0091, and macrophages = −0.0073."
+        },
+        "context": {
+          "location": "RESULTS › Overview of Association Analyses",
+          "text": "The genotype data consist of 5,788 samples of European genetic ancestry and 7,070,031 imputed variants."
+        },
+        "instrument": "Inverse-variance weighted meta-analysis effect of rheumatoid arthritis PRS on rank-normalised macrophage infiltration",
+        "group": "Higher rheumatoid arthritis polygenic risk score",
+        "referenceGroup": "Lower rheumatoid arthritis polygenic risk score",
+        "difference": -0.0073,
+        "direction": "lower"
+      }
+    ],
+    "33268821": [
+      {
+        "kind": "comparison-test",
+        "id": "33268821-cd4-memory-increase-t1-t2",
+        "cohort": "p704-park-nac-paired-t1t2-68",
+        "endpoint": "Change in relative fraction of CD4+ memory T cells after first cycle of NAC (T2 vs T1)",
+        "endpointType": "biomarker",
+        "population": "Breast cancer patients with paired T1 and T2 RNA-Seq profiling",
+        "groupBasis": "repeated-measurement",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.00000318,
+          "relation": "equal",
+          "test": "linear mixed-effects model adjusting for tumour purity and subtype; FDR q = 3.50E-05 (Supplementary Table 4)"
+        },
+        "biomarker": "CD4+ memory T-cell fraction",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Profound impact of NAC on the immune landscape",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "There were significant increases in the relative fractions of CD4+ memory T cells (p = 3.18e−06) and CD8+ T cells (p = 0.0072) after the first cycle of NAC (Supplementary Fig. 5b and Supplementary Table 4) followed by a decrease in the fractions of CD4+ memory T cells and M1 macrophages between on-treatment and surgery."
+        },
+        "groups": [
+          "On-treatment (T2)",
+          "Pre-treatment (T1)"
+        ],
+        "referenceGroup": "Pre-treatment (T1)",
+        "direction": "higher at T2"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "33268821-cd8-increase-t1-t2",
+        "cohort": "p704-park-nac-paired-t1t2-68",
+        "endpoint": "Change in relative fraction of CD8+ T cells after first cycle of NAC (T2 vs T1)",
+        "endpointType": "biomarker",
+        "population": "Breast cancer patients with paired T1 and T2 RNA-Seq profiling",
+        "groupBasis": "repeated-measurement",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.0072,
+          "relation": "equal",
+          "test": "linear mixed-effects model adjusting for tumour purity and subtype; FDR q = 0.015858331 (Supplementary Table 4)"
+        },
+        "biomarker": "CD8+ T-cell fraction",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Profound impact of NAC on the immune landscape",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "There were significant increases in the relative fractions of CD4+ memory T cells (p = 3.18e−06) and CD8+ T cells (p = 0.0072) after the first cycle of NAC (Supplementary Fig. 5b and Supplementary Table 4) followed by a decrease in the fractions of CD4+ memory T cells and M1 macrophages between on-treatment and surgery."
+        },
+        "groups": [
+          "On-treatment (T2)",
+          "Pre-treatment (T1)"
+        ],
+        "referenceGroup": "Pre-treatment (T1)",
+        "direction": "higher at T2"
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "33268821-pcr-paired-t1-t2-rnaseq",
+        "cohort": "p704-park-nac-paired-t1t2-68",
+        "endpoint": "Pathologic complete response (pCR) rate in paired T1 and T2 RNA-Seq cohort",
+        "endpointType": "surrogate",
+        "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq profiling (n = 68). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "groupBasis": "single-group",
+        "subgroup": {
+          "definition": "Patients with paired T1 and T2 RNA-Seq profiling",
+          "basis": "measured-characteristic",
+          "containedIn": "p704-park-nac-146"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 68,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Overview of study design and data",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "Paired T1 and T2 samples were profiled for a subset of 68 patients consisting of 21 pCR cases and 47 RD cases."
+        },
+        "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "Paired T1 and T2 RNA-Seq cohort",
+            "numerator": 21,
+            "denominator": 68
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "33268821-pcr-by-immune-state-transition",
+        "cohort": "p704-park-nac-immune-transition-34",
+        "endpoint": "Pathologic complete response (pCR) rate by on-treatment immune state transition",
+        "endpointType": "surrogate",
+        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "Patients with paired T1 and T2 immune state transitions",
+          "basis": "measured-characteristic",
+          "containedIn": "p704-park-nac-paired-t1t2-68"
+        },
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.097,
+          "relation": "equal"
+        },
+        "biomarker": "Tumour immune state transition (cold/warm/hot)",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Profound impact of NAC on the immune landscape",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "Immune state transition is also linked to pathologic response (p = 0.097). None of the ten patients with tumors that remained immune cold at T1 and T2 achieved pCR compared to 45.8% (11/24) of the cases that changed to a more immune stimulated state on-treatment."
+        },
+        "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "Remained immune cold at T1 and T2",
+            "numerator": 0,
+            "denominator": 10
+          },
+          {
+            "group": "Changed to a more immune-stimulated state on-treatment",
+            "numerator": 11,
+            "denominator": 24,
+            "percent": 45.8
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "33268821-immune-state-w-to-h-t1-t2",
+        "cohort": "p704-park-nac-w-baseline-26",
+        "endpoint": "Conversion from baseline immune-warm (W) state to immune-hot (H) state at T2",
+        "endpointType": "biomarker",
+        "population": "Patients with baseline immune-warm (W) breast tumours and paired T2 profiling (n = 26). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples, Supplementary Table 6 cells sum to 24 pCR and 44 RD, and Figure 5b labels the T1–T2 flow n = 71.",
+        "groupBasis": "single-group",
+        "subgroup": {
+          "definition": "Baseline immune-warm (W) tumours with paired T2 profiling",
+          "basis": "measured-characteristic",
+          "containedIn": "p704-park-nac-paired-t1t2-68"
+        },
+        "analysis": "exploratory",
+        "nAnalysed": 26,
+        "biomarker": "Tumour immune state (warm to hot)",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Profound impact of NAC on the immune landscape",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "We observed frequent changes in tumor associated immune states during the course of treatment with 77% of baseline tumors (20/26) classified as W turning into H at T2 and 91% of H tumors (10/11) at T2 switching to W or C at T3 (Fig. 5b)."
+        },
+        "assessment": "Unsupervised integrative clustering of immune signatures and cell fractions at T1 and T2",
+        "groups": [
+          {
+            "group": "Baseline warm (W) tumours converting to hot (H) at T2",
+            "numerator": 20,
+            "denominator": 26,
+            "percent": 77
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "33268821-til-increase-t1-t2-pcr",
+        "cohort": "p704-park-nac-pcr-tils-36",
+        "endpoint": "Proportion of pCR patients with TIL density increase from T1 to T2",
+        "endpointType": "biomarker",
+        "population": "Breast cancer patients achieving pCR with paired T1 and T2 H&E TIL density measurements (n = 36)",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "Patients achieving pCR with paired T1 and T2 H&E TIL measurements",
+          "basis": "observed-outcome",
+          "containedIn": "p704-park-nac-146"
+        },
+        "analysis": "exploratory",
+        "biomarker": "Tumour-infiltrating lymphocytes (TILs)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results › NAC induced dynamic changes in tumor infiltrating lymphocytes (TILs)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+          "text": "TIL density increases from T1 to T2 were observed in the pCR cohorts across all subtypes, including 80% of cases (12/15) in TN and 64% of cases (14/21) in non-TN subtypes (Fig. 4b, c and Supplementary Table 3)."
+        },
+        "assessment": "Digital H&E image analysis of TIL density change from pre-treatment (T1) to 3 weeks after cycle 1 (T2). Supplementary Table 3 (p. 32) gives 14 of 21 (67%) and 15 of 18 (83%) against prose 64% and 85%. Counts are kept first.",
+        "groups": [
+          {
+            "group": "TNBC achieving pCR",
+            "numerator": 12,
+            "denominator": 15,
+            "percent": 80
+          },
+          {
+            "group": "Non-TNBC achieving pCR",
+            "numerator": 14,
+            "denominator": 21
+          }
+        ]
+      }
+    ],
+    "37681577": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-neoadj-os",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-neoadj-os",
+        "endpoint": "Overall survival (neoadjuvant)",
+        "endpointDefinition": "Time from randomisation or study entry until death from any cause.",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 7 RCTs (8 treatment comparisons; all using carboplatin)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "equal",
+          "test": "Fixed-effect inverse-variance meta-analysis"
+        },
+        "nAnalysed": 1973,
+        "maturity": {
+          "note": "The review calls the 307 events estimated, not observed. Median follow-up across included trials ranged from 36 to 94.8 months; high-certainty GRADE evidence."
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Neoadjuvant therapy › Overall survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Platinum chemotherapy reduced mortality (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.2; Figure 4). A total of 1973 participants were involved in these studies, with an estimated 307 deaths."
+        },
+        "context": {
+          "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+          "text": "Overall survival (OS), time‐to‐event outcome defined as the time from randomisation or study entry until death from any cause."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (I2 = 29%)"
+        },
+        "estimate": 0.69,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.55,
+          "upper": 0.86
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-adj-os",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-adj",
+        "endpoint": "Overall survival (adjuvant)",
+        "endpointDefinition": "Time from randomisation or study entry until death from any cause.",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer receiving adjuvant chemotherapy across 4 RCTs (all using carboplatin)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.03,
+          "relation": "equal",
+          "test": "Fixed-effect inverse-variance meta-analysis"
+        },
+        "nAnalysed": 1256,
+        "maturity": {
+          "note": "The review calls the 153 events estimated, not observed. Median follow-up across included trials ranged from 52 to 97.6 months; high-certainty GRADE evidence."
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Adjuvant therapy › Overall survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Adjuvant platinum chemotherapy extended OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; high‐certainty evidence; Analysis 2.2; Figure 4). A total of 1256 participants were included in this analysis, with an estimated 153 deaths."
+        },
+        "context": {
+          "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+          "text": "Overall survival (OS), time‐to‐event outcome defined as the time from randomisation or study entry until death from any cause."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (I2 = 53%)"
+        },
+        "estimate": 0.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.5,
+          "upper": 0.96
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-os-anthracycline-free",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-os",
+        "endpoint": "Overall survival (anthracycline-free platinum arm subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer in 6 treatment comparisons with anthracycline-free platinum intervention arms",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Anthracycline-free platinum intervention arm",
+          "basis": "assigned-strategy",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-os"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 1607,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 9",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "9.2.2 Anthracycline‐free platinum | 6 | 1607 | Hazard Ratio (IV, Fixed, 95% CI) | 0.57 [0.41, 0.78]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Overall survival › Anthracycline‐free platinum arm",
+          "text": "There was a survival benefit in both subgroups (anthracycline‐free studies: HR 0.57, 95% CI 0.41 to 0.78; 1607 participants; anthracycline‐containing studies: HR 0.77, 95% CI 0.61 to 0.96; 1622 participants); there was no difference between groups (P = 0.14; Analysis 9.2)."
+        },
+        "group": "Anthracycline-free platinum chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.14)"
+        },
+        "estimate": 0.57,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.41,
+          "upper": 0.78
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-os-anthracycline-containing",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-os",
+        "endpoint": "Overall survival (anthracycline-containing platinum arm subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer in 6 treatment comparisons (5 studies) with anthracycline-containing platinum intervention arms",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Anthracycline-containing platinum intervention arm",
+          "basis": "assigned-strategy",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-os"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 1622,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 9",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "9.2.1 Anthracycline‐containing platinum | 6 | 1622 | Hazard Ratio (IV, Fixed, 95% CI) | 0.77 [0.61, 0.96]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Overall survival › Anthracycline‐free platinum arm",
+          "text": "There was a survival benefit in both subgroups (anthracycline‐free studies: HR 0.57, 95% CI 0.41 to 0.78; 1607 participants; anthracycline‐containing studies: HR 0.77, 95% CI 0.61 to 0.96; 1622 participants); there was no difference between groups (P = 0.14; Analysis 9.2)."
+        },
+        "group": "Anthracycline-containing platinum chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.14)"
+        },
+        "estimate": 0.77,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.61,
+          "upper": 0.96
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-os-sens-no-confound",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-os",
+        "endpoint": "Overall survival (sensitivity excluding potentially confounding extra treatments)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer excluding Nasr 2015 and BrighTNess comparison 1 (10 comparisons). CALGB 40603 is restricted to its bevacizumab-free comparison (Analysis 12.2, PDF p. 133).",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "nAnalysed": 2454,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 12",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "12.2 Overall survival | 10 | 2454 | Hazard Ratio (IV, Fixed, 95% CI) | 0.64 [0.52, 0.79]"
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance sensitivity meta-analysis"
+        },
+        "estimate": 0.64,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.52,
+          "upper": 0.79
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-neoadj-adj-dfs-wu",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-neoadj-adj-wu",
+        "endpoint": "Disease-free survival (combined neoadjuvant and adjuvant therapy, Wu 2018)",
+        "endpointDefinition": "DFS following combined neoadjuvant and adjuvant lobaplatin-based chemotherapy vs non-platinum chemotherapy in Wu 2018.",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer in 1 RCT combining neoadjuvant and adjuvant therapy (Wu 2018; lobaplatin)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "nAnalysed": 125,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Neoadjuvant therapy › Disease‐free survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "One other study reported on DFS following neoadjuvant and adjuvant treatment, but results could not be separated for neoadjuvant therapy alone (Wu 2018). Based on this one study, the results suggested an improvement in DFS in the platinum‐based chemotherapy group (HR 0.21, 95% CI 0.05 to 0.97; 1 study, 125 participants)."
+        },
+        "group": "Platinum-based chemotherapy (lobaplatin)",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (single study)"
+        },
+        "estimate": 0.21,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.05,
+          "upper": 0.97
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-brca-wt",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-dfs",
+        "endpoint": "Disease-free survival (BRCA wild-type subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer with BRCA wild-type across 4 RCTs (BrighTNess, GeparSixto, PATTERN, Zheng 2022)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "BRCA wild-type",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-dfs"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 1230,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "4.1.1 BRCA wildtype | 4 | 1230 | Hazard Ratio (IV, Fixed, 95% CI) | 0.65 [0.50, 0.85]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › BRCA mutation status",
+          "text": "There was no evidence of a difference in DFS outcomes based on BRCA mutation status (BRCA wild‐type: HR 0.65, 95% CI 0.50 to 0.85; BRCA mutation: HR 0.72, 95% CI 0.41 to 1.25; P = 0.76; Analysis 4.1)."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.76)"
+        },
+        "estimate": 0.65,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.5,
+          "upper": 0.85
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-brca-mut",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-dfs",
+        "endpoint": "Disease-free survival (BRCA mutation subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer with BRCA pathogenic variant across 4 RCTs (BrighTNess, GeparSixto, PATTERN, Zheng 2022)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "BRCA mutation carrier",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-dfs"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 222,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "4.1.2 BRCA mutation | 4 | 222 | Hazard Ratio (IV, Fixed, 95% CI) | 0.72 [0.41, 1.25]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › BRCA mutation status",
+          "text": "There was no evidence of a difference in DFS outcomes based on BRCA mutation status (BRCA wild‐type: HR 0.65, 95% CI 0.50 to 0.85; BRCA mutation: HR 0.72, 95% CI 0.41 to 1.25; P = 0.76; Analysis 4.1)."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.76)"
+        },
+        "estimate": 0.72,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.41,
+          "upper": 1.25
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-anthracycline-free",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-dfs",
+        "endpoint": "Disease-free survival (anthracycline-free platinum arm subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer in 6 treatment comparisons with anthracycline-free platinum intervention arms",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Anthracycline-free platinum intervention arm",
+          "basis": "assigned-strategy",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-dfs"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 1607,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 9",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "9.1.2 Anthracycline‐free platinum | 6 | 1607 | Hazard Ratio (IV, Fixed, 95% CI) | 0.59 [0.47, 0.73]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Anthracycline‐free platinum arm",
+          "text": "Both subgroups had a similar impact on DFS (anthracycline‐free intervention: HR 0.59, 95% CI 0.47 to 0.73; anthracycline‐containing intervention: HR 0.69, 95% CI 0.57 to 0.83; Analysis 9.1); there was little evidence of a subgroup difference (P = 0.27)."
+        },
+        "group": "Anthracycline-free platinum chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.27)"
+        },
+        "estimate": 0.59,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.47,
+          "upper": 0.73
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-anthracycline-containing",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-dfs",
+        "endpoint": "Disease-free survival (anthracycline-containing platinum arm subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer in 7 treatment comparisons with anthracycline-containing platinum intervention arms",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Anthracycline-containing platinum intervention arm",
+          "basis": "assigned-strategy",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-all-dfs"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 1740,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 9",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "9.1.1 Anthracycline‐containing platinum | 7 | 1740 | Hazard Ratio (IV, Fixed, 95% CI) | 0.69 [0.57, 0.83]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Anthracycline‐free platinum arm",
+          "text": "Both subgroups had a similar impact on DFS (anthracycline‐free intervention: HR 0.59, 95% CI 0.47 to 0.73; anthracycline‐containing intervention: HR 0.69, 95% CI 0.57 to 0.83; Analysis 9.1); there was little evidence of a subgroup difference (P = 0.27)."
+        },
+        "group": "Anthracycline-containing platinum chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (subgroup interaction P = 0.27)"
+        },
+        "estimate": 0.69,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.57,
+          "upper": 0.83
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-sens-no-confound",
+        "timeOrigin": "not-stated",
+        "cohort": "p702-37681577-all-dfs",
+        "endpoint": "Disease-free survival (sensitivity excluding potentially confounding extra treatments)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer excluding Nasr 2015, BrighTNess comparison 1, and bevacizumab arm of CALGB 40603 (11 comparisons)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "nAnalysed": 2572,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 12",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "12.1 Disease‐free survival | 11 | 2572 | Hazard Ratio (IV, Fixed, 95% CI) | 0.60 [0.50, 0.71]"
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance sensitivity meta-analysis"
+        },
+        "estimate": 0.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.5,
+          "upper": 0.71
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-neoadj-dfs",
+        "timeOrigin": "surgery",
+        "cohort": "p702-37681577-neoadj-dfs",
+        "endpoint": "Disease-free survival (neoadjuvant)",
+        "endpointDefinition": "Time from surgery to first local, regional, or distant relapse, diagnosis of a second primary cancer, or death from any cause (includes PFS and TTP).",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer receiving neoadjuvant chemotherapy across 7 RCTs (8 treatment comparisons; all using carboplatin)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Fixed-effect inverse-variance meta-analysis"
+        },
+        "nAnalysed": 1966,
+        "maturity": {
+          "note": "The review calls the 500 events estimated, not observed. Median follow-up across included trials ranged from 36 to 94.8 months; high-certainty GRADE evidence."
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Neoadjuvant therapy › Disease‐free survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Platinum‐based chemotherapy improved DFS compared to non‐platinum‐containing chemotherapy (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 treatment comparisons; high‐certainty evidence; Analysis 1.1; Figure 3). A total of 1966 people were included in the analysis with an estimated 500 DFS events."
+        },
+        "context": {
+          "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+          "text": "Disease‐free survival (DFS), time‐to‐event outcome defined as time from surgery (in neoadjuvant setting) or randomisation (in adjuvant setting) to first date of a local, regional or distant relapse; diagnosis of a second primary cancer; or death from any cause."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (I2 = 30%)"
+        },
+        "estimate": 0.63,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.53,
+          "upper": 0.75
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-adj-dfs",
+        "timeOrigin": "randomization",
+        "cohort": "p702-37681577-adj",
+        "endpoint": "Disease-free survival (adjuvant)",
+        "endpointDefinition": "Time from randomisation to first local, regional, or distant relapse, diagnosis of a second primary cancer, or death from any cause.",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer receiving adjuvant chemotherapy across 4 RCTs (all using carboplatin)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.003,
+          "relation": "equal",
+          "test": "Fixed-effect inverse-variance meta-analysis"
+        },
+        "nAnalysed": 1256,
+        "maturity": {
+          "note": "The review calls the 262 events estimated, not observed. Median follow-up across included trials ranged from 52 to 97.6 months; high-certainty GRADE evidence."
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › Adjuvant therapy › Disease‐free survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Platinum chemotherapy improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; high‐certainty evidence; Analysis 2.1; Figure 3). These studies included 1256 participants, with an estimated 262 DFS events."
+        },
+        "context": {
+          "location": "Methods › Criteria for considering studies for this review › Types of outcome measures › Primary outcomes",
+          "text": "Disease‐free survival (DFS), time‐to‐event outcome defined as time from surgery (in neoadjuvant setting) or randomisation (in adjuvant setting) to first date of a local, regional or distant relapse; diagnosis of a second primary cancer; or death from any cause."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (I2 = 38%)"
+        },
+        "estimate": 0.69,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.54,
+          "upper": 0.88
+        }
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "37681577-renal-impairment",
+        "cohort": "p702-37681577-all-safety",
+        "endpoint": "Grade III/IV renal impairment",
+        "endpointType": "safety",
+        "population": "Early breast cancer RCTs reporting renal impairment (4 studies, 463 participants in the abstract summary)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "source": {
+          "section": "abstract",
+          "location": "Abstract › Main results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Renal impairment was very rare (0.4%, 2 events in 463 participants; note 3 studies reported 0 events in both arms; 4 studies; high-certainty evidence)."
+        },
+        "assessment": "Abstract summary only: 2 events among 463 participants across four studies. The study list, grade, time window and arm counts are not carried by this abstract. INFORM's 2 of 60 versus 0 of 57 (Analysis 3.10, PDF p. 108) is a separate, smaller count.",
+        "groups": [
+          {
+            "group": "All participants across 4 reporting studies",
+            "numerator": 2,
+            "denominator": 463,
+            "percent": 0.4
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "risk-ratio",
+        "id": "37681577-pcr-sens-no-confound",
+        "cohort": "p702-37681577-neoadj-pcr-all",
+        "endpoint": "Pathological complete response (sensitivity excluding potentially confounding extra treatments)",
+        "endpointType": "surrogate",
+        "population": "Sensitivity analysis 12.3, 15 comparisons, 2,959 participants. The title, Results prose and earlier row text say BrighTNess comparison 1 was excluded, but the printed plot (Analysis 12.3, PDF p. 134) lists both BrighTNess comparisons, including comparison 1 (168/316 versus 25/79). The exclusion is therefore not confirmed.",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "nAnalysed": 2959,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 12",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "12.3 Pathological complete response | 15 | 2959 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.49 [1.35, 1.63]"
+        },
+        "sourceConflict": {
+          "text": "The likelihood of pCR was similar when one study with potentially confounding extra treatment (BrighTNess comparison 1) was removed (HR 1.49, 95% CI 1.35 to 1.63).",
+          "location": "Results › Effects of interventions › All studies › Sensitivity analyses › Potentially confounding treatments in intervention arm",
+          "note": "Results prose misprints 'HR 1.49' for the sensitivity pCR effect; Comparison 12.3 confirms this is a Mantel-Haenszel Risk Ratio (1.49, 95% CI 1.35 to 1.63). The plot also lists BrighTNess comparison 1 (168/316 versus 25/79) despite the stated exclusion, and CALGB 40603 appears with the same counts as ADAPT-TN; RR 1.49 is attributed to the printed plot."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Mantel-Haenszel fixed-effect sensitivity meta-analysis"
+        },
+        "estimate": 1.49,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.35,
+          "upper": 1.63
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-hrd-pos",
+        "timeOrigin": "randomization",
+        "cohort": "p702-37681577-adj",
+        "endpoint": "Disease-free survival (HRD-positive subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer with homologous recombination deficiency (12-gene HRR panel) in PATTERN adjuvant RCT",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "HRD-positive (12-gene HRR panel)",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-adj"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 120,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "5.1.1 HRD positive | 1 | 120 | Hazard Ratio (IV, Fixed, 95% CI) | 0.39 [0.15, 1.00]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+          "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants (HRD‐positive: HR 0.39, 95% CI 0.15 to 1.00; HRD negative: HR 0.70, 95% CI 0.42 to 1.15; Analysis 5.1) with no subgroup difference (P = 0.28)."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (single study; subgroup interaction P = 0.28)"
+        },
+        "estimate": 0.39,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.15,
+          "upper": 1
+        },
+        "sourceConflict": {
+          "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants",
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+          "note": "Results give a subgroup-difference P = 0.28. Analysis 5.1 (PDF p. 113) prints 'Chi² = 0.00, df = 1 (P < 0.00001)' together, which is internally inconsistent. The row does not use an unqualified interaction P. The PATTERN-specific 12-gene definition, n = 120/401 and HRs 0.39/0.70 are kept."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "37681577-dfs-hrd-neg",
+        "timeOrigin": "randomization",
+        "cohort": "p702-37681577-adj",
+        "endpoint": "Disease-free survival (HRD-negative subgroup)",
+        "endpointType": "clinical",
+        "population": "Early triple-negative breast cancer without homologous recombination deficiency (12-gene HRR panel) in PATTERN adjuvant RCT",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "HRD-negative (12-gene HRR panel)",
+          "basis": "measured-characteristic",
+          "prespecified": true,
+          "formedAt": "before-randomization",
+          "containedIn": "p702-37681577-adj"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 401,
+        "source": {
+          "section": "full-text",
+          "location": "Comparison 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "5.1.2 HRD negative | 1 | 401 | Hazard Ratio (IV, Fixed, 95% CI) | 0.70 [0.42, 1.15]"
+        },
+        "context": {
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+          "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants (HRD‐positive: HR 0.39, 95% CI 0.15 to 1.00; HRD negative: HR 0.70, 95% CI 0.42 to 1.15; Analysis 5.1) with no subgroup difference (P = 0.28)."
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Fixed-effect inverse-variance meta-analysis (single study; subgroup interaction P = 0.28)"
+        },
+        "estimate": 0.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.42,
+          "upper": 1.15
+        },
+        "sourceConflict": {
+          "text": "There was no evidence of a difference in outcomes between HRD‐positive and HRD‐negative participants",
+          "location": "Results › Effects of interventions › All studies › Subgroup analysis › Disease‐free survival › Homologous recombination deficiency status",
+          "note": "Results give a subgroup-difference P = 0.28. Analysis 5.1 (PDF p. 113) prints 'Chi² = 0.00, df = 1 (P < 0.00001)' together, which is internally inconsistent. The row does not use an unqualified interaction P. The PATTERN-specific 12-gene definition, n = 120/401 and HRs 0.39/0.70 are kept."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "risk-ratio",
+        "id": "37681577-early-cessation",
+        "cohort": "p702-37681577-all-safety",
+        "endpoint": "Early cessation of treatment",
+        "endpointType": "safety",
+        "population": "Early breast cancer RCTs comparing platinum vs non-platinum chemotherapy (16 studies, 17 treatment comparisons)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.01,
+          "relation": "equal",
+          "test": "Mantel-Haenszel fixed-effect meta-analysis"
+        },
+        "nAnalysed": 4178,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Effects of interventions › All studies › Completion of regimens",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+          "text": "Participants receiving platinum chemotherapy were 20% more likely to require early cessation of treatment (RR 1.20, 95% CI 1.04 to 1.38; P = 0.01; I2 = 15%; 16 studies, 17 treatment comparisons; high‐certainty evidence; Analysis 3.3; Figure 6)."
+        },
+        "context": {
+          "location": "Comparison 3",
+          "text": "3.3 Early cessation of treatment | 17 | 4178 | Risk Ratio (M‐H, Fixed, 95% CI) | 1.20 [1.04, 1.38]"
+        },
+        "group": "Platinum-based chemotherapy",
+        "referenceGroup": "Non-platinum-containing chemotherapy",
+        "model": {
+          "type": "other",
+          "name": "Mantel-Haenszel fixed-effect meta-analysis (I2 = 15%)"
+        },
+        "estimate": 1.2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.04,
+          "upper": 1.38
+        },
+        "endpointDefinition": "All-cause early cessation of treatment, including progression and withdrawal. The review's Results call the evidence high certainty and its abstract calls it moderate."
+      }
+    ],
+    "40860669": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg19758859",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.461
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg19758859 row 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg19758859 | High (≥ 0.53) vs. Low (< 0.53) | 0.672 | 0.233-1.940 | 0.461"
+        },
+        "group": "High cg19758859 methylation",
+        "referenceGroup": "Low cg19758859 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.672,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.233,
+          "upper": 1.94
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg01095157",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.717
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg01095157 row 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg01095157 | High (≥ 0.48) vs. Low (< 0.48) | 0.827 | 0.296-2.310 | 0.717"
+        },
+        "group": "High cg01095157 methylation",
+        "referenceGroup": "Low cg01095157 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.827,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.296,
+          "upper": 2.31
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg14534279",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.381
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg14534279 row 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg14534279 | High (≥ 0.43) vs. Low (< 0.43) | 1.610 | 0.553-4.710 | 0.381"
+        },
+        "group": "High cg14534279 methylation",
+        "referenceGroup": "Low cg14534279 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.61,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.553,
+          "upper": 4.71
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg17588293",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.812
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg17588293 row 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg17588293 | High (≥ 0.43) vs. Low (< 0.43) | 0.833 | 0.185-3.740 | 0.812"
+        },
+        "group": "High cg17588293 methylation",
+        "referenceGroup": "Low cg17588293 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.833,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.185,
+          "upper": 3.74
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg06268921",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.069
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg06268921 row 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg06268921 | High (≥ 0.50) vs. Low (< 0.50) | 0.329 | 0.099-1.090 | 0.069"
+        },
+        "group": "High cg06268921 methylation",
+        "referenceGroup": "Low cg06268921 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.329,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.099,
+          "upper": 1.09
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg04016621",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.843
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg04016621 row 6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg04016621 | High (≥ 0.67) vs. Low (< 0.67) | 1.120 | 0.351-3.600 | 0.843"
+        },
+        "group": "High cg04016621 methylation",
+        "referenceGroup": "Low cg04016621 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.12,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.351,
+          "upper": 3.6
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg23247845",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.843
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg23247845 row 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg23247845 | High (≥ 0.58) vs. Low (< 0.58) | 1.120 | 0.351-3.600 | 0.843"
+        },
+        "group": "High cg23247845 methylation",
+        "referenceGroup": "Low cg23247845 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.12,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.351,
+          "upper": 3.6
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os-cg02096552",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.. Table S7 prints HR 5.070, 95% CI 0.658-390, P = .119. The upper limit is markedly inconsistent with a log-symmetric Cox interval around the HR. Flagged for author or source verification; the printed values are not altered. The estimates for cg04016621 and cg23247845 are identical in S7.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.119
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S7, peerj-13-19888-s001.docx, cg02096552 row 8",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg02096552 | High (≥ 0.36) vs. Low (< 0.36) | 5.070 | 0.658-390 | 0.119"
+        },
+        "group": "High cg02096552 methylation",
+        "referenceGroup": "Low cg02096552 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 5.07,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.658,
+          "upper": 390
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-os",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "hypothesisTest": {
+          "pValue": 0.044
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Prognostic effect of candidate markers in tissues",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "Among them, only cg06268921 (≥0.50 vs. <0.50) was significantly associated with both OS and DFS in univariate Cox regression analysis (P < 0.10; Tables S7 and S9). After adjusting for age and stage in multivariate Cox regression analysis, cg06268921 remained significantly associated with OS (HR: 0.249, 95% CI [0.064–0.966], P = 0.044) and DFS (HR: 0.194, 95% CI [0.052–0.727], P = 0.015), suggesting that it served as an independent prognostic factor for TNBC (Tables S8 and S10)."
+        },
+        "group": "High cg06268921 methylation",
+        "referenceGroup": "Low cg06268921 methylation",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox regression",
+          "covariates": [
+            "Age",
+            "Stage"
+          ]
+        },
+        "estimate": 0.249,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.064,
+          "upper": 0.966
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg19758859",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.422
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg19758859 row 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg19758859 | High (≥ 0.53) vs. Low (< 0.53) | 0.667 | 0.248-1.790 | 0.422"
+        },
+        "group": "High cg19758859 methylation",
+        "referenceGroup": "Low cg19758859 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.667,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.248,
+          "upper": 1.79
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg01095157",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.239
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg01095157 row 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg01095157 | High (≥ 0.48) vs. Low (< 0.48) | 0.548 | 0.201-1.490 | 0.239"
+        },
+        "group": "High cg01095157 methylation",
+        "referenceGroup": "Low cg01095157 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.548,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.201,
+          "upper": 1.49
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg14534279",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.771
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg14534279 row 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg14534279 | High (≥ 0.43) vs. Low (< 0.43) | 1.160 | 0.420-3.230 | 0.771"
+        },
+        "group": "High cg14534279 methylation",
+        "referenceGroup": "Low cg14534279 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.16,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.42,
+          "upper": 3.23
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg17588293",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.46
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg17588293 row 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg17588293 | High (≥ 0.43) vs. Low (< 0.43) | 0.621 | 0.176-2.200 | 0.460"
+        },
+        "group": "High cg17588293 methylation",
+        "referenceGroup": "Low cg17588293 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.621,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.176,
+          "upper": 2.2
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg06268921",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.036
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg06268921 row 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg06268921 | High (≥ 0.50) vs. Low (< 0.50) | 0.292 | 0.093-0.923 | 0.036"
+        },
+        "group": "High cg06268921 methylation",
+        "referenceGroup": "Low cg06268921 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 0.292,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.093,
+          "upper": 0.923
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg04016621",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.788
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg04016621 row 6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg04016621 | High (≥ 0.67) vs. Low (< 0.67) | 1.160 | 0.401-3.340 | 0.788"
+        },
+        "group": "High cg04016621 methylation",
+        "referenceGroup": "Low cg04016621 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.16,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.401,
+          "upper": 3.34
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg23247845",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.752
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg23247845 row 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg23247845 | High (≥ 0.58) vs. Low (< 0.58) | 1.190 | 0.411-3.420 | 0.752"
+        },
+        "group": "High cg23247845 methylation",
+        "referenceGroup": "Low cg23247845 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 1.19,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.411,
+          "upper": 3.42
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs-cg02096552",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.255
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Information 1, Table S9, peerj-13-19888-s001.docx, cg02096552 row 8",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "cg02096552 | High (≥ 0.36) vs. Low (< 0.36) | 2.360 | 0.537-10.400 | 0.255"
+        },
+        "group": "High cg02096552 methylation",
+        "referenceGroup": "Low cg02096552 methylation",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox",
+          "name": "Univariate Cox regression"
+        },
+        "estimate": 2.36,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.537,
+          "upper": 10.4
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40860669-dfs",
+        "timeOrigin": "surgery",
+        "cohort": "p705-tcga",
+        "endpoint": "Disease-free survival",
+        "endpointType": "clinical",
+        "population": "TCGA triple-negative breast cancer tissue cohort. Markers were screened at P < .10 in the same cohort before the adjusted model was fitted, so marker selection is exploratory.",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.015
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Prognostic effect of candidate markers in tissues",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374692/",
+          "text": "Among them, only cg06268921 (≥0.50 vs. <0.50) was significantly associated with both OS and DFS in univariate Cox regression analysis (P < 0.10; Tables S7 and S9). After adjusting for age and stage in multivariate Cox regression analysis, cg06268921 remained significantly associated with OS (HR: 0.249, 95% CI [0.064–0.966], P = 0.044) and DFS (HR: 0.194, 95% CI [0.052–0.727], P = 0.015), suggesting that it served as an independent prognostic factor for TNBC (Tables S8 and S10)."
+        },
+        "group": "High cg06268921 methylation",
+        "referenceGroup": "Low cg06268921 methylation",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox regression",
+          "covariates": [
+            "Age",
+            "Stage"
+          ]
+        },
+        "estimate": 0.194,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.052,
+          "upper": 0.727
+        }
+      }
+    ],
+    "41832987": [
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-1",
+        "cohort": "p705-tempus",
+        "endpoint": "Basal PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "All breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 74.7
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 25
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-2",
+        "cohort": "p705-tempus",
+        "endpoint": "Luminal A PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "All breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 62
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 46
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-3",
+        "cohort": "p705-tempus",
+        "endpoint": "Luminal A PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "All breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast to the sporadic group, a statistically significantly higher proportion of basal subtype was noted in gBRCA1 (25% vs 74.7%; P < .001) and luminal A subtype in gATM (46% vs 62%; P = .04) and gCHEK2 (46% vs 75.0%; P < .001) (Figure 1, A and Table S2)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline CHEK2 carriers",
+            "percent": 75
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 46
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-4",
+        "cohort": "p705-tempus",
+        "endpoint": "Basal PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 45.5
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 11.4
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-5",
+        "cohort": "p705-tempus",
+        "endpoint": "Luminal A PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline CHEK2 carriers",
+            "percent": 80.4
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 60.3
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-6",
+        "cohort": "p705-tempus",
+        "endpoint": "Luminal A PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among hormone receptor–positive/ERBB2-negative tumors, compared with sporadic tumors, basal subtype was statistically significantly enriched with gBRCA1 (11.4% vs 45.5%; P < .001) and luminal A with gCHEK2 (60.3% vs 80.4%; P = .006) and a lower proportion of luminal A with gBRCA1 (60.3% vs 22.7%; P < .001) (Figure 1, B and Table S4)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 22.7
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 60.3
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-7",
+        "cohort": "p705-tempus",
+        "endpoint": "Basal PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "Triple-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among triple-negative breast cancer cases, 91.5% of gBRCA1-associated tumors were basal compared with 80.6% in sporadic tumors (P = .06) (Figure 1, C and Table S4)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 91.5
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 80.6
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-8",
+        "cohort": "p705-tempus",
+        "endpoint": "Basal PAM50 subtype",
+        "endpointType": "biomarker",
+        "population": "Black women with breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Distribution of intrinsic PAM50 subtype of breast cancer by GPV carrier status",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "A trend toward enrichment of basal subtype was noted among Black BRCA1 carriers vs sporadic cases (66.7% vs 36.4%; P = .06)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 66.7
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 36.4
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-9",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 84.6
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 29.8
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-10",
+        "cohort": "p705-tempus",
+        "endpoint": "FGFR1 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 35.4
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 12.7
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-11",
+        "cohort": "p705-tempus",
+        "endpoint": "APC somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In hormone receptor–positive/ERBB2-negative cases, compared with sporadic tumors (Figure 2 and Table S8), TP53 alterations were enriched in gBRCA1 carriers (29.8% vs 84.6%; q < 0.001), FGFR1 in gATM carriers (12.7% vs 35.4%; q = 0.04), and APC in gBRCA2 carriers (1.5% vs 10.1%; q = 0.004)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 10.1
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 1.5
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-12",
+        "cohort": "p705-tempus",
+        "endpoint": "PIK3CA somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast, a lower prevalence of PIK3CA alterations was noted in gBRCA2 carriers (34.1% vs 13.0%; q = 0.005) and of TP53 alterations in gCHEK2 carriers (29.8% vs 8.0%; q = 0.02)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 13
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 34.1
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-13",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast, a lower prevalence of PIK3CA alterations was noted in gBRCA2 carriers (34.1% vs 13.0%; q = 0.005) and of TP53 alterations in gCHEK2 carriers (29.8% vs 8.0%; q = 0.02)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline CHEK2 carriers",
+            "percent": 8
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 29.8
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-14",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 6.5
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 29.8
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-15",
+        "cohort": "p705-tempus",
+        "endpoint": "CCND1 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 4.3
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 17.2
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-16",
+        "cohort": "p705-tempus",
+        "endpoint": "FGFR1 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Hormone receptor-positive and ERBB2-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with sporadic tumors, significantly fewer TP53 (29.8% vs 6.5%) alterations were noted in gATM carriers and CCND1 (17.2% vs 4.3%) and FGFR1 (12.7% vs 4.3%) alterations in gBRCA2 carriers, but these values did not meet the threshold for statistical significance after adjusting for multiple testing (Table S8)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 4.3
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 12.7
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-17",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Triple-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among triple-negative breast cancer cases, gBRCA1-associated tumors had a significantly higher proportion of somatic TP53 (68.2% vs 94.6%; q < 0.001) and KMT2D (2.1% vs 12.5%; q = 0.01) alterations compared with sporadic tumors (Figure 2 and Table S8)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 94.6
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 68.2
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-18",
+        "cohort": "p705-tempus",
+        "endpoint": "KMT2D somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Triple-negative breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer clinical subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among triple-negative breast cancer cases, gBRCA1-associated tumors had a significantly higher proportion of somatic TP53 (68.2% vs 94.6%; q < 0.001) and KMT2D (2.1% vs 12.5%; q = 0.01) alterations compared with sporadic tumors (Figure 2 and Table S8)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 12.5
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 2.1
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-19",
+        "cohort": "p705-tempus",
+        "endpoint": "APC somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 12
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 1.7
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-20",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Basal breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 96.7
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 73.1
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-21",
+        "cohort": "p705-tempus",
+        "endpoint": "KMT2D somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Basal breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Compared with the sporadic group, gBRCA2-associated luminal A tumors were enriched for APC alterations (1.7% vs 12.0%; q = 0.01) and gBRCA1-associated basal tumors for TP53 (73.1% vs 96.7%; q = 0.001) and KMT2D (2.2% vs 11.3%; q = 0.02) alterations."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA1 carriers",
+            "percent": 11.3
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 2.2
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-22",
+        "cohort": "p705-tempus",
+        "endpoint": "PIK3CA somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "In contrast, PIK3CA alterations were significantly lower in gBRCA2-associated vs sporadic luminal A tumors (41.4% vs 18.0%; q = 0.02)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline BRCA2 carriers",
+            "percent": 18
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 41.4
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-23",
+        "cohort": "p705-tempus",
+        "endpoint": "TP53 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 10.3
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 27.7
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-24",
+        "cohort": "p705-tempus",
+        "endpoint": "CCND1 somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among gATM-associated luminal A tumors, 10.3% had TP53 alterations and 31.0% had CCND1 alterations vs 27.7% and 16.6% of sporadic tumors, respectively."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline ATM carriers",
+            "percent": 31
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 16.6
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "41832987-tumour-25",
+        "cohort": "p705-tempus",
+        "endpoint": "PTEN somatic alteration",
+        "endpointType": "biomarker",
+        "population": "Basal breast cancer cases in the Tempus cohort",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Landscape of somatic genetic alterations by GPV carrier status and breast cancer intrinsic PAM50 subtype",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Similarly, although not statistically significant (q = 0.06), gPALB2-associated basal tumors were enriched for PTEN alterations (12.3% vs 43.7%) (Table S9)."
+        },
+        "assessment": "Tumour profiling at sequencing",
+        "groups": [
+          {
+            "group": "Germline PALB2 carriers",
+            "percent": 43.7
+          },
+          {
+            "group": "Sporadic cases",
+            "percent": 12.3
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "41832987-luminal",
+        "timeOrigin": "diagnosis",
+        "cohort": "p705-luminal",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Metastatic luminal A breast cancer. Direction unresolved: the Results text reads as favouring gCHEK2 carriers, but Figure 3E and B are reported to label the comparison as sporadic versus gCHEK2, so the printed hazard ratio may be sporadic relative to carriers. The estimate is not inverted by assumption. Exploratory, advanced disease only. Clock starts at diagnosis with delayed entry at the later of diagnosis or sequencing.",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Overall survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among metastatic breast cancer cases, overall survival did not differ in clinical or PAM50 subtypes by GPV status compared with sporadic tumors, except a trend toward improved overall survival was noted for gCHEK2 carriers within luminal A (hazard ratio = 0.55, 95% CI = 0.28 to 1.05) and hormone receptor–positive/ERBB2-negative (hazard ratio = 0.52, 95% CI = 0.19 to 1.39) subtypes (Figure 3)."
+        },
+        "group": "Germline CHEK2 carriers",
+        "referenceGroup": "Sporadic cases",
+        "model": {
+          "type": "cox",
+          "name": "Cox regression with delayed entry at diagnosis or first sequencing, whichever came later"
+        },
+        "estimate": 0.55,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.28,
+          "upper": 1.05
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "41832987-hr",
+        "timeOrigin": "diagnosis",
+        "cohort": "p705-hr",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Metastatic hormone receptor-positive and ERBB2-negative breast cancer. Direction unresolved: the Results text reads as favouring gCHEK2 carriers, but Figure 3E and B are reported to label the comparison as sporadic versus gCHEK2, so the printed hazard ratio may be sporadic relative to carriers. The estimate is not inverted by assumption. Exploratory, advanced disease only. Clock starts at diagnosis with delayed entry at the later of diagnosis or sequencing.",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Overall survival",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453545/",
+          "text": "Among metastatic breast cancer cases, overall survival did not differ in clinical or PAM50 subtypes by GPV status compared with sporadic tumors, except a trend toward improved overall survival was noted for gCHEK2 carriers within luminal A (hazard ratio = 0.55, 95% CI = 0.28 to 1.05) and hormone receptor–positive/ERBB2-negative (hazard ratio = 0.52, 95% CI = 0.19 to 1.39) subtypes (Figure 3)."
+        },
+        "group": "Germline CHEK2 carriers",
+        "referenceGroup": "Sporadic cases",
+        "model": {
+          "type": "cox",
+          "name": "Cox regression with delayed entry at diagnosis or first sequencing, whichever came later"
+        },
+        "estimate": 0.52,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.19,
+          "upper": 1.39
+        }
+      }
+    ],
+    "42636839": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "42636839-t2-stil-ddfs",
+        "timeOrigin": "diagnosis",
+        "cohort": "p701-dixon-douglas-tnbc-clinical",
+        "endpoint": "Distant disease-free survival (DDFS)",
+        "endpointDefinition": "Time from diagnosis to the first occurrence of distant recurrence or death from any cause",
+        "endpointType": "clinical",
+        "population": "Early-stage triple-negative breast cancer patients with complete clinicopathological, sTIL, and cTIL data pooled from seven randomised adjuvant chemotherapy trials (BIG 2-98, E1199, E2197, FinHER, IBCSG 22-00, PACS 01, PACS 04)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "analysisSet": "evaluable",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test"
+        },
+        "nAnalysed": 1356,
+        "followUp": {
+          "statistic": "median",
+          "value": 7.4,
+          "unit": "years",
+          "spread": {
+            "type": "iqr",
+            "lower": 4.3,
+            "upper": 9.7
+          }
+        },
+        "multiplicity": {
+          "adjusted": true,
+          "method": "Holm family-wise error rate correction"
+        },
+        "biomarker": "Pathologist-scored stromal TIL (sTIL)",
+        "compartment": "stroma",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/",
+          "text": "CP + sTILs | 0.70 [0.61; 0.79] | 34.60 | <0.001 | <0.001 | 0.73 [0.66; 0.82] | 33.00 | <0.001 | <0.001 | 0.72 [0.63; 0.82] | 27.72 | <0.001 | <0.001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Model | DDFS HR [95%CI] | DDFS LRT Chi 2 | p | q | IDFS HR [95%CI] | IDFS LRT Chi 2 | p | q | OS HR [95%CI] | OS LRT Chi 2 | p | q"
+        },
+        "context": {
+          "location": "RESULTS",
+          "text": "Of these, 1356 (77.1%) patients had complete clinicopathological data, pathologist sTIL, and cTIL scores available and were included in the final analysis (appendix, page 25). … Median follow-up for the cohort used in the final analysis was 7.4 years (interquartile range 4.3 – 9.7)."
+        },
+        "perUnit": "per 1 SD increase",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox regression with Gaussian frailty for study heterogeneity (CP + sTILs)",
+          "covariates": [
+            "age",
+            "tumour size category",
+            "number of positive nodes",
+            "chemotherapy treatment modality"
+          ]
+        },
+        "hazards": "proportional",
+        "estimate": 0.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.61,
+          "upper": 0.79
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "42636839-t2-stil-idfs",
+        "timeOrigin": "diagnosis",
+        "cohort": "p701-dixon-douglas-tnbc-clinical",
+        "endpoint": "Invasive disease-free survival (IDFS)",
+        "endpointDefinition": "Time from diagnosis to the first occurrence of any recurrence, new cancer, or death from any cause",
+        "endpointType": "clinical",
+        "population": "Early-stage triple-negative breast cancer patients with complete clinicopathological, sTIL, and cTIL data pooled from seven randomised adjuvant chemotherapy trials (BIG 2-98, E1199, E2197, FinHER, IBCSG 22-00, PACS 01, PACS 04)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "analysisSet": "evaluable",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test"
+        },
+        "nAnalysed": 1356,
+        "followUp": {
+          "statistic": "median",
+          "value": 7.4,
+          "unit": "years",
+          "spread": {
+            "type": "iqr",
+            "lower": 4.3,
+            "upper": 9.7
+          }
+        },
+        "multiplicity": {
+          "adjusted": true,
+          "method": "Holm family-wise error rate correction"
+        },
+        "biomarker": "Pathologist-scored stromal TIL (sTIL)",
+        "compartment": "stroma",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/",
+          "text": "CP + sTILs | 0.70 [0.61; 0.79] | 34.60 | <0.001 | <0.001 | 0.73 [0.66; 0.82] | 33.00 | <0.001 | <0.001 | 0.72 [0.63; 0.82] | 27.72 | <0.001 | <0.001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Model | DDFS HR [95%CI] | DDFS LRT Chi 2 | p | q | IDFS HR [95%CI] | IDFS LRT Chi 2 | p | q | OS HR [95%CI] | OS LRT Chi 2 | p | q"
+        },
+        "context": {
+          "location": "RESULTS",
+          "text": "Of these, 1356 (77.1%) patients had complete clinicopathological data, pathologist sTIL, and cTIL scores available and were included in the final analysis (appendix, page 25). … Median follow-up for the cohort used in the final analysis was 7.4 years (interquartile range 4.3 – 9.7)."
+        },
+        "perUnit": "per 1 SD increase",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox regression with Gaussian frailty for study heterogeneity (CP + sTILs)",
+          "covariates": [
+            "age",
+            "tumour size category",
+            "number of positive nodes",
+            "chemotherapy treatment modality"
+          ]
+        },
+        "hazards": "proportional",
+        "estimate": 0.73,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.66,
+          "upper": 0.82
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "42636839-t2-stil-os",
+        "timeOrigin": "diagnosis",
+        "cohort": "p701-dixon-douglas-tnbc-clinical",
+        "endpoint": "Overall survival (OS)",
+        "endpointDefinition": "Time from diagnosis to death",
+        "endpointType": "clinical",
+        "population": "Early-stage triple-negative breast cancer patients with complete clinicopathological, sTIL, and cTIL data pooled from seven randomised adjuvant chemotherapy trials (BIG 2-98, E1199, E2197, FinHER, IBCSG 22-00, PACS 01, PACS 04)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "analysisSet": "evaluable",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test"
+        },
+        "nAnalysed": 1356,
+        "followUp": {
+          "statistic": "median",
+          "value": 7.4,
+          "unit": "years",
+          "spread": {
+            "type": "iqr",
+            "lower": 4.3,
+            "upper": 9.7
+          }
+        },
+        "multiplicity": {
+          "adjusted": true,
+          "method": "Holm family-wise error rate correction"
+        },
+        "biomarker": "Pathologist-scored stromal TIL (sTIL)",
+        "compartment": "stroma",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/",
+          "text": "CP + sTILs | 0.70 [0.61; 0.79] | 34.60 | <0.001 | <0.001 | 0.73 [0.66; 0.82] | 33.00 | <0.001 | <0.001 | 0.72 [0.63; 0.82] | 27.72 | <0.001 | <0.001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Model | DDFS HR [95%CI] | DDFS LRT Chi 2 | p | q | IDFS HR [95%CI] | IDFS LRT Chi 2 | p | q | OS HR [95%CI] | OS LRT Chi 2 | p | q"
+        },
+        "context": {
+          "location": "RESULTS",
+          "text": "Of these, 1356 (77.1%) patients had complete clinicopathological data, pathologist sTIL, and cTIL scores available and were included in the final analysis (appendix, page 25). … Median follow-up for the cohort used in the final analysis was 7.4 years (interquartile range 4.3 – 9.7)."
+        },
+        "perUnit": "per 1 SD increase",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Multivariable Cox regression with Gaussian frailty for study heterogeneity (CP + sTILs)",
+          "covariates": [
+            "age",
+            "tumour size category",
+            "number of positive nodes",
+            "chemotherapy treatment modality"
+          ]
+        },
+        "hazards": "proportional",
+        "estimate": 0.72,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.63,
+          "upper": 0.82
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "tnbc-residual": {
+      "claims": [
+        {
+          "id": "42636839-t3-pctlymph-beyond-stil-idfs-claim",
+          "statement": "In Dixon-Douglas and colleagues' pooled validation cohort of 1356 early-stage triple-negative breast cancer patients (median follow-up 7.4 years, IQR 4.3 to 9.7), after adjusting for clinicopathological factors and pathologist sTIL, each one standard deviation increase in AI-TILs percentage_lymphocyte had an invasive disease-free survival hazard ratio of 0.89 (95% CI 0.80 to 1.00; LRT p = 0.05, Holm q = 0.24). The interval includes 1, so the adjusted result was inconclusive.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ],
+            "neoadjuvantImmunotherapy": [
+              "not-given"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "invasive-disease-free-survival",
+            "timeOrigin": "diagnosis"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "42636839-t3-pctlymph-beyond-stil-idfs",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "paper-mason-cochrane-platinum-early-tnbc-2023",
+      "kind": "paper",
+      "name": "Platinum-based chemotherapy for early triple-negative breast cancer",
+      "aka": [],
+      "tldr": "In a Cochrane systematic review and meta-analysis of 20 randomized controlled trials (21 treatment comparisons; 4468 participants in included efficacy populations and up to 4849 in safety analyses), platinum-based chemotherapy (predominantly carboplatin) improved disease-free survival (neoadjuvant HR 0.63; adjuvant HR 0.69), overall survival (neoadjuvant HR 0.69; adjuvant HR 0.70), and neoadjuvant pathological complete response (RR 1.44), with higher rates of chemotherapy delays, dose reductions, early cessation, and grade III/IV haematological toxicity but no increase in febrile neutropenia, neuropathy, or treatment-related death.",
+      "summary": "Mason and colleagues conducted a Cochrane systematic review and meta-analysis of randomized controlled trials evaluating neoadjuvant or adjuvant platinum-based chemotherapy versus non-platinum chemotherapy in people with early triple-negative breast cancer (TNBC), with electronic searches through 4 April 2022. Twenty published trials (21 treatment comparisons, 4468 participants; 15 neoadjuvant trials, 1 combined neoadjuvant and adjuvant trial, and 4 adjuvant trials) were included, along with 25 ongoing studies. Seventeen trials used carboplatin, two used cisplatin, and one used lobaplatin.\n\nAll trials contributing to the primary neoadjuvant and adjuvant disease-free survival (DFS) and overall survival (OS) meta-analyses used carboplatin. In the neoadjuvant setting, platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001, I2 = 30%; 7 studies, 8 comparisons, 1966 participants, 500 estimated events; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001, I2 = 29%; 7 studies, 8 comparisons, 1973 participants, 307 estimated deaths; high-certainty evidence), and pathological complete response (pCR: RR 1.44, 95% CI 1.31 to 1.59; P = 0.009, I2 = 52%; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence). In the adjuvant setting, platinum-based chemotherapy also improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003, I2 = 38%; 4 studies, 1256 participants, 262 estimated events; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03, I2 = 53%; 4 studies, 1256 participants, 153 estimated deaths; high-certainty evidence).\n\nPrespecified subgroup analyses showed no evidence of differences in DFS by BRCA mutation status (P = 0.76), homologous recombination deficiency status (P = 0.28), lymph node status (P = 0.85), or anthracycline-containing versus anthracycline-free platinum regimens (P = 0.27; OS subgroup P = 0.14). Across all studies, platinum chemotherapy increased chemotherapy delays (RR 2.23), dose reductions (RR 1.77 fixed-effect; RR 2.18 random-effects), early treatment cessation (RR 1.20), and grade III/IV neutropenia (RR 1.53 fixed-effect; RR 1.68 random-effects), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), while febrile neutropenia (RR 1.16), neuropathy (RR 1.22), and treatment-related death (RR 0.58) did not differ significantly. Grade III/IV renal impairment was rare (0.4%, 2 events in 463 participants), and no quality-of-life results were published. The abstract says five studies collected quality-of-life data, while the review body counts differently.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Cochrane Database of Systematic Reviews",
+          "url": "https://doi.org/10.1002/14651858.CD014805.pub2"
+        },
+        {
+          "label": "PubMed 37681577",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37681577/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "carboplatin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cochrane Database of Systematic Reviews",
+      "year": 2023,
+      "doi": "10.1002/14651858.CD014805.pub2",
+      "pmid": "37681577",
+      "authors": "Mason SR, Willson ML, Egger SJ, Beith J, Dear RF, Goodwin A",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10486188",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486188/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "meta-analysis",
+      "studyRole": "primary-report",
+      "findings": [
+        "Neoadjuvant platinum-based chemotherapy improved DFS (HR 0.63, 95% CI 0.53 to 0.75; P < 0.001; 7 studies, 8 comparisons, 1966 participants; high-certainty evidence), OS (HR 0.69, 95% CI 0.55 to 0.86; P = 0.001; 7 studies, 8 comparisons, 1973 participants; high-certainty evidence), and pCR (RR 1.44, 95% CI 1.31 to 1.59; P = 0.009; 15 studies, 16 comparisons, 3083 participants; high-certainty evidence).",
+        "Adjuvant platinum-based chemotherapy improved DFS (HR 0.69, 95% CI 0.54 to 0.88; P = 0.003; 4 studies, 1256 participants; high-certainty evidence) and OS (HR 0.70, 95% CI 0.50 to 0.96; P = 0.03; 4 studies, 1256 participants; high-certainty evidence).",
+        "Subgroup analyses showed no statistically significant interaction for DFS by BRCA mutation status (BRCA wild-type HR 0.65 vs BRCA mutation HR 0.72; P = 0.76), HRD status (P = 0.28), lymph node status (P = 0.85), or anthracycline-free versus anthracycline-containing platinum arms (HR 0.59 vs HR 0.69; P = 0.27).",
+        "Platinum chemotherapy increased treatment delays (RR 2.23, 95% CI 1.70 to 2.94), dose reductions (RR 1.77, 95% CI 1.56 to 2.02; random-effects RR 2.18, 95% CI 1.08 to 4.41), early cessation (RR 1.20, 95% CI 1.04 to 1.38), and grade III/IV neutropenia (RR 1.53), anaemia (RR 8.20), thrombocytopenia (RR 7.59), and nausea (RR 1.89), without increasing febrile neutropenia (RR 1.16), neuropathy (RR 1.22), or treatment-related death (RR 0.58)."
+      ],
+      "whatItMeans": "Pooled evidence from randomized trials establishes that adding carboplatin to neoadjuvant or adjuvant chemotherapy improves both disease-free survival and overall survival in early triple-negative breast cancer overall. Subgroup analyses (BRCA, HRD, nodal status, anthracycline-containing and anthracycline-free regimens) were small and gave no clear evidence of a difference, so the overall benefit should not be assumed in each subgroup. No BRCA-, HRD- or node-specific overall survival results are reported, and the anthracycline strata compare platinum with control within each regimen class, at the cost of higher haematological toxicity and dose modifications.",
+      "caveats": [
+        "Included trials recruited 6 to 16 years before the review and generally predate modern early-TNBC regimens incorporating immunotherapy (such as pembrolizumab), post-neoadjuvant capecitabine for residual disease, and adjuvant PARP inhibitors.",
+        "Several trials enrolled mixed breast cancer subtypes and reported toxicity and treatment completion for the whole study cohort rather than the TNBC subgroup alone, and no eligible trial published quality-of-life outcomes.",
+        "Subgroup analyses for BRCA mutation status (222 carriers in DFS), HRD status (120 HRD-positive participants from one trial), and lymph node status were small and may be underpowered.",
+        "Minor internal reporting discrepancies exist in the published Cochrane text: treatment-related death denominator is printed as 3176 in the Abstract and Comparison 3 versus 3094 in Results text, and three pCR risk ratios in Results prose (carboplatin, lymph node-negative, and confounding-treatment sensitivity) are misprinted with 'HR' instead of 'RR' (verified as Risk Ratio in Comparisons 6, 7, and 12)."
+      ],
+      "participants": 4468
+    },
+    {
+      "id": "paper-dixon-douglas-ai-til-tnbc-2026",
+      "kind": "paper",
+      "name": "Artificial intelligence-based tumour infiltrating lymphocyte quantification in patients with triple-negative breast cancer: an independent validation study",
+      "aka": [],
+      "tldr": "In an independent pooled validation of 1,356 early-stage triple-negative breast cancer patients from seven randomised adjuvant chemotherapy trials (median follow-up 7.4 years), two locked artificial intelligence computational TIL pipelines (five cTIL scores) were each independently prognostic for DDFS, IDFS, and OS after clinicopathological adjustment (DDFS HRs 0.77 to 0.82 per SD), though none added statistically significant prognostic value beyond pathologist-scored stromal TILs after Holm correction.",
+      "summary": "Dixon-Douglas and colleagues (International Immuno-Oncology Biomarker Working Group) independently evaluated two locked artificial intelligence computational tumour-infiltrating lymphocyte (cTIL) pipelines—the AI-TILs pipeline (AI_TIL, percentage_lymphocyte, ITLR) and the MuTILs model (calMeanAnyStroma, calMeanAllStroma)—without retraining or modification. Analytical validity was tested against mean pathologist-scored stromal TILs (sTIL) across 220 digitised H&E whole-slide images from three reproducibility studies (Spearman rho 0.375 to 0.473).\n\nClinical prognostic performance was evaluated in 1,356 patients with early-stage triple-negative breast cancer (of 1,759 collated; 350 excluded for missing digitised slides, then 53 further exclusions including 31 [2.20%] algorithm failures; Figure S2) pooled from seven randomised adjuvant chemotherapy trials (BIG 2-98, E1199, E2197, FinHER, IBCSG 22-00, PACS 01, and PACS 04) with a median follow-up of 7.4 years (IQR 4.3 to 9.7; 398 DDFS events, 481 IDFS events, 361 OS events). In multivariable Cox models adjusted for age, tumour size, nodal status, chemotherapy regimen, and trial heterogeneity (Gaussian frailty), both pathologist sTIL (per one SD increase: DDFS HR 0.70, IDFS HR 0.73, OS HR 0.72; all q < 0.001) and all five cTIL scores were independently associated with improved DDFS (HRs 0.77 to 0.82, q <= 0.001), IDFS (HRs 0.80 to 0.86, q <= 0.01), and OS (HRs 0.79 to 0.87, q <= 0.02).\n\nIn joint models combining clinicopathological factors, sTIL, and each cTIL score, pathologist sTIL retained strong prognostic value beyond every cTIL score (all q < 0.001), whereas no cTIL score maintained statistically significant additive prognostic value beyond sTIL after Holm family-wise error rate correction (nominal p = 0.02 to 0.05 for percentage_lymphocyte, Holm q = 0.10 to 0.24; all other cTIL q >= 0.24). In Supplementary Table S10, adding sTIL raised the 5-year DDFS AUC from 0.66 to 0.69 over clinicopathological factors alone, while single cTIL scores gave smaller or no gains (for IDFS, clinicopathological factors alone and with AI_TIL both round to 0.64). Adding cTIL to clinicopathological factors plus sTIL showed no demonstrated significant incremental gain; the largest change was DDFS 0.69 to 0.70 with percentage_lymphocyte.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "The Lancet Oncology",
+          "url": "https://doi.org/10.1016/S1470-2045(26)00339-6"
+        },
+        {
+          "label": "PubMed 42636839",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42636839/"
+        },
+        {
+          "label": "Full text (NIHMS accepted manuscript)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [
+        "digital-pathology-ai"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "tils"
+      ],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "The Lancet Oncology",
+      "year": 2026,
+      "doi": "10.1016/S1470-2045(26)00339-6",
+      "pmid": "42636839",
+      "authors": "Dixon-Douglas JR, Drubay D, Salgado R, et al.",
+      "reading": {
+        "version": "accepted-manuscript",
+        "source": "PubMed Central",
+        "pmcid": "PMC13644576",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644576/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Across 1,356 early-stage TNBC patients from seven adjuvant chemotherapy trials (median follow-up 7.4 years, IQR 4.3 to 9.7), pathologist sTIL per one SD increase was independently associated with improved DDFS (HR 0.70, 95% CI 0.61 to 0.79; q < 0.001), IDFS (HR 0.73, 95% CI 0.66 to 0.82; q < 0.001), and OS (HR 0.72, 95% CI 0.63 to 0.82; q < 0.001).",
+        "All five locked cTIL scores were independently associated with improved DDFS (HRs 0.77 to 0.82 per SD, all q <= 0.001), IDFS (HRs 0.80 to 0.86 per SD, all q <= 0.01), and OS (HRs 0.79 to 0.87 per SD, all q <= 0.02) after clinicopathological adjustment; percentage_lymphocyte showed the strongest single-score cTIL associations (DDFS HR 0.77, IDFS HR 0.80, OS HR 0.79; all q < 0.001).",
+        "In joint models adjusted for clinicopathological factors and pathologist sTIL, none of the five cTIL scores retained statistically significant additive prognostic value after Holm correction (percentage_lymphocyte DDFS HR 0.87, p = 0.02, q = 0.10; IDFS HR 0.89, p = 0.05, q = 0.24; OS HR 0.88, p = 0.04, q = 0.19; all other cTIL scores q >= 0.24), whereas sTIL remained strongly prognostic beyond every cTIL score (all q < 0.001).",
+        "In the 220-slide analytical cohort, cTIL scores showed modest correlation with mean pathologist sTIL scores (Spearman rho 0.375 to 0.473)."
+      ],
+      "whatItMeans": "Locked AI-based computational TIL tools can independently stratify recurrence and survival risk in early-stage triple-negative breast cancer without retraining, supporting their potential use where trained pathologist TIL scoring is unavailable, though they do not yet add prognostic accuracy beyond expert pathologist sTIL scoring and lack validated clinical cut-offs.",
+      "caveats": [
+        "Retrospective complete-case analysis of 1,356 of 1,759 collated patients from seven historical adjuvant chemotherapy trials (accrual 1997 to 2012) predating neoadjuvant chemo-immunotherapy; 350 patients (19.9%) lacked digitised slides and a further 53 were excluded, including 31 (2.20%) with algorithm failures (reasons may overlap).",
+        "This study evaluated continuous TIL scores and was not designed to define clinical cut-offs; exploratory dichotomisation at the 75th centile yielded low sensitivity compared with the 30% sTIL cut-off, and neither sTIL nor cTIL significantly improved calibration (ICI) or net clinical benefit across the unselected cohort.",
+        "Moderate collinearity between sTIL and cTIL may attenuate additive cTIL effects in joint models, and hybrid human-in-the-loop deployment was not tested.",
+        "Read from the NIHMS author accepted manuscript in PubMed Central (PMC13644576); the publisher's Supplementary Appendix (mmc1.pdf) was readable even though the PMC (HTTP 404) and Europe PMC (HTTP 500) routes failed. Tables S9 and S10 (appendix pp. 21 and 22) give discordant-group 5-year probabilities and 5-year AUCs, and Figure S2 (p. 25) reconciles 1,759 collated patients to 1,409 after 350 missing slides, then to 1,356 after 53 exclusions."
+      ],
+      "participants": 1356
+    },
+    {
+      "id": "paper-park-nac-dynamic-immune-breast-2020",
+      "kind": "paper",
+      "name": "Chemotherapy induces dynamic immune responses in breast cancers that impact treatment outcome",
+      "aka": [],
+      "tldr": "In a prospective longitudinal cohort of 146 breast cancer patients treated with neoadjuvant chemotherapy (NCT02591966; 55/146 [38%] achieving pCR), one cycle of chemotherapy induced a surge in tumour-infiltrating lymphocytes (TILs) and immune-stimulatory T-cell fractions before residual tumours became immune-suppressed at surgery; on-treatment TIL density and intraepithelial TIL expansion in triple-negative breast cancer were associated with pCR.",
+      "summary": "Park and colleagues prospectively recruited 210 patients with invasive breast carcinoma at Samsung Medical Center (NCT02591966) treated with standard neoadjuvant chemotherapy (four cycles of doxorubicin plus cyclophosphamide followed by four cycles of docetaxel, with trastuzumab added for HER2-positive disease) and profiled 281 serial tumour biopsies from 146 patients (110 longitudinal pairs) collected pre-treatment (T1), three weeks after the first cycle (T2), and at surgery for residual disease (T3).\n\nAcross the 146 analysed patients, 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease (RD). RNA sequencing covered 227 samples from 136 patients (22% [30/136] ER+/HER2-, 20% [27/136] ER+/HER2+, 20% [27/136] HER2+/ER-, and 38% [52/136] triple-negative), including 112 baseline T1 cases (42 [37.5%] pCR, 70 [62.5%] RD) and 68 paired T1–T2 cases (21 pCR, 47 RD).\n\nDigital H&E image analysis showed TIL density rose from T1 to T2 in most tumours and fell below baseline at surgery. Among pCR cases, TIL density increased from T1 to T2 in 12 of 15 (80%) triple-negative and 14 of 21 (Supplementary Table 3 prints 67%; the text prints 64%) non-triple-negative tumours; among RD cases, TILs increased in 15 of 18 (Supplementary Table 3 prints 83%; the text prints 85%) triple-negative tumours but decreased in 27 of 44 (printed as 62%) non-triple-negative tumours. Relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) rose after cycle 1. Unsupervised clustering defined cold, warm, and hot immune states associated with subtype (p = 1.7e-03), timepoint (p = 9.4e-06), and response (p = 8.5e-04); 20 of 26 (77%) warm tumours turned hot at T2, and 10 of 11 (91%) hot tumours at T2 switched to warm or cold at T3. None of 10 patients whose tumours remained immune cold at T1 and T2 achieved pCR, versus 11 of 24 (45.8%) whose tumours shifted to a more immune-stimulated state (p = 0.097). In triple-negative breast cancer, NAC response was associated with T1 TILs (p = 0.0071), T2 TILs (p = 0.024), delta TIL density (p = 0.038), and intraepithelial TIL expansion from T1 to T2 (p = 4.06e-05).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Nature Communications",
+          "url": "https://doi.org/10.1038/s41467-020-19933-0"
+        },
+        {
+          "label": "PubMed 33268821",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33268821/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT02591966",
+          "url": "https://clinicaltrials.gov/study/NCT02591966"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "tils"
+      ],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive",
+        "breast-her2-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2020,
+      "doi": "10.1038/s41467-020-19933-0",
+      "pmid": "33268821",
+      "authors": "Park YH, Lal S, Lee JE, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC7710739",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710739/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "Of 146 patients with invasive breast carcinoma profiled across 281 serial biopsies during neoadjuvant AC-T or AC-TH chemotherapy (NCT02591966), 55 (38%) achieved pathologic complete response (pCR) and 91 (62%) had residual disease.",
+        "After one cycle of neoadjuvant chemotherapy (T2), relative fractions of CD4+ memory T cells (p = 3.18e-06) and CD8+ T cells (p = 0.0072) increased, and 20 of 26 (77%) baseline immune-warm tumours converted to immune-hot, whereas 10 of 11 (91%) immune-hot tumours at T2 switched to warm or cold in residual disease at surgery (T3).",
+        "None of 10 patients (0/10) whose tumours remained immune cold at both T1 and T2 achieved pCR, compared with 11 of 24 (45.8%) whose tumours transitioned to a more immune-stimulated state on-treatment (p = 0.097).",
+        "In triple-negative breast cancer, pathologic response to neoadjuvant chemotherapy was associated with baseline T1 TILs (p = 0.0071), on-treatment T2 TILs (p = 0.024), T1-to-T2 delta TIL density (p = 0.038), and intraepithelial TIL expansion into tumour nests (p = 4.06e-05).",
+        "Cytolytic activity (CYT) scores were positively correlated between paired T1 and T2 biopsies overall (rho = 0.59, p = 2.8e-07), in HER2-positive tumours (rho = 0.69, p = 0.012), and in triple-negative tumours (rho = 0.52, p = 0.012)."
+      ],
+      "whatItMeans": "A single cycle of neoadjuvant chemotherapy can transiently boost intratumoral T-cell infiltration in breast cancer—especially in triple-negative disease—before residual tumours become immune-suppressed at surgery, suggesting early on-treatment biopsies capture dynamic immune predictors of pathologic response.",
+      "caveats": [
+        "Single-institution observational biomarker study (Samsung Medical Center, NCT02591966) without an immunotherapy arm or randomised comparison; long-term survival outcomes (EFS/OS) are not reported.",
+        "Of 210 recruited patients, 146 were analysed with histopathology/WTS (136 with RNA-Seq, 68 with paired T1–T2 RNA-Seq), and surgery (T3) biopsies were restricted to patients with residual disease.",
+        "Several printed TIL-change percentages in Results differ slightly from their accompanying fractions (14/21 printed as 64% [exact 66.7%], 15/18 printed as 85% [exact 83.3%], and 27/44 printed as 62% [exact 61.4%]).",
+        "Authors affiliated with Pfizer Inc. participated in the study and declared Pfizer employment/stockholdings."
+      ],
+      "participants": 146,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT02591966",
+          "url": "https://clinicaltrials.gov/study/NCT02591966"
+        }
+      ]
+    }
+  ]
+}

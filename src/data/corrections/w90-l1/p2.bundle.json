@@ -1,0 +1,4768 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "p2",
+  "wave": "90",
+  "paperResults": {
+    "31221782": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-pollux-itt-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p563-pollux-itt",
+        "endpoint": "Progression-free survival (POLLUX ITT)",
+        "endpointType": "clinical",
+        "population": "POLLUX ITT population: relapsed or refractory multiple myeloma after at least one prior line of therapy (n=569; clinical cut-off March 7, 2017)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified-log-rank"
+        },
+        "nAnalysed": 569,
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was significantly prolonged with D-Rd versus Rd in the ITT population (median: not reached versus 17.5 months; HR, 0.41; 95% CI, 0.31-0.53; P<0.0001; Figure 2A),20 with 18-month PFS rates of 75.3% and 48.5%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "group": "D-Rd",
+        "referenceGroup": "Rd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.41,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.31,
+          "upper": 0.53
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-pollux-75plus-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pollux-75plus",
+        "endpoint": "Progression-free survival (POLLUX, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "POLLUX subgroup aged 75 years or older with relapsed or refractory multiple myeloma (D-Rd n=29, Rd n=35)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 75 years or older",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "POLLUX ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0042,
+          "relation": "equal",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "Similarly, PFS was significantly prolonged with D-Rd compared with Rd in patients aged ≥75 years (median: 28.9 versus 11.4 months; HR, 0.27; 95% CI, 0.10-0.69; P=0.0042; Figure 2A), with 18-month PFS rates of 86.2% versus 36.9%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "group": "D-Rd",
+        "referenceGroup": "Rd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.27,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.1,
+          "upper": 0.69
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31221782-pollux-75plus-pfs-median",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pollux-75plus",
+        "endpoint": "Median progression-free survival (POLLUX, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "POLLUX subgroup aged 75 years or older with relapsed or refractory multiple myeloma (D-Rd n=29, Rd n=35)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 75 years or older",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "POLLUX ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0042,
+          "relation": "equal",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "Similarly, PFS was significantly prolonged with D-Rd compared with Rd in patients aged ≥75 years (median: 28.9 versus 11.4 months; HR, 0.27; 95% CI, 0.10-0.69; P=0.0042; Figure 2A), with 18-month PFS rates of 86.2% versus 36.9%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "D-Rd",
+            "n": 29,
+            "median": 28.9
+          },
+          {
+            "group": "Rd",
+            "n": 35,
+            "median": 11.4
+          }
+        ]
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "31221782-pollux-75plus-pfs-18m",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pollux-75plus",
+        "endpoint": "18-month progression-free survival (POLLUX, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "POLLUX subgroup aged 75 years or older with relapsed or refractory multiple myeloma (D-Rd n=29, Rd n=35)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 75 years or older",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "POLLUX ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "Similarly, PFS was significantly prolonged with D-Rd compared with Rd in patients aged ≥75 years (median: 28.9 versus 11.4 months; HR, 0.27; 95% CI, 0.10-0.69; P=0.0042; Figure 2A), with 18-month PFS rates of 86.2% versus 36.9%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "landmark": {
+          "value": 18,
+          "unit": "months"
+        },
+        "estimand": "event-free",
+        "groups": [
+          {
+            "group": "D-Rd",
+            "percent": 86.2,
+            "n": 29
+          },
+          {
+            "group": "Rd",
+            "percent": 36.9,
+            "n": 35
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-pollux-65-74-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pollux-65-74",
+        "endpoint": "Progression-free survival (POLLUX, age 65 to 74 years)",
+        "endpointType": "clinical",
+        "population": "POLLUX subgroup aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Rd n=124, Rd n=108)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 65 to 74 years",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "POLLUX ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was also significantly prolonged with D-Rd versus Rd in patients aged 65 to 74 years (median: not reached versus 17.1 months; HR, 0.40; 95% CI, 0.27-0.60; P<0.0001; Figure 2B), with 18-month PFS rates of 72.0% and 48.7%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "group": "D-Rd",
+        "referenceGroup": "Rd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.27,
+          "upper": 0.6
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "31221782-pollux-65-74-pfs-18m",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pollux-65-74",
+        "endpoint": "18-month progression-free survival (POLLUX, age 65 to 74 years)",
+        "endpointType": "clinical",
+        "population": "POLLUX subgroup aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Rd n=124, Rd n=108)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 65 to 74 years",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "POLLUX ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "followUp": {
+          "statistic": "median",
+          "value": 25.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was also significantly prolonged with D-Rd versus Rd in patients aged 65 to 74 years (median: not reached versus 17.1 months; HR, 0.40; 95% CI, 0.27-0.60; P<0.0001; Figure 2B), with 18-month PFS rates of 72.0% and 48.7%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "At the clinical cut-off date of March 7, 2017, the median (range) duration of follow-up was 25.4 (0-32.7) months for POLLUX. Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "landmark": {
+          "value": 18,
+          "unit": "months"
+        },
+        "estimand": "event-free",
+        "groups": [
+          {
+            "group": "D-Rd",
+            "percent": 72,
+            "n": 124
+          },
+          {
+            "group": "Rd",
+            "percent": 48.7,
+            "n": 108
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-castor-itt-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p561-castor-itt",
+        "endpoint": "Progression-free survival (CASTOR ITT)",
+        "endpointType": "clinical",
+        "population": "CASTOR ITT population: relapsed or refractory multiple myeloma after at least one prior line of therapy (n=498; clinical cut-off January 11, 2017)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified-log-rank"
+        },
+        "nAnalysed": 498,
+        "followUp": {
+          "statistic": "median",
+          "value": 19.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was significantly prolonged with D-Vd versus Vd in the ITT population (median: 16.7 versus 7.1 months; HR, 0.31; 95% CI, 0.24-0.39; P<0.0001; Figure 2C), with 18-month PFS rates of 48.0% versus 7.9%, respectively.21"
+        },
+        "context": {
+          "location": "Results",
+          "text": "The clinical cut-off date for CASTOR was January 11, 2017, conferring a median (range) duration of follow-up of 19.4 (0-27.7) months. Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+        },
+        "group": "D-Vd",
+        "referenceGroup": "Vd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.31,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.24,
+          "upper": 0.39
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-castor-75plus-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-castor-75plus",
+        "endpoint": "Progression-free survival (CASTOR, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "CASTOR subgroup aged 75 years or older with relapsed or refractory multiple myeloma (D-Vd n=23, Vd n=35)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 75 years or older",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "CASTOR ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0022,
+          "relation": "equal",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 19.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "Similarly, PFS was significantly prolonged with D-Vd compared with Vd in patients aged ≥75 years (median: 17.9 versus 8.1 months; HR, 0.26; 95% CI, 0.10- 0.65; P=0.0022; Figure 2C), with 18-month PFS rates of 45.8% versus 0%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "The clinical cut-off date for CASTOR was January 11, 2017, conferring a median (range) duration of follow-up of 19.4 (0-27.7) months. Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+        },
+        "group": "D-Vd",
+        "referenceGroup": "Vd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.26,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.1,
+          "upper": 0.65
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31221782-castor-75plus-pfs-median",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-castor-75plus",
+        "endpoint": "Median progression-free survival (CASTOR, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "CASTOR subgroup aged 75 years or older with relapsed or refractory multiple myeloma (D-Vd n=23, Vd n=35)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 75 years or older",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "CASTOR ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0022,
+          "relation": "equal",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 19.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "Similarly, PFS was significantly prolonged with D-Vd compared with Vd in patients aged ≥75 years (median: 17.9 versus 8.1 months; HR, 0.26; 95% CI, 0.10- 0.65; P=0.0022; Figure 2C), with 18-month PFS rates of 45.8% versus 0%, respectively."
+        },
+        "context": {
+          "location": "Results",
+          "text": "The clinical cut-off date for CASTOR was January 11, 2017, conferring a median (range) duration of follow-up of 19.4 (0-27.7) months. Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "D-Vd",
+            "n": 23,
+            "median": 17.9
+          },
+          {
+            "group": "Vd",
+            "n": 35,
+            "median": 8.1
+          }
+        ]
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31221782-castor-65-74-pfs-hr",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-castor-65-74",
+        "endpoint": "Progression-free survival (CASTOR, age 65 to 74 years)",
+        "endpointType": "clinical",
+        "population": "CASTOR subgroup aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Vd n=96, Vd n=87)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 65 to 74 years",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "CASTOR ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 19.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was also significantly prolonged for D-Vd versus Vd in patients aged 65 to 74 years (median: 18.9 versus 6.1 months; HR, 0.25; 95% CI, 0.16-0.40; P<0.0001; Figure 2D)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "The clinical cut-off date for CASTOR was January 11, 2017, conferring a median (range) duration of follow-up of 19.4 (0-27.7) months. Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+        },
+        "group": "D-Vd",
+        "referenceGroup": "Vd",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "name": "Stratified Cox proportional-hazards model"
+        },
+        "estimate": 0.25,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.16,
+          "upper": 0.4
+        }
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31221782-castor-65-74-pfs-median",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-castor-65-74",
+        "endpoint": "Median progression-free survival (CASTOR, age 65 to 74 years)",
+        "endpointType": "clinical",
+        "population": "CASTOR subgroup aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Vd n=96, Vd n=87)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Age 65 to 74 years",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "CASTOR ITT population with relapsed or refractory multiple myeloma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified-log-rank"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 19.4,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "PFS was also significantly prolonged for D-Vd versus Vd in patients aged 65 to 74 years (median: 18.9 versus 6.1 months; HR, 0.25; 95% CI, 0.16-0.40; P<0.0001; Figure 2D)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "The clinical cut-off date for CASTOR was January 11, 2017, conferring a median (range) duration of follow-up of 19.4 (0-27.7) months. Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "D-Vd",
+            "n": 96,
+            "median": 18.9
+          },
+          {
+            "group": "Vd",
+            "n": 87,
+            "median": 6.1
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31221782-pollux-75plus-grade34-teae",
+        "cohort": "p678-pollux-75plus",
+        "endpoint": "Grade 3 or 4 treatment-emergent adverse events (POLLUX, age 75 years or older)",
+        "endpointType": "safety",
+        "population": "POLLUX safety subgroup aged 75 years or older (D-Rd n=29, Rd n=35)",
+        "groupBasis": "received-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "In POLLUX, among patients aged ≥75 years, grade 3/4 TEAE occurred in 25 (86.2%) and 27 (77.1%) patients in the D-Rd and Rd treatment groups, respectively (Table 3)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "assessment": "Grade 3 or 4 treatment-emergent adverse events in the safety population",
+        "groups": [
+          {
+            "group": "D-Rd",
+            "percent": 86.2,
+            "numerator": 25,
+            "denominator": 29
+          },
+          {
+            "group": "Rd",
+            "percent": 77.1,
+            "numerator": 27,
+            "denominator": 35
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31221782-pollux-75plus-discontinuation",
+        "cohort": "p678-pollux-75plus",
+        "endpoint": "Treatment discontinuation (all-cause, POLLUX, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "POLLUX treated subgroup aged 75 years or older (D-Rd n=29, Rd n=35)",
+        "groupBasis": "received-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "In POLLUX, nine (31.0%) patients aged ≥75 years who were treated with D-Rd and 24 (68.6%) patients who were treated with Rd discontinued treatment."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+        },
+        "assessment": "All-cause treatment discontinuation among treated patients aged 75 years or older",
+        "groups": [
+          {
+            "group": "D-Rd",
+            "percent": 31,
+            "numerator": 9,
+            "denominator": 29
+          },
+          {
+            "group": "Rd",
+            "percent": 68.6,
+            "numerator": 24,
+            "denominator": 35
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31221782-castor-75plus-grade34-teae",
+        "cohort": "p678-castor-75plus-safety",
+        "endpoint": "Grade 3 or 4 treatment-emergent adverse events (CASTOR, age 75 years or older)",
+        "endpointType": "safety",
+        "population": "CASTOR safety subgroup aged 75 years or older (D-Vd treated n=20, Vd treated n=35; 3 of 23 randomised to D-Vd were untreated)",
+        "groupBasis": "received-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "In CASTOR, among patients aged ≥75 years, grade 3/4 TEAE were reported in 18 (90.0%) and 26 (74.3%) patients in the D-Vd and Vd treatment groups, respectively (Table 3)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years. … Among patients aged ≥75 years who were randomized to D-Vd, 3 (13.0%) did not receive treatment."
+        },
+        "assessment": "Grade 3 or 4 treatment-emergent adverse events in the safety population",
+        "groups": [
+          {
+            "group": "D-Vd",
+            "percent": 90,
+            "numerator": 18
+          },
+          {
+            "group": "Vd",
+            "percent": 74.3,
+            "numerator": 26,
+            "denominator": 35
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31221782-castor-75plus-discontinuation",
+        "cohort": "p678-castor-75plus-safety",
+        "endpoint": "Treatment discontinuation (all-cause, CASTOR, age 75 years or older)",
+        "endpointType": "clinical",
+        "population": "CASTOR treated subgroup aged 75 years or older (D-Vd treated n=20, Vd treated n=35)",
+        "groupBasis": "received-treatment",
+        "analysis": "exploratory",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012498/",
+          "text": "In CASTOR, 11 (55.0%) patients aged ≥75 years who received D-Vd and 15 (42.9%) patients who were treated with Vd discontinued treatment."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years. … Among patients aged ≥75 years who were randomized to D-Vd, 3 (13.0%) did not receive treatment."
+        },
+        "assessment": "All-cause treatment discontinuation among treated patients aged 75 years or older",
+        "groups": [
+          {
+            "group": "D-Vd",
+            "percent": 55,
+            "numerator": 11
+          },
+          {
+            "group": "Vd",
+            "percent": 42.9,
+            "numerator": 15,
+            "denominator": 35
+          }
+        ]
+      }
+    ],
+    "31492766": [
+      {
+        "kind": "continuous-summary",
+        "id": "31492766-skindex-composite",
+        "cohort": "p679-egf-qol",
+        "endpoint": "Maximum change in Skindex-16 composite score from baseline",
+        "endpointType": "patient-reported",
+        "population": "Patients with Skindex-16 quality-of-life data available (n=74)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.008,
+          "relation": "equal",
+          "test": "Kruskal-Wallis test across three arms"
+        },
+        "nAnalysed": 74,
+        "source": {
+          "section": "abstract",
+          "location": "Abstract",
+          "text": "Maximum changes in composite scores by Skindex-16 after treatment were significantly different among arms (mean ± SD: -5.2 ± 8.6 for arm 1, -11.7 ± 14.2 for arm 2, and - 18.6 ± 17.7 for arm 3; p = .008)."
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "Quality of life (QoL) was assessed for 74 patients."
+        },
+        "measure": "Skindex-16 composite score change (0 to 100 scale; negative indicates improvement)",
+        "measureUnit": "points",
+        "timepoint": "Maximum change after treatment",
+        "groups": [
+          {
+            "group": "Arm 1: Placebo",
+            "summary": {
+              "statistic": "mean",
+              "value": -5.2,
+              "spread": {
+                "type": "sd",
+                "value": 8.6
+              }
+            }
+          },
+          {
+            "group": "Arm 2: EGF ointment 1 ppm",
+            "summary": {
+              "statistic": "mean",
+              "value": -11.7,
+              "spread": {
+                "type": "sd",
+                "value": 14.2
+              }
+            }
+          },
+          {
+            "group": "Arm 3: EGF ointment 20 ppm",
+            "summary": {
+              "statistic": "mean",
+              "value": -18.6,
+              "spread": {
+                "type": "sd",
+                "value": 17.7
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31492766-erse-rr-egfr-tki",
+        "cohort": "p679-egf-tki",
+        "endpoint": "ERSE response rate in EGFR TKI-treated subgroup",
+        "endpointType": "clinical",
+        "population": "Patients treated with EGFR TKIs (n=37)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Patients treated with EGFR tyrosine kinase inhibitors",
+          "basis": "measured-characteristic",
+          "containedIn": "Evaluable ERSE trial cohort (n=80)"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.209,
+          "relation": "equal",
+          "test": "Results text attributes P = .209 to the three arms in 37 EGFR-TKI patients. The population and contrast behind it are unresolved: supplemental online Figure 2 was not independently re-read"
+        },
+        "nAnalysed": 37,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Efficacy of EGF Ointment",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+          "text": "In patients treated with EGFR TKIs (n = 37), RR was 50.0% in arm 1, 72.7% in arm 2, and 78.6% in arm 3 (p = .209; supplemental online Fig. 2)."
+        },
+        "assessment": "Response rate across treatment arms in EGFR TKI subgroup",
+        "groups": [
+          {
+            "group": "Arm 1: Placebo",
+            "percent": 50
+          },
+          {
+            "group": "Arm 2: EGF ointment 1 ppm",
+            "percent": 72.7
+          },
+          {
+            "group": "Arm 3: EGF ointment 20 ppm",
+            "percent": 78.6
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31492766-erse-rr-no-concomitant",
+        "cohort": "p679-egf-no-concomitant",
+        "endpoint": "ERSE response rate in patients without concomitant oral medication",
+        "endpointType": "clinical",
+        "population": "Patients not receiving concomitant oral medication for ERSEs (n=66)",
+        "groupBasis": "received-treatment",
+        "subgroup": {
+          "definition": "Not receiving concomitant oral medication for ERSEs",
+          "basis": "received-treatment",
+          "containedIn": "Evaluable ERSE trial cohort (n=80)",
+          "formedAt": "after-randomization"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.07,
+          "relation": "equal"
+        },
+        "nAnalysed": 66,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Efficacy of EGF Ointment",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+          "text": "In patients not receiving concomitant oral medication for the management of ERSEs (n = 66), RR in arm 2 (60.9%) or arm 3 (77.3%) was higher than that in arm 1 (42.9%, p = .070; test for trend, p = .066), although it was not significantly higher."
+        },
+        "assessment": "Response rate across treatment arms in subgroup without concomitant oral ERSE medication",
+        "groups": [
+          {
+            "group": "Arm 1: Placebo",
+            "percent": 42.9
+          },
+          {
+            "group": "Arm 2: EGF ointment 1 ppm",
+            "percent": 60.9
+          },
+          {
+            "group": "Arm 3: EGF ointment 20 ppm",
+            "percent": 77.3
+          }
+        ]
+      }
+    ],
+    "31537689": [
+      {
+        "kind": "reported-percentage",
+        "id": "31537689-tp53-disruption-prevalence",
+        "cohort": "p679-mcl0208-mol",
+        "endpoint": "TP53 disruption (mutation or deletion) prevalence",
+        "endpointType": "biomarker",
+        "population": "FIL-MCL0208 molecular cohort: young fit advanced-stage MCL patients evaluable for mutations and copy number abnormalities (n=186)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 186,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Description of genomic alterations",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+          "text": "TP53 was inactivated by mutations or deletions in 31 of 186 (16.6%) cases, including 8 of 186 (4.3%) mutated/deleted cases, 16 of 186 (8.6%) deleted but not mutated cases, and 7 of 186 (3.7%) mutated but not deleted cases."
+        },
+        "assessment": "Targeted NGS and copy number analysis of baseline CD19+ sorted bone marrow tumor DNA",
+        "groups": [
+          {
+            "group": "FIL-MCL0208 molecular cohort",
+            "percent": 16.6,
+            "numerator": 31,
+            "denominator": 186
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31537689-kmt2d-disruption-prevalence",
+        "cohort": "p679-mcl0208-mol",
+        "endpoint": "KMT2D inactivation (mutation or deletion) prevalence",
+        "endpointType": "biomarker",
+        "population": "FIL-MCL0208 molecular cohort: young fit advanced-stage MCL patients evaluable for mutations and copy number abnormalities (n=186)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "nAnalysed": 186,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Description of genomic alterations",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+          "text": "KMT2D was inactivated by mutations or deletions in 25 of 186 (13.4%) cases, including 1 of 186 (<1%) mutated/deleted case, 2 of 186 (<1%) deleted but non mutated cases, and 22 of 186 (11.8%) mutated but not deleted cases."
+        },
+        "assessment": "Targeted NGS and copy number analysis of baseline CD19+ sorted bone marrow tumor DNA",
+        "groups": [
+          {
+            "group": "FIL-MCL0208 molecular cohort",
+            "percent": 13.4,
+            "numerator": 25,
+            "denominator": 186
+          }
+        ]
+      }
+    ],
+    "31600365": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-gastrectomy-os-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "Overall survival (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 221,
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "221 (43.6%) had undergone gastrectomy (147 randomized to FTD/TPI and 74 to placebo)"
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.57,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.41,
+          "upper": 0.79
+        },
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31600365-gastrectomy-os-median",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "Overall survival (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "n": 147,
+            "median": 6,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 4.6,
+              "upper": 7
+            }
+          },
+          {
+            "group": "Placebo",
+            "n": 74,
+            "median": 3.4,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 2.7,
+              "upper": 3.8
+            }
+          }
+        ],
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "31600365-gastrectomy-os-12mo",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "12-month overall survival (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "12 mo | 20 (12-28) | 9 (3-19) | NA | 22 (16-30) | 16 (8-26) | NA"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "landmark": {
+          "value": 12,
+          "unit": "months"
+        },
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "percent": 20,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 12,
+              "upper": 28
+            },
+            "n": 147
+          },
+          {
+            "group": "Placebo",
+            "percent": 9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 3,
+              "upper": 19
+            },
+            "n": 74
+          }
+        ],
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-gastrectomy-pfs-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "Progression-free survival (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 221,
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "221 (43.6%) had undergone gastrectomy (147 randomized to FTD/TPI and 74 to placebo)"
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.48,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.35,
+          "upper": 0.65
+        },
+        "endpointDefinition": "PFS is the time from randomization to investigator-assessed radiological progression or death (Supplement 1 p. 63, §13.2.2)"
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31600365-gastrectomy-pfs-median",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "Progression-free survival (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "n": 147,
+            "median": 2.2,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1.9,
+              "upper": 3
+            }
+          },
+          {
+            "group": "Placebo",
+            "n": 74,
+            "median": 1.8,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1.7,
+              "upper": 1.9
+            }
+          }
+        ],
+        "endpointDefinition": "PFS is the time from randomization to investigator-assessed radiological progression or death (Supplement 1 p. 63, §13.2.2)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-gastrectomy-ecog-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-gastrectomy-itt",
+        "endpoint": "Time to deterioration of ECOG performance status to 2 or higher (gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Previous gastrectomy (total or partial)",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 221,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Efficacy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "For the median time to deterioration of ECOG performance status to 2 or higher in the FTD/TPI group vs placebo group, the HR was 0.63 (95% CI, 0.46-0.87) in the gastrectomy subgroup and 0.74 (95% CI, 0.56-0.98) in the no gastrectomy subgroup."
+        },
+        "context": {
+          "location": "Results › Patient Disposition and Demographics",
+          "text": "Of the 221 patients with previous gastrectomy, 153 (69.2%) had undergone total resection and 56 (25.3%) had undergone partial resection; resection status was unknown for 12 patients (5.4%)."
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.63,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.46,
+          "upper": 0.87
+        },
+        "endpointDefinition": "Time to ECOG deterioration is the time from randomization to the first ECOG score of 2 or higher (Supplement 1 p. 64, §13.2.3.3)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-nogastrectomy-os-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "Overall survival (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 286,
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.6,
+          "upper": 1.06
+        },
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31600365-nogastrectomy-os-median",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "Overall survival (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "n": 190,
+            "median": 5.6,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 4.6,
+              "upper": 6.2
+            }
+          },
+          {
+            "group": "Placebo",
+            "n": 96,
+            "median": 3.8,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 3.1,
+              "upper": 5.9
+            }
+          }
+        ],
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "31600365-nogastrectomy-os-12mo",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "12-month overall survival (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "12 mo | 20 (12-28) | 9 (3-19) | NA | 22 (16-30) | 16 (8-26) | NA"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "landmark": {
+          "value": 12,
+          "unit": "months"
+        },
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "percent": 22,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 16,
+              "upper": 30
+            },
+            "n": 190
+          },
+          {
+            "group": "Placebo",
+            "percent": 16,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 8,
+              "upper": 26
+            },
+            "n": 96
+          }
+        ],
+        "endpointDefinition": "OS is the time from randomization to death (Supplement 1 p. 63, §13.2.1)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-nogastrectomy-pfs-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "Progression-free survival (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 286,
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.65,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.49,
+          "upper": 0.85
+        },
+        "endpointDefinition": "PFS is the time from randomization to investigator-assessed radiological progression or death (Supplement 1 p. 63, §13.2.2)"
+      },
+      {
+        "kind": "median-time-to-event",
+        "id": "31600365-nogastrectomy-pfs-median",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "Progression-free survival (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+        },
+        "contextHeader": {
+          "location": "Table 1.",
+          "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+        },
+        "unit": "months",
+        "estimator": "kaplan-meier",
+        "groups": [
+          {
+            "group": "Trifluridine/tipiracil",
+            "n": 190,
+            "median": 1.9,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1.9,
+              "upper": 2.1
+            }
+          },
+          {
+            "group": "Placebo",
+            "n": 96,
+            "median": 1.8,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1.7,
+              "upper": 1.9
+            }
+          }
+        ],
+        "endpointDefinition": "PFS is the time from randomization to investigator-assessed radiological progression or death (Supplement 1 p. 63, §13.2.2)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31600365-nogastrectomy-ecog-hr",
+        "timeOrigin": "randomization",
+        "cohort": "p680-tags-nogastrectomy-itt",
+        "endpoint": "Time to deterioration of ECOG performance status to 2 or higher (no gastrectomy subgroup)",
+        "endpointType": "clinical",
+        "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "No previous gastrectomy",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization"
+        },
+        "analysis": "secondary",
+        "nAnalysed": 286,
+        "source": {
+          "section": "full-text",
+          "location": "Results › Efficacy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+          "text": "For the median time to deterioration of ECOG performance status to 2 or higher in the FTD/TPI group vs placebo group, the HR was 0.63 (95% CI, 0.46-0.87) in the gastrectomy subgroup and 0.74 (95% CI, 0.56-0.98) in the no gastrectomy subgroup."
+        },
+        "context": {
+          "location": "Abstract",
+          "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+        },
+        "group": "Trifluridine/tipiracil",
+        "referenceGroup": "Placebo",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 0.74,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.56,
+          "upper": 0.98
+        },
+        "endpointDefinition": "Time to ECOG deterioration is the time from randomization to the first ECOG score of 2 or higher (Supplement 1 p. 64, §13.2.3.3)"
+      }
+    ],
+    "31785830": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "31785830-hr-4",
+        "timeOrigin": "not-stated",
+        "cohort": "p681-31785830",
+        "endpoint": "Distant recurrence",
+        "endpointType": "clinical",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.68
+        },
+        "nAnalysed": 2296,
+        "followUp": {
+          "statistic": "median",
+          "value": 10.2,
+          "unit": "years",
+          "spread": {
+            "type": "iqr",
+            "lower": 9.7,
+            "upper": 10.5
+          }
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "The ten-year distant recurrence rate of 25.5% in the synchronous arm versus 24.6% in the sequential arm with an HR of 1.04 (95% CI: 0.88–1.22; p = 0.68)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+        },
+        "group": "Synchronous",
+        "referenceGroup": "Sequential",
+        "estimate": 1.04,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.88,
+          "upper": 1.22
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "31785830-rate-4",
+        "timeOrigin": "not-stated",
+        "cohort": "p681-31785830",
+        "endpoint": "Distant recurrence",
+        "endpointType": "clinical",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "nAnalysed": 2296,
+        "followUp": {
+          "statistic": "median",
+          "value": 10.2,
+          "unit": "years",
+          "spread": {
+            "type": "iqr",
+            "lower": 9.7,
+            "upper": 10.5
+          }
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "The ten-year distant recurrence rate of 25.5% in the synchronous arm versus 24.6% in the sequential arm with an HR of 1.04 (95% CI: 0.88–1.22; p = 0.68)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+        },
+        "landmark": {
+          "value": 10,
+          "unit": "years"
+        },
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 25.5
+          },
+          {
+            "group": "Sequential",
+            "percent": 24.6
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-skin",
+        "cohort": "p681-31785830",
+        "endpoint": "Moderate or severe acute skin reaction",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "Acute skin toxicity was more common with synchronous radiotherapy; 275 (24.0%) patients developed either a moderate or severe acute skin reaction with synchronous treatment compared to 166 (14.8%) for those treated with sequential therapy (p < 0.0001)."
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 24,
+            "numerator": 275
+          },
+          {
+            "group": "Sequential",
+            "percent": 14.8,
+            "numerator": 166
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-rt-5",
+        "cohort": "p681-31785830",
+        "endpoint": "Acute skin reaction, None",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "None | 262 (22.9) | 410 (36.5) |"
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 22.9,
+            "numerator": 262
+          },
+          {
+            "group": "Sequential",
+            "percent": 36.5,
+            "numerator": 410
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-rt-6",
+        "cohort": "p681-31785830",
+        "endpoint": "Acute skin reaction, Mild",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "Mild | 599 (52.4) | 544 (48.4) |"
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 52.4,
+            "numerator": 599
+          },
+          {
+            "group": "Sequential",
+            "percent": 48.4,
+            "numerator": 544
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-rt-7",
+        "cohort": "p681-31785830",
+        "endpoint": "Acute skin reaction, Moderate",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "Moderate | 231 (20.2) | 154 (13.7) |"
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 20.2,
+            "numerator": 231
+          },
+          {
+            "group": "Sequential",
+            "percent": 13.7,
+            "numerator": 154
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-rt-8",
+        "cohort": "p681-31785830",
+        "endpoint": "Acute skin reaction, Severe",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "Severe | 44 (3.8) | 12 (1.1) |"
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 3.8,
+            "numerator": 44
+          },
+          {
+            "group": "Sequential",
+            "percent": 1.1,
+            "numerator": 12
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "31785830-rt-9",
+        "cohort": "p681-31785830",
+        "endpoint": "Acute skin reaction, Unknown",
+        "endpointType": "safety",
+        "population": "SECRAB, early invasive breast cancer after surgery",
+        "groupBasis": "assigned-treatment",
+        "source": {
+          "section": "full-text",
+          "location": "Table 5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+          "text": "Unknown | 8 (0.7) | 3 (0.3) |"
+        },
+        "assessment": "Acute radiation toxicity",
+        "groups": [
+          {
+            "group": "Synchronous",
+            "percent": 0.7,
+            "numerator": 8
+          },
+          {
+            "group": "Sequential",
+            "percent": 0.3,
+            "numerator": 3
+          }
+        ],
+        "missingData": "Table 5 categories sum to 1,144 synchronous patients (including 8 unknown) and 1,123 sequential patients (including 3 unknown), against 1,150 and 1,146 randomised. Reported counts and percentages are kept. No trial-wide evaluable denominator is printed."
+      }
+    ],
+    "34653210": [
+      {
+        "kind": "continuous-summary",
+        "id": "34653210-igg-trajectory",
+        "cohort": "p676-nct03730129-completers",
+        "endpoint": "Serum IgG concentration across SCIG therapy and 3 months after discontinuation",
+        "endpointType": "biomarker",
+        "population": "Patients with CLL and humoral immunodeficiency who completed 24 weeks of SCIG (n=9)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "nAnalysed": 9,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+          "text": "In the 9 patients who completed 24 weeks of IgR, the median baseline IgG of 670 mg/dL [IQR: 565 to 819] increased to 838 mg/dL [IQR: 749 to 1038] after 4 weeks (95% CI: 154–291), 1001 mg/dL [IQR: 922 to 1173] after 12 weeks (95% CI: 319–432), and 1054 mg/dL [IQR: 1040 to 1166] after 24 weeks (95% CI: 271–540) (Fig 2). Three months after discontinuation of IgR, IgG = 701 mg/dL [IQR: 635 to 823], which was similar to baseline (95% CI: 21–88)."
+        },
+        "measure": "Serum IgG",
+        "measureUnit": "mg/dL",
+        "groups": [
+          {
+            "group": "Baseline",
+            "n": 9,
+            "summary": {
+              "statistic": "median",
+              "value": 670,
+              "spread": {
+                "type": "iqr",
+                "lower": 565,
+                "upper": 819
+              }
+            }
+          },
+          {
+            "group": "Week 4 of SCIG",
+            "n": 9,
+            "summary": {
+              "statistic": "median",
+              "value": 838,
+              "spread": {
+                "type": "iqr",
+                "lower": 749,
+                "upper": 1038
+              }
+            }
+          },
+          {
+            "group": "Week 12 of SCIG",
+            "n": 9,
+            "summary": {
+              "statistic": "median",
+              "value": 1001,
+              "spread": {
+                "type": "iqr",
+                "lower": 922,
+                "upper": 1173
+              }
+            }
+          },
+          {
+            "group": "Week 24 of SCIG",
+            "n": 9,
+            "summary": {
+              "statistic": "median",
+              "value": 1054,
+              "spread": {
+                "type": "iqr",
+                "lower": 1040,
+                "upper": 1166
+              }
+            }
+          },
+          {
+            "group": "3 months after discontinuation",
+            "n": 9,
+            "summary": {
+              "statistic": "median",
+              "value": 701,
+              "spread": {
+                "type": "iqr",
+                "lower": 635,
+                "upper": 823
+              }
+            }
+          }
+        ],
+        "endpointDefinition": "Protocol (S2 File) lists identifying humoral deficiency despite IgG ≥400 mg/dL as the primary objective and raising immunoglobulin levels on SCIG as an additional (secondary) objective. The protocol later also calls the frequency of humoral deficiency a secondary endpoint, which is inconsistent. The 9 completers are separate from the 14 eligible and the 10 who started therapy."
+      }
+    ],
+    "34702260": [
+      {
+        "kind": "continuous-summary",
+        "id": "34702260-retrieved-lns",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Total number of retrieved lymph nodes",
+        "endpointType": "surrogate",
+        "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "per-protocol",
+        "hypothesisTest": {
+          "pValue": 0.713,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "Total retrieved LNs | 49.8 (14.6) | 49.2 (14.0) | 0.713"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "SMA (n = 130) | SSA (n = 129)"
+        },
+        "measure": "Retrieved lymph nodes per patient",
+        "measureUnit": "lymph nodes",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "n": 130,
+            "summary": {
+              "statistic": "mean",
+              "value": 49.8,
+              "spread": {
+                "type": "sd",
+                "value": 14.6
+              }
+            }
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "n": 129,
+            "summary": {
+              "statistic": "mean",
+              "value": 49.2,
+              "spread": {
+                "type": "sd",
+                "value": 14
+              }
+            }
+          }
+        ],
+        "missingData": "Seven of 266 randomised patients were excluded after surgery (3 in the submucosal group: ICG contamination, withdrawal, peritoneal metastasis; 4 in the subserosal group: ICG contamination, unresectable tumour, two with peritoneal metastases), leaving 259 per-protocol patients."
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34702260-postop-complications",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Postoperative complications within 30 days",
+        "endpointType": "safety",
+        "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "hypothesisTest": {
+          "pValue": 0.762,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "Postoperative complication | 23 (17.7) | 21 (16.3) | 0.762"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "SMA (n = 130) | SSA (n = 129)"
+        },
+        "assessment": "Morbidity within 30 days after surgery graded per Clavien-Dindo classification",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "numerator": 23,
+            "denominator": 130,
+            "percent": 17.7
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "numerator": 21,
+            "denominator": 129,
+            "percent": 16.3
+          }
+        ],
+        "missingData": "Seven of 266 randomised patients were excluded after surgery (3 in the submucosal group: ICG contamination, withdrawal, peritoneal metastasis; 4 in the subserosal group: ICG contamination, unresectable tumour, two with peritoneal metastases), leaving 259 per-protocol patients."
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34702260-postop-mortality",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Postoperative mortality within 30 days",
+        "endpointType": "clinical",
+        "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "source": {
+          "section": "full-text",
+          "location": "Table 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "Mortality | 0 (0.0) | 0 (0.0) | -"
+        },
+        "contextHeader": {
+          "location": "Table 3",
+          "text": "SMA (n = 130) | SSA (n = 129)"
+        },
+        "assessment": "Mortality within 30 days after surgery",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "numerator": 0,
+            "denominator": 130,
+            "percent": 0
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "numerator": 0,
+            "denominator": 129,
+            "percent": 0
+          }
+        ],
+        "missingData": "Seven of 266 randomised patients were excluded after surgery (3 in the submucosal group: ICG contamination, withdrawal, peritoneal metastasis; 4 in the subserosal group: ICG contamination, unresectable tumour, two with peritoneal metastases), leaving 259 per-protocol patients."
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34702260-lns-distal",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Total retrieved lymph nodes in distal gastrectomy subgroup",
+        "endpointType": "surrogate",
+        "population": "FUGES-019 per-protocol patients undergoing distal gastrectomy",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Distal gastrectomy",
+          "basis": "received-treatment",
+          "containedIn": "FUGES-019 per-protocol patients (n=259)",
+          "formedAt": "after-randomization"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "per-protocol",
+        "hypothesisTest": {
+          "pValue": 0.392,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "Distal gastrectomy | 49.1 (13.2) | 47.2 (12.6) | 0.392"
+        },
+        "measure": "Retrieved lymph nodes per patient",
+        "measureUnit": "lymph nodes",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "summary": {
+              "statistic": "mean",
+              "value": 49.1,
+              "spread": {
+                "type": "sd",
+                "value": 13.2
+              }
+            }
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "summary": {
+              "statistic": "mean",
+              "value": 47.2,
+              "spread": {
+                "type": "sd",
+                "value": 12.6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34702260-lns-total",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Total retrieved lymph nodes in total gastrectomy subgroup",
+        "endpointType": "surrogate",
+        "population": "FUGES-019 per-protocol patients undergoing total gastrectomy",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Total gastrectomy",
+          "basis": "received-treatment",
+          "containedIn": "FUGES-019 per-protocol patients (n=259)",
+          "formedAt": "after-randomization"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "per-protocol",
+        "hypothesisTest": {
+          "pValue": 0.859,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "Total gastrectomy | 50.6 (16.1) | 51.1 (15.0) | 0.859"
+        },
+        "measure": "Retrieved lymph nodes per patient",
+        "measureUnit": "lymph nodes",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "summary": {
+              "statistic": "mean",
+              "value": 50.6,
+              "spread": {
+                "type": "sd",
+                "value": 16.1
+              }
+            }
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "summary": {
+              "statistic": "mean",
+              "value": 51.1,
+              "spread": {
+                "type": "sd",
+                "value": 15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34702260-total-cost",
+        "cohort": "p676-fuges019-pp",
+        "endpoint": "Total cost during hospitalization",
+        "endpointType": "clinical",
+        "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "per-protocol",
+        "source": {
+          "section": "full-text",
+          "location": "Results › Cost-effectiveness and burden evaluation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+          "text": "The mean (SD) total cost during hospitalization was $9860.3 ($970.0) and $9640.6 ($1276.2) in the SMA and SSA groups, respectively, without a significant difference (P = .76; Additional file 2: Table S11)."
+        },
+        "context": {
+          "location": "Results › Baseline characteristics",
+          "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+        },
+        "measure": "Mean total hospitalization cost",
+        "measureUnit": "USD",
+        "groups": [
+          {
+            "group": "Submucosal ICG (SMA)",
+            "n": 130,
+            "summary": {
+              "statistic": "mean",
+              "value": 9860.3,
+              "spread": {
+                "type": "sd",
+                "value": 970
+              }
+            }
+          },
+          {
+            "group": "Subserosal ICG (SSA)",
+            "n": 129,
+            "summary": {
+              "statistic": "mean",
+              "value": 9640.6,
+              "spread": {
+                "type": "sd",
+                "value": 1276.2
+              }
+            }
+          }
+        ],
+        "statedSignificance": "not-significant",
+        "sourceConflict": {
+          "text": "Total cost ($)  9860.3 (970.0)  9640.6 (1276.2)  0.120",
+          "location": "Additional file 2 (12916_2021_2125_MOESM2_ESM.pdf), Table S11, PDF p. 13",
+          "note": "The Results prose gives P = .76 for these means ($9860.3 versus $9640.6). Table S11 prints P = .120 for the same means. The row records no definitive P pending author adjudication and keeps the authors' statement that the difference was not significant."
+        }
+      }
+    ],
+    "34709929": [
+      {
+        "kind": "continuous-summary",
+        "id": "34709929-mrd-doubling",
+        "cohort": "p677-cll14-mrd-model",
+        "endpoint": "Modelled MRD doubling time",
+        "endpointType": "biomarker",
+        "population": "CLL14 patients in the longitudinal MRD dynamics model (at least 2 measurable NGS MRD samples on and after FU month 3: 153 Ven-Obi, 154 Clb-Obi). Conditional on at least two measurable samples after randomisation, so the arm contrast is observational kinetics, not a randomised comparison; arm names are kept as printed.",
+        "groupBasis": "observed-outcome",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.0039,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS › MRD Dynamics",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8678026/",
+          "text": "The median MRD doubling time was significantly longer after Ven-Obi than Clb-Obi therapy (median days 80 v 69 days, P = .0039; Fig 3B, Data Supplement)."
+        },
+        "context": {
+          "location": "RESULTS › MRD Dynamics",
+          "text": "On the basis of the inclusion criteria for the population-based MRD analysis, 154 patients from the Clb-Obi arm and 153 patients from the Ven-Obi arm were included for the MRD model (Data Supplement)."
+        },
+        "measure": "MRD doubling time",
+        "measureUnit": "days",
+        "model": {
+          "type": "other",
+          "name": "Population-based logistic growth model with nonlinear mixed effects"
+        },
+        "groups": [
+          {
+            "group": "Venetoclax plus obinutuzumab",
+            "n": 153,
+            "summary": {
+              "statistic": "median",
+              "value": 80
+            }
+          },
+          {
+            "group": "Chlorambucil plus obinutuzumab",
+            "n": 154,
+            "summary": {
+              "statistic": "median",
+              "value": 69
+            }
+          }
+        ]
+      }
+    ],
+    "34928359": [
+      {
+        "kind": "observed-proportion",
+        "id": "34928359-late-auditory-g34",
+        "cohort": "p677-npc-nedaplatin-safety",
+        "endpoint": "Grade 3 to 4 late auditory toxic effects",
+        "endpointType": "safety",
+        "population": "Stage II to IVB nonkeratinising nasopharyngeal carcinoma safety population (n=398: 200 nedaplatin, 198 cisplatin)",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "analysisSet": "safety",
+        "hypothesisTest": {
+          "pValue": 0.04,
+          "relation": "equal",
+          "test": "chi-square test"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2., Auditory",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8689390/",
+          "text": "Auditory | 61 (30.5) | 13 (6.5) | 8 (4.0) | 77 (38.9) | 24 (12.1) | 11 (5.6) | .002 | .04"
+        },
+        "contextHeader": {
+          "location": "Table 2.",
+          "text": "Nedaplatin group (n = 200) | Cisplatin group (n = 198) | For events grade ≥1 | For events grade ≥3"
+        },
+        "context": {
+          "location": "Results › Toxic Effects",
+          "text": "Patients in the cisplatin group experienced a significantly higher incidence of any grade or grade 3 to 4 auditory toxic effects vs patients in the nedaplatin group (grade ≥1: 82/200 [41.0%] vs 112/198 [56.6%], P = .002; grade 3-4: 21 [10.5%] vs 35 [17.7%], P = .04)."
+        },
+        "assessment": "Late adverse events occurring 6 months after radiotherapy completion, RTOG/EORTC morbidity-scoring schema",
+        "groups": [
+          {
+            "group": "Nedaplatin plus IMRT",
+            "numerator": 21,
+            "denominator": 200
+          },
+          {
+            "group": "Cisplatin plus IMRT",
+            "numerator": 35,
+            "denominator": 198
+          }
+        ],
+        "sourceConflict": {
+          "text": "Patients in the cisplatin group experienced a significantly higher incidence of any grade or grade 3 to 4 auditory toxic effects vs patients in the nedaplatin group (grade ≥1: 82/200 [41.0%] vs 112/198 [56.6%], P = .002; grade 3-4: 21 [10.5%] vs 35 [17.7%], P = .04).",
+          "location": "Results › Toxic Effects",
+          "note": "The sentence names cisplatin first but prints the nedaplatin counts first, and the abstract reverses the order (35 [17.7%] vs 21 [10.5%]). Table 2 (nedaplatin 21 of 200, cisplatin 35 of 198) is retained: grade 3 to 4 auditory toxicity was lower with nedaplatin."
+        }
+      }
+    ],
+    "34962562": [
+      {
+        "kind": "reported-percentage",
+        "id": "34962562-oophorectomy-refusal-t3",
+        "cohort": "p677-ibsr-brca-itt",
+        "endpoint": "Attitude toward prophylactic oophorectomy: out of the question at T3",
+        "endpointType": "patient-reported",
+        "population": "Cancer-free Israeli women with pathogenic BRCA1 or BRCA2 variants (n=100 randomised: 50 IBSR, 50 control)",
+        "groupBasis": "assigned-strategy",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.04,
+          "relation": "equal",
+          "test": "between-group comparison of T1 vs T3 (Table 4 footnote f), reported once for the procedure's response distribution; not a separate test of this response category"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 4., Prophylactic oophorectomy, IBSR",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8715352/",
+          "text": "Out of the question a | 7 (14) | 2 (4) | 1 (2)"
+        },
+        "contextHeader": {
+          "location": "Table 4.",
+          "text": "T1 | T2 | T3"
+        },
+        "context": {
+          "location": "Table 4., Prophylactic oophorectomy, Control and Between-group P value",
+          "text": "Out of the question a | 2 (4) | 2 (5) | 3 (8) … Between-group P value | .048 d | .07 e | .04 f"
+        },
+        "assessment": "Questionnaire on attitudes toward prophylactic oophorectomy at 12-week follow-up (T3)",
+        "groups": [
+          {
+            "group": "IBSR",
+            "percent": 2,
+            "numerator": 1
+          },
+          {
+            "group": "Control",
+            "percent": 8,
+            "numerator": 3
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "34962562-mastectomy-refusal-t3",
+        "cohort": "p677-ibsr-brca-itt",
+        "endpoint": "Attitude toward prophylactic mastectomy: out of the question at T3",
+        "endpointType": "patient-reported",
+        "population": "Cancer-free Israeli women with pathogenic BRCA1 or BRCA2 variants (n=100 randomised: 50 IBSR, 50 control)",
+        "groupBasis": "assigned-strategy",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "between-group comparison of T1 vs T3 (Table 4 footnote f), reported once for the procedure's response distribution; not a separate test of this response category"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 4., Prophylactic mastectomy, IBSR",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8715352/",
+          "text": "Out of the question a | 23 (46) | 22 (47) | 13 (29)"
+        },
+        "contextHeader": {
+          "location": "Table 4.",
+          "text": "T1 | T2 | T3"
+        },
+        "context": {
+          "location": "Table 4., Prophylactic mastectomy, Control and Between-group P value",
+          "text": "Out of the question a | 17 (34) | 20 (49) | 21 (54) … Between-group P value | <.001 d | .004 e | <.001 f"
+        },
+        "assessment": "Questionnaire on attitudes toward prophylactic mastectomy at 12-week follow-up (T3)",
+        "groups": [
+          {
+            "group": "IBSR",
+            "percent": 29,
+            "numerator": 13
+          },
+          {
+            "group": "Control",
+            "percent": 54,
+            "numerator": 21
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "34962562-mastectomy-favor-t3",
+        "cohort": "p677-ibsr-brca-itt",
+        "endpoint": "Attitude toward prophylactic mastectomy: in favor of procedure at T3",
+        "endpointType": "patient-reported",
+        "population": "Cancer-free Israeli women with pathogenic BRCA1 or BRCA2 variants (n=100 randomised: 50 IBSR, 50 control)",
+        "groupBasis": "assigned-strategy",
+        "analysis": "secondary",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "between-group comparison of T1 vs T3 (Table 4 footnote f), reported once for the procedure's response distribution; not a separate test of this response category"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 4., Prophylactic mastectomy, IBSR",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8715352/",
+          "text": "In favor of procedure c | 6 (12) | 6 (13) | 14 (32)"
+        },
+        "contextHeader": {
+          "location": "Table 4.",
+          "text": "T1 | T2 | T3"
+        },
+        "context": {
+          "location": "Table 4., Prophylactic mastectomy, Control and Between-group P value",
+          "text": "In favor of procedure c | 8 (16) | 10 (24) | 5 (13) … Between-group P value | <.001 d | .004 e | <.001 f"
+        },
+        "sourceConflict": {
+          "text": "the number of women who underwent mastectomy or made an appointment to gain more professional insight into this the possibility went up from 6 participants (12%) to 14 participants (31%) (P < .001)",
+          "location": "Results › Views on Risk-Reducing Surgical Procedures",
+          "note": "Results prose prints 31% for 14 participants in the IBSR arm at T3, whereas Table 4 prints 14 (32); Table 4 is kept here."
+        },
+        "assessment": "Questionnaire on attitudes toward prophylactic mastectomy at 12-week follow-up (T3)",
+        "groups": [
+          {
+            "group": "IBSR",
+            "percent": 32,
+            "numerator": 14
+          },
+          {
+            "group": "Control",
+            "percent": 13,
+            "numerator": 5
+          }
+        ]
+      }
+    ],
+    "35011579": [
+      {
+        "kind": "comparison-test",
+        "id": "35011579-tie2-os-18m",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-pisces-biomarker",
+        "endpoint": "Association of week-20 percentage decrease in Tie2+CD14 cells with 18-month overall survival",
+        "endpointType": "clinical",
+        "population": "PISCES ancillary biomarker cohort: patients with metastatic renal cell carcinoma treated with pazopanib and sunitinib in crossover sequence (n=67)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.04,
+          "relation": "equal",
+          "test": "logistic regression of 18-month survival on continuous percentage decrease (Figure 5 caption)"
+        },
+        "followUp": {
+          "statistic": "median",
+          "value": 34,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results 4.2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8750389/",
+          "text": "A decrease in Tie2+CD14 at T3 also predicted an OS benefit at 18 months after therapy (p = 0.04) (Figure 5)."
+        },
+        "context": {
+          "location": "Patients and Methods 2.1 and Statistical Analyses",
+          "text": "Samples from 67 patients with mRCC (22 female and 45 male) were included in the study. … The log rank test was selected to compare groups for progression-free survival (PFS) and overall survival (OS) assessed by each investigator. Median follow up for survival was 34 months."
+        },
+        "groups": [
+          "Week-20 percentage decrease in Tie2+CD14/CD45+ cells, continuous (T1 to T3)",
+          "Alive or dead at 18 months"
+        ],
+        "adjustment": "unadjusted",
+        "direction": "A larger decrease was associated with survival at 18 months; exploratory, observational biomarker association"
+      }
+    ],
+    "35149535": [
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ve-all-hpv-cancers",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Intention-to-treat vaccine efficacy against all HPV DNA-positive invasive cancers",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (PATRICIA, FUTURE II, HPV-012) and 16526 non-HPV-vaccinated women, 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.05,
+          "relation": "less-than",
+          "test": "unspecified"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "With no identified HPV-associated cancer cases in the HPV-vaccinated women, we found a VE of 100% (95% CI 2 to 100; p<0.05) against all HPV DNA-positive invasive cancers."
+        },
+        "context": {
+          "location": "Results",
+          "text": "The age-aligned FCR follow-up for incident invasive cancers lasted by cohort for up to 11 years between November 2007 and December 2019. … No HPV-associated cancer cases were found in the 3341 HPV-vaccinated women through the 33 792 women years of the follow-up (table 1)."
+        },
+        "measure": "Vaccine efficacy against all HPV DNA-positive invasive cancers",
+        "measureUnit": "%",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated vs non-HPV-vaccinated",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 100,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 2,
+                "upper": 100
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-all-hpv-cancers",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of all HPV-positive invasive cancers",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "primary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "All HPV-positive cancers† | 0 | – | 17 | 9.8 (6.1 to 15.7)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Results; Table 1 footnote",
+          "text": "Overall, in the non-HPV-vaccinated women the incidence of the HPV-associated cancers was 9.8 per 1 00 000 women years. … †14 cervical cancers, one vaginal cancer, one vulvar cancer, one tongue cancer."
+        },
+        "measure": "Incidence rate of all HPV-positive invasive cancers",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 0
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 9.8,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 6.1,
+                "upper": 15.7
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-cervical",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of invasive cervical cancer",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "Cervical cancer | 0 | – | 14 | 8.0 (4.8 to 13.6)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 1 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of invasive cervical cancer",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 0
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 8,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 4.8,
+                "upper": 13.6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-cervical-hpv16-18",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of HPV16/18-positive invasive cervical cancer",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "HPV16/18 | 0 | – | 11 | 6.3 (3.5 to 11.4)"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of HPV16/18-positive invasive cervical cancer",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 0
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 6.3,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 3.5,
+                "upper": 11.4
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-cervical-hpv16",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of HPV16-positive invasive cervical cancer",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "HPV16 | 0 | – | 9 | 5.2 (2.7 to 9.9)"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of HPV16-positive invasive cervical cancer",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 0
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 5.2,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 2.7,
+                "upper": 9.9
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-breast-control",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of breast cancer (non-HPV control endpoint)",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "Breast cancer | 3 | 8.9 (2.9 to 28) | 27 | 15.5 (10.6 to 23)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 1 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of breast cancer (non-HPV control endpoint)",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 8.9,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 2.9,
+                "upper": 28
+              }
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 15.5,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 10.6,
+                "upper": 23
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-thyroid-control",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of thyroid cancer (non-HPV control endpoint)",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "Thyroid cancer | 2 | 5.9 (1.5 to 24) | 16 | 9.2 (5.6 to 15.0)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 1 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of thyroid cancer (non-HPV control endpoint)",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 5.9,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 1.5,
+                "upper": 24
+              }
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 9.2,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 5.6,
+                "upper": 15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "35149535-ir-melanoma-control",
+        "cohort": "p678-finland-hpv-all",
+        "endpoint": "Incidence rate of melanoma (non-HPV control endpoint)",
+        "endpointType": "clinical",
+        "population": "Finnish Cancer Registry follow-up of 3341 HPV-vaccinated women (33792 person-years) and 16526 non-HPV-vaccinated women (174340 person-years), 2007 to 2019. Observational registry comparison: the vaccinated women come from three trials, the 16,526 non-vaccinated women from adjacent cohorts (6,499 and 9,166) and a placebo group (861), so assignment is not randomised. The authors' intention-to-treat vaccine-efficacy wording is theirs.",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8719207/",
+          "text": "Melanoma | 8 | 23.8 (11.8 to 47) | 22 | 12.6 (8.3 to 19.2)"
+        },
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "End-point | HPV-vaccinated women (33 792 person years) | Non-HPV-vaccinated women (174 340 person years)"
+        },
+        "context": {
+          "location": "Table 1 footnote",
+          "text": "*For corresponding age-aligned sub-cohorts, up to 11 years of passive follow-up was by the population-based Finnish Cancer Registry."
+        },
+        "measure": "Incidence rate of melanoma (non-HPV control endpoint)",
+        "measureUnit": "per 100,000 person-years",
+        "timepoint": "Up to 11 years of age-aligned Finnish Cancer Registry follow-up (2007 to 2019)",
+        "groups": [
+          {
+            "group": "HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 23.8,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 11.8,
+                "upper": 47
+              }
+            }
+          },
+          {
+            "group": "Non-HPV-vaccinated women",
+            "summary": {
+              "statistic": "model-estimate",
+              "value": 12.6,
+              "spread": {
+                "type": "confidence-interval",
+                "lower": 8.3,
+                "upper": 19.2
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "35194005": [
+      {
+        "kind": "landmark-rate",
+        "id": "35194005-os-3y",
+        "timeOrigin": "not-stated",
+        "cohort": "p678-gallium-china",
+        "endpoint": "3-year overall survival",
+        "endpointType": "clinical",
+        "population": "GALLIUM Chinese ITT subpopulation: previously untreated advanced follicular lymphoma enrolled at sites in China (n=58)",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Patients enrolled at study sites in China",
+          "basis": "measured-characteristic",
+          "formedAt": "before-randomization",
+          "containedIn": "GALLIUM global ITT population with previously untreated advanced follicular lymphoma"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.45,
+          "relation": "equal",
+          "test": "stratified-log-rank"
+        },
+        "nAnalysed": 58,
+        "followUp": {
+          "statistic": "median",
+          "value": 37.1,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Efficacy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8869628/",
+          "text": "At the clinical cut-off date, the 3-year OS rate was 95.5% (95% CI = 71.9–99.4) in the G-chemo arm, compared to 90.2% (95% CI = 72.5–96.7) in the R-chemo arm (P = 0.45). Median OS was not reached in either treatment arm [Figure 2C]."
+        },
+        "context": {
+          "location": "Results, Patients characteristics",
+          "text": "In total, 58 patients with FL were enrolled from 13 study sites in China and included in the efficacy analysis (Chinese ITT subpopulation: G-chemo, n = 25; R-chemo, n = 33). … The median time on study was 37.1 months (range: 0.9–40.6)."
+        },
+        "landmark": {
+          "value": 3,
+          "unit": "years"
+        },
+        "estimand": "event-free",
+        "groups": [
+          {
+            "group": "G-chemo",
+            "percent": 95.5,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 71.9,
+              "upper": 99.4
+            },
+            "n": 25
+          },
+          {
+            "group": "R-chemo",
+            "percent": 90.2,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 72.5,
+              "upper": 96.7
+            },
+            "n": 33
+          }
+        ]
+      }
+    ]
+  },
+  "graphSlices": {
+    "dlbcl-treatment": {
+      "claims": [
+        {
+          "id": "34687398-orr-claim",
+          "statement": "In JAVELIN DLBCL for relapsed or refractory DLBCL, confirmed objective response rates were 11.1% (95% CI 0.3 to 48.2; 1 of 9) in arm A, 0% (95% CI 0 to 33.6; 0 of 9) in arm B, and 27.3% (95% CI 6.0 to 61.0; 3 of 11) in arm C.",
+          "situation": {
+            "cancer": "dlbcl",
+            "dlbclLine": [
+              "second-line",
+              "third-line-or-later"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "avelumab-combination-regimens"
+            }
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "objective-response"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34687398-orr",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "34687398-cr-claim",
+          "statement": "In JAVELIN DLBCL for relapsed or refractory DLBCL, confirmed complete responses occurred in 0 of 9 patients in arm A, 0 of 9 in arm B, and 3 of 11 (27.3%) in arm C.",
+          "situation": {
+            "cancer": "dlbcl",
+            "dlbclLine": [
+              "second-line",
+              "third-line-or-later"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "avelumab-combination-regimens"
+            }
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "complete-response"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34687398-cr",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "34687398-pfs-median-claim",
+          "statement": "In JAVELIN DLBCL for relapsed or refractory DLBCL, median progression-free survival was 1.8 months (95% CI 0.6 to 3.5) in arm A (n = 9), 1.5 months (95% CI 0.3 to 1.8) in arm B (n = 9), and 2.7 months (95% CI 1.3 to not evaluable) in arm C (n = 11).",
+          "situation": {
+            "cancer": "dlbcl",
+            "dlbclLine": [
+              "second-line",
+              "third-line-or-later"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "avelumab-combination-regimens"
+            }
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34687398-pfs-median",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "34687398-os-median-claim",
+          "statement": "In JAVELIN DLBCL for relapsed or refractory DLBCL, median overall survival was 14.8 months (95% CI 0.9 to not evaluable) in arm A (n = 9), 4 months (95% CI 0.3 to 11.3) in arm B (n = 9), and 5.2 months (95% CI 1.3 to not evaluable) in arm C (n = 11).",
+          "situation": {
+            "cancer": "dlbcl",
+            "dlbclLine": [
+              "second-line",
+              "third-line-or-later"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "avelumab-combination-regimens"
+            }
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34687398-os-median",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "34687398-dlt-claim",
+          "statement": "In JAVELIN DLBCL, 1 of 7 dose-limiting toxicity evaluable patients (14.3%) in arm A (avelumab, utomilumab, and rituximab) had two grade 3 dose-limiting toxicities (herpes zoster and ophthalmic herpes zoster). No dose-limiting toxicities were reported in the 5 evaluable patients in arm B or the 10 in arm C.",
+          "situation": {
+            "cancer": "dlbcl",
+            "dlbclLine": [
+              "second-line",
+              "third-line-or-later"
+            ]
+          },
+          "intervention": [
+            "avelumab",
+            "utomilumab",
+            "rituximab"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "adverse-event"
+          },
+          "kind": "safety",
+          "evidence": [
+            {
+              "result": "34687398-dlt",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        }
+      ]
+    },
+    "gastric-gej-treatment": {
+      "claims": [
+        {
+          "id": "34702260-postop-mortality-claim",
+          "statement": "In FUGES-019 for potentially resectable gastric cancer, postoperative mortality was 0 of 130 patients (0.0%) with submucosal indocyanine green injection and 0 of 129 patients (0.0%) with subserosal injection.",
+          "situation": {
+            "cancer": "gastric",
+            "resectability": [
+              "resectable"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "procedure",
+              "id": "subserosal-icg-guided-laparoscopic-lymphadenectomy"
+            }
+          ],
+          "comparator": [
+            {
+              "kind": "procedure",
+              "id": "submucosal-icg-guided-laparoscopic-lymphadenectomy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "early-death"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34702260-postop-mortality",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "34702260-postop-complications-claim",
+          "statement": "In FUGES-019 for potentially resectable gastric cancer, postoperative complications occurred in 23 of 130 patients (17.7%) with submucosal indocyanine green injection versus 21 of 129 patients (16.3%) with subserosal injection (p = 0.762), so no clear difference was detected. The trial did not test equivalence for morbidity.",
+          "situation": {
+            "cancer": "gastric",
+            "resectability": [
+              "resectable"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "procedure",
+              "id": "subserosal-icg-guided-laparoscopic-lymphadenectomy"
+            }
+          ],
+          "comparator": [
+            {
+              "kind": "procedure",
+              "id": "submucosal-icg-guided-laparoscopic-lymphadenectomy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "adverse-event"
+          },
+          "kind": "safety",
+          "evidence": [
+            {
+              "result": "34702260-postop-complications",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "31600365-gastrectomy-os-hr-claim",
+          "statement": "In the TAGS prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer (221 patients), trifluridine/tipiracil versus placebo gave an overall survival hazard ratio of 0.57 (95% CI 0.41 to 0.79).",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-gastrectomy-os-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Previous gastrectomy (total or partial)"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-gastrectomy-os-median-claim",
+          "statement": "In the TAGS prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, median overall survival was 6.0 months (95% CI 4.6 to 7.0; n = 147) with trifluridine/tipiracil versus 3.4 months (95% CI 2.7 to 3.8; n = 74) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-gastrectomy-os-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Previous gastrectomy (total or partial)"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-gastrectomy-os-12mo-claim",
+          "statement": "In the TAGS prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, 12-month overall survival was 20% (95% CI 12 to 28; n = 147) with trifluridine/tipiracil versus 9% (95% CI 3 to 19; n = 74) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-gastrectomy-os-12mo",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Previous gastrectomy (total or partial)"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-gastrectomy-pfs-hr-claim",
+          "statement": "In the TAGS prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer (221 patients), trifluridine/tipiracil versus placebo gave a progression-free survival hazard ratio of 0.48 (95% CI 0.35 to 0.65).",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-gastrectomy-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Previous gastrectomy (total or partial)"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-gastrectomy-pfs-median-claim",
+          "statement": "In the TAGS prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, median progression-free survival was 2.2 months (95% CI 1.9 to 3.0; n = 147) with trifluridine/tipiracil versus 1.8 months (95% CI 1.7 to 1.9; n = 74) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-gastrectomy-pfs-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Previous gastrectomy (total or partial)"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-nogastrectomy-os-hr-claim",
+          "statement": "In the TAGS no prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer (286 patients), trifluridine/tipiracil versus placebo gave an overall survival hazard ratio of 0.80 (95% CI 0.60 to 1.06), crossing no effect.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-nogastrectomy-os-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "No previous gastrectomy"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-nogastrectomy-os-median-claim",
+          "statement": "In the TAGS no prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, median overall survival was 5.6 months (95% CI 4.6 to 6.2; n = 190) with trifluridine/tipiracil versus 3.8 months (95% CI 3.1 to 5.9; n = 96) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-nogastrectomy-os-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "No previous gastrectomy"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-nogastrectomy-os-12mo-claim",
+          "statement": "In the TAGS no prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, 12-month overall survival was 22% (95% CI 16 to 30; n = 190) with trifluridine/tipiracil versus 16% (95% CI 8 to 26; n = 96) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-nogastrectomy-os-12mo",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "No previous gastrectomy"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-nogastrectomy-pfs-hr-claim",
+          "statement": "In the TAGS no prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer (286 patients), trifluridine/tipiracil versus placebo gave a progression-free survival hazard ratio of 0.65 (95% CI 0.49 to 0.85).",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-nogastrectomy-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "No previous gastrectomy"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31600365-nogastrectomy-pfs-median-claim",
+          "statement": "In the TAGS no prior gastrectomy subgroup with previously treated metastatic gastric or gastro-oesophageal junction cancer, median progression-free survival was 1.9 months (95% CI 1.9 to 2.1; n = 190) with trifluridine/tipiracil versus 1.8 months (95% CI 1.7 to 1.9; n = 96) with placebo.",
+          "situation": {
+            "cancer": "gastric",
+            "phase": [
+              "metastatic-later-line"
+            ],
+            "resectability": [
+              "metastatic"
+            ]
+          },
+          "intervention": [
+            "trifluridine-tipiracil"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31600365-nogastrectomy-pfs-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "No previous gastrectomy"
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        }
+      ]
+    },
+    "cll-treatment": {
+      "claims": [
+        {
+          "id": "34709929-mrd-fum30-10e4-claim",
+          "statement": "In CLL14 (216 patients per arm), undetectable minimal residual disease below 10^-4 in peripheral blood at follow-up month 30 was observed in 58 of 216 patients (26.9%) with venetoclax plus obinutuzumab versus 7 of 216 (3.2%) with chlorambucil plus obinutuzumab (P < 0.0001; exploratory, unadjusted for multiple testing).",
+          "situation": {
+            "cancer": "cll",
+            "cllLine": [
+              "first-line"
+            ],
+            "cllFitness": [
+              "older-or-comorbid"
+            ]
+          },
+          "intervention": [
+            "venetoclax",
+            "obinutuzumab"
+          ],
+          "comparator": [
+            "chlorambucil",
+            "obinutuzumab"
+          ],
+          "outcome": {
+            "endpoint": "mrd-negativity"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34709929-mrd-fum30-10e4",
+              "direction": "supports",
+              "applicability": {
+                "analysis": "Exploratory analysis without multiplicity adjustment."
+              },
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "34709929-pfs-hr-claim",
+          "statement": "In the CLL14 extended follow-up analysis (data cut 11 September 2020; later 5- and 6-year reports exist) (432 patients with previously untreated chronic lymphocytic leukaemia and coexisting conditions, median observation 52.4 months), venetoclax plus obinutuzumab prolonged progression-free survival compared with chlorambucil plus obinutuzumab (hazard ratio 0.33, 95% CI 0.25 to 0.45; P < 0.0001).",
+          "situation": {
+            "cancer": "cll",
+            "cllLine": [
+              "first-line"
+            ],
+            "cllFitness": [
+              "older-or-comorbid"
+            ]
+          },
+          "intervention": [
+            "venetoclax",
+            "obinutuzumab"
+          ],
+          "comparator": [
+            "chlorambucil",
+            "obinutuzumab"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "34709929-pfs-hr",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "34709929-pfs-median-claim",
+          "statement": "In the CLL14 extended follow-up analysis (data cut 11 September 2020; later 5- and 6-year reports exist) (216 patients per arm, median observation 52.4 months), median progression-free survival was not reached with venetoclax plus obinutuzumab versus 36.4 months with chlorambucil plus obinutuzumab.",
+          "situation": {
+            "cancer": "cll",
+            "cllLine": [
+              "first-line"
+            ],
+            "cllFitness": [
+              "older-or-comorbid"
+            ]
+          },
+          "intervention": [
+            "venetoclax",
+            "obinutuzumab"
+          ],
+          "comparator": [
+            "chlorambucil",
+            "obinutuzumab"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "34709929-pfs-median",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "34709929-os-hr-claim",
+          "statement": "In the CLL14 extended follow-up analysis (data cut 11 September 2020; later 5- and 6-year reports exist) (432 patients, median observation 52.4 months), overall survival with venetoclax plus obinutuzumab versus chlorambucil plus obinutuzumab had a hazard ratio of 0.85 (95% CI 0.54 to 1.35; P = 0.49), which crosses no effect.",
+          "situation": {
+            "cancer": "cll",
+            "cllLine": [
+              "first-line"
+            ],
+            "cllFitness": [
+              "older-or-comorbid"
+            ]
+          },
+          "intervention": [
+            "venetoclax",
+            "obinutuzumab"
+          ],
+          "comparator": [
+            "chlorambucil",
+            "obinutuzumab"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "34709929-os-hr",
+              "direction": "supports",
+              "applicability": {
+                "imprecise": "Confidence interval crosses no effect."
+              },
+              "inference": "randomized-comparison"
+            }
+          ]
+        }
+      ]
+    },
+    "nasopharyngeal-carcinoma": {
+      "claims": [
+        {
+          "id": "34928359-pfs-5y-pp-claim",
+          "statement": "In the per-protocol analysis (patients selected by starting treatment after assignment, so descriptive rather than randomised) of the Tang et al. nasopharyngeal carcinoma trial (197 cisplatin, 196 nedaplatin), 5-year progression-free survival was 81.1% (95% CI 75.6% to 86.6%) with cisplatin plus IMRT versus 80.3% (95% CI 74.6% to 86.0%) with nedaplatin plus IMRT (difference 0.8%, 95% CI -7.1% to 8.7%; P = 0.003 for noninferiority).",
+          "situation": {
+            "cancer": "nasopharyngeal",
+            "npcSetting": [
+              "locoregionally-advanced-untreated"
+            ]
+          },
+          "intervention": [
+            "nedaplatin",
+            {
+              "kind": "radiotherapy",
+              "id": "definitive-radiotherapy"
+            }
+          ],
+          "comparator": [
+            "cisplatin",
+            {
+              "kind": "radiotherapy",
+              "id": "definitive-radiotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "34928359-pfs-5y-pp",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "observational-comparison"
+            }
+          ]
+        }
+      ]
+    },
+    "indolent-mantle-lymphoma": {
+      "claims": [
+        {
+          "id": "35194005-os-3y-claim",
+          "statement": "In the GALLIUM Chinese subgroup of untreated advanced follicular lymphoma (n = 58), 3-year overall survival was 95.5% (95% CI 71.9 to 99.4) with obinutuzumab plus chemotherapy (n = 25) versus 90.2% (95% CI 72.5 to 96.7) with rituximab plus chemotherapy (n = 33; P = 0.45).",
+          "situation": {
+            "cancer": "follicular-lymphoma",
+            "flSetting": [
+              "advanced-untreated-needing-treatment"
+            ]
+          },
+          "intervention": [
+            "obinutuzumab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "comparator": [
+            "rituximab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "35194005-os-3y",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory unpowered single-country subgroup of 58 Chinese patients in open-label GALLIUM; no patient received bendamustine.",
+                "analysis": "Exploratory unpowered single-country subgroup of 58 Chinese patients in open-label GALLIUM; no patient received bendamustine."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "iml-gallium-pfs",
+          "kind": "effect",
+          "situation": {
+            "cancer": "follicular-lymphoma",
+            "flSetting": [
+              "advanced-untreated-needing-treatment"
+            ]
+          },
+          "intervention": [
+            "obinutuzumab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "comparator": [
+            "rituximab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival"
+          },
+          "statement": "At final follow-up, obinutuzumab-based immunochemotherapy and maintenance delayed progression or death compared with rituximab-based treatment. Seven-year progression-free survival was 63.4% versus 55.7%.",
+          "evidence": [
+            {
+              "result": "iml-gallium-pfs",
+              "direction": "supports",
+              "inference": "randomized-comparison"
+            },
+            {
+              "result": "iml-gallium-pfs-landmark",
+              "direction": "supports",
+              "inference": "randomized-comparison",
+              "applicability": {},
+              "overlapNote": "The landmark gives an absolute probability on the same survival curves."
+            },
+            {
+              "result": "p184-gallium-low",
+              "direction": "disputes",
+              "inference": "randomized-subgroup",
+              "applicability": {},
+              "overlapNote": "Low baseline FLIPI score (0–1). These patients also contribute to the trial comparison. The interval includes no difference."
+            }
+          ]
+        },
+        {
+          "id": "followup-iml-gallium-pfs",
+          "kind": "effect",
+          "statement": "In GALLIUM, the progression-free survival hazard ratio for obinutuzumab versus rituximab with chemotherapy was 0.66 at interim analysis and 0.77 at longer follow-up.",
+          "situation": {
+            "cancer": "follicular-lymphoma",
+            "flSetting": [
+              "advanced-untreated-needing-treatment"
+            ]
+          },
+          "outcome": {
+            "endpoint": "progression-free-survival"
+          },
+          "intervention": [
+            "obinutuzumab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "comparator": [
+            "rituximab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "evidence": [
+            {
+              "result": "iml-gallium-pfs",
+              "applicability": {},
+              "direction": "supports",
+              "inference": "randomized-comparison"
+            },
+            {
+              "result": "iml-gallium-pfs-interim",
+              "applicability": {
+                "superseded": "An earlier analysis of this trial, cited only to show what changed with follow-up.",
+                "immature": "Follow-up was incomplete at this analysis."
+              },
+              "direction": "supports",
+              "inference": "randomized-comparison",
+              "overlapNote": "Earlier follow-up of the same trial. Count the participants only once."
+            },
+            {
+              "result": "p184-gallium-low",
+              "direction": "disputes",
+              "inference": "randomized-subgroup",
+              "applicability": {},
+              "overlapNote": "Low baseline FLIPI score (0–1). These patients also contribute to the trial comparison. The interval includes no difference."
+            }
+          ]
+        },
+        {
+          "id": "p184-gallium-higher-claim",
+          "statement": "In GALLIUM patients with intermediate or high FLIPI scores, the hazard ratio for progression or death with obinutuzumab versus rituximab was 0.70.",
+          "situation": {
+            "cancer": "follicular-lymphoma",
+            "flSetting": [
+              "advanced-untreated-needing-treatment"
+            ]
+          },
+          "intervention": [
+            "obinutuzumab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "comparator": [
+            "rituximab",
+            {
+              "kind": "strategy",
+              "id": "fl-investigator-choice-chemotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "p184-gallium-higher",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-subgroup"
+            }
+          ]
+        }
+      ]
+    },
+    "myeloma-treatment": {
+      "claims": [
+        {
+          "id": "31221782-pollux-itt-pfs-hr-claim",
+          "statement": "In POLLUX for relapsed or refractory multiple myeloma (ITT n = 569; median follow-up 25.4 months), daratumumab plus lenalidomide and dexamethasone had a progression-free survival hazard ratio of 0.41 (95% CI 0.31 to 0.53; P < 0.0001) versus lenalidomide and dexamethasone.",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "31221782-pollux-itt-pfs-hr",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-75plus-pfs-hr-claim",
+          "statement": "In POLLUX patients aged 75 years or older with relapsed or refractory multiple myeloma (D-Rd n = 29, Rd n = 35), the progression-free survival hazard ratio was 0.27 (95% CI 0.10 to 0.69; P = 0.0042).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-75plus-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-75plus-pfs-median-claim",
+          "statement": "In POLLUX patients aged 75 years or older with relapsed or refractory multiple myeloma, median progression-free survival was 28.9 months with daratumumab plus lenalidomide and dexamethasone (n = 29) versus 11.4 months with lenalidomide and dexamethasone (n = 35; P = 0.0042).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-75plus-pfs-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-75plus-pfs-18m-claim",
+          "statement": "In POLLUX patients aged 75 years or older with relapsed or refractory multiple myeloma, 18-month progression-free survival was 86.2% with daratumumab plus lenalidomide and dexamethasone (n = 29) versus 36.9% with lenalidomide and dexamethasone (n = 35).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-75plus-pfs-18m",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-65-74-pfs-hr-claim",
+          "statement": "In POLLUX patients aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Rd n = 124, Rd n = 108), the progression-free survival hazard ratio was 0.40 (95% CI 0.27 to 0.60; P < 0.0001).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-65-74-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-65-74-pfs-18m-claim",
+          "statement": "In POLLUX patients aged 65 to 74 years with relapsed or refractory multiple myeloma, 18-month progression-free survival was 72.0% with daratumumab plus lenalidomide and dexamethasone (n = 124) versus 48.7% with lenalidomide and dexamethasone (n = 108).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-65-74-pfs-18m",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-itt-pfs-hr-claim",
+          "statement": "In CASTOR for relapsed or refractory multiple myeloma (ITT n = 498; median follow-up 19.4 months), daratumumab plus bortezomib and dexamethasone had a progression-free survival hazard ratio of 0.31 (95% CI 0.24 to 0.39; P < 0.0001) versus bortezomib and dexamethasone.",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "31221782-castor-itt-pfs-hr",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-75plus-pfs-hr-claim",
+          "statement": "In CASTOR patients aged 75 years or older with relapsed or refractory multiple myeloma (D-Vd n = 23, Vd n = 35), the progression-free survival hazard ratio was 0.26 (95% CI 0.10 to 0.65; P = 0.0022).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-castor-75plus-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-75plus-pfs-median-claim",
+          "statement": "In CASTOR patients aged 75 years or older with relapsed or refractory multiple myeloma, median progression-free survival was 17.9 months with daratumumab plus bortezomib and dexamethasone (n = 23) versus 8.1 months with bortezomib and dexamethasone (n = 35; P = 0.0022).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-castor-75plus-pfs-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-65-74-pfs-hr-claim",
+          "statement": "In CASTOR patients aged 65 to 74 years with relapsed or refractory multiple myeloma (D-Vd n = 96, Vd n = 87), the progression-free survival hazard ratio was 0.25 (95% CI 0.16 to 0.40; P < 0.0001).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-castor-65-74-pfs-hr",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-65-74-pfs-median-claim",
+          "statement": "In CASTOR patients aged 65 to 74 years with relapsed or refractory multiple myeloma, median progression-free survival was 18.9 months with daratumumab plus bortezomib and dexamethasone (n = 96) versus 6.1 months with bortezomib and dexamethasone (n = 87; P < 0.0001).",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-castor-65-74-pfs-median",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature.",
+                "analysis": "Exploratory age-subgroup analysis of open-label CASTOR without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "31221782-pollux-75plus-discontinuation-claim",
+          "statement": "In POLLUX patients aged 75 years or older with relapsed or refractory multiple myeloma, treatment discontinuation occurred in 9 of 29 (31.0%) treated with daratumumab plus lenalidomide and dexamethasone versus 24 of 35 (68.6%) treated with lenalidomide and dexamethasone.",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "lenalidomide",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "treatment-discontinuation"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-pollux-75plus-discontinuation",
+              "direction": "supports",
+              "applicability": {
+                "analysis": "Exploratory age-subgroup analysis of open-label POLLUX without formal multiplicity control or geriatric frailty assessment; overall survival remained immature."
+              },
+              "inference": "rate-description"
+            }
+          ]
+        },
+        {
+          "id": "31221782-castor-75plus-discontinuation-claim",
+          "statement": "In CASTOR treated patients aged 75 years or older with relapsed or refractory multiple myeloma, treatment discontinuation occurred in 11 (55.0%) with daratumumab plus bortezomib and dexamethasone versus 15 of 35 (42.9%) with bortezomib and dexamethasone.",
+          "situation": {
+            "cancer": "multiple-myeloma",
+            "myelomaSetting": [
+              "relapsed-refractory"
+            ]
+          },
+          "intervention": [
+            "daratumumab",
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "comparator": [
+            "bortezomib",
+            "dexamethasone"
+          ],
+          "outcome": {
+            "endpoint": "treatment-discontinuation"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31221782-castor-75plus-discontinuation",
+              "direction": "supports",
+              "applicability": {
+                "analysis": "Small exploratory safety subgroup aged 75 years or older in open-label CASTOR; 3 randomised D-Vd patients did not receive treatment."
+              },
+              "inference": "rate-description"
+            }
+          ]
+        }
+      ]
+    },
+    "rcc-treatment": {
+      "claims": [
+        {
+          "id": "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor",
+          "statement": "In CheckMate 214 participants with IMDC intermediate- or poor-risk disease, nivolumab plus ipilimumab lowered the hazard of death compared with sunitinib, with 75% against 60% alive at 18 months. The hazard ratio was 0.69 (95% CI 0.59 to 0.81) after a median 9.3 years, when 108-month overall survival was 30.2% against 18.7%.",
+          "kind": "effect",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "phase": [
+              "metastatic-first-line"
+            ],
+            "imdcRisk": [
+              "intermediate",
+              "poor"
+            ]
+          },
+          "outcome": {
+            "endpoint": "overall-survival"
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "evidence": [
+            {
+              "result": "cm214-os-hr-ip-2026",
+              "direction": "supports",
+              "inference": "randomized-comparison",
+              "applicability": {}
+            },
+            {
+              "result": "cm214-os-18m-ip-2018",
+              "direction": "supports",
+              "inference": "rate-description",
+              "applicability": {},
+              "overlapNote": "An earlier survival landmark in the same patients, distinct from the updated hazard ratio."
+            },
+            {
+              "result": "cm214-os-108m-ip-2026",
+              "direction": "supports",
+              "inference": "randomized-comparison",
+              "applicability": {},
+              "overlapNote": "The same randomized trial: a second view of one comparison, not a second trial."
+            }
+          ]
+        },
+        {
+          "id": "p150-cm214-os-itt-claim",
+          "statement": "Across all risk groups, the interim hazard ratio for death was 0.68 with nivolumab plus ipilimumab versus sunitinib.",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "phase": [
+              "metastatic-first-line"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "p150-cm214-os-itt",
+              "direction": "supports",
+              "applicability": {
+                "immature": "This interim analysis across all risk groups was secondary. It includes the primary population, so it cannot independently confirm the primary result."
+              },
+              "inference": "randomized-comparison"
+            },
+            {
+              "result": "p150-cm214-os-favourable",
+              "direction": "disputes",
+              "inference": "randomized-subgroup",
+              "applicability": {
+                "analysis": "This exploratory analysis cannot establish that the treatment effect differs between groups.",
+                "immature": "This estimate comes from an interim analysis or a group with limited follow-up. Further events could change it."
+              },
+              "overlapNote": "Favourable IMDC risk at entry. These patients also contribute to the trial comparison. The interval includes no difference. Reports at different times or with different methods can count the same participants."
+            },
+            {
+              "result": "cm214-os-hr-fav-2026",
+              "direction": "disputes",
+              "inference": "randomized-subgroup",
+              "applicability": {
+                "timeOrigin": "The subgroup record does not specify when follow-up began. The main analysis counts from randomisation.",
+                "subgroup": "The record does not establish that this subgroup was specified in advance.",
+                "analysis": "This exploratory analysis cannot establish that the treatment effect differs between groups."
+              },
+              "overlapNote": "IMDC favorable risk, reported as an exploratory population. These patients also contribute to the trial comparison. The interval includes no difference. Reports at different times or with different methods can count the same participants."
+            }
+          ]
+        },
+        {
+          "id": "35383908-ip-os-claim",
+          "statement": "In CheckMate 214 for untreated advanced kidney cancer of intermediate or poor risk, the overall survival hazard ratio for nivolumab plus ipilimumab versus sunitinib was 0.68 (95% confidence interval 0.58 to 0.81).",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "imdcRisk": [
+              "intermediate",
+              "poor"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "35383908-ip-os",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "This extended follow-up concerns untreated intermediate or poor-risk disease. The original trial tested several co-primary outcomes."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "p194-cm-pfs-ip-claim",
+          "statement": "At intermediate or poor risk, independent review favoured nivolumab plus ipilimumab over sunitinib for progression-free survival (hazard ratio 0.73, 95% CI 0.61 to 0.87).",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "phase": [
+              "metastatic-first-line"
+            ],
+            "imdcRisk": [
+              "intermediate",
+              "poor"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "p194-cm-pfs-ip",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "p194-cm-inv-itt-claim",
+          "statement": "Investigators reported longer progression-free survival overall with nivolumab plus ipilimumab than with sunitinib (hazard ratio 0.79, 95% CI 0.69 to 0.91).",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "phase": [
+              "metastatic-first-line"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "p194-cm-inv-itt",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            },
+            {
+              "result": "p194-cm-inv-fav",
+              "direction": "disputes",
+              "inference": "randomized-subgroup",
+              "applicability": {
+                "subgroup": "The record does not establish that this subgroup was specified in advance.",
+                "analysis": "This exploratory analysis cannot establish that the treatment effect differs between groups."
+              },
+              "overlapNote": "Favourable IMDC risk. These patients also contribute to the trial comparison. The interval includes no difference."
+            }
+          ]
+        },
+        {
+          "id": "p194-cm-inv-ip-claim",
+          "statement": "At intermediate or poor risk, investigators reported longer progression-free survival with nivolumab plus ipilimumab than with sunitinib (hazard ratio 0.73, 95% CI 0.62 to 0.85).",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "phase": [
+              "metastatic-first-line"
+            ],
+            "imdcRisk": [
+              "intermediate",
+              "poor"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "p194-cm-inv-ip",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-subgroup"
+            }
+          ]
+        },
+        {
+          "id": "35383908-ip-pfs-claim",
+          "statement": "In CheckMate 214 for untreated advanced kidney cancer of intermediate or poor risk, the progression-free survival hazard ratio for nivolumab plus ipilimumab versus sunitinib was 0.73 (95% confidence interval 0.61 to 0.87).",
+          "situation": {
+            "cancer": "rcc",
+            "rccHistology": [
+              "clear-cell"
+            ],
+            "imdcRisk": [
+              "intermediate",
+              "poor"
+            ]
+          },
+          "intervention": [
+            "nivolumab",
+            "ipilimumab"
+          ],
+          "comparator": [
+            "sunitinib"
+          ],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "35383908-ip-pfs",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "This extended follow-up concerns untreated intermediate or poor-risk disease. The original trial tested several co-primary outcomes."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        }
+      ]
+    },
+    "breast-radiotherapy": {
+      "claims": [
+        {
+          "id": "31785830-hr-0-claim",
+          "statement": "In SECRAB for early breast cancer, synchronous versus sequential chemoradiotherapy had a hazard ratio for local recurrence of 0.62 (95% CI 0.43 to 0.9).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "synchronous-chemoradiotherapy"
+            }
+          ],
+          "comparator": [
+            {
+              "kind": "strategy",
+              "id": "sequential-chemoradiotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "local-recurrence",
+            "timeOrigin": "randomization"
+          },
+          "kind": "effect",
+          "evidence": [
+            {
+              "result": "31785830-hr-0",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "randomized-comparison"
+            }
+          ]
+        },
+        {
+          "id": "31785830-hr-3-claim",
+          "statement": "In SECRAB for early breast cancer among people receiving CMF, synchronous versus sequential chemoradiotherapy had a hazard ratio for local recurrence of 0.7 (95% CI 0.44 to 1.13). Chemotherapy regimen was chosen before allocation, so this within-regimen comparison is descriptive and unplanned.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [
+            {
+              "kind": "strategy",
+              "id": "synchronous-chemoradiotherapy"
+            }
+          ],
+          "comparator": [
+            {
+              "kind": "strategy",
+              "id": "sequential-chemoradiotherapy"
+            }
+          ],
+          "outcome": {
+            "endpoint": "local-recurrence",
+            "timeOrigin": "randomization"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31785830-hr-3",
+              "direction": "supports",
+              "applicability": {
+                "subgroup": "This subgroup comparison does not establish that the effect varies by regimen. The confidence interval crosses no effect."
+              },
+              "inference": "randomized-subgroup"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "paper-chen-fuges-019-bmc-med-2021",
+      "kind": "paper",
+      "name": "Comparison of submucosal and subserosal approaches toward optimized indocyanine green tracer-guided laparoscopic lymphadenectomy for patients with gastric cancer (FUGES-019): a randomized controlled trial",
+      "aka": [],
+      "tldr": "In the FUGES-019 randomised trial of 259 per-protocol gastric cancer patients, intraoperative subserosal and preoperative submucosal indocyanine green injection retrieved 49.2 versus 49.8 lymph nodes on average (two-sided p = 0.713) and had 17.7% versus 16.3% postoperative complications (p = 0.762). No clear difference was detected. The trial did not establish equivalence.",
+      "summary": "Single-centre, open-label, phase 3 randomised trial (FUGES-019, NCT04219332) comparing preoperative endoscopic submucosal indocyanine green injection (SMA, n = 130 per protocol) with intraoperative laparoscopic subserosal injection (SSA, n = 129 per protocol) in 266 randomised patients with potentially resectable gastric adenocarcinoma (cT1 to cT4a, N0 or N+, M0). Mean retrieved lymph nodes were 49.8 (SD 14.6) with SMA versus 49.2 (SD 14.0) with SSA (p = 0.713), lymph node noncompliance was 32.3% versus 33.3% (p = 0.860), and 30-day postoperative complications were 17.7% versus 16.3% (p = 0.762), with lower fluorescence-related cost ($182.4 vs $335.3) and higher patient satisfaction scores (76.1 vs 70.5) in the SSA group.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full report",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT04219332"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "fuges-019"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "BMC Medicine",
+      "year": 2021,
+      "doi": "10.1186/s12916-021-02125-y",
+      "pmid": "34702260",
+      "authors": "Chen QY, Zhong Q, Li P, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC8549272",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "rct",
+      "studyRole": "primary-report",
+      "findings": [
+        "Mean total retrieved lymph nodes were 49.8 (SD 14.6) in the submucosal group and 49.2 (SD 14.0) in the subserosal group (p = 0.713), with 30 or more lymph nodes retrieved in 127 of 130 (97.7%) and 126 of 129 (97.7%) patients.",
+        "Lymph node noncompliance occurred in 32.3% versus 33.3% (p = 0.860), and sensitivity for detecting metastatic lymph nodes using fluorescent nodes was 62.2% (333 of 535) versus 58.0% (284 of 490; p = 0.161).",
+        "Thirty-day postoperative complications occurred in 23 of 130 patients (17.7%) in the submucosal group versus 21 of 129 (16.3%) in the subserosal group (p = 0.762), with 0 deaths in either group.",
+        "Fluorescence-related cost was lower with subserosal injection ($182.4 vs $335.3; p < 0.001) and overall patient satisfaction score was higher (76.1 vs 70.5; p = 0.048), whereas total hospitalisation cost did not differ significantly ($9640.6 vs $9860.3; p = 0.76)."
+      ],
+      "whatItMeans": "Intraoperative subserosal indocyanine green injection had no clear difference in lymph node yield or postoperative complications detected against preoperative endoscopic submucosal injection during laparoscopic D2 gastrectomy while avoiding a separate preoperative endoscopy.",
+      "caveats": [
+        "Single-centre trial performed by one experienced surgical team in China; generalisability to lower-volume centres is untested.",
+        "Although sample size was calculated for a non-inferiority margin of 6 lymph nodes (one-sided alpha 0.025), the report presents two-sided superiority p-values without printing a confidence interval for the mean difference against the non-inferiority margin.",
+        "All endpoints were analysed in the per-protocol population (259 of 266 randomised patients), and the secondary 3-year disease-free survival endpoint is not yet reported in this publication."
+      ],
+      "participants": 266,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT04219332",
+          "url": "https://clinicaltrials.gov/study/NCT04219332",
+          "relation": "primary-study"
+        }
+      ]
+    },
+    {
+      "id": "paper-cll14-mrd-dynamics-jco-2021",
+      "kind": "paper",
+      "name": "Minimal Residual Disease Dynamics after Venetoclax-Obinutuzumab Treatment: Extended Off-Treatment Follow-up From the Randomized CLL14 Study",
+      "aka": [],
+      "tldr": "At 4-year follow-up in CLL14, fixed-duration venetoclax plus obinutuzumab produced deeper undetectable minimal residual disease, slower MRD regrowth, and longer progression-free survival than chlorambucil plus obinutuzumab, and no clear overall survival difference (hazard ratio 0.85, 95% CI 0.54 to 1.35).",
+      "summary": "Extended off-treatment follow-up of the randomised phase 3 CLL14 trial (432 patients: 216 venetoclax plus obinutuzumab, 216 chlorambucil plus obinutuzumab) at a median observation of 52.4 months (data cutoff 11 September 2020). Progression-free survival remained longer with venetoclax plus obinutuzumab (4-year rate 74.0% versus 35.4%; hazard ratio 0.33, 95% CI 0.25 to 0.45; P < 0.0001), while overall survival showed no clear difference (hazard ratio 0.85, 95% CI 0.54 to 1.35; P = 0.49). The authors state that all reported P values were exploratory and unadjusted for multiple testing. Deep undetectable MRD (< 10^-6 by NGS) at follow-up month 3 occurred in 39.8% versus 6.5%, and modelled median MRD doubling time was 80 versus 69 days (P = 0.0039).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text (PMC8678026)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8678026/"
+        },
+        {
+          "label": "ClinicalTrials.gov (NCT02242942)",
+          "url": "https://clinicaltrials.gov/study/NCT02242942"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "cll",
+        "cll-treatment-naive"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "venetoclax",
+        "obinutuzumab",
+        "chlorambucil"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "cll14"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Journal of Clinical Oncology",
+      "year": 2021,
+      "doi": "10.1200/JCO.21.01181",
+      "pmid": "34709929",
+      "authors": "Al-Sawaf O, Zhang C, Lu T, Liao MZ, Panchal A, et al.",
+      "analysisTiming": {
+        "dataCutoff": "2020-09-11",
+        "medianFollowUpMonths": 52.4
+      },
+      "paperType": "rct",
+      "studyRole": "updated-analysis",
+      "findings": [
+        "Four-year progression-free survival was 74.0% with venetoclax plus obinutuzumab versus 35.4% with chlorambucil plus obinutuzumab (hazard ratio 0.33, 95% CI 0.25 to 0.45; P < 0.0001).",
+        "Four-year overall survival was 85.4% versus 83.1% (hazard ratio 0.85, 95% CI 0.54 to 1.35; P = 0.49).",
+        "Undetectable MRD below 10^-6 in peripheral blood at follow-up month 3 was achieved in 86 of 216 patients (39.8%) on venetoclax plus obinutuzumab versus 14 of 216 (6.5%) on chlorambucil plus obinutuzumab.",
+        "Second primary malignancies of any grade were reported in 40 patients (18.9%) on venetoclax plus obinutuzumab and 30 patients (14.0%) on chlorambucil plus obinutuzumab."
+      ],
+      "whatItMeans": "Fixed-duration venetoclax plus obinutuzumab achieved deeper remissions and slower MRD regrowth than chlorambucil plus obinutuzumab; later 5- and 6-year CLL14 reports supersede this cut for long-term survival outcomes.",
+      "caveats": [
+        "Superseded for primary progression-free and overall survival by subsequent 5-year (2023) and 6-year (2024) CLL14 follow-up publications.",
+        "MRD analyses by next-generation sequencing and longitudinal growth modelling were exploratory, and missing MRD data reached 38.0% (Ven-Obi) and 59.7% (Clb-Obi) by follow-up month 30.",
+        "Adverse event reporting stopped once progression or next-line therapy began, except for study-drug-related serious adverse events and second primary malignancies."
+      ],
+      "participants": 432
+    }
+  ]
+}

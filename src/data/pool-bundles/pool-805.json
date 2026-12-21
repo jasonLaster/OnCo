@@ -61,8 +61,7 @@
    "pmid": "38485190",
    "authors": "Lenz HJ, Parikh A, Spigel DR, et al.",
    "analysisTiming": {
-    "dataCutoff": "2021-02-01",
-    "population": "All randomized patients, minimum follow-up 21.5 months"
+    "dataCutoff": "2021-02-01"
    },
    "reading": {
     "version": "published",
@@ -259,8 +258,7 @@
    "pmid": "39267574",
    "authors": "Zhang Y, et al.",
    "analysisTiming": {
-    "dataCutoff": "2023-09-30",
-    "population": "All randomised patients"
+    "dataCutoff": "2023-09-30"
    },
    "reading": {
     "version": "published",
@@ -1151,8 +1149,7 @@
     "subgroup": {
      "definition": "Patients with lung cancer",
      "basis": "measured-characteristic",
-     "prespecified": false,
-     "containedIn": "p805-inosine-icb-randomised"
+     "prespecified": false
     },
     "analysis": "exploratory",
     "groups": [
@@ -1207,8 +1204,7 @@
     "subgroup": {
      "definition": "Patients with lung cancer",
      "basis": "measured-characteristic",
-     "prespecified": false,
-     "containedIn": "p805-inosine-icb-randomised"
+     "prespecified": false
     },
     "analysis": "exploratory",
     "groups": [
@@ -1258,8 +1254,7 @@
     "subgroup": {
      "definition": "Patients with malignancies of the digestive system",
      "basis": "measured-characteristic",
-     "prespecified": false,
-     "containedIn": "p805-inosine-icb-randomised"
+     "prespecified": false
     },
     "analysis": "exploratory",
     "groups": [
@@ -1314,8 +1309,7 @@
     "subgroup": {
      "definition": "Patients with malignancies of the digestive system",
      "basis": "measured-characteristic",
-     "prespecified": false,
-     "containedIn": "p805-inosine-icb-randomised"
+     "prespecified": false
     },
     "analysis": "exploratory",
     "groups": [
@@ -1633,5 +1627,68 @@
    }
   ]
  },
- "paperResultReviews": {}
+ "paperResultReviews": {
+  "39177931": {
+   "pmid": "39177931",
+   "reviewedBy": "Claude",
+   "endpoints": {
+    "Time to first grade 3 or higher hyperglycemia adverse event": {
+     "decision": "none",
+     "note": "A time-to-first-event safety outcome for hyperglycemia, not one of the canonical efficacy endpoints."
+    },
+    "Time to first hyperglycemia adverse event leading to alpelisib dose adjustment, interruption or withdrawal": {
+     "decision": "none",
+     "note": "A time-to-first-event tolerability outcome for hyperglycemia, not a canonical endpoint."
+    }
+   }
+  },
+  "39267574": {
+   "pmid": "39267574",
+   "reviewedBy": "Claude",
+   "groups": {
+    "Patients with lung cancer": {
+     "decision": "not-an-arm",
+     "note": "A tumour-type subset of the randomised population, not a treatment arm.",
+     "evidence": "In subgroup exploratory analysis among patients with lung cancer, 31 patients were included in the inosine group, of whom 17 (54.8%) experienced disease progression and 6 (19.4%) patients died."
+    },
+    "Patients with malignancies of the digestive system": {
+     "decision": "not-an-arm",
+     "note": "A tumour-type subset of the randomised population, not a treatment arm.",
+     "evidence": "In a subgroup exploratory analysis among participants with malignancies of the digestive system, of the 27 participants included in the inosine group, 22 (81.5%) experienced disease progression and 8 (29.6%) died."
+    }
+   },
+   "endpoints": {
+    "Grade 3 or 4 adverse reactions (any)": {
+     "decision": "none",
+     "note": "Overall count of patients with any grade 3 or 4 adverse reaction, not a single named event."
+    }
+   }
+  },
+  "39272058": {
+   "pmid": "39272058",
+   "reviewedBy": "Claude",
+   "endpoints": {
+    "Duration of grade 3 or 4 neutropenia in cycle 1": {
+     "decision": "none",
+     "note": "The primary non-inferiority endpoint of this supportive-care trial, a laboratory-defined neutropenia duration in days."
+    },
+    "Incidence of grade 3 or 4 neutropenia in cycle 1": {
+     "decision": "none",
+     "note": "Laboratory-defined neutropenia incidence, a supportive-care surrogate."
+    },
+    "Incidence of grade 3 or 4 neutropenia in cycle 3": {
+     "decision": "none",
+     "note": "Laboratory-defined neutropenia incidence, a supportive-care surrogate."
+    },
+    "Febrile neutropenia in cycle 1": {
+     "decision": "none",
+     "note": "Febrile neutropenia is a supportive-care clinical outcome with no canonical endpoint id."
+    },
+    "Depth of absolute neutrophil count nadir in cycle 1": {
+     "decision": "none",
+     "note": "A laboratory nadir value, a supportive-care surrogate."
+    }
+   }
+  }
+ }
 }

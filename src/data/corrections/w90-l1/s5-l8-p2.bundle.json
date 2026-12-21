@@ -1,0 +1,420 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s5-l8-p2",
+  "wave": "90",
+  "paperResults": {
+    "34168013": [
+      {
+        "kind": "continuous-summary",
+        "id": "34168013-dosimetry-kidney",
+        "cohort": "p720-baum-all",
+        "endpoint": "Mean absorbed radiation dose to kidneys",
+        "endpointType": "surrogate",
+        "population": "Baum and colleagues first-in-humans compassionate-use cohort: 7 of the 11 patients treated with 177Lu-FAP-2286 PTRT, in 10 treatment-cycle dosimetry estimations (a single cycle in patients 1, 4, 5 and 10 and 2 cycles in patients 6, 7 and 8). The source does not say whether the SD is across patients or across estimations",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS, Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978187/",
+          "text": "The mean absorbed doses were as follows: whole body, 0.07 ± 0.02 Gy/GBq (range, 0.04–0.1 Gy/GBq); kidneys, 1.0 ± 0.6 Gy/GBq (range, 0.4–2.0 Gy/GBq); red marrow, 0.05 ± 0.02 Gy/GBq (range, 0.03–0.09 Gy/GBq); and bone metastases, 3.0 ± 2.7 Gy/GBq (range, 0.5–10.6 Gy/GBq)."
+        },
+        "context": {
+          "location": "RESULTS, Tolerability",
+          "text": "There were no adverse or clinically detectable pharmacologic effects in any of the 11 patients."
+        },
+        "measure": "mean-absorbed-dose",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "177Lu-FAP-2286 PTRT",
+            "n": 7,
+            "summary": {
+              "statistic": "mean",
+              "value": 1,
+              "spread": {
+                "type": "sd",
+                "value": 0.6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34168013-dosimetry-red-marrow",
+        "cohort": "p720-baum-all",
+        "endpoint": "Mean absorbed radiation dose to red marrow",
+        "endpointType": "surrogate",
+        "population": "Baum and colleagues first-in-humans compassionate-use cohort: 7 of the 11 patients treated with 177Lu-FAP-2286 PTRT, in 10 treatment-cycle dosimetry estimations (a single cycle in patients 1, 4, 5 and 10 and 2 cycles in patients 6, 7 and 8). The source does not say whether the SD is across patients or across estimations",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS, Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978187/",
+          "text": "The mean absorbed doses were as follows: whole body, 0.07 ± 0.02 Gy/GBq (range, 0.04–0.1 Gy/GBq); kidneys, 1.0 ± 0.6 Gy/GBq (range, 0.4–2.0 Gy/GBq); red marrow, 0.05 ± 0.02 Gy/GBq (range, 0.03–0.09 Gy/GBq); and bone metastases, 3.0 ± 2.7 Gy/GBq (range, 0.5–10.6 Gy/GBq)."
+        },
+        "context": {
+          "location": "RESULTS, Tolerability",
+          "text": "There were no adverse or clinically detectable pharmacologic effects in any of the 11 patients."
+        },
+        "measure": "mean-absorbed-dose",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "177Lu-FAP-2286 PTRT",
+            "n": 7,
+            "summary": {
+              "statistic": "mean",
+              "value": 0.05,
+              "spread": {
+                "type": "sd",
+                "value": 0.02
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34168013-grade3-ae",
+        "cohort": "p720-baum-all",
+        "endpoint": "Grade 3 adverse events",
+        "endpointType": "safety",
+        "population": "Baum and colleagues first-in-humans compassionate-use cohort: 11 patients with progressive metastatic adenocarcinomas (5 pancreas, 4 breast, 1 ovary, 1 rectum) treated with 177Lu-FAP-2286 PTRT",
+        "groupBasis": "single-group",
+        "analysisSet": "safety",
+        "source": {
+          "section": "abstract",
+          "location": "Abstract, Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978187/",
+          "text": "No grade 4 adverse events were observed. Grade 3 events occurred in 3 patients—1 with pancytopenia, 1 with leukocytopenia, and 1 with pain flare-up; 3 patients reported a pain response."
+        },
+        "context": {
+          "location": "Abstract, Methods",
+          "text": "PTRT using 177Lu-FAP-2286 was performed on 11 patients with advanced adenocarcinomas of the pancreas, breast, rectum, or ovary after prior confirmation of uptake on 68Ga-FAP-2286 or 68Ga-FAPI-04 PET/CT."
+        },
+        "assessment": "CTCAE v5.0 after 177Lu-FAP-2286 PTRT (1 pancytopenia, 1 leukocytopenia, 1 pain flare-up)",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 3
+        },
+        "groups": [
+          {
+            "group": "177Lu-FAP-2286 PTRT",
+            "numerator": 3,
+            "denominator": 11
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "34168013-grade4-ae",
+        "cohort": "p720-baum-all",
+        "endpoint": "Grade 4 adverse events",
+        "endpointType": "safety",
+        "population": "Baum and colleagues first-in-humans compassionate-use cohort: 11 patients with progressive metastatic adenocarcinomas (5 pancreas, 4 breast, 1 ovary, 1 rectum) treated with 177Lu-FAP-2286 PTRT",
+        "groupBasis": "single-group",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "TABLE 2, Grade 4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978187/",
+          "text": "4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0"
+        },
+        "contextHeader": {
+          "location": "TABLE 2",
+          "text": "Grade | Before therapy (n = 11) | After first PTRT (n = 11) | After second PTRT (n = 8) | Before therapy (n = 11) | After first PTRT (n = 11) | After second PTRT (n = 8) | Before therapy (n = 11) | After first PTRT (n = 11) | After second PTRT (n = 8) | Before therapy (n = 11) | After first PTRT (n = 11) | After second PTRT (n = 8)"
+        },
+        "context": {
+          "location": "MATERIALS AND METHODS, Patients and Regulatory Issues",
+          "text": "Peptide-targeted radionuclide therapy (PTRT) with 177Lu-FAP-2286 was administered with palliative intent… to 11 patients with progressive and metastatic adenocarcinoma of the pancreas (patients 1–5), breast (patients 6–9), ovary (patient 10), or rectum (patient 11)."
+        },
+        "assessment": "CTCAE v5.0 hematologic and renal safety after 177Lu-FAP-2286 PTRT (no grade 4 adverse events observed)",
+        "adverseEventGrade": {
+          "minimum": 4,
+          "maximum": 4
+        },
+        "groups": [
+          {
+            "group": "177Lu-FAP-2286 PTRT",
+            "numerator": 0,
+            "denominator": 11
+          }
+        ]
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "34168013-dosimetry-bone-met",
+        "cohort": "p720-baum-bone-lesions",
+        "endpoint": "Mean absorbed radiation dose to bone metastases",
+        "endpointType": "surrogate",
+        "population": "Bone metastases (n = 13 lesions) evaluated by post-therapeutic SPECT/CT dosimetry after 177Lu-FAP-2286 PTRT",
+        "analysisUnit": "lesions",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "RESULTS, Dosimetry",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8978187/",
+          "text": "The mean absorbed doses were as follows: whole body, 0.07 ± 0.02 Gy/GBq (range, 0.04–0.1 Gy/GBq); kidneys, 1.0 ± 0.6 Gy/GBq (range, 0.4–2.0 Gy/GBq); red marrow, 0.05 ± 0.02 Gy/GBq (range, 0.03–0.09 Gy/GBq); and bone metastases, 3.0 ± 2.7 Gy/GBq (range, 0.5–10.6 Gy/GBq)."
+        },
+        "context": {
+          "location": "RESULTS, Dosimetry",
+          "text": "The effective half-lives were as follows: whole body, 35 ± 9 h (range, 25–48 h); kidneys, 81 ± 51 h (range, 30–161 h); and bone metastases (n = 13), 44 ± 25 h (range, 21–120 h)."
+        },
+        "measure": "mean-absorbed-dose",
+        "measureUnit": "Gy/GBq",
+        "groups": [
+          {
+            "group": "Bone metastases",
+            "n": 13,
+            "summary": {
+              "statistic": "mean",
+              "value": 3,
+              "spread": {
+                "type": "sd",
+                "value": 2.7
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "35477165": [
+      {
+        "kind": "reported-percentage",
+        "id": "35477165-tnbc-strong-vs-non-tnbc",
+        "cohort": "p720-dum-breast-tnbc-eval",
+        "endpoint": "Strong TROP2 immunostaining in triple-negative versus non-triple-negative breast carcinoma of no special type",
+        "endpointType": "biomarker",
+        "population": "Breast carcinoma of no special type with receptor status available (n = 1,016: 158 triple-negative, 858 non-triple-negative)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "equal",
+          "test": "chi-square"
+        },
+        "biomarker": "TROP2",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Breast carcinoma of no special type, Triple negative (No)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393818/",
+          "text": "No | 858 | 2 | 9 | 31.2 | 57.8 | 0.001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": " |  | negative, % | weak, % | moderate, % | strong, % | "
+        },
+        "context": {
+          "location": "Table 2, Breast carcinoma of no special type, Triple negative (Yes)",
+          "text": "Yes | 158 | 1.3 | 20.3 | 24.1 | 54.4 |"
+        },
+        "assessment": "Strong TROP2 immunohistochemistry; chi-square p = 0.001 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value does not test the strong-staining percentages shown (54.4% against 57.8%). In Table 2 the distributions differ mainly in the weak category: TNBC negative, weak, moderate and strong 1.3, 20.3, 24.1 and 54.4%; non-TNBC 2.0, 9.0, 31.2 and 57.8%.",
+        "groups": [
+          {
+            "group": "Triple-negative breast carcinoma (Yes)",
+            "percent": 54.4,
+            "denominator": 158
+          },
+          {
+            "group": "Non-triple-negative breast carcinoma (No)",
+            "percent": 57.8,
+            "denominator": 858
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "35477165-colon-pn-strong",
+        "cohort": "p720-dum-colon-pn",
+        "endpoint": "Strong TROP2 immunostaining in colon adenocarcinoma by nodal status (pN+ versus pN0)",
+        "endpointType": "biomarker",
+        "population": "Colon adenocarcinoma with pathological lymph node status available (n = 2,051: 1,088 pN0, 963 pN+)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "chi-square"
+        },
+        "biomarker": "TROP2",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Colon adenocarcinoma, Regional lymph nodes (pN0)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393818/",
+          "text": "pN0 | 1,088 | 57.9 | 30.6 | 8.1 | 3.4 | <0.0001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": " |  | negative, % | weak, % | moderate, % | strong, % | "
+        },
+        "context": {
+          "location": "Table 2, Colon adenocarcinoma, Regional lymph nodes (pN+)",
+          "text": "pN+ | 963 | 46.6 | 34.2 | 14.1 | 5.1 |"
+        },
+        "assessment": "Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value does not test the strong-staining percentages shown (5.1% against 3.4%). In Table 2 the pN0 and pN+ distributions are negative, weak, moderate and strong 57.9, 30.6, 8.1 and 3.4% against 46.6, 34.2, 14.1 and 5.1%, so any staining is 53.4% in pN+ and 42.1% in pN0.",
+        "groups": [
+          {
+            "group": "pN+ colon adenocarcinoma",
+            "percent": 5.1,
+            "denominator": 963
+          },
+          {
+            "group": "pN0 colon adenocarcinoma",
+            "percent": 3.4,
+            "denominator": 1088
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "35477165-thyroid-pn-strong",
+        "cohort": "p720-dum-thyroid-pn",
+        "endpoint": "Strong TROP2 immunostaining in papillary thyroid carcinoma by nodal status (pN+ versus pN0)",
+        "endpointType": "biomarker",
+        "population": "Papillary thyroid carcinomas with pathological lymph node status available (n = 211: 89 pN0, 122 pN+)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.0013,
+          "relation": "equal",
+          "test": "chi-square"
+        },
+        "biomarker": "TROP2",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Papillary thyroid carcinomas, Regional lymph nodes (pN0)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393818/",
+          "text": "pN0 | 89 | 20.2 | 13.5 | 7.9 | 58.4 | 0.0013"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": " |  | negative, % | weak, % | moderate, % | strong, % | "
+        },
+        "context": {
+          "location": "Table 2, Papillary thyroid carcinomas, Regional lymph nodes (pN+)",
+          "text": "pN+ | 122 | 4.1 | 10.7 | 7.4 | 77.9 |"
+        },
+        "assessment": "Strong TROP2 immunohistochemistry; chi-square p = 0.0013 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value tests the whole distribution, not the strong-staining percentages shown.",
+        "groups": [
+          {
+            "group": "pN+ papillary thyroid carcinoma",
+            "percent": 77.9,
+            "denominator": 122
+          },
+          {
+            "group": "pN0 papillary thyroid carcinoma",
+            "percent": 58.4,
+            "denominator": 89
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "35477165-breast-grade-strong",
+        "cohort": "p720-dum-breast-grade",
+        "endpoint": "Strong TROP2 immunostaining in breast carcinoma of no special type by histological grade (G1, G2, G3)",
+        "endpointType": "biomarker",
+        "population": "Breast carcinoma of no special type with grade available (n = 1,924: 215 G1, 1,050 G2, 659 G3)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "chi-square"
+        },
+        "biomarker": "TROP2",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Breast carcinoma of no special type, Grade (G1)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393818/",
+          "text": "G1 | 215 | 0.5 | 2.8 | 22.3 | 74.4 | <0.0001"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": " |  | negative, % | weak, % | moderate, % | strong, % | "
+        },
+        "context": {
+          "location": "Table 2, Breast carcinoma of no special type, Grade (G2 and G3)",
+          "text": "G2 | 1,050 | 1.8 | 5.6 | 33.2 | 59.3 | … G3 | 659 | 2.3 | 12.3 | 33.2 | 52.2 |"
+        },
+        "assessment": "Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution across G1, G2, and G3. The chi-square P value tests the whole distribution across grades, not the strong-staining percentages alone.",
+        "groups": [
+          {
+            "group": "Grade G1",
+            "percent": 74.4,
+            "denominator": 215
+          },
+          {
+            "group": "Grade G2",
+            "percent": 59.3,
+            "denominator": 1050
+          },
+          {
+            "group": "Grade G3",
+            "percent": 52.2,
+            "denominator": 659
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "35477165-prcc-pt-strong",
+        "cohort": "p720-dum-prcc-pt",
+        "endpoint": "Strong TROP2 immunostaining in papillary renal cell carcinoma by pT stage (pT1, pT2, pT3–4)",
+        "endpointType": "biomarker",
+        "population": "Papillary renal cell carcinomas with primary tumour stage available (n = 289: 208 pT1, 48 pT2, 33 pT3–4)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.0009,
+          "relation": "equal",
+          "test": "chi-square"
+        },
+        "biomarker": "TROP2",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, Papillary renal cell carcinomas, Primary tumor (pT1)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9393818/",
+          "text": "1 | 208 | 21.2 | 17.8 | 24.5 | 36.5 | 0.0009"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": " |  | negative, % | weak, % | moderate, % | strong, % | "
+        },
+        "context": {
+          "location": "Table 2, Papillary renal cell carcinomas, Primary tumor (pT2 and pT3–4)",
+          "text": "2 | 48 | 10.4 | 18.8 | 33.3 | 37.5 | … 3–4 | 33 | 54.5 | 9.1 | 21.2 | 15.2 |"
+        },
+        "assessment": "Strong TROP2 immunohistochemistry; chi-square p = 0.0009 tests the 4-category staining distribution across pT1, pT2, and pT3–4. The chi-square P value tests the whole distribution across stages, not the strong-staining percentages alone.",
+        "groups": [
+          {
+            "group": "pT1",
+            "percent": 36.5,
+            "denominator": 208
+          },
+          {
+            "group": "pT2",
+            "percent": 37.5,
+            "denominator": 48
+          },
+          {
+            "group": "pT3–4",
+            "percent": 15.2,
+            "denominator": 33
+          }
+        ]
+      }
+    ]
+  }
+}

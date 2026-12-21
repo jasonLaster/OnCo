@@ -1,0 +1,160 @@
+{
+  "format": "onco-correction-guards-v1",
+  "label": "s5-l8-p2",
+  "bundle": "s5-l8-p2.bundle.json",
+  "removals": [],
+  "guards": [
+    {
+      "kind": "paper-result",
+      "key": "34168013-dosimetry-kidney",
+      "pmid": "34168013",
+      "oldSha256": "c17150ab42efd22cd3cc84103b56c669d246a9e32454dbd24c0b3334bac60090",
+      "newSha256": "7073f487f6ce23950dced5564b8bd9b1fcf42d86d987afea5641e5694d989445"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34168013-dosimetry-red-marrow",
+      "pmid": "34168013",
+      "oldSha256": "57e53bb6634eb35ab3ae05ab949bf6cff4a7e28060b35eaa7dfb3a0973d4e7a1",
+      "newSha256": "565111eae3c809f6b4a006ef01dfbeec50b2012808f9bec68165d599dac02aab"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34168013-grade3-ae",
+      "pmid": "34168013",
+      "oldSha256": "c99ead1152d78ecf0aa7d56ed528c60ddf1090349abc26b88e37067aff6c7f37",
+      "newSha256": "1be1c443b7f6a5380af611f5c401a3cc78000113091d22435954751f4d2fedcc"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34168013-grade4-ae",
+      "pmid": "34168013",
+      "oldSha256": "124a456702a7677160a2ecac626b061f74f97cb36fbedf525f8f71353fcf6f55",
+      "newSha256": "4da5d5b471e8def78ff75de04657b5c24cfac61b771024ef8fa6918ccc11cb73"
+    },
+    {
+      "kind": "paper-result",
+      "key": "34168013-dosimetry-bone-met",
+      "pmid": "34168013",
+      "oldSha256": "67bd28946c6c556bdfd407c1e3fbaf42493a7cfbdb50a31329a594bbfd2a8ff9",
+      "newSha256": "ed02197af247ec495b03525d337f1219d02a828f24426f121c28936d92706f10"
+    },
+    {
+      "kind": "paper-result",
+      "key": "35477165-tnbc-strong-vs-non-tnbc",
+      "pmid": "35477165",
+      "oldSha256": "eb0f42809037b65511ea97242242ed4b9ddba9621fd74832b0e62e2aee23f6f0",
+      "newSha256": "426903c262e2f9394c81090be4985e80e7d244e5a44e8ab437351ef6fa67d57f"
+    },
+    {
+      "kind": "paper-result",
+      "key": "35477165-colon-pn-strong",
+      "pmid": "35477165",
+      "oldSha256": "10535350c29128981a9e1b012c6e7db26e388ab6352021be795e1a520dd48d5b",
+      "newSha256": "25d1053431f0739c041c98ca4c7123993beafb3ddec35b458ee9460772a07af6"
+    },
+    {
+      "kind": "paper-result",
+      "key": "35477165-thyroid-pn-strong",
+      "pmid": "35477165",
+      "oldSha256": "72618efbdc7fc2e8ad9d316de98b411a0a0fc28eb95fedf5fd128d9557b571e9",
+      "newSha256": "c73b27bc75614f852dfff2a96a576e7b2643de93a6bbcb64bc430cc32edf5c8c"
+    },
+    {
+      "kind": "paper-result",
+      "key": "35477165-breast-grade-strong",
+      "pmid": "35477165",
+      "oldSha256": "74d760eda3e907fff93ba73e852f6ee5d7f27447de619fee9f43033441c7e104",
+      "newSha256": "5b5009256e7987848cdf9c8760b57dccb7ec663d793215028c8676cf1994279b"
+    },
+    {
+      "kind": "paper-result",
+      "key": "35477165-prcc-pt-strong",
+      "pmid": "35477165",
+      "oldSha256": "d11be9705f5298e2dd593168e40a840aac15713dc3a6d06dcc7627c2c10c8aec",
+      "newSha256": "d8c71432e6cdc378c9a9097e91cd67341bfd36b78346423aaa687d7a0ebd3678"
+    }
+  ],
+  "changes": [
+    {
+      "id": "34168013-dosimetry-kidney",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Methods (PMC8978187): 'Dosimetry was estimated in 10 treatment cycles: a single cycle in patients 1, 4, 5, and 10 and 2 cycles in patients 6, 7, and 8'; red marrow from blood in 4 of 10 and from whole-body activity in 6 of 10 estimations",
+      "before": "{\"population\":\"Baum and colleagues first-in-humans compassionate-use cohort: 11 patients with progressive metastatic adenocarcinomas treated with 177Lu-FAP-2286 PTRT\",\"n\":11,\"analysis\":\"primary\"}",
+      "after": "{\"population\":\"Baum and colleagues first-in-humans compassionate-use cohort: 7 of the 11 patients treated with 177Lu-FAP-2286 PTRT, in 10 treatment-cycle dosimetry estimations (a single cycle in patients 1, 4, 5 and 10 and 2 cycles in patients 6, 7 and 8). The source does not say whether the SD is across patients or across estimations\",\"n\":7,\"analysis\":\"removed\"}"
+    },
+    {
+      "id": "34168013-dosimetry-red-marrow",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Methods (PMC8978187): 'Dosimetry was estimated in 10 treatment cycles: a single cycle in patients 1, 4, 5, and 10 and 2 cycles in patients 6, 7, and 8'; red marrow from blood in 4 of 10 and from whole-body activity in 6 of 10 estimations",
+      "before": "{\"population\":\"Baum and colleagues first-in-humans compassionate-use cohort: 11 patients with progressive metastatic adenocarcinomas treated with 177Lu-FAP-2286 PTRT\",\"n\":11,\"analysis\":\"primary\"}",
+      "after": "{\"population\":\"Baum and colleagues first-in-humans compassionate-use cohort: 7 of the 11 patients treated with 177Lu-FAP-2286 PTRT, in 10 treatment-cycle dosimetry estimations (a single cycle in patients 1, 4, 5 and 10 and 2 cycles in patients 6, 7 and 8). The source does not say whether the SD is across patients or across estimations\",\"n\":7,\"analysis\":\"removed\"}"
+    },
+    {
+      "id": "34168013-grade3-ae",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Audit L8: retrospective compassionate-use series with no prespecified endpoints",
+      "before": "primary",
+      "after": "analysis removed"
+    },
+    {
+      "id": "34168013-grade4-ae",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Audit L8: retrospective compassionate-use series with no prespecified endpoints",
+      "before": "primary",
+      "after": "analysis removed"
+    },
+    {
+      "id": "34168013-dosimetry-bone-met",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Audit L8: retrospective compassionate-use series with no prespecified endpoints",
+      "before": "primary",
+      "after": "analysis removed"
+    },
+    {
+      "id": "35477165-tnbc-strong-vs-non-tnbc",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Table 2 (PMC9393818): staining distributions by category with chi-square p",
+      "before": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.001 tests the 4-category staining distribution (negative, weak, moderate, strong)\",\"analysis\":\"secondary\"}",
+      "after": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.001 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value does not test the strong-staining percentages shown (54.4% against 57.8%). In Table 2 the distributions differ mainly in the weak category: TNBC negative, weak, moderate and strong 1.3, 20.3, 24.1 and 54.4%; non-TNBC 2.0, 9.0, 31.2 and 57.8%.\",\"analysis\":\"exploratory\"}"
+    },
+    {
+      "id": "35477165-colon-pn-strong",
+      "kind": "paper-result",
+      "severity": "P2",
+      "source": "Table 2 (PMC9393818): staining distributions by category with chi-square p",
+      "before": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution (negative, weak, moderate, strong)\",\"analysis\":\"secondary\"}",
+      "after": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value does not test the strong-staining percentages shown (5.1% against 3.4%). In Table 2 the pN0 and pN+ distributions are negative, weak, moderate and strong 57.9, 30.6, 8.1 and 3.4% against 46.6, 34.2, 14.1 and 5.1%, so any staining is 53.4% in pN+ and 42.1% in pN0.\",\"analysis\":\"exploratory\"}"
+    },
+    {
+      "id": "35477165-thyroid-pn-strong",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Table 2 (PMC9393818): staining distributions by category with chi-square p",
+      "before": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.0013 tests the 4-category staining distribution (negative, weak, moderate, strong)\",\"analysis\":\"secondary\"}",
+      "after": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.0013 tests the 4-category staining distribution (negative, weak, moderate, strong). The chi-square P value tests the whole distribution, not the strong-staining percentages shown.\",\"analysis\":\"exploratory\"}"
+    },
+    {
+      "id": "35477165-breast-grade-strong",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Table 2 (PMC9393818): staining distributions by category with chi-square p",
+      "before": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution across G1, G2, and G3\",\"analysis\":\"secondary\"}",
+      "after": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p < 0.0001 tests the 4-category staining distribution across G1, G2, and G3. The chi-square P value tests the whole distribution across grades, not the strong-staining percentages alone.\",\"analysis\":\"exploratory\"}"
+    },
+    {
+      "id": "35477165-prcc-pt-strong",
+      "kind": "paper-result",
+      "severity": "P3",
+      "source": "Table 2 (PMC9393818): staining distributions by category with chi-square p",
+      "before": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.0009 tests the 4-category staining distribution across pT1, pT2, and pT3–4\",\"analysis\":\"secondary\"}",
+      "after": "{\"assessment\":\"Strong TROP2 immunohistochemistry; chi-square p = 0.0009 tests the 4-category staining distribution across pT1, pT2, and pT3–4. The chi-square P value tests the whole distribution across stages, not the strong-staining percentages alone.\",\"analysis\":\"exploratory\"}"
+    }
+  ]
+}

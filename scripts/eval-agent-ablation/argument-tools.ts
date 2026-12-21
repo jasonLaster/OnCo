@@ -7,9 +7,42 @@ import { validatePlan } from "../../src/lib/reasoning/reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, dimensionInScope, situationDimensions } from "../../src/lib/reasoning/situation";
 import { evaluateDecision, optionSituations } from "../../src/lib/reasoning/decision";
 import { rank, resultIndex, type Args } from "./corpus";
-import { cohortEligibility, cohortLineage } from "./study-lineage";
+import { cohortEligibility, cohortLineage, protocolSummary } from "./study-lineage";
+import { gateIndex } from "../../src/lib/reasoning/decision-gate-index";
+import { flagshipDecisionGates } from "../../src/data/reasoning/protocol-specs-flagship";
+import { protocolSpecsAuthored } from "../../src/data/reasoning/protocol-specs-authored";
 
-function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof decisionModels) {
+/**
+ * Decision gates a reader can reach. The edition holds no claim with `decisionGates`, so the authored flagship gates are
+ * read standalone, by the claim ids they name (decision-gate-index.ts). Until they are attached in Convex they are
+ * code-side content, not edition content, so they follow the authored specs they cite: served only with `protocols`
+ * (the eval's `--protocols` flag, on for chart and clinical-case suites). Without it `reason` uses `noGates`, an empty
+ * index, and every gate read is as it was before the gates existed: the core and briefs suites keep their baselines.
+ */
+const authoredGates = gateIndex(flagshipDecisionGates, protocolSpecsAuthored);
+const noGates = gateIndex([], []);
+type GateIndex = typeof authoredGates;
+type Gate = (typeof flagshipDecisionGates)[number];
+/** A gate as a navigation entry: its id, strength and the met branch. `get_claim` on its id gives the rest. */
+const gateBrief = ({ id, gateStrength, branches }: Gate) => ({ id, gateStrength, met: branches.met });
+const GATE_NOTE = "Standalone gate: authored beside the edition. No claim in it holds this gate in decisionGates, so it is returned by the " +
+  "claim ids and spec ids it names. It states a rule of the cited label or protocol, not this patient's facts: check each trigger against the chart.";
+
+/** `get_claim` on an id that is no claim: a standalone gate, or a spec some standalone gate cites. */
+function gateLookup(gates: GateIndex, id: string, g: ReturnType<typeof argumentGraph>) {
+  const gate = gates.gate(id);
+  if (gate) {
+    return { kind: "decision-gate", origin: "standalone", note: GATE_NOTE, ...gates.resolve(gate),
+      claims: gate.claimIds.map(c => ({ id: c, statement: g.claims.get(c)?.statement })) };
+  }
+  const spec = gates.spec(id);
+  const citing = gates.gatesForSpec(id);
+  if (!spec || !citing.length) return null;
+  return { kind: "protocol-spec", note: "A spec cited by standalone decision gates. Open a gate by id with get_claim for its branches and reversal triggers.",
+    spec: protocolSummary(spec), gates: citing.map(gateBrief) };
+}
+
+function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof decisionModels, gates: GateIndex) {
   const hits: { id: string; kind: string; statement: string; keywords: string }[] = [];
   for (const c of g.claims.values()) {
     if ((a.kind && a.kind !== c.kind) || (a.cancer && c.situation.cancer !== a.cancer)) continue;
@@ -20,6 +53,16 @@ function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof dec
     const assumptions = c.assumptions?.flatMap(x => [x.id, x.kind, x.statement, ...x.bridges, x.untestedPer ?? ""]) ?? (c.assumption ? [c.assumption] : []);
     hits.push({ id: c.id, kind: c.kind, statement: c.statement,
       keywords: [c.situation.cancer, ...drugs, ...refs, ...c.premises, ...related, ...assumptions].join(" ") });
+  }
+  // Gates join the search only when asked for (kind "gate"): a generic drug query would otherwise fill its limit with them.
+  // A gate names no cancer or drug, so those two filters do not apply to gates: they are listed by the query alone.
+  if (a.kind === "gate") {
+    for (const gate of gates.standalone) {
+      const cited = gate.specIds.flatMap(id => gates.spec(id) ?? []);
+      hits.push({ id: gate.id, kind: "gate", statement: gate.branches.met,
+        keywords: [gate.authorityKind, gate.gateStrength, ...gate.specIds, ...gate.claimIds,
+          ...cited.flatMap(x => [x.studyLabel ?? "", x.pmid ?? "", x.nctId ?? ""]), ...gate.reversalTriggers.map(t => t.specimenOrVerification)].join(" ") });
+    }
   }
   if ((!a.kind || a.kind === "cohort") && !a.drug && !a.cancer) {
     for (const c of g.cohorts.values()) hits.push({ id: c.id, kind: "cohort", statement: c.description, keywords: c.trial ?? "" });
@@ -36,9 +79,13 @@ function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof dec
   return rank(hits, a, h => [h.id, h.statement, h.keywords].join(" "))
     .map(({ id, kind, statement }) => {
       const claim = g.claims.get(id);
-      if (!claim) return { id, kind, statement };
+      if (!claim) {
+        const gate = kind === "gate" ? gates.gate(id) : undefined;
+        return gate ? { id, kind, statement, specIds: gate.specIds, claimIds: gate.claimIds } : { id, kind, statement };
+      }
       const pmids = claim.evidence.map(e => e.result && g.results.get(e.result)?.pmid).filter(Boolean);
-      return { id, kind, statement, pmids: [...new Set(pmids)], premises: claim.premises };
+      const claimGates = gates.gatesForClaim(id, claim.decisionGates).map(x => x.gate.id);
+      return { id, kind, statement, pmids: [...new Set(pmids)], premises: claim.premises, ...(claimGates.length && { decisionGates: claimGates }) };
     });
 }
 
@@ -101,20 +148,24 @@ function trace(key: string) {
   return chain;
 }
 
-/** `protocols` is the eval's opt-in study-notes condition: only then does a cohort's lineage carry the authored pilot specs. */
+/** `protocols` is the eval's opt-in study-notes condition: only then does a cohort's lineage carry the authored specs, and only then are the standalone decision gates read. */
 export async function reason(name: string, a: Args, session?: GraphSession, protocols = false) {
   const g = session?.graph ?? argumentGraph();
   const models = session?.models ?? decisionModels;
   const id = a.id ?? "";
+  const gates = protocols ? authoredGates : noGates;
   switch (name) {
-    case "search_claims": return search(a, g, models);
+    case "search_claims": return search(a, g, models, gates);
     case "get_claim": {
       const c = g.claims.get(id);
-      if (!c) return null;
+      if (!c) return gateLookup(gates, id, g);
       if (session?.has(id)) return {
         status: "Unreviewed session inference", ...c, standing: g.standing(id),
         sources: c.premises.map(p => ({ id: p, statement: g.claims.get(p)?.statement, doubts: g.doubts(g.claims.get(p)!) })),
       };
+      // Attached gates and the standalone gates that name this claim. The map lists each with its branches; open one by
+      // id for its triggers. A claim without gates gains no field.
+      const claimGates = gates.gatesForClaim(id, c.decisionGates);
       // Keep pointers to both supporting and contrary evidence. The compact
       // view is for navigation. The original record is still available.
       if (a.view === "map") return {
@@ -130,8 +181,10 @@ export async function reason(name: string, a: Args, session?: GraphSession, prot
             laterResult: e.result ? g.supersededBy(e.result) : undefined };
         }),
         searches: c.searches,
+        ...(claimGates.length && { decisionGates: claimGates.map(({ origin, gate }) => ({ origin, ...gateBrief(gate) })) }),
       };
       return { ...c, defeaters: g.defeatersOn(c), doubts: g.doubts(c),
+        ...(claimGates.length && { decisionGates: claimGates.map(({ origin, gate }) => ({ origin, ...gates.resolve(gate) })) }),
         ongoingTrials: c.searches.flatMap(s => s.ongoingTrials ?? []),
         evidence: c.evidence.map(e => ({ ...e, gaps: g.lineGaps(c, e),
           cited: e.result ? g.results.get(e.result) : undefined })) };

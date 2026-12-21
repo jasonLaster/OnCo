@@ -1,5 +1,6 @@
 import type { GraphSession } from "./session-graph";
-import { protocolSpecsPilot } from "../../src/data/reasoning/protocol-specs-pilot";
+import { protocolSpecsAuthored } from "../../src/data/reasoning/protocol-specs-authored";
+import { protocolSpecsFlagship } from "../../src/data/reasoning/protocol-specs-flagship";
 import { methodsFromSpecs } from "../../src/lib/reasoning/protocol-spec";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
@@ -8,9 +9,18 @@ import { registryRefs, type PaperResultV2, type PaperResultsV2 } from "../../src
 import type { Arm } from "./mcp-server";
 import type { StudyLineage } from "./study-lineage";
 
-// Only the legacy judgment prose is shared across arms, and only on opt-in reads. The pilot's structured specs follow
-// the same switch: study-lineage.ts serves them to the graph arm only when `protocols` is set.
-const methods = methodsFromSpecs(protocolSpecsPilot);
+// Only the legacy judgment prose is shared across arms, and only on opt-in reads. The authored structured specs follow
+// the same switch: study-lineage.ts serves them to the graph arm only when `protocols` is set. The notes are the pilot's
+// and the flagship backfill's study records, keyed by PubMed id, else registry id. A flagship label spec (XTANDI,
+// KEYTRUDA) names no study, so it has no key to be read under here: the graph arm reaches it through its decision gates
+// (argument-tools.ts), and no entity record names a drug-label spec.
+const methods = methodsFromSpecs(protocolSpecsAuthored.filter(s => s.pmid || s.nctId));
+// A trial entity carries `nct`, not the PMID its spec is keyed by, so a flagship trial's note is also read under its
+// registry id. Only the flagship specs are aliased: the pilot's reads and their pinned hash (ablation.test.ts) stay as
+// recorded, and a flagship record has no earlier run to stay comparable with. The asymmetry is known: a pilot trial whose
+// spec has a PMID (olympia, say) still returns no note under its NCT. Closing it changes the pilot's protocol condition,
+// so decide it together with a new pilot baseline, not here.
+const flagshipTrialNotes = new Map(protocolSpecsFlagship.flatMap(s => s.summary && s.pmid && s.nctId ? [[s.nctId, s.summary] as const] : []));
 
 type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string; year?: number };
 export type PaperView = "map" | "full" | "index" | "subgroups" | "conflicts";
@@ -401,7 +411,7 @@ export function searchPapers(args: Args) {
 
 export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
   const g = graph();
-  const note = (id: string) => protocols ? methods.get(id) : undefined;
+  const note = (id: string) => protocols ? methods.get(id) ?? flagshipTrialNotes.get(id) : undefined;
   const pmid = args.pmid ?? "";
   if (arm === "paper-rag") {
     if (name === "search_papers") {

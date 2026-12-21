@@ -10,7 +10,7 @@
  *
  * - Protocol specs: source-scoped captures once per lineage, separate from the board's merged bounds. The adapted
  *   envelopes (Wave 15, Wave 16, cohort-protocol rows, inline cohort envelopes, prior-therapy bars) are graph data and
- *   reach every graph-arm read. The hand-authored pilot specs (`origin: "authored"`) carry the same study notes as the
+ *   reach every graph-arm read. The hand-authored pilot and flagship specs (`origin: "authored"`) carry the same study notes as the
  *   opt-in prose, so they are served only with `protocols: true` (the eval's `--protocols` flag). Without it the graph
  *   arm's lineage is the same on every run, so its comparison with the other arms stays like for like.
  *
@@ -166,12 +166,12 @@ let graphIndex: GraphIndex | undefined;
 async function links(): Promise<GraphIndex> {
   if (graphIndex) return graphIndex;
   const [{ argumentGraph }, { envelopeGraph }, { resolveCohortEnvelope, PRIOR_THERAPY_EXCLUSIONS },
-    { enrolmentEnvelopesWave15 }, { enrolmentEnvelopesWave16 }, { cohortProtocols }, { protocolSpecsPilot }] = await Promise.all([
+    { enrolmentEnvelopesWave15 }, { enrolmentEnvelopesWave16 }, { cohortProtocols }, { protocolSpecsAuthored }] = await Promise.all([
     import("../../src/data/reasoning"), import("../../src/lib/reasoning/tumor-board"),
     import("../../src/lib/reasoning/enrolment-envelope"), import("../../src/data/reasoning/enrolment-envelopes-wave15"),
     import("../../src/data/reasoning/enrolment-envelopes-wave16"),
     import("../../src/data/reasoning/enrolment-envelopes-pool-closure-2026-12"),
-    import("../../src/data/reasoning/protocol-specs-pilot"),
+    import("../../src/data/reasoning/protocol-specs-authored"),
   ]);
   const g = argumentGraph();
   const supersession: GraphIndex["supersession"] = new Map();
@@ -220,7 +220,7 @@ async function links(): Promise<GraphIndex> {
   // cohort: cohort reads must never pick up another cohort's prior-therapy exclusion.
   const byCohort = new Map<string, ProtocolSummary[]>();
   const byStudy = new Map<string, ProtocolSummary[]>();
-  for (const spec of [...protocolSpecsPilot, ...specs]) {
+  for (const spec of [...protocolSpecsAuthored, ...specs]) {
     const row = protocolSummary(spec);
     for (const id of spec.cohortIds ?? []) byCohort.set(id, [...byCohort.get(id) ?? [], row]);
     for (const id of [spec.pmid, spec.nctId, spec.trialId]) {

@@ -68,6 +68,13 @@ const spec = new Map([
   }, true)],
 ]);
 
+// Added to two graph-arm descriptions only in protocol runs, where `reason` also reads the standalone decision gates
+// (argument-tools.ts). No tool is added for them: the per-arm tool count is pinned at ablation.test.ts:142. Without `protocols` the descriptions are the ones every earlier run had, byte for byte.
+const GATE_DESCRIPTIONS: Record<string, string> = {
+  search_claims: " kind=gate lists standalone safety and eligibility decision gates by the query alone: the cancer and drug filters do not apply to gates.",
+  get_claim: " With view=map it also lists decision gates. An id that is no claim opens a standalone decision gate, or a protocol spec such gates cite.",
+};
+
 // The graph arm can also use entity tools. Its name alone says nothing about
 // which evidence a model actually consulted.
 export function graphOnly(name: string) {
@@ -80,13 +87,14 @@ export const writesDraft = (name: string) => name === "create_claim" || name ===
 export const questionInput = z.strictObject({
   question: key, provisional: z.string().trim().min(1).max(2400), forecast: z.string().trim().min(1).max(1800),
 });
-export function listTools(arm: Arm, writable = false, consult = false) {
+export function listTools(arm: Arm, writable = false, consult = false, protocols = false) {
   const tools = [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => {
     const rule = arm === "full-graph" && t.graph ? t.graph : t;
+    const gates = arm === "full-graph" && protocols ? GATE_DESCRIPTIONS[name] ?? "" : "";
     return {
       name, description: arm === "full-graph" && name === "get_paper_results"
         ? rule.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
-        : rule.description,
+        : rule.description + gates,
       inputSchema: z.toJSONSchema(rule.schema, { target: "draft-7" }),
     };
   });
@@ -176,7 +184,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         capabilities: { tools: {} }, serverInfo: { name: "onco", version: "1.0.0" },
       });
     case "ping": return ok({});
-    case "tools/list": return ok({ tools: listTools(arm, !!session, consult) });
+    case "tools/list": return ok({ tools: listTools(arm, !!session, consult, protocols) });
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};

@@ -1,10 +1,14 @@
 import type { GraphSession } from "./session-graph";
-import { methods } from "./protocols";
+import { protocolSpecsPilot } from "../../src/data/reasoning/protocol-specs-pilot";
+import { methodsFromSpecs } from "../../src/lib/reasoning/protocol-spec";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
 import { paperResultsV2 } from "../../src/data/paper-results-v2";
 import { registryRefs, type PaperResultV2, type PaperResultsV2 } from "../../src/lib/paper-result-v2";
 import type { Arm } from "./mcp-server";
+
+// Only the legacy judgment prose is shared across arms, and only on opt-in reads.
+const methods = methodsFromSpecs(protocolSpecsPilot);
 
 type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string; year?: number };
 export type PaperView = "map" | "full" | "index" | "subgroups" | "conflicts";
@@ -34,7 +38,7 @@ export function rank<T>(items: T[], args: Args, describe: (item: T) => string) {
 // Drop keys at every depth, including nested rows and cross-references. A source conflict is `sourceConflict` in
 // version 1 and `conflict` in version 2; the index and header flags derived from it are graph-only too. Subgroup
 // `containedIn` goes as well: in version 2 it can still hold a reasoning cohort id rather than a group key.
-const restricted = /^(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersed\w*|claims?|citingClaims|defeaters?|cohorts?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelopes?|eligibility|laterReportsForSomeResults|searches|ongoingTrials|decisionModels?|premises|applicability|overlapNote|argumentsFor|argumentsAgainst|bindings|appliesTo)$/i;
+const restricted = /^(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersed\w*|claims?|citingClaims|defeaters?|cohorts?|cohortIds?|protocolSpecs?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelopes?|eligibility|laterReportsForSomeResults|searches|ongoingTrials|decisionModels?|premises|applicability|overlapNote|argumentsFor|argumentsAgainst|bindings|appliesTo)$/i;
 export function redact(value: unknown) {
   return JSON.parse(JSON.stringify(value, (k, v) => restricted.test(k) ? undefined : v));
 }
@@ -136,7 +140,8 @@ function registries(doc: PaperResultsV2, results: readonly PaperResultV2[], comp
 // shared by every model in a table, otherwise fills most of a long paper's reply. Values are moved, never changed:
 // an object or a passage's text that occurs more than once becomes "@sN", and `shared.sN` holds it.
 const CONTEXT_KEYS = ["adjustment", "timing", "followUp", "maturity"];
-export const SHARED_INDEX = new Set(CONTEXT_KEYS);
+// Repeated subgroup definitions and group lists can occupy several KB in a large index.
+export const SHARED_INDEX = new Set([...CONTEXT_KEYS, "subgroup", "groups", "test"]);
 export const SHARED_FULL = new Set([...CONTEXT_KEYS, "source", "context", "contextHeader", "anchor", "text"]);
 const SHARED_MIN = 40;
 export function share<T>(results: T[], sharedKeys: ReadonlySet<string> = SHARED_FULL): { shared?: Record<string, unknown>; results: T[] } {
@@ -246,8 +251,14 @@ export const DEFAULT_FULL_LIMIT = 60_000;
 async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefined) {
   const pmid = args.pmid ?? "";
   const doc = paperDoc(pmid);
-  if (!doc) return protocol ? { protocol } : [];
   const graphArm = arm === "full-graph";
+  const { paperLineage, paperByPmid } = await import("./study-lineage");
+  const studyLineage = await paperLineage(pmid, { graphLinks: graphArm });
+  if (!doc) {
+    // Guidelines and other sources can have a protocol without any extracted estimates.
+    if (!studyLineage?.protocolSpecs) return protocol ? { protocol } : [];
+    return { ...(protocol && { protocol }), paper: { pmid, resultCount: 0, returned: 0, studyLineage }, results: [] };
+  }
   const selected = selectResults(doc, args, graphArm);
   const tools = graphArm ? await import("./argument-tools") : undefined;
   const links = selected.map(r => {
@@ -256,9 +267,7 @@ async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefi
     const claims = tools.citingClaims(r);
     return { ...(update && { supersededBy: update }), ...(claims && { citingClaims: claims }) };
   });
-  const { paperLineage, paperByPmid } = await import("./study-lineage");
   const paper = paperByPmid(pmid);
-  const studyLineage = await paperLineage(pmid, { graphLinks: graphArm });
   const timing = paper?.analysisTiming;
   const analysisTiming = timing && {
     ...("dataCutoff" in timing && { dataCutoff: timing.dataCutoff }),

@@ -1,11 +1,16 @@
+import { cohortProtocols } from "../../src/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
+import { enrolmentEnvelopesWave15 } from "../../src/data/reasoning/enrolment-envelopes-wave15";
+import { protocolSpecsPilot } from "../../src/data/reasoning/protocol-specs-pilot";
+import { PRIOR_THERAPY_EXCLUSIONS } from "../../src/lib/reasoning/enrolment-envelope";
+import { graph } from "../../src/lib/graph";
 import { argumentGraph } from "../../src/data/reasoning";
 import { enrolmentEnvelopesWave16 } from "../../src/data/reasoning/enrolment-envelopes-wave16";
-import { cohortEligibility, cohortLineage, orderReports, paperLineage, REPORT_ORDER, trialLineage, type Report } from "./study-lineage";
+import { cohortEligibility, cohortLineage, orderReports, paperLineage, protocolSummary, REPORT_ORDER, trialLineage, type Report } from "./study-lineage";
 
 // This repo's Vitest discovery includes scripts. Also support standalone bun test without @types/bun.
 const runtime = process.versions.bun ? "bun:test" : "vitest";
 const { test, expect }: typeof import("vitest") = await import(runtime);
-const graphOnly = /"(?:supersedes|supersededBy|cohorts?|containedIn|contains|overlapsWith|envelope|reportedIn)":/;
+const graphOnly = /"(?:supersedes|supersededBy|cohorts?|cohortIds?|protocolSpecs?|containedIn|contains|overlapsWith|envelope|reportedIn)":/;
 
 const report = (pmid: string, extra: Partial<Report> = {}): Report => ({ pmid, id: "paper-" + pmid, year: 2020, results: 1, ...extra });
 
@@ -101,4 +106,59 @@ test("merged eligibility resolves inherited bounds and keeps every registry row'
   expect(withQt.protocols).toContainEqual(expect.objectContaining({ nctId: row.nctId, qtcFMaxMs: row.qtcFMaxMs }));
   for (const s of row.sources) expect(withQt.sources).toContain(s.url);
   expect(await cohortEligibility("no-such-cohort")).toBeUndefined();
+});
+
+test("every pilot retains its structured fields, caveats and source URLs only in the graph lineage", async () => {
+  expect(protocolSpecsPilot).toHaveLength(10);
+  for (const spec of protocolSpecsPilot) {
+    const trial = graph().kind("trial").find(t => t.nct === spec.nctId);
+    const read = (graphLinks: boolean) => spec.pmid ? paperLineage(spec.pmid, { graphLinks })
+      : trialLineage(trial!.id, { graphLinks });
+    const rows = (await read(true))?.protocolSpecs ?? [];
+    const got = rows.find(r => r.specId === spec.specId);
+    expect(got, spec.specId).toBeDefined();
+    for (const [key, value] of Object.entries(spec)) {
+      if (key !== "summary" && key !== "sources" && key !== "therapyRules") expect(got).toHaveProperty(key, value);
+    }
+    expect(got?.therapyRules).toEqual(spec.therapyRules);
+    expect(got?.sources).toEqual([...new Set(spec.sources.map(s => s.url))]);
+    expect(got).not.toHaveProperty("summary");
+    expect(got).not.toHaveProperty("crossover");
+    expect((await read(false))?.protocolSpecs).toBeUndefined();
+  }
+  const amended = await paperLineage("36977292", { graphLinks: true });
+  expect(amended?.protocolSpecs?.[0].amendments?.map(a => a.label)).toEqual(["MRI optional", "Separation on imaging"]);
+  const radiation = await paperLineage("40466065", { graphLinks: true });
+  expect(radiation?.protocolSpecs?.[0].arms?.[0].schedules).toMatchObject([
+    { fractions: 25, calendarDuration: { value: 5, unit: "weeks" } },
+    { calendarDuration: { value: 1.5, unit: "weeks" } },
+  ]);
+  // No pilot reports crossover. Exercise both explicit policies without assigning one to a real study.
+  for (const crossover of [{ allowed: false, actualControlRatePercent: 0 }, { allowed: true, trigger: "progression" }]) {
+    expect(protocolSummary({ specId: "fixture", origin: "authored", authorityKind: "randomized-protocol",
+      gateStrength: "trial-eligibility", sources: [], crossover }).crossover).toEqual(crossover);
+  }
+});
+
+test("every wave and cohort capture is reachable, including overlaps and the exact prior-therapy host", async () => {
+  const expected = new Map<string, string[]>();
+  const add = (id: string, key: string) => expected.set(id, [...expected.get(id) ?? [], key]);
+  for (const r of enrolmentEnvelopesWave15) add(r.cohortId, "wave15:" + r.cohortId);
+  for (const r of enrolmentEnvelopesWave16) add(r.cohortId, "wave16:" + r.cohortId);
+  for (const r of cohortProtocols) for (const id of r.cohorts) add(id, "cohort-protocol:" + r.trial + ":" + r.cohorts.join("+"));
+  expect(new Set([...expected.values()].flat()).size).toBeGreaterThanOrEqual(728);
+  for (const [id, keys] of expected) {
+    const rows = (await cohortLineage(id))?.protocolSpecs ?? [];
+    const ids = rows.map(r => r.specId);
+    expect(ids, id).toEqual(expect.arrayContaining(keys));
+    expect(new Set(ids).size).toBe(ids.length);
+  }
+  for (const bar of PRIOR_THERAPY_EXCLUSIONS) {
+    const rows = (await cohortLineage(bar.cohortId))!.protocolSpecs!;
+    const hosts = rows.filter(r => r.therapyRules?.some(t => t.historyAtom?.atom === bar.atom));
+    expect(hosts).toMatchObject([{ cohortIds: [bar.cohortId], nctId: bar.nctId,
+      therapyRules: expect.arrayContaining([expect.objectContaining({ phase: "prior", rule: "excluded",
+        historyAtom: expect.objectContaining({ bound: bar.bound, outside: bar.outside }),
+        sources: expect.arrayContaining(bar.sources.map(s => s.url)) })]) }]);
+  }
 });

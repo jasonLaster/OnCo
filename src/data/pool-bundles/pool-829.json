@@ -1755,19 +1755,233 @@
  "paperResultReviews": {
   "33034628": {
    "pmid": "33034628",
-   "reviewedBy": "Claude"
+   "reviewedBy": "Claude",
+   "groups": {
+    "Fluorescence visualization-guided surgery": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Fluorescence visualization-guided surgery",
+     "evidence": "This parallel group, multicenter randomized clinical trial compared WL- and FV-guided surgery."
+    },
+    "White light-guided surgery": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "White light-guided surgery",
+     "evidence": "This parallel group, multicenter randomized clinical trial compared WL- and FV-guided surgery."
+    }
+   },
+   "endpoints": {
+    "Failure of the first-pass margin": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Regional failure": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Death due to disease": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   },
   "33044684": {
    "pmid": "33044684",
-   "reviewedBy": "Claude"
+   "reviewedBy": "Claude",
+   "groups": {
+    "ABP 798": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "ABP 798",
+     "evidence": "Patients received a 375 mg/m2 IV infusion of either ABP 798 or rituximab RP once weekly (QW) for 4 weeks, followed by dosing at weeks 12 and 20"
+    },
+    "Rituximab reference product": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Rituximab reference product",
+     "evidence": "Patients received a 375 mg/m2 IV infusion of either ABP 798 or rituximab RP once weekly (QW) for 4 weeks, followed by dosing at weeks 12 and 20",
+     "drugIds": [
+      "rituximab"
+     ]
+    }
+   },
+   "endpoints": {
+    "Infusion reactions including hypersensitivity": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Binding anti-drug antibodies developing after baseline": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   },
   "33050920": {
    "pmid": "33050920",
-   "reviewedBy": "Claude"
+   "reviewedBy": "Claude",
+   "groups": {
+    "IMRT with simultaneous integrated boost (Arm A)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "IMRT with simultaneous integrated boost (Arm A)",
+     "evidence": "Patients randomized to the experimental arm (Arm A) received inverse-planned IMRT of 50.4 Gy in 28 fractions to the whole breast with a SIB of 64.4 Gy in 28 fractions (single dose 2.3 Gy) to the tumor bed."
+    },
+    "3D-conformal radiotherapy with sequential boost (Arm B)": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "3D-conformal radiotherapy with sequential boost (Arm B)",
+     "evidence": "Patients randomized to the standard arm (Arm B) were treated with 3D-CRT of 50.4 Gy in 28 fractions to the whole breast with a seqB of 16 Gy in 8 fractions to the tumor bed."
+    }
+   },
+   "endpoints": {
+    "Radiation dermatitis grade 2 at end of treatment": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Radiation dermatitis grade 3 at end of treatment": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Radiation dermatitis of any grade at end of treatment": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Radiation dermatitis grade 2 or higher at end of treatment": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Breast or chest wall pain grade 1 at first follow-up": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Breast or chest wall pain grade 2 at first follow-up": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Breast or chest wall pain at first follow-up": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    },
+    "Pneumonitis grade 1 at end of treatment": {
+     "decision": "none",
+     "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+    }
+   }
   },
   "33054084": {
    "pmid": "33054084",
-   "reviewedBy": "Claude"
+   "reviewedBy": "Claude",
+   "groups": {
+    "NOTCH1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "NOTCH1 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "SF3B1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "SF3B1 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "ATM": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "ATM mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "TP53": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "TP53 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "POT1": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "POT1 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "RPS15": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "RPS15 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "FBXW7": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "FBXW7 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "MYD88": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "MYD88 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "BIRC3": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "BIRC3 mutation",
+     "evidence": "Mutation incidences were NOTCH1 (17.0%), SF3B1 (14.1%), ATM (11.7%), TP53 (10.2%), POT1 (7.0%), RPS15 (4.4%), FBXW7 (3.4%), MYD88 (2.6%), and BIRC3 (2.3%)"
+    },
+    "TP53-mutated": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "TP53 mutation",
+     "evidence": "significantly decreased PFS was found for patients with mutations in TP53 (HR 2.02, P<0.01), SF3B1 (HR 1.66, P<0.01), and NOTCH1 (HR 1.39, P=0.03)"
+    },
+    "TP53 wild-type": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "TP53 mutation",
+     "note": "Patients without a TP53 mutation on targeted sequencing, the comparison group for the mutated patients."
+    },
+    "SF3B1-mutated": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "SF3B1 mutation",
+     "evidence": "significantly decreased PFS was found for patients with mutations in TP53 (HR 2.02, P<0.01), SF3B1 (HR 1.66, P<0.01), and NOTCH1 (HR 1.39, P=0.03)"
+    },
+    "SF3B1 wild-type": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "SF3B1 mutation",
+     "note": "Patients without a SF3B1 mutation on targeted sequencing, the comparison group for the mutated patients."
+    },
+    "NOTCH1-mutated": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "NOTCH1 mutation",
+     "evidence": "significantly decreased PFS was found for patients with mutations in TP53 (HR 2.02, P<0.01), SF3B1 (HR 1.66, P<0.01), and NOTCH1 (HR 1.39, P=0.03)"
+    },
+    "NOTCH1 wild-type": {
+     "decision": "characteristic",
+     "characteristic": "biomarker",
+     "biomarker": "NOTCH1 mutation",
+     "note": "Patients without a NOTCH1 mutation on targeted sequencing, the comparison group for the mutated patients."
+    },
+    "Chlorambucil alone": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Chlorambucil alone",
+     "evidence": "Subjects were randomly assigned to receive CHL or O-CHL with a ratio of 1:1.",
+     "drugIds": [
+      "chlorambucil"
+     ]
+    },
+    "Ofatumumab plus chlorambucil": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "Ofatumumab plus chlorambucil",
+     "evidence": "Subjects were randomly assigned to receive CHL or O-CHL with a ratio of 1:1.",
+     "drugIds": [
+      "ofatumumab",
+      "chlorambucil"
+     ]
+    }
+   }
   }
  }
 }

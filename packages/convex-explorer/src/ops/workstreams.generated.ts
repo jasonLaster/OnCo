@@ -1,5 +1,5 @@
 export const snapshot = {
-  "generated": "Dec 21, 2026 at 12:50 PM PT",
+  "generated": "Dec 21, 2026 at 2:39 PM PT",
   "rows": [
     {
       "name": "Schema v3 & eval unification",
@@ -51,13 +51,12 @@ export const snapshot = {
           "progress": {
             "done": 1,
             "total": 3,
-            "hours": 1.0,
+            "hours": 0.4,
             "partial": true,
             "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
           },
           "basis": [
-            "Estimate unchanged from the measured 4A rounds 5-7 (about 35 min from first fix round to scoped approval, plus 15-20 min of gates and landing) and is a floor: this covers 8 paths and each of 4A's six reviews found a further one.",
-            "no similar slice has finished here to measure."
+            "Estimate 0.4 h = one more review about 6-12 min measured plus any fix round and about 20 min rebase and landing."
           ]
         }
       ],
@@ -68,7 +67,7 @@ export const snapshot = {
       "progress": {
         "done": 12,
         "total": 15,
-        "hours": 1.0,
+        "hours": 0.4,
         "partial": true,
         "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
       },
@@ -77,7 +76,7 @@ export const snapshot = {
     {
       "name": "Translation",
       "priority": 2,
-      "state": "running",
+      "state": "idle",
       "problem": "A trial result does not automatically apply to a given patient. Without typed claims saying what a result does and does not transfer to, per cancer family, the product can imply an applicability the evidence does not support.",
       "goals": [
         {
@@ -120,15 +119,13 @@ export const snapshot = {
           "text": "The claims are live and the weakest ones have been read",
           "measure": "Live Explorer edition shows them; the 12 weakest claims and a sample of skip reasons reviewed",
           "progress": {
-            "done": 1,
+            "done": 2,
             "total": 2,
-            "hours": 0.1,
+            "hours": 0,
             "partial": false,
             "unit": "wall-clock hours"
           },
-          "basis": [
-            "Review sample: 13 of the 15 weakest-flagged claims and a 14-reason skip sample (about 0.2 h)."
-          ]
+          "basis": []
         }
       ],
       "nonGoals": [
@@ -142,72 +139,45 @@ export const snapshot = {
         }
       ],
       "progress": {
-        "done": 8,
+        "done": 9,
         "total": 9,
-        "hours": 0.1,
+        "hours": 0,
         "partial": false,
         "unit": "wall-clock hours"
       },
       "finish": "Translation is finished when every slice has typed translation claims (done, 72/72), there are 0 unbridged absences (done), every enrolment-envelope hotspot is covered by a claim or has a written reason (done: 0 open; 581 claims, 165 triaged, 15 written skips), every competing option pair is covered by a claim or has a written reason (done: 0 open; 375 closed by claim, 254 written skips), and the live Explorer shows it (done: Edition 42, 1,142 typed claims). Anchored indirect pairs (404) and the 511 empty-comparator HRs are optional."
     },
     {
-      "name": "Ingestion",
+      "name": "Schema v4: formal knowledge representation",
       "priority": 3,
-      "state": "running",
-      "problem": "Phase 3 trial results have to be in the graph, verified against the source text, before the product can cite them. 583 papers sit in the Phase 3 full-text queue.",
+      "state": "done",
+      "problem": "Our reasoning today is a crude engine over typed claims. Refutations (what would show a claim wrong, and which evidence does) are not first-class objects, and knowledge is not held in a form that can be checked formally. The Lean blog post the owner read shows a way to build refutations in as first-class citizens and to represent knowledge more formally. Separately, Schema v3 deliberately left out the corpus-wide backfill, and the post-wave audit showed published results can carry wrong figures that per-pool gates missed.",
       "goals": [
         {
-          "text": "Every queued paper has a landed extraction or a documented exclusion",
-          "measure": "583 of 583 papers",
-          "progress": {
-            "done": 3,
-            "total": 6,
-            "hours": 7.08,
-            "partial": false,
-            "unit": "wall-clock hours"
-          },
-          "basis": [
-            "Measured 65 pools in 5.67 h from first assignment to landing of pool 864, including integration at up to four workers. Estimates exclude pauses and assume the same throughput resumes."
-          ]
+          "text": "Write down what Schema v4 should be: refutations as first-class citizens and a more formal representation of the knowledge",
+          "measure": "A short design memo that names the objects, how a refutation is stated and checked, what a formal representation adds over today's reasoning engine, and a small worked example on real OnCo claims",
+          "progress": null,
+          "basis": []
         },
         {
-          "text": "Verification is reconciled and Explorer coverage is recorded",
-          "measure": "Every result-bearing paper has Explorer article coverage or a recorded source gap",
-          "progress": {
-            "done": 0,
-            "total": 1,
-            "hours": null,
-            "partial": true,
-            "unit": "wall-clock hours"
-          },
-          "basis": [
-            "No measured final reconciliation for this queue."
-          ]
+          "text": "Prove the idea on a small slice before committing the corpus",
+          "measure": "One slice represented formally, with at least one refutation checked, compared with the current engine",
+          "progress": null,
+          "basis": []
+        },
+        {
+          "text": "Fold in what Schema v3 left out",
+          "measure": "Corpus backfill of v3-only fields; checks for each defect class the audit found; comparator and anchored-pair work",
+          "progress": null,
+          "basis": []
         }
       ],
       "nonGoals": [
-        "Growing throughput before the schema is settled"
+        "Replacing Schema v3: v4 builds on it."
       ],
-      "facts": [
-        {
-          "label": "Verified results landed",
-          "value": "2,683 across 253 papers (21 batches), as of this morning",
-          "date": "2026-12-21"
-        },
-        {
-          "label": "Phase 3 full-text queue",
-          "value": "260 of 583 processed, 323 left (manager, 10:15 AM PT)",
-          "date": "2026-12-21"
-        }
-      ],
-      "progress": {
-        "done": 3,
-        "total": 7,
-        "hours": 7.08,
-        "partial": true,
-        "unit": "wall-clock hours"
-      },
-      "finish": "All 583 Phase 3 full-text queue papers have a landed extraction or documented exclusion, with verification reconciled and Explorer article coverage or source gaps recorded for every result-bearing paper."
+      "facts": [],
+      "progress": null,
+      "finish": null
     },
     {
       "name": "Evals & quality loop",
@@ -300,8 +270,67 @@ export const snapshot = {
       "finish": null
     },
     {
-      "name": "Marketing, docs & outreach",
+      "name": "Ingestion",
       "priority": 7,
+      "state": "idle",
+      "problem": "Phase 3 trial results have to be in the graph, verified against the source text, before the product can cite them. 583 papers sit in the Phase 3 full-text queue.",
+      "goals": [
+        {
+          "text": "Every queued paper has a landed extraction or a documented exclusion",
+          "measure": "583 of 583 papers",
+          "progress": {
+            "done": 3,
+            "total": 6,
+            "hours": 7.08,
+            "partial": false,
+            "unit": "wall-clock hours"
+          },
+          "basis": [
+            "Measured 65 pools in 5.67 h from first assignment to landing of pool 864, including integration at up to four workers. Estimates exclude pauses and assume the same throughput resumes."
+          ]
+        },
+        {
+          "text": "Verification is reconciled and Explorer coverage is recorded",
+          "measure": "Every result-bearing paper has Explorer article coverage or a recorded source gap",
+          "progress": {
+            "done": 0,
+            "total": 1,
+            "hours": null,
+            "partial": true,
+            "unit": "wall-clock hours"
+          },
+          "basis": [
+            "No measured final reconciliation for this queue."
+          ]
+        }
+      ],
+      "nonGoals": [
+        "Growing throughput before the schema is settled"
+      ],
+      "facts": [
+        {
+          "label": "Verified results landed",
+          "value": "2,683 across 253 papers (21 batches), as of this morning",
+          "date": "2026-12-21"
+        },
+        {
+          "label": "Phase 3 full-text queue",
+          "value": "260 of 583 processed, 323 left (manager, 10:15 AM PT)",
+          "date": "2026-12-21"
+        }
+      ],
+      "progress": {
+        "done": 3,
+        "total": 7,
+        "hours": 7.08,
+        "partial": true,
+        "unit": "wall-clock hours"
+      },
+      "finish": "All 583 Phase 3 full-text queue papers have a landed extraction or documented exclusion, with verification reconciled and Explorer article coverage or source gaps recorded for every result-bearing paper."
+    },
+    {
+      "name": "Marketing, docs & outreach",
+      "priority": 8,
       "state": "idle",
       "problem": "People who could use or fund OnCo need clear public pages and docs. This runs at lower priority than Schema v3 and Translation.",
       "goals": [
@@ -327,7 +356,7 @@ export const snapshot = {
     },
     {
       "name": "Experiments & bets",
-      "priority": 8,
+      "priority": 9,
       "state": "snoozed",
       "problem": "Some ideas may become product but are not ready to be committed to: argument-graph hypotheses and an MRI eval experiment.",
       "goals": [
@@ -345,7 +374,7 @@ export const snapshot = {
     },
     {
       "name": "Portfolio manager",
-      "priority": 9,
+      "priority": 10,
       "state": "running",
       "problem": "Without a manager, workstreams stall and nobody can see where things stand.",
       "goals": [

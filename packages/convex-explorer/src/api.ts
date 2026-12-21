@@ -503,5 +503,10 @@ export const api = {
     { sliceId: string; kind?: string; limit?: number },
     { sliceId: string; sections: Record<string, HeadRow[]> }
   >("explorer:getSlice"),
+  getDecisionReport: makeFunctionReference<
+    "query",
+    { decisionId?: string; sliceId?: string },
+    DecisionReportRow | null
+  >("explorer:getDecisionReport"),
   getRevisionHistory: makeFunctionReference<"query", Identity, HistoryData>("explorer:getRevisionHistory"),
 };

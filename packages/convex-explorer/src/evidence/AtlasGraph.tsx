@@ -1066,10 +1066,25 @@ export function AtlasGraphView({
     );
   }, [parsed, isDecisionOrCard, sliceDecisions, defaultSliceDecisions]);
 
-  const decisionReport = useMemo(() => {
+  // --- Live Convex Decision Report (prefers server-compiled GRADE + downgrades + trials; instant client fallback) ---
+  const resolvedDecisionId =
+    (activeDecisionRow && text(activeDecisionRow.body?.id)) ||
+    (isDecisionOrCard ? parsed?.decisionId || parsed?.id || "" : "");
+  const serverReportArgs =
+    isDecisionOrCard && resolvedDecisionId
+      ? { decisionId: resolvedDecisionId }
+      : isDecisionOrCard && activeSliceId
+        ? { sliceId: activeSliceId }
+        : ("skip" as const);
+  const liveServerReport = useQuery(api.getDecisionReport, serverReportArgs);
+  const serverReport = useSsrFallback(liveServerReport, "getDecisionReport", serverReportArgs);
+
+  const clientDecisionReport = useMemo(() => {
     if (!activeDecisionRow || !activeSliceId) return null;
     return buildClientDecisionReport(activeDecisionRow, activeSliceId, decisionSliceClaims?.items ?? []);
   }, [activeDecisionRow, activeSliceId, decisionSliceClaims]);
+
+  const decisionReport = serverReport ?? clientDecisionReport;
 
   const activeFilteredOptionIds = useMemo(() => {
     if (!decisionReport) return undefined;

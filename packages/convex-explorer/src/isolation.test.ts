@@ -22,6 +22,7 @@ const expected = [
   "searchEvidence",
   "searchClaims",
   "getSlice",
+  "getDecisionReport",
   "getRevisionHistory",
 ];
 const imports = new Set([

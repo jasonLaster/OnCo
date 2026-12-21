@@ -218,20 +218,36 @@ export async function renderEvidenceSsr(opts: {
         const slices = [...stats.slices]
           .filter(s => s.decisions > 0)
           .sort((a, b) => b.decisions - a.decisions || b.claims - a.claims || a.id.localeCompare(b.id));
-        const activeSlice = (route.sliceId ? slices.find(s => s.id === route.sliceId) : undefined) ?? slices[0];
+        const defaultSlice = slices.find(s => s.id === "tnbc-residual") ?? slices[0];
+        const activeSlice = (route.sliceId ? slices.find(s => s.id === route.sliceId) : undefined) ?? defaultSlice;
         if (activeSlice) {
           const sliceArgs = { sliceId: activeSlice.id, kind: "decision-model", limit: 150 };
           const claimsArgs = { sliceId: activeSlice.id, sort: "priority" as const, limit: 80 };
-          const [sliceData, claimsData] = await Promise.all([
+          const decParam = url.searchParams.get("decision") || "";
+          const flagshipIds: Record<string, string> = {
+            "tnbc-residual": "tnbc-residual-adjuvant-decision",
+            "myeloma-treatment": "myeloma-treatment-decision",
+            "her2-residual": "her2-residual-adjuvant-decision",
+            "prostate-localised": "prostate-localised-decision",
+            "nsclc-early-local": "nsclc-early-local-decision",
+          };
+          const reportArgs = decParam
+            ? { decisionId: decParam }
+            : flagshipIds[activeSlice.id]
+              ? { decisionId: flagshipIds[activeSlice.id]! }
+              : { sliceId: activeSlice.id };
+          const [sliceData, claimsData, serverReport] = await Promise.all([
             query("explorer:getSlice", sliceArgs),
             query("explorer:searchClaims", claimsArgs),
+            query("explorer:getDecisionReport", reportArgs),
           ]);
           record("getSlice", sliceArgs, sliceData);
           record("searchClaims", claimsArgs, claimsData);
-          if (sliceData !== undefined) fetchedPrimary = true;
+          record("getDecisionReport", reportArgs, serverReport);
+          if (sliceData !== undefined || serverReport !== undefined) fetchedPrimary = true;
           meta = {
             title: `${activeSlice.title} · Clinical Decisions · OnCo`,
-            description: `Structured clinical decision models and cited arguments for ${activeSlice.title}.`,
+            description: `Structured clinical decision report and cited arguments for ${activeSlice.title}.`,
             canonicalPath: `/decisions/${encodeURIComponent(activeSlice.id)}`,
           };
         }
@@ -303,22 +319,26 @@ export async function renderEvidenceSsr(opts: {
           if (sliceId) {
             const decArgs = { sliceId, kind: "decision-model", limit: 150 };
             const claimsArgs = { sliceId, sort: "priority" as const, limit: 120 };
+            const targetDecId = parsed.decisionId || parsed.id;
+            const reportArgs = targetDecId ? { decisionId: targetDecId } : { sliceId };
             const hasDec = Object.prototype.hasOwnProperty.call(
               queries,
               ssrQueryKey("getSlice", decArgs),
             );
-            const [decRes, claimsRes] = await Promise.all([
+            const [decRes, claimsRes, reportRes] = await Promise.all([
               hasDec
                 ? Promise.resolve(undefined)
                 : query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs),
               query("explorer:searchClaims", claimsArgs),
+              query("explorer:getDecisionReport", reportArgs),
             ]);
             if (!hasDec) {
               record("getSlice", decArgs, decRes);
               if (decRes !== undefined) fetchedPrimary = true;
             }
             record("searchClaims", claimsArgs, claimsRes);
-            if (claimsRes !== undefined) fetchedPrimary = true;
+            record("getDecisionReport", reportArgs, reportRes);
+            if (claimsRes !== undefined || reportRes !== undefined) fetchedPrimary = true;
             meta = {
               title:
                 parsed.kind === "card"

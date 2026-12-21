@@ -156,7 +156,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "nct02489318": ["paper-nct02489318-n-engl-j-med-2019"],
   "nct02568267": ["paper-drilon-entrectinib-ros1-lancet-oncol-2020"],
   "nct02716116": ["paper-nct02716116-jama-oncol-2021"],
-  "nct02734004": ["paper-nct02734004-lancet-oncol-2020"],
+  "nct02734004": ["paper-nct02734004-lancet-oncol-2020", "paper-mediola-immune-pathways"],
   "nct02767804": ["paper-nct02767804-jama-oncol-2021"],
   "nct02861573": ["paper-nct02861573-eur-urol-2022"],
   "nct02864992": ["paper-vision-tepotinib-paik-nejm-2020","paper-nct02864992-jama-oncol-2023-update"],

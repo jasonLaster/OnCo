@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import type { DecisionModel } from "./decision";
-import { discoverTranslationCandidates, excludedEnvelopeAxes, optionsCanCoapply } from "./translation-candidates";
+import { discoverTranslationCandidates, excludedEnvelopeAxes, isProcessOptionLabel, optionsCanCoapply } from "./translation-candidates";
 
 const quote = {
   label: "Protocol",
@@ -233,7 +233,11 @@ describe("discoverTranslationCandidates", () => {
       optionA: "opt-osi",
       optionB: "opt-ami",
       sharedAbsenceIds: ["no-head-to-head-osi-ami"],
+      triage: null,
     });
+    expect(report.summary.competingOptionPairsOpen).toBe(1);
+    expect(report.summary.competingOptionPairsProcessOption).toBe(0);
+    expect(report.summary.competingOptionPairsNoLeadEvidence).toBe(0);
 
     // All 5 protocol bounds in coh-a (ecog<=1, age<=70, cns excluded, CrCl>=60, LVEF>=50) surface as hotspots.
     expect(report.envelopeHotspots).toHaveLength(5);
@@ -354,5 +358,16 @@ describe("discoverTranslationCandidates", () => {
       sources: [quote],
     });
     expect(permissive).toEqual([]);
+  });
+});
+
+describe("isProcessOptionLabel", () => {
+  it("catches process steps but not a drug that follows another therapy", () => {
+    for (const l of ["Review the timing of postoperative radiotherapy", "Discuss whether to stop pembrolizumab", "Active surveillance with curative treatment still possible", "No radioactive iodine after total thyroidectomy"]) {
+      expect(isProcessOptionLabel(l)).toBe(true);
+    }
+    for (const l of ["Sacituzumab govitecan following two to four metastatic chemotherapies", "Adjuvant tamoxifen with ovarian suppression", "Capivasertib plus fulvestrant after ribociclib"]) {
+      expect(isProcessOptionLabel(l)).toBe(false);
+    }
   });
 });

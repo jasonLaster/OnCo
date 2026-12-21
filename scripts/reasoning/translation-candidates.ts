@@ -52,6 +52,9 @@ function renderMarkdown(report: TranslationDiscoveryReport, top: number, family?
     `| Absence claims total | ${s.absenceClaims} |`,
     `| Unbridged absence claims (no downstream translation) | ${s.unbridgedAbsences} (${s.unbridgedAbsencesWithOngoing} with ongoingTrials) |`,
     `| Competing co-eligible decision option pairs (no head-to-head or translation) | ${s.competingOptionPairs} |`,
+    `| — open: a translation claim can close it | ${s.competingOptionPairsOpen} |`,
+    `| — triaged: an option is a process step (Review, Discuss, Stop ...) | ${s.competingOptionPairsProcessOption} |`,
+    `| — triaged: an option has no effect or rate claim (missing evidence, not a missing bridge) | ${s.competingOptionPairsNoLeadEvidence} |`,
     `| Enrolment-envelope exclusion hotspots (decision-linked claims) | ${s.envelopeHotspots} |`,
     `| — ECOG 2 excluded (protocol <= 1) | ${s.envelopeHotspotsByCriterion.ecog} |`,
     `| — Active CNS metastases excluded | ${s.envelopeHotspotsByCriterion.cns} |`,
@@ -92,11 +95,12 @@ function renderMarkdown(report: TranslationDiscoveryReport, top: number, family?
   if (!family || family === "pairs") {
     lines.push(
       "",
-      `## Top ${Math.min(top, report.competingOptionPairs.length)} Competing Decision Option Pairs`,
+      `## Top ${Math.min(top, report.summary.competingOptionPairsOpen)} Open Competing Decision Option Pairs (triaged pairs omitted)`,
       "",
       "| Slice | Model | Option A vs Option B | Lead Premises A | Lead Premises B | Shared Absences |",
       "| --- | --- | --- | --- | --- | --- |",
       ...report.competingOptionPairs
+        .filter(p => !p.triage)
         .slice(0, top)
         .map(
           p =>

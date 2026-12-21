@@ -56,7 +56,23 @@ export type CompetingOptionPairCandidate = {
   leadPremisesA: string[];
   leadPremisesB: string[];
   sharedAbsenceIds: string[];
+  /**
+   * Why a translation claim cannot or need not be authored for this pair, or null when it is open.
+   * "process-option": an option is a conversation or review step, not a treatment (label starts with
+   *   Review, Discuss, Active surveillance, Stop ...), so there is nothing to translate between.
+   * "no-lead-evidence": an option has no effect or rate claim to carry over; the gap is missing
+   *   evidence (ingestion), not a missing bridge.
+   */
+  triage: PairTriage | null;
 };
+
+export type PairTriage = "process-option" | "no-lead-evidence";
+
+/** Option labels that name a process step instead of an intervention. Anchored at the start so a
+ * drug "following" another therapy is not caught. */
+const PROCESS_OPTION_LABEL =
+  /^(review|discuss|consider|clinical follow|active surveillance|surveillance|observation|no |stop|do not|ask |check |plan |offer |talk |explain |refer|monitor|keep )/i;
+export const isProcessOptionLabel = (label: string): boolean => PROCESS_OPTION_LABEL.test(label.trim());
 
 export type EnvelopeExclusionAxis = {
   criterion: EnvelopeCriterion;
@@ -128,6 +144,10 @@ export type TranslationDiscoveryReport = {
     unbridgedAbsences: number;
     unbridgedAbsencesWithOngoing: number;
     competingOptionPairs: number;
+    /** Pairs with no triage reason: the ones a translation claim can close. */
+    competingOptionPairsOpen: number;
+    competingOptionPairsProcessOption: number;
+    competingOptionPairsNoLeadEvidence: number;
     envelopeHotspots: number;
     envelopeHotspotsByCriterion: Record<EnvelopeCriterion, number>;
     anchoredIndirectPairs: number;
@@ -463,6 +483,14 @@ export function discoverTranslationCandidates(
             .slice(0, 3)
             .map(c => c.id);
 
+        const leadA = leadOf(oa);
+        const leadB = leadOf(ob);
+        const triage: PairTriage | null =
+          isProcessOptionLabel(oa.label) || isProcessOptionLabel(ob.label)
+            ? "process-option"
+            : !leadA.length || !leadB.length
+              ? "no-lead-evidence"
+              : null;
         competingOptionPairs.push({
           slice: s,
           modelId: m.id,
@@ -473,9 +501,10 @@ export function discoverTranslationCandidates(
           labelB: ob.label,
           interventionA: invA,
           interventionB: invB,
-          leadPremisesA: leadOf(oa),
-          leadPremisesB: leadOf(ob),
+          leadPremisesA: leadA,
+          leadPremisesB: leadB,
           sharedAbsenceIds,
+          triage,
         });
       }
     }
@@ -678,7 +707,7 @@ export function discoverTranslationCandidates(
     const sAbs = sClaims.filter(c => c.kind === "absence").length;
     const sDirect = sClaims.length - sTrans;
     const sUnbridged = unbridgedAbsences.filter(x => x.slice === slice).length;
-    const sPairs = competingOptionPairs.filter(x => x.slice === slice).length;
+    const sPairs = competingOptionPairs.filter(x => x.slice === slice && !x.triage).length;
     const sEnv = envelopeHotspots.filter(x => x.slice === slice).length;
     const sAnch = anchoredIndirectPairs.filter(x => x.slice === slice).length;
     const sEmptyCmp = emptyComparatorBySlice.get(slice) ?? 0;
@@ -727,6 +756,9 @@ export function discoverTranslationCandidates(
       unbridgedAbsences: unbridgedAbsences.length,
       unbridgedAbsencesWithOngoing: unbridgedAbsences.filter(x => x.hasOngoingTrials).length,
       competingOptionPairs: competingOptionPairs.length,
+      competingOptionPairsOpen: competingOptionPairs.filter(x => !x.triage).length,
+      competingOptionPairsProcessOption: competingOptionPairs.filter(x => x.triage === "process-option").length,
+      competingOptionPairsNoLeadEvidence: competingOptionPairs.filter(x => x.triage === "no-lead-evidence").length,
       envelopeHotspots: envelopeHotspots.length,
       envelopeHotspotsByCriterion,
       anchoredIndirectPairs: anchoredIndirectPairs.length,

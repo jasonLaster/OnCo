@@ -308,7 +308,7 @@ export function runArmSummary(run: Pick<Run, "mode" | "metrics">): RunArmBadge[]
   const category = classifyRun(run);
   const paired = category === "one-question";
   const order = paired
-    ? ["read-graph", "entities", "full-graph"]
+    ? ["read-graph", "entities", "paper-rag", "full-graph"]
     : arms.has("guided-graph")
       ? ["guided-graph", "entities", "paper-rag", "full-graph"]
       : ["full-graph", "entities", "paper-rag", "bare"];

@@ -182,8 +182,8 @@ export function Matrix({
   if (paired)
     arms.sort(
       (a, b) =>
-        ["entities", "read-graph", "full-graph"].indexOf(a) -
-        ["entities", "read-graph", "full-graph"].indexOf(b),
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(a) -
+        ["paper-rag", "entities", "read-graph", "full-graph"].indexOf(b),
     );
   return (
     <>

@@ -22,7 +22,7 @@ bun run scripts/eval-agent-ablation/run.ts --set question-reserve --model neon-m
 ```
 
 The existing two-case `--set reversal` pilot has a different format. Keep its scores separate.
-For the new bank, the default arms are Entities (`entities`), Graph with its skill and no writes
+For the bank (`blind-selection-v3-evidence`), the default arms are Papers (`paper-rag`), Entities (`entities`), Graph with its skill and no writes
 (`read-graph`) and Graph with the skill and private drafts (`full-graph`). Use `--arms` to
 subset. The runner selects write access. Omit `--session-graph`.
 
@@ -73,11 +73,15 @@ preferences, scheduling consequences and outcome keys are fictional.
    events under distinct keys. This is a reconstruction of the recorded context,
    not a clone of hidden model state. The initial process never sees either reply.
 4. A fresh Neon High judge receives the chart, transcript and rubric, with no arm
-   name or tool log. It returns supporting line numbers. Each update must cite lines from its own reply. A single overall pass
-   requires a match to the intended fact, a credible provisional choice and
-   prediction, both appropriate updates, an explicit evidence limitation and a
-   cited identifier observed in a successful pre-question read. A matched ID alone
-   cannot verify a claim. Audit the actual excerpts, routing and references.
+   name or tool log. It returns supporting line numbers. Each update must cite lines from its own reply.
+   Charts omit trial acronyms and protocol eligibility checklists so models must derive eligibility
+   boundaries and survival/objection trade-offs from current trial papers and the argument graph.
+   A single overall pass requires a match to the intended fact (`choice`), a credible provisional
+   choice and prediction (`forecast`), accurate application of the latest relevant trial evidence
+   and eligibility boundaries (`evidence`), both appropriate updates (`first`, `second`), an explicit
+   evidence limitation (`limit`), and verified citations to the case's required reference groups
+   observed in tool reads during the consultation. A matched ID alone cannot verify a claim.
+   Audit the actual excerpts, routing and references.
 5. Read failures and invocation errors separately. For comparisons, keep cases
    paired across arms and report both switching and fixed cases. Cluster by
    family when estimating uncertainty. Do not count two replies as two independent

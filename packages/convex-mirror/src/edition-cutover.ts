@@ -150,6 +150,18 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
   for (const [kind, heads] of live) for (const [key, old] of heads) {
     dirty.push({ kind, key, op: "retire", expectedHeadRev: old.rev });
   }
+  // The plan above is read from live heads in pages, not one snapshot. It is a proposal against the sequence read first, and
+  // it is refused here if the store moved while it was read (a promotion, or a publication or rollback), so it never names
+  // a sequence it did not read. Promotion then lands it only while the store is still at that sequence.
+  if (!tip.inFlight) {
+    const end = await client<Tip>("tip");
+    if (end.inFlight || end.seq !== tip.seq || end.published !== tip.published) {
+      throw Error(
+        `Refusing the plan: the evidence graph moved while it was read (seq ${tip.seq} -> ${end.seq}, published ${tip.published} -> ${end.published}` +
+          `${end.inFlight ? `, ${end.inFlight} in flight` : ""}). Nothing was written.`,
+      );
+    }
+  }
   // The timestamp identifies when this edition cut began, even on a later export.
   const key = "cs-edition-" + Date.now() + "-" + randomUUID();
   let seq = tip.seq;
@@ -159,7 +171,9 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
       const current = await client<{schemaGitSha: string}>("changeset", { key: changeset });
       if (!changeset.startsWith("cs-edition-") || current.schemaGitSha !== commit) throw Error("Busy: " + changeset);
     } else {
-      await client("open", { key, author: "edition-cutover", schemaGitSha: commit });
+      // Bound to the sequence the plan was read at: the empty deployment of a rehearsal reads 0, and any other writer's promotion
+      // since then conflicts the whole changeset before a row is written.
+      await client("open", { key, author: "edition-cutover", schemaGitSha: commit, expectedSeq: tip.seq });
       const batches = byteBatches(dirty, 400, 1024 * 1024);
       console.log("Staging", dirty.length, "changes in", batches.length, "batches", key);
       for (const [i, batch] of batches.entries()) {
@@ -259,6 +273,12 @@ async function promoteAll(client: RpcClient) {
   const { seq, expected } = await promote(client, rows, commit);
   const { summary, records } = await exportSequence(client, seq, rows);
   reconstruct(records); // Never publish an edition that the reader cannot assemble.
+  // The edition about to be published is the one this run produced, and it is still the newest: another promotion since
+  // would leave the pointer on an older edition than the heads.
+  const now = await client<Tip>("tip");
+  if (now.inFlight || now.seq !== seq) {
+    throw Error(`Refusing to publish: the committed sequence is ${now.seq}${now.inFlight ? ` with ${now.inFlight} in flight` : ""}, not ${seq} where this run left it. Nothing was published.`);
+  }
   await client("record", summary);
   const result = await client<{ok: boolean}>("publish", { seq, expected, manifestSha256: summary.manifestSha256 });
   if (!result.ok) throw Error("Publication refused: " + JSON.stringify(result));

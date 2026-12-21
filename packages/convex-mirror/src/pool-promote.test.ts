@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { Edition } from "../../../src/lib/convex-edition";
 import type { LoadedBundle, PoolBundle } from "../../../src/lib/pool-bundle";
@@ -46,6 +47,35 @@ describe("pool-promote dry run", () => {
     expect(byKey.get("consumer slice-one/t#c")!.graphId).toBeUndefined();
     expect(byKey.get("entity paper-b")).toMatchObject({ ordinal: 2, group: "paper", graphId: "paper-b" });
     expect(plan.reviews[0]).toMatchObject({ pmid: "200", decisionCount: 1 });
+  });
+
+  it("records what the pinned edition held where the plan writes: its revision and position for each row it supersedes, its members for each paper it appends to", () => {
+    const base = edition();
+    const plan = planPromotion(base, [loaded(bundle({ paperResults: { "100": [asResult({ id: "100-new" })] } }))]);
+    const row = new Map(plan.rows.map(r => [r.kind + "\t" + r.key, r]));
+    // The paper's entity row exists in the edition and is written again, so its edition revision and position are recorded; the new result has none.
+    const was = planPromotion(base, [loaded(bundle({ paperResults: { "100": [asResult({ id: "100-old", v: 1 })] } }))]);
+    expect(plan.assumed!.rows["entity\tpaper-a"]).toEqual({ ordinal: 0, rev: expect.stringMatching(/^[a-f0-9]{64}$/), group: "paper", graphId: "paper-a" });
+    expect(plan.assumed!.rows["paper-result\t100/100-new"]).toBeUndefined();
+    // Re-writing the result the edition already has is the same row at the same revision.
+    expect(was.assumed!.rows["paper-result\t100/100-old"]).toEqual({ ordinal: 0, rev: createHash("sha256").update(was.rows.find(r => r.key === "100/100-old")!.json).digest("hex"), group: "100", graphId: "100-old" });
+    // The scope is the paper as the edition had it, before the append.
+    expect(plan.assumed!.scopes).toEqual([{ kind: "paper-result", group: "100", keys: { "100/100-old": { ordinal: 0, rev: expect.stringMatching(/^[a-f0-9]{64}$/) } } }]);
+    expect(row.get("paper-result\t100/100-new")).toMatchObject({ ordinal: 1 });
+    // Entities are one list across the kind: no per-paper scope.
+    expect(plan.assumed!.scopes.some(s => s.kind === "entity")).toBe(false);
+  });
+
+  it("records every collection of a slice it rewrites, because the slice's recorded order covers them all", () => {
+    const base = edition();
+    base.graph.slices[0][1].decisions = [{ id: "d1" }];
+    const plan = planPromotion(base, [loaded(bundle({ graphSlices: { "slice-one": { claims: [{ id: "c2", statement: "two" }] } } }))]);
+    const scope = (kind: string) => plan.assumed!.scopes.find(s => s.kind === kind && s.group === "slice-one");
+    // The bundle writes only a claim, yet the decision it does not touch is in the order the slice row will record.
+    expect(Object.keys(scope("decision-model")!.keys)).toEqual(["slice-one/d1"]);
+    expect(Object.keys(scope("claim")!.keys)).toEqual(["slice-one/c1"]);
+    expect(Object.keys(scope("binding")!.keys)).toEqual(["slice-one/100-old"]);
+    expect(scope("defeater")!.keys).toEqual({});
   });
 
   it("reports results with no paper entity and does not touch the base", () => {

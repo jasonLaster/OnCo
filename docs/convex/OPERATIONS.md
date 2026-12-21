@@ -297,7 +297,7 @@ Only `promote-all` writes to Convex, and it runs with `npx tsx packages/convex-m
 
 | Action | What it selects or changes |
 | --- | --- |
-| [promote-all](../../packages/convex-mirror/src/edition-cutover.ts#L236) | Reads the checkout with the Git reader even if the edition flag is set. It [promotes changes and retires missing rows](../../packages/convex-mirror/src/edition-cutover.ts#L123), checks the export against the input, reconstructs it, records it and requests publication. It leaves the repository lockfile alone. |
+| [promote-all](../../packages/convex-mirror/src/edition-cutover.ts#L236) | An administrator tool: run it only under a full writer freeze ([freeze-only limits](STORAGE.md#known-limits)). Reads the checkout with the Git reader even if the edition flag is set. It [promotes changes and retires missing rows](../../packages/convex-mirror/src/edition-cutover.ts#L123), checks the export against the input, reconstructs it, records it and requests publication. It leaves the repository lockfile alone. |
 | [materialize](../../packages/convex-mirror/src/edition-cutover.ts#L315) | Uses the repository pin if present, otherwise the published edition. `--seq N` selects a recorded sequence explicitly. It verifies the export and writes the manifest, catalogue, results, graph and a local lockfile under `.convex-edition/<manifestSha256>/`. `--out DIR` changes that destination. |
 | [verify-parity --dir DIR](../../packages/convex-mirror/src/edition-cutover.ts#L349) | Reads the directory's lockfile offline and compares entities, results, cohort protocols, graph fingerprints and row counts with the checkout and manifest. It does not render pages. |
 | [materialize --write-lock](../../packages/convex-mirror/src/edition-cutover.ts#L345) | Pins the published edition, or the recorded sequence specified by `--seq N`. It also writes the repository's `convex-edition.lock.json`. |
@@ -314,7 +314,7 @@ different from `materialize` in the build command.
 
 | Action | Inputs and effects |
 | --- | --- |
-| `plan-pool FILE`, `plan-assembled TSV.gz`, `plan-shadow DUMP.tsv.gz` | Supply `--changeset KEY --out FILE` to write a plan. `plan-raw --out DIR` writes initial raw plans. |
+| `plan-pool FILE`, `plan-assembled TSV.gz`, `plan-shadow DUMP.tsv.gz` | Supply `--changeset KEY --out FILE` to write a plan. `plan-raw --out DIR` writes initial raw plans as a chain: each names the sequence the one before it leaves, so promote them in file-name order. `plan-raw` is an administrator tool (run only under a full writer freeze; see the [freeze-only limits](STORAGE.md#known-limits)); its later chain numbers are predictions until each predecessor's receipt is verified, and a no-op or repeated step can strand the suffix. `plan-pool` refuses a plan that adds a result (use a bundle); `plan-pool` and `plan-assembled` name the sequence they were read at, and `stage` refuses a plan that names none; for a non-empty plan it also refuses, best effort, one the store has moved past. Promotion applies the sequence atomically. Plan again under a new key. |
 | `stage FILE [--rows N]`, `promote KEY [--chunk N]` | Stage and seal a plan, then promote by changeset key. |
 | `diff KEY` | Review with `--stat`, `--limit N`, `--full` or `--json`. Reading changed bodies needs export access. |
 | [cut --out DIR](../../packages/convex-mirror/src/evidence.ts#L689) | Exports the tip twice and checks the manifest hashes before recording. `--publish` also requests publication. |
@@ -322,7 +322,50 @@ different from `materialize` in the build command.
 | `materialise DIR --out FILE`, `materialise-graph DIR --out FILE` | Read an export directory such as `DIR/a` from `cut` and write results or the graph respectively. |
 | `compare DIR TSV.gz`, `compare-dump DIR DUMP.tsv.gz` | Compare an export with assembled results or a dump. |
 | `bench FILE...`, `normal-form TSV.gz` | Call the administrator validation mutation. |
-| `phase0 --assembled TSV.gz --out DIR [--expect-sha256 HEX]`, `phase3 --dump DUMP.tsv.gz --out DIR [--keep]` | Write test revisions to an empty disposable deployment. |
+| `phase0 --assembled TSV.gz --out DIR [--expect-sha256 HEX]`, `phase3 --dump DUMP.tsv.gz --out DIR [--keep]` | Write test revisions to an empty disposable deployment. Administrator tools: run only under a full writer freeze (the [freeze-only limits](STORAGE.md#known-limits)). |
+
+### Applying a pool bundle
+
+`pool-promote.ts --bundle FILE [--bundle FILE...] --apply [--config FILE] [--allow-remote]` stages and promotes a bundle's evidence
+rows with the `stage` and `promote` tokens. Its placement (where each appended result goes, the merged bodies and the owners'
+recorded field order) comes from the pinned edition, so before it opens a changeset it reads the live heads once, at rest, and
+checks them against what that edition held where the bundle writes (the checks are listed in
+[Storage](STORAGE.md#sync-and-import-paths)): the papers it adds results to and the slices it rewrites have the same rows in the
+same positions with the same revisions, the rows it supersedes are unchanged, no other row holds a position it takes, and no other
+paper uses a result id it writes. A mismatch refuses and names it, for example `paper 9 moved since the pinned edition; re-materialize
+and replan`, or `result id shared is already used by 5/shared`. A refusal before `open` applies no evidence rows and leaves no
+changeset. Papers the bundle does not write to may have moved, and the live sequence need not equal the local pin or the published
+sequence. The changeset is then bound to the sequence it read, the publication pointer is compared once more just before promotion
+(an endpoint observation, not atomic with it), and the server refuses to promote a changeset bound to a sequence the store has left.
+A refusal after that applies none of the bundle's rows. The command prints the generated changeset key and which state the record
+is in: open (refused while staging), sealed (staged and not promoted, or blocked behind another promotion, and waiting) or conflicted.
+
+- **Several bundles in one invocation** (`--bundle` repeated) share one placement and one promotion. Use one invocation for bundles
+  whose additions overlap, from a common base.
+- **Separate invocations** each place against the pinned edition, so they proceed only if their placements are independent. Different
+  PMIDs alone do not make them so: new entities and new slices take global positions, papers can share a slice, and a slice rewrite
+  covers all its collections. When they overlap, the second refuses as above.
+- **The same paper** can take a second bundle only if the edition used for placement already holds the first. An edition cut at a
+  pool sequence cannot be materialized yet (the readers recognise only `cs-edition-` changesets), and a later materializable
+  edition that contains the work also suffices: see [Known limits](STORAGE.md#known-limits).
+- `plan-pool` never rewrites a paper's owner, so a result or field it adds to a paper with an entity row leaves the whole store
+  non-reconstructible (`Stale edition field order`; `materialize` fails for every paper) until an edition-aware writer rewrites the
+  owner. Value-only corrections of existing named results reconstruct. The CLI refuses a plan that adds a result and points here;
+  add results through a bundle. It cannot detect a correction that adds a field to an existing result, so do not use `plan-pool` for
+  one. Bundles on a paper in that state are refused.
+- A review-only bundle skips this path and upserts through the mirror API (mirror-only credentials suffice, and the stage and promote
+  clients are not built), and a bundle whose evidence rows are all unchanged takes no sequence. Site reviews are separate writes, and the
+  mirror config is checked before any evidence is promoted.
+- The command prints advice about publication only when an evidence promotion advanced the sequence. Cutting and publishing an
+  edition is an operator step with the `export` token (`--as export cut --out <empty dir>`) and then the `promote` token
+  (`--as promote publish <verified cut sequence>`); the author's tokens are not asked to do either.
+
+The other writers below and above (`plan-raw`, `plan-shadow`, `shadow-sync` and the phase 0, 3 and 3B drills, C1 `promote-all`) are
+administrator tools: run them only under a full writer freeze, and read their [freeze-only limits](STORAGE.md#known-limits) first.
+
+### Dump integration and recovery
+
+Everything in this section (`plan-shadow`, `shadow-sync`, the phase 0, 3 and 3B drills) is an administrator tool: run it only under a full writer freeze, and read the [freeze-only limits](STORAGE.md#known-limits) first.
 
 Use `shadow-sync.ts` for dump integration and recovery. Both writers below accept `--git GIT.json`,
 `--keep` and either `--rebuild` or `--rebuilt FILE`. Check `DIR/receipt.json`. With `--keep` the
@@ -331,7 +374,7 @@ export remains in `DIR/edition/a`.
 - `sync DUMP.tsv.gz --out DIR` checks the dump stamp, promotes changes, cuts and publishes the export
   and verifies it. Options include `--previous OLD.tsv.gz`, `--commit SHA`, `--diff-rows N` and
   the explicit `--allow-commit-mismatch` override.
-- `restore EDITION_DIR --config TARGET.json --out DIR` requires an explicit destination. Start with an empty deployment. The [restore checks](../../packages/convex-mirror/src/shadow-sync.ts#L414) also allow a retry of the same restore.
+- `restore EDITION_DIR --config TARGET.json --out DIR` requires an explicit destination. Start with an empty deployment. The [restore checks](../../packages/convex-mirror/src/shadow-sync.ts#L486) also allow a retry of the same restore when its receipt matches; a restore interrupted by a pre-upgrade CLI left metadata the new CLI cannot resume, and then needs a fresh verified empty target or a code change, because the CLI derives the key and offers no override ([freeze-only limits](STORAGE.md#known-limits)).
 
 The [phase3b drill](../../packages/convex-mirror/src/shadow-sync.ts#L686) uses separate empty source
 and target deployments. Supply `--old`, `--old-git`, `--old-commit`, `--new`, `--new-git`, `--new-commit`,

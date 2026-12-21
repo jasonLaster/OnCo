@@ -217,10 +217,11 @@ export async function stageChangeset(
   key: string,
   rows: readonly EvidenceRow[],
   schemaGitSha: string,
-  author = "explorer-sync-bun",
-  expectedSeq?: number,
+  author: string | undefined,
+  expectedSeq: number,
 ) {
-  const result = await stage(client, { key, author, schemaGitSha, expectedSeq, rows: [...rows] });
+  // `syncEvidenceRows` reads the tip at its start and compares it again before it cuts, so the early read is not repeated here.
+  const result = await stage(client, { key, author: author ?? "explorer-sync-bun", schemaGitSha, expectedSeq, rows: [...rows] }, 100, 256 * 1024, false);
   if (!result.ok) {
     const sample = JSON.stringify(result.refused.slice(0, 3));
     throw new Error(`Changeset ${key} refused ${result.refusedCount} rows: ${sample}`);
@@ -481,7 +482,11 @@ import { gunzipSync, gzipSync } from "node:zlib";
 
 export { canonicalEditionLine, compareEditionRows, fetchBodiesVerified, COLLECTIONS };
 export type Row = Omit<EvidenceRow, "kind"> & { kind: string; expectedTail?: number | null };
-export type Plan = { key: string; author: string; schemaGitSha: string; baseEdition?: number; expectedSeq?: number; rows: Row[] };
+/**
+ * A plan is a proposal against the state it read, so it names the promotion sequence it read (`expectedSeq`). `stage`
+ * refuses a plan without one: promotion could not tell that the store moved since the plan was made.
+ */
+export type Plan = { key: string; author: string; schemaGitSha: string; baseEdition?: number; expectedSeq: number; rows: Row[] };
 export type Tip = { seq: number; published: number | null; inFlight: string | null };
 export type Publication = { ok: boolean; moved: boolean; published: number | null; reason?: string };
 export const PLACE = ["group", "ordinal", "graphId"] as const;
@@ -622,15 +627,60 @@ export async function planShadow(client: RpcClient, kinds: string[], rows: Row[]
  * and the way forward is to plan again.
  */
 export async function planAssembled(client: RpcClient, rows: Row[]) {
+  const groups = new Set(rows.map(r => r.group!));
+  const { value, basis } = await planOnBasis(client, () => planShadow(client, ["paper-result"], rows, groups));
+  return { dirty: value.dirty, counts: value.counts, unchanged: value.counts["paper-result"].unchanged, expectedSeq: basis.seq, published: basis.published };
+}
+
+/** What a writer planned on: the promotion sequence and the publication pointer it read before it planned. */
+export type Basis = { seq: number; published: number | null };
+
+/**
+ * Runs a plan (reads only) against a store that is at rest, and says what it was planned on. Refuses to start while a
+ * promotion is in flight, and refuses a plan whose reads straddled a promotion, a publication or a rollback: the plan
+ * would mix two states. The caller names `basis.seq` as the changeset's `expectedSeq`, so promotion lands the plan only
+ * while the store is still at that sequence; a publisher compares `basis.published` with the pointer before it moves it.
+ */
+export async function planOnBasis<T>(client: RpcClient, plan: () => Promise<T>): Promise<{ value: T; basis: Basis }> {
   const start = await client<EvidenceTip>("tip");
   if (start.inFlight) throw new Error(`Refusing the plan: promotion ${start.inFlight} is in flight. Nothing was written.`);
-  const groups = new Set(rows.map(r => r.group!));
-  const { dirty, counts } = await planShadow(client, ["paper-result"], rows, groups);
+  const value = await plan();
   const end = await client<EvidenceTip>("tip");
-  if (end.seq !== start.seq || end.inFlight) {
-    throw new Error(`Refusing the plan: the evidence graph moved while it was read (seq ${start.seq} -> ${end.seq}). Nothing was written.`);
+  if (end.seq !== start.seq || end.inFlight || end.published !== start.published) {
+    throw new Error(
+      `Refusing the plan: the evidence graph moved while it was read (seq ${start.seq} -> ${end.seq}` +
+        `${end.published !== start.published ? `, published ${start.published} -> ${end.published}` : ""}` +
+        `${end.inFlight ? `, promotion ${end.inFlight} in flight` : ""}). Nothing was written.`,
+    );
   }
-  return { dirty, counts, unchanged: counts["paper-result"].unchanged, expectedSeq: start.seq };
+  return { value, basis: { seq: start.seq, published: start.published } };
+}
+
+/** A whole-kind shadow plan (see `planShadow`) with the sequence and pointer it was read at. */
+export async function planShadowBound(client: RpcClient, kinds: string[], rows: Row[], groups?: Set<string>, mode: ShadowMode = {}) {
+  const { value, basis } = await planOnBasis(client, () => planShadow(client, kinds, rows, groups, mode));
+  return { ...value, expectedSeq: basis.seq, published: basis.published };
+}
+
+/** An append plan (`plan-pool`) with the sequence and pointer it was read at. A retry is a new plan, read again here. */
+export async function planPool(client: RpcClient, rows: Row[]) {
+  const { value, basis } = await planOnBasis(client, () => withHeads(client, rows, true));
+  return { rows: value, expectedSeq: basis.seq, published: basis.published };
+}
+
+/**
+ * Before a writer applies what it planned: the store must still be at the sequence and the pointer it read. This is the
+ * client's early refusal. The server's `expectedSeq` check is the atomic one, and publication's compare-and-set covers
+ * the pointer at the moment it moves.
+ */
+export async function confirmBasis(client: RpcClient, basis: Basis, doing: string) {
+  const tip = await client<EvidenceTip>("tip");
+  if (tip.inFlight || tip.seq !== basis.seq || tip.published !== basis.published) {
+    throw new Error(
+      `Refusing to ${doing}: it was planned at sequence ${basis.seq} (published ${basis.published}) and the store is at ${tip.seq} ` +
+        `(published ${tip.published}${tip.inFlight ? `, ${tip.inFlight} in flight` : ""}). Plan again. No evidence rows were applied.`,
+    );
+  }
 }
 
 export function without<T extends object, K extends keyof T>(value: T, key: K): Omit<T, K> {
@@ -735,11 +785,40 @@ export async function withHeads(client: RpcClient, rows: Row[], append = false) 
   return rows;
 }
 
+/**
+ * A best-effort early refusal: a plan made at one sequence is not staged at another, and the author plans again. Promotion's own
+ * check of `expectedSeq` is the atomic one; this read is not atomic with `open`.
+ */
+async function refuseStalePlan(client: RpcClient, { key, expectedSeq }: Plan) {
+  const tip = await client<EvidenceTip>("tip");
+  if (!tip.inFlight && tip.seq === expectedSeq) return;
+  // A retry of a plan this changeset already carries (promoted, or being applied now) is the same plan finishing.
+  const opened = await client<{ state: string; expectedSeq?: number } | null>("changeset", { key });
+  if (opened && opened.expectedSeq === expectedSeq && (opened.state === "promoted" || tip.inFlight === key)) return;
+  throw new Error(
+    `Refusing to stage ${key}: it was planned at promotion sequence ${expectedSeq} and the store is at ${tip.seq}` +
+      `${tip.inFlight ? ` with ${tip.inFlight} in flight` : ""}. Plan again, under a new changeset key. Nothing was written.`,
+  );
+}
+
 type Stats = { inserted: number; existing: number; bodies: number; reported: number; checkMs: number; cpuMs: number };
 type Refusal = { ok: false; refused: unknown[]; refusedCount: number };
-export async function stage(client: RpcClient, plan: Plan, limit = 100, budget = 256 * 1024) {
+/**
+ * `recheck` (the default) reads the promotion sequence before opening and refuses a plan the store has moved past, so a stale
+ * plan is stopped before it writes a changeset. Promotion's own check is the atomic one; a caller that reads the tip itself
+ * on the same path may skip the extra read.
+ */
+export async function stage(client: RpcClient, plan: Plan, limit = 100, budget = 256 * 1024, recheck = true) {
   const { key, author, schemaGitSha, baseEdition, expectedSeq, rows } = plan;
   const totals = { inserted: 0, existing: 0, bodies: 0, reported: 0, calls: 0, checkMs: 0, cpuMs: 0, slowestCpuMs: 0 };
+  // Every writer carries the sequence it planned on, or is refused. This is checked first, before the empty return, so a plan
+  // with no rows is refused for a missing sequence too. A plan with no rows writes nothing and returns success.
+  if (!Number.isSafeInteger(expectedSeq) || (expectedSeq as number) < 0) {
+    throw new Error(
+      `Refusing to stage ${key}: the plan names no promotion sequence (expectedSeq). Make it with plan-pool, plan-assembled ` +
+        `or plan-shadow, which read it, instead of writing the rows by hand. Nothing was written.`,
+    );
+  }
   if (!rows.length) return { ok: true as const, state: "empty", ...totals };
   // Refuse a modified plan before opening a changeset, even when the bad row is in the last batch.
   const expected = rows.map((row) => {
@@ -747,6 +826,10 @@ export async function stage(client: RpcClient, plan: Plan, limit = 100, budget =
     if (row.rev !== undefined && row.rev !== rev) throw Error("Plan revision mismatch: " + nameOf(row));
     return rev;
   });
+  // Best effort for a non-empty plan: it stops a plan the store has already moved past before a changeset is opened. A promotion
+  // between this read and `open` can still leave a staged changeset, which promotion then conflicts (and records as conflicted)
+  // without applying any row. What is guaranteed is that no stale evidence row is applied, not that nothing is staged.
+  if (recheck) await refuseStalePlan(client, plan);
   let offset = 0;
   await client("open", { key, author, schemaGitSha, ...(baseEdition != null && { baseEdition }), ...(expectedSeq != null && { expectedSeq }) });
   for (const batch of batches(rows, limit, budget)) {
@@ -821,7 +904,7 @@ function order(a: LiveHead, b: LiveHead) {
   return compareEditionRows(a, b);
 }
 type Page<T> = { rows: T[]; isDone: boolean; continueCursor: string };
-async function pages<T>(
+export async function pages<T>(
   client: RpcClient,
   op: string,
   args: Record<string, unknown>,
@@ -1041,7 +1124,9 @@ export type ReviewRow = Row & {
   landedSeq: number | null;
   bytes?: number;
 };
-export type Receipt = Omit<Plan, "rows"> & {
+export type Receipt = Omit<Plan, "rows" | "expectedSeq"> & {
+  /** Absent on a changeset opened before plans named a sequence. */
+  expectedSeq?: number;
   state: string;
   rows: number;
   invalid: number;

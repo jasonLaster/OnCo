@@ -1306,5 +1306,113 @@
       }
     ]
   },
-  "paperResultReviews": {}
+  "paperResultReviews": {
+    "32335374": {
+      "pmid": "32335374",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Vorolanib plus everolimus, all dose levels": {
+          "decision": "not-an-arm",
+          "note": "Single group of all enrolled dose levels, not a randomised arm.",
+          "evidence": "A total of 29 patients were screened in which 22 patients were enrolled from September 2015 to July 2016 in China (100 mg n = 4, 150 mg n = 3, 200 mg n = 15, Fig. 1)."
+        }
+      }
+    },
+    "32339648": {
+      "pmid": "32339648",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Avelumab plus axitinib": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Avelumab plus axitinib",
+          "drugIds": [
+            "avelumab",
+            "axitinib"
+          ],
+          "evidence": "Between 29 March 2016 and 19 December 2017, 886 patients were randomly assigned to either the avelumab plus axitinib arm (N = 442) or the sunitinib arm (N = 444)"
+        },
+        "Sunitinib": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Sunitinib",
+          "drugIds": [
+            "sunitinib"
+          ],
+          "evidence": "Between 29 March 2016 and 19 December 2017, 886 patients were randomly assigned to either the avelumab plus axitinib arm (N = 442) or the sunitinib arm (N = 444)"
+        }
+      }
+    },
+    "32363929": {
+      "pmid": "32363929",
+      "reviewedBy": "Claude",
+      "groups": {
+        "CD68+ cell density at or above the median (0.08 cells/mm2)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CD68+ cell density",
+          "evidence": "A CD68+ ≥median for cell density was associated with longer median PFS compared with <median (12.0 vs 3.7 months; HR: 0.4; log-rank p = 0.008; Figure 1)."
+        },
+        "CD68+ cell density below the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CD68+ cell density",
+          "evidence": "A CD68+ ≥median for cell density was associated with longer median PFS compared with <median (12.0 vs 3.7 months; HR: 0.4; log-rank p = 0.008; Figure 1)."
+        },
+        "CD68+ cell density at or above the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CD68+ cell density",
+          "evidence": "A CD68+ ≥median for cell density was associated with longer median PFS compared with <median (12.0 vs 3.7 months; HR: 0.4; log-rank p = 0.008; Figure 1)."
+        },
+        "CXCR4 expression at or above the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CXCR4 mRNA expression",
+          "evidence": "higher expression levels (≥median) of CXCR4 were associated with longer PFS compared with <median"
+        },
+        "CXCR4 expression below the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CXCR4 mRNA expression",
+          "evidence": "higher expression levels (≥median) of CXCR4 were associated with longer PFS compared with <median"
+        },
+        "CCR7 expression at or above the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CCR7 mRNA expression",
+          "evidence": "lower expression levels (<median) of CCR7 in axitinib-treated patients was associated with longer OS"
+        },
+        "CCR7 expression below the median": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "CCR7 mRNA expression",
+          "evidence": "lower expression levels (<median) of CCR7 in axitinib-treated patients was associated with longer OS"
+        }
+      }
+    },
+    "32372215": {
+      "pmid": "32372215",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Melatonin plus neoadjuvant chemotherapy": {
+          "decision": "unsure",
+          "note": "Randomised arm of 20 mg melatonin with taxane, cisplatin and 5-fluorouracil; melatonin has no corpus drug id and the taxane is not named.",
+          "evidence": "Fifty randomized patients will be divided into two groups: 25 patients receive a combination of melatonin and neoadjuvant chemotherapy (NC) (taxane, cisplatin, and 5-fluorouracil) for 3 cycles and 25 patients will receive neoadjuvant chemotherapy alone."
+        },
+        "Placebo plus neoadjuvant chemotherapy": {
+          "decision": "unsure",
+          "note": "Randomised placebo arm given the same chemotherapy; the taxane is not named, so no drug ids are assigned.",
+          "evidence": "Fifty randomized patients will be divided into two groups: 25 patients receive a combination of melatonin and neoadjuvant chemotherapy (NC) (taxane, cisplatin, and 5-fluorouracil) for 3 cycles and 25 patients will receive neoadjuvant chemotherapy alone."
+        }
+      },
+      "endpoints": {
+        "Completed the study protocol": {
+          "decision": "none",
+          "note": "Protocol completion is not a canonical endpoint.",
+          "evidence": "only half of all patients completed the study protocol"
+        }
+      }
+    }
+  }
 }

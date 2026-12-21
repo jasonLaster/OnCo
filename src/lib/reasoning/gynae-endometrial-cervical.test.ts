@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { gynaeEndometrialCervical as slice } from "@/data/reasoning/gynae-endometrial-cervical";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
 import { compareOptions } from "./reasoner";
 import { within, type Situation } from "./situation";
+
+const slice = namedSlices.find(([name]) => name === "gynae-endometrial-cervical")![1];
 
 const g = argumentGraph();
 const endo = decisionModels.find(m => m.id === "gyn-endometrial-decision")!;

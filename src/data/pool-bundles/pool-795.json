@@ -1,0 +1,726 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "795",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-pyke-dash-hla-loh-pancancer-nat-commun-2022",
+      "kind": "paper",
+      "name": "A machine learning algorithm with subclonal sensitivity reveals widespread pan-cancer human leukocyte antigen loss of heterozygosity",
+      "aka": [
+        "Pyke et al., Nature Communications 2022",
+        "DASH HLA LOH"
+      ],
+      "tldr": "DASH, a machine-learning algorithm for allele-specific HLA class I loss of heterozygosity (HLA LOH) from paired tumor-normal whole-exome sequencing, achieved 92.9% sensitivity and 98.7% specificity in 10-fold cross-validation across 720 heterozygous HLA loci from 279 patients (100% sensitivity and 99.7% specificity at ≥20% tumor purity), 100% sensitivity and 100% specificity against allele-specific digital PCR in 17 independent patient tumors, and detected HLA LOH in 18% of 610 patients across 15 tumor types (ranging from 40% in HNSCC and 38% in cervical cancer to 4% in liver cancer).",
+      "summary": "Pyke and colleagues developed DASH (Deletion of Allele-Specific HLAs), an XGBoost machine-learning algorithm trained on 720 heterozygous HLA class I loci from 279 patients with paired tumor-normal whole-exome sequencing on the ImmunoID NeXT platform using seven allele- and patient-specific genomic features. In 10-fold cross-validation against manually curated labels, DASH achieved 92.9% sensitivity and 98.7% specificity (F1-score 0.939, AUROC 0.939, AUPRC 0.940), outperforming LOHHLA (78.8% sensitivity, 94.3% specificity, F1-score 0.777) and Sequenza (95.0% sensitivity, 92.9% specificity, F1-score 0.848); excluding samples with tumor purity below 20%, DASH reached 100% sensitivity and 99.7% specificity versus 91.8% sensitivity and 94.3% specificity for LOHHLA. Orthogonal allele-specific digital PCR validation in 17 independent patient tumors (excluding 4 training samples) confirmed 100% sensitivity and 100% specificity for both DASH and LOHHLA. Applied to 610 patients across 15 solid tumor types (2 excluded for low coverage), DASH detected HLA LOH in 18% of patients overall, ranging from 40% in head and neck squamous cell carcinoma and 38% in cervical cancer to 28% in NSCLC squamous cell carcinoma, 24% in NSCLC adenocarcinoma, 14% in melanoma, and 4% in liver cancer. Pan-cancer HLA LOH was significantly associated with higher genome-wide LOH rate (p = 7.2e-20), mutation burden (p = 0.006), neoantigen burden (p = 0.02), CD274 (PD-L1) expression (p = 0.006), and microsatellite instability status (p = 0.006).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35414054/"
+        },
+        {
+          "label": "Nature Communications 2022",
+          "url": "https://doi.org/10.1038/s41467-022-29203-w"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "nsclc",
+        "colorectal",
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2022,
+      "doi": "10.1038/s41467-022-29203-w",
+      "pmid": "35414054",
+      "authors": "Pyke RM, Mellacheruvu D, Dea S, Abbott CW, McDaniel L, et al.",
+      "participants": 610,
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC9005524",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+          "method": "XGBoost machine-learning algorithm (DASH) applied to paired tumor-normal whole-exome sequencing on Personalis ImmunoID NeXT Platform using seven features (adjusted B-allele frequency, allele-specific sequencing depth ratio, consistency of sequencing depth, total sequencing depth ratio, tumor purity, tumor ploidy, and deletion of 10 kb flanking regions) across heterozygous HLA-A, HLA-B, and HLA-C loci",
+          "specimen": "Paired FFPE or fresh-frozen tumor tissue and adjacent normal tissue or PBMC DNA"
+        }
+      ],
+      "findings": [
+        "In 10-fold cross-validation across 720 heterozygous HLA loci from 279 patients, DASH achieved 92.9% sensitivity and 98.7% specificity (F1-score 0.939, AUROC 0.939, AUPRC 0.940), compared with 78.8% sensitivity and 94.3% specificity for LOHHLA (F1-score 0.777) and 95.0% sensitivity and 92.9% specificity for Sequenza (F1-score 0.848).",
+        "Excluding samples with tumor purity below 20%, DASH achieved 100% sensitivity and 99.7% specificity (F1-score 0.995, AUROC 0.990, AUPRC 0.992), compared with 91.8% sensitivity and 94.3% specificity for LOHHLA (F1-score 0.857).",
+        "In orthogonal allele-specific digital PCR validation of 17 independent patient tumors (excluding 4 training samples), both DASH and LOHHLA achieved 100% sensitivity and 100% specificity.",
+        "Across 610 patients spanning 15 tumor types (2 excluded for low coverage), DASH identified HLA LOH in 18% of patients overall, including 40% in HNSCC, 38% in cervical cancer, 28% in NSCLC squamous cell carcinoma, 24% in NSCLC adenocarcinoma, 14% in melanoma, and 4% in liver cancer.",
+        "Pan-cancer HLA LOH was significantly associated with higher genome-wide LOH rate (Bonferroni-corrected two-sided Mann-Whitney U test p = 7.2e-20), tumor mutation burden (p = 0.006), neoantigen burden (n = 468, p = 0.02), CD274 (PD-L1) expression (n = 605, p = 0.006), and microsatellite instability status (n = 576, p = 0.006)."
+      ],
+      "whatItMeans": "DASH improves analytical sensitivity and specificity for detecting allele-specific HLA class I loss of heterozygosity from paired tumor-normal exome sequencing, including in lower-purity tumors, and shows that HLA LOH occurs across roughly one-fifth of solid tumors with marked variation by tumor type. Because this study evaluates analytical validity and molecular prevalence without immunotherapy treatment response or survival outcomes, clinical utility for predicting checkpoint inhibitor resistance requires prospective clinical cohorts.",
+      "caveats": [
+        "No clinical treatment response, progression-free survival, or overall survival outcomes are reported; the study establishes analytical performance and pan-cancer biomarker prevalence rather than clinical utility.",
+        "Cross-validation performance (279 patients, 720 loci) was benchmarked against manually curated labels on the HLA-boosted ImmunoID NeXT exome platform (587x post-processing HLA depth), and performance decreased with lower sequencing depth and lower tumor purity.",
+        "The 279-patient training/cross-validation cohort is a subset of the 610-patient pan-cancer prevalence cohort; individual tumor-type denominators for the 15 cohorts are not printed in the main text (only in Supplementary Table 4 / Source Data).",
+        "Quantitative immunopeptidomics in 6 paired patient tumors did not consistently show reduced presentation of peptides predicted to bind lost alleles.",
+        "In silico cell line mixture simulations (CRL-5911, CRL-5922, CRL-2314) are preclinical limit-of-detection experiments and are not extracted as patient results."
+      ]
+    }
+  ],
+  "paperResults": {
+    "35414054": [
+      {
+        "id": "35414054-pancancer-hla-loh-prevalence",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "reported-percentage",
+        "endpoint": "HLA loss of heterozygosity (HLA LOH) prevalence",
+        "endpointDefinition": "Proportion of patients with at least one deleted HLA class I allele (HLA-A, HLA-B, or HLA-C) predicted by DASH",
+        "endpointType": "biomarker",
+        "population": "Patients across 15 solid tumor types profiled with paired tumor-normal whole-exome sequencing on ImmunoID NeXT (n = 610 considered; 2 excluded for low coverage)",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "nAnalysed": 610,
+        "assessment": "DASH algorithm applied to paired tumor-normal whole-exome sequencing",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "Pan-cancer cohort (15 tumor types)",
+            "percent": 18
+          }
+        ],
+        "source": {
+          "section": "abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Abstract",
+          "text": "Using DASH on 610 patients across 15 tumor types, we find that 18% of patients have HLA LOH."
+        },
+        "context": {
+          "location": "Methods, Pan-cancer HLA LOH frequency across tissue types",
+          "text": "A total of 610 patients from across 15 tumor types were considered for analysis. Each patient had a tumor sample and a normal sample that were sequenced and analyzed on the ImmunoID NeXT Platform, as described above. Patients without HLA calls due to low coverage were excluded from the frequencies (n = 2)."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-by-tumor-type",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "reported-percentage",
+        "endpoint": "HLA loss of heterozygosity (HLA LOH) prevalence by tumor type",
+        "endpointDefinition": "Fraction of patients with at least one incidence of HLA class I LOH predicted by DASH in each tumor type cohort",
+        "endpointType": "biomarker",
+        "population": "Patients across 15 solid tumor types profiled with paired tumor-normal whole-exome sequencing on ImmunoID NeXT (n = 610)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "assessment": "DASH algorithm applied to paired tumor-normal whole-exome sequencing",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "Head and neck squamous cell carcinoma (HNSCC)",
+            "percent": 40
+          },
+          {
+            "group": "Non-small cell lung cancer squamous cell carcinoma (NSCLC-SCC)",
+            "percent": 28
+          },
+          {
+            "group": "Non-small cell lung cancer adenocarcinoma (NSCLC-A)",
+            "percent": 24
+          },
+          {
+            "group": "Liver cancer",
+            "percent": 4
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "The fraction of patients with at least one incidence of HLA LOH ranged from 40% of patients in head and neck squamous cell carcinoma (HNSCC) to 4% of patients in liver cancer (Fig. 5a, Supplementary Table 4). We found a similar incidence of HLA LOH in non-small cell lung cancer adenocarcinoma (NSCLC-A) as compared to a previous study (24% and 29%, respectively), but found a significantly lower incidence in non-small cell lung cancer squamous cell carcinoma (NSCLC-SCC) (28% and 61%, respectively)20."
+        },
+        "context": {
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "To assess the pervasiveness of HLA LOH as a potential immune escape mechanism, we applied DASH to 610 tumors across 15 tumor types (see the “Methods” section)."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-cervical-melanoma",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "reported-percentage",
+        "endpoint": "HLA loss of heterozygosity (HLA LOH) prevalence in cervical cancer and melanoma",
+        "endpointDefinition": "Fraction of patients with at least one incidence of HLA class I LOH predicted by DASH in cervical cancer and melanoma",
+        "endpointType": "biomarker",
+        "population": "Patients with cervical cancer or melanoma within the 610-patient pan-cancer cohort profiled on ImmunoID NeXT",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "assessment": "DASH algorithm applied to paired tumor-normal whole-exome sequencing",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "Cervical cancer",
+            "percent": 38
+          },
+          {
+            "group": "Melanoma",
+            "percent": 14
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Discussion",
+          "text": "Though NSCLC was previously reported to have a high incidence of HLA LOH20, we also identified a large fraction of HLA LOH in cervical cancer (38%) and HNSCC (40%). NSCLC and HNSCC are also known for having a high mutational burden; however, we observe only 14% of patients with HLA LOH in melanoma, which also has a high mutational burden29."
+        },
+        "context": {
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "To assess the pervasiveness of HLA LOH as a potential immune escape mechanism, we applied DASH to 610 tumors across 15 tumor types (see the “Methods” section)."
+        }
+      },
+      {
+        "id": "35414054-cv-hla-loh-sensitivity",
+        "cohort": "p795-pyke-training-279",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of HLA LOH detection in 10-fold cross-validation",
+        "endpointDefinition": "Sensitivity for detecting manually curated HLA class I allele deletions across 720 heterozygous HLA loci from 279 patients",
+        "endpointType": "biomarker",
+        "population": "720 heterozygous HLA class I loci from 279 patients with paired tumor-normal whole-exome sequencing on ImmunoID NeXT",
+        "analysisUnit": "genomic-segments",
+        "groupBasis": "repeated-measurement",
+        "validation": "cross-validated",
+        "nAnalysed": 720,
+        "assessment": "10-fold cross-validation on ImmunoID NeXT whole-exome sequencing benchmarked against manually curated HLA LOH labels",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 92.9
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 78.8
+          },
+          {
+            "group": "Sequenza",
+            "percent": 95.0
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "Using Sequenza16, we found 92.9% specificity and 95.0% sensitivity (F1-Score = 0.848; Supplementary Fig. 3A). Then, using 10-fold cross validation and the features outlined above, we trained a gradient boosted regression (XGBoost) algorithm, which outperformed several other algorithms, to predict deleted alleles (Supplementary Fig. 3B). DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity (F1-Scores = 0.939 and 0.777, respectively; DASH AUROC = 0.939, DASH AUPRC = 0.940; Supplementary Fig. 3C–E)."
+        },
+        "context": {
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "From the 279 patients, we collected these six features for 720 heterozygous HLA loci, excluding homozygous alleles because LOH cannot occur."
+        }
+      },
+      {
+        "id": "35414054-cv-hla-loh-specificity",
+        "cohort": "p795-pyke-training-279",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity of HLA LOH detection in 10-fold cross-validation",
+        "endpointDefinition": "Specificity for detecting manually curated HLA class I allele deletions across 720 heterozygous HLA loci from 279 patients",
+        "endpointType": "biomarker",
+        "population": "720 heterozygous HLA class I loci from 279 patients with paired tumor-normal whole-exome sequencing on ImmunoID NeXT",
+        "analysisUnit": "genomic-segments",
+        "groupBasis": "repeated-measurement",
+        "validation": "cross-validated",
+        "nAnalysed": 720,
+        "assessment": "10-fold cross-validation on ImmunoID NeXT whole-exome sequencing benchmarked against manually curated HLA LOH labels",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 98.7
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 94.3
+          },
+          {
+            "group": "Sequenza",
+            "percent": 92.9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "Using Sequenza16, we found 92.9% specificity and 95.0% sensitivity (F1-Score = 0.848; Supplementary Fig. 3A). Then, using 10-fold cross validation and the features outlined above, we trained a gradient boosted regression (XGBoost) algorithm, which outperformed several other algorithms, to predict deleted alleles (Supplementary Fig. 3B). DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity (F1-Scores = 0.939 and 0.777, respectively; DASH AUROC = 0.939, DASH AUPRC = 0.940; Supplementary Fig. 3C–E)."
+        },
+        "context": {
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "From the 279 patients, we collected these six features for 720 heterozygous HLA loci, excluding homozygous alleles because LOH cannot occur."
+        }
+      },
+      {
+        "id": "35414054-cv-purity20-sensitivity",
+        "cohort": "p795-pyke-training-279",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of HLA LOH detection in 10-fold cross-validation (tumor purity ≥20%)",
+        "endpointDefinition": "Sensitivity for detecting manually curated HLA class I allele deletions after excluding samples with tumor purity below 20%",
+        "endpointType": "biomarker",
+        "population": "Heterozygous HLA class I loci from patients in the 279-patient cross-validation cohort with tumor purity ≥20%",
+        "analysisUnit": "genomic-segments",
+        "groupBasis": "repeated-measurement",
+        "validation": "cross-validated",
+        "assessment": "10-fold cross-validation on ImmunoID NeXT whole-exome sequencing excluding samples with tumor purity <20%",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 100
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 91.8
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "When samples with tumor purity below 20% are removed from the analysis, DASH continues to outperform LOHHLA at 99.7% specificity and 100% sensitivity compared to 94.3% specificity and 91.8% sensitivity (F1-Scores = 0.995 and 0.857, respectively; DASH AUROC = 0.990, DASH AUPRC = 0.992; Fig. 1c)."
+        },
+        "context": {
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "From the 279 patients, we collected these six features for 720 heterozygous HLA loci, excluding homozygous alleles because LOH cannot occur."
+        }
+      },
+      {
+        "id": "35414054-cv-purity20-specificity",
+        "cohort": "p795-pyke-training-279",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity of HLA LOH detection in 10-fold cross-validation (tumor purity ≥20%)",
+        "endpointDefinition": "Specificity for detecting manually curated HLA class I allele deletions after excluding samples with tumor purity below 20%",
+        "endpointType": "biomarker",
+        "population": "Heterozygous HLA class I loci from patients in the 279-patient cross-validation cohort with tumor purity ≥20%",
+        "analysisUnit": "genomic-segments",
+        "groupBasis": "repeated-measurement",
+        "validation": "cross-validated",
+        "assessment": "10-fold cross-validation on ImmunoID NeXT whole-exome sequencing excluding samples with tumor purity <20%",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 99.7
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 94.3
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "When samples with tumor purity below 20% are removed from the analysis, DASH continues to outperform LOHHLA at 99.7% specificity and 100% sensitivity compared to 94.3% specificity and 91.8% sensitivity (F1-Scores = 0.995 and 0.857, respectively; DASH AUROC = 0.990, DASH AUPRC = 0.992; Fig. 1c)."
+        },
+        "context": {
+          "location": "Results, DASH outperforms competing algorithms in cross-validation evaluation",
+          "text": "From the 279 patients, we collected these six features for 720 heterozygous HLA loci, excluding homozygous alleles because LOH cannot occur."
+        }
+      },
+      {
+        "id": "35414054-dpcr-validation-sensitivity",
+        "cohort": "p795-pyke-dpcr-17",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity of HLA LOH detection against allele-specific digital PCR",
+        "endpointDefinition": "Sensitivity for identifying deleted HLA class I alleles confirmed by patient-specific allele-specific digital PCR normalized to RNase P",
+        "endpointType": "biomarker",
+        "population": "17 independent patient tumors (excluding 4 training samples A, B, I, K from the 21-tumor digital PCR cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "held-out",
+        "nAnalysed": 17,
+        "assessment": "Orthogonal allele-specific digital PCR validation on paired fresh-frozen tumor and adjacent normal DNA",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 100
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 100
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, Genomic validation of DASH in tumor samples using allele-specific digital PCR with patient-specific primer designs",
+          "text": "Excluding samples from the training dataset (A, B, I, K), which includes the ambiguous results from patient K, all of the retained and lost alleles were identified correctly by both DASH and LOHHLA (100% sensitivity and 100% specificity)."
+        },
+        "context": {
+          "location": "Results, Genomic validation of DASH in tumor samples using allele-specific digital PCR with patient-specific primer designs",
+          "text": "Since the detection of HLA LOH in the cell line with dPCR was successful, we profiled a set of 21 patient tumors: 4 confirmatory samples from the training data and 17 independent samples."
+        }
+      },
+      {
+        "id": "35414054-dpcr-validation-specificity",
+        "cohort": "p795-pyke-dpcr-17",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity of HLA LOH detection against allele-specific digital PCR",
+        "endpointDefinition": "Specificity for identifying retained HLA class I alleles confirmed by patient-specific allele-specific digital PCR normalized to RNase P",
+        "endpointType": "biomarker",
+        "population": "17 independent patient tumors (excluding 4 training samples A, B, I, K from the 21-tumor digital PCR cohort)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "held-out",
+        "nAnalysed": 17,
+        "assessment": "Orthogonal allele-specific digital PCR validation on paired fresh-frozen tumor and adjacent normal DNA",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          {
+            "group": "DASH",
+            "percent": 100
+          },
+          {
+            "group": "LOHHLA",
+            "percent": 100
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, Genomic validation of DASH in tumor samples using allele-specific digital PCR with patient-specific primer designs",
+          "text": "Excluding samples from the training dataset (A, B, I, K), which includes the ambiguous results from patient K, all of the retained and lost alleles were identified correctly by both DASH and LOHHLA (100% sensitivity and 100% specificity)."
+        },
+        "context": {
+          "location": "Results, Genomic validation of DASH in tumor samples using allele-specific digital PCR with patient-specific primer designs",
+          "text": "Since the detection of HLA LOH in the cell line with dPCR was successful, we profiled a set of 21 patient tumors: 4 confirmatory samples from the training data and 17 independent samples."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-genome-wide-loh",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "comparison-test",
+        "endpoint": "Estimated rate of genome-wide LOH",
+        "endpointDefinition": "Fraction of each patient's genome impacted by loss of heterozygosity",
+        "endpointType": "biomarker",
+        "population": "Pan-cancer cohort profiled on ImmunoID NeXT comparing patients with versus without HLA LOH",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          "Patients with HLA LOH",
+          "Patients without HLA LOH"
+        ],
+        "direction": "Higher estimated rate of genome-wide LOH in patients with HLA LOH",
+        "hypothesisTest": {
+          "pValue": 7.2e-20,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Mann-Whitney U test"
+        },
+        "multiplicity": {
+          "adjusted": true,
+          "method": "Bonferroni"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "For example, we found that patients with HLA LOH have significantly higher estimated rates of LOH across their genome, suggesting that some LOH in the HLA region may happen by chance (pan-cancer p = 7.2e−20 with the null hypothesis that patients with and without HLA LOH would have the same rate of LOH across their genome, Fig. 5c)."
+        },
+        "context": {
+          "location": "Figure 5c caption",
+          "text": "Statistical analyses are performed with two-sided Mann–Whitney U tests and are Bonferroni corrected (p = 7.2e−20)."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-neoantigen-burden",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "comparison-test",
+        "endpoint": "Tumor neoantigen burden",
+        "endpointDefinition": "Predicted tumor neoantigen burden across patients with versus without HLA LOH",
+        "endpointType": "biomarker",
+        "population": "Pan-cancer patients with available neoantigen burden estimates (n = 468)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "nAnalysed": 468,
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          "Patients with HLA LOH",
+          "Patients without HLA LOH"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.02,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Mann-Whitney U test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "Indeed, we found correlations between mutation burden and HLA LOH pan-cancer (p = 0.006 with the null hypothesis that patients with and without HLA LOH would have the same distribution of mutation burdens, Supplementary Fig. 18C) and between neoantigen burden and HLA LOH pan-cancer (p = 0.02 with the null hypothesis patients with and without HLA LOH would have the same distribution of neoantigen burdens; Fig. 5e, Supplementary Fig. 18D)."
+        },
+        "context": {
+          "location": "Figure 5e caption",
+          "text": "e and f Box plots denoting the average difference for patients without HLA LOH (green) and patients with HLA LOH (blue) for e neoantigen burden (n = 468 patients) and f CD274 (PD-L1) expression (n = 605 patients)."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-cd274-expression",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "comparison-test",
+        "endpoint": "CD274 (PD-L1) tumor gene expression",
+        "endpointDefinition": "Tumor CD274 (PD-L1) gene expression distribution in patients with versus without HLA LOH",
+        "endpointType": "biomarker",
+        "population": "Pan-cancer patients with available CD274 (PD-L1) expression data (n = 605)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "nAnalysed": 605,
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          "Patients with HLA LOH",
+          "Patients without HLA LOH"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.006,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Mann-Whitney U test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "Furthermore, we also corroborate correlations between HLA LOH and CD274 expression (encodes PD-L1) and microsatellite instability (MSI) status (p = 0.006 and 0.006, respectively, with the null hypotheses that patients with and without HLA LOH would have the same distribution of CD274 expression and MSI status, Fig. 5f, g, Supplementary Fig. 18F, G)."
+        },
+        "context": {
+          "location": "Figure 5f caption",
+          "text": "e and f Box plots denoting the average difference for patients without HLA LOH (green) and patients with HLA LOH (blue) for e neoantigen burden (n = 468 patients) and f CD274 (PD-L1) expression (n = 605 patients)."
+        }
+      },
+      {
+        "id": "35414054-hla-loh-msi-status",
+        "cohort": "p795-pyke-pancancer-610",
+        "kind": "comparison-test",
+        "endpoint": "Microsatellite instability (MSI) status",
+        "endpointDefinition": "Percentage of microsatellite sites with instability in patients with versus without HLA LOH",
+        "endpointType": "biomarker",
+        "population": "Pan-cancer patients with available microsatellite instability data (n = 576)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "nAnalysed": 576,
+        "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+        "reader": "automated",
+        "groups": [
+          "Patients with HLA LOH",
+          "Patients without HLA LOH"
+        ],
+        "hypothesisTest": {
+          "pValue": 0.006,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9005524/",
+          "location": "Results, HLA LOH is pervasive across tumor types and exhibits signs of immune pressure on tumors",
+          "text": "Furthermore, we also corroborate correlations between HLA LOH and CD274 expression (encodes PD-L1) and microsatellite instability (MSI) status (p = 0.006 and 0.006, respectively, with the null hypotheses that patients with and without HLA LOH would have the same distribution of CD274 expression and MSI status, Fig. 5f, g, Supplementary Fig. 18F, G)."
+        },
+        "context": {
+          "location": "Figure 5g caption",
+          "text": "g Bar plot denoting the average difference for patients without HLA LOH (green) and patients with HLA LOH (blue) for percentage of microsatellite sites with instability (n = 576 patients)."
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "pool-795": {
+      "cohorts": [
+        {
+          "id": "p795-pyke-pancancer-610",
+          "n": 610,
+          "description": "Pyke and colleagues pan-cancer cohort of 610 patients across 15 solid tumor types profiled with paired tumor-normal whole-exome sequencing on ImmunoID NeXT (2 excluded from frequency calculations due to low coverage)."
+        },
+        {
+          "id": "p795-pyke-training-279",
+          "containedIn": "p795-pyke-pancancer-610",
+          "n": 279,
+          "description": "279 patients across 15 tumor types (720 heterozygous HLA class I loci) used for DASH training and 10-fold cross-validation; a subset of the 610-patient pan-cancer cohort."
+        },
+        {
+          "id": "p795-pyke-dpcr-17",
+          "n": 17,
+          "description": "17 independent patient tumor-normal pairs evaluated by orthogonal allele-specific digital PCR (excluding 4 training samples from the 21-patient digital PCR validation set)."
+        }
+      ],
+      "bindings": [],
+      "claims": [],
+      "defeaters": [],
+      "consumers": []
+    }
+  },
+  "paperResultReviews": {
+    "35414054": {
+      "pmid": "35414054",
+      "reviewedBy": "Antigravity (pool 795)",
+      "groups": {
+        "Pan-cancer cohort (15 tumor types)": {
+          "decision": "not-an-arm",
+          "note": "Single pan-cancer molecular profiling cohort across 15 tumor types; not a treatment arm.",
+          "evidence": "Using DASH on 610 patients across 15 tumor types, we find that 18% of patients have HLA LOH."
+        },
+        "Head and neck squamous cell carcinoma (HNSCC)": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "The fraction of patients with at least one incidence of HLA LOH ranged from 40% of patients in head and neck squamous cell carcinoma (HNSCC) to 4% of patients in liver cancer (Fig. 5a, Supplementary Table 4)."
+        },
+        "Non-small cell lung cancer squamous cell carcinoma (NSCLC-SCC)": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "We found a similar incidence of HLA LOH in non-small cell lung cancer adenocarcinoma (NSCLC-A) as compared to a previous study (24% and 29%, respectively), but found a significantly lower incidence in non-small cell lung cancer squamous cell carcinoma (NSCLC-SCC) (28% and 61%, respectively)20."
+        },
+        "Non-small cell lung cancer adenocarcinoma (NSCLC-A)": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "We found a similar incidence of HLA LOH in non-small cell lung cancer adenocarcinoma (NSCLC-A) as compared to a previous study (24% and 29%, respectively), but found a significantly lower incidence in non-small cell lung cancer squamous cell carcinoma (NSCLC-SCC) (28% and 61%, respectively)20."
+        },
+        "Liver cancer": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "The fraction of patients with at least one incidence of HLA LOH ranged from 40% of patients in head and neck squamous cell carcinoma (HNSCC) to 4% of patients in liver cancer (Fig. 5a, Supplementary Table 4)."
+        },
+        "Cervical cancer": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "Though NSCLC was previously reported to have a high incidence of HLA LOH20, we also identified a large fraction of HLA LOH in cervical cancer (38%) and HNSCC (40%)."
+        },
+        "Melanoma": {
+          "decision": "not-an-arm",
+          "note": "Tumor-type cohort within the pan-cancer HLA LOH prevalence study; not a treatment arm.",
+          "evidence": "NSCLC and HNSCC are also known for having a high mutational burden; however, we observe only 14% of patients with HLA LOH in melanoma, which also has a high mutational burden29."
+        },
+        "DASH": {
+          "decision": "not-an-arm",
+          "note": "Computational HLA LOH detection algorithm evaluated in paired comparison on the same samples; not a treatment arm.",
+          "evidence": "DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity"
+        },
+        "LOHHLA": {
+          "decision": "not-an-arm",
+          "note": "Comparator computational HLA LOH detection algorithm evaluated in paired comparison on the same samples; not a treatment arm.",
+          "evidence": "DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity"
+        },
+        "Sequenza": {
+          "decision": "not-an-arm",
+          "note": "Comparator generic LOH calling algorithm evaluated in paired comparison on the same samples; not a treatment arm.",
+          "evidence": "Using Sequenza16, we found 92.9% specificity and 95.0% sensitivity (F1-Score = 0.848; Supplementary Fig. 3A)."
+        },
+        "Patients with HLA LOH": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+          "evidence": "For example, we found that patients with HLA LOH have significantly higher estimated rates of LOH across their genome, suggesting that some LOH in the HLA region may happen by chance (pan-cancer p = 7.2e−20 with the null hypothesis that patients with and without HLA LOH would have the same rate of LOH across their genome, Fig. 5c)."
+        },
+        "Patients without HLA LOH": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HLA class I loss of heterozygosity (HLA LOH) by DASH",
+          "evidence": "For example, we found that patients with HLA LOH have significantly higher estimated rates of LOH across their genome, suggesting that some LOH in the HLA region may happen by chance (pan-cancer p = 7.2e−20 with the null hypothesis that patients with and without HLA LOH would have the same rate of LOH across their genome, Fig. 5c)."
+        }
+      },
+      "endpoints": {
+        "HLA loss of heterozygosity (HLA LOH) prevalence": {
+          "decision": "none",
+          "note": "Molecular biomarker prevalence readout with no canonical clinical outcome endpoint.",
+          "evidence": "Using DASH on 610 patients across 15 tumor types, we find that 18% of patients have HLA LOH."
+        },
+        "HLA loss of heterozygosity (HLA LOH) prevalence by tumor type": {
+          "decision": "none",
+          "note": "Tumor-type stratified biomarker prevalence readout with no canonical clinical outcome endpoint.",
+          "evidence": "The fraction of patients with at least one incidence of HLA LOH ranged from 40% of patients in head and neck squamous cell carcinoma (HNSCC) to 4% of patients in liver cancer (Fig. 5a, Supplementary Table 4)."
+        },
+        "HLA loss of heterozygosity (HLA LOH) prevalence in cervical cancer and melanoma": {
+          "decision": "none",
+          "note": "Tumor-type stratified biomarker prevalence readout with no canonical clinical outcome endpoint.",
+          "evidence": "Though NSCLC was previously reported to have a high incidence of HLA LOH20, we also identified a large fraction of HLA LOH in cervical cancer (38%) and HNSCC (40%)."
+        },
+        "Sensitivity of HLA LOH detection in 10-fold cross-validation": {
+          "decision": "none",
+          "note": "Analytical assay sensitivity metric with no canonical clinical outcome endpoint.",
+          "evidence": "DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity"
+        },
+        "Specificity of HLA LOH detection in 10-fold cross-validation": {
+          "decision": "none",
+          "note": "Analytical assay specificity metric with no canonical clinical outcome endpoint.",
+          "evidence": "DASH reaches 98.7% specificity and 92.9% sensitivity while LOHHLA20, another published HLA LOH algorithm, only achieves 94.3% specificity and 78.8% sensitivity"
+        },
+        "Sensitivity of HLA LOH detection in 10-fold cross-validation (tumor purity ≥20%)": {
+          "decision": "none",
+          "note": "Analytical assay sensitivity metric with no canonical clinical outcome endpoint.",
+          "evidence": "When samples with tumor purity below 20% are removed from the analysis, DASH continues to outperform LOHHLA at 99.7% specificity and 100% sensitivity compared to 94.3% specificity and 91.8% sensitivity"
+        },
+        "Specificity of HLA LOH detection in 10-fold cross-validation (tumor purity ≥20%)": {
+          "decision": "none",
+          "note": "Analytical assay specificity metric with no canonical clinical outcome endpoint.",
+          "evidence": "When samples with tumor purity below 20% are removed from the analysis, DASH continues to outperform LOHHLA at 99.7% specificity and 100% sensitivity compared to 94.3% specificity and 91.8% sensitivity"
+        },
+        "Sensitivity of HLA LOH detection against allele-specific digital PCR": {
+          "decision": "none",
+          "note": "Analytical assay sensitivity metric against digital PCR with no canonical clinical outcome endpoint.",
+          "evidence": "Excluding samples from the training dataset (A, B, I, K), which includes the ambiguous results from patient K, all of the retained and lost alleles were identified correctly by both DASH and LOHHLA (100% sensitivity and 100% specificity)."
+        },
+        "Specificity of HLA LOH detection against allele-specific digital PCR": {
+          "decision": "none",
+          "note": "Analytical assay specificity metric against digital PCR with no canonical clinical outcome endpoint.",
+          "evidence": "Excluding samples from the training dataset (A, B, I, K), which includes the ambiguous results from patient K, all of the retained and lost alleles were identified correctly by both DASH and LOHHLA (100% sensitivity and 100% specificity)."
+        },
+        "Estimated rate of genome-wide LOH": {
+          "decision": "none",
+          "note": "Genomic instability biomarker readout with no canonical clinical outcome endpoint.",
+          "evidence": "For example, we found that patients with HLA LOH have significantly higher estimated rates of LOH across their genome, suggesting that some LOH in the HLA region may happen by chance (pan-cancer p = 7.2e−20 with the null hypothesis that patients with and without HLA LOH would have the same rate of LOH across their genome, Fig. 5c)."
+        },
+        "Tumor neoantigen burden": {
+          "decision": "none",
+          "note": "Molecular tumor neoantigen burden biomarker readout with no canonical clinical outcome endpoint.",
+          "evidence": "and between neoantigen burden and HLA LOH pan-cancer (p = 0.02 with the null hypothesis patients with and without HLA LOH would have the same distribution of neoantigen burdens; Fig. 5e, Supplementary Fig. 18D)."
+        },
+        "CD274 (PD-L1) tumor gene expression": {
+          "decision": "none",
+          "note": "Molecular gene expression biomarker readout with no canonical clinical outcome endpoint.",
+          "evidence": "Furthermore, we also corroborate correlations between HLA LOH and CD274 expression (encodes PD-L1) and microsatellite instability (MSI) status (p = 0.006 and 0.006, respectively, with the null hypotheses that patients with and without HLA LOH would have the same distribution of CD274 expression and MSI status, Fig. 5f, g, Supplementary Fig. 18F, G)."
+        },
+        "Microsatellite instability (MSI) status": {
+          "decision": "none",
+          "note": "Molecular genomic instability biomarker readout with no canonical clinical outcome endpoint.",
+          "evidence": "Furthermore, we also corroborate correlations between HLA LOH and CD274 expression (encodes PD-L1) and microsatellite instability (MSI) status (p = 0.006 and 0.006, respectively, with the null hypotheses that patients with and without HLA LOH would have the same distribution of CD274 expression and MSI status, Fig. 5f, g, Supplementary Fig. 18F, G)."
+        }
+      }
+    }
+  }
+}

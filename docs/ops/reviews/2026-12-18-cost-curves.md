@@ -1961,3 +1961,51 @@ the largest Modal opportunities.
 **Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `c6d53e082` (0/0), with 0
 `packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8` (Edition 38,
 verified at 12:10 AM PT). Coordinator asked to land this review delta. Next 2-hour live probe is due at 2:00 AM PT.
+
+## Delta, 21 December 2:00 AM PT
+
+**8 of 9** curves were **ok** in the 1:00 AM to 2:00 AM PT hour (**129** Modal jobs, **$0.9367** est in hourly rollup,
+**27** failed = **$0.1437**), clearing both the 3-hour `Failed jobs $` (**$0.1437** vs $0.1619 median) and `Failed
+share of Modal $` (**15.3%** vs 16.3% median) regressions after the Pool 753 brief command fix. Only **1 regression**
+remained: `Tokens per verified result` (**448,503** vs 119,476 median; 2nd consecutive regressed hour, down slightly
+from 457,095). `Mean job wall seconds` (**101.8 s** vs 84.6 s median) rose for 3 runs in a row (84.7 -> 94.9 ->
+101.8 s) on `typecheck`/`gates` job mix while staying within the 25% margin; `CPU used %` (**71.6%** vs 87.0% median)
+fell for 2 runs in a row (81.0% -> 75.2% -> 71.6%) within margin. `Jobs over memory request` fell to a new low of
+**0.7%** (1/129 `validate` at 2,122/2,048 MB, 0 OOMs), `Modal $ per job` stayed low at **$0.0069** (vs $0.0080 median),
+and `Full-suite runs` stayed at **0**.
+
+| Curve | 12 AM PT | 1 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.02 | 0.94 | 0.64 | ok (rate-gated: $/job $0.0069 vs $0.0080) |
+| Modal $ per job | 0.0065 | 0.0069 | 0.0080 | ok |
+| Failed jobs $ | 0.280 | 0.144 | 0.162 | ok (cleared 3-hr regression; 0 failed typecheck/gates) |
+| Failed share of Modal $ | 27.6% | 15.3% | 16.3% | ok (cleared 3-hr regression; 27/129 cheap Step 1 jobs) |
+| CPU used of requested | 75.2% | 71.6% | 87.0% | ok (falling 2 runs within margin) |
+| Jobs over memory request | 3.8% | 0.7% | 23.6% | ok (0 OOMs; 12/12 typecheck 3.25–3.94 GB RSS) |
+| Mean job wall seconds | 94.9 | 101.8 | 84.6 | ok (rising 3 runs within margin; job mix) |
+| Tokens per verified result | 457,095 | 448,503 | 119,476 | regressed (2nd hr; low-yield Tier-2 pools on Neon/Sonnet) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Ledger remote-prefix fix verified and closed (`fb-b59c3d15428ea47449f0cbeb`).** Batches 3–8 (pools 743–780) landed
+on `main` (`618640f4b..047800f26`), with 42/42 merged pools carrying matching `run` events. **9 of 9** consecutive
+result-bearing pools from Pool 745 onward (`745, 748, 750, 753, 755, 757, 764, 766, 768`) recorded bare `t3/pool-NNN`
+branch names, full `usage` blocks, full `verification`, and `modalRuns` of 2–5 each (up from 0/5 in pools 738–744).
+Closed `fb-b59c3d15428ea47449f0cbeb` (`resolvedBy: 047800f26`).
+
+**Why tokens per verified result stayed high (448,503).** In the 1:00 AM PT hour, 21 of 30 merged Wave 90 Obsidian
+Tier-2 pools yielded 0 cancer results, and the 9 result-bearing pools yielded only 65 verified results total (2–21 per
+pool) across 6 Gemini Neon runs (359K–1.09M total tokens/res) and 3 Claude Sonnet 5.5 runs (1.95M–3.52M total
+tokens/res) while Codex remains held until Monday 21 December 9:00 PM PT.
+
+**Post-cutover typecheck memory savings confirmed.** Across 12 passing `typecheck` jobs in the 1:00 AM PT hour, peak
+RSS was **3,250–3,942 MB** (median 3,520 MB), median wall **137.2 s**, median cost **$0.0102**, with 0 over-memory and
+0 OOMs. Monday 21 December PT Modal spend is **$1.92** across 288 jobs (`typecheck` 28 jobs = **$0.32** = **16.6%** of
+spend, down from 34.6% on Sunday 20 December), well under the $8 hold and $10 cap.
+
+**2-hour live probe (2:01 AM PT).** `https://onco.jlast.io/` (HTTP 200), `/ops` (HTTP 200), and `/build-id.txt`
+(`f863be9d8`, HTTP 200, ancestor of `main` `047800f26` with 0 `packages/convex-explorer/` or
+`packages/convex-mirror/convex/` changes since) are all green. Hosted Convex `explorer:overview` (98.9 KB),
+`searchClaims` (`pembrolizumab`, 166.4 KB), and `searchEntities` (`breast`, 17.0 KB) succeeded; the 5 fixed `aiSearch`
+questions returned **0/5 fallbacks** (all `ai-gateway` `google/gemini-2.5-flash`, 2.35–5.42 s; HPV no wrong endpoint,
+ctDNA ok). Local `main`, `fork/main`, and PR 571 are all equal at `047800f26` (0/0). Next 2-hour live probe is due at
+4:00 AM PT.

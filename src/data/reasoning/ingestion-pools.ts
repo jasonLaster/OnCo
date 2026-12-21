@@ -541,3 +541,4 @@ import { pool720 } from "./ingestion-backfill-pool720-theranostics-trop2-2026-12
 import { pool723 } from "./ingestion-backfill-pool723-imaging-biomarkers-2026-12-20"; ingestionPools.push(pool723);
 import { pool724 } from "./ingestion-backfill-pool724-metabolism-2026-12-20"; ingestionPools.push(pool724);
 import { pool722 } from "./ingestion-backfill-pool722-hcc-2026-12-20"; ingestionPools.push(pool722);
+import { pool725 } from "./ingestion-backfill-pool725-glioblastoma-breast-2026-12-20"; ingestionPools.push(pool725);

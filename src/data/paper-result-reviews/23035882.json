@@ -1,0 +1,80 @@
+{
+  "pmid": "23035882",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "FEC": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "fluorouracil, epirubicin, and cyclophosphamide alone",
+      "drugIds": ["fluorouracil", "epirubicin", "cyclophosphamide"],
+      "evidence": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+    },
+    "FEC-P": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "fluorouracil, epirubicin, and cyclophosphamide followed by paclitaxel",
+      "drugIds": ["fluorouracil", "epirubicin", "cyclophosphamide", "paclitaxel"],
+      "evidence": "Subtype classification and single and meta-gene (proliferation) scores were predicted on an independent test set of 814 samples from the GEICAM/9906 clinical trial, a randomized Phase 3 trial of fluorouracil, epirubicin, and cyclophosphamide alone or followed by paclitaxel [22]."
+    },
+    "ER-positive by IHC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Estrogen receptor by IHC"
+    },
+    "ER-negative by IHC": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Estrogen receptor by IHC"
+    },
+    "ER-positive by gene expression (ESR1)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ESR1 RT-qPCR gene expression"
+    },
+    "ER-negative by gene expression (ESR1)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "ESR1 RT-qPCR gene expression"
+    },
+    "Clinical HER2-positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Clinical HER2 status (IHC/CISH)"
+    },
+    "Clinical HER2-negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Clinical HER2 status (IHC/CISH)"
+    },
+    "Nodes >3": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Nodes 1-3": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Tumor size >2 cm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Tumor size <=2 cm": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Agreement with binary ER status by IHC": {
+      "decision": "none",
+      "note": "ROC AUC biomarker concordance task between ESR1 RT-qPCR and ER IHC, not a clinical outcome endpoint."
+    },
+    "Agreement with binary PR status by IHC": {
+      "decision": "none",
+      "note": "ROC AUC biomarker concordance task between PGR RT-qPCR and PR IHC, not a clinical outcome endpoint."
+    },
+    "Agreement with binary HER2 status by IHC/CISH": {
+      "decision": "none",
+      "note": "ROC AUC biomarker concordance task between ERBB2 RT-qPCR and HER2 IHC/CISH, not a clinical outcome endpoint."
+    }
+  }
+}

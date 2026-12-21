@@ -194,7 +194,7 @@
         "cohort": "p704-park-nac-immune-transition-34",
         "endpoint": "Pathologic complete response (pCR) rate by on-treatment immune state transition",
         "endpointType": "surrogate",
-        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen.",
+        "population": "Breast cancer patients with paired T1–T2 immune state classification remaining cold (n = 10) vs transitioning to a more immune-stimulated state (n = 24). Population counts differ across analyses and containment in the 68-pair cohort is not verified: Results describe 21 pCR and 47 RD in 68 paired samples; the Supplementary Table 6 cell counts sum to 24 pCR (0+2+1+0+9+2+9+1) and 45 RD (10+2+5+1+10+2+11+4), 69 in all, while several printed percentages (for example 2 as 4.5%) imply 44 RD; and Figure 5b labels the T1–T2 flow n = 71. All of these are retained and none is chosen. The remained-cold group is C–C (cold at both T1 and T2); the changed group combines C–H and W–H transitions.",
         "groupBasis": "measured-characteristic",
         "subgroup": {
           "definition": "Patients with paired T1 and T2 immune state transitions",
@@ -212,12 +212,12 @@
         "assessment": "Pathologic complete response at surgery after neoadjuvant chemotherapy. Counts are descriptive. The printed p = 0.097 is Supplementary Table 6's two-sided chi-squared P = .09658 across eight transition columns (C–C, C–H, C–W, H–C, H–H, H–W, W–H, W–W) by pCR versus residual disease, not a test of this pair. C–W alone adds a further 1 pCR and 5 residual disease, so 'any stimulation' is ambiguous.",
         "groups": [
           {
-            "group": "Remained immune cold at T1 and T2 (C–C)",
+            "group": "Remained immune cold at T1 and T2",
             "numerator": 0,
             "denominator": 10
           },
           {
-            "group": "Changed to a more immune-stimulated state on-treatment (C–H plus W–H combined)",
+            "group": "Changed to a more immune-stimulated state on-treatment",
             "numerator": 11,
             "denominator": 24,
             "percent": 45.8
@@ -2197,7 +2197,7 @@
         "cohort": "p705-tempus",
         "endpoint": "TP53 somatic alteration",
         "endpointType": "biomarker",
-        "population": "Luminal A breast cancer cases in the Tempus cohort",
+        "population": "Luminal A breast cancer cases in the Tempus cohort. The sporadic-case percentage is the Table S9 count-supported value (354/1632); the Results prose prints 27.7%.",
         "groupBasis": "measured-characteristic",
         "source": {
           "section": "full-text",
@@ -2214,7 +2214,7 @@
             "denominator": 29
           },
           {
-            "group": "Sporadic cases (Table S9 count-supported value; Results prose prints 27.7%)",
+            "group": "Sporadic cases",
             "percent": 21.7,
             "numerator": 354,
             "denominator": 1632

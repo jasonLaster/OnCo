@@ -4,7 +4,6 @@ import { regionalApprovals } from "../src/data/regional-approvals";
 import { APPLIED_PATH, type AppliedSnapshot } from "./apply-proposals";
 import { readJson } from "./feed-utils";
 import { fetchEparPage, quotedStatus } from "./lib/ema-page";
-import { hasRow, readRegionalApprovals, rowBody, sourceExpr } from "./lib/regional-approvals-io";
 
 const snap = existsSync(APPLIED_PATH) ? readJson<AppliedSnapshot>(APPLIED_PATH) : null;
 const rows = snap?.rows ?? [];
@@ -13,10 +12,11 @@ const VERIFY = !!process.env.ONCO_VERIFY_APPLIED;
 
 describe("applied proposal rows (public/proposals/applied.json)", () => {
   it.skipIf(!snap)("every applied row is still a row of regional-approvals.ts that cites its register page", () => {
-    const parsed = readRegionalApprovals();
+    // The facade now exports decoded rows. Check the exact region and URL, not an EPAR helper substring.
     for (const r of rows) {
-      expect(hasRow(parsed, r.key), `${r.key} missing from the file`).toBe(true);
-      expect(rowBody(parsed, r.key), `${r.key} does not cite ${r.sourceUrl}`).toContain(sourceExpr(r.sourceUrl));
+      expect(Object.hasOwn(regionalApprovals, r.key), `${r.key} missing from the file`).toBe(true);
+      expect(regionalApprovals[r.key].EU?.source, r.key).toBe(r.sourceUrl);
+      expect(regionalApprovals[r.key].EU?.status, r.key).toBe(r.status);
       expect(r.quotedStatus.length, `${r.key} has no quoted status`).toBeGreaterThan(0);
     }
   });

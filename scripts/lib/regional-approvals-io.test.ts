@@ -4,11 +4,23 @@ import { regionalApprovals } from "../../src/data/regional-approvals";
 import { REGIONAL_APPROVALS_FILE, appendRow, bodyIsWellFormed, eparSlug, formatKey, hasRow, parseRegionalApprovals, rowBody, rowKeys, serialiseRegionalApprovals, setRegion, sourceExpr, splitEntries, tsString, withRegionEntry } from "./regional-approvals-io";
 
 describe("regional-approvals-io", () => {
-  const src = readFileSync(REGIONAL_APPROVALS_FILE, "utf8");
+  // The live file is now a read-only facade. Round-trip its backing JSON and
+  // exercise the legacy proposal editor on a literal containing every actual row.
+  const raw = readFileSync(".convex-edition/client/content/regional-approvals.json", "utf8");
+  const payload = JSON.parse(raw);
+  const src = [
+    "export const regionalApprovals: Record<string, RegionalRow> = {",
+    "  // ================= ADCs", "",
+    ...Object.entries(payload.regionalApprovals).map(([key, row]) => `  ${formatKey(key)}: ${JSON.stringify(row)},`),
+    "};", "",
+  ].join("\n");
   const parsed = parseRegionalApprovals(src);
 
   it("parsing and serialising the live file is a no-op", () => {
+    expect(JSON.stringify(payload)).toBe(raw);
+    expect(payload.regionalApprovals).toEqual(regionalApprovals);
     expect(serialiseRegionalApprovals(parsed)).toBe(src);
+    expect(() => parseRegionalApprovals(readFileSync(REGIONAL_APPROVALS_FILE, "utf8"))).toThrow(/object opener/);
   });
 
   it("finds exactly the rows the module exports, in order", () => {

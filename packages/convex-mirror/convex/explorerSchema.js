@@ -117,6 +117,7 @@ export const explorerTables = {
     payload: v.string(),
   })
     .index("by_entity_id", ["entityId"])
+    .index("by_name", ["name"])
     .index("by_kind_name", ["kind", "name"])
     .index("by_kind_results", ["kind", "resultCount"])
     .index("by_kind_edges", ["kind", "edgeCount"])
@@ -132,7 +133,8 @@ export const explorerTables = {
     .searchIndex("search_entities", {
       searchField: "searchText",
       filterFields: ["kind", "hasFullText"],
-    }),
+    })
+    .searchIndex("search_names", { searchField: "name", filterFields: ["kind"] }),
 
   explorerEdges: defineTable({
     fromId: v.string(),

@@ -1805,6 +1805,10 @@ describe("Evidence reader rendering", () => {
     expect(evalsHtml).toContain("/docs-diagrams/evals-1.svg");
     expect(evalsHtml).not.toContain("/claims/docs/");
 
+    const backfillHtml = renderToStaticMarkup(<DocsPage slug="backfill" />);
+    expect(backfillHtml).toContain('id="the-pipeline"');
+    expect(backfillHtml).toContain("audit.ts --work DIR");
+
     const missingHtml = renderToStaticMarkup(<DocsPage slug="does-not-exist" />);
     expect(missingHtml).toContain("Documentation page not found");
   });

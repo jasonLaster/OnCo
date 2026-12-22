@@ -37,27 +37,34 @@ export function SkillDoc() {
         This is the skill agents load from <a href="/skill.md">onco.jlast.io/skill.md</a>, rendered as it is
         served.
       </p>
-      <Markdown
-        remarkPlugins={[remarkGfm]}
-        components={{
-          h2: ({ children }) => <h2 id={skillHeadingId(textOf(children))}>{children}</h2>,
-          table: ({ children }) => (
-            <div className="cd-table">
-              <table>{children}</table>
-            </div>
-          ),
-          a: ({ href, children }) =>
-            href && /^https?:\/\//.test(href) ? (
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                {children}
-              </a>
-            ) : (
-              <a href={href}>{children}</a>
-            ),
-        }}
-      >
-        {markdown}
-      </Markdown>
+      <DocMarkdown markdown={markdown} />
     </div>
+  );
+}
+
+/** Markdown rendered with the docs page's heading ids and tables. */
+export function DocMarkdown({ markdown }: { markdown: string }) {
+  return (
+    <Markdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        h2: ({ children }) => <h2 id={skillHeadingId(textOf(children))}>{children}</h2>,
+        table: ({ children }) => (
+          <div className="cd-table">
+            <table>{children}</table>
+          </div>
+        ),
+        a: ({ href, children }) =>
+          href && /^https?:\/\//.test(href) ? (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {children}
+            </a>
+          ) : (
+            <a href={href}>{children}</a>
+          ),
+      }}
+    >
+      {markdown}
+    </Markdown>
   );
 }

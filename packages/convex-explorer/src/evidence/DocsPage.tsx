@@ -23,6 +23,7 @@ import {
   type DocPageMeta,
 } from "./docsData";
 import { DOCS_HTML_BY_SLUG, type DocSectionHeading } from "./docsHtml";
+import { BackfillDoc } from "./docsBackfill";
 import { SkillDoc } from "./docsSkill";
 
 const SCROLL_SPY_OFFSET = 148;
@@ -464,6 +465,7 @@ function DocsArticle({
           {isArchitecture && <ArchitectureWalkthrough />}
           {isKernel && <KernelArchitectureSection />}
           {isCompiler && <CompilerArchitectureSection />}
+          {doc.slug === "backfill" && <BackfillDoc />}
           {doc.slug === "skill" && <SkillDoc />}
           {!isArchitecture && html && (
             <div dangerouslySetInnerHTML={{ __html: html }} />

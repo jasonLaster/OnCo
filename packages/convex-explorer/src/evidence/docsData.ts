@@ -1,4 +1,5 @@
 import { DOCS_HTML_HEADINGS, type DocSectionHeading } from "./docsHtml";
+import { BACKFILL_HEADINGS } from "./docsBackfill";
 import { SKILL_DOC_TITLE, SKILL_HEADINGS } from "./docsSkill";
 
 export const DOCS_COMMIT = "36f4e04d4";
@@ -87,6 +88,15 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     summary:
       "Every evaluation command, its fixture, the floor it enforces and what it misses. Floors only rise.",
     sections: DOCS_HTML_HEADINGS["evals"] ?? [],
+  },
+  {
+    slug: "backfill",
+    source: "packages/convex-explorer/public/backfill.md",
+    sourceHref: "/backfill.md",
+    title: "Backfilling schema v3 fields",
+    summary:
+      "How published papers get their schema v3 fields: one low-cost read per paper, checks that drop what the paper cannot show, and a batch audit of what is left.",
+    sections: BACKFILL_HEADINGS,
   },
   {
     slug: "skill",

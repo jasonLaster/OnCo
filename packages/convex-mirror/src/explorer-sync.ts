@@ -1111,6 +1111,19 @@ export function extractNctId(raw: Record<string, unknown>): string | undefined {
   return undefined;
 }
 
+/**
+ * The PMID a paper entity is keyed by. Prefer the top-level `pmid`; fall back to the verified
+ * `pubmedIndex.pmid` so a paper recorded with only the PubMed index block (Hodi 2010, PMID 20525992,
+ * in Edition 45) still owns its results instead of showing zero in the catalogue.
+ */
+export function paperPmid(raw: { pmid?: unknown; pubmedIndex?: unknown }): string | undefined {
+  for (const v of [raw.pmid, (raw.pubmedIndex as { pmid?: unknown } | null | undefined)?.pmid]) {
+    if (typeof v === "string" && v.trim()) return v.trim();
+    if (typeof v === "number" && Number.isInteger(v) && v > 0) return String(v);
+  }
+  return undefined;
+}
+
 /** Pure helper: build a single `explorerEntities` document with `reportedResults` stripped & deterministic `sha256`. */
 export function buildEntityDoc(
   raw: Record<string, unknown>,
@@ -1124,7 +1137,7 @@ export function buildEntityDoc(
   const kind = String(raw.kind);
   const name = String(raw.name ?? entityId);
   const tldr = clip(String(raw.tldr ?? ""), 1200);
-  const pmid = kind === "paper" && typeof raw.pmid === "string" && raw.pmid ? raw.pmid : undefined;
+  const pmid = kind === "paper" ? paperPmid(raw) : undefined;
   const doi = kind === "paper" && typeof raw.doi === "string" && raw.doi ? raw.doi : undefined;
   const nctId = extractNctId(raw);
 
@@ -1295,7 +1308,7 @@ export async function buildCorpusInMemory() {
       e.kind === "trial" ? [{ id: e.id, nct: extractNctId(e as unknown as Record<string, unknown>) }] : [],
     ),
     papers: g.entities.flatMap(e =>
-      e.kind === "paper" ? [{ pmid: e.pmid ? String(e.pmid) : undefined, trials: (e as { trials?: string[] }).trials }] : [],
+      e.kind === "paper" ? [{ pmid: paperPmid(e), trials: (e as { trials?: string[] }).trials }] : [],
     ),
     cohorts: argGraphForSpecs.cohorts.values(),
   });
@@ -1309,7 +1322,8 @@ export async function buildCorpusInMemory() {
   // Map PMID -> entityId + result/conflict/fullText counters
   const pmidToEntityId = new Map<string, string>();
   for (const e of g.entities) {
-    if (e.kind === "paper" && e.pmid) pmidToEntityId.set(String(e.pmid), e.id);
+    const pm = e.kind === "paper" ? paperPmid(e) : undefined;
+    if (pm) pmidToEntityId.set(pm, e.id);
   }
 
   const pmidResultCount = new Map<string, number>();
@@ -1351,7 +1365,7 @@ export async function buildCorpusInMemory() {
     totalEdges += capped.length;
     edgeGroups.push({ fromId: e.id, edges: capped });
 
-    const pmid = e.kind === "paper" && e.pmid ? String(e.pmid) : undefined;
+    const pmid = e.kind === "paper" ? paperPmid(e) : undefined;
     let resultCount = 0;
     let conflictCount = 0;
     let hasFullText = false;
@@ -1366,8 +1380,8 @@ export async function buildCorpusInMemory() {
       for (const edge of capped) if (edge.toKind === "paper") linkedPapers.add(edge.toId);
       for (const pid of linkedPapers) {
         const p = g.get(pid);
-        if (p?.kind === "paper" && p.pmid) {
-          const pm = String(p.pmid);
+        const pm = p?.kind === "paper" ? paperPmid(p) : undefined;
+        if (pm) {
           resultCount += pmidResultCount.get(pm) ?? 0;
           conflictCount += pmidConflictCount.get(pm) ?? 0;
           if (pmidHasFullText.get(pm)) hasFullText = true;

@@ -1933,7 +1933,7 @@ export function EntityDossierContent({
           <a href={entitiesHref(e.kind)} className="back-btn">
             <ArrowLeft size={15} /> {kindLabel(e.kind, true)}
           </a>
-          <code className="entity-id-chip">{e.entityId}</code>
+          <code className="entity-id-chip" title={e.entityId}>{e.entityId}</code>
         </div>
         <div className="dossier-bar-right">
           <a href={`/graph?node=${encodeURIComponent("entity:" + e.entityId)}`} className="mode-btn">

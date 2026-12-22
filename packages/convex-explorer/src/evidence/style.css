@@ -2686,7 +2686,8 @@ details.fold[open] > summary svg {
   }
 
   .dossier-tabs {
-    top: 52px;
+    /* Sticks flush under the 65px mobile bar (12 + 40 + 12 padding + 1 border), not beneath it. */
+    top: 65px;
   }
 
   .stepper button,
@@ -2928,6 +2929,11 @@ details.fold[open] > summary svg {
   padding: 2px 7px;
   border-radius: 4px;
   font-size: 12px;
+  /* One line, ellipsised: a long paper or result id must not grow the sticky bar over the tabs below it. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .entity-title {

@@ -18,6 +18,7 @@ import {
   isSafetyResultRow,
   isZeroCountResultRow,
   normalizePayloadFamily,
+  paperPmid,
   resolveSyncEvidenceMode,
 } from "./explorer-sync";
 
@@ -116,6 +117,26 @@ describe("evidence diffShadow", () => {
 });
 
 describe("explorer catalog builders", () => {
+  test("keys a paper by pubmedIndex.pmid when it has no top-level pmid (Hodi 2010, PMID 20525992)", () => {
+    expect(paperPmid({ pmid: "111", pubmedIndex: { pmid: "222" } })).toBe("111");
+    expect(paperPmid({ pubmedIndex: { pmid: "20525992" } })).toBe("20525992");
+    expect(paperPmid({ pmid: 20525992 })).toBe("20525992");
+    expect(paperPmid({ pmid: "  ", pubmedIndex: null })).toBeUndefined();
+    expect(paperPmid({})).toBeUndefined();
+    const hodi = {
+      id: "paper-hodi-ipilimumab-melanoma-nejm-2010",
+      kind: "paper",
+      name: "Hodi 2010",
+      tldr: "Ipilimumab extends survival in metastatic melanoma",
+      pubmedIndex: { pmid: "20525992", doi: "10.1056/nejmoa1003466" },
+    };
+    const doc = buildEntityDoc(hodi, { hasFullText: false, resultCount: 5, conflictCount: 0, edgeCount: 0 });
+    expect(doc.pmid).toBe("20525992");
+    expect(doc.resultCount).toBe(5);
+    // Only papers carry a PMID; a trial with a stray pubmedIndex block must not.
+    expect(buildEntityDoc({ ...hodi, kind: "trial" }, { hasFullText: false, resultCount: 0, conflictCount: 0, edgeCount: 0 }).pmid).toBeUndefined();
+  });
+
   test("extracts Trial.nct, strips embedded reportedResults, and includes aka aliases in searchText", () => {
     const trial = {
       id: "brf113928",

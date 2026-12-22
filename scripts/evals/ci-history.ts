@@ -30,7 +30,7 @@ function legacyExporter(commit: string) {
 
 export function jobResults(a: Attempt, zip: Uint8Array, legacy = legacyExporter): Evidence {
   const checks: FileCheck[] = [], runs: Bundle[] = [];
-  const entries = unzipSync(zip, { filter: file => /^\d+_(?:gates|build|check)\.txt$/.test(file.name) && file.originalSize <= 3000000 });
+  const entries = unzipSync(zip, { filter: file => /^\d+_(?:gates|build|check|tests \(\d+\))\.txt$/.test(file.name) && file.originalSize <= 3000000 });
   for (const [path, bytes] of Object.entries(entries)) {
     const name = path.replace(/^\d+_/, "").replace(/\.txt$/, "");
     const log = new TextDecoder().decode(bytes).replace(/\u001b\[[\d;]*m/g, "");

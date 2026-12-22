@@ -8,8 +8,10 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces an older run on a pull request. On main every commit keeps its own group, so a run
+# is never cancelled: a shared group cancelled each run before it could finish on 21 December 2026.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,21 +34,45 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=10240
       - run: npm run lint
-      # Match the release gates: the first page render initializes the whole graph on the runner.
-      # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
-      # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
-      - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000
-        env:
-          # CI workers have aborted at 4 GiB while loading the graph, before the
-          # scorers can run. Split 12 GiB across the two forks on the same runner.
-          NODE_OPTIONS: --max-old-space-size=6144
-          SLOW_TEST_MS: 600000
       # Freshness gate: fails when critical stale records (approved products over 90 days, open trials
       # over 120, cancer pages over 180, past calendar events over 30) exceed FRESHNESS_LIMIT. See /freshness/.
       - name: Freshness SLAs
         run: npx tsx scripts/freshness.ts --check
         env:
           FRESHNESS_LIMIT: 25
+      - uses: ./.github/actions/eval-receipts
+        if: always()
+        continue-on-error: true
+        with:
+          site: ${{ vars.ONCO_EVAL_SITE }}
+          token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
+
+  # The whole suite takes about 27 minutes on one runner, so it runs as four shards. Same files, same limits.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Materialize Convex edition and site cache
+        run: npm run convex:materialize
+      # Match the release gates: the first page render initializes the whole graph on the runner.
+      # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
+      # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
+      - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000 --shard=${{ matrix.shard }}/4
+        env:
+          # CI workers have aborted at 4 GiB while loading the graph, before the
+          # scorers can run. Split 12 GiB across the two forks on the same runner.
+          NODE_OPTIONS: --max-old-space-size=6144
+          SLOW_TEST_MS: 600000
       - uses: ./.github/actions/eval-receipts
         if: always()
         continue-on-error: true
@@ -81,7 +107,7 @@ jobs:
 
   # Preserve the existing required status, including when either dependency fails or is cancelled.
   check:
-    needs: [gates, build]
+    needs: [gates, tests, build]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -89,9 +115,10 @@ jobs:
       - name: Require validation, tests, freshness and the static build
         env:
           GATES_RESULT: ${{ needs.gates.result }}
+          TESTS_RESULT: ${{ needs.tests.result }}
           BUILD_RESULT: ${{ needs.build.result }}
         run: |
-          if [[ "$GATES_RESULT" != "success" || "$BUILD_RESULT" != "success" ]]; then
-            echo "Validation/test gates: $GATES_RESULT; static build: $BUILD_RESULT"
+          if [[ "$GATES_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$BUILD_RESULT" != "success" ]]; then
+            echo "Validation gates: $GATES_RESULT; tests: $TESTS_RESULT; static build: $BUILD_RESULT"
             exit 1
           fi

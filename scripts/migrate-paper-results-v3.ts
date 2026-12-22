@@ -8,6 +8,7 @@ import { resultNumbersV2, type PaperResultV2 } from "../src/lib/paper-result-v2"
 import { canonicalJson, migratePaper, misplaced, uncovered, type PaperContext } from "../src/lib/paper-result-v2-migrate";
 import { PaperResultsV3Schema, type PaperResultsV3 } from "../src/lib/paper-result-v3";
 import { migratePaperV3, publicationFromV3 } from "../src/lib/paper-result-v3-migrate";
+import { applyRefutationRules } from "../src/lib/v3-refutation-rules";
 import { reviewedInventories } from "../src/lib/paper-results-v3";
 import { compileDepth } from "../src/lib/reasoning/cohort-depth";
 import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
@@ -22,6 +23,21 @@ function loadPilotPublications() {
  * checked against v1, independently of equality with v2. */
 export function verifyResults(original: PaperResult[], d: PaperResultsV3, context: PaperContext = {}) {
   if (original.length !== d.results.length) throw Error("Result count changed");
+  // Project away derived facts and replay them after checking every source value.
+  // The stripped document must still equal v2, so tagging a stored value cannot hide its loss.
+  const source = structuredClone(d);
+  for (const g of Object.values(source.groups)) if (g.linkedFrom) {
+    delete g.arm;
+    delete g.drugIds;
+    delete g.linkedFrom;
+  }
+  for (const r of source.results) {
+    if (r.derived?.roleFrom) delete r.analysisRole;
+    if (r.derived?.parentFrom && r.reportedSubgroup) delete r.reportedSubgroup.parent;
+    delete r.derived;
+  }
+  const enriched = d;
+  d = source;
   const expected = migratePaper(original, context);
   const byLabel = new Map(Object.entries(expected.groups).map(([k, g]) => [g.label, k]));
   function bind(label: string) {
@@ -71,6 +87,8 @@ export function verifyResults(original: PaperResult[], d: PaperResultsV3, contex
       throw Error(row.id + " changed normalized fields");
     }
   }
+  applyRefutationRules(source);
+  if (canonicalJson(source) !== canonicalJson(enriched)) throw Error("Changed derived facts");
   return counts;
 }
 

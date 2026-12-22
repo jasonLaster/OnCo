@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   BASELINE_CHARACTERISTICS, CANONICAL_ENDPOINT_TABLE, DIRECTIONS_OF_BENEFIT, ENDPOINT_FAMILIES, EXPANDED_GROUP_CHARACTERISTICS, canonicalEndpoint,
 } from "./canonical-endpoints";
-import { analysisSet, GROUP_BASES, PaperResultSchema, TIME_ORIGINS } from "./paper-result";
+import { ANALYSIS_UNITS, analysisSet, GROUP_BASES, PaperResultSchema, TIME_ORIGINS } from "./paper-result";
 import {
   AdjustmentSchema, AnchorSchema, BiomarkerSchema, EndpointSchema, FollowUpSchema, GROUP_CHARACTERISTICS,
   GroupSchema, PaperResultV2Schema, PaperReviewSchema, PopulationSchema, registryKey as key, registryRefs,
@@ -110,7 +110,28 @@ const parent = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("population"), id: key }),
   z.strictObject({ kind: z.literal("unresolved"), label }),
 ]);
+// Derived facts point back into the same row unless a source id is given. A group size
+// is scoped to this result, never the design arm. P paths distinguish several tests.
+const derived = z.strictObject({
+  roleFrom: key.optional(),
+  parentFrom: key.optional(),
+  formed: z.strictObject({
+    at: z.enum(["at-randomization", "after-randomization"]),
+    rule: z.enum(["randomized-arms", "selected-set", "response-duration", "late-stratum", "late-group"]),
+  }).optional(),
+  groupN: z.array(z.strictObject({
+    group: key, n: z.number().int().nonnegative(), locator: z.enum(["source", "context", "denominatorRegion"]),
+    region: label.optional(), rule: z.enum(["printed-size", "inventory-size"]),
+  })).min(1).optional(),
+  countUnit: z.strictObject({
+    unit: z.enum([...ANALYSIS_UNITS, "events"]), rule: z.enum(["event-field", "explicit-unit"]),
+  }).optional(),
+  pComparison: z.array(z.strictObject({
+    path: label, groups: z.tuple([key, key]), rule: z.enum(["contrast", "comparison", "estimate-reference"]),
+  })).min(1).optional(),
+});
 const links = z.object({
+  derived: derived.optional(),
   analysis: key.optional(), analysisRole: common.analysis,
   strata: z.array(key).min(1).refine(distinct).optional(), jointSource: AnchorSchema.optional(),
   family: key.optional(), levels: keys.optional(), appliesTo: keys.optional(),
@@ -125,7 +146,7 @@ export type PaperResultV3 = Linked<PaperResultV2>;
 
 /** Split off the new links, then run all six strict v2 statistic schemas and their refinements. */
 export const PaperResultV3Schema = links.catchall(z.unknown()).transform((input, ctx): PaperResultV3 => {
-  const { analysis, analysisRole, strata, jointSource, family, levels, appliesTo, reportedSubgroup, reportedLevels, ...body } = input;
+  const { derived, analysis, analysisRole, strata, jointSource, family, levels, appliesTo, reportedSubgroup, reportedLevels, ...body } = input;
   const fail = (message: string) => ctx.addIssue({ code: "custom", message });
   if ("subgroup" in body) fail("Use strata");
   const interaction = body.statistic === "interaction" || body.statistic === "effect-modification";
@@ -146,7 +167,7 @@ export const PaperResultV3Schema = links.catchall(z.unknown()).transform((input,
   }
   const row = parsed.data;
   if ("interaction" in row && row.interaction) delete row.interaction.strata;
-  return { ...row, analysis, analysisRole, strata, jointSource, family, levels, appliesTo, reportedSubgroup, reportedLevels };
+  return { ...row, ...(derived && { derived }), analysis, analysisRole, strata, jointSource, family, levels, appliesTo, reportedSubgroup, reportedLevels };
 });
 
 /** Preserve the printed orientation. Group sizes can repeat the two contrast arms. */
@@ -169,7 +190,7 @@ export function statisticRefs(r: PaperResultV2 | PaperResultV3) {
 
 const publication = z.strictObject({
   pmid: PublicationSchema.shape.pmid,
-  groups: registry(GroupSchema), analyses: registry(AnalysisV3Schema), subgroupFamilies: registry(SubgroupFamilyV3Schema),
+  groups: registry(GroupSchema.extend({ linkedFrom: key.optional() })), analyses: registry(AnalysisV3Schema), subgroupFamilies: registry(SubgroupFamilyV3Schema),
   baselines: registry(BaselineV3Schema), endpoints: registry(EndpointV3Schema), populations: registry(PopulationSchema),
   biomarkers: registry(BiomarkerSchema), gaps: z.array(PaperGapSchema), results: z.array(PaperResultV3Schema).min(1),
   review: z.array(ReviewSchema).optional(), decisions: PaperReviewSchema.optional(),
@@ -191,6 +212,7 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
   for (const [id, g] of Object.entries(d.groups)) {
     check(d.biomarkers, g.biomarker);
     check(d.groups, g.sameAs);
+    check(d.groups, g.linkedFrom);
     if (g.sameAs === id) fail("Self-referencing group " + id);
     if (g.sameAs) used.add(g.sameAs);
   }
@@ -270,6 +292,22 @@ export const PaperResultsV3Schema = publication.superRefine((d, ctx) => {
     for (const [, name, k] of statisticRefs(r)) {
       check(d[name], k);
       if (name === "groups") used.add(k);
+    }
+    if (r.derived) {
+      const arms = comparedArms(r);
+      const { groupN = [], pComparison = [], roleFrom, parentFrom } = r.derived;
+      if (!distinct(groupN.map(n => n.group)) || !distinct(pComparison.map(p => p.path))) fail("Duplicate derived fact");
+      for (const n of groupN) {
+        if (!arms.includes(n.group) || (n.locator === "context" && !r.context) ||
+            (n.locator === "denominatorRegion") !== !!n.region) fail("Invalid size locator");
+      }
+      for (const p of pComparison) if (!distinct(p.groups) || p.groups.some(k => !arms.includes(k))) fail("Invalid P comparison");
+      if (roleFrom) {
+        const donor = results.get(roleFrom);
+        if (!donor || donor === r || donor.analysis !== r.analysis || !donor.analysisRole ||
+            donor.analysisRole !== r.analysisRole || donor.derived?.roleFrom) fail("Invalid role source");
+      }
+      if (parentFrom && (parentFrom !== r.population || r.reportedSubgroup?.parent?.kind !== "population")) fail("Invalid parent source");
     }
     const parent = r.reportedSubgroup?.parent;
     if (parent?.kind === "population") check(d.populations, parent.id);

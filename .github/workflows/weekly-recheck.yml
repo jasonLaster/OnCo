@@ -61,7 +61,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
 
       # The six checks. A check that cannot reach its source says so in the report and the run goes on, so one
       # refused request does not cost the week's other five checks. --apply lets the generators write the data files

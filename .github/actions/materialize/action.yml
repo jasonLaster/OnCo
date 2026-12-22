@@ -1,0 +1,69 @@
+name: Materialize Convex edition
+description: >
+  Restore the pinned edition and site dataset from the GitHub cache, then verify them with
+  `npm run convex:materialize`, which downloads from hosted Convex only what the cache did not hold.
+  One download is about 450 MB of Convex database reads and egress. On 21 and 22 December 2026 every CI job
+  downloaded its own copy, which helped run the deployment into its spending limit. The locks pin each
+  SHA-256 and materialization checks it, so a restored copy passes exactly the checks a download does.
+inputs:
+  probe:
+    description: >
+      "true" only asks whether both datasets are cached (outputs.cached) and does nothing else, so a job
+      with a warm cache can finish without installing anything.
+    required: false
+    default: "false"
+outputs:
+  cached:
+    description: '"true" when both datasets are in the GitHub cache'
+    value: ${{ steps.edition.outputs.cache-hit == 'true' && steps.site.outputs.cache-hit == 'true' || steps.edition-full.outputs.cache-hit == 'true' && steps.site-full.outputs.cache-hit == 'true' }}
+runs:
+  using: composite
+  steps:
+    - id: pins
+      shell: bash
+      run: |
+        node -e '
+          const sha = file => {
+            const value = require(file).manifestSha256;
+            if (!/^[a-f0-9]{64}$/.test(value)) throw Error("No manifestSha256 in " + file);
+            return value;
+          };
+          console.log("edition=" + sha("./convex-edition.lock.json"));
+          console.log("site=" + sha("./convex-site.lock.json"));
+        ' >> "$GITHUB_OUTPUT"
+    - id: edition
+      if: inputs.probe == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: .convex-edition/${{ steps.pins.outputs.edition }}
+        key: convex-edition-v1-${{ steps.pins.outputs.edition }}
+        lookup-only: true
+    - id: site
+      if: inputs.probe == 'true'
+      uses: actions/cache/restore@v4
+      with:
+        path: .convex-edition/site/${{ steps.pins.outputs.site }}
+        key: convex-site-v1-${{ steps.pins.outputs.site }}
+        lookup-only: true
+    - id: edition-full
+      if: inputs.probe != 'true'
+      uses: actions/cache@v4
+      with:
+        path: .convex-edition/${{ steps.pins.outputs.edition }}
+        key: convex-edition-v1-${{ steps.pins.outputs.edition }}
+    - id: site-full
+      if: inputs.probe != 'true'
+      uses: actions/cache@v4
+      with:
+        path: .convex-edition/site/${{ steps.pins.outputs.site }}
+        key: convex-site-v1-${{ steps.pins.outputs.site }}
+    # The annotation is what the daily spend report counts: each one is a download from hosted Convex.
+    - if: inputs.probe != 'true' && steps.edition-full.outputs.cache-hit != 'true'
+      shell: bash
+      run: echo "::notice title=Convex download::edition ${{ steps.pins.outputs.edition }}"
+    - if: inputs.probe != 'true' && steps.site-full.outputs.cache-hit != 'true'
+      shell: bash
+      run: echo "::notice title=Convex download::site ${{ steps.pins.outputs.site }}"
+    - if: inputs.probe != 'true'
+      shell: bash
+      run: npm run convex:materialize

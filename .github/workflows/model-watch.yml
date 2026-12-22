@@ -29,7 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - run: npx tsx scripts/model-watch.ts --write
       - name: Ensure the labels exist
         env:

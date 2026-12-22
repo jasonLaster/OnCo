@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       # OpenAlex meters requests (1,000 free credits a day; about 7 per institution), so each run refreshes the
       # institutions without a snapshot first and then the oldest ones. OPENALEX_API_KEY is optional: set the
       # secret to draw on a paid budget and cover the whole corpus in one run.

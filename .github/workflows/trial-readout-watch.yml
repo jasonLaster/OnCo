@@ -38,7 +38,7 @@ jobs:
           bun-version: 1.4.5
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       # Only the derived public-source checkpoint is shared across runs. No credentials or raw captures.
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

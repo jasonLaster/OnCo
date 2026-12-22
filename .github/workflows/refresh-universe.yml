@@ -22,7 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - run: npm run fetch:universe
       # Regulator and knowledge-base lists (added 3 November 2026): FDA oncology notifications, CDER novel approvals and
       # companion diagnostics, EMA oncology medicines, the WHO Essential Medicines cancer section and CIViC. The second

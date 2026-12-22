@@ -12,6 +12,7 @@ import type { RawGraph } from "../../../scripts/convex/phase3-lib";
 import { convexEdition, encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
 import { canonical } from "../convex/lib/canonical.js";
 import { contentResultKeys } from "./result-key";
+import { recordDownload, restoreShared, saveShared } from "./shared-cache";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
 import { EDITION_FORMAT, EVIDENCE_KINDS, fetchLiveHeads, type EditionSummary, type EvidenceKind, type LiveHead } from "./evidence";
@@ -375,10 +376,14 @@ export async function materialize(client: RpcClient, seq?: number, out?: string,
     if (existsSync(targetDir)) {
       try {
         loadEdition(targetDir, pinned);
+        if (!out) saveShared(pinned.manifestSha256, targetDir);
         return { dir: targetDir, lock: pinned, cached: true };
       } catch {
         // Corrupt or incomplete local cache; re-materialize below.
       }
+    }
+    if (!out && restoreShared(pinned.manifestSha256, targetDir, dir => loadEdition(dir, pinned))) {
+      return { dir: targetDir, lock: pinned, cached: true };
     }
   }
   seq ??= pinned?.seq;
@@ -410,6 +415,8 @@ export async function materialize(client: RpcClient, seq?: number, out?: string,
   const text = JSON.stringify(lock, null, 2) + "\n";
   atomicWrite(join(dir, "convex-edition.lock.json"), text);
   if (writeLock) atomicWrite(join(REPO_ROOT, "convex-edition.lock.json"), text);
+  recordDownload({ dataset: "edition", sha: lock.manifestSha256, bytes: lock.bytes, rows: lock.rows });
+  if (!out) saveShared(lock.manifestSha256, dir);
   return { dir, lock };
 }
 

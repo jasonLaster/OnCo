@@ -33,6 +33,7 @@ import {
   sha256Hex,
   type RpcClient,
 } from "./client";
+import { recordDownload, restoreShared, saveShared } from "./shared-cache";
 
 function cmp(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
@@ -255,10 +256,15 @@ export async function materializeSite(
       try {
         verifySiteDir(targetDir, pinned);
         if (shouldEmitClient) ensureClientBundles(root, targetDir, pinned);
+        if (shouldEmitClient) saveShared(join("site", pinned.manifestSha256), targetDir);
         return { dir: targetDir, lock: pinned, cached: true };
       } catch {
         // Corrupt or incomplete local cache; re-materialize below.
       }
+    }
+    if (shouldEmitClient && restoreShared(join("site", pinned.manifestSha256), targetDir, dir => verifySiteDir(dir, pinned))) {
+      ensureClientBundles(root, targetDir, pinned);
+      return { dir: targetDir, lock: pinned, cached: true };
     }
   }
 
@@ -318,7 +324,9 @@ export async function materializeSite(
   if (writeLock) {
     atomicWrite(lockPath, lockText);
   }
+  recordDownload({ dataset: "site", sha: manifestSha256, bytes: totalBytes, rows: totalRows });
   if (shouldEmitClient) {
+    saveShared(join("site", manifestSha256), dir);
     ensureClientBundles(root, dir, pinned ?? lock, true);
   }
 

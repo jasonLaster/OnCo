@@ -45,6 +45,12 @@ write `.convex-edition/<manifestSha256>/` and `.convex-edition/site/<manifestSha
 the local cache and return in under a second with zero network calls. `npm run validate`, `npm run build:api`,
 `npm run build`, `npm run dev` and CI workflows invoke `convex:materialize` automatically.
 
+**Each download is about 450 MB of hosted Convex reads and egress**, so it happens once per pinned dataset, not once per
+job. Workflows use [the materialize action](../../.github/actions/materialize/action.yml), which caches each dataset
+under its lock hash ([guard](../../scripts/convex-download-guard.test.ts)). Local checkouts share
+`~/.cache/onco/convex-edition` (`ONCO_EDITION_CACHE=off` disables it), and each real download is appended to
+`~/.onco-modal/convex-downloads.jsonl`.
+
 ## Follow-up operational items
 
 | Item | Notes |

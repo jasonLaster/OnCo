@@ -35,7 +35,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run convex:materialize
+      - uses: ./.github/actions/materialize
       - name: Compare fresh exports and check every model independently
         run: bash scripts/certificate/export-twice.sh "$OUT"
       - uses: actions/cache@v4

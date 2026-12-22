@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - run: npx tsx scripts/fetch-preprints.ts
       # The merge below is unattended, so the tree the pull request carries must pass what a person's branch passes.
       # The gates never fail the job: when one does the pull request is still opened, the merge step is skipped and

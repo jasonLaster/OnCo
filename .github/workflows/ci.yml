@@ -15,7 +15,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # One job fills the edition cache for the other twenty. Without it they all start together on a new lock
+  # and each downloads about 450 MB from hosted Convex. A warm cache makes this job a few seconds long.
+  # When it fails (Convex disabled, stale lock) the jobs that need the data are skipped and `check` fails,
+  # rather than twenty of them retrying the same download.
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: probe
+        uses: ./.github/actions/materialize
+        with:
+          probe: "true"
+      - if: steps.probe.outputs.cached != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.probe.outputs.cached != 'true'
+        run: npm ci
+      - if: steps.probe.outputs.cached != 'true'
+        uses: ./.github/actions/materialize
+
   gates:
+    needs: materialize
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -26,7 +50,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - run: npm run validate
       # Node 22 defaults to a 4 GiB heap here. TypeScript loading the full corpus
       # has peaked above 8 GiB on the project runner.
@@ -48,6 +72,7 @@ jobs:
           token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
   mirror:
+    needs: materialize
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -63,7 +88,7 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: npm ci
-      - run: npm run convex:materialize
+      - uses: ./.github/actions/materialize
       - run: npm ci --prefix packages/convex-mirror
       - run: bun test ./packages/convex-mirror/src/
 
@@ -73,8 +98,8 @@ jobs:
     # /reasoning/ and the API export read the same summary as the static build.
     # Computing the whole benchmark inside a page render exceeded its 600s guard.
     # Keep running the shards with in-process evaluation if the producer fails.
-    needs: build-eval
-    if: ${{ !cancelled() }}
+    needs: [materialize, build-eval]
+    if: ${{ !cancelled() && needs.materialize.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -89,7 +114,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - uses: actions/download-artifact@v4
         if: needs.build-eval.result == 'success'
         with:
@@ -116,6 +141,7 @@ jobs:
   # A full export took 17m43s and tests took over 11 minutes: running both serially
   # exceeded the 30-minute job window. Keep the limits and run independent work in parallel.
   build-eval:
+    needs: materialize
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -125,7 +151,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run convex:materialize
+      - uses: ./.github/actions/materialize
       - run: npx tsx scripts/build-reasoning-eval.ts
         env:
           NODE_OPTIONS: --max-old-space-size=10240
@@ -148,7 +174,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - uses: actions/download-artifact@v4
         with:
           name: reasoning-eval-${{ github.sha }}
@@ -166,19 +192,20 @@ jobs:
 
   # Preserve the existing required status, including when either dependency fails or is cancelled.
   check:
-    needs: [gates, tests, mirror, build]
+    needs: [materialize, gates, tests, mirror, build]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Require validation, tests, freshness and the static build
         env:
+          MATERIALIZE_RESULT: ${{ needs.materialize.result }}
           GATES_RESULT: ${{ needs.gates.result }}
           MIRROR_RESULT: ${{ needs.mirror.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
           BUILD_RESULT: ${{ needs.build.result }}
         run: |
-          if [[ "$MIRROR_RESULT" != "success" || "$GATES_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$BUILD_RESULT" != "success" ]]; then
-            echo "Mirror: $MIRROR_RESULT, validation gates: $GATES_RESULT; tests: $TESTS_RESULT; static build: $BUILD_RESULT"
+          if [[ "$MATERIALIZE_RESULT" != "success" || "$MIRROR_RESULT" != "success" || "$GATES_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$BUILD_RESULT" != "success" ]]; then
+            echo "Convex materialize: $MATERIALIZE_RESULT; mirror: $MIRROR_RESULT, validation gates: $GATES_RESULT; tests: $TESTS_RESULT; static build: $BUILD_RESULT"
             exit 1
           fi

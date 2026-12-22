@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Materialize Convex edition and site cache
-        run: npm run convex:materialize
+        uses: ./.github/actions/materialize
       - run: npm run validate
       - run: npx tsx scripts/check-links.ts
       # What a reader downloads, against the ceilings in src/data/page-weight.json. This runs here rather than in

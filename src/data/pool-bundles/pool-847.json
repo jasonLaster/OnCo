@@ -810,7 +810,7 @@
         "measure": "odds-ratio",
         "cohort": "p847-paloma2-palbo-safety",
         "endpoint": "Laboratory-assessed grade 3 or 4 neutropenia",
-        "endpointDefinition": "Multivariate logistic regression association of baseline absolute neutrophil count with developing grade 3 or 4 neutropenia on palbociclib plus letrozole",
+        "endpointDefinition": "Multivariate logistic regression association of baseline absolute neutrophil count with developing grade 3 or 4 neutropenia on palbociclib plus letrozole. The direction of the printed odds ratio conflicts with the paper conclusion that low baseline ANC increases risk; Table 2 coding cannot be read",
         "endpointType": "safety",
         "population": "Postmenopausal women with ER-positive, HER2-negative advanced breast cancer receiving palbociclib plus letrozole in PALOMA-2",
         "groupBasis": "measured-characteristic",
@@ -834,7 +834,12 @@
           "location": "Results › Safety Analysis › Risk Factors for the Development of Grade 3/4 Neutropenia: Assessment of Laboratory Data.",
           "text": "Multivariate analysis confirmed baseline absolute neutrophil count <3.68 × 103/mm3 (odds ratio, 0.1814; p < .0001) as a potential risk factor for developing grade 3/4 neutropenia for patients receiving palbociclib plus letrozole (Table 2)."
         },
-        "referenceGroup": "Baseline absolute neutrophil count >=3.68 x 10^3/mm^3"
+        "referenceGroup": "Baseline absolute neutrophil count >=3.68 x 10^3/mm^3",
+        "sourceConflict": {
+          "location": "Abstract",
+          "text": "Asian ethnicity and low baseline ANC were associated with increased risk of grade 3/4 neutropenia with palbociclib (p < .001).",
+          "note": "Table 2 is an image and its coding cannot be read. The abstract says low baseline ANC is associated with increased risk, but the printed odds ratio 0.1814 for <3.68 x 10^3/mm^3 against the reference is below 1, so the printed odds ratio appears to use the opposite reference coding; it is recorded as printed and the direction should not be read from it."
+        }
       },
       {
         "id": "31217344-overlapping-infection-g34-neutropenia",

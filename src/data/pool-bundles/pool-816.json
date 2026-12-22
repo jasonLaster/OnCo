@@ -362,7 +362,7 @@
     "analysis": "primary",
     "group": "Trastuzumab plus lapatinib (T + L)",
     "referenceGroup": "Trastuzumab alone (T)",
-    "adjustment": "unadjusted",
+    "adjustment": "adjusted",
     "nAnalysed": 4190,
     "estimate": 0.85,
     "confidenceInterval": {
@@ -394,7 +394,8 @@
     "context": {
      "location": "Results › Patients’ characteristics",
      "text": "With a median follow-up of 6.9 years (interquartile range [IQR] of 6.0–7.1), 2097 patients in T arm and 2093 patients in T + L arms were included in this sub-analysis."
-    }
+    },
+    "endpointDefinition": "Cardiac events (any). The printed odds ratio is the multivariate one (Figure 1 legend); the crude odds ratio from the counts (166 of 1927 versus 197 of 1900 in the source text) is about 0.83"
    },
    {
     "id": "32203207-cardiac-events-during-treatment",
@@ -894,11 +895,9 @@
     "endpoint": "Progression to CIN2+",
     "endpointDefinition": "Progression to histologically confirmed cervical intraepithelial neoplasia grade 2 or 3 (CIN2+) versus clearance of incident high-risk HPV infection within 1 year",
     "endpointType": "clinical",
-    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance)",
+    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance); the V2 (follow-up) predictor is measured at an outcome-dependent visit (the visit closest before CIN2+ diagnosis for progression, the next negative visit for clearance), the predictors were chosen from earlier significant analyses, and there were 33 CIN2+ progression events against five predictors plus covariates",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
-    "group": "Higher baseline (V1) Lactobacillus genus abundance",
-    "referenceGroup": "Lower baseline (V1) Lactobacillus genus abundance",
     "adjustment": "adjusted",
     "estimate": 0.41,
     "confidenceInterval": {
@@ -911,7 +910,9 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098574/",
      "location": "Results › Microbiome and HR-HPV natural history: GLM modeling",
      "text": "The multivariate analysis revealed a significant protective effect of V1 Lactobacillus (genus) abundance, OR = 0.41 (0.22–0.79), V1 fungal species diversity, OR = 0.90 (0.82–1.00) and imputed V1 Cell Motility pathway OR = 0.75 (0.62–0.92)."
-    }
+    },
+    "perUnit": "per-unit increase in baseline (V1) Lactobacillus genus abundance (the unit of the predictor is not stated in the text)",
+    "analysis": "exploratory"
    },
    {
     "id": "32214382-v1-fungal-diversity-cin2-or",
@@ -920,11 +921,9 @@
     "measure": "odds-ratio",
     "endpoint": "Progression to CIN2+",
     "endpointType": "clinical",
-    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance)",
+    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance); the V2 (follow-up) predictor is measured at an outcome-dependent visit (the visit closest before CIN2+ diagnosis for progression, the next negative visit for clearance), the predictors were chosen from earlier significant analyses, and there were 33 CIN2+ progression events against five predictors plus covariates",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
-    "group": "Higher baseline (V1) observed fungal species diversity",
-    "referenceGroup": "Lower baseline (V1) observed fungal species diversity",
     "adjustment": "adjusted",
     "estimate": 0.9,
     "confidenceInterval": {
@@ -937,7 +936,9 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098574/",
      "location": "Results › Microbiome and HR-HPV natural history: GLM modeling",
      "text": "The multivariate analysis revealed a significant protective effect of V1 Lactobacillus (genus) abundance, OR = 0.41 (0.22–0.79), V1 fungal species diversity, OR = 0.90 (0.82–1.00) and imputed V1 Cell Motility pathway OR = 0.75 (0.62–0.92)."
-    }
+    },
+    "perUnit": "per-unit increase in baseline (V1) observed fungal species diversity (the unit of the predictor is not stated in the text)",
+    "analysis": "exploratory"
    },
    {
     "id": "32214382-v1-cell-motility-cin2-or",
@@ -946,11 +947,9 @@
     "measure": "odds-ratio",
     "endpoint": "Progression to CIN2+",
     "endpointType": "clinical",
-    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance)",
+    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance); the V2 (follow-up) predictor is measured at an outcome-dependent visit (the visit closest before CIN2+ diagnosis for progression, the next negative visit for clearance), the predictors were chosen from earlier significant analyses, and there were 33 CIN2+ progression events against five predictors plus covariates",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
-    "group": "Higher imputed baseline (V1) Cell Motility pathway",
-    "referenceGroup": "Lower imputed baseline (V1) Cell Motility pathway",
     "adjustment": "adjusted",
     "estimate": 0.75,
     "confidenceInterval": {
@@ -963,7 +962,9 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098574/",
      "location": "Results › Microbiome and HR-HPV natural history: GLM modeling",
      "text": "The multivariate analysis revealed a significant protective effect of V1 Lactobacillus (genus) abundance, OR = 0.41 (0.22–0.79), V1 fungal species diversity, OR = 0.90 (0.82–1.00) and imputed V1 Cell Motility pathway OR = 0.75 (0.62–0.92)."
-    }
+    },
+    "perUnit": "per-unit increase in the imputed baseline (V1) Cell Motility pathway (the unit of the predictor is not stated in the text)",
+    "analysis": "exploratory"
    },
    {
     "id": "32214382-v2-microbial-diversity-cin2-or",
@@ -972,11 +973,9 @@
     "measure": "odds-ratio",
     "endpoint": "Progression to CIN2+",
     "endpointType": "clinical",
-    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance)",
+    "population": "Women aged 18 to 25 years with incident high-risk HPV infection in the Costa Rica HPV Vaccine Trial placebo arm (binary outcome: progression to CIN2+ vs clearance); the V2 (follow-up) predictor is measured at an outcome-dependent visit (the visit closest before CIN2+ diagnosis for progression, the next negative visit for clearance), the predictors were chosen from earlier significant analyses, and there were 33 CIN2+ progression events against five predictors plus covariates",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
-    "group": "Higher follow-up (V2) microbial diversity",
-    "referenceGroup": "Lower follow-up (V2) microbial diversity",
     "adjustment": "adjusted",
     "estimate": 1.17,
     "confidenceInterval": {
@@ -994,7 +993,9 @@
      "location": "Abstract",
      "text": "whereas V2 bacterial diversity, OR = 1.19 (1.03–1.38) was shown to be predictive of progression to CIN2+.",
      "note": "Abstract prints OR 1.19 (1.03–1.38) whereas Results GLM modeling text prints OR 1.17 (1.02–1.29) for the same multivariate model."
-    }
+    },
+    "perUnit": "per-unit increase in follow-up (V2) microbial diversity (the unit of the predictor is not stated in the text)",
+    "analysis": "exploratory"
    }
   ],
   "32220908": [

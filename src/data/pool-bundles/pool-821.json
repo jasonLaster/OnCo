@@ -1111,7 +1111,7 @@
       {
         "cohort": "p821-checkmate141-asian-trae",
         "endpointType": "clinical",
-        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a treatment-related adverse event",
+        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a treatment-related adverse event; the group is formed after randomisation (a treatment-related adverse event needs time to occur, and all 6 responders had one) with no landmark or time-dependent term, so patients must survive long enough to have an event and the comparison is biased in favour of the event group (immortal-time bias)",
         "groupBasis": "observed-outcome",
         "analysisUnit": "patients",
         "subgroup": {
@@ -1163,7 +1163,7 @@
       {
         "cohort": "p821-checkmate141-asian-trae",
         "endpointType": "clinical",
-        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a treatment-related adverse event",
+        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a treatment-related adverse event; the group is formed after randomisation (a treatment-related adverse event needs time to occur, and all 6 responders had one) with no landmark or time-dependent term, so patients must survive long enough to have an event and the comparison is biased in favour of the event group (immortal-time bias)",
         "groupBasis": "observed-outcome",
         "analysisUnit": "patients",
         "subgroup": {
@@ -1204,7 +1204,7 @@
       {
         "cohort": "p821-checkmate141-asian-skin",
         "endpointType": "clinical",
-        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a skin-related treatment-related adverse event",
+        "population": "Asian patients given nivolumab in CheckMate 141 (23 patients), grouped by whether they had a skin-related treatment-related adverse event; the group is formed after randomisation (a treatment-related adverse event needs time to occur, and all 6 responders had one) with no landmark or time-dependent term, so patients must survive long enough to have an event and the comparison is biased in favour of the event group (immortal-time bias)",
         "groupBasis": "observed-outcome",
         "analysisUnit": "patients",
         "subgroup": {
@@ -1293,7 +1293,7 @@
       {
         "cohort": "p821-gastric-sox-xelox-fas",
         "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944)",
+        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944); the printed P value does not follow from the printed chi-squared value (chi-squared 4.881, 3.106 and 0.157 correspond to P about 0.027, 0.078 and 0.692 on one degree of freedom), so the P value is recorded as printed but is not reproducible from the printed statistic",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "intention-to-treat",
@@ -1327,7 +1327,7 @@
       {
         "cohort": "p821-gastric-sox-xelox-fas",
         "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944)",
+        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944); the printed P value does not follow from the printed chi-squared value (chi-squared 4.881, 3.106 and 0.157 correspond to P about 0.027, 0.078 and 0.692 on one degree of freedom), so the P value is recorded as printed but is not reproducible from the printed statistic",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "intention-to-treat",
@@ -1361,7 +1361,7 @@
       {
         "cohort": "p821-gastric-sox-xelox-fas",
         "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944)",
+        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944); the printed P value does not follow from the printed chi-squared value (chi-squared 4.881, 3.106 and 0.157 correspond to P about 0.027, 0.078 and 0.692 on one degree of freedom), so the P value is recorded as printed but is not reproducible from the printed statistic",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "intention-to-treat",
@@ -1475,61 +1475,14 @@
         }
       },
       {
-        "cohort": "p821-gastric-sox-xelox-fas",
-        "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944)",
-        "groupBasis": "assigned-treatment",
-        "analysisUnit": "patients",
-        "analysisSet": "per-protocol",
-        "id": "32583567-dfs-noninferiority",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Disease-free survival",
-        "endpointDefinition": "Disease-free survival, perioperative SOX (group B) compared with perioperative XELOX (group C)",
-        "analysis": "primary",
-        "group": "Group B: perioperative SOX (S-1 plus oxaliplatin)",
-        "referenceGroup": "Group C: perioperative XELOX (capecitabine plus oxaliplatin)",
-        "adjustment": "unadjusted",
-        "estimate": 0.72,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 0.67,
-          "upper": 0.77
-        },
-        "hypothesisTest": {
-          "testType": "non-inferiority",
-          "margin": 1.38,
-          "marginScale": "hazard-ratio",
-          "pValue": 0.0001,
-          "relation": "less-than",
-          "test": "non-inferiority test"
-        },
-        "timeOrigin": "not-stated",
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7433829/",
-          "location": "RESULTS AND CONCLUSION › Comparison of AEs between the A, B, and C groups › Follow‐ups and survival analysis",
-          "text": "Hazard Ratio was compared between and 0.72 of DFS was obtained (95% CI, 0.67‐0.77, P noninferiority <.0001, P log‐rank = .064). Besides, the upper threshold was lower than predefined of 1.38. Therefore, our data showed that noninferiority of SOX relative to XELOX."
-        },
-        "context": {
-          "location": "RESULTS AND CONCLUSION › Comparison of AEs between the A, B, and C groups › Follow‐ups and survival analysis",
-          "text": "there are 201 patients in group B … In group C, there are 198 patients were included"
-        },
-        "sourceConflict": {
-          "location": "RESULTS AND CONCLUSION › Comparison of AEs between the A, B, and C groups › Follow‐ups and survival analysis",
-          "text": "A significant difference was found between group A and group B (P = .000) with nonsignificant difference between group B and group C (P = .196), (Figure 9).",
-          "note": "The same paragraph prints a log-rank P of .196 for group B against group C and, for the hazard ratio, a log-rank P of .064 with a confidence interval of 0.67 to 0.77 that excludes 1."
-        }
-      },
-      {
         "cohort": "p821-gastric-sox-xelox-pp",
         "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944), per-protocol set",
+        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944), per-protocol set; per-protocol set of patients who completed all planned treatment and follow-up, so retention differs by arm and the rate gaps are not randomised comparisons; the Methods say survival was counted from recruitment while the Results say 1 year after surgery",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "secondary",
-        "timeOrigin": "surgery",
+        "timeOrigin": "not-stated",
         "id": "32583567-os-1y",
         "kind": "landmark-rate",
         "endpoint": "Overall survival at 1 year",
@@ -1569,12 +1522,12 @@
       {
         "cohort": "p821-gastric-sox-xelox-pp",
         "endpointType": "clinical",
-        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944), per-protocol set",
+        "population": "Patients with advanced gastric cancer (T3/4, node-positive) in a four-centre randomized trial of adjuvant SOX, perioperative SOX and perioperative XELOX (NCT01516944), per-protocol set; per-protocol set of patients who completed all planned treatment and follow-up, so retention differs by arm and the rate gaps are not randomised comparisons; the Methods say survival was counted from recruitment while the Results say 1 year after surgery",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "secondary",
-        "timeOrigin": "surgery",
+        "timeOrigin": "not-stated",
         "id": "32583567-os-2y",
         "kind": "landmark-rate",
         "endpoint": "Overall survival at 2 years",

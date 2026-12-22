@@ -42,6 +42,35 @@ describe("v3 backfill gate", () => {
     expect(Object.values(d.baselines)).toHaveLength(4);
   });
 
+  it("drops one round's follow-up and a cohort median on an evaluable set", () => {
+    const rounds = "There was a median of 30 months follow-up after the third round.";
+    const d = base() as never as { analyses: { x: { analysisSet?: string } } };
+    const article = parseArticle(xml.replace("</body>", `<p>${rounds}</p></body>`));
+    const time = { statistic: "median", time: { value: 30, scale: "months" } };
+    const run = (quote: string) => checkEntries([field("followUp", time, quote)], d as never, article).dropped.map(x => x.reason);
+    expect(run(rounds)).toEqual(["follow-up of one round of a schedule"]);
+    d.analyses.x.analysisSet = "evaluable";
+    expect(run("The median follow-up was 30 months (range, 2 to 40 months).")).toEqual(["follow-up of the cohort on an evaluable or safety set"]);
+  });
+
+  it("drops the bare count of those with data over its own answers", () => {
+    const asked = xml.replace("<tr><td>Sex</td><td/><td/></tr>", "<tr><td>Sex, n (%)</td><td>50</td><td>40</td></tr>");
+    const out = checkEntries([row("Sex, n (%)", 50, undefined, 40, undefined, "Sex, n (%) | 50 | 40")], base(), parseArticle(asked));
+    expect(out.dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
+  });
+
+  it("drops a landmark clock and a discontinuation reason", () => {
+    const mark = "Overall survival was landmarked at 10 weeks after surgery.";
+    const article = parseArticle(xml.replace("</body>", `<p>${mark}</p></body>`)
+      .replace("<tr><td>Receptor positive</td>", "<tr><td>Reason for treatment discontinuation</td>"));
+    const d = base() as never as { analyses: { x: { timeOrigin?: string } } };
+    delete d.analyses.x.timeOrigin;
+    const out = checkEntries([field("timeOrigin", "surgery", mark),
+      row("Reason for treatment discontinuation", 5, 10, 4, 10, "Reason for treatment discontinuation | 5 (10) | 4 (10)")], d as never, article);
+    expect(out.dropped.map(x => x.reason)).toEqual(["outcome after randomisation, not a baseline variable", "clock starts at a landmark"].sort((a, b) =>
+      a.startsWith("clock") ? -1 : b.startsWith("clock") ? 1 : 0));
+  });
+
   it("drops what it cannot show", () => {
     const cut = "The database cutoff for the primary analysis was March 14, 2019.";
     expect(reasons([

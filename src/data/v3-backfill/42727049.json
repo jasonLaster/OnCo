@@ -1,0 +1,50 @@
+{
+ "pmid": "42727049",
+ "pmcid": "PMC13581298",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-6f0753a997fb718e",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "To examine the combined prognostic performance of postsurgery ctDNA and pCR status, Kaplan-Meier curves for dRFI were determined for the subset of patients with available values for both, stratified into four groups by ctDNA-positive/ctDNA-negative and pCR/non-pCR status (Fig 3)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6f0753a997fb718e",
+   "field": "timeOrigin",
+   "value": "surgery",
+   "basis": "inferred",
+   "quote": "The primary end point was dRFI, defined as time from surgery to distant recurrence or death from BC, ignoring local/regional recurrences, contralateral BCs, and nonbreast second primary cancers, and then censored at non–BC-related death or last follow-up."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6f0753a997fb718e",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 11
+   },
+   "basis": "inferred",
+   "quote": "Among those with non-pCR status, distant recurrence occurred in five of 42 ctDNA-negative patients (11.9%) versus six of seven ctDNA-positive patients (85.7%)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-46611b773b4fe39a",
+   "field": "timing.formedAt",
+   "value": "after-randomization",
+   "basis": "inferred",
+   "quote": "A positive ctDNA status after NAT was associated with residual invasive disease at surgery (the positive predictive value for non-pCR was 85.7%; Table 3)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-46611b773b4fe39a",
+   "field": "timing.at",
+   "value": "surgery",
+   "basis": "quoted",
+   "quote": "A positive ctDNA status after NAT was associated with residual invasive disease at surgery (the positive predictive value for non-pCR was 85.7%; Table 3)."
+  }
+ ]
+}

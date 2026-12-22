@@ -164,7 +164,7 @@ const SET_WORDS = /intention[ -]to[ -]treat|\b(m?ITT|EE)\b|evaluable|per[ -]prot
 /** A clock that restarts at every dose is not the start of treatment. */
 const EACH_DOSE = /\b(post|after|following)[- ]((each|every) (\w+ )?(dose|administration|injection|infusion|vaccination)|(\w+ ){0,2}?\w*(vac|vaccine) (administration|dose|injection))/i;
 /** Table 1 rows that count what happened after randomisation. */
-const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b/i;
+const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b|\breasons? for [\w -]*discontinuation\b|\bat study closure\b/i;
 
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
@@ -176,6 +176,10 @@ export type PaperRow = { id?: string; endpointType?: string; groupBasis?: string
   subgroup?: { definition?: string; containedIn?: string; formedAt?: string; prespecified?: boolean } };
 const SUBSET = /sub-?(group|set)|post[ -]hoc/i;
 const ALL_ANALYSES = /\ball (\w+ )?analys[ei]s\b/i;
+/** A median given for one round of a repeated schedule is not the follow-up of the other rounds. */
+const ONE_ROUND = /\bafter (the (second|third|fourth|fifth|final|last)|each of)\b.{0,60}\b(round|screening|course)s?\b/i;
+/** A sentence that plans subgroups for one survival endpoint does not plan them for the other. */
+const PFS = /progression[ -]free|\bPFS\b/i, OS = /overall survival|\bOS\b/;
 /** Where an analysis sits: inside a wider group, or reported as a subset of the randomised one, and where it is printed. */
 function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
   const analysis = d.analyses[id];
@@ -315,6 +319,16 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if ((harm || scope.markerClaim) && scope.locations.length && floats.length && !ALL_ANALYSES.test(e.quote) &&
           !floats.some(f => f.label && scope.locations.some(l => printed(f.label).test(l)))) return "note of another table or figure";
     }
+    if (e.field === "followUp" && ONE_ROUND.test(e.quote)) return "follow-up of one round of a schedule";
+    // A landmark analysis starts its clock at the landmark, not at the event the landmark is counted from.
+    if (e.field === "timeOrigin" && /\blandmarked at\b/i.test(e.quote)) return "clock starts at a landmark";
+    // Events counted across every arm are not those of a comparison between some of them.
+    if (e.field === "maturity" && /\bacross all (\w+ )?(treatment )?arms\b/i.test(e.quote) &&
+        analysis.arms.length < new Set(Object.values(d.analyses).flatMap(x => x.arms.filter(k => d.groups[k].basis !== "measured-characteristic"))).size)
+      return "events of all arms on some of them";
+    // "34 of 35 patients were treated" counts who was dosed, not who could be evaluated.
+    if (e.field === "analysisSet" && e.value === "evaluable" && /treated with at least one dose/i.test(e.quote) && !/evaluable/i.test(e.quote))
+      return "dosed patients are not the evaluable set";
     if (e.field === "followUp" && !ALL_ANALYSES.test(e.quote)) {
       const names = [ep?.label ?? "", analysis.population ? d.populations[analysis.population].label : "", ...analysis.arms.map(k => d.groups[k].label)];
       if (names.some(n => PART.test(n)) && !/\blandmark\b|\bstage\b|\bweek\b/i.test(e.quote)) return "follow-up of a wider group";
@@ -364,6 +378,10 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       const own = rows(d, e.id);
       if (own.length && own.every(r => /^(proportion|percentage|event-count)$/.test(r.statistic ?? "")) &&
           !/respon|benefit|stable disease|disease control|surviv|recurr|relapse|progress|event|death|mortality/i.test(endpoint?.label ?? "")) return "follow-up on a row not watched over time";
+      // The cohort's median is not that of those who could be evaluated, unless the sentence speaks of them.
+      const narrowed = `${analysis.analysisSet ?? ""} ${analysis.population ? d.populations[analysis.population].label : ""}`;
+      if (/evaluable|safety/i.test(narrowed) && !/evaluable|safety (population|analysis set|set)|all (treated|patients)/i.test(e.quote))
+        return "follow-up of the cohort on an evaluable or safety set";
       return followUpProblem(value, e.quote, a);
     }
   } else {
@@ -375,6 +393,12 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       // A plan for interim looks at one endpoint does not plan subgroups of another.
       if (/\binterim\b/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) && !namesAnalysis(e.quote, of ? d.endpoints[of] : undefined))
         return "planned interim analysis of another endpoint";
+      const own = of ? d.endpoints[of].label : "";
+      if (e.value === true && !ALL_ANALYSES.test(e.quote) && ((PFS.test(e.quote) && !OS.test(e.quote) && OS.test(own)) ||
+          (OS.test(e.quote) && !PFS.test(e.quote) && PFS.test(own)))) return "planned for another survival endpoint";
+      const made = rows(d, family.analysis, e.id) as { analysisRole?: string }[];
+      if (e.value === true && made.length && made.every(r => r.analysisRole === "post-hoc") && !/post[ -]hoc/i.test(e.quote))
+        return "prespecification on a post hoc comparison";
       // A planned subgroup does not reach an analysis among responders only.
       const analysis = family.analysis ? d.analyses[family.analysis] : undefined;
       const label = (of ? d.endpoints[of].label : "") + " " + (analysis?.population ? d.populations[analysis.population].label : "");
@@ -446,6 +470,9 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   if (/,\s*no\.$/i.test(level) && values.every(v => v.percent === undefined) && !row[0].indented && t.rows[i + 1]?.[0]?.indented)
     return drop("denominator row, not a category");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
+  // A heading row with bare counts over its own indented answers counts those with data.
+  if (/\bn \(%\)\s*$/i.test(level) && values.every(v => v.percent === undefined) && !row[0].indented && t.rows[i + 1]?.[0]?.indented)
+    return drop("denominator row, not a category");
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
     return drop("median or mean, not a count");

@@ -52,6 +52,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        # mirror.test.ts compares HEAD with its parent and reads the tracked ingestion ledger.
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22

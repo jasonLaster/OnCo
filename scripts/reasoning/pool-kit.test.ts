@@ -23,7 +23,7 @@ it("accepts const tuples in the pool kit without weakening the situation schema"
   } as const;
   const pool = definePool(spec);
   const slice: PublicAdditions[string] = { cohorts: [], bindings: [], claims: [], defeaters: [] };
-  const row = PaperResultSchema.parse({ ...exampleRows()[0], id: "example" });
+  const row = PaperResultSchema.parse({ ...exampleRows().find(r => r.endpointType), id: "example" });
   pool.append("metastatic-nsclc", slice, { "123": [row] });
   expect(slice.bindings).toMatchObject([{ population, intervention: ["dabrafenib", "trametinib"], comparator: [] }]);
   expect(additions["metastatic-nsclc"].bindings).toEqual([]);

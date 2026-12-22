@@ -30,10 +30,11 @@ describe("assembleTopic", () => {
   });
 
   it("keeps the general topic broad while filtering another cancer-specific card", () => {
+    // The general card shows six entries per column, sorted by name, so it is not the whole topic. HCC
+    // surveillance fell below that cap when newer records sorted above it; its cancer view is checked below.
     const general = lateDiagnosis();
     expect(general).toEqual(expect.arrayContaining([
       "colorectal-screening",
-      "hcc-surveillance",
       "kerala-oral-screening",
       "mumbai-via-screening",
       "nlst-nelson",

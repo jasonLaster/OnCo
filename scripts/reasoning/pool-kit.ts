@@ -164,15 +164,9 @@ function compactList(items: string[], budget: number, total: number) {
 
 type Preset = { name: string; situation: SituationOrUnion };
 
-// One index per slice. Check against namedSlices in tests so discovery needn't load every pool.
+// The edition holds the slices. The folders under src/data/reasoning are leftovers from before the Convex cutover
+// and name fewer of them.
 function sliceIds() {
-  const dir = resolve("src/data/reasoning");
-  if (existsSync(dir)) {
-    const onDisk = readdirSync(dir, { withFileTypes: true })
-      .filter(entry => entry.isDirectory() && existsSync(join(dir, entry.name, "index.ts")))
-      .map(entry => entry.name).sort();
-    if (onDisk.length) return onDisk;
-  }
   return (convexEdition()?.graph.slices.map(([name]) => name) ?? []).sort();
 }
 

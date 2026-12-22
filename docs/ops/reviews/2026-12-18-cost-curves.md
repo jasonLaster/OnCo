@@ -2382,3 +2382,25 @@ The 9 PM PT spike ($3.34, $1.53 failed) was mostly CI repair work. No completed 
 57 failing assertions; a fourth thread (Codex Astra) started. The freshness gate (223 stale records, limit 25) and
 the missing merge and report ledger events for pool 865 went to the Ingestion Queue Manager.
 Live probe: build `bff13d5a9`, HTTP 200, overview succeeded, 0/5 search fallbacks.
+
+## Delta, Tuesday 22 December, 9:00 AM PT
+
+| Curve | 7 AM PT | 24-hour median | Previous run (1 AM PT) | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.012 | 0.200 | 0 | ok |
+| Failed jobs $ | 0 | 0.031 | 0 | ok |
+| CPU used of requested | 50.8% | 71.6% | none | regressed on 1 job-scale hour |
+| Jobs over memory request | 0% | 0% | none | ok |
+| Mean job wall seconds | 179 | 118.5 | none | regressed |
+| Modal $ per job | 0.0119 | 0.0093 | none | regressed |
+| Tokens per verified result | none | 136,906 | none | insufficient |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+Traced Modal spend for Tuesday through 7 AM PT is about $1.34. The daily view is regressed on billed dollars
+($15.03 against $11.49), uncached tokens per verified result (4,289 against 2,940) and agent minutes per pool
+(34.3 against 22.6).
+
+CI is the largest open problem. Run 51099503649 at `cc29f44c0` fails gates, build, check and 15 test shards, while
+pushes to `fork/main` deploy. A new type error at `scripts/v3-backfill/check.test.ts(381,56)` stops gates and build.
+The CI thread was sent round 6. A new thread took the exact-name search misses. Pool 865 still has only an assign
+event. Live probe: build `ebe868d4c`, HTTP 200, overview succeeded, 0 of 5 search fallbacks.

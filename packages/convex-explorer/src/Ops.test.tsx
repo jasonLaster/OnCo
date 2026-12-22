@@ -405,8 +405,13 @@ describe("Convex spend panel", () => {
     expect(html).toContain("is-rust");
   });
 
+  it("marks old data stale even when the cached query says it is fresh", () => {
+    const html = renderToStaticMarkup(<OpsConvexPanel data={{ ...data, stale: false, collectedAt: "2026-01-01T00:00:00.000Z" }} />);
+    expect(html).toContain(">stale<");
+  });
+
   it("shows a recorded billed figure and stays short on the briefing", () => {
-    const html = renderToStaticMarkup(<OpsConvexPanel compact data={{ ...data, stale: false, overPace: false,
+    const html = renderToStaticMarkup(<OpsConvexPanel compact data={{ ...data, stale: false, overPace: false, collectedAt: new Date().toISOString(),
       billed: { collectedAt: "2026-12-22T18:00:00.000Z", usd: 12.5 } }} />);
     expect(html).toContain("$12.50");
     expect(html).not.toContain("publicExport:page");

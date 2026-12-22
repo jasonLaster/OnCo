@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HOUR_MS, opsSectionPath, usd, whenPt, type ConvexSpend } from "./opsModel";
 
 const SOURCES: readonly [string, string][] = [
@@ -20,7 +21,10 @@ export const gb = (bytes: number) =>
 
 /** Hosted Convex reads against the monthly spending limit. Every dollar here is an estimate unless it says billed. */
 export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; compact?: boolean }) {
+  const [openedAt] = useState(() => Date.now());
   if (!data) return null;
+  // The query is cached until something is written, so its own `stale` cannot flip once collection stops.
+  const stale = data.stale || (!!data.collectedAt && openedAt - Date.parse(data.collectedAt) > 3 * HOUR_MS);
   const { snapshot, billed } = data;
   const rust = data.overPace ? " is-rust" : "";
   const daily = [...new Set(data.days.map(r => r.day))].sort().reverse();
@@ -41,7 +45,7 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
       <div className="ops-sec-head" style={{ marginBottom: 0 }}>
         <h2>Convex spend</h2>
         <span className="ops-meta">
-          {data.stale && <span className="ops-pill is-regressed">stale</span>}{" "}
+          {stale && <span className="ops-pill is-regressed">stale</span>}{" "}
           {data.collectedAt ? `Collected ${whenPt(data.collectedAt)}` : "Never collected"} · estimate, not the bill
         </span>
       </div>
@@ -65,7 +69,7 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
           <div className="ops-metric-label">Month-end projection</div>
           <div className={`ops-metric-value${rust}`}>{usd(data.projectedUsd, 0)}</div>
           <div className="ops-metric-note">
-            {data.overPace ? "Over pace" : "Within pace"} · {usd(data.dailyRateUsd)} a day over the last {data.rateDays}
+            {data.overPace ? "Over pace" : "Within pace"} · {usd(data.dailyRateUsd)} a day over the last {data.rateDays === 1 ? "day" : `${data.rateDays} days`}
           </div>
         </div>
       </div>

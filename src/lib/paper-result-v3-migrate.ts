@@ -6,6 +6,7 @@ import type { PaperResultsV2, PaperResultV2 } from "./paper-result-v2";
 import { canonicalJson, migratePaper, parseEndpoint, sameName, slug, type PaperContext } from "./paper-result-v2-migrate";
 import { comparedArms, PaperResultsV3Schema, statisticRefs, type PaperResultsV3, type PaperResultV3 } from "./paper-result-v3";
 import { PublicationSchema, type Publication } from "./reasoning/cohort-depth";
+import { applyBackfillRules, type RuleFill } from "./v3-backfill-rules";
 
 export type { PaperContext };
 /** Reasoning cohort ids: a set, or the argument graph's cohort map. */
@@ -186,7 +187,8 @@ function resolveParent(d: PaperResultsV3, label: string, known: CohortIds): NonN
 }
 
 export function migratePaperV3(pmid: string, results: readonly PaperResult[], context: PaperContext = {},
-  overlay?: Publication, cohortIds?: CohortIds, ids?: readonly string[]): PaperResultsV3 {
+  overlay?: Publication, cohortIds?: CohortIds, ids?: readonly string[],
+  onFill?: (fill: RuleFill) => void): PaperResultsV3 {
   const v2 = migratePaper([...results], context, ids && [...ids]);
   // Statistics name the groups they compare. A subgroup or interaction level becomes a family level, so its group
   // stays only if it carries a link a level cannot hold (a designed arm, a same-as decision, drugs), or a review
@@ -244,7 +246,10 @@ export function migratePaperV3(pmid: string, results: readonly PaperResult[], co
       family: row.kind === "test" ? row.family : undefined, strata: row.kind === "estimate" ? row.levels : undefined,
       note: row.note ?? row.id });
   }
-  return PaperResultsV3Schema.parse(d);
+  const fills = applyBackfillRules(d);
+  const parsed = PaperResultsV3Schema.parse(d);
+  if (onFill) fills.forEach(onFill);
+  return parsed;
 }
 
 /** Rebuild an inventory from the native registries, resolving labels and restoring source order. */

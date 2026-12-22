@@ -14,8 +14,9 @@ describe("Clinical vignette and tumour-board benchmark", () => {
     expect(covered).toEqual(new Set(decisionModels.map(m => m.id)));
     expect(covered.size).toBeGreaterThanOrEqual(30);
     expect(namedSlices.length).toBeGreaterThanOrEqual(29);
-    for (const [name, slice] of namedSlices) {
-      expect(slice.decisions.some(d => covered.has(d.id)), name).toBe(true);
+    // Storage slices (ingestion pools that only supply cohorts) make no claim and register no decision.
+    for (const [name, slice] of namedSlices.filter(([, s]) => s.claims?.length)) {
+      expect(slice.decisions?.some(d => covered.has(d.id)), name).toBe(true);
     }
     expect(new Set(results.map(r => r.id)).size).toBe(results.length);
   });

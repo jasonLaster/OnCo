@@ -6,13 +6,13 @@ the graph already holds. Nothing here is on a page and nothing here ranks one tr
 
 ## 1. Can a standard error be rebuilt from a printed interval?
 
-The graph cites 6,461 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
-rebuilt from 6,173 of them and refused for 288.
+The graph cites 6,475 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
+rebuilt from 6,186 of them and refused for 289.
 
 | Refused because | Intervals |
 | --- | --- |
 | The interval states no confidence level (`ci-level-missing`). 95% is never assumed | 22 |
-| The estimate is not the geometric centre of its bounds at the printed precision (`ci-log-asymmetry`) | 252 |
+| The estimate is not the geometric centre of its bounds at the printed precision (`ci-log-asymmetry`) | 253 |
 | The three numbers are not an estimate inside a positive interval (`invalid-log-estimate`) | 14 |
 
 171 intervals are printed at a level other than 95%, from 60% to 99.929%: 71 below it and 100 above.
@@ -24,10 +24,10 @@ the print, the less rounding can hide an interval that was not built as estimate
 
 | Decimal places stored | Intervals | Refused as not log-symmetric |
 | --- | --- | --- |
-| 0 | 1 | 0 |
-| 1 | 141 | 7 |
-| 2 | 5654 | 183 |
-| 3 | 637 | 59 |
+| 0 | 2 | 0 |
+| 1 | 145 | 7 |
+| 2 | 5661 | 184 |
+| 3 | 639 | 59 |
 | 4 | 22 | 1 |
 | 5 | 2 | 0 |
 | 6 | 1 | 1 |

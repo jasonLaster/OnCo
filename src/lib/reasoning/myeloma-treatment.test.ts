@@ -84,7 +84,9 @@ describe("myeloma treatment evidence", () => {
 
   it("preserves single-arm inference and time from first dose for later-line bispecific monotherapy and randomized inference for phase 3 trials", () => {
     const single = [...graph.claims.values()].filter(c =>
-      /^mm-(majestec-(response|duration|harms|c-)|magnetismm-(response|duration|survival|harms))/.test(c.id));
+      /^mm-(majestec-(response|duration|harms|c-)|magnetismm-(response|duration|survival|harms))/.test(c.id)
+      // The two enrolment-envelope translation claims cite no result of their own.
+      && c.kind !== "translation");
     expect(single).toHaveLength(10);
     for (const claim of single) {
       expect(claim.kind).not.toBe("effect");

@@ -375,6 +375,30 @@ describe("v3 backfill gate", () => {
     expect(run(60)).toEqual([]);
   });
 
+  it("drops the header count of those asked over its Yes and No rows", () => {
+    const asked = xml.replace("<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr>",
+      "<tr><td>Mutation, No.</td><td>30</td><td>25</td></tr><tr><td>&#160;Yes</td><td>20 (66.7)</td><td>10 (40.0)</td></tr>");
+    const out = checkEntries([row("Mutation, No.", 30, undefined, 25, undefined, "Mutation, No. | 30 | 25")], base(), parseArticle(asked));
+    expect(out.entries).toEqual([]);
+    expect(out.dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
+  });
+
+  it("keeps the cohort's follow-up and maturity off rows only the result names as one level's", () => {
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const d = base() as never as { analyses: { x: { population?: string; followUp?: unknown } }; results: object; populations: object };
+    Object.assign(d.analyses.x, { population: "p", followUp: undefined });
+    d.populations = { p: { label: "All patients" } };
+    const level = { analysis: "x", population: "p", reportedSubgroup: { definition: "Low burden" } };
+    const run = (results: object, basis: "quoted" | "inferred") => {
+      d.results = results;
+      return checkEntries([{ ...field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote), basis }],
+        d as never, parseArticle(xml)).dropped.map(x => x.reason);
+    };
+    for (const basis of ["quoted", "inferred"] as const)
+      expect(run({ all: { population: "p" }, low: level }, basis)).toEqual(["cohort value on a level's rows"]);
+    expect(run({ all: { analysis: "x", population: "p" }, low: level }, "quoted")).toEqual([]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

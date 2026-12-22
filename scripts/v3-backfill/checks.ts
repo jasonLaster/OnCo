@@ -237,6 +237,17 @@ function knownValuesOnly(id: string, d: PaperResultsV3) {
   return sizes.every(Boolean) && sizes.reduce((a, b) => a + b, 0) < most(results.filter(r => r.population === analysis.population && !r.reportedSubgroup));
 }
 
+/** The one level all of an analysis's results are about, when only the results say so: the analysis carries the whole
+ * cohort's population and no paper row linked to it is labelled. */
+function unlabelledLevel(id: string, d: PaperResultsV3, paper: PaperRow[]) {
+  const results = Object.values(d.results ?? {}) as { id?: string; analysis?: string; population?: string; reportedSubgroup?: { definition?: string } }[];
+  const own = results.filter(r => r.analysis === id), pop = d.analyses[id].population;
+  const [level, ...others] = new Set(own.map(r => r.reportedSubgroup?.definition));
+  const ids = new Set(own.map(r => r.id).filter(Boolean));
+  if (!level || others.length || paper.some(r => r.id && ids.has(r.id) && r.subgroup)) return;
+  return own.every(r => r.population === pop) && results.some(r => r.population === pop && !r.reportedSubgroup) ? level : undefined;
+}
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -249,6 +260,11 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
   const held = e.field.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], registry[e.id]);
   if (!isEmpty(held)) return "would overwrite";
   if (!a.text.includes(norm(e.quote))) return "quote not in XML";
+  // The cohort's median follow-up and event count are not one level's, however the value was read.
+  if (e.target === "analysis" && ["followUp", "maturity"].includes(e.field) && !ALL_ANALYSES.test(e.quote)) {
+    const level = unlabelledLevel(e.id, d, paper), said = new Set(words(e.quote));
+    if (level && !words(level).every(w => said.has(w))) return "cohort value on a level's rows";
+  }
   if (e.basis !== "quoted") return;
   if (e.target === "analysis") {
     const analysis = d.analyses[e.id];
@@ -416,6 +432,9 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
   // "..., n" is the denominator of the question under it, not one of its answers.
   if (/,\s*n$/i.test(level)) return drop("denominator row, not a category");
+  // "..., No." with no percent over its own indented answers counts those asked, not those who said yes.
+  if (/,\s*no\.$/i.test(level) && values.every(v => v.percent === undefined) && !row[0].indented && t.rows[i + 1]?.[0]?.indented)
+    return drop("denominator row, not a category");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))

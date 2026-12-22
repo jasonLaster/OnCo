@@ -114,7 +114,9 @@ export function pTests(r: Result) {
     for (const k of ["p", "adjustedP"] as const) if (row[k]) paths.push(`rows.${i}.${k}`);
   });
   if (r.kind === "agreement" && r.development?.calibration) paths.push("development.calibration.p");
-  return { paths, pairs };
+  // A P for trend or interaction compares no two named groups. The result's id, endpoint or test name says so.
+  const omnibus = /trend|interaction/i.test([r.id, r.endpoint, r.test?.name].join(" "));
+  return { paths, pairs: omnibus ? [] : pairs };
 }
 
 // A same-as review is symmetric. Require one unambiguous linked source in the

@@ -61,6 +61,13 @@ it("does not assume event-count counts events rather than affected patients", ()
   expect(migratePaperV3("11", [r]).results[0].derived?.countUnit).toBeUndefined();
 });
 
+it("does not pair groups on a P for trend", () => {
+  const r = PaperResultSchema.parse({ id: "x-trend", kind: "comparison-test", population: "Adults", groupBasis: "measured-characteristic",
+    endpoint: "Incidence, P for trend", groups: ["Highest", "Lowest"], hypothesisTest: { pValue: 0.002 },
+    source: { section: "abstract", text: "P for trend=0.002" } });
+  expect(migratePaperV3("11", [r]).results[0].derived?.pComparison).toBeUndefined();
+});
+
 it("binds only named pairwise tests and preserves a reviewed same-as link", () => {
   const test = (groups: string[]) => PaperResultSchema.parse({ kind: "comparison-test", population: "Adults",
     groupBasis: "assigned-treatment", endpoint: "Response", groups, hypothesisTest: { pValue: 0.2 },

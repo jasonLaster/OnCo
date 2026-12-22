@@ -30,7 +30,8 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
 1. `quote` is copied character for character from one paragraph or row, without its bracketed id or `(indented)` mark.
 2. `basis` is `quoted` only if the quote itself states the value for those ids. Otherwise `inferred` (kept, not shown).
 3. A paper-wide `analysisSet`, `dataCut` or `maturity` is `quoted` only for analyses the quote names (the endpoint, or
-   "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others.
+   "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others. A paper-wide `followUp` is never `quoted` for an
+   adverse-event or safety analysis unless the sentence speaks of safety.
    Each analysis names its `population`. A paper-wide `analysisSet`, `followUp` or `dataCut` reaches only the analyses
    of that whole population: not strata, exclusions or sensitivity cuts, and never responder-only analyses.
 4. `prespecified` needs "prespecified" or "planned" in the quote. `stratificationFactor: true` needs the stratification

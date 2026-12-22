@@ -127,6 +127,14 @@ describe("v3 backfill gate", () => {
     expect(checkEntries([raw], d as never, parseArticle(xmlPlanned)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
   });
 
+  it("keeps a paper-wide follow-up off adverse events", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }> };
+    d.endpoints.os.label = "Grade 3 adverse events";
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const followUp = { statistic: "median", time: { value: 30, scale: "months" } };
+    expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

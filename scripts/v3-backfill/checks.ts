@@ -117,6 +117,8 @@ function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3)
     (own && name(o) && own.startsWith(name(o) + ", ")));
 }
 
+const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -144,6 +146,8 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
+      // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
+      if (analysis.endpoint && SAFETY.test(d.endpoints[analysis.endpoint].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
       const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
       if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
       return followUpProblem(value, e.quote, a);
@@ -152,8 +156,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     if (QUOTE_MUST[e.field] && !QUOTE_MUST[e.field].test(e.quote)) return "quote cannot show this";
     // A sentence about planned efficacy subgroups says nothing about adverse events by the same groups.
     const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
-    const safety = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
-    if (e.field === "prespecified" && of && safety.test(d.endpoints[of].label) && !safety.test(e.quote)) return "quote does not reach a safety analysis";
+    if (e.field === "prespecified" && of && SAFETY.test(d.endpoints[of].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
   }
 }

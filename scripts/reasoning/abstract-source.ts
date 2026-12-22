@@ -8,7 +8,7 @@ import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { markPowers } from "./jats-text";
+import { flatSourceQuote, markPowers } from "./jats-text";
 import { resultLocator, type HeaderQuote } from "./result-locator";
 
 type Provider = "europepmc" | "pubmed";
@@ -128,7 +128,7 @@ export function checkAbstractRow(pmid: string, id: string, row: AbstractRow, doc
   const valid = row.source.section === "abstract" && !row.contextHeader && !row.source.tableHeader;
   return abstractQuotes(id, row).map(({ id: result, location, text }) => ({
     pmid, pmcid: doc.pmcid, provider: doc.provider, sha256: doc.sha256, result, location, quoteHash: sha256(text),
-    status: valid && (!location || /^abstract\b/i.test(location)) && text.trim() && (doc.text.includes(text) || !!doc.marked?.includes(text))
+    status: valid && (!location || /^abstract\b/i.test(location)) && text.trim() && (doc.text.includes(text) || !!doc.marked?.includes(text) || doc.text.includes(flatSourceQuote(text)))
       ? "matched-abstract" as const : "mismatch" as const,
   }));
 }

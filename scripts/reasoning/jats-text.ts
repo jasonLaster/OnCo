@@ -9,8 +9,19 @@ const noteRef = 'xref[ref-type="table-fn"], xref[ref-type="fn"]';
 /** Whether a superscript is the exponent of a power of ten, given the text before it. */
 const tenPower = (base: string, power: string) => /(?:^|[^\d.,])10$/.test(base.trimEnd()) && /^[+−–-]?\s?\d{1,3}$/.test(power.trim());
 
+/** Some JATS sets the sign and the digits of an exponent as two superscripts: join them. */
+function joinSplitExponents(root: Element | DocumentFragment) {
+  for (const sign of root.querySelectorAll("sup")) {
+    const next = sign.nextSibling;
+    if (!/^[+−–-]$/.test(sign.textContent?.trim() ?? "") || next?.nodeName !== "sup") continue;
+    sign.append(...next.childNodes);
+    next.remove();
+  }
+}
+
 /** Write powers of ten as 10^9. textContent would read 10<sup>9</sup> as 109. */
 export function markPowers(root: Element | DocumentFragment) {
+  joinSplitExponents(root);
   for (const el of root.querySelectorAll("sup")) {
     if (el.textContent?.startsWith("^") || el.querySelector(noteRef)) continue;
     if (tenPower(el.previousSibling?.textContent ?? "", el.textContent ?? "")) el.prepend("^");
@@ -24,6 +35,7 @@ export const flattenPowers = (text: string) => text.replace(/(?<=10)\^(?=[+−�
  * spelling only for replaying whole cells quoted before this change. */
 export function prepareTableCells(root: Element) {
   const legacy = new Map<Element, string>();
+  joinSplitExponents(root);
   for (const el of root.querySelectorAll(`sup, ${noteRef}, fn`)) {
     const cell = el.closest("td, th");
     if (el.parentElement?.closest(`sup, ${noteRef}, fn`)) continue;
@@ -83,3 +95,8 @@ export function selectTable<T extends { label: string }>(tables: T[], selector: 
   }
   throw Error(`No table ${selector}; this paper has ${tables.length}`);
 }
+
+/** For a source with no superscript markup (a PDF or DOCX text layer, a plain-text abstract): read the quote's
+ * "× 10^9" and "10^-5" as that source spells them. Any other caret stays, so "10^9" never matches a count of 109. */
+export const flatSourceQuote = (quote: string) =>
+  quote.replace(/(?<=[×✕xX*]\s?10)\^|(?<=10)\^(?=[+−–-]\d)/g, "");

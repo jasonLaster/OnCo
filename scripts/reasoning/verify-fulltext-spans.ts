@@ -21,7 +21,7 @@ import { convexEdition } from "../../src/lib/convex-edition";
 import { loadPoolBundles, poolOverlayPaths } from "../../src/lib/pool-bundle";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { detachTableNote, flattenPowers, markPowers, prepareTableCells, squash } from "./jats-text";
+import { detachTableNote, flatSourceQuote, flattenPowers, markPowers, prepareTableCells, squash } from "./jats-text";
 import { resultLocator, resultQuotes } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
@@ -220,6 +220,14 @@ function figureKey(label: string) {
 const appendixWords = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
 
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
+  const status = classifyAsWritten(source, article, header);
+  // Some sources print a power flat even in their XML (no superscript markup): read the quote that way once.
+  const flat = flatSourceQuote(source.text);
+  if (status !== "mismatch" || flat === source.text) return status;
+  return classifyAsWritten({ ...source, text: flat }, article, header);
+}
+
+function classifyAsWritten(source: Span["source"], article: ReturnType<typeof parseArticle>, header: boolean): Status {
   const { location = "", text } = source;
   // Inline Extended Data tables have their own numbering. Neither an ordinary
   // Table 3 nor an unlabelled table can verify a quote from Extended Data Table 3.
@@ -485,7 +493,7 @@ export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfT
       const pages = pagesOf(file, mode, pdfText);
       for (let i = 0; i < pages.length; i++) {
         if (textChars(pages[i]) < IMAGE_ONLY_CHARS) continue;
-        if (matchesLiteralSpan(span, normalize(pages[i]))) return { file: file.name, page: i + 1, mode };
+        if (matchesLiteralSpan(span, normalize(pages[i])) || matchesLiteralSpan(flatSourceQuote(span), normalize(pages[i]))) return { file: file.name, page: i + 1, mode };
       }
     }
   }

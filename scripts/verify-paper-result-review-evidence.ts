@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { PaperReview } from "../src/lib/paper-result-v2";
 import { readReviews } from "./migrate-paper-results-v2";
+import { flatSourceQuote } from "./reasoning/jats-text";
 import { fetchAbstract, pubmedPmcid, sha256 as digest } from "./reasoning/abstract-source";
 import { fetchArticle, matchesLiteralSpan } from "./reasoning/verify-fulltext-spans";
 
@@ -59,7 +60,7 @@ export function checkEvidence(review: PaperReview, sources: Source[]) {
     Object.entries(review[kind] ?? {}).flatMap(([label, { decision, evidence }]) => {
       if (evidence === undefined) return [];
       const quote = whitespace(evidence);
-      const match = texts.find(s => matchesLiteralSpan(quote, s.text));
+      const match = texts.find(s => matchesLiteralSpan(quote, s.text) || matchesLiteralSpan(flatSourceQuote(quote), s.text));
       const status: "found" | "not-found" | "no-text-available" = match ? "found" : texts.length ? "not-found" : "no-text-available";
       return [{ pmid: review.pmid, kind, label, decision, evidence, status,
         section: match?.section, provider: match?.provider, sha256: match?.sha256, withHeadings: match?.withHeadings }];

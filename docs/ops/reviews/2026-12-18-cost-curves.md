@@ -2404,3 +2404,21 @@ CI is the largest open problem. Run 51099503649 at `cc29f44c0` fails gates, buil
 pushes to `fork/main` deploy. A new type error at `scripts/v3-backfill/check.test.ts(381,56)` stops gates and build.
 The CI thread was sent round 6. A new thread took the exact-name search misses. Pool 865 still has only an assign
 event. Live probe: build `ebe868d4c`, HTTP 200, overview succeeded, 0 of 5 search fallbacks.
+
+## Delta, Tuesday 22 December, 2:55 PM PT
+
+No jobs ran in the last full hour (1 PM PT). The last active hour was 12 PM PT.
+
+| Curve | 12 PM PT | 24-hour median | Previous run (7 AM PT hour) |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.451 | 0.134 | 0.012 |
+| Failed jobs $ | 0.280 | 0.018 | 0 |
+| CPU used of requested | 176.7% | 82.6% | 50.8% |
+| Jobs over memory request | 5.3% | 0% | 0% |
+| Mean job wall seconds | 92 | 120 | 179 |
+| Full-suite runs | 0 | 0 | 0 |
+
+Daily view: agent minutes per pool (34.3 against 22.6) and uncached tokens per verified result (4,289 against
+2,940) are still regressed, and validate p90 is newly regressed (64 s against 34 s). The continual improvement
+manager has taken over from the coordinator. Live probe: HTTP 200, build `00d8eb474`, overview succeeded, 0 of 5
+search fallbacks. The last completed CI runs on main failed.

@@ -1,0 +1,120 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "mpn-platelet-units",
+  "wave": "correction",
+  "graphSlices": {
+    "mpn-treatment": {
+      "claims": [
+        {
+          "id": "mpn-rux-label-dose",
+          "kind": "practice",
+          "situation": {
+            "cancer": "primary-myelofibrosis",
+            "mfRisk": [
+              "intermediate-1",
+              "intermediate-2",
+              "high"
+            ],
+            "mfPlatelets": [
+              "50-to-99",
+              "100-or-more"
+            ]
+          },
+          "intervention": [
+            "ruxolitinib"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "objective-response"
+          },
+          "statement": "For intermediate or high-risk myelofibrosis, the US label gives a starting dose of 5 mg twice daily for immediate-release ruxolitinib when the platelet count is at least 50 × 10^9/L and less than 100 × 10^9/L.",
+          "evidence": [
+            {
+              "direction": "supports",
+              "inference": "regulatory",
+              "applicability": {},
+              "quote": {
+                "label": "US prescribing information for ruxolitinib (Jakafi)",
+                "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1c82580-87ae-11e0-bc84-0002a5d5c51b",
+                "checkedOn": "2026-12-12",
+                "text": "50 x 10^9 /L to less than 100 x 10^9 /L: JAKAFI 5 mg given orally twice daily"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mpn-pacritinib-label",
+          "kind": "practice",
+          "situation": {
+            "cancer": "primary-myelofibrosis",
+            "mfRisk": [
+              "intermediate-1",
+              "intermediate-2",
+              "high"
+            ],
+            "mfPlatelets": [
+              "below-50"
+            ]
+          },
+          "intervention": [
+            "pacritinib"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "objective-response"
+          },
+          "statement": "The US label approves pacritinib for platelet counts below 50 × 10^9/L, on an accelerated basis from spleen shrinkage, pending proof of clinical benefit.",
+          "evidence": [
+            {
+              "direction": "supports",
+              "inference": "regulatory",
+              "applicability": {},
+              "quote": {
+                "label": "US prescribing information for pacritinib (Vonjo)",
+                "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b5ab444-0e1a-4984-99db-76ad11a298ee",
+                "checkedOn": "2026-12-12",
+                "text": "indicated for the treatment of adults with intermediate or high-risk primary or secondary (post-polycythemia vera or post-essential thrombocythemia) myelofibrosis (MF) with a platelet count below 50 × 10^9 /L. This indication is approved under accelerated approval based on spleen volume reduction"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mpn-pacritinib-bleeding",
+          "kind": "safety",
+          "situation": {
+            "cancer": "primary-myelofibrosis",
+            "mfRisk": [
+              "intermediate-1",
+              "intermediate-2",
+              "high"
+            ],
+            "mfPlatelets": [
+              "below-50"
+            ]
+          },
+          "intervention": [
+            "pacritinib"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "adverse-event"
+          },
+          "statement": "With platelet counts below 50 × 10^9/L, serious bleeding occurred in 13% and fatal bleeding in 2% of people treated with pacritinib.",
+          "evidence": [
+            {
+              "direction": "supports",
+              "inference": "regulatory",
+              "applicability": {},
+              "quote": {
+                "label": "US prescribing information for pacritinib (Vonjo)",
+                "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b5ab444-0e1a-4984-99db-76ad11a298ee",
+                "checkedOn": "2026-12-12",
+                "text": "Serious (13%) and fatal (2%) hemorrhages have occurred in VONJO-treated patients with platelet counts <50 x 10^9 /L."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

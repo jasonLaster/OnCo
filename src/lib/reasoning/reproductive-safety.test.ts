@@ -451,6 +451,16 @@ describe("pregnancy coverage across decision models", () => {
     }
   });
 
+  it("traces the tandem consolidation radiation key to the option's NCI evidence", () => {
+    const tandem = option("nbl-tandem");
+    expect(tandem.argumentsFor.map(a => a.claim)).toContain("nbl-consolidation");
+    const evidence = argumentGraph().claims.get("nbl-consolidation")!.evidence;
+    expect(evidence.some(line => line.direction === "supports" &&
+      line.quote?.url === "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq" &&
+      line.quote.text.includes("HSCT and radiation therapy to the site of the primary tumor"))).toBe(true);
+    expect(radiotherapyItems(tandem.intervention.map(interventionKey))).toEqual(["consolidation-radiotherapy"]);
+  });
+
   it("finds current radiation independently of the intervention list and checks both gates", () => {
     const g = argumentGraph();
     const rt = /\b(?:radiotherapy|radiation|irradiation|chemoradiotherapy|chemoradiation|sabr|sbrt|brachytherapy)\b/i;

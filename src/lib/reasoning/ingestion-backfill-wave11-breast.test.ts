@@ -58,7 +58,17 @@ describe("Wave 11I breast eval-real-world backfill", () => {
         expect(unsourcedNumbers(parsed), `${pmid} ${"id" in parsed ? parsed.id : ""}`).toEqual([]);
         if ("id" in parsed && parsed.id) {
           expect(ag.bindings.has(parsed.id), `${parsed.id} bound`).toBe(true);
-          expect(citedByWave11i.has(parsed.id), `${parsed.id} cited`).toBe(true);
+          // POSITIVE kept the three-year binding for provenance. Its live
+          // claim now cites the five-year update. Require the exact history
+          // edge and both bindings, so a disconnected old row still fails.
+          const current = parsed.id === "wave11i-positive-distant-recurrence-3y"
+            ? "wave11i-positive-distant-recurrence-5y" : parsed.id;
+          if (current !== parsed.id) {
+            expect(ag.supersededBy(parsed.id)).toBe(current);
+            expect(ag.bindings.has(current)).toBe(true);
+            expect(citedByWave11i.has(parsed.id)).toBe(false);
+          }
+          expect(citedByWave11i.has(current), `${current} cited`).toBe(true);
         }
       }
     }

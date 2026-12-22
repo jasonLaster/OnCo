@@ -276,11 +276,19 @@ const labelledHR = /\b(OS|PFS|DFS|iDFS|EFS|RFS|overall survival|progression-free
 const interval = /\b(?:\d+(?:[.·]\d+)?\s*(?:%|per\s*cent)\s*)?(?:CI|CrI|confidence interval|credible interval)\s*[:,=]?\s*[\[(]?\s*[−-]?\d+(?:[.·]\d+)?%?\s*(?:to|[-–—,])\s*[−-]?\d+(?:[.·]\d+)?%?/gi;
 const bound = /\b(?:upper|lower) (?:confidence )?(?:bound|limit)\s*(?:of|was|=|:)?\s*\d+(?:[.·]\d+)?%?/gi;
 
+// A percentage can be shared by different endpoints (KEYNOTE-522 seven-year
+// OS and the earlier Asian EFS cut). Bind only the immediately labelled rate
+// and its paired comparator. Leave unlabelled repetitions in the audit.
+const labelledRate = /\b(OS|PFS|DFS|iDFS|EFS|RFS|overall survival|progression-free survival|event-free survival)\s*(?:of|was|=|:)?\s*\d+(?:[.·]\d+)?%(?:\s+(?:vs\.?|versus)\s+\d+(?:[.·]\d+)?%)?/gi;
+const survivalEndpoints = new Set(Object.values(HR_ENDPOINTS));
+
 function points(text: string, endpoint?: string) {
-  return extractStatementNumbers(text.replace(interval, " ").replace(bound, " ").replace(labelledHR, (match, label: string) => {
+  const keepEndpoint = (match: string, label: string) => {
     const key = label.toLowerCase();
     return !endpoint || (HR_ENDPOINTS[key] ?? key.replaceAll(" ", "-")) === endpoint ? match : " ";
-  }));
+  };
+  const prose = text.replace(interval, " ").replace(bound, " ").replace(labelledHR, keepEndpoint);
+  return extractStatementNumbers(endpoint && survivalEndpoints.has(endpoint) ? prose.replace(labelledRate, keepEndpoint) : prose);
 }
 
 const earlierAnalysis = /\b(?:primary|initial|first|original|interim|earlier)(?: interim)? (?:analysis|report|publication|results?|data cut)\b/i;
@@ -419,7 +427,7 @@ export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadl
       if (!c.replaces) continue;
       const head = g.results.get(c.resultId)!.result;
       const current = headlineNumbers(head);
-      const endpoint = head.kind === "relative-effect" ? endpointKey(g, c.resultId) : undefined;
+      const endpoint = head.kind === "relative-effect" || head.kind === "landmark-rate" ? endpointKey(g, c.resultId) : undefined;
       const stated = clauses.map(clause => points(clause, endpoint));
       const updated = stated.some(ns => ns.some(n => current.includes(n)));
       for (const e of c.replaces) {

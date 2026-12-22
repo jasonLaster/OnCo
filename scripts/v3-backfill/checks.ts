@@ -11,12 +11,17 @@ const FOOTNOTE = /^(?!(st|nd|rd|th)$)([a-z]|[*†‡§¶#‖])([, ]{0,2}([a-z]|[
 function unmarked(cell: Element) {
   const copy = cell.cloneNode(true) as Element;
   for (const mark of copy.querySelectorAll('sup, xref[ref-type="table-fn"]')) if (FOOTNOTE.test((mark.textContent ?? "").trim())) mark.remove();
+  // A raised power of ten is part of the number: printed flat, 10³ reads as one hundred and three.
+  for (const up of copy.querySelectorAll("sup"))
+    if (/^[−–-]?\d+$/.test((up.textContent ?? "").trim()) && !up.querySelector("xref") && /(?<![\d.,])10$/.test(up.previousSibling?.textContent ?? "")) up.prepend("^");
   return norm(copy.textContent ?? "");
 }
 /** `head[column]` lists that column's header cells, top down. */
-type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; preSurgery: boolean };
+type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; left: string[]; preSurgery: boolean };
 /** A table note saying its row was counted on fewer patients than the column header. */
 const SHORT_NOTE = /\bexcludes? (\d+|\w+) (\w+ )?patients\b|\bmissing (\d+|one|two|three|four|five|six|seven|eight|nine|ten) values\b/i;
+/** A note saying a counted patient was left out of the rows it marks. */
+const LEFT_OUT = /\bpatients?\b.{0,120}\b(was|were) (not included|excluded)\b/i;
 /** The footnote marks printed on a label: superscripts, table-note links and trailing symbols. */
 const marksOn = (cell: Element) => [...[...cell.querySelectorAll('sup, xref[ref-type="table-fn"]')].map(m => (m.textContent ?? "").trim()),
   (cell.textContent ?? "").trim().match(/[*†‡§¶#‖]+$/)?.[0] ?? ""].filter(Boolean);
@@ -60,6 +65,8 @@ export function parseArticle(xml: string): Article {
     return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads),
       short: all("table-wrap-foot fn", w).filter(n => SHORT_NOTE.test(n.textContent ?? ""))
         .map(n => (n.querySelector("label")?.textContent ?? "").trim()).filter(Boolean),
+      left: all("table-wrap-foot p, table-wrap-foot fn", w).filter(n => LEFT_OUT.test(n.textContent ?? ""))
+        .map(n => (n.querySelector("label, sup")?.textContent ?? "").trim()).filter(Boolean),
       preSurgery: all("table-wrap-foot", w).some(n => /random(ly|i[sz]ed).{0,60}\bbefore surgery\b/i.test(n.textContent ?? "")) };
   });
   // A caption or footnote speaks for its own table or figure.
@@ -281,6 +288,12 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     // A data cut named for the primary analysis of the whole trial is not shown to be a subset's.
     if (e.field === "dataCut" && scope.subset && /\bprimary (\w+ )?analysis\b/i.test(e.quote) && !SUBSET.test(e.quote) && !scope.names(e.quote))
       return "primary analysis cut on a subset";
+    // A trial's final pathology readout is not shown to be the cut or maturity of its measured subgroups.
+    if (["dataCut", "maturity"].includes(e.field) && late.length && late.every(r => r.reportedSubgroup) &&
+        /\bfinal (pCR|analysis of patholog)/i.test(e.quote) && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "final analysis cut on a subset";
+    // An outcome's definition sets the clock of that outcome, not of a risk classification made at baseline.
+    if (e.field === "timeOrigin" && /\bclassification\b/i.test(ep?.label ?? "") && /\b(primary|secondary) (outcome|end[ -]?point)/i.test(e.quote) &&
+        !/classif/i.test(e.quote)) return "another outcome's definition";
     // The whole cohort's follow-up or maturity is not a stratum's. A data cutoff often is the same, so it is left to the reader and auditor.
     if (["followUp", "maturity"].includes(e.field) && (scope.stratum || scope.markerClaim) && !scope.names(e.quote))
       return "quote does not reach a stratum";
@@ -380,6 +393,8 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   // Indented rows elsewhere, but counts set left of their own indented heading: the table's indentation cannot be trusted.
   const inverted = t.rows.some((r, n) => heading(r) && r[0].indented && !!t.rows[n + 1] && !t.rows[n + 1][0]?.indented && !heading(t.rows[n + 1]));
   if (!header && !row[0].indented && inverted && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
+  // A first-column cell spanning several rows names them all, and a row below its top does not carry it.
+  if (!header && row[0].column > 0 && t.rows.slice(0, i).findLast(r => r[0]?.column === 0)?.[0]?.text) return review("row under a spanning label");
   if (!header && /^(\d+|yes|no|nos|other|unknown|missing|not reported|high|intermediate|low)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   // The same words on two rows of one table mean the section that told them apart was lost.
   if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
@@ -404,6 +419,16 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   const above = t.rows.slice(0, i).reverse().find(heading);
   const noted = [row[0], header, above?.[0]].some(c => c?.marks.some(m => t.short.includes(m)));
   if (noted && values.some(v => v.percent === undefined || Number.isInteger(v.percent))) return drop("table note gives a smaller denominator");
+  // Where the mark's note leaves a patient out, one percent that only works on fewer patients shows that arm's section was counted short.
+  const marked = [row[0], header, above?.[0]].some(c => c?.marks.some(m => t.left.includes(m)));
+  let from = i, to = i;
+  while (from > 0 && !heading(t.rows[from - 1])) from--;
+  while (t.rows[to + 1] && !heading(t.rows[to + 1])) to++;
+  const countedShort = (column: number, armN: number) => marked && t.rows.slice(from, to + 1).some(r => {
+    const m = r.find(c => c.column === column)?.text.match(COUNT);
+    return !!m?.[2] && !m[2].startsWith("<") &&
+      Number(m[2]) - 100 * Number(m[1].replace(/,/g, "")) / armN > 0.5 * 10 ** -(m[2].split(".")[1]?.length ?? 0) + 1e-9;
+  });
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");
@@ -424,6 +449,7 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     const decimals = printed?.split(".")[1]?.length ?? 0;
     if ((v.n as number) > armN) return drop("n above the arm size");
     if (v.percent !== undefined && Math.abs(100 * (v.n as number) / armN - (v.percent as number)) > 0.5 * 10 ** -decimals + 1e-9) return drop("percent disagrees with n and arm size");
+    if (countedShort(columns[0].column, armN)) { drop("a sibling row is counted out of fewer patients"); continue; }
     const entry = BaselineEntrySchema.safeParse({ target: "baseline", variable, level, arm: v.arm, n: v.n,
       ...(v.percent === undefined ? {} : { percent: v.percent, decimals }), armN, table: t.label || "Table", basis: "quoted", quote });
     if (!entry.success) return drop("shape");

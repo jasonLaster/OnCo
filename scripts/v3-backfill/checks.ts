@@ -121,10 +121,19 @@ function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3)
     (own && name(o) && own.startsWith(name(o) + ", ")));
 }
 
+const RESPONDERS = /duration of (\w+ )*response|time to (\w+ )*response|responders|with (a )?response\b/i;
+/** Whether the sentence that carries the date is about follow-up or efficacy alone, so its date is not shown to reach harms. */
+function datedForEfficacy(quote: string, date: string) {
+  const dated = quote.split(/(?<=\.)\s+(?=[A-Z])/).filter(s => s.includes(date.slice(0, 4)));
+  return !ALL_ANALYSES.test(quote) && dated.length > 0 && dated.every(s => !/safety|adverse|toxic|cut-?off|(data|database)[ -]lock/i.test(s) &&
+    /follow-?up|efficacy|surviv|response|\b[OP]FS\b|\bOS\b/i.test(s));
+}
+
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
 /** The paper's own result rows, which say what part of its cohort each result is about. */
-export type PaperRow = { id?: string; subgroup?: { definition?: string; containedIn?: string }; source?: { location?: string } };
+export type PaperRow = { id?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
+  subgroup?: { definition?: string; containedIn?: string; formedAt?: string; prespecified?: boolean } };
 const SUBSET = /sub-?(group|set)|post[ -]hoc/i;
 const ALL_ANALYSES = /\ball (\w+ )?analys[ei]s\b/i;
 /** Where an analysis sits: inside a wider group, or reported as a subset of the randomised one, and where it is printed. */
@@ -147,6 +156,9 @@ function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
       const said = new Set(words(quote));
       return ALL_ANALYSES.test(quote) || within.some(r => words(r.subgroup!.definition ?? "").every(w => said.has(w)));
     },
+    // Unplanned groups formed after randomisation, or a post hoc count in one group, are not an intention-to-treat analysis.
+    postHoc: own.some(r => (r.subgroup?.formedAt === "after-randomization" && r.subgroup.prespecified === false) ||
+      (r.analysis === "post-hoc" && r.groupBasis === "single-group")),
     locations: own.map(r => r.source?.location ?? "").filter(Boolean),
   };
 }
@@ -176,7 +188,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "analysisSet" && e.value === "intention-to-treat") {
       const label = (analysis.endpoint ? d.endpoints[analysis.endpoint].label : "") + " " +
         (analysis.population ? d.populations[analysis.population].label : "");
-      if (/duration of (\w+ )*response|time to (\w+ )*response|responders|with (a )?response\b/i.test(label)) return "responders are not intention-to-treat";
+      if (RESPONDERS.test(label)) return "responders are not intention-to-treat";
       if (/response|measurable/i.test(label) && !/respon|measurable/i.test(e.quote)) return "quote does not reach a response analysis";
     }
     const scope = scopeOf(e.id, d, paper);
@@ -194,11 +206,13 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       return "quote does not reach a stratum";
     if (e.field === "analysisSet" && e.value === "intention-to-treat") {
       if (harm && !SAFETY.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a safety analysis";
+      if (scope.postHoc && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a post hoc group";
       if (scope.subset && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
     }
     if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
     if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";
+    if (e.field === "dataCut" && harm && datedForEfficacy(e.quote, String(e.value))) return "date not tied to a safety analysis";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
@@ -217,6 +231,15 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     // A sentence about planned efficacy subgroups says nothing about adverse events by the same groups.
     const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
     if (e.field === "prespecified" && of && SAFETY.test(d.endpoints[of].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
+    if (e.field === "prespecified") {
+      // A plan for interim looks at one endpoint does not plan subgroups of another.
+      if (/\binterim\b/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) && !namesAnalysis(e.quote, of ? d.endpoints[of] : undefined))
+        return "planned interim analysis of another endpoint";
+      // A planned subgroup does not reach an analysis among responders only.
+      const analysis = family.analysis ? d.analyses[family.analysis] : undefined;
+      const label = (of ? d.endpoints[of].label : "") + " " + (analysis?.population ? d.populations[analysis.population].label : "");
+      if (e.value === true && RESPONDERS.test(label) && !/respon/i.test(e.quote)) return "quote does not reach a responder analysis";
+    }
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
     // Any multiplicity sentence, "none was made" included, means nothing on a row with no test.
     if (e.field === "multiplicity") {

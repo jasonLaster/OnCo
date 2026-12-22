@@ -119,7 +119,8 @@ describe("v3 backfill gate", () => {
   });
 
   it("keeps a planned-subgroup sentence off adverse events", () => {
-    const d = base() as never as { endpoints: Record<string, { label: string }>; subgroupFamilies: Record<string, object> };
+    const d = base() as never as { endpoints: Record<string, { label: string }>; subgroupFamilies: Record<string, object>; results: object[] };
+    d.results = [{ ...result, analysis: "x" }];
     d.endpoints.os.label = "Grade 3 adverse events";
     d.subgroupFamilies = { f: { analysis: "x", timing: {}, prespecified: null } };
     const xmlPlanned = xml.replace("</body>", "<p>Subgroups for overall survival were prespecified.</p></body>");
@@ -176,6 +177,38 @@ describe("v3 backfill gate", () => {
     const cut = field("dataCut", "2019-03-14", note);
     expect(run([cut], [{ id: "r1", source: { location: "Results" } }], noted)).toEqual(["note of another table or figure"]);
     expect(run([cut], [{ id: "r1", source: { location: "Table 1" } }], noted)).toEqual([]);
+  });
+
+  it("drops batch 11's borrowed sentences and keeps a stated data cutoff", () => {
+    const itt = "Efficacy was evaluated in the intention-to-treat population.";
+    const fu = "As of March 14, 2019, median follow-up was 30 months. Adverse events occurred in 5 patients.";
+    const all = "The data cutoff for all analyses was March 14, 2019.";
+    const interim = "Interim analyses of OS were planned.", planned = "The preplanned subgroup analysis for previous therapy showed benefit.";
+    const body = parseArticle(xml.replace("<p>", `<p>${[itt, fu, all, interim, planned].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, object>; subgroupFamilies: Record<string, object>; results: object[] };
+    d.results = [{ ...result, analysis: "x" }];
+    d.endpoints.os = { label: "Overall survival", code: "os" };
+    d.endpoints.ae = { label: "Grade 3 adverse events", code: "adverse-event-term" };
+    d.endpoints.dor = { label: "Duration of response" };
+    d.analyses.h = { ...d.analyses.x, endpoint: "ae", analysisSet: "safety" };
+    d.endpoints.death = { label: "Death within 30 days" };
+    d.analyses.r = { ...d.analyses.x, endpoint: "dor" };
+    d.analyses.m = { ...d.analyses.x, endpoint: "death", analysisSet: "safety" };
+    for (const [id, analysis] of [["os", "x"], ["inf", "m"], ["dor", "r"]]) d.subgroupFamilies[id] = { analysis };
+    const run = (raws: unknown[], paper: object[] = []) =>
+      checkEntries(raws, d as never, body, {}, paper as never).dropped.map(x => x.reason);
+    const set = field("analysisSet", "intention-to-treat", itt);
+    expect(run([set], [{ id: "r1", groupBasis: "single-group", analysis: "post-hoc" }])).toEqual(["intention-to-treat on a post hoc group"]);
+    expect(run([set], [{ id: "r1", subgroup: { formedAt: "after-randomization", prespecified: false } }])).toEqual(["intention-to-treat on a post hoc group"]);
+    expect(run([set], [{ id: "r1", subgroup: { formedAt: "after-randomization", prespecified: true } }])).toEqual([]);
+    expect(run([set], [{ id: "r1", groupBasis: "single-group", analysis: "primary" }])).toEqual([]);
+    expect(run([field("dataCut", "2019-03-14", fu, "h")])).toEqual(["date not tied to a safety analysis"]);
+    expect(run([field("dataCut", "2019-03-14", all, "h")])).toEqual([]);
+    const plan = (id: string, quote: string) => ({ ...field("prespecified", true, quote, id), target: "subgroupFamily" });
+    expect(run([plan("os", interim)])).toEqual([]);
+    expect(run([plan("inf", interim)])).toEqual(["planned interim analysis of another endpoint"]);
+    expect(run([plan("dor", planned)])).toEqual(["quote does not reach a responder analysis"]);
+    expect(run([plan("os", planned)])).toEqual([]);
   });
 
   it("drops denominator rows and rows that lost the section telling them apart", () => {

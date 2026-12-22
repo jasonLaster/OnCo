@@ -149,9 +149,16 @@ function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3)
 }
 
 const RESPONDERS = /duration of (\w+ )*response|time to (\w+ )*response|responders|with (a )?response\b/i;
+const EFFICACY_SET = /\befficacy[- ](evaluable|population|analysis set)\b/i;
+/** "P values for multiple comparisons were adjusted by X" does not say which comparisons. */
+const WHICHEVER_COMPARISONS = /^(all )?p[ -]values? for multiple comparisons\b/i;
+/** The paper calling itself a planned analysis does not show that each cut inside one of its strata was planned. */
+const PLANNED_STUDY = /\b(this|the present) (study|analysis|report) (was|is) (a |the )pre-?(planned|specified)\b/i;
 /** Whether the sentence that carries the date is about follow-up or efficacy alone, so its date is not shown to reach harms. */
 function datedForEfficacy(quote: string, date: string) {
   const dated = quote.split(/(?<=\.)\s+(?=[A-Z])/).filter(s => s.includes(date.slice(0, 4)));
+  // A cut given for the efficacy set is not the harms', even when the sentence calls it a cut-off.
+  if (!ALL_ANALYSES.test(quote) && dated.length > 0 && dated.every(s => EFFICACY_SET.test(s) && !/safety|adverse|toxic/i.test(s))) return true;
   return !ALL_ANALYSES.test(quote) && dated.length > 0 && dated.every(s => !/safety|adverse|toxic|cut-?off|(data|database)[ -]lock/i.test(s) &&
     /follow-?up|efficacy|surviv|response|\b[OP]FS\b|\bOS\b/i.test(s));
 }
@@ -203,6 +210,8 @@ function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
     // Unplanned groups formed after randomisation, or a post hoc count in one group, are not an intention-to-treat analysis.
     postHoc: own.some(r => (r.subgroup?.formedAt === "after-randomization" && r.subgroup.prespecified === false) ||
       (r.analysis === "post-hoc" && r.groupBasis === "single-group")),
+    // Every paper row behind it is a level inside a wider group.
+    level: own.length > 0 && within.length === own.length,
     locations: own.map(r => r.source?.location ?? "").filter(Boolean),
   };
 }
@@ -348,7 +357,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "analysisSet" && e.value === "intention-to-treat") {
       if (harm && !SAFETY.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a safety analysis";
       if (scope.postHoc && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a post hoc group";
-      if (scope.subset && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
+      if ((scope.subset || scope.level) && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
       // Those with a sample to measure, or who finished or left treatment, are not named by a paper-wide sentence.
       const ids = new Set(late.map(r => (r as { id?: string }).id));
       const measured = paper.filter(r => ids.has(r.id));
@@ -390,6 +399,8 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
     if (e.field === "prespecified" && of && SAFETY.test(d.endpoints[of].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
     if (e.field === "prespecified") {
+      const of_ = family.analysis ? d.analyses[family.analysis] : undefined;
+      if (e.value === true && PLANNED_STUDY.test(e.quote) && of_ && partOfAnother(of_, d)) return "planned study, not this cut of a stratum";
       // A plan for interim looks at one endpoint does not plan subgroups of another.
       if (/\binterim\b/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) && !namesAnalysis(e.quote, of ? d.endpoints[of] : undefined))
         return "planned interim analysis of another endpoint";
@@ -407,6 +418,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
     // Any multiplicity sentence, "none was made" included, means nothing on a row with no test.
     if (e.field === "multiplicity") {
+      if (WHICHEVER_COMPARISONS.test(e.quote)) return "multiplicity sentence names no comparison";
       const own = rows(d, family.analysis, e.id);
       if (own.length && !own.some(tested)) return "no tested comparison for multiplicity";
       // A sentence about P values says nothing on an update of an earlier result that prints none.

@@ -1,0 +1,112 @@
+{
+ "pmid": "31175807",
+ "pmcid": "PMC6736441",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-ec916d8c5ad2c62c",
+   "field": "dataCut",
+   "value": "2016-09-30",
+   "basis": "inferred",
+   "quote": "Cancer incidence and all mortality data, with periodic NDI matching, are included here through 30 September, 2016, the most recent time for which NDI data are complete."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-16aef15843e32067",
+   "field": "dataCut",
+   "value": "2016-09-30",
+   "basis": "inferred",
+   "quote": "Cancer incidence and all mortality data, with periodic NDI matching, are included here through 30 September, 2016, the most recent time for which NDI data are complete."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ec916d8c5ad2c62c",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 1649
+   },
+   "basis": "inferred",
+   "quote": "Also over the cumulative follow-up, in exploratory analyses (not shown in Figure 2), HRs (95% CIs) are 0.90 (0.82, 1.00) for diabetes requiring oral agents followed by death, with 610 and 1039 deaths in the intervention and comparison groups; and 0.65 (0.52, 0.82) for diabetes requiring insulin followed by death, with 106 and 248 deaths in the intervention and comparison groups."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-16aef15843e32067",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 354
+   },
+   "basis": "inferred",
+   "quote": "Also over the cumulative follow-up, in exploratory analyses (not shown in Figure 2), HRs (95% CIs) are 0.90 (0.82, 1.00) for diabetes requiring oral agents followed by death, with 610 and 1039 deaths in the intervention and comparison groups; and 0.65 (0.52, 0.82) for diabetes requiring insulin followed by death, with 106 and 248 deaths in the intervention and comparison groups."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-150246c82468c014",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 13.4,
+     "scale": "years"
+    }
+   },
+   "basis": "quoted",
+   "quote": "The median cumulative follow-up duration is 13.4 y for adjudicated CVD outcomes and 19.6 y for other outcomes."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-939adcc49b56e809",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 13.4,
+     "scale": "years"
+    }
+   },
+   "basis": "quoted",
+   "quote": "Monitored outcomes and other important outcomes in the Women's Health Initiative Dietary Modification trial among participants (n = 43,232) without prior CVD (3947 participants excluded based on missing hypertension status at baseline) during the 8.5-y (median) intervention phase (A, C), and over cumulative follow-up (B, D) of 13.4 y for adjudicated CVD outcomes and 19.6 y for other outcomes, stratified by baseline hypertension status (A, B: normotensive, compared with C, D: hypertensive)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1b6df36a9b73b8d8",
+   "field": "prespecified",
+   "value": false,
+   "basis": "inferred",
+   "quote": "The CHD analyses (7) provided evidence of postrandomization confounding by statin use among participants with prior cardiovascular disease (CVD) or hypertension at enrollment. Accordingly, we also present analyses, for all clinical outcomes considered, that stratify on baseline hypertension status among participants without prior CVD."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1b6df36a9b73b8d8",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "HRs contrasting the intervention and comparison groups are estimated using Cox regression with baseline rates stratified on age group, race/ethnicity, hysterectomy status, prior history of the outcome under analysis (if applicable), randomization status in the WHI hormone therapy trials (estrogen-alone, estrogen-alone placebo, estrogen plus progestin, estrogen plus progestin placebo, not randomized), and study phase (intervention and postintervention; time-dependent)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1b6df36a9b73b8d8",
+   "field": "multiplicity",
+   "value": "The magnitude of the 30% reduction in CHD benefit in the healthy, normotensive participant subset could be influenced by subgroup multiple testing issues.",
+   "basis": "quoted",
+   "quote": "The magnitude of the 30% reduction in CHD benefit in the healthy, normotensive participant subset (7) could be influenced by subgroup multiple testing issues."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1b6df36a9b73b8d8",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Figure 3 shows results for these same outcomes, stratified by whether participants without prior CVD were normotensive (54%) or hypertensive (46%) at enrollment."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1b6df36a9b73b8d8",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Figure 3 shows results for these same outcomes, stratified by whether participants without prior CVD were normotensive (54%) or hypertensive (46%) at enrollment."
+  }
+ ]
+}

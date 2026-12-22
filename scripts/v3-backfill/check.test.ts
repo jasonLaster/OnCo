@@ -71,6 +71,27 @@ describe("v3 backfill gate", () => {
       a.startsWith("clock") ? -1 : b.startsWith("clock") ? 1 : 0));
   });
 
+  it("drops general sentences stretched over a stratum, a harm or unnamed comparisons", () => {
+    const itt = "Overall survival was analysed in the intention-to-treat population.";
+    const cut = "At data cut-off (March 14, 2019) the efficacy-evaluable population was 80. Adverse events were mild.";
+    const study = "This study was the preplanned analysis.";
+    const many = "P values for multiple comparisons were adjusted by the Benjamini-Hochberg method.";
+    const article = parseArticle(xml.replace("</body>", `<p>${cut} ${study} ${many}</p></body>`));
+    const d = base() as never as Record<string, Record<string, unknown>>;
+    d.populations = { all: { label: "Trial" }, old: { label: "Trial, older" } };
+    d.endpoints = { os: { label: "Overall survival" }, ae: { label: "Adverse events" } };
+    d.analyses = { x: { arms: ["a"], endpoint: "os", population: "all" }, y: { arms: ["a"], endpoint: "os", population: "old" },
+      h: { arms: ["a"], endpoint: "ae", population: "all" } };
+    d.subgroupFamilies = { f: { analysis: "y" } };
+    d.results = { r1: { id: "r1", analysis: "y" } } as never;
+    const paper = [{ id: "r1", subgroup: { definition: "Older", containedIn: "r0" } }];
+    const family = (name: string, value: unknown, quote: string) => ({ target: "subgroupFamily", ids: ["f"], field: name, value, basis: "quoted", quote });
+    expect(checkEntries([field("analysisSet", "intention-to-treat", itt, "y"), field("dataCut", "2019-03-14", cut, "h"),
+      family("prespecified", true, study), family("multiplicity", "Benjamini-Hochberg method", many)], d as never, article, undefined, paper)
+      .dropped.map(x => x.reason)).toEqual(["intention-to-treat on a subset", "date not tied to a safety analysis",
+      "planned study, not this cut of a stratum", "multiplicity sentence names no comparison"]);
+  });
+
   it("drops what it cannot show", () => {
     const cut = "The database cutoff for the primary analysis was March 14, 2019.";
     expect(reasons([

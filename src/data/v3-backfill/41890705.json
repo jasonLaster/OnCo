@@ -1,0 +1,334 @@
+{
+ "pmid": "41890705",
+ "pmcid": "PMC13014643",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-be44b14c2bb7779d",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "inferred",
+   "quote": "The primary objective was OS (time from randomization to death from any cause) using intention-to-treat analysis."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-0fd178a46a3ae066",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "inferred",
+   "quote": "Among 727 patients (standard, n = 363; clofarabine, n = 364), there was no difference in CR/CRi (50%) or IM (8.5%) rates."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-8e0cb1a5d83dad40",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "inferred",
+   "quote": "All patients, including 30 ineligible and 10 patients who did not start induction therapy, were included in the primary efficacy analysis."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-be44b14c2bb7779d",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 58.6,
+     "scale": "months"
+    }
+   },
+   "basis": "quoted",
+   "quote": "With a median follow-up of 58.6 months among living patients, OS following standard therapy (vs clofarabine) at 1, 2, and 5 years was 51.4% (vs 44.7%), 33.5% (vs 21.9%), and 16.1% (vs 11.9%), respectively."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1f0b129bc49bd20a",
+   "field": "stratificationFactor",
+   "value": true,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1f0b129bc49bd20a",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-335fb9e2a6ec903d",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-335fb9e2a6ec903d",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Diagnostic BM or PB samples were submitted at registration and at the time of achieving CR/CRi to the E-A Leukemia Translational Research Laboratory (LTRL; coauthors E.P., J.R., F.G.-B.), and AML diagnosis was confirmed by central pathology review (coauthor D.A.A.). Conventional cytogenetic studies were performed locally, and karyotypes centrally reviewed by the E-A Cytogenetics Committee (coauthor Y.Z.) and assigned to risk categories according to the European LeukemiaNet 2017 guidelines,15 incorporating modifications in the updated classification of the UK National Cancer Research Institute Adult Leukaemia Working Group.16"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-9b48fe63982e3f09",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "In contrast, OS after clofarabine was not inferior in important prespecified patient subgroups, including patients aged ≥70 years and those with tAML."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-57b54169a0055e01",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "In contrast, OS after clofarabine was not inferior in important prespecified patient subgroups, including patients aged ≥70 years and those with tAML."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-57b54169a0055e01",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-be8728602d988e4f",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "Figure 3.Weighted survival curves (Kaplan-Meier) for prespecified patient subgroups. (A) Patients aged 60 to 69 years; (B) de novo AML; (C) intermediate-risk cytogenetics; (D) adverse-risk cytogenetics."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-be8728602d988e4f",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-be8728602d988e4f",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Conventional cytogenetic studies were performed locally, and karyotypes centrally reviewed by the E-A Cytogenetics Committee (coauthor Y.Z.) and assigned to risk categories according to the European LeukemiaNet 2017 guidelines,15 incorporating modifications in the updated classification of the UK National Cancer Research Institute Adult Leukaemia Working Group.16"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-cc3be278e664ad04",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-cc3be278e664ad04",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "FLT3-ITD testing was performed centrally on baseline samples at the LTRL as previously described (E.P. and J.R.).18"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-05f504945ca90174",
+   "field": "stratificationFactor",
+   "value": true,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-10f64b025e91a61a",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-10f64b025e91a61a",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Conventional cytogenetic studies were performed locally, and karyotypes centrally reviewed by the E-A Cytogenetics Committee (coauthor Y.Z.) and assigned to risk categories according to the European LeukemiaNet 2017 guidelines,15 incorporating modifications in the updated classification of the UK National Cancer Research Institute Adult Leukaemia Working Group.16"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-32203bfd68cc0cdd",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-32203bfd68cc0cdd",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Conventional cytogenetic studies were performed locally, and karyotypes centrally reviewed by the E-A Cytogenetics Committee (coauthor Y.Z.) and assigned to risk categories according to the European LeukemiaNet 2017 guidelines,15 incorporating modifications in the updated classification of the UK National Cancer Research Institute Adult Leukaemia Working Group.16"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-21335dfbbfca7b58",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-21335dfbbfca7b58",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Conventional cytogenetic studies were performed locally, and karyotypes centrally reviewed by the E-A Cytogenetics Committee (coauthor Y.Z.) and assigned to risk categories according to the European LeukemiaNet 2017 guidelines,15 incorporating modifications in the updated classification of the UK National Cancer Research Institute Adult Leukaemia Working Group.16"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-fe5ec709d7820b92",
+   "field": "stratificationFactor",
+   "value": true,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-fe5ec709d7820b92",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-f483f2c75bcdfdde",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1d2cbfa005daad65",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-1d2cbfa005daad65",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-c987dcfdb9b21636",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-c987dcfdb9b21636",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "AML arising from an antecedent hematologic disorder (ie, secondary AML [sAML] after prior myelodysplastic syndrome or myeloproliferative neoplasm) or after prior exposure to chemotherapy or radiation therapy (ie, therapy-related AML [tAML]) was allowed"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-e2b222eacafd20b3",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-e2b222eacafd20b3",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "FLT3-ITD testing was performed centrally on baseline samples at the LTRL as previously described (E.P. and J.R.).18"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-2153923447802883",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-2153923447802883",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "FLT3-ITD testing was performed centrally on baseline samples at the LTRL as previously described (E.P. and J.R.).18"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3ee34ddef35a517d",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3ee34ddef35a517d",
+   "field": "timing.at",
+   "value": "post-treatment",
+   "basis": "inferred",
+   "quote": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-04897d6630f1230f",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-04897d6630f1230f",
+   "field": "timing.at",
+   "value": "post-treatment",
+   "basis": "inferred",
+   "quote": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-eafccb00043fd888",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "age (60-69 vs ≥70 years) and presence of either tAML or sAML were used as stratification criteria at randomization."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-eafccb00043fd888",
+   "field": "timing.at",
+   "value": "post-treatment",
+   "basis": "inferred",
+   "quote": "A total of 161 patients who achieved CR/CRi (49.2% of the CR/CRi cohort) were evaluable for MRD assessment (see “Methods”)."
+  }
+ ]
+}

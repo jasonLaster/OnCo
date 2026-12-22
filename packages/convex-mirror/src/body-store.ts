@@ -7,7 +7,7 @@
  *
  *   ONCO_BODY_STORE   the store file; "off" fetches every body (a full readback from the server).
  */
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, openSync, writeSync, closeSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -71,3 +71,29 @@ export function saveBodies(file: string | undefined, bodies: Iterable<[string, s
     rmSync(tmp, { force: true });
   }
 }
+
+/**
+ * The store for one export or cut: `get` returns a stored body only when it hashes to its rev, and `save` keeps the
+ * bodies this run used or fetched. Without a file (tests, ONCO_BODY_STORE=off) every body comes from the server.
+ */
+export function openBodies(file: string | undefined) {
+  const known = loadBodies(file);
+  const used = new Map<string, string>();
+  return {
+    get(rev: string): string | undefined {
+      const body = used.get(rev) ?? known.get(rev);
+      if (body === undefined || createHash("sha256").update(body).digest("hex") !== rev) return;
+      used.set(rev, body);
+      return body;
+    },
+    add(rev: string, body: string) {
+      used.set(rev, body);
+    },
+    /** Bytes of list rows and bodies that came from the server, for the download record. */
+    fetchedBytes: 0,
+    save() {
+      saveBodies(file, used);
+    },
+  };
+}
+export type BodyStore = ReturnType<typeof openBodies>;

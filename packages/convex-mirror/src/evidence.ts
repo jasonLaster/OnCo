@@ -5,7 +5,9 @@
  */
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
-import { byteBatches, mapPool, sha256Hex, type RpcClient } from "./client";
+import { bodyStorePath, openBodies, type BodyStore } from "./body-store";
+import { byteBatches, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
+import { recordDownload } from "./shared-cache";
 import {
   contentId,
   contentKeysFromIds,
@@ -265,10 +267,14 @@ function canonicalEditionLine(row: LiveHead, bodyJson: string): string {
   return `{"body":${bodyJson},${canonical(fields).slice(1)}\n`;
 }
 
-async function fetchBodiesVerified(client: RpcClient, rows: readonly LiveHead[]): Promise<Map<string, string>> {
+async function fetchBodiesVerified(client: RpcClient, rows: readonly LiveHead[], store?: BodyStore): Promise<Map<string, string>> {
+  const bodies = new Map<string, string>();
   const sizes = new Map<string, number>();
+  if (store) store.fetchedBytes += Buffer.byteLength(JSON.stringify(rows));
   for (const r of rows) {
-    if (!sizes.has(r.rev)) sizes.set(r.rev, r.bytes ?? 64 * 1024);
+    const held = store?.get(r.rev);
+    if (held !== undefined) bodies.set(r.rev, held);
+    else if (!sizes.has(r.rev)) sizes.set(r.rev, r.bytes ?? 64 * 1024);
   }
   const batches: string[][] = [];
   let batch: string[] = [];
@@ -284,7 +290,6 @@ async function fetchBodiesVerified(client: RpcClient, rows: readonly LiveHead[])
   }
   if (batch.length > 0) batches.push(batch);
 
-  const bodies = new Map<string, string>();
   const fetched = await mapPool(batches, 4, async revs => {
     const list = await client<string[]>("bodies", { revs });
     return revs.map((rev, i) => [rev, list[i]] as const);
@@ -293,12 +298,14 @@ async function fetchBodiesVerified(client: RpcClient, rows: readonly LiveHead[])
     for (const [rev, body] of pairs) {
       if (sha256Hex(body) !== rev) throw new Error(`Body SHA-256 mismatch for revision ${rev}`);
       bodies.set(rev, body);
+      store?.add(rev, body);
+      if (store) store.fetchedBytes += Buffer.byteLength(body);
     }
   }
   return bodies;
 }
 
-async function exportEditionInMemory(client: RpcClient, seq: number) {
+async function exportEditionInMemory(client: RpcClient, seq: number, store: BodyStore) {
   const kinds = await client<string[]>("kinds");
   const files: Array<{ kind: string; name: string; rows: number; bytes: number; sha256: string }> = [];
   const contentLines: string[] = [];
@@ -320,7 +327,7 @@ async function exportEditionInMemory(client: RpcClient, seq: number) {
     if (new Set(rows.map(r => r.key)).size !== rows.length) {
       throw new Error(`Duplicate live key in edition export for kind ${kind}`);
     }
-    const bodies = await fetchBodiesVerified(client, rows);
+    const bodies = await fetchBodiesVerified(client, rows, store);
     let data = "";
     for (const r of rows) data += canonicalEditionLine(r, bodies.get(r.rev)!);
     if (rows.length > 0) {
@@ -358,11 +365,15 @@ export async function cutAndPublishEdition(client: RpcClient, publish = true, ex
     );
   }
   const seq = tip.seq;
-  const a = await exportEditionInMemory(client, seq);
-  const b = await exportEditionInMemory(client, seq);
+  // Both exports list the rows from the server; a body, named by its own hash, is fetched at most once.
+  const store = openBodies(bodyStorePath(REPO_ROOT));
+  const a = await exportEditionInMemory(client, seq, store);
+  const b = await exportEditionInMemory(client, seq, store);
   if (a.manifestSha256 !== b.manifestSha256) {
     throw new Error(`Edition ${seq} is not deterministic: ${a.manifestSha256} vs ${b.manifestSha256}`);
   }
+  store.save();
+  recordDownload({ dataset: "readback", sha: a.manifestSha256, bytes: store.fetchedBytes, rows: a.rows });
   const recorded = await client<Record<string, unknown>>("record", {
     seq,
     manifestSha256: a.manifestSha256,
@@ -921,7 +932,8 @@ export async function pages<T>(
     cursor = page.continueCursor;
   }
 }
-export async function exportEdition(client: RpcClient, seq: number, out: string, between?: () => Promise<void>) {
+/** Reads every body from the server unless a cut passes its store: a backup export stays a full readback. */
+export async function exportEdition(client: RpcClient, seq: number, out: string, between?: () => Promise<void>, store?: BodyStore) {
   mkdirSync(out, { recursive: true });
   const files: EditionFile[] = [],
     content: string[] = [];
@@ -931,7 +943,7 @@ export async function exportEdition(client: RpcClient, seq: number, out: string,
     between = undefined;
     rows.sort(order);
     if (new Set(rows.map((r) => r.key)).size !== rows.length) throw Error("Two live revisions of one record in " + kind);
-    const bodies = await fetchBodiesVerified(client, rows);
+    const bodies = await fetchBodiesVerified(client, rows, store);
     const data = rows.map((r) => canonicalEditionLine(r, bodies.get(r.rev)!)).join("");
     const name = kind + ".ndjson";
     const sha256 = writeVerified(join(out, name), data);
@@ -1013,9 +1025,10 @@ export async function cut(client: RpcClient, out: string, publish = false, reuse
   const { seq, published } = await client<Tip>("tip");
   const known = reuse ? await client<EditionSummary | null>("edition", { seq }) : null;
   const exportSeconds: number[] = [];
+  const store = openBodies(bodyStorePath(REPO_ROOT));
   const run = async (name: string) => {
     const start = performance.now();
-    const result = await exportEdition(client, seq, join(out, name));
+    const result = await exportEdition(client, seq, join(out, name), undefined, store);
     exportSeconds.push(elapsed(start));
     return result;
   };
@@ -1023,6 +1036,8 @@ export async function cut(client: RpcClient, out: string, publish = false, reuse
   const expected = known?.manifestSha256 ?? (await run("b")).manifestSha256;
   if (a.manifestSha256 !== expected || readEdition(join(out, "a")).digest !== expected)
     throw Error(`Edition ${seq} does not match the recorded or repeated export`);
+  store.save();
+  recordDownload({ dataset: "readback", sha: a.manifestSha256, bytes: store.fetchedBytes, rows: a.rows });
   const summary = without(a, "files");
   const { recorded } = known ? { recorded: false } : await client<{ recorded: boolean }>("record", summary);
   const publication = publish ? await publishEdition(client, a, published) : undefined;

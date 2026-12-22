@@ -35,6 +35,7 @@ limit (5 times on 20 December).
 | Modal run | one full download a job | none: datasets are seeded from a Modal volume |
 | Another local checkout | full download | copied from `~/.cache/onco/convex-edition` |
 | New edition, anywhere | 335 MB | 53 MB plus new bodies (measured on Edition 59) |
+| `evidence-cli cut --publish` | the edition exported twice, about 670 MB | two row listings and the new bodies; a real export of Edition 59 fetched 53 MB and matched its lock |
 | New site lock | 117 MB | only the tables whose SHA-256 changed (not on a `--write-lock` cut) |
 | Explorer sync hashes | several hundred MB (estimate from the 350 MB entity table) | none when this machine synced last |
 | Vercel | none | none: the Explorer does not materialize, and the root project is not built from the fork |
@@ -42,7 +43,9 @@ limit (5 times on 20 December).
 ## Still open
 
 - A checkout on a commit older than 22 December still downloads in full when it materializes locally.
-- An export still lists every live row (about 53 MB). A query by changed sequence would remove most of it.
+- The Edition 60 cut of 22 December ran before the `evidence-cli` change and read the edition in full.
+- `evidence-cli export` still reads every body, so a backup is a full readback. `ONCO_BODY_STORE=off` does the same for a cut.
+- An export still lists every live row (about 53 MB, so about 106 MB a cut). A query by changed sequence would remove most of it.
 - A `--write-lock` site cut reads all nine tables, because the server publishes no per-table hash.
 - The Argument certificate workflow does not wait for CI's cache, so a lock change costs one extra fetch.
 - `searchClaims` scans too much for broad filters. It is a reliability fault more than a cost.

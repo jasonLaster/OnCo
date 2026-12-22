@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
+import { openBodies } from "./body-store";
 import { appendFileSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -938,4 +939,27 @@ test("O.1-O.3: a plan with a paper's positions duplicated or missing is refused 
   await expect(planAssembled(fake([]), twoAtZero)).rejects.toThrow(/do not hold positions/);
   const fine = await planShadow(fake([]), ["paper-result"], [at0(PFS, 1), at0(OS, 0)], undefined, { fullSnapshot: true });
   expect(fine.dirty.map((r) => r.ordinal).sort()).toEqual([0, 1]);
+});
+test("an export with a body store asks only for bodies it does not hold, and writes the same edition", async () => {
+  const file = path("store.gz");
+  const rows = fixture();
+  let asked = 0;
+  const counting = (() => {
+    const inner = fake(rows);
+    return (async (op: string, args: Record<string, unknown>) => {
+      if (op === "bodies") asked += (args.revs as string[]).length;
+      return inner(op, args);
+    }) as RpcClient;
+  })();
+  const first = openBodies(file);
+  const a = await exportEdition(counting, 1, path("a"), undefined, first);
+  expect(asked).toBeGreaterThan(0);
+  asked = 0;
+  // The second export of a cut: same store, nothing fetched, same manifest.
+  expect((await exportEdition(counting, 1, path("b"), undefined, first)).manifestSha256).toBe(a.manifestSha256);
+  first.save();
+  // The next cut, another process.
+  expect((await exportEdition(counting, 1, path("c"), undefined, openBodies(file))).manifestSha256).toBe(a.manifestSha256);
+  expect(asked).toBe(0);
+  expect(a.manifestSha256).toBe((await exportEdition(fake(rows), 1, path("d"))).manifestSha256);
 });

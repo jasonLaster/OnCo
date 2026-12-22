@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { envelopesWave24ThoracicBreastGynae as rows } from "@/data/reasoning/envelopes-wave24-thoracic-breast-gynae";
-import { evaluateEnrolmentEnvelope } from "./enrolment-envelope";
+import { evaluateEnrolmentEnvelope, resolveCohortEnvelope } from "./enrolment-envelope";
 import { envelopeGraph } from "./tumor-board";
 
 describe("Thoracic, breast and gynaecological protocols", () => {
@@ -9,10 +9,24 @@ describe("Thoracic, breast and gynaecological protocols", () => {
     expect(new Set(rows.map(r => r.nctId)).size).toBe(29);
     expect(rows.find(r => r.nctId === "NCT00262847")?.cohortId).toBe("gog218-itt");
     const graph = envelopeGraph(argumentGraph());
-    const brain = (id: string) => evaluateEnrolmentEnvelope(graph, id, { cnsMetastasisStatus: ["stable-treated"] })
+    const brain = (id: string, cohorts = graph.cohorts) => evaluateEnrolmentEnvelope({ cohorts }, id, { cnsMetastasisStatus: ["stable-treated"] })
       .findings.find(f => f.criterion === "cns")?.fit;
     expect(brain("gog218-throughout")).toBe("outside");
-    expect(brain("icon7-high")).toBe("not-stated");
+    // ICON7 now has its own exclusion (NCT00483782). Both protocols exclude
+    // brain metastases, so identical answers alone cannot detect cross-talk.
+    const icon = resolveCohortEnvelope(graph, "icon7-high");
+    expect(icon).toMatchObject({ from: "icon7-itt", inherited: true });
+    expect(icon.envelope?.sources).toContainEqual(expect.objectContaining({
+      url: "https://clinicaltrials.gov/study/NCT00483782",
+      text: "No history or clinical suspicion of brain metastases or spinal cord compression",
+    }));
+    expect(brain("icon7-high")).toBe("outside");
+    // Recreate the original missing-protocol case. GOG-218 must never
+    // supply the missing bound just because the two trials share a page.
+    const withoutIcon = new Map(graph.cohorts);
+    withoutIcon.set("icon7-itt", { ...withoutIcon.get("icon7-itt")!, envelope: undefined });
+    expect(brain("gog218-throughout", withoutIcon)).toBe("outside");
+    expect(brain("icon7-high", withoutIcon)).toBe("not-stated");
     expect(brain("ovrec-aurelia")).toBe("not-stated");
   });
 

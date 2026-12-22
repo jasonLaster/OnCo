@@ -691,6 +691,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       ids.forEach(e => endpointHints.add(e));
     }
   }
+  // In a trial survival question, avoid filling the card with response
+  // or toxicity results. Keep the explicit DFS, PFS and EFS readings above.
+  if (trials.size && !endpointHints.size && /\bsurvival\b/.test(text)) endpointHints.add("overall-survival");
   const wantAbsence = ABSENCE_CUE.test(text);
   const sequence = SEQUENCE_CUE.test(text);
 
@@ -767,6 +770,12 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const interventionTopics = topicHits.filter(h => !p.stratumCues.some(cue => cue.value === h.id));
   const intervention = [...hits, ...interventionTopics].filter((h) => h.kind !== "cancer" && h.kind !== "trial").map((h) => ` ${tokens.slice(h.at, h.at + h.len).join(" ")} `);
   const named = namedStrata(question, p.stratumCues, intervention);
+  // Positive nodes after treatment refer to residual nodal disease.
+  // A positive needle sample before treatment does not establish that.
+  const residualNodes = /\b(?:positive (?:lymph )?nodes|nodes (?:remain |still )?positive) after (?:neoadjuvant|preoperative)\b/.test(text);
+  if (residualNodes) named.set("postNeoadjuvantPathNodes", new Set(["ypN-micro", "ypN-macro"]));
+  const afterPcr = !residual && PCR.some(phrase => phraseAt(tokens, phrase).some(i => ["after", "following", "post"].includes(tokens[i - 1])));
+  if (afterPcr) named.set("pathologicResponse", new Set(["pcr"]));
   const stratumOk = (c: ReasoningClaim) => !contradictsNamed(c.strata, named);
   // A trial named by one of its several names (KEYNOTE-189 of KEYNOTE-024 and KEYNOTE-189) is about the claims that carry
   // that name, not the ones that carry only its sibling's.
@@ -889,6 +898,10 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       const unasked = claimTopics.filter((t) => !topics.has(t) && !questionFamilies.includes(familyOf(t)));
       score += 1.5 + 3 * Math.min(primaryExact, 2) + 0.75 * Math.min(exactTopics.length - primaryExact, 2) - Math.min(1.5, 0.5 * unasked.filter((t) => !CONTEXT_TOPICS.has(t)).length + 0.25 * unasked.filter((t) => CONTEXT_TOPICS.has(t)).length) + Math.min(4, rare / 3);
       // After neoadjuvant chemotherapy with the nodes cleared: the claims about that setting, not the ones about surgery first.
+      // Distinguish safety from the probability of achieving a pregnancy,
+      // and searches for ongoing trials from extrapolations about benefit.
+      if (wantAbsence && c.kind === "absence" && c.ongoingTrials?.length && c.modelCited) score += 1.5;
+      if (residualNodes && c.strata?.postNeoadjuvantPathNodes) score += 2.5;
       if (nodalResponse && c.phase?.length) score += c.phase.some((v) => /neoadjuvant/.test(v)) ? 2.5 : -2.5;
       // Leaving something out is shown safe, or not, by a result that found no difference or noninferiority.
       // When the question asks whether radiotherapy can be omitted, fractionation-schedule comparisons rank below omission trials.
@@ -903,7 +916,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     if (directClaims.has(c.id)) score += 4;
     // A drug in a setting, or whether a procedure can be omitted, asks about a decision.
     // For other procedure questions (distance, timing, etc.), leave the specific result first.
-    const decisionQuestion = (D.length === 1 && settingCue) || (!D.length && topicOk && omission);
+    const decisionQuestion = (D.length === 1 && (settingCue || /\bsurvival\b/.test(text))) || (!D.length && topicOk && omission);
     if (c.modelCited && !T.length && decisionQuestion) score += 1.5;
     // Giving or comparing the named drugs itself, not merely mentioning them; and, between claims of one trial, the one with more lines.
     const core = c.core ?? c.drugs;
@@ -919,10 +932,11 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     else if (c.kind === "effect") score += wantAbsence ? 0 : 0.5;
     // For a named trial, efficacy takes precedence over the generic combination safety bonus unless safety was asked.
     // Prefer the trial's model-cited and updated estimates when the question leaves the endpoint open.
-    if (trialHit && !safetyAsked && c.kind === "effect") {
+    if ((trialHit || (T.length && D.length >= 2 && allDrugs)) && !safetyAsked && c.kind === "effect") {
       score += (efficacyAsked ? 2 : 1.5) + (c.modelCited ? 1 : 0);
       if (c.heads.some(id => T.includes(p.superByHead.get(id)?.trialId ?? ""))) score += 0.5;
     }
+    if (afterPcr && c.strata?.pathologicResponse?.includes("pcr")) score += 2;
     if (neoOriented && c.phase?.includes("neoadjuvant")) score += c.phase.includes("post-neoadjuvant") ? -0.25 : 0.75;
     // Quality-of-life and other patient-reported claims answer a question that asks for them.
     if (!asksQuality && /\bquality of life\b|\bpatient[- ]reported\b/i.test(c.statement)) score -= 1.5;
@@ -936,12 +950,18 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // docetaxel with pembrolizumab replace KEYNOTE-522"): the trial is what the combination is measured against.
   const givesAll = (s: Scored) => D.every((d) => s.c.drugs.includes(d));
   const beyondTrial = D.length >= 2 && ofTrial.length > 0 && !ofTrial.some(givesAll) && scored.some((s) => !ofTrial.includes(s) && givesAll(s));
-  // Then the claims that give two or more of the named drugs are what it asks about; the trial's own claims about one of them are not.
-  const pairs = beyondTrial ? scored.filter((s) => D.filter((d) => s.c.drugs.includes(d)).length >= 2) : [];
+  // When the entire alternative regimen is present, a partial match can
+  // put the comparator's own subgroup results back on the card.
+  const pairs = beyondTrial ? scored.filter(givesAll) : [];
   const ranked = beyondTrial && pairs.length ? pairs : ofTrial.length && !beyondTrial ? ofTrial : scored;
   // A question that names an endpoint gets the claims about it when there are any.
   const withEndpoint = ranked.filter((s) => endpointMatch(s.c));
-  const endpointPool = endpointHints.size && withEndpoint.length ? withEndpoint : ranked;
+  const matching = endpointHints.size && withEndpoint.length ? withEndpoint : ranked;
+  // For procedure safety, the rate of achieving the procedure's goal
+  // (e.g. pregnancy after interruption) cannot answer the safety question.
+  const safety = safetyAsked && !D.length && !T.length && topicAsked
+    ? matching.filter(s => s.c.kind === "safety") : [];
+  const endpointPool = safety.length ? safety : matching;
 
   // One card tells one population's story. A claim that is a subgroup of a broader claim of the same trial, a stratum
   // that a better-supported sibling stratum contradicts, or a result from another phase of the trial than the card's
@@ -963,7 +983,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
         if (receptors.size && x.c.receptor?.length && (y.c.receptor?.length ?? Infinity) > x.c.receptor.length) continue;
         // A secondary all-comers analysis can include the trial's primary population
         // (CheckMate 214). Keep the decision model's better-supported estimate in contention.
-        if (x.c.modelCited && !y.c.modelCited && TIER_ORDER[x.c.tier] < TIER_ORDER[y.c.tier]) continue;
+        if (x.c.modelCited && !y.c.modelCited && (x.score > y.score || TIER_ORDER[x.c.tier] < TIER_ORDER[y.c.tier])) continue;
         const dims = narrowerDims(x.c.strata, y.c.strata);
         // A subgroup the question's own words reach (more of them than the broader claim shares) is what was asked.
         if (!dims.length || askedSubgroup(x.c, dims) || rawOverlap(x.c) > rawOverlap(y.c)) continue;
@@ -971,7 +991,11 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
         break;
       }
     }
-    const strength = (a: Scored, b: Scored) => TIER_ORDER[a.c.tier] - TIER_ORDER[b.c.tier] || b.c.lines - a.c.lines;
+    // Compare the competing populations on the lead endpoint first. A
+    // stronger PFS result does not establish better evidence for OS.
+    const leadEndpoints = pool[0]?.c.endpoints ?? [];
+    const onLead = (s: Scored) => Number(s.c.endpoints.some(e => leadEndpoints.includes(e)));
+    const strength = (a: Scored, b: Scored) => onLead(b) - onLead(a) || TIER_ORDER[a.c.tier] - TIER_ORDER[b.c.tier] || b.c.lines - a.c.lines;
     const kept: Scored[] = [];
     for (const x of [...pool].filter((s) => !setAside.includes(s)).sort((a, b) => strength(a, b) || b.score - a.score || a.c.id.localeCompare(b.c.id))) {
       const beaten = EVIDENCE_KINDS.has(x.c.kind) && kept.some((k) => EVIDENCE_KINDS.has(k.c.kind) && sharesTrial(k.c, x.c) && strataConflict(k.c.strata, x.c.strata) && strength(k, x) < 0 && rawOverlap(x.c) <= rawOverlap(k.c));
@@ -985,7 +1009,18 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     pool = pool.filter((s) => !setAside.includes(s));
   }
   const top = pool.length ? pool[0].score : 0;
-  const near = pool.filter((s) => s.score >= top - 3);
+  // Some trials compare multiple regimens containing the named drug.
+  // Keep a secondary arm with a different added drug off the lead arm's
+  // card unless the question explicitly asks about the combination.
+  const regimen = (c: ReasoningClaim) => c.core ?? c.drugs;
+  const leadDrugs = pool.length ? regimen(pool[0].c) : [];
+  const oneArm = T.length === 1 && D.length === 1 && leadDrugs.includes(D[0]);
+  // A trial's measured outcome does not establish its extrapolation
+  // to an unasked subgroup (for example a different performance status).
+  const measured = T.length === 1 && pool[0]?.c.headPmids.length;
+  const near = pool.filter(s => s.score >= top - 3 &&
+    !(measured && s.c.kind === "translation" && !s.c.headPmids.length && strataConflict(pool[0].c.strata, s.c.strata)) &&
+    (!oneArm || !regimen(s.c).some(d => !leadDrugs.includes(d))));
   let chosen = near.slice(0, CARD_CLAIMS);
   // Two named trials ("CheckMate 214 against CheckMate 9ER") are each given their strongest claim before either is given a second.
   if (T.length >= 2) {
@@ -999,7 +1034,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     if (direct) chosen = [...chosen.slice(0, CARD_CLAIMS - 1), direct];
   }
   const claims = chosen.map((s) => s.c);
-  const otherPopulations = setAside.map((s) => s.c).filter((c) => !claims.includes(c)).slice(0, CARD_CLAIMS);
+  // Use relevance order for the limited number of alternative populations.
+  // Elimination order reflects the sequence of filters, not the question.
+  const otherPopulations = setAside.sort((a, b) => b.score - a.score).map((s) => s.c).filter((c) => !claims.includes(c)).slice(0, CARD_CLAIMS);
   // An open question about a stratum the card is not about: one that contradicts the claims shown, or that is restricted to
   // a subgroup the card set aside, when the question named neither.
   const cardStrata = (d: string) => new Set(claims.flatMap((c) => c.strata?.[d] ?? []));
@@ -1023,7 +1060,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     const bestFor = (mine: string[], theirs: string[]) => index.claims
       .filter((c) => sameSetting(c) && c.kind !== "absence" && mine.every((d) => (c.core ?? c.drugs).includes(d)) && !theirs.some((d) => c.drugs.includes(d)))
       .map((c) => ({ c, score: overlap(c) + (endpointMatch(c) ? 1 : 0) + (c.kind === "effect" ? 1 : 0) + (c.endpoints.includes("overall-survival") ? 0.5 : 0) + Math.min(c.lines, 10) / 20 - (c.drugs.length - mine.length) * 0.25 }))
-      .sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id))[0]?.c;
+      // A derived envelope has no publication of its own. Prefer the
+      // published estimate that grounds this side of the comparison.
+      .sort((a, b) => Number(!!b.c.headPmids.length) - Number(!!a.c.headPmids.length) || b.score - a.score || a.c.id.localeCompare(b.c.id))[0]?.c;
     // A choice among three drugs gives each drug its own claim; a pair of options gives each side its own.
     const sides: Array<[string[], string[]]> = pairwise ? D.map((d): [string[], string[]] => [[d], D.filter((x) => x !== d)]) : [[c0.drugsA, c0.drugsB], [c0.drugsB, c0.drugsA]];
     optionClaims = unique(sides.map(([mine, theirs]) => bestFor(mine, theirs)).filter((c): c is ReasoningClaim => !!c));

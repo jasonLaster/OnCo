@@ -465,6 +465,16 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   // Cancers the graph does not model are still named, so that a question about melanoma is not read as one about lung cancer.
   const foreign = corpus.kind("cancer").filter((x) => !cancerOwner.has(x.id) && !claimCancers.includes(x.id)).map((x) => ({ id: OTHER_CANCER, phrases: cancerPhrases(x, x.id) }));
   const mappedCancerTerms = termRows("cancer", [...cancerRecords.values()]);
+  // A subtype and its parent can both have claims. Keep receptor-specific
+  // breast questions on the breast model, which also filters by receptor.
+  // Recover the EGFR-qualified lung alias without assigning ambiguous
+  // organ names (e.g. biliary cancer) to a single subtype.
+  const qualified = termRows("cancer", [
+    { id: "breast-cancer", phrases: ASK_ALIASES.tnbc },
+    { id: "nsclc", phrases: ["EGFR lung cancer", "EGFR-mutant lung cancer"] },
+  ].filter(record => cancerRecords.has(record.id)));
+  const known = new Set(mappedCancerTerms.map(t => t[0]));
+  mappedCancerTerms.push(...qualified.filter(t => !known.has(t[0])));
   const mappedPhrases = new Set(mappedCancerTerms.map((t) => t[0]));
   const cancerTerms = mappedCancerTerms.concat(foreignRows(foreign).filter((t) => !mappedPhrases.has(t[0])));
 

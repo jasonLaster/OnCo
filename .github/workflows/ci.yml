@@ -121,7 +121,9 @@ jobs:
           name: reasoning-eval-${{ github.sha }}
           path: ${{ runner.temp }}
       - if: needs.build-eval.result == 'success'
-        run: echo "ONCO_BUILD_EVAL=$(cat "$RUNNER_TEMP/reasoning-eval.json")" >> "$GITHUB_ENV"
+        run: |
+          echo "ONCO_BUILD_EVAL=$(cat "$RUNNER_TEMP/reasoning-eval.json")" >> "$GITHUB_ENV"
+          echo "ONCO_EVAL_REPORT=$RUNNER_TEMP/reasoning-eval-report.json" >> "$GITHUB_ENV"
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
       # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
@@ -158,7 +160,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: reasoning-eval-${{ github.sha }}
-          path: reasoning-eval.json
+          path: |
+            reasoning-eval.json
+            reasoning-eval-report.json
           if-no-files-found: error
           overwrite: true
 

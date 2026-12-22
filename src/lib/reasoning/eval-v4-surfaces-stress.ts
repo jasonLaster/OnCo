@@ -106,6 +106,25 @@ function withPmidMoved(ctx: ProbeContext, g: ArgumentGraph, rid: string): Argume
   return ctx.mutate(g, (_d, results) => { const cr = results.get(rid)!; results.set(rid, { ...cr, pmid: `${cr.pmid}-live` }); });
 }
 
+// A non-direct descendant exists iff some edge leaves the set of direct
+// citations. Index this selection once. The independent fixed-point oracle
+// below still checks every picked result against the entire graph.
+function resultsWithDependents(g: ArgumentGraph) {
+  const direct = new Map<string, Set<string>>();
+  for (const c of g.claims.values()) for (const link of c.evidence) if (link.result) {
+    let ids = direct.get(link.result);
+    if (!ids) direct.set(link.result, (ids = new Set()));
+    ids.add(c.id);
+  }
+  const out = new Set<string>();
+  for (const c of g.claims.values()) for (const p of c.premises) {
+    for (const link of g.claims.get(p)?.evidence ?? []) {
+      if (link.result && !direct.get(link.result)!.has(c.id)) out.add(link.result);
+    }
+  }
+  return out;
+}
+
 /** What `impactOfResult` should say, read again from the raw data and not from the method. */
 function impactOracle(g: ArgumentGraph, rid: string) {
   const direct = sortedStr([...g.claims.values()].filter(c => c.evidence.some(l => l.result === rid)).map(c => c.id));
@@ -276,11 +295,13 @@ function surfaces(ctx: ProbeContext) {
     const r = rng(40021);
     const base = apiOf(g, "light");
     const baseRows = base.fullClaims.claims;
+    const baseById = new Map(baseRows.map(c => [c.id, c]));
     // The API is the graph: every row's tier is what the graph grades now.
     const stale = baseRows.filter(c => c.tier !== g.gradeClaim(c.id).tier).map(c => c.id);
     none(L, stale, baseRows.length, "API claim rows whose tier is not the graph's");
     const cands = perturbable(g);
-    const withDependents = cands.filter(rid => impactOracle(g, rid).transitive.length > 0);
+    const dependentResults = resultsWithDependents(g);
+    const withDependents = cands.filter(rid => dependentResults.has(rid));
     const picks = uniq([...withDependents.slice(0, 3), ...Array.from({ length: 9 }, () => r.pick(cands))]).slice(0, 10);
     L.check(picks.length >= 8, `${picks.length} perturbable results found, fewer than 8`);
     L.note(`${cands.length} perturbable results, ${withDependents.length} with dependent claims`);
@@ -302,7 +323,7 @@ function surfaces(ctx: ProbeContext) {
       if (outside.length) scopeBad.push(`${rid}: rows [${outside.slice(0, 4)}] changed outside direct and dependent claims`);
       const stale2 = est.fullClaims.claims.filter(c => c.tier !== G.gradeClaim(c.id).tier).map(c => c.id);
       if (stale2.length) fidelityBad.push(`${rid}: rows [${stale2.slice(0, 3)}] differ from the live grade`);
-      tierMoves += est.fullClaims.claims.filter(c => c.tier !== baseRows.find(x => x.id === c.id)!.tier).length;
+      tierMoves += est.fullClaims.claims.filter(c => c.tier !== baseById.get(c.id)!.tier).length;
       const movedModels = est.decisions.filter(d => J(d) !== J(base.decisions.find(x => x.id === d.id))).map(d => d.id);
       const mayMove = modelsCiting(decisionModels, oracle.claims);
       const stray = movedModels.filter(id => !mayMove.has(id));
@@ -472,13 +493,14 @@ function surfaces(ctx: ProbeContext) {
       const earlier = c.evidence.find(l => l.result && g.supersededBy(l.result))!.result!;
       const head = latest(g, earlier);
       const G = ctx.mutate(g, (d) => ctx.replaceClaim(d, { ...c, evidence: c.evidence.filter(l => l.result !== head) }));
-      const row = rowsOf(G).claims.find(x => x.id === c.id);
+      const edited = rowsOf(G);
+      const row = edited.claims.find(x => x.id === c.id);
       n++;
       if (!row || !Array.isArray(row.supersededByCuts)) { bad.push(`${c.id}: the row has no supersededByCuts`); continue; }
       if (!row.supersededByCuts.some(x => x.earlier === earlier && x.latest === head)) bad.push(`${c.id}: the row does not name ${head} as the newer cut of ${earlier}`);
       const before = baseRows.get(c.id)!;
       if (before.supersededByCuts?.some(x => x.latest === head)) bad.push(`${c.id}: named ${head} while still citing it`);
-      const reply = Wm.claimReply(JSON.parse(J(rowsOf(G))) as Api.ApiClaims, { id: c.id, limit: 10 }, url) as unknown as { claim?: Json; supersession?: string };
+      const reply = Wm.claimReply(JSON.parse(J(edited)) as Api.ApiClaims, { id: c.id, limit: 10 }, url) as unknown as { claim?: Json; supersession?: string };
       if (!(JSON.stringify(reply.claim?.supersededByCuts) ?? "").includes(head) || !(reply.supersession ?? "").includes(head)) bad.push(`${c.id}: the tool reply does not name ${head}`);
     }
     L.note(`${both.length} corpus claims cite an earlier cut and its latest`);
@@ -489,14 +511,15 @@ function surfaces(ctx: ProbeContext) {
       const rid = c.evidence.find(l => l.result && l.direction === "supports")!.result!;
       const newId = `${rid}-later-cut`;
       const G = ctx.mutate(g, (d, results) => ctx.cloneResult(g, d, results, rid, newId, { supersedes: rid }));
-      const row = rowsOf(G).claims.find(x => x.id === c.id);
+      const edited = rowsOf(G);
+      const row = edited.claims.find(x => x.id === c.id);
       n++;
       if (!row?.supersededOnly) bad.push(`${c.id}: rests only on ${rid}, replaced by ${newId}, and supersededOnly is ${row?.supersededOnly}`);
       if (!row?.supersededByCuts?.some(x => x.earlier === rid && x.latest === newId)) bad.push(`${c.id}: the row does not name ${newId}`);
-      const reply = Wm.claimReply(JSON.parse(J(rowsOf(G))) as Api.ApiClaims, { id: c.id, limit: 10 }, url) as unknown as { supersession?: string };
+      const reply = Wm.claimReply(JSON.parse(J(edited)) as Api.ApiClaims, { id: c.id, limit: 10 }, url) as unknown as { supersession?: string };
       if (!(reply.supersession ?? "").includes(newId)) bad.push(`${c.id}: the tool reply does not name ${newId}`);
       // Other claims are not touched.
-      for (const o of rowsOf(G).claims) if (!G.claims.get(o.id)!.evidence.some(l => l.result === rid) && (o.supersededOnly || (o.supersededByCuts ?? []).length) && !(baseRows.get(o.id)?.supersededByCuts ?? []).length) untouched.push(o.id);
+      for (const o of edited.claims) if (!G.claims.get(o.id)!.evidence.some(l => l.result === rid) && (o.supersededOnly || (o.supersededByCuts ?? []).length) && !(baseRows.get(o.id)?.supersededByCuts ?? []).length) untouched.push(o.id);
     }
     L.note(`${sole.length} corpus claims rest on one supporting result`);
     none(L, bad, n, "edited claims whose API row or tool reply does not name the newer cut");
@@ -1221,7 +1244,8 @@ function stress(ctx: ProbeContext) {
     const r = rng(40141);
     const baseSnap = snapshot(g);
     const cands = perturbable(g);
-    const withDependents = cands.filter(rid => impactOracle(g, rid).transitive.length > 0);
+    const dependentResults = resultsWithDependents(g);
+    const withDependents = cands.filter(rid => dependentResults.has(rid));
     const picks = uniq([...withDependents.slice(0, 3), ...Array.from({ length: 11 }, () => r.pick(cands))]).slice(0, 12);
     L.check(picks.length >= 10, `${picks.length} perturbable results found, fewer than 10`);
     const oracleBad: string[] = [], extra: string[] = [], fewer: string[] = [], inputExtra: string[] = [], rowExtra: string[] = [], inputFewer: string[] = [];

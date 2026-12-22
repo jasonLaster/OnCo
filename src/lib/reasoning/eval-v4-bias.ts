@@ -1,3 +1,4 @@
+import { gradeFixtures } from "./eval-grade-fixtures";
 import type { PaperResult } from "@/lib/paper-result";
 import { graph as corpusGraph } from "@/lib/graph";
 import { argumentGraph, decisionModels as realDecisionModels } from "@/data/reasoning";
@@ -53,6 +54,7 @@ type Rec = Record<string, unknown> & { kind?: string; cohort?: string; confidenc
 
 export function runV4BiasProbes(ctx: BiasProbeContext): void {
   const { g, claims, decisionModels, probe, claim, mutate, cloneResult, replaceClaim, tierIdx } = ctx;
+  const gradeFixture = gradeFixtures(g);
   const R = (G: ArgumentGraph, rid: string) => G.results.get(rid)?.result as Rec | undefined;
   const doubtsOn = (G: ArgumentGraph, cid: string, rid: string) => G.doubts(G.claims.get(cid)!).filter(d => d.on.result === rid);
   const has = (G: ArgumentGraph, cid: string, rid: string, n: string) => doubtsOn(G, cid, rid).some(d => name(d) === n);
@@ -318,8 +320,9 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
     let n = 0, raised = 0;
     const ratioLines = claims.filter(x => x.kind === "effect").flatMap(x => x.evidence.filter(l => l.direction === "supports" && l.result && R(g, l.result)?.kind === "relative-effect").slice(0, 1).map(l => ({ x, l })));
     ratioLines.forEach(({ x, l }, i) => {
+      const fixture = gradeFixture([x.id]);
       for (const independent of [false, true]) {
-        const G = mutate(g, (d, res) => {
+        const G = mutate(fixture, (d, res) => {
           cloneResult(g, d, res, l.result!, `eval-mb-${i}`, { analysisMethod: (["ipcw", "rpsft", "two-stage"] as const)[i % 3], estimate: 0.6, confidenceInterval: { lower: 0.45, upper: 0.8, levelPercent: 95 }, supersedes: undefined, analysis: undefined, maturity: undefined, subgroup: undefined, ...(independent ? { cohort: `eval-mb-${i}`, pmid: `eval-mb-${i}` } : {}) });
           addLine(d, x, { ...l, result: `eval-mb-${i}`, inference: "randomized-comparison", overlapNote: "eval", applicability: { ...l.applicability } });
         });
@@ -365,14 +368,15 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
       && c.evidence.some(l => l.direction === "supports" && l.result && has(g, c.id, l.result, "imprecise") && R(g, l.result)?.kind === "relative-effect"));
     let same = 0, sameBad = 0, indep = 0, indepLower = 0, cleared = 0;
     lowered.forEach((c, i) => {
+      const fixture = gradeFixture([c.id]);
       const x = c.evidence.find(l => l.direction === "supports" && l.result && has(g, c.id, l.result, "imprecise") && R(g, l.result)?.kind === "relative-effect")!;
       // Clean in the domain under test only: a tight interval from a mature, final analysis. Everything else about the
       // line (an exploratory analysis, a subgroup) is kept, so a change can only come from imprecision being answered.
       const clean = { estimate: 0.63, confidenceInterval: { lower: 0.5, upper: 0.8, levelPercent: 95 }, supersedes: undefined, maturity: undefined, hypothesisTest: undefined };
-      const Gs = mutate(g, (d, res) => { cloneResult(g, d, res, x.result!, `eval-sc-${i}`, clean); addLine(d, c, { ...x, result: `eval-sc-${i}`, overlapNote: "eval" }); });
+      const Gs = mutate(fixture, (d, res) => { cloneResult(g, d, res, x.result!, `eval-sc-${i}`, clean); addLine(d, c, { ...x, result: `eval-sc-${i}`, overlapNote: "eval" }); });
       same++;
       if (tier(Gs, c.id) !== tier(g, c.id) || !Gs.gradeClaim(c.id).ledger.some(e => e.domain === "imprecision" && e.steps > 0)) sameBad++;
-      const Gi = mutate(g, (d, res) => {
+      const Gi = mutate(fixture, (d, res) => {
         cloneResult(g, d, res, x.result!, `eval-ic-${i}`, { ...clean, cohort: `eval-ic-${i}`, pmid: `eval-ic-${i}`, subgroup: undefined });
         addLine(d, c, { ...x, result: `eval-ic-${i}` });
       });

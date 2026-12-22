@@ -929,9 +929,11 @@ export class ArgumentGraph {
     for (const d of this.defeaters) {
       if (d.status !== "open" || !("result" in d.target) || open.some(o => o.endsWith(`defeater ${d.id}`))) continue;
       const targetResult = d.target.result;
-      if (!citedIds.some(cid => this.sameProvenance(targetResult, cid))) continue;
       const r = this.results.get(targetResult)?.result;
-      if (r && resultEstimateNumbers(r).some(n => input.values.some(v => same(n, v)))) open.push(`${targetResult}: defeater ${d.id}`);
+      // Most targets carry none of this input's values. Reject them before walking
+      // cohort ancestry for each citation. Both conditions remain mandatory.
+      if (!r || !resultEstimateNumbers(r).some(n => input.values.some(v => same(n, v)))) continue;
+      if (citedIds.some(cid => this.sameProvenance(targetResult, cid))) open.push(`${targetResult}: defeater ${d.id}`);
     }
     // A value only an earlier data cut carries, when a later cut of the same estimate replaced it: the input still
     // traces, to a figure the trial has since updated. Said, not counted against the verdict.

@@ -86,6 +86,7 @@ applies to either a value or `not-stated`. Put ids that share an answer in one e
 Write `not-stated` only after reading the paper's methods, results, tables and footnotes; a keyword search or a partial
 read is not enough. Where you have not read enough, or cannot tell which of several rows a sentence means, leave the id
 out. Do not assign values by script.
+That includes loops, index ranges and "all the others" lists: write an id only when you have matched that row to the paper.
 
 - `analysisRole`: `[{"ids": ["analysis-…"], "role": "primary|co-primary|secondary|exploratory|post-hoc|interim", "basis", "quote"}]`.
   A quoted role needs a quote naming that endpoint in that role.

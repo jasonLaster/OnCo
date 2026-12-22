@@ -1,0 +1,17 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "L4 proposals. Unnamed rows are named by position as the audit names them; no IDs invented.",
+  "proposals": [
+    { "pmid": "41491099", "row": "@3 and @4 (unnamed model-discrimination)", "reason": "No id (T).", "proposal": "Replace n 148 with not stated. Supplementary Table 4 (MOESM1): PD-L1 TPS unknown in 21 of 148, so n for the PD-L1 AUROC 0.66 is at most 127; TMB availability is not stated. @2 and @5 also carry n 148 as the cohort size and are left." },
+    { "pmid": "41491099", "row": "41491099-stanford-io-pfs-mv-hr", "reason": "The complete-case n is not printed (S).", "proposal": "State in the population that covariates include PD-L1 (21 unknown), CNS metastases (12 unknown) and smoking (1 unknown), so at most about 127 complete cases unless imputed; the paper does not say. Removing nAnalysed is the alternative." },
+    { "pmid": "41491099", "row": "@0, @1 and P-value rows", "reason": "Wording.", "proposal": "The 2,150 patients include the NLST training cohort; validation n is not printed. P values come from Wilcoxon signed-rank tests on 1,000 bootstrap resamples (Fig 6 legend)." },
+    { "pmid": "40055382", "row": "null PFS result", "reason": "The PFS association is only in Supplementary Figure 1; no quote is matchable (S).", "proposal": "Add a row only if the supplement text is read; the paper summary already records the null." },
+    { "pmid": "36709639", "row": "-os-10, -os-11, -pfs-10, -pfs-11", "reason": "Erratum PMC10300574 not accessible (Europe PMC HTTP 500, efetch disallowed, Cloudflare, not in S3) (S).", "proposal": "Verify against the corrected Table 3 when it can be read; the original Table 3 is internally inconsistent for ECOG and presentation OS P values, which the rows correctly omit." },
+    { "pmid": "40570257", "row": "40570257-atm-tp53-vs-benign", "reason": "Abstract-sourced; re-source to the full-text sentence for credit.", "proposal": "Results: 'fewer TP53 mutations (30.5% v 54.6%, P < .001)' is in both abstract and full text." },
+    { "pmid": "34385340", "row": "-new-g34-lab-ae and -uptake-scintigraphy", "reason": "Abstract-sourced and uncredited.", "proposal": "Re-source to Results sentences; the abstract-vs-Results conflict on thrombocytopenia and anaemia is recorded." },
+    { "pmid": "38280882", "row": "-pd and paper tldr/summary", "reason": "Percent 48.75 only (39/80); chemotherapy-response wording has no result row.", "proposal": "Add 39/80 and qualify the wording or capture the values from the figure." },
+    { "pmid": "40952741", "row": "40952741-age-60-plus-share-of-carriers", "reason": "Quoted denominator differs.", "proposal": "Add the Abstract/Discussion wording as a sourceConflict." },
+    { "pmid": "40570257", "row": "-msk-hr-sig3-* and -tcga-*", "reason": "Group n inferable from the text (18 of 187 biallelic, 13 of 2,076) but not carried.", "proposal": "Add group n after reading the Methods." },
+    { "pmid": "40570257/41491099/40133589", "row": "inclusion rule", "reason": "Documentation.", "proposal": "40570257 and 41491099 were included and 40133589 excluded without a written inclusion rule." }
+  ]
+}

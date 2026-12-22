@@ -1,0 +1,13 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "Offline proposals for L3 rows a guarded bundle cannot address. Unnamed rows are named by position as the audit names them; no IDs invented.",
+  "proposals": [
+    { "pmid": "15611793", "row": "0 (diagnostic-accuracy, unnamed)", "reason": "No id, so it cannot be replaced by id (T).", "quote": "false-negative rate of 3.9% (24 out of 615)", "proposal": "Population: 659 excised lesions (615 malignancies), not 962 lesions. Label 96.1% (24/616) as the Results-text figure; the 24 are 13 partial plus 11 clear disagreements and 96.1% is its complement of the false-negative rate. Add a sourceConflict: Discussion 24/615 = 3.9% against Results 24/616; abstract headline 98.2% counts only the 11 clear disagreements." },
+    { "pmid": "12966422", "row": "12 (Ki67 vs response, unnamed) and 13", "reason": "Row 12 has no id (T).", "quote": "higher levels of proliferation pretreatment correlated with increased clinical response", "proposal": "Remove direction on row 12 (r = -0.31 in Results, the abstract prints 0.31) and extend the sign-convention note to both rows, so that rows 12 and 13 read the same way." },
+    { "pmid": "41788987", "row": "2 (unnamed)", "reason": "No id (T).", "proposal": "Note that sensitivity 91% and specificity 92% cannot arise from integer counts at n = 50 and 20; extend the existing conflict note beyond TPR 0.7647 and FPR 0.15." },
+    { "pmid": "41792156", "row": "1 (unnamed)", "reason": "Source does not settle it (S). The abstract's 95% sensitivity is not attributed to a cohort.", "proposal": "Treat the training/cross-validated label as inferred from Discussion specificity 0.783; Supplementary Table 2 was not read." },
+    { "pmid": "25435541", "row": "rows 5-9", "reason": "Respondent n at 3 months is not printed (S).", "proposal": "Note that Table 5 n of 504/530 are randomised numbers; 1,017 were eligible for analysis." },
+    { "pmid": "33743331", "row": "EFS rows", "reason": "Caveat only.", "proposal": "EFS is from the start of NAC (Methods); an immortal-time caveat is advisable." },
+    { "pmid": "15611793/12966422/24921915/38167507/41266347/42056508", "row": "other P3s", "reason": "Wording and design observations in audit L3 (pCR denominator, null PFS/OS associations, part-whole correlations, clustered Mann-Whitney, excluded 39 of 326) that need new rows or new claims.", "proposal": "Reopen only if the owner wants them; none changes a figure." }
+  ]
+}

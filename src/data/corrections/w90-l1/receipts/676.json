@@ -1,0 +1,17 @@
+{
+  "pool": "676",
+  "pmids": [
+    "34653210",
+    "34687398",
+    "34702260"
+  ],
+  "tool": "verify-fulltext-spans.ts --strict (overlay: all four bundles)",
+  "spans": 51,
+  "statuses": {
+    "matched-body": 19,
+    "matched-table": 32
+  },
+  "mismatch": 0,
+  "checksDigest": "e657062bbdbed97e0d7a026db031890c107ce824f03a0fe89d2ca0da21e3397c",
+  "note": "Covers every span of these papers under the corrected overlay, not only changed rows. in-supplementary-appendix are leads, not matches (supplements not enabled; same 16 leads exist at baseline). 34717692 (summary-only change) has no span run. Not a ledger event."
+}

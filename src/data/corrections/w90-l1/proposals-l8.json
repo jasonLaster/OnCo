@@ -1,0 +1,49 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "L8 proposals. Unnamed rows are named by position as the audit names them; no IDs invented.",
+  "proposals": [
+    {
+      "pmid": "40160333",
+      "row": "@4 and @5 (unnamed correlations, n 44)",
+      "reason": "No id (T).",
+      "quote": "the association between SUV-derived values and lesion-based response was further evaluated for lesions >10 mL ( n = 44)",
+      "proposal": "Add a sourceConflict: Table 1 lists 23 lesions above 10 mL of 63 (36.5%) and 40 at or below; Table 2 lists 15 and 40 of 55 with the percentage labels apparently transposed (73% and 27%). The analysis is 'data not shown'. Keep n 44 as printed in the text, or drop the rows."
+    },
+    {
+      "pmid": "40160333",
+      "row": "@0-@3 (unnamed, n 66)",
+      "reason": "No id (T).",
+      "proposal": "Extend the conflict note beyond the abstract's 71 lesions: Table 1 totals 63 lesions and Table 2 totals 55."
+    },
+    {
+      "pmid": "40859002",
+      "row": "-os, -comp, -bleed, -grade3",
+      "reason": "Source does not print an OS analysis n; supplement not read (S).",
+      "proposal": "State OS n not printed (78 and 54 are follow-up counts); add 'per session, by largest tumour' to the procedure group labels; use the printed '2-3 cm' and '3-5 cm' in the summary."
+    },
+    {
+      "pmid": "39624249",
+      "row": "39624249-kras-os-hr and claim",
+      "reason": "Printed interval cannot be reproduced (S).",
+      "proposal": "Add that HR 0.2 (95% CI 0.1 to 1.4) is as printed and not reproducible from the point estimate and log-rank P 0.15, or drop the interval."
+    },
+    {
+      "pmid": "39624249",
+      "row": "39624249-irae-interruption binding; cohort naming",
+      "reason": "Binding and cohort design decisions (D).",
+      "proposal": "Interruption is not discontinuation; cohort id says itt while analysisSet says evaluable; binding limit should name the ROS1 and BRAF exclusions and the one stage II patient."
+    },
+    {
+      "pmid": "34168013",
+      "row": "bindings in cup-treatment",
+      "reason": "Design decision (D).",
+      "proposal": "The series has known primaries and none of unknown primary; check that a CUP page does not present it as CUP evidence."
+    },
+    {
+      "pmid": "35477165",
+      "row": "coverage",
+      "reason": "Needs new rows.",
+      "proposal": "Table 2 null associations (breast pN P = 0.286, bladder pN P = 0.9068, HER2 P = 0.6044) are not recorded; the paper-level gastric pN wording does not match strong staining across pN0 to pN3 (7.2, 13.8, 18.2, 5.6%)."
+    }
+  ]
+}

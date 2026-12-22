@@ -1,0 +1,64 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "Offline proposals only. Rows are addressed by their existing PMID and zero-based ordinal (@N) exactly as the L1/L5 audits and the pinned edition name them. No ID is invented. onco-pool-bundle-v1 replaces a result by `id` and cannot address a row without one, so none of these is in a bundle. Applying them needs a production change to the bundle loader or result-key handling, which this branch does not make. Each patch is a JSON merge patch on the current row.",
+  "unnamedRows": [
+    {
+      "address": "33268821@13",
+      "finding": "L5 704 P2, Figure 6c",
+      "patch": { "population": "Breast cancer patients with paired pre-treatment (T1) and on-treatment (T2) RNA-Seq biopsies (n = 68)" },
+      "sources": ["Figure 6b, 41467_2020_19933_Fig6_HTML.jpg (read): R = 0.59, p = 2.8e-07, (n = 68)"],
+      "status": "overall n = 68 confirmed; no other change"
+    },
+    {
+      "address": "33268821@14",
+      "finding": "L5 704 P2, Figure 6c",
+      "patch": { "population": "HER2-positive, ER-negative breast cancer patients (Figure 6c panel 'HER2+', n = 13) with paired T1 and T2 RNA-Seq biopsies. The ER+HER2+ group (n = 16, rho 0.44, p = 0.094) is separate and is not part of this row.", "subgroup": { "definition": "HER2-positive, ER-negative breast cancer (Figure 6c panel HER2+, n = 13)", "basis": "measured-characteristic", "containedIn": "p704-park-nac-paired-t1t2-68" } },
+      "sources": ["Figure 6c (read): HER2+ R = 0.69, p = 0.012, n = 13; ER+HER2+ R = 0.44, p = 0.094, n = 16", "Results sentence 'HER2+ (rho=0.69, p = 0.012)' (XML)"],
+      "status": "source-backed"
+    },
+    {
+      "address": "33268821@15",
+      "finding": "L5 704 P2, Figure 6c",
+      "patch": { "population": "Triple-negative breast cancer patients with paired T1 and T2 RNA-Seq biopsies (n = 23)" },
+      "sources": ["Figure 6c (read): TN R = 0.52, p = 0.012, n = 23"],
+      "status": "TN n = 23 confirmed"
+    },
+    {
+      "address": "40860669@6",
+      "finding": "L5 705 P2, Table S6",
+      "patch": {
+        "population": "TCGA non-TNBC breast cancer samples (n = 691). Table S6 also lists 83 TNBC samples, of which one is unstaged, so the stage I/II (61/65) and stage III/IV (14/17) sensitivities do not exhaust all 83 cases. GSE69914 is separate: sensitivity 26/30 (86.7%) and specificity 248/275 (90.2%).",
+        "sourceConflict": { "text": "at a specificity of 84.9% (587/691, Table S6)", "location": "Results, Diagnostic performance of candidate markers in tissues", "note": "Table S6 prints 84.0% for non-TNBC 691 tested, 587 positive. 587/691 = 84.9%, so 84.9% is count-supported and Table S6's printed 84.0% is kept here. The threshold −2.51 is unchanged." }
+      },
+      "sources": ["peerj-13-19888-s001.docx Table S6 (read): Stage I 15/14, II 50/47, III 15/13, IV 2/1, Unknow 1/1, all-TNBC 83/76 91.6%, non-TNBC 691/587 84.0%; GSE69914 30/26 86.7%, 275/248 90.2%", "Results sentence quoted in the pinned row"],
+      "status": "source-backed"
+    },
+    {
+      "address": "38992094@11",
+      "finding": "L5 705 P3, Table 2 model 3",
+      "patch": { "model": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four. DCE: 10 GLCM features at C4. DWI: 3 GLCM features at C4 plus 5 GLCM features from the absolute change between C4 and baseline (AD, C4/BL continuation line)." },
+      "sources": ["Table 2 (PMC11239818 XML, read): model 3 'C4 | 10 GLCM features | 3 GLCM features | 0.82 | 0.71 | 0.744—0.899 | 0.79 | 0.76 | 0.662—0.923 | < 0.001' followed by 'AD, C4/BL | – | 5 GLCM'", "Column headings: Training (N = 109), Testing (N = 54), Time point, DCE, DWI, AUC, Accuracy, AUC CI, P value"],
+      "status": "source-backed"
+    },
+    { "address": "38992094@12", "finding": "same model", "patch": { "test": "Multiparametric MRI, cycle four features and absolute change from baseline to cycle four (DCE 10 GLCM at C4; DWI 3 GLCM at C4 plus 5 GLCM from AD, C4/BL), training set N = 109" }, "sources": ["Table 2"], "status": "source-backed" },
+    { "address": "38992094@13", "finding": "same model", "patch": { "model": "same text as @11, testing set N = 54" }, "sources": ["Table 2"], "status": "source-backed" },
+    { "address": "38992094@14", "finding": "same model", "patch": { "test": "same text as @12, testing set N = 54" }, "sources": ["Table 2"], "status": "source-backed" },
+    { "address": "38992094@15", "finding": "same model, cross-validated", "patch": { "model": "same text as @11; threefold cross-validated AUC 0.76 (Figure 1)" }, "sources": ["Results, threefold cross-validation: first, second and third model AUC 0.75, 0.78, 0.76 (Fig. 1)"], "status": "source-backed" }
+  ],
+  "reviewRows": [
+    {
+      "table": "paperResultReviews",
+      "pmid": "35149535",
+      "finding": "L1 678 P2, comparison basis",
+      "currentGroups": ["HPV-vaccinated vs non-HPV-vaccinated", "HPV-vaccinated women", "Non-HPV-vaccinated women"],
+      "patch": {
+        "groups": {
+          "HPV-vaccinated vs non-HPV-vaccinated": { "note": "Registry comparison of vaccinated trial participants with non-vaccinated cohorts. The authors describe it as intention-to-treat vaccine efficacy; assignment was not randomised across the pooled control group." },
+          "Non-HPV-vaccinated women": { "note": "Observational control cohorts: 6,499 and 9,166 women from adjacent non-vaccinated cohorts and 861 FUTURE II placebo recipients, 16,526 in all." }
+        }
+      },
+      "sources": ["PMC8719207 Abstract and Methods: 'The control cohort stemmed from 15 665 originally 18–19 years-old women enrolled in 2003 (6499) or 2005 (9166) and 861 placebo recipients of the FUTURE II trial'; 'Receiving HPV vaccination was an exclusion criterion.'"],
+      "status": "source-backed. The guard format covers rows and graph members, not site-table payloads, so this needs the review replacement path (pool-bundle paperResultReviews) with a revision guard added by the release operator"
+    }
+  ]
+}

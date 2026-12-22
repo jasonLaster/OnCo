@@ -1,0 +1,13 @@
+{
+  "format": "onco-correction-proposals-v1",
+  "note": "Source-backed offline proposals for rows a guarded bundle cannot address. No IDs are invented: unnamed rows are named by position as the audit names them.",
+  "proposals": [
+    { "pmid": "36859416", "row": "new result", "reason": "Adds a row, which this branch does not do. Source: Results, PMC9977734.", "quote": "However, RB-LOH was not prognostic when assessed in 158 biopsies taken more than 1 year before starting therapy with a CDK4/6 inhibitor (Supplementary Fig. 14d).", "proposal": "A relative-effect or stated-comparison row for the 158 earlier MSK biopsies, null, with no estimate printed; the paper caveat already carries the sentence." },
+    { "pmid": "40971094", "row": "@10 and @11", "reason": "Unnamed model-discrimination rows (T).", "proposal": "Set the evaluation unit to unstated, validation to 'held-out internal split of 836 TCGA slides' and the reference label to the transcriptomic CD8Teff proxy, not clinical response." },
+    { "pmid": "40897689", "row": "@2, @3, @4, @6-@8", "reason": "Unnamed model-discrimination rows (T).", "proposal": "Evaluation unit is whole-slide images, not patients; per-cohort patient counts are not printed (4,441 across 17 cohorts); row @4 averages cohorts with different endpoints (disease-specific survival, overall survival, disease-free interval)." },
+    { "pmid": "40624052", "row": "@0 and @2", "reason": "Unnamed model-discrimination rows (T).", "proposal": "Discovery AUROC 0.832 is an in-sample (apparent) estimate; @2 is the SMU external AUROC and stays external." },
+    { "pmid": "41142474", "row": "@13-@22", "reason": "Unnamed correlation and AUROC rows (T).", "proposal": "Record main-text against Supplemental Table 4 bound differences (tumour AUROC 0.70-0.86 against 0.69-0.85; CD20+ B 0.54-0.75 against 0.54-0.74; CD8+ T 0.51-0.71 against 0.50-0.71; tumour:CD8+ T upper bound 0.54 against 0.53) as conflicts; the 160 tiles come from two patients." },
+    { "pmid": "41142474", "row": "slice tnbc-residual claims", "reason": "A structured applicability key would be flagged stale; the design choice is the owner's (D).", "proposal": "Either re-slice the 12 claims to a breast-cancer-wide slice, or add a receptor-status gap key so the all-subtype cohort is a visible transfer limit on the TNBC page." },
+    { "pmid": "32493233", "row": "exclusion", "reason": "Ledger cannot reopen a merged exclusion (L).", "proposal": "Reopen as a systematic review with a descriptive comparison: 24 of 43 somatic (55.8%) against 69 of 157 germline (43.9%), pooled OR 1.13 (0.85-1.49), P = 0.399, I-squared 0; no PFS conclusion. Not read from the original by this branch." }
+  ]
+}

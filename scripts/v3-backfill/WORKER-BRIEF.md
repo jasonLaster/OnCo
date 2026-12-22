@@ -47,3 +47,23 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
 - `arm` is the `baselineArms` label that the column header names. If the header does not clearly name one, or the table
   has three or more arms, still give the row; the script sends it to review. Never guess the order.
 - `percent` is a number exactly as printed, or absent. For `<1` leave it out.
+
+## Leads (stored, never shown)
+
+While the paper is open, add a top-level `leads` object beside `fields`. Leads are search hints, never evidence. Every
+entry has an exact `quote` and `section` (abstract, methods, results, discussion). Read no table values. Copy labels as
+printed. At most 3 entries per item. Give each item either a list or the string `none-found`; never leave one out.
+
+- `primaryHypothesisOutcome`: what the paper says its primary hypothesis was and whether it was met. `endpointLabel`,
+  `comparisonLabel`, `testType` (superiority, non-inferiority, equivalence, not-stated), `marginQuote` (only if
+  printed), `outcome` (met, not-met, not-stated).
+- `priorStudyRelation`: an earlier study the authors say their result conflicts with or confirms. `relation`
+  (conflicts, consistent), `citedStudy`, `referenceNumber`, `identifier` (PMID, DOI or NCT only if printed),
+  `whatDiffers` (authors' words on endpoint or population), `authorsReason` (their explanation, or `not-stated`).
+- `statedNullFinding`: a comparison the prose states showed no significant difference, or failed. `comparisonLabel`,
+  `endpointLabel`, `population`.
+- `relatedReport`: an earlier or later report of the same trial that the paper names. `relation` (updates,
+  is-secondary-analysis-of, has-earlier-interim, pooled-with), `citedStudy`, `referenceNumber`, `identifier` (only if
+  printed), `registryId`.
+- `statedScopeLimit`: the authors' own statement of who or what the result may not apply to. `limitKind` (population,
+  setting, comparator, follow-up, endpoint, other).

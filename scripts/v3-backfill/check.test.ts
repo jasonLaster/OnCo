@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
 import { backfillSidecar } from "../../src/lib/paper-results-v3";
 import { checkEntries, followUpProblem, headerArm, parseArticle } from "./checks";
+import { renderArticle } from "./render";
 import { documentFor, SIDECARS } from "./shared";
 
 const xml = `<article article-type="research-article"><front><article-meta><pub-date><year>2021</year></pub-date></article-meta></front><body>
@@ -102,6 +103,13 @@ describe("v3 backfill gate", () => {
     };
     expect(run("Duration of response")).toEqual(["responders are not intention-to-treat"]);
     expect(run("Objective response rate")).toEqual(["quote does not reach a response analysis"]);
+  });
+
+  it("renders text a quote can be taken from", () => {
+    const text = renderArticle(xml);
+    expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");
+    expect(text).toContain("[T1.r2] (indented) Female | 20 (40) | 10 (25)");
+    expect(parseArticle(xml).text).toContain("The median follow-up was 30 months (range, 2 to 40 months).");
   });
 
   it("checks follow-up against its range and the study window", () => {

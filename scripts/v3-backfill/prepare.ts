@@ -8,6 +8,8 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { graph } from "../../src/lib/graph";
 import { BACKFILL_FIELDS, isEmpty } from "../../src/lib/v3-backfill";
+import { sha256 } from "./archive";
+import { cachedXml } from "./cache";
 import { parseArticle } from "./checks";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 
@@ -52,6 +54,8 @@ async function main() {
   // Arm-named table cells are what passes the checks most; other fields are mostly stated too loosely to show.
   const score = (pmid: string) => rank[pmid] ? rank[pmid].matched + rank[pmid].unmatched / 3 + rank[pmid].empty / 10 : 0;
   if (rankFile) pool.sort((a, b) => score(b) - score(a));
+  // The brief the readers of this batch are given, kept with what they return.
+  writeFileSync(join(work, "meta.json"), JSON.stringify({ briefSha256: sha256(readFileSync("scripts/v3-backfill/WORKER-BRIEF.md", "utf8")) }));
   let picked = 0;
   for (const pmid of pool) {
     if (picked >= n || (rankFile && score(pmid) < 5)) break;
@@ -62,7 +66,7 @@ async function main() {
     const rows = paperRows()[pmid] as { kind?: string; unit?: string }[];
     if (rows.every(r => r.kind === "claim" || (r.unit && !/patient|participant|wom[ae]n|men\b/i.test(r.unit)))) continue;
     const pmcid = map[pmid].pmcid!;
-    const xml = await download(pmcid);
+    const xml = await cachedXml(pmcid, download);
     if (!xml) continue;
     const article = parseArticle(xml);
     if (article.type && !["research-article", "brief-report", "rapid-communication", "other"].includes(article.type)) continue;

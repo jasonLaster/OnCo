@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { applyBackfill, type BackfillEntry, type Sidecar } from "../../src/lib/v3-backfill";
+import { archive } from "./archive";
 import { checkEntries, parseArticle, type Checked } from "./checks";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 
@@ -80,4 +81,5 @@ if (write) { // This model's earlier lines for these papers are replaced, so a s
   writeFileSync(PROVENANCE, [...kept, ...lines].join("\n") + "\n");
 }
 writeFileSync(join(work, "check.json"), JSON.stringify(report, null, 1));
+if (write) archive(work, model, effort, arg("out", "out"));
 console.log({ ...totals, reasons, written: write });

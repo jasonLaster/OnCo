@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { BACKFILL_FIELDS, isEmpty } from "../../src/lib/v3-backfill";
+import { cachedXml } from "./cache";
 import { COUNT, headerArm, headerN, parseArticle } from "./checks";
 import { download } from "./prepare";
 import { arg, documentFor, paperRows } from "./shared";
@@ -21,7 +22,7 @@ async function main() {
     for (let pmid = queue.pop(); pmid; pmid = queue.pop()) {
       const file = join(cache, map[pmid].pmcid + ".xml");
       if (existsSync(file)) continue;
-      const xml = await download(map[pmid].pmcid!);
+      const xml = await cachedXml(map[pmid].pmcid!, download);
       if (xml) writeFileSync(file, xml);
     }
   }));

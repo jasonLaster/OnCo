@@ -284,6 +284,15 @@ export function scoreEvalV11(inputs: readonly ProbeInput[]) {
   };
 }
 
+// The timer starts after graph load. The clinical argument graph and
+// the edition's entity graph are independently lazy. Load both, leaving
+// lineage construction, every control and every mutation inside the timer.
+export function loadEvalV11Inputs() {
+  const g = argumentGraph();
+  graph();
+  return g;
+}
+
 export function runEvalV11(g = argumentGraph()) {
   const model = decisionModels.find(m => m.id === "nsclc-stage3-decision");
   const option = model?.options.find(o => o.id === pacific);

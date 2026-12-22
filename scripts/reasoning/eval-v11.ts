@@ -1,10 +1,9 @@
 /** npx tsx scripts/reasoning/eval-v11.ts [--strict] [--json] */
 import { recordEval } from "../evals/capture";
-import { argumentGraph } from "@/data/reasoning";
-import { runEvalV11 } from "@/lib/reasoning/eval-v11-source-fidelity";
+import { loadEvalV11Inputs, runEvalV11 } from "@/lib/reasoning/eval-v11-source-fidelity";
 
 const loading = performance.now();
-const g = argumentGraph();
+const g = loadEvalV11Inputs();
 const start = performance.now();
 const report = runEvalV11(g);
 const runtimeMs = Math.round(performance.now() - start);

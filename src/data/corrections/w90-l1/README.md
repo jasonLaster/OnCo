@@ -40,6 +40,15 @@ Re-read from the originals in this pass (not from the receipts): the 34702260 eT
 
 Changed claims in those 33 rows: 34702260-total-cost (new sourceConflict), 41142474 tumor-to-cd8 and cd8-to-tumor (new sourceConflict), and the 16 40860669 locators (quote unchanged). All others keep their baseline quote and only had other fields corrected. No changed row is held.
 
+## Edition 48 repair (Modal run 20261221-180726)
+
+The consolidated bundle was replayed on Edition 48 (pin `68b23a2f6`, one added defeater, no overlap with these keys). `validate` passed. Two jobs failed and are repaired here:
+
+- **Numeric claim gate (20 unsupported tokens in 7 claims).** Numbers a claim states must come from a result it cites, a quote, a search or a premise. Removed, not sourced: the figure and table numbers in the two `41142474` proximity claims (now "the paper's figure legend" and "its supplemental table"); the derived 87.7% and the divisor 66 in `12966422-orr-claim` (the result's sourceConflict still records both); the doublet-versus-triplets hazard ratio 1.05 (0.87 to 1.25) in `31582542-ind-pfs-medians-claim`, because no cited result carries it and a new result row would break the zero-add rule; and the data-cut date and 5- and 6-year wording in the three `34709929` claims (now "later, longer follow-up reports exist"). The gate itself is unchanged.
+- **Seven stale review labels** (27426056, 30914433, 31388834, 35011579, 36859416, 40971094, 41142474). The corrected rows no longer use some labels the pinned reviews decide. Each pinned review was run through `carryReview` (scripts/carry-paper-result-reviews.ts) against the corrected results: every decision that still checks is kept word for word, and the 33 whose label no result uses are dropped. They are carried in the bundle's `paperResultReviews`, which replaces each PMID's review row. Renamed labels that would otherwise have been left open took the earlier decision for the same measure: five 31388834 Table 2 p-value endpoints and the 40971094 survival endpoint (`none`), and for 35011579 Tie2+CD14 the `os` endpoint with the paper's own sentence as evidence, a continuous biomarker group and an outcome group. `check-paper-result-reviews.ts` passes and `--unanswered` is empty for all seven with the overlay.
+
+Guards for the seven edited claims were refreshed. `receipts/evidence-verification.json` lists the changes.
+
 ## Adjudication of 41832987-tumour-23 (TP53, ATM versus sporadic luminal A)
 
 Results prose: 10.3% versus 27.7%. Table S9, Luminal A, TP53: ATM 3 of 29 (10.3%) versus sporadic 354 of 1,632 (21.7%). 354/1632 = 21.69%, and no count in S9 gives 27.7%. The row now carries the count-supported table values with counts, the prose sentence verbatim as a `sourceConflict`, and a note that author confirmation was not obtained. The comparator is therefore qualified rather than settled. The adjacent CCND1 values (31.0% and 16.6%) agree in both sources.

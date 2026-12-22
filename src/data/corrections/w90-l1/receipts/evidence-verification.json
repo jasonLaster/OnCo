@@ -286,5 +286,206 @@
    "result": "verified. The four DRFS and OS population labels now say SA8 was defined in the spatial transcriptomics discovery cohort of 94 patients, 92 with usable ST sequencing data (Results: \"high-quality sequencing data were obtained for 281 out of the 288 ST subarrays performed, corresponding to 92 out of 94 patients\"), and that endpoint-specific patient numbers are not reported. nAnalysed is absent on those four rows; only the iBCFS row carries 1101 (Supplementary Fig. 33 caption, N = 1101). Downstream claims and limits already say \"patient count for this endpoint not printed\" and \"SA8 was defined in the discovery spatial transcriptomics cohort\"; no n = 94 appears outside the population field."
   }
  ],
- "holds": []
+ "holds": [],
+ "edition48Repair": {
+  "numericClaims": [
+   "41142474-tumor-to-cd8-prox-pcr-aor-claim",
+   "41142474-cd8-to-tumor-prox-pcr-aor-claim",
+   "12966422-orr-claim",
+   "31582542-ind-pfs-medians-claim",
+   "34709929-pfs-hr-claim",
+   "34709929-pfs-median-claim",
+   "34709929-os-hr-claim"
+  ],
+  "reviewsDropped": {
+   "27426056": [
+    {
+     "kind": "group",
+     "label": "Greater absolute Ki-67 reduction (linear)",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower absolute Ki-67 reduction",
+     "decision": "characteristic"
+    }
+   ],
+   "30914433": [
+    {
+     "kind": "group",
+     "label": "TNBC, LOH-positive",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Rec+, LOH-negative",
+     "decision": "characteristic"
+    }
+   ],
+   "31388834": [
+    {
+     "kind": "endpoint",
+     "label": "Sensitivity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+     "decision": "none"
+    },
+    {
+     "kind": "endpoint",
+     "label": "Specificity comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+     "decision": "none"
+    },
+    {
+     "kind": "endpoint",
+     "label": "Positive predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+     "decision": "none"
+    },
+    {
+     "kind": "endpoint",
+     "label": "Negative predictive value comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+     "decision": "none"
+    },
+    {
+     "kind": "endpoint",
+     "label": "Overall diagnostic accuracy comparison at ROC-optimal cut-offs (3D automated <= 30 mm versus 2D manual <= 21 mm)",
+     "decision": "none"
+    }
+   ],
+   "35011579": [
+    {
+     "kind": "group",
+     "label": "Decrease in Tie2+CD14 at week 20 (T3)",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "No decrease in Tie2+CD14 at week 20 (T3)",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "endpoint",
+     "label": "Association of week-20 Tie2+CD14 decrease with 18-month overall survival",
+     "decision": "canonical"
+    }
+   ],
+   "36859416": [
+    {
+     "kind": "group",
+     "label": "Higher RB-LOH score",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower RB-LOH score",
+     "decision": "characteristic"
+    }
+   ],
+   "40971094": [
+    {
+     "kind": "endpoint",
+     "label": "Survival",
+     "decision": "none"
+    }
+   ],
+   "41142474": [
+    {
+     "kind": "group",
+     "label": "Higher predicted CD8+ T-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD8+ T-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD4+ T-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD4+ T-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD20+ B-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD20+ B-cell density",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD20+ B-cell to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD20+ B-cell to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted tumor to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted tumor to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD8+ T-cell to tumor proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD8+ T-cell to tumor proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD4+ T-cell to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD4+ T-cell to CD8+ T-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD4+ T-cell to CD20+ B-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD4+ T-cell to CD20+ B-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Higher predicted CD8+ T-cell to CD20+ B-cell proximity",
+     "decision": "characteristic"
+    },
+    {
+     "kind": "group",
+     "label": "Lower predicted CD8+ T-cell to CD20+ B-cell proximity",
+     "decision": "characteristic"
+    }
+   ]
+  },
+  "reviewsInBundle": [
+   "27426056",
+   "30914433",
+   "31388834",
+   "35011579",
+   "36859416",
+   "40971094",
+   "41142474"
+  ]
+ }
 }

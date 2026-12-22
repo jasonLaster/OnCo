@@ -109,6 +109,14 @@ const QUOTE_MUST: Record<string, RegExp> = {
   "timing.formedAt": /randomi|stratif/i, multiplicity: /multiplicity|multiple (comparison|testing)|hierarch|bonferroni|alpha/i,
 };
 
+/** A stratum or filtered cut: its cohort id or population name extends another one in the same paper. */
+function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3) {
+  const name = (x: typeof a) => x.population ? d.populations[x.population].label : undefined;
+  const own = name(a);
+  return Object.values(d.analyses).some(o => (a.cohort && o.cohort && a.cohort.startsWith(o.cohort + "-")) ||
+    (own && name(o) && own.startsWith(name(o) + ", ")));
+}
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -135,6 +143,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
     if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";
     if (e.field === "followUp") {
+      if (partOfAnother(analysis, d)) return "follow-up of a wider group";
       const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
       if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
       return followUpProblem(value, e.quote, a);

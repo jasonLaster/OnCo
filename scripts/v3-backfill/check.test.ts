@@ -105,6 +105,19 @@ describe("v3 backfill gate", () => {
     expect(run("Objective response rate")).toEqual(["quote does not reach a response analysis"]);
   });
 
+  it("keeps a whole cohort's follow-up off a part of it", () => {
+    const d = base() as never as { analyses: Record<string, object>; populations: Record<string, { label: string }> };
+    d.populations = { all: { label: "Cohort adults" }, men: { label: "Cohort adults, Male participants" } };
+    d.analyses.x = { ...d.analyses.x, cohort: "c", population: "all" };
+    d.analyses.y = { ...d.analyses.x, population: "men" };
+    d.analyses.z = { ...d.analyses.x, cohort: "c-lagged" };
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const followUp = { statistic: "median", time: { value: 30, scale: "months" } };
+    const { entries, dropped } = checkEntries(["x", "y", "z"].map(id => field("followUp", followUp, quote, id)), d as never, parseArticle(xml));
+    expect(entries.map(e => e.target === "analysis" && e.id)).toEqual(["x"]);
+    expect(dropped.map(x => x.reason)).toEqual(["follow-up of a wider group", "follow-up of a wider group"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

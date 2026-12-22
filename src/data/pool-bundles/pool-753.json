@@ -8,7 +8,7 @@
       "kind": "paper",
       "name": "Tumor Microbiome Diversity and Composition Influence Pancreatic Cancer Outcomes",
       "aka": [],
-      "tldr": "In resected pancreatic cancer cohorts selected for long-term or short-term survival, higher tumour microbial diversity and higher abundance of Saccharopolyspora, Pseudoxanthomonas and Streptomyces were associated with longer overall survival.",
+      "tldr": "In resected pancreatic cancer cohorts selected for long-term or short-term survival, higher tumour microbial diversity and higher abundance of Saccharopolyspora, Pseudoxanthomonas and Streptomyces were associated with longer overall survival; these groups are built from survival-selected cohorts, so the medians and ratios are not estimates of expected survival.",
       "summary": "Riquelme and colleagues used 16S rRNA sequencing of resected pancreatic ductal adenocarcinoma tumours from MD Anderson (discovery) and Johns Hopkins (validation), comparing long-term survivors (more than 5 years) with stage-matched short-term survivors. Higher tumour alpha diversity and higher abundance of three genera were associated with longer overall survival in the discovery cohort, and long-term survivor tumours had denser CD8+ T-cell infiltration. Fecal microbiota transplantation from patients into mice with implanted pancreatic tumours changed tumour microbiome, immune infiltrate and tumour growth.",
       "asOf": "2026-12-21",
       "links": [
@@ -60,13 +60,12 @@
       "paperType": "translational",
       "studyRole": "primary-report",
       "findings": [
-        "In the MD Anderson discovery cohort, patients with high tumour alpha diversity (Shannon index) had a median overall survival of 9.66 years, against 1.66 years with low alpha diversity.",
-        "Higher abundance of Saccharopolyspora (HR 13.47, 95% CI 4.672 to 38.83), Pseudoxanthomonas (HR 5.885, 95% CI 2.37 to 14.61) and Streptomyces (HR 4.572, 95% CI 2.033 to 10.28) was associated with better overall survival."
+        "In the MD Anderson discovery cohort, patients with high tumour alpha diversity (Shannon index) had a median overall survival of 9.66 years, against 1.66 years with low alpha diversity; the cohort selected patients surviving more than 5 years (median 10.14) and stage-matched patients surviving less than 5 years (median 1.62), so these medians largely reproduce the selection and are not expected survival."
       ],
       "whatItMeans": "These retrospective associations suggest that the tumour microbiome differs between long-term and short-term survivors of resected pancreatic cancer, but they come from small cohorts selected by survival and do not show that bacteria cause longer survival.",
       "caveats": [
         "Patients were selected as long-term (more than 5 years) or short-term (less than 5 years) survivors, so group medians reflect that selection and the hazard ratios come from a survival-selected sample.",
-        "Hazard ratios are unadjusted univariate Cox estimates with the cut-point set at the median; the printed direction (HR above 1 for better outcome) does not name the reference group, and the taxa were chosen in the discovery cohort.",
+        "Hazard ratios are unadjusted univariate Cox estimates with the cut-point set at the median; the printed direction (HR above 1 for better outcome) does not name the reference group, so the taxon and pathway hazard ratios (Saccharopolyspora 13.47, Pseudoxanthomonas 5.885, Streptomyces 4.572, xenobiotics pathway 5.198, lipid pathway 4.528) are not recorded as structured results; the taxa were also selected by LASSO logistic regression on long-term versus short-term survivor status in the same discovery patients, and pathway values are PICRUSt predictions, so those ratios would be descriptive and optimistic.",
         "Cohort sizes differ between the text (68 tumours, 36 long-term and 32 short-term) and the Methods (22 and 21 at MD Anderson, 15 and 10 at Johns Hopkins); the pathway analysis is a PICRUSt prediction from 16S data, not measured function.",
         "The fecal transplantation experiments were in mice and are not recorded as patient results."
       ]
@@ -79,7 +78,7 @@
         "cohort": "p753-riquelme-mdacc-resected-pdac",
         "kind": "median-time-to-event",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
+        "endpointDefinition": "Time from diagnosis to death from any cause. The cohort was built by selecting patients who lived more than 5 years (median 10.14) and stage-matched patients who lived less than 5 years (median 1.62), and alpha diversity is higher in the long-term survivors by construction, so these two medians largely reproduce the selection and cannot be read as expected survival for patients with high or low tumour diversity",
         "endpointType": "clinical",
         "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
         "groupBasis": "measured-characteristic",
@@ -106,176 +105,6 @@
         "context": {
           "location": "STAR Methods › Human Tumor Specimens",
           "text": "We initially used a discovery cohort of patients with long-term survivors PDAC (>5-years overall survival, median survival 10.14 years, called LTS, n=22), compared with stage-matched PDAC patients who survive less than 5 years (median survival 1.62 years, called STS, n=21) from the University of Texas MD Anderson Cancer Center (MDACC), Houston, TX."
-        }
-      },
-      {
-        "id": "31398337-saccharopolyspora-os-hr",
-        "cohort": "p753-riquelme-mdacc-resected-pdac",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
-        "endpointType": "clinical",
-        "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
-        "groupBasis": "measured-characteristic",
-        "analysis": "exploratory",
-        "biomarker": "Intratumoral Saccharopolyspora relative abundance (16S rRNA sequencing), split at the median",
-        "timeOrigin": "diagnosis",
-        "group": "High relative abundance of Saccharopolyspora (above the median)",
-        "referenceGroup": "not-stated",
-        "direction": "Better overall survival with higher Saccharopolyspora",
-        "adjustment": "unadjusted",
-        "estimate": 13.47,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 4.672,
-          "upper": 38.83
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288240/",
-          "location": "Results › Tumor microbiome communities are significantly different between LTS and STS",
-          "text": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "context": {
-          "location": "Results; STAR Methods › Quantification and statistical analyses",
-          "text": "We then stratified patients into high versus low categories based on their median relative abundance of these three taxa (Pseudoxanthomonas, Saccharopolyspora and Streptomyces)."
-        }
-      },
-      {
-        "id": "31398337-pseudoxanthomonas-os-hr",
-        "cohort": "p753-riquelme-mdacc-resected-pdac",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
-        "endpointType": "clinical",
-        "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
-        "groupBasis": "measured-characteristic",
-        "analysis": "exploratory",
-        "biomarker": "Intratumoral Pseudoxanthomonas relative abundance (16S rRNA sequencing), split at the median",
-        "timeOrigin": "diagnosis",
-        "group": "High relative abundance of Pseudoxanthomonas (above the median)",
-        "referenceGroup": "not-stated",
-        "direction": "Better overall survival with higher Pseudoxanthomonas",
-        "adjustment": "unadjusted",
-        "estimate": 5.885,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 2.37,
-          "upper": 14.61
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288240/",
-          "location": "Results › Tumor microbiome communities are significantly different between LTS and STS",
-          "text": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "context": {
-          "location": "Results; STAR Methods › Quantification and statistical analyses",
-          "text": "We then stratified patients into high versus low categories based on their median relative abundance of these three taxa (Pseudoxanthomonas, Saccharopolyspora and Streptomyces)."
-        }
-      },
-      {
-        "id": "31398337-streptomyces-os-hr",
-        "cohort": "p753-riquelme-mdacc-resected-pdac",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
-        "endpointType": "clinical",
-        "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
-        "groupBasis": "measured-characteristic",
-        "analysis": "exploratory",
-        "biomarker": "Intratumoral Streptomyces relative abundance (16S rRNA sequencing), split at the median",
-        "timeOrigin": "diagnosis",
-        "group": "High relative abundance of Streptomyces (above the median)",
-        "referenceGroup": "not-stated",
-        "direction": "Better overall survival with higher Streptomyces",
-        "adjustment": "unadjusted",
-        "estimate": 4.572,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 2.033,
-          "upper": 10.28
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288240/",
-          "location": "Results › Tumor microbiome communities are significantly different between LTS and STS",
-          "text": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "context": {
-          "location": "Results; STAR Methods › Quantification and statistical analyses",
-          "text": "We then stratified patients into high versus low categories based on their median relative abundance of these three taxa (Pseudoxanthomonas, Saccharopolyspora and Streptomyces)."
-        }
-      },
-      {
-        "id": "31398337-xenobiotics-pathway-os-hr",
-        "cohort": "p753-riquelme-mdacc-resected-pdac",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
-        "endpointType": "clinical",
-        "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
-        "groupBasis": "measured-characteristic",
-        "analysis": "exploratory",
-        "biomarker": "Predicted xenobiotics biodegradation pathway enrichment (PICRUSt inference from 16S rRNA data)",
-        "timeOrigin": "diagnosis",
-        "group": "Enrichment of the predicted xenobiotics biodegradation pathway",
-        "referenceGroup": "not-stated",
-        "direction": "Better overall survival with higher xenobiotics biodegradation",
-        "adjustment": "unadjusted",
-        "estimate": 5.198,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 1.07,
-          "upper": 25.06
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288240/",
-          "location": "Results › Microbiome communities from LTS and STS are associated with different metabolic pathways",
-          "text": "Significantly better outcomes were predicted for PDAC patients demonstrating enrichment in xenobiotics biodegradation and lipids metabolism pathways (HR=5.198, 95% CI 1.07–25.06 and HR=4.528, 95% CI 1.54–13.305, respectivelly) (Figure S4C)."
-        },
-        "context": {
-          "location": "Results; STAR Methods › Quantification and statistical analyses",
-          "text": "Predicted metagenomes were then used as inputs for metabolic reconstruction, using level 2 KEGG Pathways and/or KEGG modules between LTS and STS groups (MDACC cohort; FDR adjusted p < 0.05), were mean-centered and visualized as a heatmap by Linear Discriminant Analysis (LDA) to assess enrichment and depletion between the two groups."
-        }
-      },
-      {
-        "id": "31398337-lipid-pathway-os-hr",
-        "cohort": "p753-riquelme-mdacc-resected-pdac",
-        "kind": "relative-effect",
-        "measure": "hazard-ratio",
-        "endpoint": "Overall survival",
-        "endpointDefinition": "Time from diagnosis to death from any cause",
-        "endpointType": "clinical",
-        "population": "Patients with surgically resected pancreatic ductal adenocarcinoma, MD Anderson discovery cohort selected as long-term (>5 years) and short-term (<5 years) survivors",
-        "groupBasis": "measured-characteristic",
-        "analysis": "exploratory",
-        "biomarker": "Predicted lipid metabolism pathway enrichment (PICRUSt inference from 16S rRNA data)",
-        "timeOrigin": "diagnosis",
-        "group": "Enrichment of the predicted lipid metabolism pathway",
-        "referenceGroup": "not-stated",
-        "direction": "Better overall survival with higher lipid metabolism",
-        "adjustment": "unadjusted",
-        "estimate": 4.528,
-        "confidenceInterval": {
-          "levelPercent": 95,
-          "lower": 1.54,
-          "upper": 13.305
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288240/",
-          "location": "Results › Microbiome communities from LTS and STS are associated with different metabolic pathways",
-          "text": "Significantly better outcomes were predicted for PDAC patients demonstrating enrichment in xenobiotics biodegradation and lipids metabolism pathways (HR=5.198, 95% CI 1.07–25.06 and HR=4.528, 95% CI 1.54–13.305, respectivelly) (Figure S4C)."
-        },
-        "context": {
-          "location": "Results; STAR Methods › Quantification and statistical analyses",
-          "text": "Predicted metagenomes were then used as inputs for metabolic reconstruction, using level 2 KEGG Pathways and/or KEGG modules between LTS and STS groups (MDACC cohort; FDR adjusted p < 0.05), were mean-centered and visualized as a heatmap by Linear Discriminant Analysis (LDA) to assess enrichment and depletion between the two groups."
         }
       }
     ]

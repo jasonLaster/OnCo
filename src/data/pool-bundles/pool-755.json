@@ -8,8 +8,8 @@
       "kind": "paper",
       "name": "Decoding clone evolution in HER2 amplified breast cancer through single-cell and spatial transcriptomics analysis of copy number variations",
       "aka": [],
-      "tldr": "Across 14 single-cell RNA-seq and 8 spatial transcriptomics HER2-positive breast cancer patient datasets, 17 shared amplified CNV-associated genes mapped to chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3; in the TCGA-BRCA HER2-positive cohort, high expression of CASC3, ILF2, C1orf43, and HAX1 was associated with worse overall survival while high S100A13 expression was associated with better overall survival (all univariate Cox p < 0.05).",
-      "summary": "Yang and colleagues integrated publicly available single-cell RNA sequencing data from 14 HER2-positive breast cancer patients (68,064 cells) and spatial transcriptomics data from 8 HER2-positive breast cancer patients (4,764 spots) to infer copy number variations (CNVs) and subclonal evolutionary trajectories between ductal carcinoma in situ (DCIS) and invasive ductal carcinoma (IDC). Seventeen CNV-amplified genes overlapped across both cohorts (including ERBB2, CDK12, GRB7, CASC3, ILF2, C1orf43, HAX1, and S100A13) across chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3. In univariate Cox regression and Kaplan-Meier overall survival analyses of HER2-positive breast cancer patients from TCGA-BRCA, five of these genes were significantly associated with overall survival (p < 0.05): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better prognosis.",
+      "tldr": "Across 14 single-cell RNA-seq and 8 spatial transcriptomics HER2-positive breast cancer patient datasets, 17 shared amplified CNV-associated genes mapped to chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3; in the TCGA-BRCA HER2-positive cohort, high expression of CASC3, ILF2, C1orf43, and HAX1 was associated with worse overall survival while high S100A13 expression was associated with better overall survival (five of the 14 CNV-associated genes screened reached univariate Cox p < 0.05 at an optimised cut-off, with no multiplicity correction).",
+      "summary": "Yang and colleagues integrated publicly available single-cell RNA sequencing data from 14 HER2-positive breast cancer patients (68,064 cells) and spatial transcriptomics data from 8 HER2-positive breast cancer patients (4,764 spots) to infer copy number variations (CNVs) and subclonal evolutionary trajectories between ductal carcinoma in situ (DCIS) and invasive ductal carcinoma (IDC). Seventeen CNV-amplified genes overlapped across both cohorts (including ERBB2, CDK12, GRB7, CASC3, ILF2, C1orf43, HAX1, and S100A13) across chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3. In univariate Cox regression and Kaplan-Meier overall survival analyses of HER2-positive breast cancer patients from TCGA-BRCA, five of the 14 genes screened were nominally associated with overall survival (p < 0.05, no multiplicity correction): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better prognosis.",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -62,13 +62,14 @@
       "studyRole": "primary-report",
       "findings": [
         "Across 14 HER2-positive breast cancer scRNA-seq samples and 8 spatial transcriptomics samples, 17 amplified CNV-associated genes overlapped across four loci (chr17q12, chr17q21.1, chr1q21.3, and chr17q25.3), with higher CNV burden in IDC than DCIS.",
-        "In TCGA-BRCA HER2-positive breast cancer patients, univariate Cox regression identified five CNV-associated genes significantly associated with overall survival (p < 0.05): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better overall survival."
+        "In TCGA-BRCA HER2-positive breast cancer patients, univariate Cox regression of 14 CNV-associated genes identified five nominally associated with overall survival (p < 0.05, optimised cut-off, no multiplicity correction): higher expression of CASC3, ILF2, C1orf43, and HAX1 correlated with worse overall survival, whereas higher expression of S100A13 correlated with better overall survival."
       ],
       "whatItMeans": "Single-cell and spatial CNV profiling in HER2-positive breast cancer suggests that major chromosomal amplifications arise early in DCIS and expand into IDC, and identifies five CNV-associated transcripts (CASC3, ILF2, C1orf43, HAX1, and S100A13) whose expression stratified overall survival in TCGA-BRCA HER2-positive patients.",
       "caveats": [
         "The main text reports only the significance threshold (p < 0.05) for the five prognostic genes in TCGA-BRCA HER2-positive breast cancer without printing exact hazard ratios, 95% confidence intervals, exact p values, or per-group patient counts.",
         "Expression stratification used the maximum significant cut-off point based on the best p value in K-M Plotter, which increases the risk of overfitting without independent external clinical validation.",
-        "The single-cell (n = 14) and spatial transcriptomics (n = 8) cohorts are small retrospective public datasets without clinical treatment response or longitudinal survival outcomes."
+        "The single-cell (n = 14) and spatial transcriptomics (n = 8) cohorts are small retrospective public datasets without clinical treatment response or longitudinal survival outcomes.",
+        "Five of the 14 genes in the Figure 6C univariate Cox screen reached p < 0.05; with 14 tests about 0.7 false positives are expected by chance before the optimised cut-off, so the five survival associations are hypothesis-generating."
       ]
     }
   ],
@@ -79,7 +80,7 @@
         "cohort": "p755-yang-tcga-brca-her2",
         "kind": "comparison-test",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis; five of the 14 CNV-associated genes entered into the Figure 6C univariate Cox screen reached p < 0.05, with no multiplicity correction, a data-driven best cut-off split, and no printed hazard ratio, exact P value or group size",
         "endpointType": "clinical",
         "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
         "groupBasis": "measured-characteristic",
@@ -113,7 +114,7 @@
         "cohort": "p755-yang-tcga-brca-her2",
         "kind": "comparison-test",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis; five of the 14 CNV-associated genes entered into the Figure 6C univariate Cox screen reached p < 0.05, with no multiplicity correction, a data-driven best cut-off split, and no printed hazard ratio, exact P value or group size",
         "endpointType": "clinical",
         "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
         "groupBasis": "measured-characteristic",
@@ -147,7 +148,7 @@
         "cohort": "p755-yang-tcga-brca-her2",
         "kind": "comparison-test",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis; five of the 14 CNV-associated genes entered into the Figure 6C univariate Cox screen reached p < 0.05, with no multiplicity correction, a data-driven best cut-off split, and no printed hazard ratio, exact P value or group size",
         "endpointType": "clinical",
         "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
         "groupBasis": "measured-characteristic",
@@ -181,7 +182,7 @@
         "cohort": "p755-yang-tcga-brca-her2",
         "kind": "comparison-test",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis; five of the 14 CNV-associated genes entered into the Figure 6C univariate Cox screen reached p < 0.05, with no multiplicity correction, a data-driven best cut-off split, and no printed hazard ratio, exact P value or group size",
         "endpointType": "clinical",
         "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
         "groupBasis": "measured-characteristic",
@@ -215,7 +216,7 @@
         "cohort": "p755-yang-tcga-brca-her2",
         "kind": "comparison-test",
         "endpoint": "Overall survival",
-        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
+        "endpointDefinition": "Overall survival in HER2-positive (ERBB2-amplified) breast cancer patients from the TCGA-BRCA cohort evaluated by univariate Cox proportional hazards regression and Kaplan-Meier survival analysis; five of the 14 CNV-associated genes entered into the Figure 6C univariate Cox screen reached p < 0.05, with no multiplicity correction, a data-driven best cut-off split, and no printed hazard ratio, exact P value or group size",
         "endpointType": "clinical",
         "population": "Patients with HER2-positive (ERBB2-amplified) breast cancer in the TCGA-BRCA cohort",
         "groupBasis": "measured-characteristic",

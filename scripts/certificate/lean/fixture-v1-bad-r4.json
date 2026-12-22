@@ -1,0 +1,120 @@
+{
+  "format": "onco-cert-input-v1",
+  "edition": {
+    "seq": 47,
+    "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "model": "fixture-v1",
+  "claims": [
+    {
+      "id": "fx-surgery-os",
+      "tier": "moderate",
+      "premises": [
+        "fx-surgery-design",
+        "fx-surgery-mechanism"
+      ],
+      "disputes": [
+        "fx-res-overlap"
+      ],
+      "defeaters": [],
+      "refuters": [
+        {
+          "result": "fx-res-overlap",
+          "relation": "excludes",
+          "harder": false,
+          "gaps": [],
+          "kernelAnswered": true
+        }
+      ],
+      "kernelStatus": "contradicted"
+    },
+    {
+      "id": "fx-surgery-design",
+      "tier": "high",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": "unchallenged"
+    },
+    {
+      "id": "fx-surgery-mechanism",
+      "tier": "untested",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": "unchallenged"
+    },
+    {
+      "id": "fx-targeted-pfs",
+      "tier": "low",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [
+        {
+          "result": "fx-res-subgroup",
+          "relation": "excludes",
+          "harder": false,
+          "gaps": [
+            "population"
+          ],
+          "kernelAnswered": false
+        }
+      ],
+      "kernelStatus": "qualified"
+    },
+    {
+      "id": "fx-chemo-os",
+      "tier": "very-low",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": null
+    }
+  ],
+  "supports": {},
+  "options": [
+    {
+      "id": "fx-opt-surgery",
+      "argumentsFor": [
+        "fx-surgery-os",
+        "fx-targeted-pfs"
+      ],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "supported"
+        }
+      ]
+    },
+    {
+      "id": "fx-opt-chemo",
+      "argumentsFor": [
+        "fx-chemo-os"
+      ],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "contested"
+        },
+        {
+          "index": 1,
+          "verdict": "supported"
+        }
+      ]
+    },
+    {
+      "id": "fx-opt-observe",
+      "argumentsFor": [],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "uncertain"
+        }
+      ]
+    }
+  ]
+}

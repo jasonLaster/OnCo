@@ -1,0 +1,106 @@
+/** onco-cert-input-v1 exporter (CONTRACT-v1.md). Reads the kernel; changes nothing. */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { argumentGraph, decisionModels } from "../../src/data/reasoning";
+import type { ArgumentGraph } from "../../src/lib/reasoning/argument";
+import { optionSituations } from "../../src/lib/reasoning/decision";
+import type { DecisionModel } from "../../src/lib/reasoning/decision-schema";
+import { compareOptions } from "../../src/lib/reasoning/reasoner";
+import { challengeOf } from "../../src/lib/reasoning/refutation";
+
+const lock = JSON.parse(readFileSync("convex-edition.lock.json", "utf8"));
+const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
+const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+const checkId = (s: string, what: string) => {
+  if (!s || s !== s.trim()) throw new Error(`invalid ${what} id: ${JSON.stringify(s)}`);
+  return s;
+};
+const lines = (g: ArgumentGraph, id: string, direction: "supports" | "disputes") =>
+  sorted((g.claims.get(id)?.evidence ?? []).flatMap(l => (l.result && l.direction === direction ? [checkId(l.result, "result")] : [])));
+
+export function exportModel(g: ArgumentGraph, model: DecisionModel) {
+  if (!Number.isInteger(lock.seq) || lock.seq < 0) throw new Error(`invalid edition.seq: ${lock.seq}`);
+  if (typeof lock.manifestSha256 !== "string" || !/^[0-9a-f]{64}$/.test(lock.manifestSha256)) {
+    throw new Error(`invalid edition.manifestSha256: ${lock.manifestSha256}`);
+  }
+  checkId(model.id, "model");
+  const closure = new Set<string>();
+  const seenOptions = new Set<string>();
+  for (const o of model.options) {
+    checkId(o.id, "option");
+    if (seenOptions.has(o.id)) throw new Error(`duplicate option id ${o.id} in model ${model.id}`);
+    seenOptions.add(o.id);
+    for (const a of o.argumentsFor) {
+      checkId(a.claim, "argument claim");
+      if (!g.claims.has(a.claim)) throw new Error(`option ${o.id} argues for claim ${a.claim} missing from graph`);
+      closure.add(a.claim);
+      for (const p of g.premisesOf(a.claim)) {
+        if (!g.claims.has(p)) throw new Error(`missing premise ${p}`);
+        closure.add(checkId(p, "premise claim"));
+      }
+    }
+  }
+  const basisClaims = new Set<string>();
+  const defeaterBases = new Map<string, string>();
+  const claims = sorted(closure).map(id => {
+    const c = g.claims.get(id)!;
+    const challenge = challengeOf(g, c);
+    const seenDefeaters = new Set<string>();
+    const defeaters = g.defeatersOn(c).map(d => {
+      checkId(d.id, "defeater");
+      if (seenDefeaters.has(d.id)) throw new Error(`claim ${id} has duplicate defeater ${d.id}`);
+      seenDefeaters.add(d.id);
+      const basisResult = "result" in d.basis ? checkId(d.basis.result, "basisResult") : null;
+      const basisClaim = "claim" in d.basis ? checkId(d.basis.claim, "basisClaim") : null;
+      const basisKey = JSON.stringify([basisResult, basisClaim]);
+      const prev = defeaterBases.get(d.id);
+      if (prev !== undefined && prev !== basisKey) throw new Error(`defeater ${d.id} has conflicting bases across claims`);
+      defeaterBases.set(d.id, basisKey);
+      if (basisClaim !== null) basisClaims.add(basisClaim);
+      return { id: d.id, basisResult, basisClaim };
+    }).sort(byId);
+    const seenRefuters = new Set<string>();
+    const refuters = (challenge?.refuters ?? []).map(r => {
+      checkId(r.result, "refuter result");
+      if (seenRefuters.has(r.result)) throw new Error(`claim ${id} has duplicate refuter result ${r.result}`);
+      seenRefuters.add(r.result);
+      return {
+        result: r.result, relation: r.relation, harder: r.tier === "indirect", gaps: sorted(r.gaps.map(x => x.kind)), kernelAnswered: Boolean(r.answeredBy),
+      };
+    }).sort((a, b) => a.result.localeCompare(b.result));
+    return {
+      id, tier: g.gradeClaim(id).tier,
+      premises: sorted(c.premises.map(p => checkId(p, "premise"))),
+      disputes: lines(g, id, "disputes"),
+      defeaters,
+      refuters,
+      kernelStatus: challenge?.status ?? null,
+    };
+  });
+  const supports = Object.fromEntries(sorted(basisClaims).map(k => [k, lines(g, k, "supports")]));
+  // One compareOptions call per distinct patient: it grades every option of the model at once.
+  const memo = new Map<string, ReturnType<typeof compareOptions>>();
+  const at = (s: ReturnType<typeof optionSituations>[number]) => {
+    const key = JSON.stringify(s);
+    return memo.get(key) ?? memo.set(key, compareOptions(g, model, s)).get(key)!;
+  };
+  const options = model.options.map(o => ({
+    id: o.id, argumentsFor: sorted(o.argumentsFor.map(a => a.claim)),
+    branches: optionSituations(o).map((s, index) => ({ index, verdict: at(s).options.find(x => x.id === o.id)!.verdict })),
+  })).sort(byId);
+  return { format: "onco-cert-input-v1", edition: { seq: lock.seq, manifestSha256: lock.manifestSha256 }, model: model.id, claims, supports, options };
+}
+export type CertV1 = ReturnType<typeof exportModel>;
+
+const dir = process.argv[2];
+if (!dir) throw new Error("expected a fresh output directory");
+mkdirSync(dir);
+if (!decisionModels.length || decisionModels.length !== lock.kinds["decision-model"]) {
+  throw new Error("decision model count differs from edition lock or is zero");
+}
+const graph = argumentGraph();
+for (const model of decisionModels) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(model.id)) throw new Error("unsafe model filename");
+  const json = JSON.stringify(exportModel(graph, model), null, 1);
+  writeFileSync(`${dir}/cert-${model.id}.json`, json + "\n", { flag: "wx" });
+}
+console.log(`Edition ${lock.seq}, ${decisionModels.length} models`);

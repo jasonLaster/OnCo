@@ -11,6 +11,15 @@ import { MIRROR_DIR } from "./client";
 
 const DEPLOYMENT = process.env.ONCO_CONVEX_PRODUCTION ?? "expert-gazelle-103";
 const INTERVAL_MS = 3600_000;
+/** When the download fixes reached fork/main (54d571ebe): the pace before it includes the incident. */
+export const FIXED_AT = "2026-12-22T17:57:36.000Z";
+
+/** Bytes read over the last day, or since the fix if that is later. */
+export function recentPace(downloads: Download[], now: number) {
+  const from = Math.max(Date.parse(FIXED_AT), now - 86_400_000);
+  const bytes = downloads.reduce((n, d) => (Date.parse(d.at) > from && Date.parse(d.at) <= now ? n + d.bytes : n), 0);
+  return { from: new Date(from).toISOString(), bytes };
+}
 const name = (id: string) => id.replace(/\.js:/, ":");
 const functionName = /^[A-Za-z0-9_/]{1,64}:[A-Za-z0-9_]{1,64}$/;
 const time = (seconds: number) => new Date(seconds * 1000).toISOString();
@@ -87,7 +96,7 @@ export async function collectConvex(count = 2, now = Date.now()) {
   const sample = sampleLogs(convexCli(["logs", "--history", "1000", "--jsonl", "--success"], 20_000));
   let insights: ReturnType<typeof parseInsights> = [];
   try { insights = parseInsights(convexCli(["insights", "--json"], 30_000)); } catch { /* Not logged in as a user. */ }
-  return { days: dailyRows(downloads, days), snapshot: { collectedAt: new Date(now).toISOString(), ci: ciRead, ...sample, insights } };
+  return { days: dailyRows(downloads, days), snapshot: { collectedAt: new Date(now).toISOString(), ci: ciRead, recent: recentPace(downloads, now), ...sample, insights } };
 }
 
 /** At most one automatic collection an hour: `sync-modal --auto` runs after every gate run. */

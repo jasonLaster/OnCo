@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { ingest, spend } from "../convex/opsConvex.js";
 import { summarize } from "../../../scripts/convex-spend";
-import { dailyRows, parseInsights, sampleLogs } from "./convex-usage";
+import { dailyRows, FIXED_AT, parseInsights, recentPace, sampleLogs } from "./convex-usage";
 
 const NOW = Date.parse("2026-12-22T20:00:00.000Z");
 const row = (day: string, gb: number) => ({ day, source: "ci", downloads: 1, bytes: gb * 1e9 });
@@ -64,4 +64,11 @@ test("ingest keeps the larger daily figure and refuses anything but a function n
   await expect(run({ snapshot: { collectedAt: new Date(NOW).toISOString(), ci: true, window: null,
     functions: [{ name: "/Users/someone/file", calls: 1, cached: 0, ioBytes: 1, returnBytes: 1 }], insights: [] } }))
     .rejects.toThrow("Invalid function name");
+});
+
+test("recent pace starts at the fix, then covers the last day", () => {
+  const at = (iso: string) => ({ at: iso, source: "ci" as const, bytes: 1 });
+  const downloads = [at("2026-12-22T17:00:00.000Z"), at("2026-12-22T19:00:00.000Z"), at("2026-12-23T19:00:00.000Z")];
+  expect(recentPace(downloads, NOW)).toEqual({ from: FIXED_AT, bytes: 1 });
+  expect(recentPace(downloads, Date.parse("2026-12-23T20:00:00.000Z"))).toEqual({ from: "2026-12-22T20:00:00.000Z", bytes: 1 });
 });

@@ -580,6 +580,7 @@ export type ConvexSpend = {
   billed: { collectedAt: string; usd: number; periodStart?: string } | null;
   snapshot: {
     ci: boolean;
+    recent?: { from: string; bytes: number };
     window: { from: string; to: string; executions: number } | null;
     functions: { name: string; calls: number; cached: number; ioBytes: number; returnBytes: number }[];
     insights: { name: string; kind: string; count: number }[];

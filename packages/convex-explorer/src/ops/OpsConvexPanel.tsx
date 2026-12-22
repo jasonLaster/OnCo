@@ -27,6 +27,12 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
   const stale = data.stale || (!!data.collectedAt && openedAt - Date.parse(data.collectedAt) > 3 * HOUR_MS);
   const { snapshot, billed } = data;
   const rust = data.overPace ? " is-rust" : "";
+  // The recent pace, so one bad day is not mistaken for the current rate. Too short a span says nothing.
+  const recent = snapshot?.recent && data.collectedAt ? snapshot.recent : null;
+  const hours = recent ? (Date.parse(data.collectedAt!) - Date.parse(recent.from)) / HOUR_MS : 0;
+  const perDay = recent && hours >= 1 ? ((recent.bytes / 1e9) * data.usdPerGb * 24) / hours : null;
+  const [year, month, date] = data.today.split("-").map(Number);
+  const daysLeft = new Date(Date.UTC(year!, month!, 0)).getUTCDate() - date!;
   const daily = [...new Set(data.days.map(r => r.day))].sort().reverse();
   const bytesOn = (day: string) => data.days.filter(r => r.day === day).reduce((n, r) => n + r.bytes, 0);
   const largest = Math.max(1, ...daily.map(bytesOn));
@@ -73,6 +79,14 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
           </div>
         </div>
       </div>
+
+      {perDay !== null && (
+        <p className="ops-meta">
+          Recent pace, from {whenPt(recent!.from)} ({Math.round(hours)} hour{Math.round(hours) === 1 ? "" : "s"}):{" "}
+          {gb(recent!.bytes)} of downloads, {usd(perDay)} a day. At that rate the month ends near{" "}
+          {usd(data.monthUsd + perDay * daysLeft, 0)}. The projection above still counts earlier days in its rate.
+        </p>
+      )}
 
       <p className="ops-meta">
         {billed

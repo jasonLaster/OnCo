@@ -2521,7 +2521,7 @@ async function cmdSync(opts: {
 
   // 2. Catalog Entities (incremental by sha256)
   const tEnt = performance.now();
-  const existingRows = await manifest.rows("entities", () => fetchAllPages<{ entityId: string; sha256: string }>(mirror, "explorerEntityHashes"));
+  const existingRows = await manifest.rows("entities", () => fetchAllPages<{ entityId: string; sha256: string }>(mirror, "explorerEntityHashes", 1000));
   const existingEntities = new Map(existingRows.map(r => [r.entityId, r.sha256]));
   const desiredIds = new Set(corpus.entities.map(e => e.entityId));
   const toUpsert = corpus.entities.filter(e => existingEntities.get(e.entityId) !== e.sha256);

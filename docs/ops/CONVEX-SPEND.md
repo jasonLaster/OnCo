@@ -71,3 +71,19 @@ hours). Every dollar is an estimate unless it says billed.
   the bytes they returned, so the payload estimate can be low for them.
 - The collection starts on the day it first runs; `ops sync-convex --days 10` backfills from the logs and
   GitHub that still exist.
+
+## Decisions on the remaining reads (22 December 2026)
+
+Figures come from the first Explorer sync (10:36 AM PT, full hash listing), a `convex logs` sample
+taken during it, `convex insights`, and CI and Modal records after the fix landed at 9:57 AM PT.
+
+| Read | Measured | Decision |
+| --- | --- | --- |
+| `explorer:entityHashes` and the other hash listings | about 0.7 GB a full listing (claims 112 MB in 16 pages, index 71 MB in 35, entities about 350 MB), about $0.14 | Keep. The sync manifest skips it except on a machine's first sync, after seven days or after another machine synced. A separate hash table would double catalogue writes. Entity pages are now 1,000 documents, because 1,500 reached the 16 MiB read limit |
+| Public `explorer:searchClaims` | 24 calls, 41 MB (1.7 MB a call, about $0.35 per 1,000 searches); 5 calls failed at the read limit on 20 December | No spend change. The failures are a product fault to fix in search, not a cost one |
+| Export live-row listing (`publicExport:page`) | 53 MB returned an export, about three times that read; two exports a cut, under $0.10 a cut | Keep. A change feed would save cents and complicate the two-export determinism check |
+| Argument certificate download | since the fix, at most 0.45 GB ($0.14) once per new pin, when it runs beside CI's cache fill | Keep. Removing it means folding the workflow into CI |
+| Old checkouts | no full download from Modal or a local checkout on old code in the hour after the fix; CI's only downloads filled the new cache | Keep. Watch CI, Modal and local rows on /ops |
+
+The first cut with incremental body fetches has not happened yet (Edition 60 was cut with the old code).
+

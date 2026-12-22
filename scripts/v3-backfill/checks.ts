@@ -150,6 +150,10 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     }
   } else {
     if (QUOTE_MUST[e.field] && !QUOTE_MUST[e.field].test(e.quote)) return "quote cannot show this";
+    // A sentence about planned efficacy subgroups says nothing about adverse events by the same groups.
+    const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
+    const safety = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
+    if (e.field === "prespecified" && of && safety.test(d.endpoints[of].label) && !safety.test(e.quote)) return "quote does not reach a safety analysis";
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
   }
 }

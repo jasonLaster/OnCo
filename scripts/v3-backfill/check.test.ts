@@ -118,6 +118,15 @@ describe("v3 backfill gate", () => {
     expect(dropped.map(x => x.reason)).toEqual(["follow-up of a wider group", "follow-up of a wider group"]);
   });
 
+  it("keeps a planned-subgroup sentence off adverse events", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }>; subgroupFamilies: Record<string, object> };
+    d.endpoints.os.label = "Grade 3 adverse events";
+    d.subgroupFamilies = { f: { analysis: "x", timing: {}, prespecified: null } };
+    const xmlPlanned = xml.replace("</body>", "<p>Subgroups for overall survival were prespecified.</p></body>");
+    const raw = { target: "subgroupFamily", ids: ["f"], field: "prespecified", value: true, basis: "quoted", quote: "Subgroups for overall survival were prespecified." };
+    expect(checkEntries([raw], d as never, parseArticle(xmlPlanned)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

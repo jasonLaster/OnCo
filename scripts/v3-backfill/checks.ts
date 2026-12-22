@@ -129,6 +129,16 @@ function datedForEfficacy(quote: string, date: string) {
     /follow-?up|efficacy|surviv|response|\b[OP]FS\b|\bOS\b/i.test(s));
 }
 
+/** Endpoints measured only in those who responded. */
+const RESPONDER_ONLY = /\b(duration of|time to) (\w+ )*response\b/i;
+const SAYS_RESPONDERS = /\b(responders|responded|DOR|DoR|TTR)\b|\b(duration of|time to) (\w+ )*response\b|\bwith (an? )?(\w+ )?response\b/i;
+/** The words that name an analysis set, so the sentence that names it can be told from the sentences around it. */
+const SET_WORDS = /intention[ -]to[ -]treat|\b(m?ITT|EE)\b|evaluable|per[ -]protocol|analysis set|safety population/i;
+/** A clock that restarts at every dose is not the start of treatment. */
+const EACH_DOSE = /\b(post|after|following)[- ]((each|every) (\w+ )?(dose|administration|injection|infusion|vaccination)|(\w+ ){0,2}?\w*(vac|vaccine) (administration|dose|injection))/i;
+/** Table 1 rows that count what happened after randomisation. */
+const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b/i;
+
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
 /** The paper's own result rows, which say what part of its cohort each result is about. */
@@ -191,6 +201,25 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if (RESPONDERS.test(label)) return "responders are not intention-to-treat";
       if (/response|measurable/i.test(label) && !/respon|measurable/i.test(e.quote)) return "quote does not reach a response analysis";
     }
+    const sentences = e.quote.split(/(?<=\.)\s+(?=[A-Z])/), naming = sentences.filter(s => SET_WORDS.test(s));
+    if (e.field === "analysisSet" && !ALL_ANALYSES.test(e.quote)) {
+      const endpoint = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
+      // A general efficacy or evaluable sentence does not reach duration of, or time to, response.
+      if (RESPONDER_ONLY.test(endpoint?.label ?? "") && !(naming.length ? naming : [e.quote]).some(s => SAYS_RESPONDERS.test(s)))
+        return "quote does not reach a responder-only analysis";
+      // "For evaluable patients, the response rate was ..." does not make a later sentence's analysis evaluable.
+      if (e.value === "evaluable" && sentences.length > 1 && naming.length && !naming.some(s => namesAnalysis(s, endpoint))) return "set named for another analysis";
+    }
+    if (e.field === "timeOrigin" && e.value === "start-of-treatment" && EACH_DOSE.test(e.quote) && !/\bfirst\b/i.test(e.quote)) return "clock restarts at each dose";
+    const late = (Object.values(d.results ?? {}) as { analysis?: string; analysisRole?: string; comparisonContext?: { comparatorKind?: string };
+      reportedSubgroup?: { definition?: string; formedAt?: string } }[]).filter(r => r.analysis === e.id);
+    // Only groups formed after randomisation are held, so the whole cohort's follow-up is not theirs.
+    if (e.field === "followUp" && late.length && late.every(r => r.reportedSubgroup?.formedAt === "after-randomization") &&
+        !late.some(r => words(r.reportedSubgroup!.definition ?? "").every(w => words(e.quote).includes(w)))) return "quote does not reach a stratum";
+    // A post hoc split of one arm does not inherit the paper's per-protocol sentence.
+    if (e.field === "analysisSet" && e.value === "per-protocol" && late.length && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) &&
+        late.every(r => r.analysisRole === "post-hoc" && r.comparisonContext?.comparatorKind === "concurrent-nonrandomized"))
+      return "per-protocol on a post hoc split";
     const scope = scopeOf(e.id, d, paper);
     const ep = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
     const harm = analysis.analysisSet === "safety" || !!ep?.code?.startsWith("adverse") || SAFETY.test(ep?.label ?? "");
@@ -289,6 +318,7 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
     return drop("median or mean, not a count");
+  if (OUTCOME_ROW.test(printedAs)) return drop("outcome after randomisation, not a baseline variable");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");

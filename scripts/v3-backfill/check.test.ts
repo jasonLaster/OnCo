@@ -211,6 +211,35 @@ describe("v3 backfill gate", () => {
     expect(run([plan("os", planned)])).toEqual([]);
   });
 
+  it("drops batches 12 to 14's borrowed sentences", () => {
+    const general = "Efficacy endpoints were calculated in the evaluable set.";
+    const stretched = "For evaluable patients, the response rate was 38%. Median progression-free survival was 7 months.";
+    const named = "Duration of response was assessed in responders from the evaluable set.";
+    const dose = "Cytokines peaked 3 h post intravenous CARVac administration.";
+    const acute = "For this acute toxicity analysis, patients were analysed per protocol.";
+    const median = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const body = parseArticle(xml.replace("<p>", `<p>${[general, stretched, named, dose, acute].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, { label: string }>; results: Record<string, object> };
+    d.endpoints.os.label = "Duration of response";
+    const run = (raw: unknown) => checkEntries([raw], d as never, body).dropped.map(x => x.reason);
+    expect(run(field("analysisSet", "evaluable", general))).toEqual(["quote does not reach a responder-only analysis"]);
+    expect(run(field("analysisSet", "evaluable", named))).toEqual([]);
+    d.endpoints.os.label = "Progression-free survival";
+    expect(run(field("analysisSet", "evaluable", stretched))).toEqual(["set named for another analysis"]);
+    d.analyses.x = { ...d.analyses.x, timeOrigin: undefined };
+    expect(run(field("timeOrigin", "start-of-treatment", dose))).toEqual(["clock restarts at each dose"]);
+    d.results = { r: { analysis: "x", analysisRole: "post-hoc", comparisonContext: { comparatorKind: "concurrent-nonrandomized" } } };
+    expect(run(field("analysisSet", "per-protocol", acute))).toEqual(["per-protocol on a post hoc split"]);
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "Screening participants", formedAt: "after-randomization" } } };
+    expect(run(field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, median))).toEqual(["quote does not reach a stratum"]);
+  });
+
+  it("keeps relapses and deaths out of the baseline table", () => {
+    const out = xml.replace("Receptor positive", "Recurrence events");
+    expect(checkEntries([row("Recurrence events", 5, 10, 4, 10, "Recurrence events | 5 (10) | 4 (10)")], base(), parseArticle(out))
+      .dropped.map(x => x.reason)).toEqual(["outcome after randomisation, not a baseline variable"]);
+  });
+
   it("drops denominator rows and rows that lost the section telling them apart", () => {
     const row2 = "<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr>";
     const raw = [row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")];

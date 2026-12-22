@@ -427,7 +427,9 @@ test("backfillSidecar prefers a newer Git file over a stale Convex row and never
   );
   expect(backfillSidecar("28564564")?.entries).toEqual([]);
 
-  // When no Git file exists, falls back to the materialized Convex sidecar row.
+  // A deleted Git file stays deleted while Git holds sidecars.
+  expect(backfillSidecar("99999999")).toBeUndefined();
+  rmSync(gitDir, { recursive: true });
   expect(backfillSidecar("99999999")?.pmcid).toBe("PMC9999999");
 
   // Tampered optional table throws rather than silently returning [].

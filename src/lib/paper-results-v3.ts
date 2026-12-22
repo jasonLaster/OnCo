@@ -67,11 +67,13 @@ export function paperContextsV3(): Readonly<Record<string, PaperContext>> {
   return contexts;
 }
 
-/** The checked model readings of one paper, if any. Git files win while backfill writes to Git; falls back to Convex site cache. */
+/** The checked model readings of one paper, if any. Git files win while backfill writes to Git; falls back to the Convex copy only when Git has no sidecar directory. */
 export function backfillSidecar(pmid: string): Sidecar | undefined {
   const digits = pmid.replace(/\D/g, "");
   const file = join(convexRoot(), "src/data/v3-backfill", digits + ".json");
   if (existsSync(file)) return SidecarSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  // A file a correction deleted must stay deleted, so the copy is read only where Git has no sidecars at all.
+  if (existsSync(join(convexRoot(), "src/data/v3-backfill"))) return undefined;
   const fromConvex = siteBackfillSidecar(digits);
   return fromConvex ? SidecarSchema.parse(fromConvex) : undefined;
 }

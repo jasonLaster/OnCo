@@ -500,6 +500,43 @@ splits medians by provider, because Codex, Claude Code and Antigravity count and
 and Antigravity, `input` counts cache reads (and cache writes where reported) as well as fresh input, so all providers share
 one definition of input tokens.
 
+### Reopening an excluded paper
+
+`plan` never assigns a paper the ledger has excluded: a merge that lists it under `noCancerResults`, or a
+`disposition`. When a later audit finds original results in such a paper, do not edit or delete that event.
+Append a `reopen` event after it:
+
+```json
+{"event":"reopen","at":"…","pool":"741","pmid":"33398162","exclusion":{"event":"merge","commit":"<merge commit>"},"reason":"…","audit":"audit/B2.md"}
+```
+
+`pool` is the pool that excluded the paper, and `exclusion` names that event: the merge commit, or the disposition's
+`at` time. `reason` says in one line what the audit found and `audit` names the report. Both are public, so keep local
+paths and account details out of them. The ledger stays append-only.
+
+The rule is read in file order, not by `at`, because a reconstructed event keeps its original time:
+
+- A paper is assignable again once a `reopen` follows its latest exclusion. It then goes through the usual `plan`,
+  `record` and `merge`, and `report` does not count its earlier pool as a duplicate assignment.
+- A later `merge --no-cancer-results` or `disposition` for the same paper blocks it again. A second reopen can lift that.
+- `merge --dropped` is not an exclusion. It means another pool holds the paper.
+- `audit-ingestion-traces.ts` shows the original pool's row as `reopened`. The new pool has its own row.
+
+```sh
+# Dry run (the default): prints the events and changes nothing.
+npx tsx $L reopen --pmids 33398162,36923281 --reason "Audit found original results" --audit audit/B2.md
+# Different reasons or reports per paper: a JSON list of { pmid, reason?, audit? }, with --reason and --audit as defaults.
+npx tsx $L reopen --entries reopen.json
+# Append, one event per paper. All of them, or none.
+npx tsx $L reopen --entries reopen.json --apply
+```
+
+`reopen` uses `--apply` and rejects `--write`. It refuses every paper, and appends nothing, if any paper has no current
+exclusion (including one already reopened), has an unmerged assignment, already has full-text or abstract results, or
+is listed twice. The pool and the exclusion come from the ledger. Do not supply them. `--reconstructed --at` works as
+for the other commands. The Convex ledger format (`packages/convex-mirror/convex/ledgerFormat.js`) accepts the
+event, so deploy the Convex functions before `--apply` or `drain` cannot mirror it.
+
 ### Mirroring the ledger and switching coordinators
 
 The ingestion ledger still defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`); switching ledger authority to Convex waits on the owner decision tracked in [Cutover status](convex/CUTOVER.md).

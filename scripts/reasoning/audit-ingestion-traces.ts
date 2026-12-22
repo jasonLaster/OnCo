@@ -27,10 +27,13 @@ export function audit(events: LedgerEvent[]) {
     return a.pmids.map(pmid => {
       const reason = events.filter(e => e.event === "disposition").findLast(e => e.pool === pool && e.pmids.includes(pmid))?.reason;
       const r = runs.find(j => j.pmids.includes(pmid));
+      const excluded = merges.some(m => m.noCancerResults?.includes(pmid)) ? "no-cancer-results" : reason;
+      // An audit reopened this exclusion. The paper's later pool, if any, has its own row.
+      const reopened = events.some(e => e.event === "reopen" && e.pool === pool && e.pmid === pmid);
       const state = merges.some(m => m.dropped.includes(pmid)) ? "dropped"
         : r ? r.kind === "coordinator" ? "coordinator" : merges.length ? "merged" : "unmerged"
-        : merges.some(m => m.noCancerResults?.includes(pmid)) ? "no-cancer-results"
-        : reason ?? (runs.length || merges.length ? "unexplained" : "pending");
+        : excluded && reopened ? "reopened"
+        : excluded ?? (runs.length || merges.length ? "unexplained" : "pending");
       return { pool, pmid, state, reason };
     });
   });

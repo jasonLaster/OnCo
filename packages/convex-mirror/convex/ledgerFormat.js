@@ -15,6 +15,8 @@ const fields = {
   trajectory: "pool commit trajectory",
   disposition: "at pool pmids reason failedAttempt reconstructed",
   "brief-replay": "pool briefHash renderedHash",
+  // An audit overturned an exclusion. pool is the pool that excluded the paper. Append-only: it never edits that event.
+  reopen: "at pool pmid exclusion reason audit reconstructed",
 };
 
 // Reject accidental transcript or credential fields and absolute local paths even inside aggregates.
@@ -40,7 +42,10 @@ export function parseLine(json) {
       (e.event === "assign" && (typeof e.wave !== "string" || !e.wave || !e.pmids?.length ||
         (e.leaseUntil !== undefined && !Number.isFinite(Date.parse(e.leaseUntil))))) ||
       (["assign", "run", "disposition"].includes(e.event) && (!Array.isArray(e.pmids) ||
-        e.pmids.length > 256 || e.pmids.some(p => typeof p !== "string" || !/^[1-9]\d*$/.test(p))))) {
+        e.pmids.length > 256 || e.pmids.some(p => typeof p !== "string" || !/^[1-9]\d*$/.test(p)))) ||
+      (e.event === "reopen" && (typeof e.pmid !== "string" || !/^[1-9]\d*$/.test(e.pmid) ||
+        !["merge", "disposition"].includes(e.exclusion?.event) || typeof e.reason !== "string" || !e.reason.trim() ||
+        typeof e.audit !== "string" || !e.audit.trim()))) {
     throw Error("Invalid ledger event");
   }
   checkPublic(e);

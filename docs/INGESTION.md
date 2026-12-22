@@ -81,6 +81,7 @@ yielded.
 | `plan` | Drops papers already ingested from full text or assigned to an unmerged pool, drops papers with no verified body, and prints each pool's brief. Writes an `assign` event. |
 | `record` | Reads what a finished pool cost (tokens, tool calls, failed commands, Modal seconds) and what it added per paper. Writes a `run` event. |
 | `disposition` | Marks a paper that was read and has no original results, so it is not assigned again. |
+| `reopen` | Lets an audit overturn an exclusion: appends a `reopen` event, after which `plan` may assign the paper again. Dry run unless `--apply`. |
 | `merge` | Notes the commit that landed and any duplicate papers thrown away. |
 | `report` | Prints cost per verified result by pool and by wave, and each process change with the medians before and after it. |
 | `improve` | Records a change to the process and the measure it should move, so the next report can say whether it did. |

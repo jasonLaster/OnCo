@@ -5,6 +5,7 @@
  *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--baseline-json base.json] [--claim convex] [--lease-until <ISO time>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts reopen (--pmids 1,2 --reason "..." --audit audit/B1.md | --entries file.json) [--apply]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts brief-replay --pool 188 [--baseline-json base.json]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json] [--source file|convex]
@@ -16,6 +17,8 @@
  *          papers without a verified body (or abstract with --abstract-only), and prints each pool's brief.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout, Claude Code or Antigravity transcript, Modal traces and git.
+ * reopen   appends a reopen event for each excluded paper an audit found results in, so plan may assign it again. A dry
+ *          run unless --apply. Refuses, and appends nothing, if any paper has no current exclusion, is assigned or has results.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
  * report   prints cost per result by pool and by wave, every PMID that went to more than one pool, and each process
  *          change with the medians of the runs before and after it.
@@ -32,7 +35,7 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
-import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { appendFileSync, closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { convexEdition } from "../../src/lib/convex-edition";
 import { setTimeout as delay } from "node:timers/promises";
 import { abstractQuotes, fetchAbstract, sha256, type AbstractRow } from "./abstract-source";
@@ -42,6 +45,7 @@ import { fileURLToPath } from "node:url";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
 import { splitAntigravityModel, trajectory, type Trajectory } from "./worker-trajectory";
+import { parseLine } from "../../packages/convex-mirror/convex/ledgerFormat.js";
 import { appendEvent, drain, exportLedger, importLedger, mirror, reserve, spanDirectory } from "./ledger-mirror";
 import { readWaveBaseline } from "./wave-baseline";
 import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
@@ -76,8 +80,14 @@ export type Disposition = { event: "disposition"; at: string; pool: string; pmid
   reason: "blocked" | "retracted" | "no-original-results" | "no-eligible-results" | "failed";
   // Only for an attempt that produced no commit. Partial runs already carry spend.
   failedAttempt?: { branch: string; usage: Usage; trajectory: Trajectory }; reconstructed?: string };
+/** An audit found original results in a paper the ledger had excluded (a merge noCancerResults entry or a
+ * disposition). Appended after the exclusion; it never edits it. pool is the pool that excluded the paper and
+ * exclusion names that event: the merge commit, or the disposition's time. A later exclusion blocks the paper again. */
+export type Reopen = { event: "reopen"; at: string; pool: string; pmid: string;
+  exclusion: { event: "merge"; commit: string } | { event: "disposition"; at: string };
+  reason: string; audit: string; reconstructed?: string };
 type BriefReplay = { event: "brief-replay"; pool: string; briefHash: string; renderedHash: string };
-export type LedgerEvent = BriefReplay | Disposition | Replay | Assign | Run | Merge | Improve;
+export type LedgerEvent = BriefReplay | Disposition | Replay | Assign | Run | Merge | Improve | Reopen;
 
 export function readLedger(path = LEDGER): LedgerEvent[] {
   if (!existsSync(path)) return [];
@@ -131,17 +141,82 @@ export function fullTextPmids(dir?: string) {
 }
 
 /** Held by a pool, assigned or recorded, that has not merged. */
-export function openAssignments(events: LedgerEvent[]): Map<string, string> {
+export function assignmentHolds(events: LedgerEvent[]): Map<string, string> {
   const merged = new Set(events.filter((e): e is Merge => e.event === "merge").map(e => e.pool));
   const open = new Map<string, string>();
   for (const e of events) {
     if ((e.event === "assign" || e.event === "run") && !merged.has(e.pool)) for (const p of e.pmids) open.set(p, e.pool);
   }
-  // A merged sibling does not clear a blocked or deliberately excluded paper.
-  const done = new Set(events.flatMap(e => e.event === "run" ? e.pmids : []));
-  for (const e of events) if (e.event === "disposition") for (const id of e.pmids)
-    if (!done.has(id)) open.set(id, e.pool);
   return open;
+}
+
+type Excluded = { pool: string; ref: Reopen["exclusion"]; seq: number };
+
+/** Papers the ledger has deliberately excluded, by kind: a merge's noCancerResults or a disposition. Read in file
+ * order, not by time, because a reconstructed event keeps its original time. A later reopen lifts both kinds and a
+ * later exclusion applies again. A paper that any pool has recorded a run for is never held by a disposition. */
+function excludedBy(events: LedgerEvent[]) {
+  const ran = new Set(events.flatMap(e => e.event === "run" ? e.pmids : []));
+  const merged = new Map<string, Excluded>(), disposed = new Map<string, Excluded>();
+  events.forEach((e, seq) => {
+    if (e.event === "merge") {
+      for (const pmid of e.noCancerResults ?? []) merged.set(pmid, { pool: e.pool, ref: { event: "merge", commit: e.commit }, seq });
+    } else if (e.event === "disposition") {
+      for (const pmid of e.pmids) if (!ran.has(pmid)) disposed.set(pmid, { pool: e.pool, ref: { event: "disposition", at: e.at }, seq });
+    } else if (e.event === "reopen") {
+      merged.delete(e.pmid);
+      disposed.delete(e.pmid);
+    }
+  });
+  return { merged, disposed };
+}
+
+/** The current exclusion of each excluded paper: the latest of its merge and disposition events. */
+export function exclusions(events: LedgerEvent[]): Map<string, { pool: string; ref: Reopen["exclusion"] }> {
+  const { merged, disposed } = excludedBy(events);
+  const out = new Map<string, Excluded>(disposed);
+  for (const [pmid, x] of merged) if (!out.has(pmid) || out.get(pmid)!.seq < x.seq) out.set(pmid, x);
+  return new Map([...out].map(([pmid, { pool, ref }]) => [pmid, { pool, ref }]));
+}
+
+/** Everything that keeps a paper from a new plan: an unmerged pool, or a disposition that has not been reopened. */
+export function openAssignments(events: LedgerEvent[]): Map<string, string> {
+  const open = assignmentHolds(events);
+  // A merged sibling does not clear a blocked or deliberately excluded paper.
+  for (const [pmid, x] of excludedBy(events).disposed) open.set(pmid, x.pool);
+  return open;
+}
+
+/** What plan filters candidates against. */
+export function planContext(events: LedgerEvent[], coverage: { fullText: Set<string> }) {
+  return { fullText: coverage.fullText, open: openAssignments(events), noCancerResults: new Set(excludedBy(events).merged.keys()) };
+}
+
+type ReopenEntry = { pmid: string; reason: string; audit: string };
+
+/** Validate a request to reopen papers against the ledger as it stands. Nothing is written. Each paper must have a
+ * current exclusion, no unmerged assignment and no results. The caller appends all of the events or none. */
+export function planReopen(events: LedgerEvent[], entries: ReopenEntry[], covered: { fullText: Set<string>; abstract?: Set<string> },
+    at: string, reconstructed?: string) {
+  const reopen: Reopen[] = [], refused: { pmid: string; reason: string }[] = [];
+  const holds = assignmentHolds(events), excluded = exclusions(events), seen = new Set<string>();
+  for (const { pmid, reason, audit } of entries) {
+    const why = !/^[1-9]\d*$/.test(pmid) ? "invalid PMID"
+      : seen.has(pmid) ? "repeated in this request"
+      : !reason?.trim() ? "a reason is required"
+      : !audit?.trim() ? "an audit report reference is required"
+      : !excluded.has(pmid) ? "no current exclusion event"
+      : holds.has(pmid) ? `assigned to pool ${holds.get(pmid)}, not yet merged`
+      : covered.fullText.has(pmid) ? "already has full-text results"
+      : covered.abstract?.has(pmid) ? "already has abstract results" : undefined;
+    seen.add(pmid);
+    if (why) { refused.push({ pmid, reason: why }); continue; }
+    const { pool, ref } = excluded.get(pmid)!;
+    const e: Reopen = { event: "reopen", at, pool, pmid, exclusion: ref, reason: reason.trim(), audit: audit.trim(), ...(reconstructed ? { reconstructed } : {}) };
+    try { parseLine(JSON.stringify(e)); } catch (error) { refused.push({ pmid, reason: `not a valid ledger line: ${(error as Error).message}` }); continue; }
+    reopen.push(e);
+  }
+  return { reopen, refused };
 }
 
 /** Expiry is a review signal only. A disposition or merge releases a reservation. */
@@ -680,6 +755,8 @@ export function storedTextSinks(run: Run): boolean {
 export function duplicates(events: LedgerEvent[]): Map<string, string[]> {
   const pools = new Map<string, Set<string>>();
   for (const e of events) {
+    // A reopen starts the paper's history again: the earlier pool excluded it and is not a duplicate.
+    if (e.event === "reopen") pools.delete(e.pmid);
     if (e.event !== "assign" && e.event !== "run") continue;
     for (const p of e.pmids) pools.set(p, (pools.get(p) ?? new Set()).add(e.pool));
   }
@@ -848,7 +925,7 @@ async function main() {
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
-    "lease-until": { type: "string" }, json: { type: "boolean" }, at: { type: "string" }, reconstructed: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
+    "lease-until": { type: "string" }, apply: { type: "boolean" }, ledger: { type: "string" }, audit: { type: "string" }, entries: { type: "string" }, json: { type: "boolean" }, at: { type: "string" }, reconstructed: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
   } });
   if (v["abstract-only"] && (cmd !== "plan" || v.reconstructed)) throw Error("--abstract-only requires a new plan");
   if (cmd === "import") {
@@ -869,15 +946,18 @@ async function main() {
     return;
   }
   if (v.source && cmd !== "report") throw Error("--source applies to report only");
+  if ((v.apply || v.ledger !== undefined || v.entries !== undefined || v.audit !== undefined) && cmd !== "reopen") throw Error("--apply, --ledger, --entries and --audit apply to reopen only");
+  if (cmd === "reopen" && v.write) throw Error("reopen appends only with --apply, and prints a dry run without it");
   if (v.claim !== undefined && (cmd !== "plan" || v.claim !== "convex")) throw Error("Expected plan --claim convex");
   const source = v.source ?? process.env.ONCO_LEDGER_SOURCE ?? "file";
   if (!["file", "convex"].includes(source)) throw Error("Expected file or convex ledger source");
   const transactional = source === "convex" || v.claim === "convex";
-  const events = source === "convex" ? parseLedger(await exportLedger(mirror())) : readLedger();
+  const ledgerFile = v.ledger ? resolve(v.ledger) : LEDGER;
+  const events = source === "convex" ? parseLedger(await exportLedger(mirror())) : readLedger(ledgerFile);
   const list = (s?: string) => (s ?? "").split(/[,\s]+/).filter(Boolean);
   // An event written after the fact keeps its original time, read from a primary source, and says it was rebuilt.
   const reconstructed = v.reconstructed ? new Date().toISOString().slice(0, 10) : undefined;
-  if (reconstructed && !["plan", "record", "merge", "disposition"].includes(cmd ?? "")) throw Error("--reconstructed applies to plan, record, merge and disposition");
+  if (reconstructed && !["plan", "record", "merge", "disposition", "reopen"].includes(cmd ?? "")) throw Error("--reconstructed applies to plan, record, merge, disposition and reopen");
   if (Boolean(reconstructed) !== (v.at !== undefined) || (v.at !== undefined && (!/(Z|[+-]\d\d:\d\d)$/.test(v.at) || !Number.isFinite(Date.parse(v.at)))))
     throw Error("--reconstructed and --at go together: --at is the event's original time, with a time zone");
   const at = v.at ? new Date(v.at).toISOString() : new Date().toISOString();
@@ -925,9 +1005,8 @@ async function main() {
     if (!Number.isSafeInteger(per) || per < 1 || !pools.length || new Set(pools).size !== pools.length)
       throw new Error("Expected distinct pool names and a positive --per");
     if (v.write && events.some(e => "pool" in e && pools.includes(e.pool))) throw new Error("Pool name already used");
-    const noCancerResults = new Set(events.flatMap(e => e.event === "merge" ? e.noCancerResults ?? [] : []));
     const { fullText, abstract } = resultCoverage();
-    const ctx = { fullText, open: openAssignments(events), noCancerResults };
+    const ctx = planContext(events, { fullText });
     const { sources, skipped, stats } = v["abstract-only"]
       ? await preflightAbstracts(candidates, { ...ctx, abstract }, pools.length * per, async id => {
           await delay(400);
@@ -956,6 +1035,29 @@ async function main() {
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
       if (pmids.length) console.log(`\n===== POOL ${pool} =====\n` + briefs.get(pool));
     }
+    return;
+  }
+  if (cmd === "reopen") {
+    // Dry run unless --apply. One event per paper, all or none.
+    const given: Partial<ReopenEntry>[] = v.entries ? JSON.parse(readFileSync(v.entries, "utf8")) : list(v.pmids).map(pmid => ({ pmid }));
+    if (!Array.isArray(given) || !given.length) throw Error("reopen needs --pmids, or --entries with a list of { pmid, reason?, audit? }");
+    const entries = given.map(g => ({ pmid: String(g.pmid), reason: g.reason ?? v.reason ?? "", audit: g.audit ?? v.audit ?? "" }));
+    const { fullText, abstract } = resultCoverage();
+    const { reopen, refused } = planReopen(events, entries, { fullText, abstract }, at, reconstructed);
+    for (const e of reopen) console.log(JSON.stringify(e));
+    for (const r of refused) console.error(`${r.pmid}: ${r.reason}`);
+    if (refused.length) {
+      console.error(`refused ${refused.length} of ${entries.length}; nothing appended`);
+      process.exitCode = 1;
+      return;
+    }
+    if (!v.apply) { console.log(`dry run: ${reopen.length} reopen events not written. Pass --apply to append them.`); return; }
+    // A custom ledger is a test or scratch file: write it directly and never queue it for the mirror.
+    for (const e of reopen) {
+      if (v.ledger) appendFileSync(ledgerFile, JSON.stringify(parseLine(JSON.stringify(e))) + "\n");
+      else append(e);
+    }
+    console.log(`appended ${reopen.length} reopen events`);
     return;
   }
   if (cmd === "disposition") {
@@ -1080,7 +1182,7 @@ async function main() {
     if (v.write) append(e);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|brief-replay|report|diagnose|improve|import|export|parity|drain|pending|expired (see the header)");
+  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|reopen|merge|replay|brief-replay|report|diagnose|improve|import|export|parity|drain|pending|expired (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

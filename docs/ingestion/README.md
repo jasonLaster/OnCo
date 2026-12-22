@@ -99,7 +99,7 @@ Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run o
 | `scripts/reasoning/verify-fulltext-spans.ts` | Independent strict quotation verifier against fetched abstract, XML and supplement text layers | `--abstract-only`, `--pins`, `--pmid`, `--strict`, `--cloud-first`, `--no-supplement`, `--json`, `--trace`, `--limit` |
 | `scripts/reasoning/ingestion-audit.ts` | Extraction yield scorer (8 checklist items, 70 per cent extraction and 30 per cent wiring) | `--summary`, `--top-backfill`, `--candidates`, `--slice`, `--paper`, `--scores-json`, `--baseline-json`, `--coverage`, `--json` |
 | `scripts/reasoning/wave-baseline.ts` | Single Modal audit emitting shared wave score baseline and candidate queue | `--out`, `--base`, `--queue-out`, `--known-json` |
-| `scripts/reasoning/ingestion-ledger.ts` and `ledger-mirror.ts` | Append-only wave planning, recording, reporting, diagnosis, improvement tracking and Convex mirror sync | `plan`, `record`, `disposition`, `merge`, `replay`, `brief-replay`, `report`, `diagnose`, `improve`, `import`, `export`, `parity`, `drain`, `pending`, `expired` |
+| `scripts/reasoning/ingestion-ledger.ts` and `ledger-mirror.ts` | Append-only wave planning, recording, reporting, diagnosis, improvement tracking and Convex mirror sync | `plan`, `record`, `disposition`, `reopen`, `merge`, `replay`, `brief-replay`, `report`, `diagnose`, `improve`, `import`, `export`, `parity`, `drain`, `pending`, `expired` |
 | `scripts/reasoning/wave-review.ts` | Per-wave and per-setting efficiency, context residency sinks and Modal cost estimates | `--last`, `--wave`, `--json` |
 | `scripts/check-paper-result-reviews.ts` | Review decisions and coverage for papers with results | `--open`, `--unanswered`, space-separated PMIDs |
 

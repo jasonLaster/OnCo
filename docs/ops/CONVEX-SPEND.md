@@ -91,7 +91,7 @@ suite for the first time) and public `explorer:searchClaims`.
 
 ## Crawlers
 
-The Explorer renders entity pages on the server, so each crawled page reads Convex. On 22 December at about 4:00 PM PT,
+The Explorer renders entity pages on the server, so each crawled page reads Convex. On 22 December at about 3:00 PM PT,
 GPTBot made 1,970 of the last 2,000 requests to onco.jlast.io (about 115 a minute), and `explorer:getEntity` and
 `explorer:searchClaims` read about 98 MB of database I/O in under 8 minutes (about 0.8 GB an hour). The server render
 now answers GPTBot with 429 before reading Convex, and `robots.txt` disallows it. To check who is crawling:

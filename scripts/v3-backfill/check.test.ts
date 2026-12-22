@@ -22,7 +22,7 @@ const base = () => ({
 }) as never as Parameters<typeof applyBackfill>[0];
 
 const field = (field: string, value: unknown, quote: string, id = "x") => ({ target: "analysis", ids: [id], field, value, basis: "quoted", quote });
-const row = (label: string, a: number, p: number, b: number, q: number, quote: string) => ({
+const row = (label: string, a: number, p: number | undefined, b: number, q: number | undefined, quote: string) => ({
   target: "baseline", field: label, quote, value: [{ arm: "Drug", n: a, percent: p }, { arm: "Placebo", n: b, percent: q }] });
 const reasons = (raws: unknown[]) => checkEntries(raws, base(), parseArticle(xml)).dropped.map(x => x.reason);
 

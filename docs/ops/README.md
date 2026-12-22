@@ -109,3 +109,5 @@ The JSON is a literal in `packages/convex-explorer/src/ops/workstreams.generated
 This keeps the data inside the Explorer build without a JSON import, extra query or new
 public API. Landing on fork/main triggers [deployment](DEPLOY.md). Check the live build
 ID and the date, counts and links on [/ops/workstreams](https://onco.jlast.io/ops/workstreams).
+
+Hosted Convex reads are tracked separately: see [Convex spend](CONVEX-SPEND.md).

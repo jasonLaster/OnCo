@@ -1,0 +1,48 @@
+# Hosted Convex spend
+
+The deployment (`expert-gazelle-103`) hit its spending limit on 22 December 2026 at about 9:40 AM PT. The owner
+raised it to $70 a month and asked for the reads to be cut before work resumed. Daily check:
+`npx tsx scripts/convex-spend.ts --check` (see [continual improvement](CONTINUAL-IMPROVEMENT.md)).
+
+## Where 20 to 22 December went
+
+Payload, at about 450 MB for one full materialization (333 MB edition, 117 MB site dataset). Pacific days; the 22nd
+is up to the outage. These are counts of downloads times size, not Convex's bill.
+
+| Source | How measured | 20 Dec | 21 Dec | 22 Dec | Total |
+| --- | --- | --- | --- | --- | --- |
+| Modal sandboxes | materialize output in traced job logs | 105 downloads | 1,512 | 94 | about 770 GB |
+| CI (21 jobs a run) | successful materialize steps on GitHub | 19 | 612 | 912 | about 690 GB |
+| CI, failed or cancelled jobs | steps of 20 s or more; how much they fetched is unknown | 5 | 188 | 55 | 0 to 110 GB |
+| Local checkouts | distinct cache timestamps still on disk (a floor) | 5 | 16 | 9 | about 14 GB |
+| Publish readbacks | one edition per lock change | 3 | 15 | 5 | about 8 GB |
+| Explorer sync, public traffic | not counted per day | | | | unknown |
+
+Total: about 1.5 TB. At list price ($0.20 a GB of database I/O and $0.12 of egress) that would be near $480. The
+limit that stopped it was lower, so the billed figure is evidently much smaller (cached query results and
+compressed responses are likely reasons, neither confirmed). **The dashboard usage page is the only billed figure;
+until it is compared, every dollar figure here is an upper estimate.**
+
+Heavy functions (`npx convex insights`, 72 hours): `explorer:entityHashes` read 16.8 MB a page, about 350 MB for
+the whole table on every Explorer sync; public `explorer:searchClaims` read up to 17 MB a query and failed on the
+limit (5 times on 20 December).
+
+## What changed
+
+| Path | Before | After |
+| --- | --- | --- |
+| CI run | 21 full downloads, 9.5 GB | none on a warm cache; a new lock fetches what changed, once |
+| Modal run | one full download a job | none: datasets are seeded from a Modal volume |
+| Another local checkout | full download | copied from `~/.cache/onco/convex-edition` |
+| New edition, anywhere | 335 MB | 53 MB plus new bodies (measured on Edition 59) |
+| New site lock | 117 MB | only the tables whose SHA-256 changed (not on a `--write-lock` cut) |
+| Explorer sync hashes | several hundred MB (estimate from the 350 MB entity table) | none when this machine synced last |
+| Vercel | none | none: the Explorer does not materialize, and the root project is not built from the fork |
+
+## Still open
+
+- A checkout on a commit older than 22 December still downloads in full when it materializes locally.
+- An export still lists every live row (about 53 MB). A query by changed sequence would remove most of it.
+- A `--write-lock` site cut reads all nine tables, because the server publishes no per-table hash.
+- The Argument certificate workflow does not wait for CI's cache, so a lock change costs one extra fetch.
+- `searchClaims` scans too much for broad filters. It is a reliability fault more than a cost.

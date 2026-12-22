@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { graph } from "@/lib/graph";
 import { phaseLabel } from "@/lib/kinds";
 
-const rows = readFileSync("docs/audits/ucsf-breast-2026-10-10.csv", "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
+const AUDIT_DATE = "2026-10-10";
+const rows = readFileSync(`docs/audits/ucsf-breast-${AUDIT_DATE}.csv`, "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
   const [nct, id, coverage, localOpen, status, studyType, phases] = line.split(",");
   return { nct, id, coverage, localOpen, status, studyType, phases };
 });
@@ -36,7 +37,13 @@ describe("dated UCSF female/adult breast inventory", () => {
         expect(record.phase, row.nct).toBe("not-applicable");
         expect(phaseLabel(record.phase)).toBe("Phase not applicable");
       }
-      expect(record.participation?.[0].overallStatus, row.nct).toBe(row.status);
+      // The inventory's status column is what the registry said on the audit date. A later registry refresh may move a
+      // record on (NCT07512271 closed to recruitment in November 2026), so a different status is accepted only when
+      // the registry entry itself was updated after the audit.
+      const participation = record.participation?.[0];
+      if (participation?.overallStatus !== row.status) {
+        expect((participation?.lastUpdatePosted ?? "") > AUDIT_DATE, `${row.nct}: status differs without a later registry update`).toBe(true);
+      }
       if (record.participation?.[0].enrolmentType === "ESTIMATED") expect(record.enrolled, row.nct).toBeUndefined();
     }
     const nct = g.kind("trial").find((t) => t.nct === "NCT06671912");

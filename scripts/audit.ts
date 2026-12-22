@@ -259,8 +259,17 @@ export function auditEntities(entities: Entity[], opts: AuditOptions = {}): Find
           if (m[2]) continue; // hedged figures are rounded on purpose
           const n = Number(m[3].replace(/,/g, ""));
           if (n >= 1990 && n <= 2035 && !m[3].includes(",")) continue; // a year, not a count
-          if (m[1].toLowerCase().startsWith("enrol") ? n !== e.enrolled : n > e.enrolled)
-            add("text-vs-structured", "medium", e, `text says ${m[1]} ${m[3]} but enrolled is ${e.enrolled}`);
+          if (m[1].toLowerCase().startsWith("enrol") ? n !== e.enrolled : n > e.enrolled) {
+            // A named part, arm or cohort can be smaller than the registry total.
+            // Keep the comparison visible and flag impossible subsets as contradictions.
+            const before = prose.slice(0, m.index).trimEnd();
+            const subset = n < e.enrolled && e.enrolledBasis === "registry" &&
+              /\b(?:cohorts?|arm [a-z0-9]+|part [a-z0-9]+|extension phase)$/i.test(before);
+            const sites = /^\s+target sites in ([0-9,]+) patients\b/i.exec(prose.slice(m.index! + m[0].length));
+            const siteCount = sites && Number(sites[1].replace(/,/g, "")) === e.enrolled && n >= e.enrolled;
+            add(subset || siteCount ? "different-enrolment-scope" : "text-vs-structured", "medium", e,
+              `text says ${m[1]} ${m[3]}${siteCount ? " target sites" : subset ? " in a subgroup" : ""} but ${e.enrolledBasis} count is ${e.enrolled}`);
+          }
         }
       }
       if (e.status === "positive" && !e.result && e.outcomes.length === 0) add("positive-no-result", "medium", e, "status positive but neither result text nor structured outcomes");
@@ -367,6 +376,15 @@ export function auditEntities(entities: Entity[], opts: AuditOptions = {}): Find
         else if ((a.related.includes(b.id) || b.related.includes(a.id))) continue;
         else if (nearDuplicateCandidates(na, nb) && levenshteinWithin(na, nb, 2)) {
           const [keep, fold] = a.id < b.id ? [a, b] : [b, a];
+          // Alphanumeric protocol suffixes (9DW, 9ER, 9LA) distinguish trials
+          // just as numeric ones do. Require independent registry IDs as well.
+          const protocol = (name: string) => /\b(\d+[a-z]{1,3})$/.exec(name)?.[1];
+          if (a.kind === "trial" && b.kind === "trial" && /^NCT\d{8}$/.test(a.nct ?? "") &&
+              /^NCT\d{8}$/.test(b.nct ?? "") && a.nct !== b.nct &&
+              protocol(na) && protocol(nb) && protocol(na) !== protocol(nb)) {
+            add("similar-trial-codes", "low", keep, `${a.name} (${a.nct}) and ${b.name} (${b.nct}) have distinct protocol codes and registrations`);
+            continue;
+          }
           add("near-duplicate-levenshtein", "medium", keep, `"${keep.name}" and "${fold.name}" (${fold.id}) differ by at most two characters; if they are one thing, keep ${keep.id}, move "${fold.name}" into its aka and repoint links`);
         }
       }

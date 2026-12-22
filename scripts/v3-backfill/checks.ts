@@ -211,6 +211,9 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   if (!header && flat && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
   if (!header && /^(\d+|yes|no|nos|other|unknown|missing)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
+  // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
+  if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
+    return drop("median or mean, not a count");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");

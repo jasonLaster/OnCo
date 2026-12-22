@@ -23,8 +23,9 @@ const earlierCorpus: OutcomeCorpus = {
   get: (id) => earlierResults.has(id) ? { kind: "trial", result: earlierResults.get(id) } : corpus.get(id),
 };
 
-// The Lancet prints a decimal point as a middle dot (HR 0·55), and a source may set `decimalSeparator: ","`.
-const numbersIn = (text: string) => [...text.replace(/(\d)·(?=\d)/g, "$1.").replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+// CURB (PMC10880046, Results) prints HR 0∙53 with U+2219. Match the decimal
+// dots recognized by numericText, but only between digits in a verbatim span.
+const numbersIn = (text: string) => [...text.replace(/(\d)[·∙⋅](?=\d)/g, "$1.").replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 
 describe("headlineFor: the head cuts of the trials Waves 6F and 6H named", () => {
   it("ADAURA: overall survival is HR 0.52 from 2026, replacing the 2023 HR 0.49 in the earlier report", () => {
@@ -257,6 +258,15 @@ describe("attributed history and structured estimates", () => {
     expect(audit("clear", history)).toMatchObject({ status: "attributed-history", staleFigures: [], attributedHistory: [{ figure: 0.66 }] });
     expect(audit("clear", history + " OS HR 0.66.").status).toBe("mixed");
     expect(audit("clear", "OS HR 0.66 and 0.79.").status).toBe("mixed");
+  });
+
+  it("keeps coincident OS and EFS percentages separate without hiding stale repeats", () => {
+    const os = "7-year OS 85.1% vs 77.2%.";
+    expect(audit("keynote-522", os).staleFigures).toEqual([]);
+    for (const extra of ["EFS of 77.2%.", "The estimate was 77.2%."]) {
+      expect(audit("keynote-522", os + " " + extra).staleFigures).toContainEqual(
+        expect.objectContaining({ resultId: "kn522-asia-efs-36m", figure: 77.2 }));
+    }
   });
 
   it("distinguishes a labelled earlier landmark from figures silently carried forward", () => {

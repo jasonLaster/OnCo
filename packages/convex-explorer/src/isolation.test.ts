@@ -99,12 +99,15 @@ describe("Convex isolation", () => {
               const ref = node.arguments[0]?.getText(file);
               if (name === "Ops.tsx") {
                 expect(fn).toBe("useQuery");
-                expect(["dashboard", "summaryDashboard", "ingestSummaryQuery"]).toContain(ref);
+                expect(["dashboard", "summaryDashboard", "ingestSummaryQuery", "convexDashboard"]).toContain(ref);
                 expect(source).toContain('("ops:dashboard")');
                 if (ref === "dashboard") {
                   expect(node.arguments[1]?.getText(file)).toBe("{ curves: true, refreshHour }");
                 } else if (ref === "summaryDashboard") {
                   expect(node.arguments[1]?.getText(file)).toBe('needsSummary ? { days } : "skip"');
+                } else if (ref === "convexDashboard") {
+                  expect(source).toContain('("opsConvex:dashboard")');
+                  expect(node.arguments[1]?.getText(file)).toBe('section === "overview" || section === "compute" ? {} : "skip"');
                 } else {
                   expect(source).toContain('("ingestQueue:summary")');
                   expect(node.arguments[1]?.getText(file)).toBe('needsIngestSummary ? {} : "skip"');

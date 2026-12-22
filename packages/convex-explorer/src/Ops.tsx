@@ -230,15 +230,17 @@ function sectionHeadline(
     overview?: OverviewData;
     regressedCount?: number;
     openFeedback?: number;
+    convex?: ConvexSpend;
   },
 ): string | undefined {
-  const { curves, summary, overview, regressedCount = 0, openFeedback = 0 } = ctx;
+  const { curves, summary, overview, regressedCount = 0, openFeedback = 0, convex } = ctx;
   const corpus = corpusIntegritySummary(overview);
   if (section === "overview" && (curves || summary)) {
     const parts: string[] = [];
     if (regressedCount > 0) parts.push(`${regressedCount} hourly ${regressedCount === 1 ? "regression" : "regressions"}`);
     if (openFeedback > 0) parts.push(`${count(openFeedback)} open feedback ${openFeedback === 1 ? "item" : "items"}`);
-    if (parts.length) return `${parts.join(" and ")} need attention.`;
+    if (convex?.overPace) parts.unshift("Convex spend over pace");
+    if (parts.length) return `${parts.join(" and ")} ${parts.length === 1 && convex?.overPace ? "needs" : "need"} attention.`;
     return "Operations are under cap with no active regressions.";
   }
   if (section === "compute" && curves) {
@@ -314,7 +316,7 @@ export default function Ops({
 
   const regressedCount = curves?.check.filter(c => c.status === "regressed").length;
   const openFeedback = summary?.feedback.open ?? curves?.feedback.open;
-  const headline = sectionHeadline(section, { curves, summary, overview, regressedCount, openFeedback });
+  const headline = sectionHeadline(section, { curves, summary, overview, regressedCount, openFeedback, convex });
 
   return (
     <OpsShell

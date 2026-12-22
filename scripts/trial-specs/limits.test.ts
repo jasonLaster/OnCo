@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { codeCopy } from "./limits";
-import { narrows } from "./narrows";
+import { contradicts, narrows } from "./narrows";
 
 const record = (inclusion: string, exclusion = "* Prior gene therapy") =>
   `Title: A trial\n## Eligibility criteria\nInclusion Criteria:\n\n${inclusion}\n\nExclusion Criteria:\n\n${exclusion}`;
@@ -41,5 +41,30 @@ describe("narrower than the source", () => {
     expect(narrows("therapyRules", {}, "Prior gene", registry)).toBeDefined();
     expect(narrows("cns.policy", "excluded", "Active CNS metastases.", registry)).toBeDefined();
     expect(narrows("cns.policy", "excluded", "Known brain metastases", registry)).toBeUndefined();
+  });
+});
+
+describe("gates from the second unseen audit", () => {
+  const at = (field: string, value: unknown, quote: string, extra: Partial<Parameters<typeof contradicts>[3]> = {}) =>
+    contradicts(field, value, quote, { registry: `## Eligibility criteria\n${quote}`, paper: "", inInclusion: true, src: "registry", ...extra });
+  it("leaves a stage basis the quote does not state, and a grade", () => {
+    expect(at("stage", { basis: "pathologic" }, "Histologically confirmed Stage II-III breast cancer")).toBeDefined();
+    expect(at("stage", { basis: "pathologic" }, "Pathologic stage II-III")).toBeUndefined();
+    expect(at("stage", { basis: "clinical-or-pathologic" }, "WHO III-IV brain stem glioma")).toBeDefined();
+  });
+  it("leaves age lines, reversed exclusions, lost exceptions and strict bounds", () => {
+    expect(at("criterion", "required", "Minimum age: 18 Years; maximum age: undefined; sex: ALL")).toBeDefined();
+    expect(at("criterion", "excluded", "No toxicity above grade 2", { inInclusion: false })).toBeDefined();
+    expect(at("fitness.kpsMin", 50, "KPS > 50%. NB: patients with paresis can be included.")).toBeDefined();
+    expect(at("fitness.kpsMin", 40, "The Karnofsky score has to >40")).toBeDefined();
+    expect(at("fitness.kpsMin", 70, "Karnofsky score of at least 70")).toBeUndefined();
+    expect(at("cns.policy", "asymptomatic-allowed", "Known active CNS metastases")).toBeDefined();
+    expect(at("therapy", { rule: "excluded" }, "Corticosteroids within 14 days before randomization")).toBeDefined();
+    expect(at("biomarker", { requirement: "required-positive" }, "including the assessment of the loss of H3K27me3")).toBeDefined();
+    expect(at("fitness.ecogMax", 2, "WHO performance score > 2", { inInclusion: false, paper: "a WHO performance status of 0 or 1" })).toBeDefined();
+  });
+  it("copies no note to the site, no item with an exception elsewhere and no basket's items", () => {
+    expect(criteria(record("* Measurable disease", "* Grade two diarrhea or greater\n* Participants with grade two diarrhea are eligible if stool is clear\n* Follow up to the label"))).toEqual([["required", "Measurable disease"]]);
+    expect(codeCopy(record("* Subjects with advanced solid tumors\n* Subjects with relapsed AML", "")).items).toEqual([]);
   });
 });

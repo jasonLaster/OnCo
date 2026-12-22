@@ -19,7 +19,10 @@ reader's brief.
   speaks of it. A record whose criteria differ by cohort, arm, part or phase is left to the reader.
 - `assemble.ts` keeps a reader's value only when its quote is verbatim in the source, with its figures, and nothing else
   in the same list item or sentence qualifies it.
-- `narrows.ts` drops a reader's typed rule that carries less than its source says.
+- `narrows.ts` drops a reader's typed rule that carries less than its source says. Its `contradicts` gates apply to any
+  entry value: an unstated stage basis or a grade read as a stage, age and sex lines, reversed exclusions, strict bounds,
+  quotes that carry their own exception, and limits the paper states differently. A comparator arm has no role where no
+  arm is experimental, and a gate claim cannot rest on a paper shared with another trial that does not name it.
 - `grade.ts` sends the auditor only what the values need. Every model-read value is audited; with
   `--aids ids.json --sample 0.1`, a code-copied value is audited for the listed trials and a sample of the rest.
 

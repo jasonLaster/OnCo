@@ -103,11 +103,34 @@ const LIMITS: [string, RegExp, (s: string, list: Unit["list"]) => { value: unkno
 
 const flat = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/** A note to the site, not a condition of the patient. */
+const INSTRUCTION = /^(follow[- ]?up|follow |refer to|see |please|note\b|plan |(the )?investigators? should)/i;
+const LETS_IN = /\b(eligible|allowed|permitted|(may|can)( still)?( be)? (enrol\w*|includ\w*|participat\w*))\b/i;
+const COMMON = new Set("the of and or to in with for a an are is be been have has patients patient subjects subject participants participant study treatment therapy prior previous must will any other at on by as not no".split(" "));
+const pairs = (s: string) => {
+  const words = s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(words.slice(1).flatMap((w, i) => COMMON.has(w) || COMMON.has(words[i]) ? [] : [`${words[i]} ${w}`]));
+};
+
+/** The record admits patients with solid tumours and patients with a blood cancer, so an item about one disease binds
+ * only that group. */
+export function mixedPopulations(registry: string) {
+  const all = units(registry).units.filter(u => u.list === "inclusion").map(u => flat(u.text));
+  const of = (disease: string) => all.some(t => new RegExp(`^(?:for )?(?:patients|subjects|participants) with [^.]{0,80}\\b(?:${disease})`, "i").test(t));
+  return of("solid tumou?rs?") && of("AML|MDS|leuk|lymphoma|myeloma|h(a)?ematolog");
+}
+
 export function codeCopy(registry: string) {
   const { units: all, skipped = 0, why } = units(registry);
   const items: Copied[] = [];
   let left = skipped;
-  for (const unit of all) {
+  const mixed = mixedPopulations(registry);
+  // Another item that lets some patients in, about the same thing, is an exception this item does not carry.
+  const excepted = (unit: Unit) => {
+    const mine = pairs(unit.text);
+    return all.some(o => o !== unit && LETS_IN.test(o.text) && [...pairs(o.text)].filter(x => mine.has(x)).length >= 2);
+  };
+  for (const unit of mixed ? [] : all) {
     const quote = flat(unit.text), list = unit.list;
     if (BOILERPLATE.test(quote) || DEMOGRAPHIC.test(quote)) continue;
     const permits = PERMITS.test(quote) && (list === "inclusion" || !EXCEPTS.test(quote));
@@ -115,7 +138,7 @@ export function codeCopy(registry: string) {
     const reversed = list === "exclusion" && /\b(must|should not)\b|^(no|not)\b/i.test(quote);
     // A criterion that binds only on a condition, or is no criterion at all, is not required of everyone.
     const conditional = /\bif\b|\bwill be\b|as much as possible|at high risk|no (additional |specific )?(exclusion|inclusion) criteria/i.test(quote);
-    if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || quote.endsWith(":")) { left++; continue; }
+    if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || INSTRUCTION.test(quote) || excepted(unit) || quote.endsWith(":")) { left++; continue; }
     items.push({ field: "criterion", value: list === "inclusion" ? "required" : "excluded", quote, src: "registry" });
   }
   const text = flat(registry);
@@ -127,5 +150,5 @@ export function codeCopy(registry: string) {
     const quote = flat(about[0].text), found = parse(quote, about[0].list);
     if (found) items.push({ field, quote, src: "registry", ...found });
   }
-  return { items, left, why };
+  return { items, left, why: mixed ? "criteria differ by disease population" : why };
 }

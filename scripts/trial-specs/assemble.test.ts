@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageBindsSome, assemble, excusesOrganLimit, gateFor, restOfPassage, type Item } from "./assemble";
+import { ageBindsSome, assemble, excusesOrganLimit, gateFor, ownPapers, restOfPassage, type Item } from "./assemble";
 import type { Input } from "./inputs";
 
 const text = [
@@ -88,5 +88,18 @@ describe("trial spec gates", () => {
     const claims = [{ id: "own", evidence: [{ result: "r1" }] }, { id: "mixed", evidence: [{ result: "r1" }, { result: "other" }] }];
     expect(gateFor(spec!, pivotal, "T1", claims, new Set(["r1"])).gate?.claimIds).toEqual(["own"]);
     expect(gateFor(spec!, pivotal, "T1", claims, new Set(["none"])).gate).toBeUndefined();
+  });
+});
+
+describe("arms and gate papers", () => {
+  it("gives a comparator no role where no arm is experimental", () => {
+    const i = input();
+    i.registry!.arms = ["A", "B"].map(key => ({ key, label: key, type: "ACTIVE_COMPARATOR" }));
+    expect(assemble(i, { items: [] }, "T1").spec?.arms).toBeUndefined();
+  });
+  it("counts a paper shared between trials only where the trial names it", () => {
+    const papers = [{ id: "p", kind: "paper", pmid: "1", trials: ["a", "b"] }];
+    expect(ownPapers({}, ["1"], papers)).toEqual([]);
+    expect(ownPapers({ keyPapers: ["p"] }, ["1"], papers)).toEqual(["1"]);
   });
 });

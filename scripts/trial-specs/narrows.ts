@@ -29,3 +29,52 @@ export function narrows(field: string, value: unknown, quote: string, registry: 
   if (field === "diseaseGates.operability" && (value as { requirement?: string })?.requirement === "unresectable" && /recurren|metasta|refractory/i.test(q))
     return "operability given as one of several routes";
 }
+
+/** Gates on any value, copied or read: each is a cause the second unseen set's audit found. */
+type Source = { registry: string; paper: string; exclusive?: boolean; inInclusion: boolean; src: "registry" | "paper" };
+
+const LETS_IN = /\bNB\b|\b(except|excepting|exception|unless)\b|\b(may|can)( still)?( also)?( be)? (enrol\w*|includ\w*|eligible|participat\w*)/i;
+const ENTRY = /^(fitness|cns|renal|cardiac|hepatic|pulmonary)\.|^(stage|operability|histology|biomarker|therapy|criterion)$/;
+const NEGATED = /^(no|not|without|absence of)\b|\b(must|should|may) not\b/i;
+const STAGING = /stag|TNM|FIGO|BCLC|Ann Arbor|\bRai\b|Binet|metasta|advanced|resect|extensive|limited|locali[sz]ed/i;
+const SINGLE_BASIS: Record<string, RegExp> = {
+  pathologic: /patholog\w*( tumou?r| nodal)? stag(e|ing)|\b[yr]?p(T|N|TNM)\s?[0-4x]|surgically[- ]staged/i,
+  clinical: /clinical\w* stag(e|ing)|clinical (T|N)\d|\bc(T|N|TNM)\s?[0-4x]/i,
+};
+/** The word a brain-metastasis policy cannot be read without. */
+const CNS_SAYS: Record<string, RegExp> = { "asymptomatic-allowed": /asymptomatic/i, "treated-stable-only": /treated|stable|radiotherapy|surgery/i,
+  "active-allowed": /active|untreated/i };
+
+export function contradicts(field: string, value: unknown, quote: string, source: Source): string | undefined {
+  const q = flat(quote), v = (value ?? {}) as Record<string, unknown>;
+  if (ENTRY.test(field) && source.src === "registry") {
+    const registry = flat(source.registry), at = registry.indexOf("## Eligibility criteria");
+    if (registry.indexOf(q) < at) return "an entry rule read from outside the eligibility criteria";
+  }
+  if (field === "criterion") {
+    if (/^(minimum|maximum) age\b|\bsex:\s*(all|female|male)\b/i.test(q)) return "the registry's age and sex line, not a criterion";
+    if (v && value === "excluded" && (source.inInclusion || NEGATED.test(q))) return "an exclusion read from an inclusion or a negated line";
+    if (/histolog|cytolog/i.test(q) && /(radiologically|clinically|strongly)[^.]{0,30}suspected/i.test(source.paper)) return "the paper admits suspected disease";
+  }
+  if (field === "histology" && /(radiologically|clinically|strongly)[^.]{0,30}suspected/i.test(source.paper)) return "the paper admits suspected disease";
+  if (field === "stage") {
+    if (!STAGING.test(q)) return "a tumour grade, or no staging term, read as a stage";
+    const basis = SINGLE_BASIS[v.basis as string];
+    if (basis && !basis.test(q)) return "a stage basis the quote does not state";
+  }
+  if (field === "cns.policy" && CNS_SAYS[value as string] && !CNS_SAYS[value as string].test(q)) return "a brain-metastasis policy wider than the quote states";
+  if (/^(fitness|renal|cardiac)\./.test(field) && typeof value === "number") {
+    if (LETS_IN.test(q)) return "a limit whose own quote admits an exception";
+    const strict = field === "fitness.ecogMax" ? `(<(?!=)|less than(?! or)|below)\\s*${value}\\b` : `(>(?!=)|greater than(?! or)|more than|above)\\s*${value}\\b`;
+    const inclusive = source.inInclusion || source.src === "paper";
+    if (inclusive && !source.exclusive && new RegExp(strict, "i").test(q)) return "a strict bound recorded as inclusive";
+    if (field === "fitness.ecogMax") {
+      const stated = [...source.paper.matchAll(/(?:performance[- ]status|ECOG)[^.;]{0,25}?\b0\s*(?:or|to|-|–|and)\s*([1-4])\b/gi)].map(m => +m[1]);
+      if (stated.length && !stated.includes(value)) return "the paper states another performance limit";
+    }
+  }
+  if (field === "therapy" && !v.timeWindow && /\bwithin\b|\bcumulative\b|\bin the (past|last|previous)\b|\b\d+\s*(days?|weeks?|months?|years?)\b/i.test(q))
+    return "a therapy rule that drops its time window";
+  if (field === "biomarker" && /^required-/.test(v.requirement as string) && /\b(assessment|evaluation|determination|testing) (of|for)\b|\bassess(ed|ing)? for\b/i.test(q))
+    return "an assessment read as a required result";
+}

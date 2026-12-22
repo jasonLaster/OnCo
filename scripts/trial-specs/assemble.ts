@@ -12,8 +12,8 @@ import {
   protocolSpecNumberGrounding, quoteFigures, ScheduleSchema, TherapyRuleSchema, type ProtocolSource, type ProtocolSpec,
 } from "../../src/lib/reasoning/protocol-spec";
 import { unescaped, type Arm, type Input } from "./inputs";
-import { codeCopy } from "./limits";
-import { narrows } from "./narrows";
+import { codeCopy, mixedPopulations } from "./limits";
+import { contradicts, narrows } from "./narrows";
 import { arg, trialsWithPapers } from "./shared";
 
 export type Item = { field: string; value?: unknown; quote: string; src: "registry" | "paper"; exclusive?: boolean };
@@ -137,7 +137,9 @@ export function assemble(input: Input, reading: Reading, name: string) {
       else if (text) gaps.push(`${field} "${text}" is not in years.`);
     }
     const arms = input.registry.arms;
-    const role = (a: Arm) => /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? "control" : arms.length === 1 ? "single-arm"
+    // With no arm labelled experimental, a "comparator" label says nothing about which arm is the control.
+    const tested = arms.some(a => a.type === "EXPERIMENTAL");
+    const role = (a: Arm) => /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? (tested || arms.length === 1 ? "control" : undefined) : arms.length === 1 ? "single-arm"
       : a.type === "EXPERIMENTAL" ? "experimental" : undefined;
     for (const a of arms) {
       const r = role(a);
@@ -154,6 +156,7 @@ export function assemble(input: Input, reading: Reading, name: string) {
   if (copied?.why) gaps.push(`No criterion is copied by code: ${copied.why}.`);
   else if (copied?.left) gaps.push(`${copied.left} eligibility items were not copied: code could not file them without narrowing.`);
   const own: Item[] = copied?.items ?? [];
+  const mixed = !!input.registry && mixedPopulations(input.registry.text);
   const hasCriteria = own.some(i => i.field === "criterion");
   // Code's items first, so the reader never fills a field code has filled; where code copied the lists, its criteria repeat them.
   const queue = [...own.map((item, i) => ({ item, index: -1 - i })),
@@ -173,6 +176,10 @@ export function assemble(input: Input, reading: Reading, name: string) {
     const figures = quoteFigures(quote), absent = (n: unknown) => typeof n === "number" && !figures.includes(n);
     const inclusion = src === "registry" && exclusionAt >= 0 && texts.registry.indexOf(quote) < exclusionAt;
     const exclusion = src === "registry" && exclusionAt >= 0 && texts.registry.indexOf(quote) >= exclusionAt;
+    if (mixed && /^(criterion|stage|histology|operability|biomarker|therapy)$/.test(field)) return drop("criteria differ by disease population");
+    const refused = contradicts(field, value, quote, { registry: input.registry?.text ?? "", paper: input.paper?.text ?? "",
+      exclusive: item.exclusive, inInclusion: inclusion, src });
+    if (refused) return drop(refused);
     const polarity = (rule: unknown) => (rule === "required" && exclusion) || (rule === "excluded" && inclusion && !NEGATES.test(quote));
     // A typed rule the reader cut narrower than its source is not kept.
     const narrower = (path: string, entry: unknown) => coding ? undefined : narrows(path, entry, quote, input.registry?.text ?? "");
@@ -238,8 +245,11 @@ export function assemble(input: Input, reading: Reading, name: string) {
       if ([v.timeWindow?.min, v.timeWindow?.max].some(absent)) return drop("figure is not in the quote");
       if (polarity(v.rule)) return drop("polarity against the registry list it stands in");
       // A typed rule cannot carry an exception, so such a rule is kept as the quotation itself.
-      if (/\b(except|excepting|exception|unless|other than)\b/i.test(quote))
+      if (/\b(except|excepting|exception|unless|other than)\b/i.test(quote)) {
+        const kept = contradicts("criterion", v.rule, quote, { registry: input.registry?.text ?? "", paper: input.paper?.text ?? "", inInclusion: inclusion, src });
+        if (kept) return drop(kept);
         return add(((spec.diseaseGates ??= {}).otherCriteria ??= []), "diseaseGates.otherCriteria", { criterion: quote, requirement: v.rule });
+      }
       add((spec.therapyRules ??= []), "therapyRules", v);
     } else if (field === "schedule") {
       const { arm, ...schedule } = (value ?? {}) as { arm?: string; description?: string; cycles?: number; calendarDuration?: { value: number } };
@@ -300,6 +310,15 @@ export function gateFor(spec: ProtocolSpec, pivotal: string | undefined, name: s
   return gate.success ? { gate: gate.data } : { gap: `Gate rejected: ${gate.error.issues[0].message}` };
 }
 
+type Linked = { id: string; kind: string; pmid?: string; pubmedIndex?: { pmid?: string }; trials?: string[] };
+/** The papers a gate's claims may rest on. A paper tagged to several trials may report another one, so it counts only
+ * where the trial itself names it. */
+export function ownPapers(trial: { keyPapers?: string[] }, pmids: string[], entities: Linked[]) {
+  const shared = new Set(entities.filter(p => p.kind === "paper" && (p.trials?.length ?? 0) > 1 && !trial.keyPapers?.includes(p.id))
+    .map(p => p.pmid ?? p.pubmedIndex?.pmid));
+  return pmids.filter(p => !shared.has(p));
+}
+
 async function main() {
   const work = resolve(arg("work"));
   mkdirSync(join(work, "spec"), { recursive: true });
@@ -314,7 +333,7 @@ async function main() {
     const reading: Reading = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { items: [] };
     const { trial, pmids } = trials.get(input.trialId)!;
     const a = assemble(input, reading, trial.name);
-    const results = new Set(pmids.flatMap(p => (e.paperResults[p] ?? []).map(r => (r as { id?: string }).id!)));
+    const results = new Set(ownPapers(trial, pmids, e.entities as never).flatMap(p => (e.paperResults[p] ?? []).map(r => (r as { id?: string }).id!)));
     const g = a.spec ? gateFor(a.spec, a.pivotal, trial.name, claims, results) : { gap: "No spec, so no gate." };
     if (g.gap) a.gaps.push(g.gap);
     if (g.gate) a.values.push({ trialId: input.trialId, path: "gate", quote: "", src: "edition", value: {

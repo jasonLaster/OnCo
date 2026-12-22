@@ -55,7 +55,14 @@ describe("kind graph data", () => {
   });
 
   it("phrases the tooltips in words and routes edge clicks to Explore or the smaller browser", () => {
-    expect(linksSentence(kg, "cancer")).toMatch(/^Cancers link to [\d,]+ \w+, [\d,]+ \w+ and [\d,]+ [\w ]+\.$/);
+    // A multi-word kind such as "key papers" can rank anywhere. Check all
+    // three counts and labels against the graph instead of counting words.
+    const top = kg.edges.filter(e => e.a === "cancer" || e.b === "cancer").slice(0, 3).map(e => {
+      const other = e.a === "cancer" ? e.b : e.a;
+      return `${e.links.toLocaleString("en-GB")} ${KIND_META[other].plural}`;
+    });
+    expect(top).toHaveLength(3);
+    expect(linksSentence(kg, "cancer")).toBe(`Cancers link to ${top[0]}, ${top[1]} and ${top[2]}.`);
     expect(edgeSentence({ a: "cancer", b: "trial", links: 4002, href: "" })).toBe("Cancers link to 4,002 trials");
     const counts = Object.fromEntries(kg.nodes.map((n) => [n.kind, n.count])) as Record<Kind, number>;
     expect(edgeHref("cancer", "trial", counts)).toBe("/explore/?kind=trial");

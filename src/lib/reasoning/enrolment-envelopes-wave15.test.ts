@@ -41,7 +41,9 @@ describe("Wave 15F enrolment envelopes", () => {
   const rows = enrolmentEnvelopesWave15;
 
   it("covers each of the eighteen cohorts once, in the stated shape", () => {
-    expect(rows.map(r => r.cohortId)).toEqual(expected);
+    // Materialization returns registry order. Compare sorted arrays so a
+    // duplicate or missing cohort still fails independently of row order.
+    expect(rows.map(r => r.cohortId).sort()).toEqual([...expected].sort());
     for (const row of rows) expect(EnrolmentEnvelopeSchema.parse(row)).toEqual(row);
     expect(new Set(rows.map(r => r.nctId)).size).toBe(rows.length);
   });

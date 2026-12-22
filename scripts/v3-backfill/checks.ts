@@ -289,11 +289,38 @@ function startsClock(quote: string, origin: keyof typeof ORIGIN_WORDS) {
 /** A sentence about the software used says "all analyses" of the software, not of the data's date. */
 const SOFTWARE = /\bSPSS\b|\bSAS\b|\bStata\b|\bsoftware\b|\bR \(?(version|statistical|Foundation)|two-sided/i;
 
+/** Why a quoted value cannot belong to the kind of endpoint it sits on. */
+export function kindMisfit(e: { field: string; value: unknown; quote: string }, endpoint: { label: string; code?: string } | undefined) {
+  const label = endpoint?.label ?? "", q = e.quote.replace(/\p{Pd}/gu, "-");
+  const harm = !!endpoint?.code?.startsWith("adverse") || SAFETY.test(label) ||
+    /treatment[- ](related|emergent)|immune-related|dose (modif|reduc|interrupt)|discontinu|death|mortality|toxic|dose-limiting|\bgrade\b|serious (adverse )?events/i.test(label);
+  if (e.field === "followUp") {
+    // "Median PFS was 1.6 years" is a survival time.
+    if (!/follow(ed)?[\s-]?up|\bfollowed\b|\bFU\b|observation (period|time)|cut-?off|data ?base lock|time on study/i.test(q)) return "quote does not speak of follow-up";
+    if (PATHOLOGY.test(label) && !/surviv|-free|recurr|duration/i.test(label)) return "a pathology readout is not followed up";
+  }
+  if (e.field === "analysisSet") {
+    // "Safety and efficacy were analysed in all treated patients" names the treated set, not a safety set.
+    if (e.value === "safety" && endpoint && !harm && (/safety and efficacy|efficacy and safety/i.test(q) ||
+        !/safety[- ](evaluable )?(analysis|analyses|set|population)/i.test(q))) return "safety set on an efficacy endpoint";
+    if (e.value === "intention-to-treat" && !/inten\w*[- ]to[- ]treat|\bm?ITT\b|random|full[- ]analysis/i.test(q)) return "quote does not say intention-to-treat";
+  }
+  if (e.field === "timeOrigin") {
+    if (harm && /\btime (from [^.]* )?to\b/i.test(q) && !/time to|onset|duration|-free|incidence rate|exposure-adjusted|discontinu|death|mortality/i.test(label))
+      return "a time-to-event definition on an adverse-event proportion";
+    if (e.value === "start-of-treatment" && /after the second (\w+ )?(infusion|dose|injection)/i.test(q)) return "clock restarts at each dose";
+  }
+  if (e.field === "prespecified" && e.value === true && /planned[^.]*\(post[ -]hoc\)/i.test(q)) return "the paper also calls it post hoc";
+}
+
 /** Why a quoted value is a general sentence stretched over something it does not cover, or a date taken for a clock. */
 function stretched(entry: unknown, d: PaperResultsV3, paper: PaperRow[]) {
   const e = entry as { target: string; id: string; field: string; value: unknown; basis: string; quote: string }, id = e.id;
   if (e.basis !== "quoted") return;
   const q = e.quote, sentences = sentencesOf(q);
+  const subject = e.target === "analysis" ? d.analyses[id]?.endpoint : undefined;
+  const misfit = kindMisfit(e, subject ? d.endpoints[subject] : undefined);
+  if (misfit) return misfit;
   if (e.target === "subgroupFamily") {
     const family = d.subgroupFamilies[id], analysis = family.analysis ? d.analyses[family.analysis] : undefined;
     const endpoint = analysis?.endpoint ? d.endpoints[analysis.endpoint].label : "";

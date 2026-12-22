@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
 import { backfillSidecar } from "../../src/lib/paper-results-v3";
-import { checkEntries, followUpProblem, headerArm, parseArticle } from "./checks";
+import { checkEntries, followUpProblem, headerArm, parseArticle, kindMisfit } from "./checks";
 import { renderArticle } from "./render";
 import { documentFor, SIDECARS } from "./shared";
 
@@ -578,5 +578,24 @@ describe("v3 backfill apply", () => {
     for (const f of existsSync(SIDECARS) ? readdirSync(SIDECARS).filter(x => x.endsWith(".json")) : []) {
       expect(backfillSidecar(f.slice(0, -5))?.pmid, f).toBe(f.slice(0, -5));
     }
+  });
+});
+
+describe("quoted values on the wrong kind of endpoint", () => {
+  const why = (field: string, value: unknown, quote: string, label: string) => kindMisfit({ field, value, quote }, { label });
+  it("rejects a survival time as follow-up, a safety set on efficacy and an unstated intention-to-treat", () => {
+    expect(why("followUp", {}, "PFS was 18.1% at 4.9 y (median: 0.6 y).", "Progression-free survival")).toBeTruthy();
+    expect(why("followUp", {}, "Median follow\u2010up was 36 months.", "Pathological complete response")).toBeTruthy();
+    expect(why("followUp", {}, "Median follow\u2010up was 36 months.", "Overall survival")).toBeUndefined();
+    expect(why("analysisSet", "safety", "Analysis of safety and efficacy was performed in all treated patients.", "Objective response rate")).toBeTruthy();
+    expect(why("analysisSet", "safety", "OS was analyzed in the safety population.", "Overall survival")).toBeUndefined();
+    expect(why("analysisSet", "intention-to-treat", "All enrolled patients received a dose.", "Objective response")).toBeTruthy();
+    expect(why("analysisSet", "intention-to-treat", "All randomly assigned patients were analysed.", "Objective response")).toBeUndefined();
+  });
+  it("rejects a clock that restarts, a time-to-event definition on an adverse event and a post hoc plan", () => {
+    expect(why("timeOrigin", "start-of-treatment", "4.5 days after the first infusion and 13 days after the second infusion.", "Persistence")).toBeTruthy();
+    expect(why("timeOrigin", "randomization", "Time to second malignancy was the time between randomization and diagnosis.", "Grade 3 adverse event")).toBeTruthy();
+    expect(why("timeOrigin", "randomization", "Time from randomisation to death was measured.", "Colorectal cancer mortality")).toBeUndefined();
+    expect(why("prespecified", true, "We included a planned subgroup analysis (post hoc).", "")).toBeTruthy();
   });
 });

@@ -39,7 +39,8 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   try {
     const out = JSON.parse(readFileSync(join(inputs, file), "utf8"));
     if (!Array.isArray(out.fields)) throw Error("no fields");
-    raws = out.fields;
+    // Some readers write "family" for the subgroupFamily target; same ids, same checks.
+    raws = (out.fields as { target?: unknown }[]).map(r => r?.target === "family" ? { ...r, target: "subgroupFamily" } : r);
   } catch (e) {
     console.log(pmid, "unreadable output, left for a rerun:", (e as Error).message);
     continue;

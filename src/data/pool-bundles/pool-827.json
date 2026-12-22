@@ -1385,7 +1385,7 @@
     "cohort": "p827-alter0303-tianjin-luad",
     "endpoint": "Rate of new metastatic lesions",
     "endpointType": "clinical",
-    "population": "Single-center subset of patients with advanced lung adenocarcinoma enrolled in the ALTER0303 phase 3 trial",
+    "population": "Single-center subset of patients with advanced lung adenocarcinoma enrolled in the ALTER0303 phase 3 trial; only percentages are printed (no counts or denominators); the Methods state 66 patients enrolled in the ALTER-0303 study at this centre while the Results heading says 44, and 6.8% cannot arise from 22 patients per arm (1 of 22 is 4.5%, 2 of 22 is 9.1%), so the denominators are unverified",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "assessment": "During follow-up in the ALTER0303 trial subset at Tianjin Medical University Cancer Institute and Hospital",
@@ -1412,7 +1412,7 @@
     "cohort": "p827-alter0303-tianjin-luad",
     "endpoint": "Proportion of patients with new lymph node metastasis",
     "endpointType": "clinical",
-    "population": "Single-center subset of patients with advanced lung adenocarcinoma enrolled in the ALTER0303 phase 3 trial",
+    "population": "Single-center subset of patients with advanced lung adenocarcinoma enrolled in the ALTER0303 phase 3 trial; only percentages are printed (no counts or denominators); the Methods state 66 patients enrolled in the ALTER-0303 study at this centre while the Results heading says 44, and 6.8% cannot arise from 22 patients per arm (1 of 22 is 4.5%, 2 of 22 is 9.1%), so the denominators are unverified",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "assessment": "During follow-up in the ALTER0303 trial subset at Tianjin Medical University Cancer Institute and Hospital",
@@ -1893,12 +1893,10 @@
     "cohort": "p827-nct00686114-itt",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer, Group A vs Group D (NCT00686114)",
+    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer, Group A vs Group D (NCT00686114); the contrast covers groups A and D only (88 patients each); the Methods planned pairwise comparisons only if the radiation-by-erlotinib interaction was significant, and it was not (P = 0.871 for OS, P = 0.908 for PFS), so this contrast was not a planned analysis",
     "groupBasis": "assigned-treatment",
-    "analysis": "primary",
+    "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
-    "nAnalysed": 352,
-    "nEvents": 258,
     "timeOrigin": "start-of-treatment",
     "followUp": {
      "statistic": "minimum",
@@ -2171,11 +2169,10 @@
     "cohort": "p827-nct00686114-itt",
     "endpoint": "Progression-free survival",
     "endpointType": "clinical",
-    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer, Group A vs Group D (NCT00686114)",
+    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer, Group A vs Group D (NCT00686114); the contrast covers groups A and D only (88 patients each); the Methods planned pairwise comparisons only if the radiation-by-erlotinib interaction was significant, and it was not (P = 0.871 for OS, P = 0.908 for PFS), so this contrast was not a planned analysis",
     "groupBasis": "assigned-treatment",
-    "analysis": "secondary",
+    "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
-    "nAnalysed": 352,
     "timeOrigin": "start-of-treatment",
     "followUp": {
      "statistic": "minimum",
@@ -2217,7 +2214,7 @@
      "minimum": 3,
      "maximum": 4
     },
-    "population": "Safety population with locally advanced oesophageal squamous cell cancer (NCT00686114)",
+    "population": "Safety population with locally advanced oesophageal squamous cell cancer (NCT00686114); the printed percentages (11.9% and 13.5%) do not match the Table 2 counts (grade 3–4 oesophageal stenosis 9, 10, 11 and 7 of 88 patients in groups A, B, C and D, so 19 of 176 (10.8%) ENI and 18 of 176 (10.2%) CFI, with the ENI percentage higher than the CFI percentage, the reverse of the text percentages); the text denominators are not stated, so read the percentages with care",
     "groupBasis": "assigned-treatment",
     "analysis": "secondary",
     "analysisSet": "per-protocol",
@@ -2278,7 +2275,7 @@
     "cohort": "p827-nct00686114-egfr-ihc",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Patients with locally advanced oesophageal squamous cell cancer tested for EGFR IHC and treated with erlotinib (NCT00686114)",
+    "population": "Patients with locally advanced oesophageal squamous cell cancer tested for EGFR IHC and treated with erlotinib (NCT00686114); post hoc analysis in the 90 of 352 patients with an evaluable EGFR IHC biopsy; tested patients had worse overall survival than untested patients (20.3 vs 37.5 months, P = 0.003), which indicates selection into testing",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Erlotinib-treated patients with evaluable EGFR IHC biopsy",
@@ -2297,10 +2294,6 @@
     },
     "unit": "months",
     "estimator": "kaplan-meier",
-    "biomarkerRole": {
-     "supports": "single-regimen-association",
-     "describedAs": "predictive"
-    },
     "groups": [
      {
       "group": "EGFR overexpression (+2, +3)",
@@ -2333,7 +2326,7 @@
     "cohort": "p827-nct00686114-egfr-ihc",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Patients with locally advanced oesophageal squamous cell cancer tested for EGFR IHC without erlotinib treatment (NCT00686114)",
+    "population": "Patients with locally advanced oesophageal squamous cell cancer tested for EGFR IHC without erlotinib treatment (NCT00686114); post hoc analysis in the 90 of 352 patients with an evaluable EGFR IHC biopsy; tested patients had worse overall survival than untested patients (20.3 vs 37.5 months, P = 0.003), which indicates selection into testing",
     "groupBasis": "measured-characteristic",
     "analysis": "post-hoc",
     "timeOrigin": "start-of-treatment",
@@ -2345,10 +2338,6 @@
     },
     "unit": "months",
     "estimator": "kaplan-meier",
-    "biomarkerRole": {
-     "supports": "prognostic",
-     "describedAs": "prognostic"
-    },
     "groups": [
      {
       "group": "EGFR overexpression (+2, +3)",
@@ -2381,7 +2370,7 @@
     "cohort": "p827-nct00686114-itt",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer by EGFR IHC testing availability (NCT00686114)",
+    "population": "Intention-to-treat population with locally advanced oesophageal squamous cell cancer by EGFR IHC testing availability (NCT00686114); post hoc analysis in the 90 of 352 patients with an evaluable EGFR IHC biopsy; tested patients had worse overall survival than untested patients (20.3 vs 37.5 months, P = 0.003), which indicates selection into testing",
     "groupBasis": "measured-characteristic",
     "analysis": "post-hoc",
     "nAnalysed": 352,

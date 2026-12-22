@@ -1,4 +1,5 @@
 import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
+import { NOVOGAIA_GAIA_ID_BODY } from "./blogPosts/novogaiaGaiaId";
 
 /**
  * Writing published alongside the Explorer. Entries with a `body` render natively at `/blog/<slug>`
@@ -23,6 +24,17 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "novogaia-gaia-id-benchmarking-calibration-lessons",
+    title: "What Novogaia's Gaia-ID & CASMI 2026 Process Taught Us About Benchmarking, Retrieval, and Calibration in OnCo",
+    summary:
+      "A deep dive into Novogaia's Gaia-02 / Gaia-ID architecture and leakage-audited CASMI 2026 and MassSpecGym v1.5 evaluation methodology, what holding that mirror up to OnCo's 25 eval suites and Ask pipeline exposed, and five concrete upgrades we can adopt.",
+    source: "OnCo",
+    date: "2026-12-22",
+    href: "/blog/novogaia-gaia-id-benchmarking-calibration-lessons",
+    kind: "Engineering & evaluation",
+    body: NOVOGAIA_GAIA_ID_BODY,
+  },
   {
     slug: "claude-conjecture-lean-refutation-audit",
     title: "What a Lean 4 Proof of Claude Conjecture 01 Taught Us About OnCo's Argument Graph",

@@ -332,8 +332,10 @@ describe("SSR handler & renderer", () => {
     expect(blog.html).toContain("<title>Blog · OnCo</title>");
     expect(blog.html).toContain('rel="canonical" href="https://onco.jlast.io/blog"');
     expect(blog.html).toContain('href="/reports/targets"');
+    expect(blog.html).toContain('href="/blog/novogaia-gaia-id-benchmarking-calibration-lessons"');
     expect(blog.html).toContain('href="/blog/claude-conjecture-lean-refutation-audit"');
     expect(blog.html).toContain("Does better ADC target design lead to better clinical outcomes?");
+    expect(blog.html).toContain("What Novogaia&#x27;s Gaia-ID &amp; CASMI 2026 Process Taught Us");
     expect(blog.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us");
     // Blog sits after Ops, set off by the same middle dot as the other groups, and is the current page here.
     expect(blog.html).toMatch(/href="\/ops">Ops<\/a><span class="nav-sep" aria-hidden="true">·<\/span><a href="\/blog" aria-current="page">Blog<\/a>/);
@@ -358,6 +360,23 @@ describe("SSR handler & renderer", () => {
     // Both architecture SVG diagrams render instead of raw fenced blocks.
     expect(blogPost.html).toContain('class="blog-diagram"');
     expect(blogPost.html).not.toContain("language-diagram:");
+
+    const novogaiaPost = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/blog/novogaia-gaia-id-benchmarking-calibration-lessons",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(novogaiaPost.status).toBe(200);
+    expect(novogaiaPost.ssrHit).toBe(true);
+    expect(novogaiaPost.html).toContain("What Novogaia&#x27;s Gaia-ID &amp; CASMI 2026 Process Taught Us");
+    expect(novogaiaPost.html).toContain(
+      'rel="canonical" href="https://onco.jlast.io/blog/novogaia-gaia-id-benchmarking-calibration-lessons"',
+    );
+    expect(novogaiaPost.html).toContain('class="katex"');
+    expect(novogaiaPost.html).toContain('class="katex-display"');
+    expect(novogaiaPost.html).not.toContain("katex-error");
+    expect(novogaiaPost.html).not.toContain("$$");
 
     const blogMissing = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/blog/does-not-exist",

@@ -6,7 +6,7 @@ import { graph as corpusGraph } from "@/lib/graph";
 import { EXHAUSTIVE_PROFILE_DIMENSIONS, patientOf, PROFILE_OTHER, profileDimensions } from "@/components/ReasoningWorkbench";
 import { eligibilityOf } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
-import { gradeClaim } from "./reasoner";
+import { gradeClaim, resolutionStandings, whatIfResolved } from "./reasoner";
 import { DIMENSION_META, DIMENSION_NAMES, type Situation } from "./situation";
 import { replayRegulatoryAsOf } from "./statements";
 import { API_TIERS, buildReasoningApi, exportTimeline, mergeOpenQuestions, reasoningApiFiles, REASONING_API_BASE, type ApiDecision, type ApiOpenQuestion } from "./api-export";
@@ -82,6 +82,10 @@ describe("reasoning API export", () => {
   });
 
   it("compares each decision's options as the engine does, at the decision's own situation", () => {
+    // Input standings depend only on the fixed graph. Recomputing all of them for
+    // each model dominated this comparison. Compute an independent set once and
+    // still run the engine for every model and its own patient situation.
+    const standings = resolutionStandings(g);
     for (const d of api.decisions) {
       const m = decisionModels.find(x => x.id === d.id)!;
       const cmp = g.compareOptions(m, m.situation);
@@ -94,7 +98,7 @@ describe("reasoning API export", () => {
         expect(o.appliesTo.length).toBeGreaterThan(0);
         for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) expect(a.tier).toBe(g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested");
       }
-      expect(d.openQuestions.length).toBe(g.whatIfResolved(m, m.situation).length);
+      expect(d.openQuestions.length).toBe(whatIfResolved(g, m, m.situation, {}, standings).length);
     }
   });
 

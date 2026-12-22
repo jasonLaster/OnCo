@@ -50,7 +50,7 @@ export function systemPrompt(condition: Condition, limit?: number, writable = fa
 
 type Call = {
   tool: string; isError: boolean; found: boolean; args?: Record<string, unknown>; blocked?: boolean;
-  resultBytes: number; originalBytes?: number; readIds?: string[];
+  resultBytes: number; originalBytes?: number; readIds?: string[]; seenIds?: string[]; requestedIds?: string[];
   draftRead?: boolean;
   matches?: { id: string; kind: string; statement: string }[] | { pmid: string; title: string; year?: number }[];
 };
@@ -80,6 +80,10 @@ export function toolAudit(condition: Condition, calls: Call[]) {
     blockedCalls: calls.filter(c => c.blocked).length,
     toolNames: calls.map(c => c.tool),
     ...(calls.every(c => Array.isArray(c.readIds)) && { readIds: calls.map(c => c.readIds!) }),
+    // Identifiers shown by search replies: leads, never reads. Absent when no search showed one.
+    ...(calls.some(c => c.seenIds?.length) && { seenIds: calls.map(c => c.seenIds ?? []) }),
+    // Identifiers the model itself requested (PMID argument, or the paper or trial entity it opened). The only ones the grader allows.
+    ...(calls.some(c => c.requestedIds?.length) && { requestedIds: calls.map(c => c.requestedIds ?? []) }),
     responseSizes: calls.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes })),
     toolTrace: calls.map(c => ({
       tool: c.tool,
@@ -91,6 +95,8 @@ export function toolAudit(condition: Condition, calls: Call[]) {
       ...(writesDraft(c.tool) && c.found && !c.isError ? { draft: c.args } : {}),
       ...((c.tool === "search_claims" || c.tool === "search_papers") && c.matches && !c.isError ? { matches: c.matches } : {}),
       ...(c.readIds?.length ? { readIds: c.readIds } : {}),
+      ...(c.seenIds?.length ? { seenIds: c.seenIds } : {}),
+      ...(c.requestedIds?.length ? { requestedIds: c.requestedIds } : {}),
       resultBytes: c.resultBytes,
     })),
     toolCalls: calls.length, toolErrors: calls.filter(c => c.isError).length,

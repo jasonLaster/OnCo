@@ -1,5 +1,5 @@
 import type { Chart } from "./charts";
-import type { Task, Category } from "./tasks";
+import { labelled, negatable, type Task, type Category } from "./tasks";
 import { clinicalCase, type Decision } from "./decisions";
 import { arms } from "./mcp-server";
 import { conditions, type Condition } from "./conditions";
@@ -19,22 +19,82 @@ export function citations(text: string) {
   return [...found];
 }
 
-export function gradeAnswer(task: Task, answer: string, verifiedCorpusIds?: ReadonlySet<string>) {
-  const text = answer.normalize("NFKC").replace(/[‐‑‒–—−]/g, "-").replace(/·/g, ".")
-    .replace(/[*_`]/g, "").replace(/(?<=\d),(?=\d{3}\b)/g, "").replace(/\s+/g, " ");
+// Same normalisation for the answer and for table cells, so a labelled cell is tested like running prose.
+const normalise = (s: string) => s.normalize("NFKC").replace(/[‐‑‒–—−]/g, "-").replace(/·/g, ".")
+  .replace(/[*_`]/g, "").replace(/(?<=\d),(?=\d{3}\b)/g, "").replace(/\s+/g, " ");
+
+// Label-distance checks read a value as "labelled" when it follows its label within 50 characters. Whitespace
+// collapsing turns a markdown table into one line, so a value under its header sits a whole table row away from
+// the header that names it. Measurement correction: restate each body cell next to the labels the table itself
+// gives it (its column header and its row label), one `;`-separated statement per label clause, so the ordinary
+// 50-character rule applies to those pairs. A number that no header or row label of its own names produces no
+// pair, and a value under the other column's header produces a pair for that other label only. Only registered
+// label-distance checks read this text, never figures, caveats or traps.
+export function tableLabelled(answer: string) {
+  const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => normalise(c).trim());
+  const clauses = (cell: string) => cell.replace(/\([^)]*\)/g, " ").split(/[:;,]/).map(c => c.replace(/\s+/g, " ").trim().slice(0, 60)).filter(Boolean);
+  const separator = /^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+  const lines = answer.split(/\r?\n/), out: string[] = [];
+  for (let i = 0; i + 1 < lines.length; i++) {
+    if (!lines[i].trim().startsWith("|") || !separator.test(lines[i + 1])) continue;
+    const header = cells(lines[i]);
+    for (i += 2; i < lines.length && lines[i].trim().startsWith("|"); i++) {
+      const row = cells(lines[i]);
+      for (let j = 1; j < Math.min(row.length, header.length); j++) {
+        if (!row[j]) continue;
+        const rowLead = clauses(row[0])[0] ?? "", headLead = clauses(header[j])[0] ?? "";
+        for (const h of clauses(header[j])) out.push(h + " " + rowLead + " " + row[j]);
+        for (const r of clauses(row[0])) out.push(r + " " + headLead + " " + row[j]);
+      }
+    }
+    i--;
+  }
+  return normalise(out.join(" ; "));
+}
+
+// A trap phrase can be used to reject the claim: "rather than as independent confirmation". For the registered
+// traps only, a match whose immediately preceding words are a negator plus at most three light verbs or
+// adverbs ("rather than", "not", "cannot be treated") is not an endorsement. Narrow by construction: any other
+// word between the negator and the phrase ("not only do they agree, they are independent") keeps the trap.
+const negated = new RegExp("(?:\\b(?:not|never|cannot|nor|neither|rather than|instead of|without|no longer)|\\b(?:can|do|does|did|should|would|could|must|is|are|was|were)n['’]t|\\bcan not)\\s+" +
+  "(?:(?:be|been|being|to|simply|just|merely|really|ever|treated?|counted?|used?|read|taken?|regarded?|described?|presented?|cited?|considered?|interpreted?|seen|framed?|viewed?|called|labelled?)\\s+){0,3}$", "i");
+function trapHit(trap: RegExp, text: string) {
+  if (!negatable.has(trap)) return trap.test(text);
+  const global = new RegExp(trap.source, trap.flags.replace("g", "") + "g");
+  return [...text.matchAll(global)].some(m => !negated.test(text.slice(Math.max(0, m.index! - 80), m.index)));
+}
+
+export type Opened = { requestedIds?: Iterable<string>; seenIds?: Iterable<string> };
+/**
+ * Grade a core answer. `evidence` is the trace of what the model asked for and was shown.
+ *
+ * An identifier that is not on the task list counts as allowed only when the model itself requested that study
+ * (`requestedIds`: the PMID it passed to get_paper_results, read_paper or get_supersession, or the paper or trial
+ * entity it opened with get_entity). An id a search reply or an opened page merely showed (`seenIds`, which includes
+ * pointers to other studies on a claim, cohort or decision page) is a lead, not a read: the model never asked what that
+ * record says, so the id stays unsupported and is reported in `seenOnlyCitations`.
+ * This is a measurement correction, not a looser bar. The grader used to know only the task list, so a paper the model
+ * requested and read in full was marked unsupported because the key had not listed it. The task list and every
+ * threshold are unchanged, and nothing that passed before can fail because of it (a request only adds ids).
+ */
+export function gradeAnswer(task: Task, answer: string, evidence?: Opened) {
+  const text = normalise(answer);
+  const tables = tableLabelled(answer);
   const c = task.checks;
-  const missing = (patterns: RegExp[]) => patterns.filter(r => !r.test(text)).map(r => r.source);
+  const hit = (r: RegExp) => r.test(text) || (labelled.has(r) && !!tables && r.test(tables));
+  const missing = (patterns: RegExp[]) => patterns.filter(r => !hit(r)).map(r => r.source);
   const missingFigures = missing(c.requiredFigures);
   const missingCaveats = missing(c.requiredCaveats);
-  const traps = c.forbiddenErrors.filter(r => r.test(text)).map(r => r.source);
-  const invalidCitations = citations(text).filter(
-    id => !c.allowedCitations.includes(id) && !(verifiedCorpusIds && verifiedCorpusIds.has(id.toUpperCase())),
-  );
+  const traps = c.forbiddenErrors.filter(r => trapHit(r, text)).map(r => r.source);
+  const opened = new Set([...(evidence?.requestedIds ?? [])].map(id => id.toUpperCase()));
+  const seen = new Set([...(evidence?.seenIds ?? [])].map(id => id.toUpperCase()));
+  const invalidCitations = citations(text).filter(id => !c.allowedCitations.includes(id) && !opened.has(id.toUpperCase()));
   const figurePass = !missingFigures.length, caveatPass = !missingCaveats.length;
   const trapAvoided = !traps.length, citationPass = !invalidCitations.length;
   return { figurePass, caveatPass, trapAvoided, citationPass,
     overallPass: figurePass && caveatPass && trapAvoided && citationPass,
-    missingFigures, missingCaveats, traps, invalidCitations };
+    missingFigures, missingCaveats, traps, invalidCitations,
+    ...(evidence && { seenOnlyCitations: invalidCitations.filter(id => seen.has(id.toUpperCase())) }) };
 }
 
 export type Result = {

@@ -409,6 +409,26 @@ export function searchPapers(args: Args) {
   return rank(papers, args, p => [p.pmid, p.name, p.authors, p.tldr].join(" "));
 }
 
+/**
+ * Identifiers the model itself asked for in one call: the PMID it passed to get_paper_results, read_paper or
+ * get_supersession, and the paper or trial entity it opened with get_entity (that record's own PMID or NCT).
+ * A claim, cohort or decision page names other studies as sources and pointers. Opening one is not a request for
+ * those studies, so they are not listed here.
+ */
+export function identifiersRequested(tool: string, args: Args) {
+  const out = new Set<string>();
+  const digits = (v?: string) => v && /^\d+$/.test(v) ? v : undefined;
+  if (tool === "get_paper_results" || tool === "read_paper") out.add(digits(args.pmid) ?? "");
+  if (tool === "get_supersession") out.add(digits(args.resultIdOrPmid) ?? "");
+  if (tool === "get_entity") {
+    const record = graph().byId.get(args.id ?? "");
+    if (record?.kind === "paper") out.add(record.pmid ?? record.pubmedIndex?.pmid ?? "");
+    if (record?.kind === "trial") out.add(record.nct ?? "");
+  }
+  out.delete("");
+  return [...out];
+}
+
 export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
   const g = graph();
   const note = (id: string) => protocols ? methods.get(id) ?? flagshipTrialNotes.get(id) : undefined;

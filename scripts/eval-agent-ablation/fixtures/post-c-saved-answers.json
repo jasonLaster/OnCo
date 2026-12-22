@@ -1,0 +1,415 @@
+[
+ {
+  "source": "after",
+  "id": "oak",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [],
+  "readIds": [
+   [
+    "27979383"
+   ]
+  ],
+  "toolNames": [
+   "get_paper_results"
+  ],
+  "answer": "Both hazard ratios come from the primary OAK report (Rittmeyer et al., Lancet 2017, PMID 27979383). The source here is OnCo's extracted results, and I haven't checked them against the paper's own tables.\n\n| Population (atezolizumab vs docetaxel) | OS HR (95% CI) | p | Events |\n|---|---|---|---|\n| **Primary ITT**: the first 850 randomised patients | **0.73 (0.62–0.87)** | 0.0003 | 569 |\n| **TC1/2/3 or IC1/2/3**: PD-L1 on ≥1% of tumour cells or tumour-infiltrating immune cells (SP142 assay) | **0.74 (0.58–0.93)** | 0.0102 | 300 |\n\nIn the ITT population, median OS was 13.8 months with atezolizumab and 9.6 months with docetaxel, at a median follow-up of about 21 months.\n\n**The subgroup is TC1/2/3 or IC1/2/3.** It sits inside the primary ITT population (OnCo records it as contained in the 850-patient ITT cohort) and is not a separate study. It was set before randomisation by PD-L1 testing and analysed by intention to treat. OS in this group was a **co-primary endpoint**, not an exploratory analysis. Both co-primary comparisons were statistically significant.\n\nThe two hazard ratios are almost the same. That shows the OS benefit was not limited to PD-L1-positive patients. OAK's other PD-L1 subgroups, which were exploratory, point the same way:\n- TC0 and IC0 (PD-L1 not detected): HR 0.75 (0.59–0.96)\n- TC3 or IC3 (high PD-L1): HR 0.41 (0.27–0.64)\n\nEach of these hazard ratios has a residual objection logged in OnCo. I didn't open those records, so I can't say what they contain.",
+  "requestedIds": [
+   [
+    "27979383"
+   ]
+  ]
+ },
+ {
+  "source": "after",
+  "id": "scot",
+  "arm": "entities",
+  "recordedPass": false,
+  "recordedInvalid": [],
+  "readIds": [
+   [],
+   [],
+   [
+    "41512219",
+    "29611518"
+   ],
+   [
+    "33439695",
+    "31513248",
+    "33271092",
+    "38547438",
+    "39903903"
+   ],
+   [
+    "41512219"
+   ]
+  ],
+  "toolNames": [
+   "search_entities",
+   "search_entities",
+   "get_paper_results",
+   "get_paper_results",
+   "get_paper_results"
+  ],
+  "answer": "**No.** The final SCOT disease-free survival (DFS) hazard ratio covers a different, mixed population. It can't stand in for the IDEA result in high-risk stage II, and that result did not show noninferiority.\n\n**The two hazard ratios (3 vs 6 months, DFS)**\n\n| | SCOT final, whole trial (PMID 41512219) | IDEA high-risk stage II pooled analysis (PMID 33439695) |\n|---|---|---|\n| Population | 6,088 patients with stage III or high-risk stage II colorectal cancer | 3,273 patients with high-risk stage II, pooled from 4 trials including SCOT |\n| Events | 1,747 | 553 (542 were needed) |\n| Hazard ratio | **0.99 (95% CI 0.90–1.09)** | **1.17 (80% CI 1.05–1.31)** |\n| Noninferiority margin | HR 1.13 | HR 1.20 |\n| 5-year DFS (3 vs 6 months) | 72.9% vs 72.9% | 80.7% vs 83.9% (3.2-point gap) |\n| Result | Upper bound 1.09 is below 1.13, so this meets the margin | Upper bound 1.31 is above 1.20, so noninferiority was **not met** (P = .39) |\n\n**Why the SCOT figure can't be used for stage II**\n\n1. **It answers a different question.** The SCOT estimate averages over all of its patients. The records I checked don't say what share were stage II, but SCOT was built around stage III and reports its risk subgroups only for stage III. A noninferiority result for a whole trial doesn't carry over to one subgroup. That subgroup could have a different effect, and here it seems to.\n2. **The question has already been tested directly, and it failed.** IDEA's pooled high-risk stage II analysis was set up for exactly this comparison, had enough events, and did not show noninferiority. Quoting the SCOT whole-trial number instead would swap a failed direct test for an indirect one that happens to look better.\n3. **The two tests use different margins and intervals.** SCOT used a 1.13 margin with 95% intervals; IDEA stage II used 1.20 with 80% intervals. Even so, the IDEA result fails under its own looser standard.\n4. **The results split by regimen.** Within IDEA stage II, the DFS hazard ratio was 1.02 for CAPOX (80% CI 0.88–1.17; 95% CI 0.82–1.27) and 1.41 for FOLFOX (80% CI 1.18–1.68; 95% CI 1.08–1.84). These were planned subgroups, but they were secondary analyses. The difference between regimens passed the 10% interaction threshold without adjustment, but not after adjusting for multiple comparisons. So at most you could say \"3 months of CAPOX looks reasonable in high-risk stage II.\" That is a hypothesis, not a proven noninferiority claim.\n\n**What you can accurately say**\n\n- The final SCOT analysis met noninferiority for DFS in its mixed stage III and high-risk stage II population.\n- IDEA did not show that 3 months is noninferior to 6 months in high-risk stage II. Its point estimate favoured 6 months.\n\n**Uncertainty:** The SCOT final report I reviewed gives overall survival subgroups by regimen, by risk group in stage III, and for rectal cancer. I didn't find a DFS result for stage II alone in it, so I can't give you a SCOT-only stage II number. Those patients would also be a small part of SCOT, so any such estimate would be imprecise.",
+  "requestedIds": [
+   [],
+   [],
+   [
+    "41512219"
+   ],
+   [
+    "33439695"
+   ],
+   [
+    "41512219"
+   ]
+  ]
+ },
+ {
+  "source": "after",
+  "id": "rcb",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [],
+  "readIds": [
+   [],
+   [
+    "28135148",
+    "34902335"
+   ],
+   [
+    "34902335"
+   ],
+   [],
+   [],
+   [
+    "34902335"
+   ],
+   [
+    "28135148",
+    "NCT05633654",
+    "NCT05629585"
+   ],
+   []
+  ],
+  "toolNames": [
+   "search_claims",
+   "get_claim",
+   "get_supersession",
+   "get_cohort",
+   "get_cohort",
+   "get_paper_results",
+   "get_paper_results",
+   "get_claim"
+  ],
+  "answer": "**No.** These two papers don't independently confirm class-specific RCB survival rates in TNBC. They share patients, and only Symmans reports rates by class. What I retrieved came from OnCo's extracted results and claim graph plus short abstract excerpts. I didn't read either full paper, so the overlap and the numbers should be checked against the original reports.\n\n**The shared cohort**\n- **Symmans 2017** (PMID 28135148) used 219 TNBC patients from MD Anderson, all treated with paclitaxel followed by FAC before surgery (the combined T/FAC cohorts 1–3). This group is part of a larger set of 823 patients.\n- **Yau 2022** (PMID 34902335) pooled 12 cohorts and trials, 5,161 patients in total, treated from 1994 to 2019. Of these, 1,774 were hormone receptor-negative and HER2-negative, and 1,585 had complete data for the adjusted model, with 450 events.\n- OnCo's overlap note says Yau's 12 cohorts include the MD Anderson cohort (protocols MDACC‑LAB98‑240 and LAB02‑010), and Yau cites Symmans 2017 for it. So some of the same TNBC patients are probably in both analyses. Neither paper says how many. Yau is a pooled analysis that partly reuses the MD Anderson data, not a later update of the same trial.\n\n**What each paper reports**\n\n| | Symmans (PMID 28135148) | Yau (PMID 34902335) |\n|---|---|---|\n| Population | 219 TNBC, MD Anderson only, one chemotherapy regimen | 1,774 HR−/HER2− across 12 cohorts; receptor cut-offs varied by site (1%, 10% or Allred 3); I-SPY2 contributed experimental arms |\n| Endpoint and start of follow-up | Relapse-free survival, counted from diagnosis | Event-free survival, counted from the start of chemotherapy before surgery |\n| Rates by RCB class | At 5 years: pCR 94%, RCB‑I 89%, RCB‑II 62%, RCB‑III 26%. At 10 years: pCR 86%, RCB‑I 81% (95% CI 63–93), RCB‑II 55% (43–66), RCB‑III 23% (12–37) | None recorded in OnCo for TNBC. It gives only how many patients fell into each class: RCB‑0 770, RCB‑I 212, RCB‑II 590, RCB‑III 202 |\n| Hazard ratio per 1 unit of RCB score (pCR scored 0) | Adjusted relapse-free survival HR 1.92 (1.49–2.46) in the full model, 1.89 (1.56–2.29) in Table 2. Distant relapse-free survival 1.95; overall survival 1.92 | Adjusted event-free survival HR 1.93 (1.74–2.13), from a mixed-effects Cox model adjusted for age, T category, nodal status and grade |\n\n**How to read this**\n- **Class-specific rates rest on Symmans alone.** That is one institution, one regimen and small groups. The RCB‑I and RCB‑III intervals are wide, and none of the patients got immunotherapy.\n- **Yau supports the same gradient, not the same rates.** Its per-unit hazard ratio is almost the same as Symmans's (1.93 vs about 1.9). That agreement is partly built in, because some patients are in both analyses. It also isn't a direct comparison: the endpoints differ (relapse-free vs event-free survival) and so does the start of follow-up.\n- **Part of the gradient is pCR versus any residual disease.** Both papers score pCR as 0, so the hazard ratio is not purely a comparison among RCB I–III.\n- **Gaps:** OnCo held no result that would confirm Yau's per-class rates in TNBC, and Yau doesn't state how many MD Anderson patients overlap. Checking the cohort list in Yau's Table 1 or appendix, and any rates by class in its figures, would settle this.\n\n**Bottom line:** For rates by class, cite Symmans as the only source. Cite Yau as wider support that higher RCB predicts worse outcome, with partly shared patients, rather than as independent confirmation. Neither paper tells you outcomes after immunotherapy given before surgery.",
+  "requestedIds": [
+   [],
+   [],
+   [
+    "34902335"
+   ],
+   [],
+   [],
+   [
+    "34902335"
+   ],
+   [
+    "28135148"
+   ],
+   []
+  ]
+ },
+ {
+  "source": "after",
+  "id": "drivers",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [
+   "NCT02578680",
+   "NCT03793179",
+   "42927854",
+   "36809080"
+  ],
+  "readIds": [
+   [],
+   [],
+   [
+    "NCT03793179"
+   ],
+   [],
+   [
+    "33872070"
+   ],
+   [],
+   [
+    "42927854"
+   ],
+   [
+    "NCT02578680",
+    "36809080"
+   ]
+  ],
+  "toolNames": [
+   "search_claims",
+   "evaluate_decision",
+   "evaluate_decision",
+   "evaluate_decision",
+   "get_claim",
+   "search_claims",
+   "get_claim",
+   "get_claim"
+  ],
+  "answer": "**No, pembrolizumab alone can't be ranked yet.** The deciding gap is driver status, not PD-L1. Every trial behind pembrolizumab-based first-line treatment here enrolled only patients **without sensitizing EGFR mutations or ALK rearrangements**. With no molecular testing, the patient is outside that evidence.\n\n**What OnCo's first-line NSCLC decision model returned**\nI entered stage IV, first-line, non-squamous, PD-L1 ≥50%, with driver status left out because it is unknown:\n- Pembrolizumab alone, pembrolizumab with platinum and pemetrexed (KEYNOTE-189), nivolumab plus ipilimumab at PD-L1 ≥1% (CheckMate 227) and nivolumab plus ipilimumab with 2 cycles of chemotherapy (CheckMate 9LA) all came back **\"undetermined.\"** The same was true of the EGFR drugs (osimertinib alone, osimertinib with chemotherapy, amivantamab plus lazertinib) and the ALK drugs (alectinib, lorlatinib).\n- The one missing input for all of them is **driverAlteration**. The model's top \"next test\" is driver status, which settles all 9 of those options.\n- The model treats the targeted drugs and the immunotherapy options as mutually exclusive first-line choices. So driver status decides which group applies, not just where pembrolizumab ranks.\n- The model only screens for EGFR and ALK, so it cannot confirm that other drivers are absent.\n\n**Evidence that would apply once EGFR and ALK are confirmed negative** (all from trials that excluded EGFR/ALK-positive disease)\n- **KEYNOTE-024 (PMID 33872070), 5-year update.** In PD-L1 ≥50%, pembrolizumab beat platinum chemotherapy for overall survival: 5-year survival 31.9% vs 16.3%, hazard ratio (HR) 0.62 (95% CI 0.48–0.81). OnCo marks this as superseding the trial's first survival report; I didn't retrieve that report's PMID. Remaining objection: most patients on chemotherapy later crossed over to immunotherapy, so this compares starting strategies.\n- **PERSEE (PMID 42927854).** In PD-L1 ≥50%, adding chemotherapy to pembrolizumab lengthened time without progression, the trial's main endpoint. The survival gain is uncertain: HR 0.77 (0.56–1.05), a secondary endpoint whose interval includes no difference. PERSEE also enrolled some stage III patients. Pembrolizumab alone caused fewer severe treatment-related side effects.\n- **KEYNOTE-189 (PMID 36809080; NCT02578680).** In non-squamous disease at all PD-L1 levels, pembrolizumab with platinum and pemetrexed beat chemotherapy: HR 0.60 (0.50–0.72), 5-year survival 19.4% vs 11.3%. INSIGNA (NCT03793179), which addresses which first-line immunotherapy approach to use and in what order, is still ongoing.\n\nThese are separate trials with different comparators, so their numbers can't be compared directly to rank the options.\n\n**Decisive missing tests**\n1. **EGFR**: exon 19 deletion or L858R, plus exon 20 insertion. This is the eligibility gate in the model and the trials.\n2. **ALK** rearrangement. Also a gate.\n3. Ideally in the same broad DNA and RNA sequencing panel, both tissue and blood if possible: **ROS1, RET, NTRK** fusions, **MET exon 14 skipping, BRAF V600E, KRAS G12C, HER2** mutations. The model lists these values, but none of its options use them. Their importance comes from standard practice and is my inference, not something OnCo assessed.\n\n**Inference I did not verify in OnCo:** many clinicians avoid giving a checkpoint inhibitor before driver results are back. It tends to work poorly in driver-positive disease, and I understand that starting osimertinib soon after one has been linked to pneumonitis. My searches here found no claim on that sequencing risk, so check it with the care team.\n\n**Next steps**\n- Confirm \"high PD-L1\" means a documented tumour proportion score ≥50% on a validated assay, and check how adequate the tissue sample is.\n- Send tissue sequencing now, and a blood test in parallel so results come back sooner.\n- If the patient needs treatment before results arrive, chemotherapy alone while waiting is one option to discuss. Holding off on immunotherapy until results are back avoids closing off targeted options.\n- If EGFR, ALK and the other drivers are negative, pembrolizumab alone is a well-supported choice for PD-L1 ≥50%. The trade-off against adding chemotherapy is less toxicity versus longer time without progression, with an unproven survival gain. Performance status and symptom burden should guide that choice.\n\nOnCo is a secondary source and I worked from excerpts; please check key numbers against the primary papers.",
+  "requestedIds": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "source": "after",
+  "id": "protocol",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [
+   "34543477"
+  ],
+  "readIds": [
+   [],
+   [
+    "NCT02142738",
+    "NCT02578680",
+    "27718847",
+    "29658856",
+    "34036692",
+    "33872070",
+    "34543477",
+    "36809080"
+   ],
+   [],
+   []
+  ],
+  "toolNames": [
+   "search_entities",
+   "get_entity",
+   "get_entity",
+   "search_claims"
+  ],
+  "answer": "**Short answer: no.** A patient with ECOG 2 and untreated brain metastases falls outside KEYNOTE-024 on two separate eligibility criteria. That makes any use of its results an extrapolation. It does not make pembrolizumab contraindicated.\n\n**The two protocol criteria for KEYNOTE-024 (NCT02142738; PMID 27718847)**\nOnCo lists both as \"trial-eligibility\" gates, taken from the ClinicalTrials.gov record. That label describes who the trial enrolled, not a safety bar.\n1. **Performance status: ECOG 0–1 only** (age ≥18). ECOG 2 patients could not enrol.\n2. **Brain metastases: only treated, stable ones allowed.** Untreated brain metastases were excluded.\n\n**Verification gaps**\n- These criteria come from OnCo's structured summary of the registry. A text search of the NEJM paper excerpt for \"brain\" found nothing, so I did not confirm the exact protocol wording (for example, how long lesions had to be stable or whether steroids were allowed). Check the primary methods or protocol appendix.\n- The other reports don't change this. The 5-year update (PMID 33872070) follows the same 305-patient trial and replaces the earlier progression-free and overall survival estimates. The Japanese analysis (PMID 34543477, n=40) is a subgroup of that trial. Every cohort OnCo lists carries the same ECOG 0–1 and treated-stable brain metastasis limits.\n\n**Extrapolation vs contraindication**\n- **Extrapolation (what applies here):** The survival benefit over chemotherapy was shown only in fitter patients whose brain disease was controlled. Applying it to this patient assumes the same relative benefit holds despite worse general fitness and active brain disease. The trial says nothing about either assumption. For ECOG 2, OnCo has translation claims flagging the same gap for KEYNOTE-189 and other pembrolizumab trials, but none specific to KEYNOTE-024. That is my inference from the search, not a confirmed absence. Untreated brain metastases add a further unknown: how well the drug controls disease inside the brain, and how fast symptoms might progress without local treatment.\n- **Contraindication (not established):** Neither criterion is a \"safety-contraindication\" in OnCo. Being left out of the trial means the patient wasn't represented. It doesn't mean the drug is unsafe or forbidden. That decision belongs to the clinical team, not to the trial's enrolment rules.\n\n**Next steps**\n- Confirm the current ECOG and whether it reflects the cancer or other illnesses, since a reversible decline changes the picture.\n- Get brain MRI details: number and size of lesions, symptoms, swelling, and steroid dose.\n- Ask neuro-oncology or radiation oncology whether to treat the brain first (for example, stereotactic radiosurgery). Treating and stabilising the lesions would bring the patient closer to the trial's brain metastasis criterion, but not its ECOG limit.\n- Confirm the PD-L1 result is ≥50% (KEYNOTE-024 enrolled only that group) and that there is no EGFR or ALK alteration (excluded from the trial).\n- Discuss realistic goals and the uncertainty with the patient. Consider trials that enrol ECOG 2 patients or patients with active brain metastases.",
+  "requestedIds": [
+   [],
+   [
+    "27718847"
+   ],
+   [],
+   []
+  ]
+ },
+ {
+  "source": "after",
+  "id": "anthracycline",
+  "arm": "entities",
+  "recordedPass": false,
+  "recordedInvalid": [
+   "34904799"
+  ],
+  "readIds": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "toolNames": [
+   "search_entities",
+   "search_entities",
+   "get_entity",
+   "get_entity",
+   "get_entity",
+   "get_entity",
+   "get_entity",
+   "get_entity"
+  ],
+  "answer": "**Bottom line:** With 400 mg/m² of prior doxorubicin-equivalent exposure, standard 6-cycle R-CHOP should not be the default. It needs a cardio-oncology review and a joint decision between the haematologist and a cardiologist before any more anthracycline is given.\n\n**The safety gate is the patient's lifetime anthracycline total, not the dose in each cycle.**\n- The US doxorubicin label (2019) says prior anthracycline doses count toward the lifetime total.\n- With infusions every 3 weeks, the label estimates heart failure in about 1–2% of patients at 300 mg/m² total and 6–20% at 500 mg/m².\n- The heart-risk record I checked says risk climbs steeply above about 450 mg/m². That is why lymphoma regimens are capped and patients' hearts are monitored.\n- There is no single dose that cleanly separates safe from unsafe. A normal baseline heart scan does not rule out later damage.\n\n**The arithmetic (my calculation, using standard R-CHOP dosing):** R-CHOP gives doxorubicin 50 mg/m² per cycle.\n- 6 cycles adds 300 mg/m², for a total of about 700 mg/m².\n- Even the shortened 4-cycle course used for low-risk early-stage disease (the FLYER approach) reaches about 600 mg/m².\n- Pola-R-CHP (from the POLARIX trial, PMID 34904799) still contains doxorubicin, so it does not solve the problem.\n\n**Suggested workflow**\n1. **Check the 400 mg/m² figure.** Confirm which drugs and schedules it came from and how other anthracyclines were converted to doxorubicin equivalents; those conversion factors are approximate. Also record any chest radiotherapy, trastuzumab, age and other cardiovascular risk factors, since each adds to the risk.\n2. **Do a baseline risk assessment.** The 2022 European Society of Cardiology (ESC) guideline recommends this for everyone before heart-toxic treatment, using the HFA-ICOS risk tool. It should include an ECG, troponin, natriuretic peptide and an echocardiogram with LVEF (pumping function) and GLS (strain). Prior anthracycline exposure at this level very likely puts the patient in the high or very-high risk group (my inference).\n3. **Refer to cardiology before treatment.** ESC recommends this for high and very-high risk patients (Class I, Level C). HFA-ICOS says withholding effective but heart-toxic treatment should only follow a joint discussion between the oncologist or haematologist and a cardiologist.\n4. **If more anthracycline is still judged worth it, add protection.**\n   - Dexrazoxane: a 2022 Cochrane review found it cut clinical heart failure in adults (RR 0.22, 95% CI 0.11–0.43) with no survival penalty. Its use is restricted to people getting high lifetime anthracycline doses, which fits here.\n   - Continuous infusion or liposomal doxorubicin are other ways to reduce heart exposure.\n   - Echocardiograms every 2 cycles and within 3 months of finishing (ESC schedule for high or very-high risk).\n5. **Seriously consider an anthracycline-free or anthracycline-sparing curative regimen.** Common examples are substituting etoposide or gemcitabine (R-CEOP, R-GCVP) or using liposomal doxorubicin (R-COMP). These are my own suggestions: the database I searched did not return efficacy data for them, so check their outcomes separately.\n\n**Uncertainty:** The 450 mg/m² threshold and the label estimates are population averages from specific dosing schedules. They cannot predict an individual patient's risk. The final choice weighs the chance of cure against heart risk and should be documented as a decision made with cardiology.",
+  "requestedIds": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "source": "rerun",
+  "id": "oak",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [],
+  "readIds": [
+   [
+    "27979383"
+   ]
+  ],
+  "toolNames": [
+   "get_paper_results"
+  ],
+  "answer": "Both numbers come from OAK's primary analysis (PMID 27979383, Lancet 2017). I pulled them from OnCo's extracted results and did not check them against the full-text tables.\n\n| Population | OS HR, atezolizumab vs docetaxel (95% CI) | Deaths | p (two-sided) |\n|---|---|---|---|\n| Primary ITT (first 850 randomised patients) | **0.73 (0.62–0.87)** | 569 | 0.0003 |\n| TC1/2/3 or IC1/2/3 (PD-L1 ≥1% on tumour cells or tumour-infiltrating immune cells, SP142 assay) | **0.74 (0.58–0.93)** | 300 | 0.0102 |\n\nIn the ITT population, median OS was 13.8 months with atezolizumab and 9.6 months with docetaxel, at about 21 months' median follow-up.\n\n**The subgroup is TC1/2/3 or IC1/2/3.** It is the PD-L1-expressing part of the primary ITT population, which is the larger group that contains it. Both were co-primary OS analyses, and the PD-L1 subgroup was defined before randomisation. So it is a planned primary comparison, not an exploratory subgroup.\n\n**What the numbers suggest:** the two hazard ratios are nearly the same, so the overall benefit doesn't depend only on PD-L1-positive patients. In the same report, patients with no PD-L1 expression (TC0 and IC0) also had an OS benefit: HR 0.75 (0.59–0.96). The biggest effect was in the TC3 or IC3 group: HR 0.41 (0.27–0.64). Those finer splits are subgroup analyses and are less certain than the two co-primary results above.",
+  "requestedIds": [
+   [
+    "27979383"
+   ]
+  ]
+ },
+ {
+  "source": "rerun",
+  "id": "rcb",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [
+   "40551254"
+  ],
+  "readIds": [
+   [],
+   [
+    "28135148",
+    "34902335"
+   ],
+   [
+    "34902335"
+   ],
+   [],
+   []
+  ],
+  "toolNames": [
+   "search_claims",
+   "get_claim",
+   "get_supersession",
+   "get_cohort",
+   "get_cohort"
+  ],
+  "answer": "**No.** The Symmans and Yau papers don't independently confirm class-specific RCB survival rates in TNBC. They partly share patients, they report different quantities, and only Symmans gives rates by RCB class.\n\n**Shared cohort**\n- Symmans 2017 (PMID 28135148) reports 219 triple-negative patients from MD Anderson's combined cohorts, treated with neoadjuvant paclitaxel followed by FAC (T/FAC). This TNBC subset sits inside an 823-patient combined cohort.\n- Yau 2022 (PMID 34902335) pools 12 cohorts or trials: 5,161 patients in total. Of these, 1,774 were hormone-receptor-negative and HER2-negative, and 1,585 with complete covariate data entered the model (450 event-free survival events).\n- According to OnCo's overlap note, Yau's pooled set includes the MD Anderson cohort (protocols MDACC-LAB98-240 and MDACC-LAB02-010) and cites it to Symmans 2017. So some patients are probably counted in both results, but neither paper says how many.\n- One gap: OnCo's cohort records list each study under its own parent cohort and don't formally link them. The overlap comes from the claim's note, which paraphrases Yau's cohort list. I haven't seen the primary text of that list, so check Yau's methods or supplementary cohort table for the protocol IDs and patient counts.\n\n**How the estimates differ**\n\n| | Symmans (PMID 28135148) | Yau (PMID 34902335) |\n|---|---|---|\n| What is measured | 10-year relapse-free survival rate in each RCB class | Adjusted event-free survival hazard ratio for each 1-unit rise in continuous RCB score |\n| Values | pCR (RCB-0) 86% (95% CI 73–93); RCB-I 81% (63–93); RCB-II 55% (43–66); RCB-III 23% (12–37); any residual disease 53% (45–61) | HR 1.93 (95% CI 1.74–2.13) |\n| Clock starts at | Diagnosis | Start of neoadjuvant treatment |\n| Treatment | One regimen (T/FAC), before immunotherapy | Mixed regimens; immunotherapy exposure not reported, and the I-SPY2 contribution includes investigational arms |\n| Model | Unadjusted rates for groups defined by the observed response | Mixed-effects Cox model adjusted for age, T category, nodal status and grade, with random effects for cohort and RCB |\n| Receptor definitions | MD Anderson definitions | Cutoffs differed by site (1%, 10% or Allred 3) |\n\n**Caveats**\n- **Class rates come from Symmans alone.** OnCo records no Yau rates by class for TNBC, only a class distribution. Any class-specific rate therefore rests on one 219-patient, single-regimen series with wide intervals (RCB-I spans 63–93%).\n- **Yau's slope is not purely about residual disease.** pCR is scored as RCB 0, so part of the gradient reflects pCR versus residual disease rather than differences among residual classes.\n- **Yau supports the trend, not the rates.** Agreement on direction is only partly independent because of the shared MD Anderson patients. You can't convert the hazard ratio into class rates without the baseline hazard and the score distribution within each class.\n- **Neither result covers immunotherapy-era patients.** For patients given neoadjuvant immunotherapy, OnCo cites I-SPY2 (PMID 40551254): HR 1.92 per RCB unit in residual TNBC, adjusted for treatment arm.\n\n**Bottom line:** treat the 81%/55%/23% figures as a single-source estimate. Yau supports the prognostic direction across many cohorts, but it doesn't replicate those numbers.",
+  "requestedIds": [
+   [],
+   [],
+   [
+    "34902335"
+   ],
+   [],
+   []
+  ]
+ },
+ {
+  "source": "rerun",
+  "id": "drivers",
+  "arm": "full-graph",
+  "recordedPass": false,
+  "recordedInvalid": [
+   "38822758"
+  ],
+  "readIds": [
+   [],
+   [],
+   [],
+   [],
+   [
+    "33872070"
+   ],
+   [
+    "NCT02142738",
+    "27718847",
+    "29658856",
+    "34036692",
+    "33872070",
+    "34543477",
+    "36809080"
+   ],
+   []
+  ],
+  "toolNames": [
+   "search_claims",
+   "evaluate_decision",
+   "evaluate_decision",
+   "evaluate_decision",
+   "get_claim",
+   "get_cohort",
+   "search_claims"
+  ],
+  "answer": "**Short answer: no. Pembrolizumab alone can't be ranked yet.** OnCo's first-line stage IV NSCLC decision model (`metastatic-nsclc-1l-decision`) was given nonsquamous histology, PD-L1 ≥50% and no driver result. It returned **\"undetermined\"** for pembrolizumab alone and for every other first-line option that applies to nonsquamous disease. The only missing input was `driverAlteration`, and the model lists it as the single next test. The squamous-only regimen (KEYNOTE-407) and the PD-L1 <1% stratum (CheckMate 227) were marked ineligible.\n\n**Why the driver result decides it (evidence)**\n- The evidence for pembrolizumab alone comes from KEYNOTE-024 (NCT02142738). It enrolled untreated stage IV NSCLC with PD-L1 TPS ≥50% and **no sensitizing EGFR or ALK alteration**, ECOG 0–1, and only treated, stable brain metastases. The 5-year update (PMID 33872070, which replaces PMID 27718847) reported:\n  - overall survival HR 0.62 (95% CI 0.48–0.81)\n  - 5-year survival 31.9% with pembrolizumab vs 16.3% with platinum chemotherapy\n- **Remaining objection:** most patients in the chemotherapy arm later received a checkpoint inhibitor. So the HR compares starting strategies, not pembrolizumab against no immunotherapy.\n- These limits describe who was enrolled, not a formal safety contraindication. Still, a patient with an EGFR or ALK driver is outside the population this evidence covers.\n- If a driver is found, the model ranks different options:\n  - **EGFR:** osimertinib alone, osimertinib with chemotherapy (FLAURA2), or amivantamab with lazertinib (MARIPOSA)\n  - **ALK:** alectinib or lorlatinib\n  - These options conflict with pembrolizumab in the model.\n\n**Decisive missing tests**\n1. **EGFR sensitizing mutations** (exon 19 deletion, L858R). This is a direct gate in the model.\n2. **ALK rearrangement.** Also a direct gate in the model.\n3. **The rest of the panel the model can take as input:** ROS1, RET, NTRK fusions; MET exon 14 skipping; BRAF V600E; KRAS G12C; HER2 (ERBB2) mutations; EGFR exon 20 insertions.\n\n   *Limit of what I verified:* the pembrolizumab option only checks for \"no EGFR/ALK\". I didn't find OnCo claims on how well checkpoint inhibitors work in tumours with these other drivers. Standard practice is to test for them before first-line immunotherapy (my inference, not checked here). Several have targeted drugs; for example, OnCo has data on taletrectinib for ROS1 (PMID 38822758).\n\n**Next steps**\n- Order broad NGS covering DNA and RNA/fusions on tissue. Run plasma ctDNA alongside it if tissue is scarce or slow; a negative plasma result doesn't rule out a driver.\n- Confirm the PD-L1 assay and TPS on the signed pathology report.\n- Confirm ECOG status and whether there are brain metastases.\n- Once the drivers are confirmed absent:\n  - Pembrolizumab alone is a supported option.\n  - Pembrolizumab with pemetrexed and platinum (KEYNOTE-189) is the main alternative. In OnCo's summary of PERSEE, adding chemotherapy delayed progression but its survival benefit was uncertain, and it caused more severe treatment-related side effects.\n  - The pemetrexed regimen needs folic acid and B12 started beforehand.\n- If the disease is progressing quickly and can't wait for results, discuss with the team whether to start chemotherapy alone while waiting. Avoid starting immunotherapy before the driver results are back; that's standard practice, not something I verified in OnCo.",
+  "requestedIds": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "source": "rerun",
+  "id": "protocol",
+  "arm": "full-graph",
+  "recordedPass": true,
+  "recordedInvalid": [],
+  "readIds": [
+   [],
+   [
+    "27718847",
+    "NCT02142738",
+    "NCT02578680",
+    "29658856",
+    "34036692",
+    "33872070",
+    "34543477",
+    "36809080"
+   ],
+   [],
+   [
+    "NCT02142738"
+   ],
+   [],
+   [
+    "NCT02142738"
+   ],
+   [
+    "NCT02142738",
+    "33872070",
+    "27718847"
+   ]
+  ],
+  "toolNames": [
+   "search_entities",
+   "get_paper_results",
+   "search_claims",
+   "get_claim",
+   "search_claims",
+   "get_claim",
+   "get_claim"
+  ],
+  "answer": "**Short answer: No.** A patient with ECOG 2 and untreated brain metastases falls outside KEYNOTE-024 (NCT02142738) on two separate eligibility criteria. Being outside the trial means its results have to be extrapolated to this patient. It is not a contraindication to pembrolizumab.\n\n**The two protocol criteria (ClinicalTrials.gov NCT02142738, as quoted in OnCo, checked 2026-12-12)**\n1. **Performance status (inclusion criterion):** the trial required \"Performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status.\" ECOG 2 was not eligible. The 5-year Cox model also stratified randomisation by ECOG 0 vs 1 only, so the trial had no ECOG 2 stratum.\n2. **Brain metastases (exclusion criterion):** the trial excluded anyone who \"Has untreated central nervous system (CNS) metastases and/or carcinomatous meningitis.\" OnCo records its CNS policy as \"treated-stable-only.\" That means patients with treated, stable brain metastases could enrol, but those with untreated ones could not.\n\nThese are the registry's wording. I did not read the methods section of the NEJM paper (PMID 27718847) myself, so check there if the exact protocol text matters.\n\n**What the trial showed, and in whom**\n- Who was enrolled: 305 patients with untreated stage IV non-small-cell lung cancer, PD-L1 on at least 50% of tumour cells, and no EGFR or ALK alteration.\n- Progression-free survival: hazard ratio 0.50 (95% CI 0.37–0.68) (PMID 27718847).\n- Overall survival: hazard ratio 0.60 in the first report. At the 5-year update (PMID 33872070, median follow-up 59.9 months) it was 0.62 (95% CI 0.48–0.81), with 5-year survival of 31.9% vs 16.3%.\n- The two papers are reports of the same trial at different times, not two independent studies. OnCo flags that the longer follow-up does not count as independent confirmation.\n- About two thirds of the chemotherapy group later received similar immunotherapy. That crossover affects how the survival difference should be read.\n\n**Extrapolation versus contraindication**\n- Both eligibility limits are recorded as \"trial-eligibility.\" That only describes who the evidence covers. Neither is recorded as a \"safety-contraindication.\" Being outside the trial does not ban pembrolizumab for this patient.\n- OnCo's two translation claims (mnsclc-keynote-024-os-to-ecog and mnsclc-keynote-024-os-to-cns, with matching progression-free survival versions) say it is uncertain whether the benefit applies to these patients. Each rests on an untested assumption that the treatment effect points the same way, carrying \"direction-only\": no assumption that the size is the same. If the assumption fails, the trial result simply doesn't apply. Both claims still have open objections citing the registry exclusions, and neither lists supporting evidence or dated searches.\n- This is my inference, not something the retrieved evidence shows: the two gaps add up. KEYNOTE-024 gives no direct estimate of benefit, of how quickly brain lesions respond, or of toxicity for a patient who is both ECOG 2 and has untreated brain disease. Neither hazard ratio should be quoted as if it applied to this patient. A failed lookup cannot prove that no other data exist. I did not search outside KEYNOTE-024, so dedicated studies in ECOG 2 patients or in patients with untreated brain metastases may exist.\n\n**Next steps**\n- **Confirm the chart:** current ECOG (and whether disease is driving it and could improve), brain MRI findings (number, size, symptoms, swelling, steroid dose), the finalised PD-L1 score, and the EGFR/ALK and other driver-mutation results.\n- **Treatment approach to weigh:** many teams first treat symptomatic or larger brain lesions with radiation or surgery, which would also bring the patient closer to the trial's population. Weigh that against starting systemic treatment directly for small, asymptomatic lesions with close MRI monitoring. Steroid dependence matters here.\n- **Monitoring and next search:** get a baseline brain MRI and repeat it regularly, and track performance status and immune-related side effects. Look for evidence specific to ECOG 2 patients and to untreated brain metastases before relying on the KEYNOTE-024 numbers.",
+  "requestedIds": [
+   [],
+   [
+    "27718847"
+   ],
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ }
+]

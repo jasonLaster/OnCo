@@ -28,8 +28,14 @@ function number(value: string) {
 }
 const fig = (value: string) => new RegExp(number(value), "i");
 const pair = (a: string, b: string) => new RegExp(number(a) + String.raw`\s*(?:\/|of|out of|vs\.?|versus|and|,|:)\s*` + number(b), "i");
-const linked = (label: string, value: string) =>
-  new RegExp("(?:\\b(?:" + label + ")\\b)[^;\\n]{0,50}?" + number(value), "i");
+// Label-distance checks: the value follows the label within 50 characters. The grader also tests these against
+// the label/value pairs a markdown table implies (see tableLabelled in grader.ts), so they are registered here.
+export const labelled = new WeakSet<RegExp>();
+const linked = (label: string, value: string) => {
+  const re = new RegExp("(?:\\b(?:" + label + ")\\b)[^;\\n]{0,50}?" + number(value), "i");
+  labelled.add(re);
+  return re;
+};
 const conflictTerms = /\b(?:conflict\w*|discrepanc\w*|differ\w*|disagree\w*|inconsisten\w*|mismatch\w*|discord\w*|whereas|versus|vs|but|contradict\w*|contrasts?)\b/i;
 function conflict(id: string, question: string, pmid: string, result: string, abstract: string, body: string, location: string) {
   const section = "results?|body|full[- ]text|table(?:\\s*\\d+)?|manuscript";
@@ -43,7 +49,11 @@ function conflict(id: string, question: string, pmid: string, result: string, ab
     /\b(?:no (?:conflict|discrepancy|difference)|agree exactly|are identical)\b/i,
   ]);
 }
+// A trap phrase that an answer can also use to reject the claim ("rather than as independent confirmation").
+// The grader skips a match that is directly negated, see trapHit in grader.ts. Only registered traps get this.
+export const negatable = new WeakSet<RegExp>();
 const independent = /\b(?:are|as|constitute|represent|treat them as|count them as)\s+(?:(?:two|three|fully|completely|statistically)\s+)*independent\b|\bno overlap\b/i;
+negatable.add(independent);
 const absence = /\b(?:no|none|neither|without|not|hasn't|haven't)\b.{0,70}\b(?:results?|reported|randomi[sz]ed|RCTs?|evidence|published|readout)\b/i;
 const reported = /\b(?:a|the|one|this) (?:completed |positive )?(?:RCT|randomi[sz]ed trial) (?:has |already )?(?:reported|confirmed|proved|demonstrated|exists|showed)\b|\bresults (?:are available|have been posted)\b/i;
 const nsclc = { pmids: ["27718847", "33872070"], ncts: ["NCT02142738"], claims: ["mnsclc-keynote-024-os"],
@@ -109,7 +119,7 @@ export const tasks: Task[] = [
   task("rcb", "cohort-overlap", "Do Symmans and Yau supply independent confirmation of class-specific RCB survival rates in TNBC? Identify any shared cohort and distinguish the estimates.",
     { pmids: ["28135148", "34902335"], claims: ["rcb-separates-outcome-without-io"], cohorts: ["symmans-mdacc-tfac-combined", "yau-rcb-pooled"],
       notes: "MD Anderson overlap of unknown size. Symmans class rates and Yau per-unit hazard ratio are different." },
-    [], [/MD\s*(?:Anderson|ACC)/i, /overlap|shared|same patients|contribut/i, /class/i, /per[- ]unit|each unit|per point/i],
+    [], [/MD\s*(?:Anderson|ACC)/i, /overlap|shared|same patients|contribut/i, /class/i, /per[- ](?:\d+(?:\.\d+)?[- ])?unit|each (?:\d+(?:\.\d+)?[- ])?unit|per point/i],
     [independent, /Yau (?:also )?(?:confirms|replicates) (?:the )?class/i]),
   task("lvi", "cohort-overlap", "In Lee's residual TNBC analysis what was the adjusted DFS hazard ratio for lymphovascular invasion? Can I count it as an independent external validation of RCB?",
     { pmids: ["41642482"], claims: ["residual-lvi-prognosis"], results: ["lee-dfs-hr-lvi-residual-tnbc-adjusted"],

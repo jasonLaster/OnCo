@@ -123,7 +123,9 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
   const log = join(out, key + ".jsonl");
   const chart = "notes" in task ? task : undefined;
   const question = "notes" in task ? chartPrompt(task) : "figures" in task ? decisionPrompt(task) : task.question;
-  const grade = (answer: string) => "notes" in task ? gradeChart(task, answer) : "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
+  // Core answers are graded against the identifiers the model requested. Ids a search or an opened page merely showed are seenIds.
+  const grade = (answer: string, trace?: ReturnType<typeof toolAudit>) => "notes" in task ? gradeChart(task, answer) : "figures" in task ? scoreDecision(task, answer)
+    : gradeAnswer(task, answer, { requestedIds: trace?.requestedIds?.flat(), seenIds: [...(trace?.seenIds?.flat() ?? []), ...(trace?.readIds?.flat() ?? [])] });
   const audit = () => toolAudit(arm, existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).map(row => JSON.parse(row)) : []);
   const base = { id: task.id, category: task.category, arm, model, question,
     systemHash: createHash("sha256").update(systemPrompt(arm, lookups, !!session)).digest("hex"),
@@ -179,7 +181,7 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
       }
     }
     const completed = { ...base, modelIds, fork, ...calls, rolesInReads, ...data, audit: calls.toolCalls ? log : null };
-    if (!chart) return { ...completed, error: undefined, grade: grade(data.result) };
+    if (!chart) return { ...completed, error: undefined, grade: grade(data.result, calls) };
     // Use a fresh tool-free process with no transcript, condition or lookup history.
     const attempts = [];
     for (let attempt = 0; attempt < 2; attempt++) {

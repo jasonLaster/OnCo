@@ -130,7 +130,11 @@ separately. It does not expose the tool arguments, raw responses or local paths.
 
 On the original benchmark, scores count a pass only when every required figure and caveat is present,
 no forbidden pattern appears and any explicit PMIDs and NCTs are on the task's
-corpus-verified allowlist. Unlisted citations fail even if real. Tasks grounded
+corpus-verified allowlist, or a study the model itself requested (`requestedIds` in the trace: the PMID it
+passed to get_paper_results, read_paper or get_supersession, or the paper or trial entity it opened with
+get_entity). An ID that a search reply or an opened page merely showed, such as a pointer to another study on a
+claim, cohort or decision page, is a lead, not a read (`seenIds`, `readIds`), so it still fails and is reported as
+`seenOnlyCitations`. Unlisted citations otherwise fail even if real. Tasks grounded
 only in decision-engine probes have no allowed paper or trial IDs. Run the tests
 before benchmarking a new revision to check the answer key against that checkout.
 The two absence questions use the recorded December 11, 2026 searches.

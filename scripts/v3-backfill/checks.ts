@@ -119,6 +119,12 @@ function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3)
 
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
+type Row = { analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
+const rows = (d: PaperResultsV3, analysis?: string, family?: string) => (Object.values(d.results ?? {}) as Row[])
+  .filter(r => (analysis !== undefined && r.analysis === analysis) || (family !== undefined && r.family === family));
+const tested = (r: Row) => (r.kind !== undefined && r.kind !== "estimate") || r.test !== undefined ||
+  [...(r.groups ?? []), ...(r.estimates ?? [])].some(g => g.test !== undefined);
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -152,6 +158,10 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
       if (safetyRow && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
       const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
       if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
+      // Follow-up belongs to outcomes watched over time, not to how many had a treatment or an operation.
+      const own = rows(d, e.id);
+      if (own.length && own.every(r => /^(proportion|percentage|event-count)$/.test(r.statistic ?? "")) &&
+          !/respon|benefit|stable disease|disease control|surviv|recurr|relapse|progress|event|death|mortality/i.test(endpoint?.label ?? "")) return "follow-up on a row not watched over time";
       return followUpProblem(value, e.quote, a);
     }
   } else {
@@ -160,6 +170,11 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
     if (e.field === "prespecified" && of && SAFETY.test(d.endpoints[of].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
+    // "No adjustment was made" holds for any row; a testing procedure needs something that was tested.
+    if (e.field === "multiplicity" && !/\bno\b[^.]*(adjust|alpha|multiplicity)|not (controlled|adjusted)|without (any )?adjust/i.test(e.quote)) {
+      const own = rows(d, family.analysis, e.id);
+      if (own.length && !own.some(tested)) return "no tested comparison for multiplicity";
+    }
   }
 }
 

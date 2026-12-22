@@ -139,6 +139,20 @@ describe("v3 backfill gate", () => {
     expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
   });
 
+  it("keeps follow-up off treatment rows and multiplicity off untested ones", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }>; results: Record<string, object>; subgroupFamilies: Record<string, object> };
+    d.endpoints.os.label = "Breast-conserving surgery";
+    d.results = { r: { analysis: "x", kind: "estimate", statistic: "proportion" } };
+    d.subgroupFamilies = { f: { analysis: "x", timing: {}, multiplicity: null } };
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const plan = "A hierarchical testing procedure controlled alpha.";
+    const xmlPlanned = xml.replace("</body>", `<p>${plan}</p></body>`);
+    const raws = [field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote, "x"),
+      { target: "subgroupFamily", ids: ["f"], field: "multiplicity", value: "hierarchical", basis: "quoted", quote: plan }];
+    expect(checkEntries(raws, d as never, parseArticle(xmlPlanned)).dropped.map(x => x.reason))
+      .toEqual(["follow-up on a row not watched over time", "no tested comparison for multiplicity"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

@@ -38,13 +38,19 @@ def main():
         return
     log, elapsed, version = open(sys.argv[3]).read(), float(sys.argv[4]), sys.argv[5]
     name = "OncoCert.edition_certified"
-    m = re.search(r"'%s' depends on axioms: \[([^\]]*)\]" % re.escape(name), log)
-    if m:
-        axioms = [a.strip() for a in m.group(1).split(",") if a.strip()]
-    elif "'%s' does not depend on any axioms" % name in log:
-        axioms = []
-    else:
-        sys.exit("no `#print axioms` output for %s in the build log" % name)
+    proofs = [name]
+    if d["format"] == "onco-cert-input-v2":
+        proofs.append("OncoCert.Data.derived")
+    axioms = []
+    for theorem in proofs:
+        m = re.search(r"'%s' depends on axioms: \[([^\]]*)\]" % re.escape(theorem), log)
+        if m:
+            axioms.extend(a.strip() for a in m.group(1).split(",") if a.strip())
+        elif "'%s' does not depend on any axioms" % theorem in log:
+            continue
+        else:
+            sys.exit("no `#print axioms` output for %s in the build log" % theorem)
+    axioms = sorted(set(axioms))
     extra = sorted(set(axioms) - {"propext", "Classical.choice", "Quot.sound"})
     if extra:
         sys.exit("unexpected axioms: %s" % extra)
@@ -52,7 +58,7 @@ def main():
     with open(out, "w") as f:
         json.dump({"format": "onco-cert-receipt-v1", "model": d["model"], "editionSeq": d["edition"]["seq"],
                    "manifestSha256": d["edition"]["manifestSha256"], "inputSha256": sha, "leanVersion": version,
-                   "theorems": [name, "OncoCert.Data.r4_agrees", "OncoCert.Data.r5_veto",
+                   "theorems": proofs + [ "OncoCert.Data.r4_agrees", "OncoCert.Data.r5_veto",
                                 "OncoCert.Data.r6_weakest_premise", "OncoCert.check_sound"],
                    "axioms": axioms, "elapsedSeconds": round(elapsed, 2),
                    "hashBinding": "embedded by compile_cert.py; not verified in Lean"}, f, indent=2)

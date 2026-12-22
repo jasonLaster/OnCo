@@ -14,7 +14,8 @@ Failed runs may have partial artifacts. Check the failed step and the model in t
 
 For each model, Lean checks agreement on answered refuters and contradiction, the veto on
 supported options across all branches, and the grade ceiling on direct graded premises.
-See [the contract](CONTRACT-v1.md) for R1–R6, including the untested exemption. The Python checker
+Lean also checks ledger arithmetic, search removal, full support, dominance witnesses and
+supersession order. See [the v2 contract](CONTRACT-v2.md) for R1–R11. The Python checker
 implements the same rules independently. The fixtures exercise both passing and failing cases.
 
 The exporter supplies the graph, gap kinds, harder-endpoint flag, grades and branch verdicts.

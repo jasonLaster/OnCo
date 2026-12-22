@@ -1,7 +1,7 @@
-/** onco-cert-input-v1 exporter (CONTRACT-v1.md). Reads the kernel; changes nothing. */
+/** onco-cert-input-v2 exporter (CONTRACT-v2.md). Reads the kernel; changes nothing. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { argumentGraph, decisionModels } from "../../src/data/reasoning";
-import type { ArgumentGraph } from "../../src/lib/reasoning/argument";
+import { argumentData, argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { ArgumentGraph } from "../../src/lib/reasoning/argument";
 import { optionSituations } from "../../src/lib/reasoning/decision";
 import type { DecisionModel } from "../../src/lib/reasoning/decision-schema";
 import { compareOptions } from "../../src/lib/reasoning/reasoner";
@@ -17,7 +17,7 @@ const checkId = (s: string, what: string) => {
 const lines = (g: ArgumentGraph, id: string, direction: "supports" | "disputes") =>
   sorted((g.claims.get(id)?.evidence ?? []).flatMap(l => (l.result && l.direction === direction ? [checkId(l.result, "result")] : [])));
 
-export function exportModel(g: ArgumentGraph, model: DecisionModel) {
+export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: ArgumentGraph) {
   if (!Number.isInteger(lock.seq) || lock.seq < 0) throw new Error(`invalid edition.seq: ${lock.seq}`);
   if (typeof lock.manifestSha256 !== "string" || !/^[0-9a-f]{64}$/.test(lock.manifestSha256)) {
     throw new Error(`invalid edition.manifestSha256: ${lock.manifestSha256}`);
@@ -29,7 +29,7 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel) {
     checkId(o.id, "option");
     if (seenOptions.has(o.id)) throw new Error(`duplicate option id ${o.id} in model ${model.id}`);
     seenOptions.add(o.id);
-    for (const a of o.argumentsFor) {
+    for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) {
       checkId(a.claim, "argument claim");
       if (!g.claims.has(a.claim)) throw new Error(`option ${o.id} argues for claim ${a.claim} missing from graph`);
       closure.add(a.claim);
@@ -87,9 +87,49 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel) {
     id: o.id, argumentsFor: sorted(o.argumentsFor.map(a => a.claim)),
     branches: optionSituations(o).map((s, index) => ({ index, verdict: at(s).options.find(x => x.id === o.id)!.verdict })),
   })).sort(byId);
-  return { format: "onco-cert-input-v1", edition: { seq: lock.seq, manifestSha256: lock.manifestSha256 }, model: model.id, claims, supports, options };
+  const grades = Object.fromEntries(claims.map(({ id }) => {
+    const { start, ledger } = g.gradeClaim(id);
+    return [id, { start, steps: ledger.map(e => e.steps), withoutSearch: stripped.gradeClaim(id).tier,
+      effect: g.claims.get(id)!.kind === "effect" }];
+  }));
+  const cases = Object.fromEntries(model.options.map(o => [o.id, {
+    against: sorted(o.argumentsAgainst.map(a => a.claim)),
+    branches: optionSituations(o).map(s => {
+      const { options, pairs } = at(s);
+      const current = options.find(x => x.id === o.id)!;
+      return {
+        eligibility: current.eligibility, open: current.openDefeaters.length,
+        dominance: options.flatMap(x => x.dominatedBy.map(by => [by, x.id])),
+        comparisons: pairs.filter(p => p.relation === "head-to-head").map(p => [p.a, p.b, sorted(p.claims)]),
+      };
+    }),
+  }]));
+  return { format: "onco-cert-input-v2", edition: { seq: lock.seq, manifestSha256: lock.manifestSha256 },
+    model: model.id, claims, supports, options, derivation: { grades, cases, cuts: model === decisionModels[0] ? cuts : null } };
 }
-export type CertV1 = ReturnType<typeof exportModel>;
+
+// One edition-wide witness, including cuts outside the decision models. Keep every edge,
+// even when two later results both name the same predecessor.
+function cutOrder(g: ArgumentGraph) {
+  const prior = new Map<string, string>();
+  for (const [id, { result }] of g.results) {
+    if ("endpoint" in result && "supersedes" in result && typeof result.supersedes === "string") {
+      prior.set(id, result.supersedes);
+    }
+  }
+  const done = new Set<string>(), active = new Set<string>();
+  function visit(id: string) {
+    if (done.has(id)) return;
+    if (active.has(id)) throw new Error(`supersession cycle through ${id}`);
+    active.add(id);
+    const pred = prior.get(id);
+    if (pred !== undefined) visit(pred);
+    active.delete(id);
+    done.add(id);
+  }
+  sorted(prior.keys()).forEach(visit);
+  return [...done].map(id => [id, prior.get(id) ?? null]);
+}
 
 const dir = process.argv[2];
 if (!dir) throw new Error("expected a fresh output directory");
@@ -98,9 +138,16 @@ if (!decisionModels.length || decisionModels.length !== lock.kinds["decision-mod
   throw new Error("decision model count differs from edition lock or is zero");
 }
 const graph = argumentGraph();
+const cuts = cutOrder(graph);
+// Separate graph and grade cache. Remove search metadata after schema validation,
+// including required absence searches, without mutating the published graph.
+const stripped = new ArgumentGraph({ ...argumentData,
+  claims: argumentData.claims.map(c => ({ ...c, searches: [], challenge: undefined })),
+}, graph.results, { cancerParents: graph.cancerParents });
+console.log(`Supersession witness: ${cuts.length} results`);
 for (const model of decisionModels) {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(model.id)) throw new Error("unsafe model filename");
-  const json = JSON.stringify(exportModel(graph, model), null, 1);
+  const json = JSON.stringify(exportModel(graph, model, stripped), null, 1);
   writeFileSync(`${dir}/cert-${model.id}.json`, json + "\n", { flag: "wx" });
 }
 console.log(`Edition ${lock.seq}, ${decisionModels.length} models`);

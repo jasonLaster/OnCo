@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent checker for onco-cert-input-v1 decision-model certificates.
+"""Independent checker for v1 and v2 decision-model certificates.
 
 Implements strict SHAPE validation and rules R1-R6 directly from CONTRACT-v1.md
 using only the Python 3 standard library.
@@ -14,6 +14,9 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from derivation import unpack, validate_extension
 
 EXPECTED_FORMAT = "onco-cert-input-v1"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -1086,6 +1089,43 @@ def evaluate_rules(
     return violations, claims_recomputed, options_recomputed
 
 
+def check_derivation(doc, ext, facts):
+    """Independent replay. Rank zero is strongest. Check predecessor order in a single pass."""
+    rank = ["high", "moderate", "low", "very-low", "untested"].index
+    claims = {c["id"]: c for c in doc["claims"]}
+    grades = ext["grades"]
+    for cid, c in claims.items():
+        g = grades[cid]
+        start = rank(g["start"])
+        steps = sum(g["steps"])
+        if (start == 4 and steps) or rank(c["tier"]) != (4 if start == 4 else min(3, start + steps)):
+            yield Violation(rule="R7", reason=f"ledger mismatch {cid}")
+        if g["withoutSearch"] != c["tier"]:
+            yield Violation(rule="R8", reason=f"search affected grade {cid}")
+    for o in doc["options"]:
+        case = ext["cases"][o["id"]]
+        roots = o["argumentsFor"]
+        def best(ids):
+            return min((rank(claims[k]["tier"]) for k in ids), default=4)
+        veto = any(facts[k]["contradicted"] for k in compute_premise_closure(roots, claims))
+        for branch, b in zip(o["branches"], case["branches"]):
+            supported = (b["eligibility"] == "applies" and not b["open"] and not veto
+                         and best(k for k in roots if grades[k]["effect"]) <= 1
+                         and best(roots) < best(case["against"]))
+            if supported != (branch["verdict"] == "supported"):
+                yield Violation(rule="R9", reason=f"{o['id']} branch {branch['index']}")
+            witnessed = {frozenset((x, y)) for x, y, ids in b["comparisons"] if any(grades[i]["effect"] for i in ids)}
+            for x, y in b["dominance"]:
+                if frozenset((x, y)) not in witnessed:
+                    yield Violation(rule="R10", reason=f"unwitnessed dominance {x} over {y}")
+    seen = set()
+    links = dict(ext["cuts"] or [])
+    for node, pred in links.items():
+        if pred is not None and pred not in seen:
+            yield Violation(rule="R11", reason=f"invalid cut order at {node}")
+        seen.add(node)
+
+
 def check_document(
     data: Any,
     *,
@@ -1099,6 +1139,11 @@ def check_document(
         for err in duplicate_key_errors:
             result.violations.append(Violation(rule="SHAPE", reason=err))
 
+    try:
+        data, ext = unpack(data)
+    except ValueError as exc:
+        result.violations.append(Violation(rule="SHAPE", reason=str(exc)))
+        return result
     shape_violations, model_id = validate_shape(data)
     result.model = model_id
     result.violations.extend(shape_violations)
@@ -1109,6 +1154,12 @@ def check_document(
 
     rule_violations, claims_recomputed, options_recomputed = evaluate_rules(data)
     result.violations.extend(rule_violations)
+    if ext is not None:
+        try:
+            validate_extension(data, ext)
+            result.violations.extend(check_derivation(data, ext, claims_recomputed))
+        except ValueError as exc:
+            result.violations.append(Violation(rule="SHAPE", reason=str(exc)))
     result.claims_recomputed = claims_recomputed
     result.options_recomputed = options_recomputed
     result.certified = len(result.violations) == 0

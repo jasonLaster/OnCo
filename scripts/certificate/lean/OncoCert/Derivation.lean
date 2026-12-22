@@ -1,0 +1,82 @@
+import OncoCert.Core
+namespace OncoCert
+
+structure Ledger where
+  start : Option Grade
+  steps : List Nat
+  withoutSearch : Option Grade
+  effect : Bool
+
+structure Context where
+  applies : Bool
+  openCount : Nat
+  dominance : List (Nat × Nat)
+  comparisons : List (Nat × Nat × List Nat)
+
+structure CaseData where
+  against : List Nat
+  contexts : List Context
+
+structure Derivation where
+  grades : List Ledger
+  cases : List CaseData
+  cuts : List (Nat × Nat)
+
+def ledgerOK (c : ClaimRec) (g : Ledger) : Bool :=
+  match g.start, c.tier with
+  | none, none => g.steps.sum == 0
+  | some initial, some actual => initial.rank - g.steps.sum == actual.rank
+  | _, _ => false
+
+def checkLedgers (m : Model) (d : Derivation) : Bool :=
+  m.claims.length == d.grades.length &&
+  (m.claims.zip d.grades).all fun (c, g) => ledgerOK c g
+
+def checkSearch (m : Model) (d : Derivation) : Bool :=
+  (m.claims.zip d.grades).all fun (c, g) => decide (c.tier = g.withoutSearch)
+
+-- Absent and untested score zero. Very low through high score 1 through 4.
+def bestRank (m : Model) (ids : List Nat) : Nat :=
+  m.claims.foldl (fun best c =>
+    if ids.contains c.id then max best (c.tier.elim 0 (fun t => t.rank + 1)) else best) 0
+
+def checkSupport (m : Model) (d : Derivation) : Bool :=
+  let effects := (m.claims.zip d.grades).filterMap fun (c,g) => if g.effect then some c.id else none
+  m.options.length == d.cases.length &&
+  (m.options.zip d.cases).all fun (o,k) =>
+    let strength := bestRank m o.argumentsFor
+    let comparative := bestRank m (o.argumentsFor.filter effects.contains)
+    let cited := m.closure o.argumentsFor
+    let clean := m.claims.all fun c => !cited.contains c.id || !contradictedB m c
+    let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m k.against)
+    o.branches.length == k.contexts.length &&
+    (o.branches.zip k.contexts).all fun (b,x) =>
+      decide (b.verdict = .supported) == (x.applies && x.openCount == 0 && wins && clean)
+
+def checkDominance (m : Model) (d : Derivation) : Bool :=
+  let effects := (m.claims.zip d.grades).filterMap fun (c,g) => if g.effect then some c.id else none
+  d.cases.all fun k => k.contexts.all fun x =>
+    x.dominance.all fun (a,b) => x.comparisons.any fun (i,j,cs) =>
+      cs.any effects.contains && ((a == i && b == j) || (a == j && b == i))
+
+def checkCuts (d : Derivation) : Bool :=
+  d.cuts.all fun (a,b) => decide (a < b)
+
+-- Each edge goes from an earlier to a later index in the unique cut table.
+inductive CutPath (d : Derivation) : Nat → Nat → Prop
+  | edge {i j} : (i,j) ∈ d.cuts → CutPath d i j
+  | trans {i j k} : CutPath d i j → CutPath d j k → CutPath d i k
+
+theorem cuts_acyclic {d : Derivation} (h : checkCuts d = true) (i : Nat) : ¬ CutPath d i i := by
+  have inc : ∀ {a b}, CutPath d a b → a < b := by
+    intro a b path
+    induction path with
+    | edge e => exact of_decide_eq_true (List.all_eq_true.mp h _ e)
+    | trans _ _ left right => exact Nat.lt_trans left right
+  exact fun path => Nat.lt_irrefl i (inc path)
+
+def Derived (m : Model) (d : Derivation) : Prop :=
+  checkLedgers m d = true ∧ checkSearch m d = true ∧ checkSupport m d = true ∧
+  checkDominance m d = true ∧ ∀ i, ¬ CutPath d i i
+
+end OncoCert

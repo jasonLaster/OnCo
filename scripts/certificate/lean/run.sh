@@ -34,12 +34,15 @@ fi
 # Lean error: first error block, then the (unproved) list of violations naming rule and ids
 awk '/^error/{on=1} on{print; if(++n>=12) exit}' "$LOG"
 grep -q '^error: OncoCert/Checked.lean' "$LOG" && {
+  # Lean reports source coordinates, so include the generated rule name.
+  awk -F: '/^error: OncoCert\/Checked.lean:[0-9]+:/ {print $3}' "$LOG" |
+    while read -r line; do sed -n "${line}p" OncoCert/Checked.lean; done
   cat >"$HERE/.run.lock/Diag.lean" <<'LEAN'
 import OncoCert.Data
 open OncoCert
 #eval do
   let vs := violations Data.model (fun i => Data.idTable.getD i s!"#{i}")
-  IO.println s!"{vs.length} violation(s)"
+  if !vs.isEmpty then IO.println s!"{vs.length} R4–R6 violation(s)"
   for v in vs.take 20 do IO.println v
 LEAN
   PATH="$TC:$PATH" "$TC/lake" env "$TC/lean" "$HERE/.run.lock/Diag.lean"

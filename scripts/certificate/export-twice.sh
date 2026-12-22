@@ -4,7 +4,7 @@ set -euo pipefail
 out=${1:?supply a fresh output directory}
 mkdir "$out"
 for pass in inputs repeat; do
-  node_modules/.bin/tsx scripts/certificate/export-v1.ts "$out/$pass"
+  node_modules/.bin/tsx scripts/certificate/export-v2.ts "$out/$pass"
 done
 diff -qr "$out/inputs" "$out/repeat"
 echo 'Both exports are byte-identical.'

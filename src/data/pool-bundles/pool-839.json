@@ -491,14 +491,14 @@
       {
         "cohort": "p839-allr3-late-bm-relapse",
         "endpointType": "surrogate",
-        "population": "Children aged 1 to 18 years with B-cell precursor acute lymphoblastic leukaemia in first isolated or combined late bone marrow relapse treated on ALLR3",
+        "population": "Children aged 1 to 18 years with B-cell precursor acute lymphoblastic leukaemia in first isolated or combined late bone marrow relapse treated on ALLR3; randomisation to mitoxantrone or idarubicin ended by 31 December 2007 and patients continued to receive mitoxantrone until the trial closed on 31 October 2013, so the 173 mitoxantrone patients include patients treated after randomisation ended who were not randomised; the randomised comparison is in the earlier published analyses and this long-term analysis presents it only as consistent with them",
         "analysisUnit": "patients",
         "id": "30826273-pfs-5y-mitoxantrone-idarubicin",
         "kind": "landmark-rate",
         "endpoint": "Progression-free survival at 5 years",
         "timeOrigin": "registration",
-        "groupBasis": "assigned-treatment",
-        "analysis": "primary",
+        "groupBasis": "received-treatment",
+        "analysis": "secondary",
         "landmark": {
           "value": 5,
           "unit": "years"
@@ -544,13 +544,13 @@
       {
         "cohort": "p839-allr3-late-bm-relapse",
         "endpointType": "clinical",
-        "population": "Children aged 1 to 18 years with B-cell precursor acute lymphoblastic leukaemia in first isolated or combined late bone marrow relapse treated on ALLR3",
+        "population": "Children aged 1 to 18 years with B-cell precursor acute lymphoblastic leukaemia in first isolated or combined late bone marrow relapse treated on ALLR3; randomisation to mitoxantrone or idarubicin ended by 31 December 2007 and patients continued to receive mitoxantrone until the trial closed on 31 October 2013, so the 173 mitoxantrone patients include patients treated after randomisation ended who were not randomised; the randomised comparison is in the earlier published analyses and this long-term analysis presents it only as consistent with them",
         "analysisUnit": "patients",
         "id": "30826273-os-5y-mitoxantrone-idarubicin",
         "kind": "landmark-rate",
         "endpoint": "Overall survival at 5 years",
         "timeOrigin": "not-stated",
-        "groupBasis": "assigned-treatment",
+        "groupBasis": "received-treatment",
         "analysis": "secondary",
         "landmark": {
           "value": 5,

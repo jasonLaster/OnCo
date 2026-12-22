@@ -1,6 +1,6 @@
 # Backfilling structured paper fields
 
-How OnCo fills structured fields from the [OnCo data schema](/docs/schema) on papers that are already published: a script prepares each paper, a low-cost model reads it once, checks drop what the paper cannot show, and a second model audits what is left. The pipeline lives in [the backfill scripts](https://github.com/jasonLaster/OnCo/tree/main/scripts/v3-backfill).
+How OnCo fills structured fields from the [OnCo data schema](/docs/schema) on papers that are already published: a script prepares each paper, a low-cost model reads it once, checks drop what the paper cannot show, and a second model audits what is left. The pipeline lives in [the backfill scripts](https://github.com/jasonLaster/OnCo/tree/main/scripts/v3-backfill). Measurements on this page are from 22 December 2026.
 
 ## The pipeline
 

@@ -1873,7 +1873,9 @@ describe("Evidence reader rendering", () => {
       compilerHtml,
       archHtml,
     ]) {
-      const visibleText = rendered.replace(/<[^>]+>/g, " ");
+      const visibleText = rendered
+        .replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/g, " ") // file names and commands keep their real names
+        .replace(/<[^>]+>/g, " ");
       expect(visibleText).not.toMatch(/\b[vV][1-4]\b/);
     }
 

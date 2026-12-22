@@ -107,8 +107,8 @@ function SchemaDiagram() {
         <text x="594" y="280" className="cd-sd-sub">with quoted cards.</text>
       </svg>
       <figcaption>
-        Every number on a decision card traces back through a claim, an evidence link and a verbatim paper result to
-        the published trial or paper, inside one verified edition.
+        Numbers on a decision card trace back through claims and evidence lines to a paper result or a quoted
+        guideline or label. Planning inputs without a source are marked judgment or unsourced.
       </figcaption>
     </figure>
   );
@@ -274,16 +274,19 @@ export function SchemaDoc() {
         <code>bottlenecks</code>, <code>keyPapers</code>, <code>journals</code> and <code>dependsOn</code>.
       </p>
 
+      <p>Excerpt of the capecitabine record:</p>
+
       <pre className="cd-code-block">{`{
   "id": "capecitabine",
   "kind": "drug",
   "name": "Capecitabine",
-  "tldr": "An oral chemotherapy tablet converted into fluorouracil inside tumour tissue.",
-  "summary": "Oral fluoropyrimidine prodrug used in breast, colorectal and gastric cancers.",
+  "tldr": "Capecitabine is an oral prodrug that the body converts to fluorouracil. It is used in specified cancer treatments, and oral delivery does not remove the risk of serious toxicity.",
+  "summary": "Capecitabine is a fluoropyrimidine antimetabolite, converted through enzyme steps to fluorouracil.",
   "status": "approved",
-  "asOf": "2026-09-01",
-  "modality": "small molecule",
-  "cancers": ["breast-cancer", "colorectal"],
+  "asOf": "2026-11-11",
+  "modality": "Oral fluoropyrimidine prodrug (antimetabolite)",
+  "mechanism": "Converted in three steps, the last by thymidine phosphorylase, to fluorouracil; FdUMP blocks thymidylate synthase and FUTP is incorporated into RNA.",
+  "cancers": ["colorectal", "tnbc"],
   "trials": ["create-x"]
 }`}</pre>
 
@@ -313,7 +316,7 @@ export function SchemaDoc() {
             </tr>
             <tr>
               <td><code>phase</code>, <code>design</code></td>
-              <td>Trial phase (<code>1</code> to <code>4</code>, <code>observational</code>, <code>platform</code>) and aim (<code>superiority</code>, <code>non-inferiority</code>, <code>de-escalation</code>, <code>equivalence</code>).</td>
+              <td>Trial phase (<code>1</code> to <code>4</code>, <code>1/2</code>, <code>2/3</code>, <code>not-applicable</code>, <code>observational</code>, <code>platform</code>) and aim (<code>superiority</code>, <code>non-inferiority</code>, <code>de-escalation</code>, <code>equivalence</code>).</td>
             </tr>
             <tr>
               <td><code>setting</code>, <code>sponsor</code></td>
@@ -368,7 +371,7 @@ export function SchemaDoc() {
       <p>
         <strong>In plain words:</strong> a paper result is one quoted fact from a published article, such as a hazard
         ratio, a five-year survival rate or a side-effect table. Every number must appear word for word in the attached
-        source quote.
+        source quote, its second context span or a verified table header.
       </p>
       <p>
         Defined in <code>src/lib/paper-result.ts</code>. OnCo never computes a hidden rate or repairs a printed value.
@@ -396,7 +399,7 @@ export function SchemaDoc() {
             </tr>
             <tr>
               <td><code>endpoint</code>, <code>endpointType</code></td>
-              <td>Outcome name as printed, and whether it is a clinical or surrogate endpoint.</td>
+              <td>Outcome name as printed, and its type: <code>clinical</code>, <code>surrogate</code>, <code>patient-reported</code>, <code>safety</code> or <code>biomarker</code>.</td>
             </tr>
             <tr>
               <td><code>groupBasis</code></td>
@@ -404,7 +407,7 @@ export function SchemaDoc() {
             </tr>
             <tr>
               <td><code>analysis</code>, <code>analysisSet</code>, <code>unit</code></td>
-              <td>Analysis role (<code>primary</code>, <code>secondary</code>, <code>exploratory</code>, <code>post-hoc</code>, <code>interim</code>), counted set (such as <code>intention-to-treat</code> or <code>safety</code>) and unit (defaults to <code>patients</code>).</td>
+              <td>Analysis role (<code>primary</code>, <code>co-primary</code>, <code>secondary</code>, <code>exploratory</code>, <code>post-hoc</code>, <code>interim</code>), counted set (such as <code>intention-to-treat</code> or <code>safety</code>) and unit (defaults to <code>patients</code>).</td>
             </tr>
             <tr>
               <td><code>subgroup</code></td>
@@ -431,11 +434,18 @@ export function SchemaDoc() {
   "kind": "relative-effect",
   "measure": "hazard-ratio",
   "cohort": "create-x-tnbc",
+  "population": "Patients with triple-negative residual invasive breast cancer after neoadjuvant chemotherapy (CREATE-X subgroup)",
+  "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Triple-negative disease (definition and size not given in the abstract)",
+    "formedAt": "before-randomization",
+    "containedIn": "create-x-itt"
+  },
   "endpoint": "Overall survival",
   "endpointType": "clinical",
   "groupBasis": "assigned-treatment",
   "group": "Capecitabine",
-  "referenceGroup": "Control",
+  "referenceGroup": "Control (standard postsurgical treatment without capecitabine)",
   "estimate": 0.52,
   "confidenceInterval": { "levelPercent": 95, "lower": 0.30, "upper": 0.90 },
   "source": {
@@ -531,7 +541,7 @@ export function SchemaDoc() {
       <h2 id="claim">Claim, assumption and defeater</h2>
       <p>
         <strong>In plain words:</strong> a claim is one clear, checkable sentence about a treatment or outcome in a
-        defined patient situation. Every number in that sentence must come from a cited paper result or premise.
+        defined patient situation. Every number in that sentence must come from a cited result, quotation, premise or search.
       </p>
       <p>
         Defined in <code>src/lib/reasoning/argument-schema.ts</code>. Claims can build on earlier claims through{" "}
@@ -689,8 +699,8 @@ export function SchemaDoc() {
           zero access to the full graph.
         </li>
         <li>
-          <code>Consumer</code> and <code>ModelInput</code> (<code>argument-schema.ts</code>): map every card and every
-          displayed number back to its underlying claims, including composed estimates (<code>CompositionSchema</code>).
+          <code>Consumer</code> and <code>ModelInput</code> (<code>argument-schema.ts</code>): record which claims each card and
+          number rests on; a number with no claim is marked <code>judgment</code> or <code>unsourced</code>, including composed estimates (<code>CompositionSchema</code>).
         </li>
       </ul>
 

@@ -419,7 +419,7 @@ npx tsx scripts/reasoning/check-results.ts <results-file.json>`}</pre>
 
       <h2 id="review-labels">Review result labels</h2>
       <p>
-        After registering results, inspect any open endpoint-label questions and rebuild the review index:
+        After registering results, inspect any open endpoint-label questions on Modal and rebuild the review index:
       </p>
       <pre className="cd-code-block">{`# Inspect open label questions for your PMIDs
 npx tsx scripts/check-paper-result-reviews.ts --open <pmid1> <pmid2>

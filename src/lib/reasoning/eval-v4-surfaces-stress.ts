@@ -891,6 +891,18 @@ const TONE_RULES: [string, RegExp][] = [
 // Axis E
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** A composed input names claims and results inside each operand, including the claims owning its assumptions. */
+function renamedInput(input: A.ModelInput, claim: (id: string) => string, result: (id: string) => string): A.ModelInput {
+  const renamed = input.claim ? { ...input, claim: claim(input.claim) } : input;
+  const c = input.composition;
+  if (!c) return renamed;
+  const operand = <T extends { claim: string; result: string; via: A.AssumptionRef[] }>(part: T) => ({
+    ...part, claim: claim(part.claim), result: result(part.result),
+    via: part.via.map(ref => ({ ...ref, claim: claim(ref.claim) })),
+  });
+  return { ...renamed, composition: { ...c, baseline: operand(c.baseline), modifiers: c.modifiers.map(operand) } };
+}
+
 // Reviewed interaction links live outside the graph. A renamed estimate must
 // keep its publication's answer (including an explicit empty list). Keep the
 // graph overrides separate because their presence also triggers a doubt.
@@ -898,7 +910,11 @@ function translatedLinks(g: ArgumentGraph) {
   const analysisLinks = new Map<string, string[]>();
   const originals = new Map<string, { id: string; rename: (id: string) => string }>();
   const reader = g.paperResults();
-  function add(rename: (id: string) => string) {
+  // Trial-wide subsequent-treatment analyses are reviewed by cohort ID.
+  // Preserve that scope when the same cohort gets a different identifier.
+  const wholeTrialAnalysisSets = new Set<string>();
+  function add(rename: (id: string) => string, cohort = rename) {
+    for (const id of g.wholeTrialAnalysisSets) wholeTrialAnalysisSets.add(cohort(id));
     for (const id of g.results.keys()) originals.set(rename(id), { id, rename });
     for (const [id, tests] of g.analysisLinks) analysisLinks.set(rename(id), tests.map(rename));
   }
@@ -910,7 +926,7 @@ function translatedLinks(g: ArgumentGraph) {
       return reader.interactionTests(g.results.get(source.id)!.pmid, source.id)?.map(source.rename);
     },
   };
-  return { add, options: { analysisLinks, paperResults } };
+  return { add, options: { analysisLinks, paperResults, wholeTrialAnalysisSets } };
 }
 
 /** k disjoint copies of a graph, the first with the ids it had: what a graph of k times the slices looks like. */
@@ -946,7 +962,7 @@ export function replicate(g: ArgumentGraph, k: number): ArgumentGraph {
       results.set(s(id), { pmid: i === 0 ? c.pmid : `${c.pmid}-k${i}`, result: { ...r, id: s(id), ...(r.cohort ? { cohort: s(r.cohort) } : {}), ...(r.supersedes ? { supersedes: s(r.supersedes) } : {}) } as unknown as CitedResult["result"] });
     }
     for (const u of g.consumers) consumers.push({ ...u, claims: u.claims.map(s) });
-    for (const x of g.inputs) inputs.push({ ...x, ...(i === 0 ? {} : { id: s(x.id) }), ...(x.claim ? { claim: s(x.claim) } : {}) });
+    for (const x of g.inputs) inputs.push({ ...renamedInput(x, s, s), id: s(x.id) });
   }
   return new A.ArgumentGraph({ claims, defeaters, bindings, cohorts, consumers, inputs }, results, { cancerParents: g.cancerParents, ...links.options });
 }
@@ -1133,7 +1149,7 @@ function stress(ctx: ProbeContext) {
       return [rr(id), { pmid: c.pmid, result: { ...x, id: rr(id), ...(x.cohort ? { cohort: rh(x.cohort) } : {}), ...(x.supersedes ? { supersedes: rr(x.supersedes) } : {}) } as unknown as CitedResult["result"] }];
     }));
     const links = translatedLinks(g);
-    links.add(rr);
+    links.add(rr, rh);
     const G2 = new A.ArgumentGraph({
       // Typed assumptions name claims (the premises they carry from, their warrants, the search that found no test).
       claims: claims.map(c => ({ ...c, id: rc(c.id), premises: c.premises.map(rc), evidence: c.evidence.map(l => (l.result ? { ...l, result: rr(l.result) } : l)),
@@ -1141,11 +1157,11 @@ function stress(ctx: ProbeContext) {
       defeaters: g.defeaters.map(x => ({ ...x, id: rd(x.id), target: T(x.target), basis: B(x.basis), ...(x.resolution ? { resolution: { ...x.resolution, basis: B(x.resolution.basis) } } : {}) })) as Defeater[],
       bindings: [...g.bindings.values()].map(b => ({ ...b, result: rr(b.result) })),
       cohorts: [...g.cohorts.values()].map(c => ({ ...c, id: rh(c.id), ...(c.containedIn ? { containedIn: Array.isArray(c.containedIn) ? c.containedIn.map(rh) : rh(c.containedIn) } : {}), ...(c.overlapsWith ? { overlapsWith: c.overlapsWith.map(rh) } : {}) })),
-      consumers: g.consumers.map(u => ({ ...u, claims: u.claims.map(rc) })), inputs: g.inputs.map(i => ({ ...i, ...(i.claim ? { claim: rc(i.claim) } : {}) })),
+      consumers: g.consumers.map(u => ({ ...u, claims: u.claims.map(rc) })), inputs: g.inputs.map(i => renamedInput(i, rc, rr)),
     }, results, { cancerParents: parents, ...links.options });
     const renBad: string[] = [];
     for (const c of claims) { if (grade(G2, rc(c.id)) !== grade(g, c.id)) renBad.push(`${c.id}: grade`); if (counts(G2, rc(c.id)) !== counts(g, c.id)) renBad.push(`${c.id}: standing`); }
-    for (const i of g.inputs) { const j = { ...i, ...(i.claim ? { claim: rc(i.claim) } : {}) }; if (G2.inputStanding(j).verdict !== g.inputStanding(i).verdict) renBad.push(`input ${i.id}`); }
+    for (const i of g.inputs) { const j = renamedInput(i, rc, rr); if (G2.inputStanding(j).verdict !== g.inputStanding(i).verdict) renBad.push(`input ${i.id}`); }
     // The decision models name claims too: they are renamed with them, and the options read the same.
     const renamedModel = (m: DecisionModel): DecisionModel => ({ ...m, options: m.options.map(o => ({
       ...o, argumentsFor: o.argumentsFor.map(a => ({ ...a, claim: rc(a.claim) })), argumentsAgainst: o.argumentsAgainst.map(a => ({ ...a, claim: rc(a.claim) })), uncertainties: o.uncertainties.map(rc),

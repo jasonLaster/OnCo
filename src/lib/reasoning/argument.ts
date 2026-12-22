@@ -77,6 +77,8 @@ export type LineGap = { key: string; detail: string; population?: DimensionGap; 
 export type ArgumentGraphOptions = {
   /** Override the standard catalog with exactly this edition's reviewed protocol evidence. */
   protocolSpecs?: ReadonlyMap<string, ProtocolSpec>;
+  /** Reviewed cohort identities in this graph's namespace, including renamed stress graphs. */
+  wholeTrialAnalysisSets?: ReadonlySet<string>;
   /** Opt-in during the parallel cohort audit. */
   publications?: Publication[];
   /** Analysis links already compiled from the same results and cohorts: a derived graph (`derive`) reuses its source's. */
@@ -190,6 +192,7 @@ function gateSpecs(claims: Claim[], cohorts: Cohort[]) {
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
   private readonly protocolSpecs?: ReadonlyMap<string, ProtocolSpec>;
+  readonly wholeTrialAnalysisSets: ReadonlySet<string>;
   readonly analysisLinks: ReadonlyMap<string, string[]>;
   readonly claims = new Map<string, Claim>();
   readonly bindings = new Map<string, ResultBinding>();
@@ -207,6 +210,7 @@ export class ArgumentGraph {
     this.inputs = data.inputs ?? [];
     for (const c of data.claims) this.claims.set(c.id, c);
     this.protocolSpecs = options.protocolSpecs;
+    this.wholeTrialAnalysisSets = options.wholeTrialAnalysisSets ?? WHOLE_TRIAL_ANALYSIS_SETS;
     // Resolve only after indexing every claim, including forward references.
     const gated = data.claims.filter(c => c.decisionGates?.length);
     if (gated.length) {
@@ -230,6 +234,7 @@ export class ArgumentGraph {
    */
   derive(data: ArgumentData): ArgumentGraph {
     return new ArgumentGraph(data, this.results, {
+      wholeTrialAnalysisSets: this.wholeTrialAnalysisSets,
       protocolSpecs: this.protocolSpecs, cancerParents: this.cancerParents, analysisLinks: this.analysisLinks, paperResults: this.paperResults(),
     });
   }
@@ -807,7 +812,7 @@ export class ArgumentGraph {
   /** The cohorts whose people a share counted in this cohort describes: itself, or what an analysis set stands for. */
   private speaksFor(cohort: string): string[] {
     const parents = cohortParents(this.cohorts.get(cohort));
-    return WHOLE_TRIAL_ANALYSIS_SETS.has(cohort) && parents.length ? parents.flatMap(p => this.speaksFor(p)) : [cohort];
+    return this.wholeTrialAnalysisSets.has(cohort) && parents.length ? parents.flatMap(p => this.speaksFor(p)) : [cohort];
   }
 
   /**

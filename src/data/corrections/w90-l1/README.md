@@ -25,6 +25,21 @@ Each correction is a pair:
 
 The twelve-bundle chain (p1, p2, q1, q2, r3, s1 to s7) is consolidated for promotion. `p1` and `q1-l5-p1` are shipped and stay as they are. The ten later bundles are replaced by `t1-l-consolidated.bundle.json` and `.guards.json`: one row per key at its last revision, with `oldSha256` the first old hash of the chain and `newSha256` the last new hash. 434 guarded keys across all twelve labels were checked: every chain is continuous (each hop's old hash equals the previous new hash, including the 11 keys the shipped bundles also touched), and all 423 consolidated keys sit at the first old revision in Edition 47, so no unrelated overwrite. 10 keys were touched more than once (the duplicates in the combined promotion dry-run): 31492766-erse-rr-egfr-tki and 41832987 tumour-1 to 7, luminal and hr. The consolidated bundle holds 292 paper results, 85 claims, 24 defeaters, 4 bindings and 18 entities (423 rows) and adds none. The 442 per-hop change entries are kept with a `label` naming the original bundle. The source receipts under `receipts/` are unchanged.
 
+## Evidence verification (final pass)
+
+Which receipt covers which kind of slot. This replaces the earlier statements that supplements were "not enabled" (676, 677, 705 only: those three strict runs did not fetch supplements, so 16 slots in each stay leads) and that figures were "not re-read":
+
+| Evidence | Covered by | What it shows |
+| --- | --- | --- |
+| Main-text XML and tables | `676`, `677`, `681`, `701`, `702`, `704`, `705`, `l2-l7`, `l3`, `l4`, `l6`, `l8`, `l9` strict span runs | quote found in the body, a table or a caption; supplements counted as leads only in 676, 677 and 705 |
+| Supplement tables and figure captions | `l2-l7` (supplements enabled, 23 matched) and `705-supplement-leads` | 16 of 16 40860669 rows and the 41142474 Table 7 rows |
+| Figure, table-image and supplement-image values | `r3-figures` guards (read from originals; the span run does not check images) and `evidence-verification.json` | risk sets, SA8 forest plots, clocks |
+| The 41 supplement-separate slots (33 rows) | `receipts/evidence-verification.json` | per slot: unchanged baseline quote, changed locator only, or changed claim, with the exact locator and what was re-read from the original |
+
+Re-read from the originals in this pass (not from the receipts): the 34702260 eTable 11 row (PDF p.13), all 16 40860669 rows (Table S7 for OS and Table S9 for DFS in `peerj-13-19888-s001.docx`, each an exact row match under that caption), the 41142474 Table 7 rows and Figure 4 panel (c) legend, the 41832987 Table S9 Luminal A TP53 row, 34709929 Figure 5B–C numbers at risk (original image), 39592577 Supplementary Figure 33a and 33b on PDF p.54 (all five SA8 rows), and 31785830 clocks (Methods, Fig. 2 and Fig. 4 captions define time from randomisation for local, in-field, DFS and OS; none is stated for distant recurrence).
+
+Changed claims in those 33 rows: 34702260-total-cost (new sourceConflict), 41142474 tumor-to-cd8 and cd8-to-tumor (new sourceConflict), and the 16 40860669 locators (quote unchanged). All others keep their baseline quote and only had other fields corrected. No changed row is held.
+
 ## Adjudication of 41832987-tumour-23 (TP53, ATM versus sporadic luminal A)
 
 Results prose: 10.3% versus 27.7%. Table S9, Luminal A, TP53: ATM 3 of 29 (10.3%) versus sporadic 354 of 1,632 (21.7%). 354/1632 = 21.69%, and no count in S9 gives 27.7%. The row now carries the count-supported table values with counts, the prose sentence verbatim as a `sourceConflict`, and a note that author confirmation was not obtained. The comparator is therefore qualified rather than settled. The adjacent CCND1 values (31.0% and 16.6%) agree in both sources.
@@ -35,7 +50,7 @@ See `FINDINGS.md` for the per-finding fixed/partly/blocked map, `proposals.json`
 
 Applied only where I read the raw source. These items are **not** in any bundle:
 
-- **Figure- or image-only evidence I did not re-read:** 34709929 PFS subgroup risk sets (Fig. 5B–C); 31221782 response-evaluable denominators (Table 2 image, 8 rows); 31537689 six enrolment clocks and 31645648 two diagnosis clocks (axis labels); 31582542 nine induction clocks (captions are not in the XML); 31492766-erse-rr-egfr-tki population (supplemental Fig. 2, only a label change); 41832987 tumour-1…7 denominator flags (Fig. 1A–C, S4) and the carrier/sporadic direction in `luminal` and `hr` (Fig. 3E and B). Direction stays unresolved and no HR is inverted.
+- **Figure- or image-only evidence.** Superseded by the consolidated bundle and the evidence section above: 34709929 Fig. 5B–C risk sets, 31221782 Table 2 image, the 31537689, 31645648 and 31582542 clocks, 31492766-erse-rr-egfr-tki and 41832987 tumour-1…7, luminal and hr were read from original images and are in `t1-l-consolidated`. See the next section for what was re-read in the final pass. Direction stays unresolved where a source disagrees with itself, and no HR is inverted.
 - **Other pools' rows:** later 5- and 6-year CLL14 records (PMIDs 37072421, 39082668) need `supersedes` on their own rows.
 - **31582542 scoping and frailty binding** (three-arm rows bound to MPR versus Rd; `fit-or-intermediate` on fit-only rows): needs a split of rows or a vocabulary decision.
 - **Unnamed results.** `onco-pool-bundle-v1` replaces a result by `id`. Rows without an id (33268821 `@13`–`@15`, 40860669 `@6`, 38992094 `@11`–`@15`) cannot be addressed without a content-key aware change to `pool-bundle.ts`/`result-key.ts`. That is a production tooling change, so it is reported, not made.

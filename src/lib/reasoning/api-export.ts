@@ -34,7 +34,7 @@ import { cutViewFor, trialsOfResult } from "./trial-outcomes";
  *                           downgrade ledger of each, head-to-head and incomparable pairs, conflicts, prerequisites,
  *                           open uncertainties with their registered trials, and the model's open questions
  *   claims.json             every claim as a named v1 object: tier, downgrades, open defeaters, cited PMIDs, trials, premises
- *   claim-index-v1.json    the same claims as tuples for the workbench and WebMCP
+ *   claim-index-v2.json    the same claims as tuples for the workbench and WebMCP
  *   audits.json             the corpus audits: cite closure, coverage gaps, trial freshness, supersession, patterns
  *   timeline.json           what changed over time: every chain of data cuts, earliest to latest, with the claims still
  *                           citing an earlier cut; and every dated regulatory event, with the changes in fixed windows

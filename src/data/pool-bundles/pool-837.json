@@ -671,9 +671,9 @@
     "endpointDefinition": "Based on the lowest T-score available in either the hip or the lumbar spine",
     "endpointType": "biomarker",
     "analysisUnit": "patients",
-    "groupBasis": "assigned-treatment",
+    "groupBasis": "observed-outcome",
     "analysis": "secondary",
-    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole, patients with at least one DEXA scan (n = 1,380)",
+    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole, patients with at least one DEXA scan (n = 1,380); patients with at least one DEXA scan are selected after randomisation and scan rates differ by arm (730 of the 6-year arm (78.0%) and 650 of the 3-year arm (69.6%), P < 0.001), so ascertainment is differential and the comparison is not randomised",
     "subgroup": {
      "definition": "Patients with at least one DEXA scan",
      "basis": "measured-characteristic",
@@ -713,9 +713,9 @@
     "endpointDefinition": "Osteoporosis: T-score below −2.5, from the lowest T-score of hip or lumbar spine on DEXA",
     "endpointType": "biomarker",
     "analysisUnit": "patients",
-    "groupBasis": "assigned-treatment",
+    "groupBasis": "observed-outcome",
     "analysis": "secondary",
-    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole, patients with at least one DEXA scan (n = 1,380)",
+    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole, patients with at least one DEXA scan (n = 1,380); patients with at least one DEXA scan are selected after randomisation and scan rates differ by arm (730 of the 6-year arm (78.0%) and 650 of the 3-year arm (69.6%), P < 0.001), so ascertainment is differential and the comparison is not randomised",
     "subgroup": {
      "definition": "Patients with at least one DEXA scan",
      "basis": "measured-characteristic",
@@ -792,7 +792,7 @@
     "analysisUnit": "patients",
     "groupBasis": "assigned-treatment",
     "analysis": "secondary",
-    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole",
+    "population": "DATA study, postmenopausal women with hormone receptor-positive early breast cancer after 2 to 3 years of tamoxifen, 6 versus 3 years of anastrozole; the printed P value is the log-rank comparison of fractures starting after year 3 of anastrozole (Methods), not a test of the displayed proportions (67 (7.9%) vs 52 (6.1%)), so do not read it as a test of those counts; the denominators are not printed",
     "assessment": "As of 3 years after randomisation, within 7 years of follow-up",
     "groups": [
      {
@@ -808,7 +808,8 @@
     ],
     "hypothesisTest": {
      "pValue": 0.85,
-     "relation": "equal"
+     "relation": "equal",
+     "test": "log-rank"
     },
     "source": {
      "section": "full-text",

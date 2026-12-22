@@ -4,7 +4,7 @@ import type { PaperResultsV3 } from "../../src/lib/paper-result-v3";
 import { BaselineEntrySchema, FieldEntrySchema, fieldValue, groupBy, isEmpty, type BackfillEntry } from "../../src/lib/v3-backfill";
 
 export const norm = (s: string) => s.replace(/\s+/g, " ").trim();
-type Cell = { text: string; name: string; raw: string; indented: boolean; column: number; span: number };
+type Cell = { text: string; name: string; marks: string[]; raw: string; indented: boolean; column: number; span: number };
 /** A footnote letter or symbol, never an ordinal ("1st") or a unit ("m2"). */
 const FOOTNOTE = /^(?!(st|nd|rd|th)$)([a-z]|[*†‡§¶#‖])([, ]{0,2}([a-z]|[*†‡§¶#‖]))*$/;
 /** A label without its footnote marks, which plain text would fuse into the last word. */
@@ -14,7 +14,12 @@ function unmarked(cell: Element) {
   return norm(copy.textContent ?? "");
 }
 /** `head[column]` lists that column's header cells, top down. */
-type Table = { label: string; head: string[][]; rows: Cell[][] };
+type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; preSurgery: boolean };
+/** A table note saying its row was counted on fewer patients than the column header. */
+const SHORT_NOTE = /\bexcludes? (\d+|\w+) (\w+ )?patients\b|\bmissing (\d+|one|two|three|four|five|six|seven|eight|nine|ten) values\b/i;
+/** The footnote marks printed on a label: superscripts, table-note links and trailing symbols. */
+const marksOn = (cell: Element) => [...[...cell.querySelectorAll('sup, xref[ref-type="table-fn"]')].map(m => (m.textContent ?? "").trim()),
+  (cell.textContent ?? "").trim().match(/[*†‡§¶#‖]+$/)?.[0] ?? ""].filter(Boolean);
 type Float = { label: string; text: string };
 export type Article = { type: string; text: string; tables: Table[]; floats?: Float[]; years: number[]; published?: number };
 
@@ -28,7 +33,7 @@ function grid(trs: Element[]) {
       const span = Number(c.getAttribute("colspan") ?? 1), down = Number(c.getAttribute("rowspan") ?? 1);
       for (let r = y; r < y + down; r++) for (let x = column; x < column + span; x++) (taken[r] ??= [])[x] = true;
       const raw = c.textContent ?? "";
-      const cell = { text: norm(raw), name: unmarked(c), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
+      const cell = { text: norm(raw), name: unmarked(c), marks: marksOn(c), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
         /padding-left|text-indent/.test(c.getAttribute("style") ?? "") };
       column += span;
       return cell;
@@ -52,7 +57,10 @@ export function parseArticle(xml: string): Article {
     const width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
     const head = Array.from({ length: width }, (_, x) => cells.slice(0, heads)
       .flatMap(row => row.filter(c => c.column <= x && x < c.column + c.span).map(c => c.text).filter(Boolean)));
-    return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads) };
+    return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads),
+      short: all("table-wrap-foot fn", w).filter(n => SHORT_NOTE.test(n.textContent ?? ""))
+        .map(n => (n.querySelector("label")?.textContent ?? "").trim()).filter(Boolean),
+      preSurgery: all("table-wrap-foot", w).some(n => /random(ly|i[sz]ed).{0,60}\bbefore surgery\b/i.test(n.textContent ?? "")) };
   });
   // A caption or footnote speaks for its own table or figure.
   const floats = all("table-wrap, fig").map(w => ({ label: norm(w.querySelector("label")?.textContent ?? ""),
@@ -180,11 +188,13 @@ function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
   };
 }
 
-type Row = { analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
+type Row = { supersedes?: string; analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
 const rows = (d: PaperResultsV3, analysis?: string, family?: string) => (Object.values(d.results ?? {}) as Row[])
   .filter(r => (analysis !== undefined && r.analysis === analysis) || (family !== undefined && r.family === family));
 const tested = (r: Row) => (r.kind !== undefined && r.kind !== "estimate") || r.test !== undefined ||
   [...(r.groups ?? []), ...(r.estimates ?? [])].some(g => g.test !== undefined);
+
+const printsP = (r: Row) => /"p(Value)?":/.test(JSON.stringify([r.test, r.groups, r.estimates]));
 
 /** Clocks and cuts of a part of the cohort, which the cohort's own median follow-up does not describe. */
 const PART = /\blandmark\b|\bby stage\b|^week \d+$|^stage [0IV]+[ABC]?$/i;
@@ -320,6 +330,9 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "multiplicity") {
       const own = rows(d, family.analysis, e.id);
       if (own.length && !own.some(tested)) return "no tested comparison for multiplicity";
+      // A sentence about P values says nothing on an update of an earlier result that prints none.
+      if (/\bp[ -]values?\b/i.test(e.quote) && !/\bintervals?\b|\bCIs?\b|subgroup|explorat|hazard ratio/i.test(e.quote) &&
+          own.length && own.every(r => r.supersedes !== undefined && !printsP(r))) return "no printed P value for multiplicity";
     }
   }
 }
@@ -364,6 +377,9 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
         t.rows.slice(k + 1, k + 3).every(r => r.slice(1).some(c => COUNT.test(c.text.replace(/\s*\(/, " (")))))
       return review("row under a heading the table does not indent");
   }
+  // Indented rows elsewhere, but counts set left of their own indented heading: the table's indentation cannot be trusted.
+  const inverted = t.rows.some((r, n) => heading(r) && r[0].indented && !!t.rows[n + 1] && !t.rows[n + 1][0]?.indented && !heading(t.rows[n + 1]));
+  if (!header && !row[0].indented && inverted && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
   if (!header && /^(\d+|yes|no|nos|other|unknown|missing|not reported|high|intermediate|low)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   // The same words on two rows of one table mean the section that told them apart was lost.
   if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
@@ -380,7 +396,14 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     while (t.rows[to + 1]?.[0]?.indented) to++;
     if (t.rows.slice(from, to + 1).some(r => /^(median|mean)\b/i.test(r[0].name))) return drop("denominator row, not a category");
   }
+  // Where patients were randomised before their operation, what was found at it came after.
+  if (t.preSurgery && t.rows.slice(0, i).some(r => heading(r) && /^(intra-?)?operative (data|findings)$/i.test(r[0].name)))
+    return drop("outcome after randomisation, not a baseline variable");
   if (OUTCOME_ROW.test(printedAs)) return drop("outcome after randomisation, not a baseline variable");
+  // A note on the row or its headings gives a smaller count than the column, which a whole-number percent cannot rule out.
+  const above = t.rows.slice(0, i).reverse().find(heading);
+  const noted = [row[0], header, above?.[0]].some(c => c?.marks.some(m => t.short.includes(m)));
+  if (noted && values.some(v => v.percent === undefined || Number.isInteger(v.percent))) return drop("table note gives a smaller denominator");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");

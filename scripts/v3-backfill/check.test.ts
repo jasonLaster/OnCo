@@ -296,6 +296,26 @@ describe("v3 backfill gate", () => {
     expect(out.review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
   });
 
+  it("holds rows a table note or a broken indent changes the meaning of, and P-value text where none is printed", () => {
+    const raws = [row("Sex: Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)")];
+    const noted = xml.replace("<td>Sex</td>", "<td>Sex<sup>‡</sup></td>").replace("</table>",
+      "</table><table-wrap-foot><fn><label>‡</label><p>Excludes 12 patients randomly assigned but withdrawn before surgery.</p></fn></table-wrap-foot>");
+    expect(checkEntries(raws, base(), parseArticle(noted)).dropped.map(x => x.reason)).toEqual(["table note gives a smaller denominator"]);
+    const operative = noted.replace("<td>Sex<sup>‡</sup></td>", "<td>Operative data</td>");
+    expect(checkEntries([row("Operative data: Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)")], base(), parseArticle(operative)).dropped.map(x => x.reason))
+      .toEqual(["outcome after randomisation, not a baseline variable"]);
+    const inverted = xml.replace("<tr><td>Receptor positive", "<tr><td>&#160;Stage</td><td/><td/></tr><tr><td>Receptor positive");
+    expect(checkEntries([row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")], base(), parseArticle(inverted))
+      .review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
+    const d = base() as never as { subgroupFamilies: object; results: object };
+    d.subgroupFamilies = { f: { analysis: "x" } };
+    d.results = { r: { analysis: "x", kind: "contrast", supersedes: "old" } };
+    const family = field("multiplicity", "Nominal", "Nominal P values are presented, no adjustments for multiple testing.", "f");
+    expect(checkEntries([{ ...family, target: "subgroupFamily" }], d as never, parseArticle(xml.replace("<p>",
+      "<p>Nominal P values are presented, no adjustments for multiple testing. "))).dropped.map(x => x.reason))
+      .toEqual(["no printed P value for multiplicity"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

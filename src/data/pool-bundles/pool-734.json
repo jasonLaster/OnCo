@@ -8,7 +8,7 @@
    "kind": "paper",
    "name": "Molecular profile of residual triple-negative breast cancer: opportunities for post-neoadjuvant therapeutic interventions",
    "tldr": "In 138 people in the Netherlands whose triple-negative breast cancer responded poorly to chemotherapy before surgery and later spread, DNA sequencing of the cancer left behind found changes in genes that drugs target in other settings. Almost all carried TP53 changes and about a fifth carried PIK3CA changes. This describes the tumours. It does not test any treatment.",
-   "summary": "Retrospective multicentre cohort. Triple-negative breast cancers diagnosed 2013 to 2022 at 27 Dutch hospitals were selected through the Dutch Nationwide Pathology Databank. A poor response was defined as 50% or more residual tumour in the surgical specimen together with pathology-proven distant metastasis during follow-up. Post-neoadjuvant resection specimens from 138 patients were reviewed centrally (median age 49 years). Treatment and outcome data were available for 126 patients; median overall survival was 23 months, and median disease-free survival, approximated from pathologically confirmed recurrence, was 18 months, with no significant log-rank differences between four chemotherapy regimens or between platinum and no platinum. Of 101 specimens sequenced, 85 passed quality control for genomic analysis. TP53 was mutated in 94% of patients, ARID1A in 31% and PIK3CA in 21%; 58% (49 of 85) had one or two predicted neo-peptides. Ten genes were more often mutated than in a treatment-naive MSK-IMPACT triple-negative cohort.",
+   "summary": "Retrospective multicentre cohort. Triple-negative breast cancers diagnosed 2013 to 2022 at 27 Dutch hospitals were selected through the Dutch Nationwide Pathology Databank. A poor response was defined as 50% or more residual tumour in the surgical specimen together with pathology-proven distant metastasis during follow-up. Post-neoadjuvant resection specimens from 138 patients were reviewed centrally (median age 49 years). Treatment and outcome data were available for 126 patients; median overall survival was 23 months, and median disease-free survival, approximated from pathologically confirmed recurrence, was 18 months, with no clear difference detected in log-rank comparisons of four chemotherapy regimens (14, 65, 34 and 13 patients) or of platinum (47 patients) against no platinum (79); the comparison is non-randomised, underpowered and limited to patients who all developed distant metastasis. Of 101 specimens sequenced, 85 passed quality control for genomic analysis. TP53 was mutated in 94% of patients, ARID1A in 31% and PIK3CA in 21%; 58% (49 of 85) were reported to have one or two predicted neo-peptides, a figure that conflicts with the printed total of 208 neo-peptides and median of 3 per patient. Ten genes were more often mutated than in a treatment-naive MSK-IMPACT triple-negative cohort.",
    "asOf": "2026-12-20",
    "links": [
     {
@@ -47,7 +47,8 @@
     "Disease-free survival was not available in the registry and was approximated from pathologically confirmed recurrence after surgery.",
     "Sequencing was possible in 101 of 138 specimens and passed quality control in 85, so the genomic results cover about 62% of the cohort.",
     "Sequencing was done on specimens taken after chemotherapy. The comparison cohort (MSK-IMPACT) was treatment-naive and from a different population, so differences may reflect treatment as well as biology.",
-    "Most ARID1A variants were at low allele frequency: 36 of 47 had a variant allele frequency below 10%."
+    "Most ARID1A variants were at low allele frequency: 36 of 47 had a variant allele frequency below 10%.",
+    "The regimen and platinum comparisons are non-randomised, chosen outside a trial, conditioned on treatment failure (every patient developed distant metastasis by definition) and the paper states the study \"was not powered to detect differences based on treatment regimen\". A non-significant log-rank test does not show that regimens or platinum make no difference."
    ],
    "participants": 138,
    "sampleFlow": [
@@ -138,7 +139,6 @@
     "Pathological complete response in 19 of 50 patients (38%).",
     "Immune-enriched proteogenomic subtype: pathological complete response 55.6% (5 of 9).",
     "Higher estrogen response score: pathological complete response 14.3% versus 48.1% (P = 0.0328).",
-    "ITGB8 loss in both copies: pathological complete response 80.0%; single copy gain: 0.0% (P = 0.036).",
     "Five-factor model area under the curve 0.946 versus 0.781 for the Lehmann classification, in the same cohort."
    ],
    "whatItMeans": "Tumour protein and gene patterns may one day help predict who is unlikely to clear their cancer with standard chemotherapy. These patterns come from 50 people at one hospital and have not been confirmed in a separate group, so they cannot guide treatment today.",
@@ -258,7 +258,7 @@
     "kind": "comparison-test",
     "timeOrigin": "diagnosis",
     "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy) across four chemotherapy regimens",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. The four regimen groups had 14, 65, 34 and 13 patients (anthracycline; anthracycline and taxane; anthracycline, taxane and platinum; taxane and platinum), a non-randomised comparison in patients selected for treatment failure",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "exploratory",
@@ -294,7 +294,7 @@
     "kind": "comparison-test",
     "timeOrigin": "diagnosis",
     "endpoint": "Overall survival across four chemotherapy regimens",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. The four regimen groups had 14, 65, 34 and 13 patients (anthracycline; anthracycline and taxane; anthracycline, taxane and platinum; taxane and platinum), a non-randomised comparison in patients selected for treatment failure",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "exploratory",
@@ -330,7 +330,7 @@
     "kind": "comparison-test",
     "timeOrigin": "diagnosis",
     "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy), platinum versus no platinum",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. Platinum-containing therapy 47 patients (34 + 13) against 79 without (14 + 65), a non-randomised comparison in patients selected for treatment failure",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "exploratory",
@@ -364,7 +364,7 @@
     "kind": "comparison-test",
     "timeOrigin": "diagnosis",
     "endpoint": "Overall survival, platinum versus no platinum",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. Platinum-containing therapy 47 patients (34 + 13) against 79 without (14 + 65), a non-randomised comparison in patients selected for treatment failure",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "exploratory",
@@ -620,6 +620,11 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
      "location": "Results, Neo-peptides",
      "text": "Our results show that more than half of the patients have one or two predicted neo-peptides (58%; 49 out of 85)."
+    },
+    "sourceConflict": {
+     "text": "In total, 208 neo-peptides were found (median per patient n = 3; range 1–133).",
+     "location": "Results, Neo-peptides",
+     "note": "The printed 58% (49 of 85) with one or two predicted neo-peptides cannot hold with 208 neo-peptides in total, a median of 3 per patient and a maximum of 133: 49 patients with at most two leave 36 patients for a median of 3. The figure is kept as printed and not resolved; Figure 4 and the supplement were not read."
     }
    },
    {
@@ -847,58 +852,19 @@
     }
    },
    {
-    "id": "41975515-pcr-by-itgb8-copy-number",
-    "cohort": "severance-tnbc-50",
-    "kind": "reported-percentage",
-    "endpoint": "Pathological complete response by ITGB8 copy number",
-    "endpointType": "surrogate",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours with copy-number data",
-    "groupBasis": "measured-characteristic",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "assessment": "At surgery after neoadjuvant chemotherapy",
-    "biomarker": "ITGB8 copy number",
-    "groups": [
-     {
-      "group": "ITGB8 loss in both copies",
-      "percent": 80.0
-     },
-     {
-      "group": "Single copy gain of ITGB8",
-      "percent": 0.0
-     }
-    ],
-    "hypothesisTest": {
-     "pValue": 0.036,
-     "relation": "equal",
-     "test": "four copy-number categories compared; only two are named in the text",
-     "sidedness": "two-sided"
-    },
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, ITGB8 loss predicts favorable neoadjuvant chemotherapy response",
-     "text": "patients exhibiting ITGB8 loss in both copies had a pCR rate of 80.0%, while those exhibiting a single copy gain of ITGB8 had a pCR rate of 0% (80.0% vs. 41.7% vs. 12.6% vs. 0.0%, P = 0.036"
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    }
-   },
-   {
     "id": "41975515-resistance-factors-non-pcr",
     "cohort": "severance-tnbc-50",
     "kind": "observed-proportion",
     "endpoint": "At least one proteogenomic resistance factor",
     "endpointType": "biomarker",
-    "population": "Patients without pathological complete response among the Severance Hospital triple-negative breast cancer cohort",
+    "population": "Patients without pathological complete response among the 41 patients with complete baseline whole-exome, RNA-seq and mass-spectrometry data in the Severance Hospital triple-negative breast cancer cohort (26 of 41)",
     "groupBasis": "observed-outcome",
     "analysisUnit": "patients",
     "analysis": "exploratory",
     "assessment": "Five resistance factors defined from the same cohort",
     "groups": [
      {
-      "group": "Non-pCR patients",
+      "group": "Non-pCR patients among the 41 with complete baseline data",
       "numerator": 21,
       "denominator": 26
      }
@@ -910,8 +876,8 @@
      "text": "At least one resistance factor was identified in 80.7% of non-pCR patients (21 of 26; Fig. 6A)"
     },
     "context": {
-     "location": "Results, Proteogenomic biomarker prediction model",
-     "text": "We used five resistance factors: estrogen response early signature (global protein level), GRK2 signature (PTM-SEA NES > 2), no ITGB8 copy number loss (0 or 1 + in GISTIC), AKR1C2 (RNA level), and ABCA13 (RNA level)."
+     "location": "Results, Patient cohort and proteogenomic analysis",
+     "text": "The proteogenomic pathway analysis was performed on baseline tumors from 41 patients with complete baseline WES, RNA-seq, and TMT-MS datasets"
     }
    }
   ]

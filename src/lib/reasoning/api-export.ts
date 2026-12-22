@@ -547,8 +547,7 @@ const EMPTY_TIMELINE = (): ApiTimeline => ({
   claimSlices: {}, trialRoutes: {}, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
 });
 
-export function exportEval(): ApiEvalSummary {
-  const r = runReasoningEval();
+export function exportEval(r = runReasoningEval()): ApiEvalSummary {
   return { version: r.version, compositePct: r.compositePct, assertionPct: r.assertionPct, checks: r.checks.length, passed: r.checks.filter(c => c.passed).length, axes: r.axes };
 }
 

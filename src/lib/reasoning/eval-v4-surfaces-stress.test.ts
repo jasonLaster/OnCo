@@ -1,8 +1,9 @@
+import { readFileSync } from "node:fs";
 import { CLAIM_INDEX_FILE, packClaims, unpackClaims } from "./claim-index";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { createWebMCPTools } from "@/lib/webmcp-tools";
-import { buildReasoningApi, type ApiDecision, type ApiIndex } from "./api-export";
+import { buildEvalSummary, exportEval, buildReasoningApi, type ApiDecision, type ApiIndex } from "./api-export";
 import { runReasoningEval, type EvalReport } from "./eval";
 import { expectedDefeaters, replicate } from "./eval-v4-surfaces-stress";
 import { extractStatementNumbers } from "./number-parser";
@@ -20,7 +21,22 @@ const PROBES = [
 
 describe("eval v4: surfaces and stress", () => {
   let report: EvalReport;
-  beforeAll(() => { report = runReasoningEval(); }, SLOW_MS);
+  beforeAll(() => {
+    // CI already executed every probe on this commit. Read the full report,
+    // including failures, instead of repeating the benchmark under a hook
+    // timer. A diagnostic subset or a mismatched build is never sufficient.
+    const path = process.env.ONCO_EVAL_REPORT;
+    if (!path) {
+      report = runReasoningEval();
+      return;
+    }
+    const artifact = JSON.parse(readFileSync(path, "utf8"));
+    if (!artifact.sha || artifact.sha !== process.env.GITHUB_SHA || !process.env.ONCO_BUILD_EVAL ||
+      artifact.report?.selectedChecks || !artifact.report?.checks?.length)
+      throw new Error("Invalid or incomplete CI reasoning report");
+    report = artifact.report;
+    expect(exportEval(report)).toEqual(buildEvalSummary());
+  }, SLOW_MS);
 
   it.each(PROBES)("%s passes", (id) => {
     const check = report.checks.find((c) => c.id === id);

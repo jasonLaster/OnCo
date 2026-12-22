@@ -121,15 +121,16 @@ async function listRemoteHashes(client: RpcClient, table: string): Promise<Map<s
   const out = new Map<string, string>();
   let cursor: string | null = null;
   for (;;) {
-    const page = await client.rpc<{
-      items: Array<{ key: string; sha256: string }>;
+    const page = await client<{
+      rows: Array<{ key: string; sha256: string }>;
       isDone: boolean;
       continueCursor: string;
-    }>("siteListHashes", {
+    }>("siteHashes", {
       table,
-      paginationOpts: { numItems: 500, cursor },
+      cursor,
+      numItems: 500,
     });
-    for (const item of page.items) out.set(item.key, item.sha256);
+    for (const item of page.rows) out.set(item.key, item.sha256);
     if (page.isDone) break;
     cursor = page.continueCursor;
   }
@@ -157,12 +158,12 @@ async function syncSiteTable<T extends { sha256: string }>(
   if (apply) {
     for (let i = 0; i < changed.length; i += UPSERT_BATCH) {
       const batch = changed.slice(i, i + UPSERT_BATCH);
-      await client.rpc("siteUpsertBatch", { table, rows: batch });
+      await client("siteUpsertBatch", { table, rows: batch });
       upserted += batch.length;
     }
     for (let i = 0; i < missingKeys.length; i += PRUNE_BATCH) {
       const batch = missingKeys.slice(i, i + PRUNE_BATCH);
-      await client.rpc("sitePruneMissing", { table, keys: batch });
+      await client("sitePrune", { table, keys: batch });
       pruned += batch.length;
     }
   }
@@ -194,12 +195,17 @@ async function main() {
     options: {
       apply: { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
+      "allow-remote": { type: "boolean", default: false },
+      config: { type: "string" },
       sidecars: { type: "string" },
       provenance: { type: "string" },
     },
   });
   const apply = Boolean(values.apply) && !values["dry-run"];
-  const client = createRpcClient(loadConfig());
+  const cfg = loadConfig(values.config);
+  const client = createRpcClient(cfg.site, cfg.token, "/mirror", {
+    allowRemote: Boolean(values["allow-remote"]),
+  });
   const result = await syncBackfillToConvex({
     client,
     sidecarsDir: values.sidecars ? resolve(values.sidecars) : undefined,

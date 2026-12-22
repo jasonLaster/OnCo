@@ -65,13 +65,14 @@ describe("backfill-sync", () => {
     });
 
     const calls: Array<{ op: string; args: unknown }> = [];
-    const client = {
-      rpc: async (op: string, args: unknown) => {
+    const client = Object.assign(
+      async (op: string, args: unknown) => {
         calls.push({ op, args });
-        if (op === "siteListHashes") return { items: [], isDone: true, continueCursor: "" };
+        if (op === "siteHashes") return { rows: [], isDone: true, continueCursor: "" };
         return { ok: true };
       },
-    } as unknown as RpcClient;
+      { endpoint: "/mirror", site: "http://127.0.0.1:3211" },
+    ) as unknown as RpcClient;
 
     const dry = await syncBackfillToConvex({
       client,
@@ -81,7 +82,7 @@ describe("backfill-sync", () => {
     });
     expect(dry.apply).toBe(false);
     expect(dry.backfillSidecars.total).toBe(0);
-    expect(calls.every(c => c.op === "siteListHashes")).toBe(true);
+    expect(calls.every(c => c.op === "siteHashes")).toBe(true);
   });
 });
 

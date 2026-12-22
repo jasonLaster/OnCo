@@ -24,8 +24,7 @@ const lineageSpecs = (l?: Lineage) => (l?.protocolSpecs ?? []).map(s => s.specId
 const text = (v: unknown) => JSON.stringify(v);
 
 // The four study records, with each one's later report that does not carry the spec's PMID. KEYNOTE-522 names its trial
-// on the update (trials: ["keynote-522"]); the two GeparNuevo papers list no trial at all, so that update is tied to the
-// primary report by the cohort the spec names and by result-level supersession (42008768's HRs supersede 35961599's).
+// on the update. The GeparNuevo update also names a trial, with a separate cohort and supersession path to its earlier report.
 const studies = [
   { specId: "flagship:arches", update: undefined },
   { specId: "flagship:keynote-522", update: "39282906" },
@@ -139,18 +138,23 @@ test("GeparNuevo update 42008768 reaches the 35961599 spec through the cohort bo
   expect(s.pmid).toBe("35961599");
   const reply = await invoke("full-graph", "get_paper_results", { pmid: "42008768", view: "index" }, true);
   const lineage = reply.paper.studyLineage as Lineage;
-  // Neither GeparNuevo paper names a trial, so the tie is not a shared trial. The spec carries the cohort `geparnuevo-itt`,
-  // the update reports results on it, and its HRs supersede the primary report's: the lineage shows both links.
-  expect(lineage.trials).toEqual([]);
+  // The update now links to the registry. PMID 35961599 names GeparNuevo
+  // as NCT02685059 and PMID 42008768 reports its long-term analysis.
+  // Require that exact trial as well as the independent evidence links.
+  expect(lineage.trials).toEqual([expect.objectContaining({
+    id: "nct02685059", nct: "NCT02685059",
+    reports: expect.arrayContaining([expect.objectContaining({
+      pmid: "42008768", studyRole: "updated-analysis", supersedes: ["35961599"],
+    })]),
+  })]);
   expect(s.cohortIds).toContain("geparnuevo-itt");
   expect(lineage.cohorts).toContainEqual(expect.objectContaining({ id: "geparnuevo-itt" }));
   expect(lineage.supersedes).toContainEqual(expect.objectContaining({ pmid: "35961599" }));
   expect(lineageSpecs(lineage)).toContain("flagship:geparnuevo");
   // Without --protocols the authored spec is withheld, as for every other authored spec.
   expect(lineageSpecs((await invoke("full-graph", "get_paper_results", { pmid: "42008768", view: "index" })).paper.studyLineage)).not.toContain("flagship:geparnuevo");
-  // Entities arm: the update names no trial and carries no supersession, so the note is reachable by the primary PMID
-  // 35961599 or the trial NCT02685059 (tested above), not from 42008768. Closing that is an entity-data change
-  // (`trials: ["nct02685059"]` on both GeparNuevo papers), not a retrieval one.
+  // The entity lookup is keyed by this paper's PMID. Its trial link
+  // does not make the update the source of the earlier protocol note.
   const update = await hitFor("42008768", "paper");
   const entity = await invoke("entities", "get_entity", { id: update.id }, true);
   expect(entity).not.toHaveProperty("protocol");

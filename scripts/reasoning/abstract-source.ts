@@ -105,7 +105,8 @@ export async function fetchAbstract(pmid: string, request: Request = fetch, pin?
       if (!text) throw Error("empty abstract");
       const hash = sha256(text);
       if (pin && hash !== pin.sha256) throw Error("abstract SHA-256 differs from assignment");
-      return { ...metadata, text, marked: out.marked, provider, sha256: hash };
+      return { ...metadata, text, ...(out.marked && { marked: out.marked }), provider, sha256: hash } as
+        Metadata & Marked & { text: string; provider: Provider; sha256: string };
     } catch (error) {
       errors.push(provider + ": " + (error instanceof Error ? error.message : "fetch failed"));
     }

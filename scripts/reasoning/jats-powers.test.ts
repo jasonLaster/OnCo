@@ -9,7 +9,7 @@ const xml = `<article><front><article-meta><article-id pub-id-type="pmid">1</art
 
 describe("powers of ten in extracted text", () => {
   it("marks them in full text and keeps other text unchanged", () => {
-    const { article } = checkedArticle(xml, { pmid: "1", pmcid: "PMC1" });
+    const { article } = checkedArticle(xml, { pmid: "1", pmcid: "PMC1" }, "europepmc");
     expect(article.body).toContain("Sensitivity was 10^-5 and area 100 mg/m2 was given to 109 patients.");
     expect(article.abstracts).toEqual(["ANC below 0.5 × 109/L.", "ANC below 0.5 × 10^9/L."].map(s => expect.stringContaining(s)));
   });

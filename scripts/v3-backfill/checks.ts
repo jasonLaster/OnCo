@@ -17,7 +17,7 @@ function unmarked(cell: Element) {
   return norm(copy.textContent ?? "");
 }
 /** `head[column]` lists that column's header cells, top down. */
-type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; left: string[]; preSurgery: boolean };
+type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; left: string[]; sized: { mark: string; sizes: number[] }[]; preSurgery: boolean };
 /** A table note saying its row was counted on fewer patients than the column header. */
 const SHORT_NOTE = /\bexcludes? (\d+|\w+) (\w+ )?patients\b|\bmissing (\d+|one|two|three|four|five|six|seven|eight|nine|ten) values\b/i;
 /** A note saying a counted patient was left out of the rows it marks. */
@@ -67,6 +67,11 @@ export function parseArticle(xml: string): Article {
         .map(n => (n.querySelector("label")?.textContent ?? "").trim()).filter(Boolean),
       left: all("table-wrap-foot p, table-wrap-foot fn", w).filter(n => LEFT_OUT.test(n.textContent ?? ""))
         .map(n => (n.querySelector("label, sup")?.textContent ?? "").trim()).filter(Boolean),
+      sized: all("table-wrap-foot p, table-wrap-foot fn", w).flatMap(n => {
+        const mark = (n.querySelector("label, sup")?.textContent ?? "").trim(), text = norm(n.textContent ?? "");
+        const sizes = /\b(arm|group)\b/i.test(text) ? [...text.matchAll(/\bn\s*=\s*([\d,]+)/gi)].map(m => Number(m[1].replace(/,/g, ""))) : [];
+        return mark && sizes.length ? [{ mark, sizes }] : [];
+      }),
       preSurgery: all("table-wrap-foot", w).some(n => /random(ly|i[sz]ed).{0,60}\bbefore surgery\b/i.test(n.textContent ?? "")) };
   });
   // A caption or footnote speaks for its own table or figure.
@@ -222,6 +227,16 @@ function halfOfAnother(id: string, d: PaperResultsV3) {
   });
 }
 
+/** Whether an analysis compares measured levels that together cover fewer patients than its cohort, some having no value. */
+function knownValuesOnly(id: string, d: PaperResultsV3) {
+  const analysis = d.analyses[id];
+  if (analysis.arms.length < 2 || !analysis.arms.every(k => d.groups[k].basis === "measured-characteristic")) return false;
+  const results = Object.values(d.results ?? {}) as { population?: string; n?: number; reportedSubgroup?: { definition?: string; parent?: { id?: string } } }[];
+  const most = (of: typeof results) => Math.max(0, ...of.map(r => r.n ?? 0));
+  const sizes = analysis.arms.map(k => most(results.filter(r => r.reportedSubgroup?.definition === d.groups[k].label && r.reportedSubgroup.parent?.id === analysis.population)));
+  return sizes.every(Boolean) && sizes.reduce((a, b) => a + b, 0) < most(results.filter(r => r.population === analysis.population && !r.reportedSubgroup));
+}
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -313,6 +328,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "dataCut" && harm && datedForEfficacy(e.quote, String(e.value))) return "date not tied to a safety analysis";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
+      if (knownValuesOnly(e.id, d) && !ALL_ANALYSES.test(e.quote) && !scope.names(e.quote)) return "follow-up of the whole cohort on those with a known value";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
       const endpoint = ep;
       if (harm && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
@@ -429,6 +445,16 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     return !!m?.[2] && !m[2].startsWith("<") &&
       Number(m[2]) - 100 * Number(m[1].replace(/,/g, "")) / armN > 0.5 * 10 ** -(m[2].split(".")[1]?.length ?? 0) + 1e-9;
   });
+  // A sibling printed as 100% of fewer patients than the header shows its whole section was counted on fewer.
+  let first = i, last = i;
+  while (header && t.rows[first - 1]?.[0]?.indented) first--;
+  while (header && t.rows[last + 1]?.[0]?.indented) last++;
+  const wholeOfFewer = (column: number, armN: number) => !!header && t.rows.slice(first, last + 1).some(r => {
+    const m = r.find(c => c.column === column)?.text.match(COUNT);
+    return !!m?.[2] && /^100(\.0+)?$/.test(m[2]) && 100 - 100 * Number(m[1].replace(/,/g, "")) / armN > 0.5 * 10 ** -(m[2].split(".")[1]?.length ?? 0) + 1e-9;
+  });
+  // A footnote on the row or its heading that states the arms' own sizes replaces the column header's.
+  const sizes = t.sized.filter(n => [row[0], header, above?.[0]].some(c => c?.marks.includes(n.mark))).flatMap(n => n.sizes);
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");
@@ -449,7 +475,8 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     const decimals = printed?.split(".")[1]?.length ?? 0;
     if ((v.n as number) > armN) return drop("n above the arm size");
     if (v.percent !== undefined && Math.abs(100 * (v.n as number) / armN - (v.percent as number)) > 0.5 * 10 ** -decimals + 1e-9) return drop("percent disagrees with n and arm size");
-    if (countedShort(columns[0].column, armN)) { drop("a sibling row is counted out of fewer patients"); continue; }
+    if (countedShort(columns[0].column, armN) || wholeOfFewer(columns[0].column, armN)) { drop("a sibling row is counted out of fewer patients"); continue; }
+    if (sizes.length && !sizes.includes(armN)) { drop("table note gives a smaller denominator"); continue; }
     const entry = BaselineEntrySchema.safeParse({ target: "baseline", variable, level, arm: v.arm, n: v.n,
       ...(v.percent === undefined ? {} : { percent: v.percent, decimals }), armN, table: t.label || "Table", basis: "quoted", quote });
     if (!entry.success) return drop("shape");

@@ -3,6 +3,8 @@
  * with no condition in it. A dropped rule is not lost: the whole item stands among the criteria where code or the reader
  * copied it. */
 
+import { bindsSubgroup } from "./limits";
+
 const flat = (s: string) => s.replace(/\s+/g, " ").trim();
 const CONDITION = /\b(if|unless|except|excepting|exception|only|apart|other than|provided|however|but|whichever|allowed|permitted|eligible|specified|per protocol|protocol)\b/i;
 
@@ -52,6 +54,7 @@ export function contradicts(field: string, value: unknown, quote: string, source
     if (registry.indexOf(q) < at) return "an entry rule read from outside the eligibility criteria";
   }
   if (field === "criterion") {
+    if (bindsSubgroup(q)) return "a criterion that binds only a subgroup";
     if (/^(minimum|maximum) age\b|\bsex:\s*(all|female|male)\b/i.test(q)) return "the registry's age and sex line, not a criterion";
     if (v && value === "excluded" && (source.inInclusion || NEGATED.test(q))) return "an exclusion read from an inclusion or a negated line";
     if (/histolog|cytolog/i.test(q) && /(radiologically|clinically|strongly)[^.]{0,30}suspected/i.test(source.paper)) return "the paper admits suspected disease";

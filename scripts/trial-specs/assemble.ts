@@ -83,8 +83,9 @@ export const excusesOrganLimit = (paper: string) => paper.split(/\n|(?<=[.;])\s+
   ORGAN.test(s) && /exclu|inclu|eligib|required/i.test(s) && /\b(unless|except|due to|result of|related to|attributable)\b/i.test(s));
 
 /** An age limit the registry types that the criteria say binds only some of the patients. */
-export const ageBindsSome = (eligibility: string, side: "ageMin" | "ageMax") => side === "ageMax"
-  ? /\d+ years?( of age| old)? (and|or) (above|older|over)/i.test(eligibility) : /\d+ years?( of age| old)? (and|or) (below|younger|under)/i.test(eligibility);
+export const ageBindsSome = (eligibility: string, side: "ageMin" | "ageMax") => (side === "ageMax"
+  ? /ceiling age[^.\n]*\b(phase|part|cohort)\b/i : /\(\d{2}\+?( years)? (for|in) [^)\n]*\)/i).test(eligibility) || (side === "ageMax"
+  ? /\d+ years?( of age| old)? (and|or) (above|older|over)/i.test(eligibility) : /\d+ years?( of age| old)? (and|or) (below|younger|under)/i.test(eligibility));
 
 export function assemble(input: Input, reading: Reading, name: string) {
   const gaps: string[] = [], dropped: { field: string; why: string; quote?: string }[] = [], values: Value[] = [];

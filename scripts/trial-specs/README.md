@@ -12,6 +12,9 @@ node_modules/.bin/tsx scripts/trial-specs/assemble.ts --work DIR   # code copy a
 node_modules/.bin/tsx scripts/trial-specs/grade.ts    --work DIR   # Sonnet 5.6 batch audit; run again to collect
 ```
 
+`wave.ts` orders the full run, slices a wave and writes its landable specs (`clean/`). `scope.ts` is an experiment
+that asks a second model whether each copied criterion binds every patient.
+
 `census.ts` draws a fixed number of trials per stratum in the order of a hash of the trial id. `BRIEF.md` is the
 reader's brief.
 

@@ -32,6 +32,7 @@ export function units(registry: string): { units: Unit[]; skipped?: number; why?
     const bullet = BULLET.exec(line), depth = bullet ? bullet[1].length : -1;
     if (!bullet && /criteria\s*(for\b[^:]*)?:?$/i.test(t) && t.length < 100) return { units: [], why: "a heading the lists do not explain" };
     if (!list || PREAMBLE.test(t.replace(BULLET, ""))) continue;
+    if (!bullet && !/^\s/.test(line) && out.some(u => u.list === list) && SCOPING_HEAD.test(t) && BULLET.test(lines.slice(n + 1).find(l => l.trim()) ?? "")) { under = true; open = undefined; }
     // A short unpunctuated line at the margin over a list is a sub-heading: what follows it may bind only some patients.
     if (!bullet && !/^\s/.test(line) && t.length < 80 && /^[A-Z(]/.test(t) && !/[.;,):]$/.test(t) && BULLET.test(lines.slice(n + 1).find(l => l.trim()) ?? "")) { under = true; open = undefined; }
     if (under) { if (bullet) skipped++; continue; }
@@ -45,7 +46,34 @@ export function units(registry: string): { units: Unit[]; skipped?: number; why?
   return { units: out, skipped, ...(!out.length && { why: "no inclusion or exclusion heading" }) };
 }
 
-const PERMITS = /\b(may|allowed|permitted|eligible|can be|not excluded|optional|waived|encouraged|acceptable|recommended)\b/i;
+/** A sub-heading that scopes the items under it ("Exclusion Criteria Related to Trastuzumab Emtansine in the Adjuvant Setting:"). */
+const SCOPING_HEAD = /\b(criteria|only|setting|maintenance|(patients|participants|subjects) (receiving|with|in|who))\b.*:$/i;
+/** An item whose own words bind only a subgroup: a "for X:" prefix, a named population, one arm of a case-control
+ * study, or the definition of one risk group. Third unseen audit. */
+const SUBGROUP = [/^(for|in) [^:.]{0,90}:/i, /^(for|in) (patients|participants|subjects|those)\b/i, /\b(case|control) group\b/i,
+  /\b(negative|positive|(high|low)[- ]risk)\b[^.]{0,40}\b(was|were|is|are) defined as\b/i];
+export const bindsSubgroup = (quote: string) => SUBGROUP.some(re => re.test(quote)) || /^[A-Z][A-Z0-9/+-]+ ([Pp]articipants|[Pp]atients|[Ss]ubjects)\b/.test(quote);
+/** A heading inside a list, with no requirement of its own. */
+const LABEL = /^([A-Z][\w/-]*\s){0,3}(Conditions|Assessments|Characteristics|Considerations)$/;
+const ONE_OF = /\b(one|either|any)( or more)? of\b[^.]{0,80}:$/i;
+/** Where a run of alternatives is over: a topic every patient is screened for, or a "Label:" item. */
+const EVERYONE = /^(performance|ecog|eastern|karnofsky|age\b|life expectancy|organ|adequate|informed|compliance|measurable|estrogen|her2|no |[A-Z][\w /-]{2,30}:)/i;
+
+/** The items that are one of several routes in: each side of an "or" chain, and what follows a "one of the following:" item. */
+export function alternatives(all: Unit[]) {
+  const out = new Set<Unit>();
+  let open: Unit["list"] | undefined;
+  all.forEach((unit, i) => {
+    const text = flat(unit.text);
+    if (/\bor$/i.test(text)) { out.add(unit); if (all[i + 1]?.list === unit.list) out.add(all[i + 1]); }
+    if (open && (open !== unit.list || EVERYONE.test(text))) open = undefined;
+    if (open) out.add(unit);
+    if (ONE_OF.test(text) && !unit.text.includes("\n")) open = unit.list;
+  });
+  return out;
+}
+
+const PERMITS = /\b(may|allowed|permitted|eligible|can be|can participate|not excluded|optional|waived|encouraged|acceptable|recommended)\b/i;
 const EXCEPTS = /\b(except|excepting|exception|unless|other than)\b/i;
 const BOILERPLATE = /informed consent|willing(ness)? (and able )?to|able to (understand|comply)|comply with/i;
 const DEMOGRAPHIC = /^(age\b|aged?\b|(male|female)s? (or|and|\/)|men and women|.{0,20}\byears (of age )?(or|and) (older|above)).{0,40}$/i;
@@ -130,6 +158,7 @@ export function codeCopy(registry: string) {
     const mine = pairs(unit.text);
     return all.some(o => o !== unit && LETS_IN.test(o.text) && [...pairs(o.text)].filter(x => mine.has(x)).length >= 2);
   };
+  const routes = alternatives(all);
   for (const unit of mixed ? [] : all) {
     const quote = flat(unit.text), list = unit.list;
     if (BOILERPLATE.test(quote) || DEMOGRAPHIC.test(quote)) continue;
@@ -138,7 +167,8 @@ export function codeCopy(registry: string) {
     const reversed = list === "exclusion" && /\b(must|should not)\b|^(no|not)\b/i.test(quote);
     // A criterion that binds only on a condition, or is no criterion at all, is not required of everyone.
     const conditional = /\bif\b|\bwill be\b|as much as possible|at high risk|no (additional |specific )?(exclusion|inclusion) criteria/i.test(quote);
-    if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || INSTRUCTION.test(quote) || excepted(unit) || quote.endsWith(":")) { left++; continue; }
+    if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || INSTRUCTION.test(quote) || excepted(unit) || quote.endsWith(":")
+      || bindsSubgroup(quote) || LABEL.test(quote) || routes.has(unit)) { left++; continue; }
     items.push({ field: "criterion", value: list === "inclusion" ? "required" : "excluded", quote, src: "registry" });
   }
   const text = flat(registry);

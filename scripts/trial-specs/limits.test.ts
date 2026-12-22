@@ -67,4 +67,9 @@ describe("gates from the second unseen audit", () => {
     expect(criteria(record("* Measurable disease", "* Grade two diarrhea or greater\n* Participants with grade two diarrhea are eligible if stool is clear\n* Follow up to the label"))).toEqual([["required", "Measurable disease"]]);
     expect(codeCopy(record("* Subjects with advanced solid tumors\n* Subjects with relapsed AML", "")).items).toEqual([]);
   });
+  it("leaves what binds only a subgroup, and the routes of an either-or", () => {
+    const kept = criteria(record("* Measurable disease\n* For Maintenance only: ECOG 0\n* NSCLC Participants who refused therapy\n* One of the following conditions:\n* T1c N0 M0; or\n* T2 N0 M0\n* Adequate organ function",
+      "* Active infection\n\nExclusion Criteria Related to the Adjuvant Drug:\n\n* Grade 2 neuropathy"));
+    expect(kept).toEqual([["required", "Measurable disease"], ["required", "Adequate organ function"], ["excluded", "Active infection"]]);
+  });
 });

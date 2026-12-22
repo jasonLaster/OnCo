@@ -1,11 +1,13 @@
 /** node_modules/.bin/tsx scripts/v3-backfill/check.ts --work DIR --model claude-sonnet-5-6 --effort low [--write]
+ * [--audited claude-sonnet-5-6]   marks the lines as fully audited; --write can be run again after an audit.
  * Gates the worker's DIR/out/<pmid>.json, applies what passed through the converter and, with --write, stores the
  * sidecars and their provenance lines. DIR/check.json lists everything dropped or left for review. A reviewer may add
  * DIR/arms.json, {pmid: {"printed column header": "arm label"}}, for headers that word an arm differently, and
- * DIR/reject.json, {pmid: [[target, id, field]]}, for field values an auditor turned down. */
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+ * DIR/reject*.json, {pmid: [[target, id, field], ["baseline", "table | variable | level | arm"]]}, for values an
+ * auditor turned down. */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
+import { applyBackfill, type BackfillEntry, type Sidecar } from "../../src/lib/v3-backfill";
 import { checkEntries, parseArticle, type Checked } from "./checks";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 
@@ -14,8 +16,14 @@ const work = resolve(arg("work")), model = arg("model"), effort = arg("effort"),
 const inputs = join(work, arg("out", "out"));
 const armsFile = join(work, "arms.json");
 const headerMaps: Record<string, Record<string, string>> = existsSync(armsFile) ? JSON.parse(readFileSync(armsFile, "utf8")) : {};
-const rejectFile = join(work, "reject.json");
-const rejected: Record<string, string[][]> = existsSync(rejectFile) ? JSON.parse(readFileSync(rejectFile, "utf8")) : {};
+const rejected: Record<string, Set<string>> = {};
+for (const f of readdirSync(work).filter(f => /^reject.*\.json$/.test(f)))
+  for (const [pmid, list] of Object.entries(JSON.parse(readFileSync(join(work, f), "utf8")) as Record<string, string[][]>))
+    for (const x of list) (rejected[pmid] ??= new Set()).add(JSON.stringify(x));
+const key = (e: BackfillEntry) => JSON.stringify(e.target === "baseline" ? ["baseline", baselineId(e)] : [e.target, e.id, e.field]);
+const audited = process.argv.includes("--audited") ? arg("audited") : null;
+const written = new Set<string>(), lines: string[] = [];
+function baselineId(e: Extract<BackfillEntry, { target: "baseline" }>) { return [e.table, e.variable, e.level, e.arm].join(" | "); }
 const report: Record<string, Pick<Checked, "dropped" | "review">> = {};
 const totals = { papers: 0, checked: 0, passed: 0, quoted: 0, inferred: 0, applied: 0, dropped: 0, review: 0 };
 const reasons: Record<string, number> = {};
@@ -39,9 +47,8 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   const d = documentFor(pmid);
   const checked = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid]);
   const { dropped, review } = checked;
-  const turnedDown = new Set((rejected[pmid] ?? []).map(x => JSON.stringify(x)));
   const entries = checked.entries.filter(e => {
-    if (e.target === "baseline" || !turnedDown.has(JSON.stringify([e.target, e.id, e.field]))) return true;
+    if (!rejected[pmid]?.has(key(e))) return true;
     review.push({ reason: "turned down by the auditor", entry: e });
     return false;
   });
@@ -58,14 +65,19 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   documentFor(pmid, sidecar); // The converted document must still parse.
   for (const x of dropped) reasons[x.reason] = (reasons[x.reason] ?? 0) + 1;
   for (const x of review) reasons["review: " + x.reason] = (reasons["review: " + x.reason] ?? 0) + 1;
-  const target = join(SIDECARS, file);
-  if (!write || existsSync(target)) continue;
+  if (!write) continue;
   mkdirSync(SIDECARS, { recursive: true });
-  writeFileSync(target, JSON.stringify(sidecar, null, 1) + "\n");
-  appendFileSync(PROVENANCE, entries.filter(e => e.basis === "quoted").map(e => JSON.stringify({ pmid, target: e.target,
-    id: e.target === "baseline" ? [e.table, e.variable, e.level, e.arm].join(" | ") : e.id,
+  writeFileSync(join(SIDECARS, file), JSON.stringify(sidecar, null, 1) + "\n");
+  written.add(pmid);
+  lines.push(...entries.filter(e => e.basis === "quoted").map(e => JSON.stringify({ pmid, target: e.target,
+    id: e.target === "baseline" ? baselineId(e) : e.id,
     fields: e.target === "baseline" ? ["n", ...(e.percent === undefined ? [] : ["percent"])] : [e.field],
-    model, effort, audit: "script", auditModel: null, date }) + "\n").join(""));
+    model, effort, audit: audited ? "full" : "script", auditModel: audited, date })));
+}
+if (write) { // This model's earlier lines for these papers are replaced, so a second run does not repeat them.
+  const kept = readFileSync(PROVENANCE, "utf8").split("\n").filter(Boolean)
+    .filter(l => { const x = JSON.parse(l) as { pmid: string; model: string }; return !(x.model === model && written.has(x.pmid)); });
+  writeFileSync(PROVENANCE, [...kept, ...lines].join("\n") + "\n");
 }
 writeFileSync(join(work, "check.json"), JSON.stringify(report, null, 1));
 console.log({ ...totals, reasons, written: write });

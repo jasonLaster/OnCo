@@ -1246,3 +1246,21 @@ describe("statement completeness, sample-size and design ratchets", () => {
   });
 });
 
+
+describe("subsequent-therapy shares speak for the people they were counted in", () => {
+  const shares = (result: string) => g.crossoverFor(result).map(x => x.result);
+
+  it("does not give a whole trial a share counted only in one country", () => {
+    expect(shares("hcc-reflect-os")).not.toContain("31720835-subsequent-0");
+  });
+
+  it("keeps the doubt a whole-trial share raises, on the trial and on its parts", () => {
+    expect(shares("paola-os-itt")).toContain("37211045-subseq-parp");
+    expect(shares("paola-os-hrd")).toContain("37211045-subseq-parp");
+    expect(shares("mcrc-kn-os")).toEqual(expect.arrayContaining(["35427471-subseq-any", "35427471-subseq-pd1"]));
+  });
+
+  it("does not read a response rate on a later treatment as the share given it", () => {
+    expect(g.subsequentTherapyImbalances().map(x => x.result)).not.toContain("38299578-subseq-dara-orr");
+  });
+});

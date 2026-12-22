@@ -98,6 +98,21 @@ export function cancerParentsFrom(cancers: Iterable<{ id: string; parent?: strin
 export const CROSSOVER_IMBALANCE_PP = 15;
 /** A result endpoint about treatment given after the randomized one: subsequent therapy, crossover, after recurrence. */
 const SUBSEQUENT_THERAPY = /\b(?:subsequent|cross-?over|crossed over|post-progression|after (?:recurrence|progression|relapse))\b/i;
+/** An outcome measured around a later treatment (a response rate on it, the time to it) is not the share given it. */
+const OUTCOME_NOT_SHARE = /\b(?:response rate|time to|survival)\b/i;
+/**
+ * Cohorts inside a trial that are not a part chosen by who people were at baseline (a country, a biomarker, a risk
+ * group) but drawn from every randomised arm: those treated, or those who progressed or were given later treatment.
+ * A share of later treatment counted in one still compares the trial's arms, though among those people and not all
+ * randomised, so it speaks for the trial. Each entry was read against its paper; a cohort not listed here speaks only
+ * for itself and the cohorts inside it.
+ */
+export const WHOLE_TRIAL_ANALYSIS_SETS = new Set<string>([
+  "p563-pollux-safety", // POLLUX: everyone who received a dose, 564 of the 569 randomised
+  "p64-murano-pd", // MURANO: everyone whose disease progressed
+  "p64-murano-subsequent", // MURANO: everyone given treatment after progression
+  "p538-icaria-subseq", // ICARIA-MM: everyone given later anti-myeloma treatment
+]);
 export type SubsequentImbalance = { result: string; percents: number[]; imbalancePp: number };
 const RANDOMIZED_INFERENCES = new Set<string>(["randomized-comparison", "randomized-subgroup"]);
 
@@ -739,7 +754,7 @@ export class ArgumentGraph {
       this.subsequent = [];
       for (const [rid, c] of this.results) {
         const r = c.result as { groupBasis?: string; endpoint?: unknown; groups?: { percent?: unknown }[] };
-        if (r.groupBasis !== "assigned-treatment" || typeof r.endpoint !== "string" || !SUBSEQUENT_THERAPY.test(r.endpoint)) continue;
+        if (r.groupBasis !== "assigned-treatment" || typeof r.endpoint !== "string" || !SUBSEQUENT_THERAPY.test(r.endpoint) || OUTCOME_NOT_SHARE.test(r.endpoint)) continue;
         const percents = (r.groups ?? []).map(x => x.percent).filter((x): x is number => typeof x === "number");
         if (percents.length < 2) continue;
         const imbalancePp = Math.round((Math.max(...percents) - Math.min(...percents)) * 10) / 10;
@@ -751,7 +766,12 @@ export class ArgumentGraph {
 
   private subsequentByKey?: Map<string, SubsequentImbalance[]>;
 
-  /** The subsequent-therapy imbalances of a result's own provenance (`sameProvenance`). */
+  /**
+   * The subsequent-therapy imbalances that describe a result's people: a share counted in the result's own cohort or
+   * in one that holds it (the whole trial's share speaks for its subgroups), within the same provenance
+   * (`sameProvenance`). A share counted only in part of a trial (Japan, Asia) is not the whole trial's, unless that
+   * part is one of `WHOLE_TRIAL_ANALYSIS_SETS`. A result with no cohort is matched by its paper.
+   */
   crossoverFor(resultId: string): SubsequentImbalance[] {
     if (!this.subsequentByKey) {
       this.subsequentByKey = new Map();
@@ -764,7 +784,7 @@ export class ArgumentGraph {
         const c = this.results.get(item.result);
         const coh = clinical(c?.result)?.cohort;
         if (coh) {
-          for (const root of this.rootCohorts(coh)) put(`r:${root}`, item);
+          for (const speaksFor of this.speaksFor(coh)) put(`r:${speaksFor}`, item);
         } else if (c?.pmid) {
           put(`p:${c.pmid}`, item);
         }
@@ -775,13 +795,19 @@ export class ArgumentGraph {
     const coh = clinical(c.result)?.cohort;
     const seen = new Set<SubsequentImbalance>();
     if (coh) {
-      for (const root of this.rootCohorts(coh)) {
-        for (const item of this.subsequentByKey.get(`r:${root}`) ?? []) seen.add(item);
+      for (const holder of this.cohortChain(coh)) {
+        for (const item of this.subsequentByKey.get(`r:${holder}`) ?? []) seen.add(item);
       }
     } else if (c.pmid) {
       for (const item of this.subsequentByKey.get(`p:${c.pmid}`) ?? []) seen.add(item);
     }
     return [...seen].filter(x => this.sameProvenance(resultId, x.result));
+  }
+
+  /** The cohorts whose people a share counted in this cohort describes: itself, or what an analysis set stands for. */
+  private speaksFor(cohort: string): string[] {
+    const parents = cohortParents(this.cohorts.get(cohort));
+    return WHOLE_TRIAL_ANALYSIS_SETS.has(cohort) && parents.length ? parents.flatMap(p => this.speaksFor(p)) : [cohort];
   }
 
   /**

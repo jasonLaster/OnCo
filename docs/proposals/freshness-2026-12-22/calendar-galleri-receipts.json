@@ -1,0 +1,63 @@
+{
+  "reviewedUTC": "2026-12-22T05:00:02.747Z",
+  "edition": "bacda888d4fce62139c5f34ad5b1da9b4bc3fa684056f5b55c946f56e7136569",
+  "site": "42a1828b6a5c302bed8ac5d8f9972a535f715492dc47a6d49f8e2abee9e5fc9e",
+  "slug": "guideline/calendar",
+  "before": "2bedb7fb286d0f7ffabc1176a30cd8799bfe93f8c09ff1a342d62f9e5b447c5d",
+  "proposed": "695e1653958296d4e19c3b081509e72028e9fa88d117937c2c2173176fdd4688",
+  "proposedCorrectHash": "53b33764bc1a8768124779eda4170615b8b58d0990227e112e91c31b1f19f48b",
+  "after": "f22d84337240b557c9719d3214e389646a5eba28bb7311832147b340bb4536e4",
+  "hashRule": "SHA-256 of category, decimal itemCount and payloadJson joined by LF (site-sync-content.ts computeRowHash at 109d21314^). The preserved hash incorrectly includes the slug in a sorted JSON object. Recomputed after removing an unsupported superlative.",
+  "fields": [
+    [
+      "calendar/2026-09-23",
+      "Retire dated Galleri PMA panel agenda. The separate approval order confirms a subsequent decision.",
+      "https://www.fda.gov/advisory-committees/advisory-committee-calendar/september-23-2026-molecular-and-clinical-genetics-panel-medical-devices-advisory-committee-meeting",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+    ],
+    [
+      "calendar/2026-10-23",
+      "Retire Madrid, 23 to 27 October 2026.",
+      "https://www.esmo.org/meeting-calendar/esmo-congress-2026"
+    ],
+    [
+      "calendar/2027-09-17",
+      "Confirmed congress, Barcelona, 17 to 21 September 2027, Fira Barcelona Gran Via. Retain esmo reference.",
+      "https://www.esmo.org/meeting-calendar/esmo-congress-2027"
+    ],
+    [
+      "itemCount",
+      "14 to 13. All 12 other entries identical in original relative order, including NHS England."
+    ],
+    [
+      "galleri.status, approvals[0], regulatoryEvents[4], links[0]",
+      "US PMA P260005, 15 December 2026. Intended population and signal origin prediction on page 1.",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+    ],
+    [
+      "galleri.tldr, summary, links",
+      "Replace pending decision and forecast with approval, limitations and follow-up. NHS trial conclusion unchanged.",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf",
+      "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005"
+    ],
+    [
+      "galleri.regulatoryEvents[2]",
+      "Filing date on page 1.",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+    ],
+    [
+      "galleri.regulatoryEvents[3].source",
+      "Replace generic drug feed with dated device panel agenda.",
+      "https://www.fda.gov/advisory-committees/advisory-committee-calendar/september-23-2026-molecular-and-clinical-genetics-panel-medical-devices-advisory-committee-meeting"
+    ],
+    [
+      "galleri.access[0].reimbursement",
+      "Remove obsolete nonapproval clause only. Price and coverage remain dated 18 November and were not reassessed.",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+    ],
+    [
+      "galleri.asOf",
+      "UTC review date for regulatory changes only."
+    ]
+  ]
+}

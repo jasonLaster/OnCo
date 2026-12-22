@@ -881,3 +881,17 @@ describe("the population a question names", () => {
     for (const c of card.claims) expect(c.core ?? c.drugs, c.id).not.toContain("capecitabine");
   });
 });
+
+describe("narrowing never hides the answer", () => {
+  it("keeps outcome and no-trial claims when a safety question is about leaving a treatment out", () => {
+    const rt = must("Is it safe to skip radiotherapy after lumpectomy for breast cancer?");
+    expect(rt.claims.map((c) => c.kind)).toContain("absence");
+    const axilla = must("Is it safe to omit axillary dissection in breast cancer?");
+    expect(claim(axilla, "p66-rt-dissection-lr")).toBeDefined();
+  });
+
+  it("does not read a named ...-free survival as overall survival", () => {
+    const card = must("What was metastasis-free survival in ARAMIS?");
+    expect(card.claims.flatMap((c) => c.endpoints)).toContain("distant-disease-free-survival");
+  });
+});

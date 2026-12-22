@@ -693,7 +693,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   }
   // In a trial survival question, avoid filling the card with response
   // or toxicity results. Keep the explicit DFS, PFS and EFS readings above.
-  if (trials.size && !endpointHints.size && /\bsurvival\b/.test(text)) endpointHints.add("overall-survival");
+  if (trials.size && !endpointHints.size && /\bsurvival\b/.test(text) && !/\bfree survival\b/.test(text)) endpointHints.add("overall-survival");
   const wantAbsence = ABSENCE_CUE.test(text);
   const sequence = SEQUENCE_CUE.test(text);
 
@@ -958,8 +958,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const withEndpoint = ranked.filter((s) => endpointMatch(s.c));
   const matching = endpointHints.size && withEndpoint.length ? withEndpoint : ranked;
   // For procedure safety, the rate of achieving the procedure's goal
-  // (e.g. pregnancy after interruption) cannot answer the safety question.
-  const safety = safetyAsked && !D.length && !T.length && topicAsked
+  // (e.g. pregnancy after interruption) cannot answer the safety question. A question
+  // about leaving something out keeps the outcome and no-trial claims: they answer it.
+  const safety = safetyAsked && !omission && !D.length && !T.length && topicAsked
     ? matching.filter(s => s.c.kind === "safety") : [];
   const endpointPool = safety.length ? safety : matching;
 

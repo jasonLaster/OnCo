@@ -1,5 +1,5 @@
 export const snapshot = {
-  "generated": "Dec 21, 2026 at 2:39 PM PT",
+  "generated": "Dec 21, 2026 at 6:41 PM PT",
   "rows": [
     {
       "name": "Schema v3 & eval unification",
@@ -32,32 +32,40 @@ export const snapshot = {
           "basis": []
         },
         {
-          "text": "Final paired ablation run and its result recorded",
-          "measure": "Ablation failed the pre-set rule (-7 headline vs -5 needed; core full-graph -3 vs -2); real defects diagnosed and tracked as follow-ups",
+          "text": "Final paired ablation run, result recorded, defects tracked",
+          "measure": "Rule missed (-7 vs -5 needed); defects diagnosed; fixes tracked as POST",
           "progress": {
-            "done": 3,
-            "total": 4,
+            "done": 6,
+            "total": 7,
             "hours": null,
             "partial": true,
             "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
           },
-          "basis": [
-            "no similar wiring slice has been measured here (nearest finished: 4B-FIX about 8 min for a one-path fix; 3C 2.7 h for spec authoring)."
-          ]
+          "basis": []
         },
         {
           "text": "Content-ID keys and v3 facets live on the hosted Explorer",
           "measure": "Hosted sync done and a live Explorer check passes; evidence writers bound to a sequence token before unfrozen pool authoring resumes",
           "progress": {
-            "done": 1,
+            "done": 3,
             "total": 3,
-            "hours": 0.4,
+            "hours": 0,
+            "partial": false,
+            "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
+          },
+          "basis": []
+        },
+        {
+          "text": "Published content gets a light independent check; deeper audits are rerun later",
+          "measure": "Live pools 676-864 audited with serious-error fixes public, and the remaining pools audited before publication; deeper audits are rerun later",
+          "progress": {
+            "done": 3,
+            "total": 5,
+            "hours": 0.3,
             "partial": true,
             "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
           },
-          "basis": [
-            "Estimate 0.4 h = one more review about 6-12 min measured plus any fix round and about 20 min rebase and landing."
-          ]
+          "basis": []
         }
       ],
       "nonGoals": [
@@ -65,87 +73,13 @@ export const snapshot = {
       ],
       "facts": [],
       "progress": {
-        "done": 12,
-        "total": 15,
-        "hours": 0.4,
+        "done": 20,
+        "total": 23,
+        "hours": 0.3,
         "partial": true,
         "unit": "active hours (wall-clock of worker and review rounds; time spent waiting on the owner is not counted)"
       },
       "finish": "Schema v3 (lossless per-paper results, ProtocolSpec, DecisionGate) is the single source read by the eval harness, Ask and the Explorer, every slice is landed on fork/main after cross-lab review, a final paired ablation on core-24/complex/briefs shows no regression, and the Convex content-ID keys and v3 facets are live on the hosted Explorer; corpus-wide clinical backfill of v3-only fields (subgroup levels, baselines, gaps, rich ProtocolSpec beyond flagship trials) is NOT counted."
-    },
-    {
-      "name": "Translation",
-      "priority": 2,
-      "state": "idle",
-      "problem": "A trial result does not automatically apply to a given patient. Without typed claims saying what a result does and does not transfer to, per cancer family, the product can imply an applicability the evidence does not support.",
-      "goals": [
-        {
-          "text": "Every slice has typed translation claims, with no unbridged absences",
-          "measure": "72 of 72 slices; 0 unbridged absences",
-          "progress": {
-            "done": 2,
-            "total": 2,
-            "hours": 0,
-            "partial": false,
-            "unit": "wall-clock hours"
-          },
-          "basis": []
-        },
-        {
-          "text": "Every enrolment-envelope hotspot is covered by a claim or has a written reason",
-          "measure": "0 open hotspots",
-          "progress": {
-            "done": 3,
-            "total": 3,
-            "hours": 0,
-            "partial": false,
-            "unit": "wall-clock hours"
-          },
-          "basis": []
-        },
-        {
-          "text": "Every competing option pair is covered by a claim or has a written reason",
-          "measure": "0 open competing pairs",
-          "progress": {
-            "done": 2,
-            "total": 2,
-            "hours": 0,
-            "partial": false,
-            "unit": "wall-clock hours"
-          },
-          "basis": []
-        },
-        {
-          "text": "The claims are live and the weakest ones have been read",
-          "measure": "Live Explorer edition shows them; the 12 weakest claims and a sample of skip reasons reviewed",
-          "progress": {
-            "done": 2,
-            "total": 2,
-            "hours": 0,
-            "partial": false,
-            "unit": "wall-clock hours"
-          },
-          "basis": []
-        }
-      ],
-      "nonGoals": [
-        "Anchored indirect comparison pairs (404) and randomised HRs with an empty comparator (511): optional, not part of the finish line."
-      ],
-      "facts": [
-        {
-          "label": "Wave 5",
-          "value": "5A to 5E landed; Edition 40 live (403 translation claims, 72 of 72 slices, 0 unbridged absences)",
-          "date": "2026-12-21"
-        }
-      ],
-      "progress": {
-        "done": 9,
-        "total": 9,
-        "hours": 0,
-        "partial": false,
-        "unit": "wall-clock hours"
-      },
-      "finish": "Translation is finished when every slice has typed translation claims (done, 72/72), there are 0 unbridged absences (done), every enrolment-envelope hotspot is covered by a claim or has a written reason (done: 0 open; 581 claims, 165 triaged, 15 written skips), every competing option pair is covered by a claim or has a written reason (done: 0 open; 375 closed by claim, 254 written skips), and the live Explorer shows it (done: Edition 42, 1,142 typed claims). Anchored indirect pairs (404) and the 511 empty-comparator HRs are optional."
     },
     {
       "name": "Schema v4: formal knowledge representation",
@@ -238,41 +172,9 @@ export const snapshot = {
       "finish": null
     },
     {
-      "name": "Claims Explorer & product UI",
-      "priority": 6,
-      "state": "idle",
-      "problem": "The Explorer is where patients and carers read the evidence. Its design and content must put them first, and the content has to come from the same source of truth as the rest of the product.",
-      "goals": [
-        {
-          "text": "A patient- and carer-first Explorer",
-          "measure": "Reviewed on the live Explorer against the design direction",
-          "progress": null,
-          "basis": []
-        },
-        {
-          "text": "Evals reports, decision report and unified representation shown in the Explorer",
-          "measure": "Each page live",
-          "progress": null,
-          "basis": []
-        },
-        {
-          "text": "Content served from Convex",
-          "measure": "Live edition matches the materialized edition",
-          "progress": null,
-          "basis": []
-        }
-      ],
-      "nonGoals": [
-        "Marketing pages (see Marketing, docs & outreach)."
-      ],
-      "facts": [],
-      "progress": null,
-      "finish": null
-    },
-    {
       "name": "Ingestion",
-      "priority": 7,
-      "state": "idle",
+      "priority": 6,
+      "state": "running",
       "problem": "Phase 3 trial results have to be in the graph, verified against the source text, before the product can cite them. 583 papers sit in the Phase 3 full-text queue.",
       "goals": [
         {
@@ -329,26 +231,106 @@ export const snapshot = {
       "finish": "All 583 Phase 3 full-text queue papers have a landed extraction or documented exclusion, with verification reconciled and Explorer article coverage or source gaps recorded for every result-bearing paper."
     },
     {
-      "name": "Marketing, docs & outreach",
-      "priority": 8,
-      "state": "idle",
-      "problem": "People who could use or fund OnCo need clear public pages and docs. This runs at lower priority than Schema v3 and Translation.",
+      "name": "Translation",
+      "priority": 7,
+      "state": "snoozed",
+      "problem": "A trial result does not automatically apply to a given patient. Without typed claims saying what a result does and does not transfer to, per cancer family, the product can imply an applicability the evidence does not support.",
       "goals": [
         {
-          "text": "Clear hero copy and docs on oncobase.io and onco.jlast.io",
-          "measure": "Copy and docs reviewed by the owner",
+          "text": "Every slice has typed translation claims, with no unbridged absences",
+          "measure": "72 of 72 slices; 0 unbridged absences",
+          "progress": {
+            "done": 2,
+            "total": 2,
+            "hours": 0,
+            "partial": false,
+            "unit": "wall-clock hours"
+          },
+          "basis": []
+        },
+        {
+          "text": "Every enrolment-envelope hotspot is covered by a claim or has a written reason",
+          "measure": "0 open hotspots",
+          "progress": {
+            "done": 3,
+            "total": 3,
+            "hours": 0,
+            "partial": false,
+            "unit": "wall-clock hours"
+          },
+          "basis": []
+        },
+        {
+          "text": "Every competing option pair is covered by a claim or has a written reason",
+          "measure": "0 open competing pairs",
+          "progress": {
+            "done": 2,
+            "total": 2,
+            "hours": 0,
+            "partial": false,
+            "unit": "wall-clock hours"
+          },
+          "basis": []
+        },
+        {
+          "text": "The claims are live and the weakest ones have been read",
+          "measure": "Live Explorer edition shows them; the 12 weakest claims and a sample of skip reasons reviewed",
+          "progress": {
+            "done": 2,
+            "total": 2,
+            "hours": 0,
+            "partial": false,
+            "unit": "wall-clock hours"
+          },
+          "basis": []
+        }
+      ],
+      "nonGoals": [
+        "Anchored indirect comparison pairs (404) and randomised HRs with an empty comparator (511): optional, not part of the finish line."
+      ],
+      "facts": [
+        {
+          "label": "Wave 5",
+          "value": "5A to 5E landed; Edition 40 live (403 translation claims, 72 of 72 slices, 0 unbridged absences)",
+          "date": "2026-12-21"
+        }
+      ],
+      "progress": {
+        "done": 9,
+        "total": 9,
+        "hours": 0,
+        "partial": false,
+        "unit": "wall-clock hours"
+      },
+      "finish": "Translation is finished when every slice has typed translation claims (done, 72/72), there are 0 unbridged absences (done), every enrolment-envelope hotspot is covered by a claim or has a written reason (done: 0 open; 581 claims, 165 triaged, 15 written skips), every competing option pair is covered by a claim or has a written reason (done: 0 open; 375 closed by claim, 254 written skips), and the live Explorer shows it (done: Edition 42, 1,142 typed claims). Anchored indirect pairs (404) and the 511 empty-comparator HRs are optional."
+    },
+    {
+      "name": "Claims Explorer & product UI",
+      "priority": 8,
+      "state": "snoozed",
+      "problem": "The Explorer is where patients and carers read the evidence. Its design and content must put them first, and the content has to come from the same source of truth as the rest of the product.",
+      "goals": [
+        {
+          "text": "A patient- and carer-first Explorer",
+          "measure": "Reviewed on the live Explorer against the design direction",
           "progress": null,
           "basis": []
         },
         {
-          "text": "Claims pages and outreach material",
-          "measure": "Pages live, every claim sourced",
+          "text": "Evals reports, decision report and unified representation shown in the Explorer",
+          "measure": "Each page live",
+          "progress": null,
+          "basis": []
+        },
+        {
+          "text": "Content served from Convex",
+          "measure": "Live edition matches the materialized edition",
           "progress": null,
           "basis": []
         }
       ],
       "nonGoals": [
-        "Anything that takes resources from Schema v3, Translation or Ingestion."
+        "Marketing pages (see Marketing, docs & outreach)."
       ],
       "facts": [],
       "progress": null,
@@ -393,6 +375,32 @@ export const snapshot = {
       ],
       "nonGoals": [
         "Doing the product work itself; its load falls as the other workstreams near done."
+      ],
+      "facts": [],
+      "progress": null,
+      "finish": null
+    },
+    {
+      "name": "Marketing, docs & outreach",
+      "priority": 12,
+      "state": "done",
+      "problem": "People who could use or fund OnCo need clear public pages and docs. This runs at lower priority than Schema v3 and Translation.",
+      "goals": [
+        {
+          "text": "Clear hero copy and docs on oncobase.io and onco.jlast.io",
+          "measure": "Copy and docs reviewed by the owner",
+          "progress": null,
+          "basis": []
+        },
+        {
+          "text": "Claims pages and outreach material",
+          "measure": "Pages live, every claim sourced",
+          "progress": null,
+          "basis": []
+        }
+      ],
+      "nonGoals": [
+        "Anything that takes resources from Schema v3, Translation or Ingestion."
       ],
       "facts": [],
       "progress": null,

@@ -250,6 +250,52 @@ describe("v3 backfill gate", () => {
       .dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
   });
 
+  it("drops batches 15 to 18's borrowed values", () => {
+    const fu = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const followUp = field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, fu);
+    const final = "At the interim analysis there were 90 deaths. As of March 14, 2019, a final analysis of OS was carried out.";
+    const itt = "Efficacy and safety analyses of overall survival were done in the intention-to-treat population.";
+    const efficacy = "The efficacy-assessable population included all treated patients.";
+    const primary = "The data cutoff for the primary OS analysis was March 14, 2019.";
+    const body = parseArticle(xml.replace("<p>", `<p>${[final, itt, efficacy, primary].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, Record<string, unknown>>; endpoints: Record<string, { label: string }>;
+      populations: Record<string, { label: string }>; results: Record<string, object> };
+    const run = (raw: unknown) => checkEntries([raw], d as never, body).dropped.map(x => x.reason);
+    d.endpoints.os.label = "Disease-free survival by stage";
+    expect(run(followUp)).toEqual(["follow-up of a wider group"]);
+    d.endpoints.os.label = "Overall survival";
+    d.results = { r: { analysis: "x", analysisRole: "interim" } };
+    expect(run(field("dataCut", "2019-03-14", final))).toEqual(["final analysis on an interim result"]);
+    expect(run(field("maturity", { final: true }, final))).toEqual(["final analysis on an interim result"]);
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "FGFR2 fusions", basis: "measured-characteristic" } } };
+    d.populations = { part: { label: "Adults with FGFR2 fusions" }, all: { label: "Adults with FGFR2 fusions or rearrangements" } };
+    d.analyses.x = { ...d.analyses.x, arms: ["a"], population: "part" };
+    expect(run(field("analysisSet", "evaluable", efficacy))).toEqual(["quote does not reach a half of the cohort"]);
+    d.results = { r: { analysis: "x" } };
+    d.endpoints.os.label = "Completed all 12 cycles";
+    expect(run(field("analysisSet", "intention-to-treat", itt))).toEqual(["intention-to-treat on an evaluable subset"]);
+    d.endpoints.os.label = "Overall survival";
+    d.populations.part.label = "Japan subset";
+    expect(run(field("dataCut", "2019-03-14", primary))).toEqual(["primary analysis cut on a subset"]);
+  });
+
+  it("keeps a measurement count and rows that lost their section out of the baseline table", () => {
+    const tr = (label: string, x = "5 (10)", y = "4 (10)", indent = "&#160;") => `<tr><td>${indent}${label}</td><td>${x}</td><td>${y}</td></tr>`;
+    const head = (label: string) => `<tr><td>${label}</td><td/><td/></tr>`;
+    const table = (rows: string) => parseArticle(xml.replace(/<tbody>[\s\S]*<\/tbody>/, `<tbody>${rows}</tbody>`));
+    const counted = table(head("Time to dose") + tr("No. of patients", "45", "30") + tr("Median (range), mo", "8 (1-9)", "7 (1-9)"));
+    const ask = (label: string, quote: string) => ({ target: "baseline", field: label, quote, value: [{ arm: "Drug", n: 45 }] });
+    expect(checkEntries([ask("Time to dose: No. of patients", "No. of patients | 45 | 30")], base(), counted).dropped.map(x => x.reason))
+      .toEqual(["denominator row, not a category"]);
+    // One label starting with a line break between indented siblings keeps its section.
+    const broken = table(head("Subtype") + tr("Luminal") + tr("Enriched", "5 (10)", "4 (10)", "\n") + tr("Basal"));
+    expect(broken.tables[0].rows[2][0].indented).toBe(true);
+    const lost = table(["Sex", "Race"].map(h => head(h) + tr("One")).join("") + head("Occupation") + tr("Clerks", "5 (10)", "4 (10)", "") +
+      tr("Traders", "6 (12)", "6 (15)", ""));
+    const out = checkEntries([row("Clerks", 5, 10, 4, 10, "Clerks | 5 (10) | 4 (10)")], base(), lost);
+    expect(out.review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

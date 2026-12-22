@@ -42,7 +42,14 @@ export function parseArticle(xml: string): Article {
   const all = (sel: string, at: ParentNode = doc) => [...at.querySelectorAll(sel)];
   const tables = all("table-wrap").map(w => {
     const trs = all("tr", w), heads = trs.filter(tr => tr.closest("thead")).length || 1;
-    const cells = grid(trs), width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
+    const cells = grid(trs);
+    // The one label in a table that starts with a line break, between indented siblings, lost only its indent space.
+    const broken = cells.slice(heads).filter(r => /^\n\S/.test(r[0]?.raw ?? ""));
+    if (broken.length === 1) {
+      const i = cells.indexOf(broken[0]);
+      if (cells[i - 1]?.[0]?.indented && cells[i + 1]?.[0]?.indented && cells[i].slice(1).some(c => c.text)) cells[i][0].indented = true;
+    }
+    const width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
     const head = Array.from({ length: width }, (_, x) => cells.slice(0, heads)
       .flatMap(row => row.filter(c => c.column <= x && x < c.column + c.span).map(c => c.text).filter(Boolean)));
     return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads) };
@@ -142,7 +149,7 @@ const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b/i;
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
 /** The paper's own result rows, which say what part of its cohort each result is about. */
-export type PaperRow = { id?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
+export type PaperRow = { id?: string; endpointType?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
   subgroup?: { definition?: string; containedIn?: string; formedAt?: string; prespecified?: boolean } };
 const SUBSET = /sub-?(group|set)|post[ -]hoc/i;
 const ALL_ANALYSES = /\ball (\w+ )?analys[ei]s\b/i;
@@ -178,6 +185,25 @@ const rows = (d: PaperResultsV3, analysis?: string, family?: string) => (Object.
   .filter(r => (analysis !== undefined && r.analysis === analysis) || (family !== undefined && r.family === family));
 const tested = (r: Row) => (r.kind !== undefined && r.kind !== "estimate") || r.test !== undefined ||
   [...(r.groups ?? []), ...(r.estimates ?? [])].some(g => g.test !== undefined);
+
+/** Clocks and cuts of a part of the cohort, which the cohort's own median follow-up does not describe. */
+const PART = /\blandmark\b|\bby stage\b|^week \d+$|^stage [0IV]+[ABC]?$/i;
+const COMPLETION = /^complet(ed|ion of)\b|\boff-protocol\b/i;
+
+/** The wider "A or B" group a measured subgroup is one half of, when the paper has one. */
+function halfOfAnother(id: string, d: PaperResultsV3) {
+  const own = (Object.values(d.results ?? {}) as { analysis?: string; reportedSubgroup?: { definition?: string; basis?: string } }[])
+    .filter(r => r.analysis === id);
+  const pop = d.analyses[id].population;
+  return d.analyses[id].arms.length === 1 && own.length > 0 && own.every(r => {
+    const definition = r.reportedSubgroup?.definition ?? "", part = words(definition).filter(w => w !== "other"), last = part.at(-1);
+    return r.reportedSubgroup?.basis === "measured-characteristic" && !!last && !/\bor\b/i.test(definition) &&
+      Object.entries(d.populations).some(([key, p]) => {
+        const said = new Set(words(p.label));
+        return key !== pop && part.every(w => said.has(w)) && new RegExp(`\\b(${last} or|or ${last})\\b`, "i").test(p.label);
+      });
+  });
+}
 
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
@@ -220,6 +246,14 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "analysisSet" && e.value === "per-protocol" && late.length && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) &&
         late.every(r => r.analysisRole === "post-hoc" && r.comparisonContext?.comparatorKind === "concurrent-nonrandomized"))
       return "per-protocol on a post hoc split";
+    // A single-arm study's whole-population sentence does not name one half of an "A or B" cohort.
+    if (["analysisSet", "maturity"].includes(e.field) && !ALL_ANALYSES.test(e.quote) && halfOfAnother(e.id, d) &&
+        !late.every(r => words(r.reportedSubgroup!.definition ?? "").every(w => words(e.quote).includes(w)))) return "quote does not reach a half of the cohort";
+    // The final analysis's cut and event count do not belong to an interim result.
+    if (["dataCut", "maturity"].includes(e.field) && late.length && late.every(r => r.analysisRole === "interim") &&
+        e.quote.split(/(?<=\.)\s+(?=[A-Z])/).some(s => /\bfinal (analysis|OS)\b/i.test(s) && !/\binterim\b/i.test(s) &&
+          (e.field === "maturity" ? !!(e.value as { final?: boolean }).final : s.includes(String(e.value).slice(0, 4)))))
+      return "final analysis on an interim result";
     const scope = scopeOf(e.id, d, paper);
     const ep = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
     const harm = analysis.analysisSet === "safety" || !!ep?.code?.startsWith("adverse") || SAFETY.test(ep?.label ?? "");
@@ -230,6 +264,13 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if ((harm || scope.markerClaim) && scope.locations.length && floats.length && !ALL_ANALYSES.test(e.quote) &&
           !floats.some(f => f.label && scope.locations.some(l => printed(f.label).test(l)))) return "note of another table or figure";
     }
+    if (e.field === "followUp" && !ALL_ANALYSES.test(e.quote)) {
+      const names = [ep?.label ?? "", analysis.population ? d.populations[analysis.population].label : "", ...analysis.arms.map(k => d.groups[k].label)];
+      if (names.some(n => PART.test(n)) && !/\blandmark\b|\bstage\b|\bweek\b/i.test(e.quote)) return "follow-up of a wider group";
+    }
+    // A data cut named for the primary analysis of the whole trial is not shown to be a subset's.
+    if (e.field === "dataCut" && scope.subset && /\bprimary (\w+ )?analysis\b/i.test(e.quote) && !SUBSET.test(e.quote) && !scope.names(e.quote))
+      return "primary analysis cut on a subset";
     // The whole cohort's follow-up or maturity is not a stratum's. A data cutoff often is the same, so it is left to the reader and auditor.
     if (["followUp", "maturity"].includes(e.field) && (scope.stratum || scope.markerClaim) && !scope.names(e.quote))
       return "quote does not reach a stratum";
@@ -237,6 +278,11 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if (harm && !SAFETY.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a safety analysis";
       if (scope.postHoc && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a post hoc group";
       if (scope.subset && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
+      // Those with a sample to measure, or who finished or left treatment, are not named by a paper-wide sentence.
+      const ids = new Set(late.map(r => (r as { id?: string }).id));
+      const measured = paper.filter(r => ids.has(r.id));
+      if (!ALL_ANALYSES.test(e.quote) && !/biomarker|allele|complet|off-protocol/i.test(e.quote) && (COMPLETION.test(ep?.label ?? "") ||
+          (!/^time to\b|surviv/i.test(ep?.label ?? "") && measured.length && measured.every(r => r.endpointType === "biomarker")))) return "intention-to-treat on an evaluable subset";
     }
     if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
@@ -309,6 +355,15 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   const heading = (r: Cell[]) => !!r[0]?.text && r.slice(1).every(c => !c.text);
   const flat = !t.rows.some(r => r[0]?.indented && r[0].text);
   if (!header && flat && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
+  // In a table that indents its other sections, a later heading with two or more unindented counts under it has lost them.
+  if (!header && !row[0].indented && !/%/.test(row[0].name)) {
+    let k = i - 1;
+    while (k > 0 && !t.rows[k][0]?.indented && !heading(t.rows[k])) k--;
+    const sections = t.rows.filter((r, n) => heading(r) && t.rows[n + 1]?.[0]?.indented).length;
+    if (k > 0 && sections >= 2 && heading(t.rows[k]) && !t.rows[k + 1]?.[0]?.indented && !t.rows[k + 2]?.[0]?.indented &&
+        t.rows.slice(k + 1, k + 3).every(r => r.slice(1).some(c => COUNT.test(c.text.replace(/\s*\(/, " (")))))
+      return review("row under a heading the table does not indent");
+  }
   if (!header && /^(\d+|yes|no|nos|other|unknown|missing|not reported|high|intermediate|low)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   // The same words on two rows of one table mean the section that told them apart was lost.
   if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
@@ -318,6 +373,13 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
     return drop("median or mean, not a count");
+  // "No. of patients" beside a median is how many had the measurement, not a category of it.
+  if (header && /^(no\.?|number) of (patients|participants)$/i.test(level)) {
+    let from = i, to = i;
+    while (t.rows[from - 1]?.[0]?.indented) from--;
+    while (t.rows[to + 1]?.[0]?.indented) to++;
+    if (t.rows.slice(from, to + 1).some(r => /^(median|mean)\b/i.test(r[0].name))) return drop("denominator row, not a category");
+  }
   if (OUTCOME_ROW.test(printedAs)) return drop("outcome after randomisation, not a baseline variable");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {

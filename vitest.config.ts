@@ -15,4 +15,6 @@ export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname, "
     // eval-v4-bias 328 -> 255 s, record-sections 168 -> 129 s, a11y 223 -> 204 s. It changes speed, not results.
     execArgv: ["--max-semi-space-size=128"],
     // The machine is shared and often loaded; whole-corpus tests need more than the 5 s default.
+    // convex-mirror runs as a package under Bun in CI, including its cutover tests.
+    exclude: ["packages/convex-mirror/**"],
     testTimeout: 30_000, include: ["src/**/*.test.ts", "scripts/**/*.test.ts", "packages/*/src/**/*.test.ts"] } });

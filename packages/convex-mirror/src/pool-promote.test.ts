@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+const runner = process.versions.bun ? "bun:test" : "vitest";
+const { describe, expect, it }: typeof import("vitest") = await import(runner);
 import type { Edition } from "../../../src/lib/convex-edition";
 import type { LoadedBundle, PoolBundle } from "../../../src/lib/pool-bundle";
 import { planPromotion } from "./pool-promote";

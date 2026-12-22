@@ -6,13 +6,33 @@ export function squash(text: string) {
 
 const noteRef = 'xref[ref-type="table-fn"], xref[ref-type="fn"]';
 
+/** Whether a superscript is the exponent of a power of ten, given the text before it. */
+const tenPower = (base: string, power: string) => /(?:^|[^\d.,])10$/.test(base.trimEnd()) && /^[+−–-]?\s?\d{1,3}$/.test(power.trim());
+
+/** Write powers of ten as 10^9. textContent would read 10<sup>9</sup> as 109. */
+export function markPowers(root: Element | DocumentFragment) {
+  for (const el of root.querySelectorAll("sup")) {
+    if (el.textContent?.startsWith("^") || el.querySelector(noteRef)) continue;
+    if (tenPower(el.previousSibling?.textContent ?? "", el.textContent ?? "")) el.prepend("^");
+  }
+}
+
+/** The same text as it was extracted before powers were marked, to replay older quotes. */
+export const flattenPowers = (text: string) => text.replace(/(?<=10)\^(?=[+−–-]?\d)/g, "");
+
 /** Preserve superscript boundaries before textContent loses them. Keep the old
  * spelling only for replaying whole cells quoted before this change. */
 export function prepareTableCells(root: Element) {
   const legacy = new Map<Element, string>();
   for (const el of root.querySelectorAll(`sup, ${noteRef}, fn`)) {
     const cell = el.closest("td, th");
-    if (!cell || el.parentElement?.closest(`sup, ${noteRef}, fn`)) continue;
+    if (el.parentElement?.closest(`sup, ${noteRef}, fn`)) continue;
+    if (!cell) {
+      // Outside tables only powers of ten are marked. Other superscripts stay joined, as quoted before.
+      if (el.matches("sup") && !el.querySelector(noteRef) &&
+          tenPower(el.previousSibling?.textContent ?? "", el.textContent ?? "")) el.prepend("^");
+      continue;
+    }
     if (!legacy.has(cell)) {
       // The verifier has always extracted inline notes separately.
       const original = cell.querySelector("fn") ? cell.cloneNode(true) as Element : cell;

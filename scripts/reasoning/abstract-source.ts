@@ -8,6 +8,7 @@ import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { markPowers } from "./jats-text";
 import { resultLocator, type HeaderQuote } from "./result-locator";
 
 type Provider = "europepmc" | "pubmed";
@@ -28,9 +29,11 @@ export function parsePins(value: string) {
 
 type Metadata = { pmcid?: string; authorManuscript?: boolean };
 type ReviewMetadata = { pmcid?: string; headedText?: string };
+// The pinned text and hash keep the flattened spelling; `marked` writes powers of ten as 10^9.
+type Marked = { marked?: string };
 type Hit = { source: string; pmid: string; pmcid?: string; authMan?: string; abstractText?: string };
 
-async function readAbstract(pmid: string, provider: Provider, request: Request, metadata: Metadata, review?: ReviewMetadata) {
+async function readAbstract(pmid: string, provider: Provider, request: Request, metadata: Metadata, review?: ReviewMetadata, out: Marked = {}) {
   const { JSDOM } = await import("jsdom");
   const url = provider === "europepmc"
     ? `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:${pmid}%20AND%20SRC:MED&resultType=core&format=json`
@@ -58,7 +61,10 @@ async function readAbstract(pmid: string, provider: Provider, request: Request, 
       review.headedText = headed.textContent?.trim();
     }
     for (const heading of headings) heading.replaceWith(" ");
-    return fragment.textContent?.trim();
+    const flat = fragment.textContent?.trim();
+    markPowers(fragment);
+    out.marked = fragment.textContent?.trim();
+    return flat;
   }
   const dom = new JSDOM(await res.text(), { contentType: "text/xml" });
   try {
@@ -69,8 +75,12 @@ async function readAbstract(pmid: string, provider: Provider, request: Request, 
     const pmcid = ids?.querySelector('ArticleId[IdType="pmc"]')?.textContent?.trim();
     if (pmcid && /^PMC[1-9]\d*$/.test(pmcid)) metadata.pmcid = pmcid;
     if (ids?.querySelector('ArticleId[IdType="mid"]')?.textContent?.trim()) metadata.authorManuscript = true;
-    return [...article.querySelectorAll(":scope > MedlineCitation > Article > Abstract > AbstractText")]
-      .map(part => part.textContent?.trim()).filter(Boolean).join(" ");
+    const parts = [...article.querySelectorAll(":scope > MedlineCitation > Article > Abstract > AbstractText")];
+    const read = () => parts.map(part => part.textContent?.trim()).filter(Boolean).join(" ");
+    const flat = read();
+    for (const part of parts) markPowers(part);
+    out.marked = read();
+    return flat;
   } finally { dom.window.close(); }
 }
 
@@ -88,13 +98,14 @@ export async function fetchAbstract(pmid: string, request: Request = fetch, pin?
   const providers: Provider[] = pin ? [pin.provider] : ["europepmc", "pubmed"];
   for (const provider of providers) {
     try {
-      const text = await readAbstract(pmid, provider, request, metadata, review);
+      const out: Marked = {};
+      const text = await readAbstract(pmid, provider, request, metadata, review, out);
       // An identified article may have full text but no abstract.
       if (review) review.pmcid = metadata.pmcid;
       if (!text) throw Error("empty abstract");
       const hash = sha256(text);
       if (pin && hash !== pin.sha256) throw Error("abstract SHA-256 differs from assignment");
-      return { ...metadata, text, provider, sha256: hash };
+      return { ...metadata, text, marked: out.marked, provider, sha256: hash };
     } catch (error) {
       errors.push(provider + ": " + (error instanceof Error ? error.message : "fetch failed"));
     }
@@ -116,7 +127,7 @@ export function checkAbstractRow(pmid: string, id: string, row: AbstractRow, doc
   const valid = row.source.section === "abstract" && !row.contextHeader && !row.source.tableHeader;
   return abstractQuotes(id, row).map(({ id: result, location, text }) => ({
     pmid, pmcid: doc.pmcid, provider: doc.provider, sha256: doc.sha256, result, location, quoteHash: sha256(text),
-    status: valid && (!location || /^abstract\b/i.test(location)) && text.trim() && doc.text.includes(text)
+    status: valid && (!location || /^abstract\b/i.test(location)) && text.trim() && (doc.text.includes(text) || !!doc.marked?.includes(text))
       ? "matched-abstract" as const : "mismatch" as const,
   }));
 }
@@ -137,7 +148,7 @@ async function main() {
           if (c.status === "mismatch") { console.error(pmid, c.result, c.status); process.exitCode = 1; }
         }
       }
-    } else console.log(pmid, doc.provider, doc.sha256, "\n" + doc.text);
+    } else console.log(pmid, doc.provider, doc.sha256, "\n" + (doc.marked ?? doc.text));
     await delay(400);
   }
 }

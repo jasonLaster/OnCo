@@ -21,8 +21,9 @@ export async function reviewSources(pmid: string, request: Request = fetch, revi
   const sources: Source[] = [];
   const errors: string[] = [];
   try {
-    const { text, provider, sha256 } = await fetchAbstract(pmid, request, undefined, metadata);
+    const { text, marked, provider, sha256 } = await fetchAbstract(pmid, request, undefined, metadata);
     sources.push({ section: "abstract", provider, sha256, text });
+    if (marked && marked !== text) sources.push({ section: "abstract", provider, sha256, text: marked });
   } catch (error) {
     errors.push(String(error));
   }
@@ -45,6 +46,8 @@ export async function reviewSources(pmid: string, request: Request = fetch, revi
       const { provider, sha256, article } = full;
       for (const text of article.abstracts) sources.push({ section: "abstract", provider, sha256, text });
       sources.push({ section: "full-text", provider, sha256, text: article.verbatim });
+      // The same article with powers of ten written as 10^9.
+      if (article.text.includes("10^")) sources.push({ section: "full-text", provider, sha256, text: article.text });
     } else errors.push(full.error);
   }
   return { pmid, pmcid, sources, errors };

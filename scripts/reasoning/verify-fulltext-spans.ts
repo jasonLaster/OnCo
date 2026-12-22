@@ -21,7 +21,7 @@ import { convexEdition } from "../../src/lib/convex-edition";
 import { loadPoolBundles, poolOverlayPaths } from "../../src/lib/pool-bundle";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { detachTableNote, prepareTableCells, squash } from "./jats-text";
+import { detachTableNote, flattenPowers, markPowers, prepareTableCells, squash } from "./jats-text";
 import { resultLocator, resultQuotes } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
@@ -109,8 +109,11 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
         block.before(" ");
         block.after(" ");
       }
-      return el.textContent ?? "";
-    });
+      const flat = el.textContent ?? "";
+      const copy = el.cloneNode(true) as Element;
+      markPowers(copy);
+      return [...new Set([flat, copy.textContent ?? ""])];
+    }).flat();
     for (const el of article.querySelectorAll("abstract, trans-abstract, ref-list, sub-article, response")) el.remove();
     const supplements = manifest(article);
     const version = content(article.querySelector(':scope > front > article-meta > article-id[pub-id-type="pmcid-ver"]'));
@@ -161,7 +164,9 @@ export function normalizeFullTextXml(xml: string, expected?: DocumentId): string
 /** Never join ellipsis fragments, reorder numbers, change signs or fold case.
  * A partial digit sequence at either end must not turn 120 into 12. */
 export function matchesFullTextSpan(text: string, normalizedArticle: string): boolean {
-  return matchesLiteralSpan(normalize(text), normalizedArticle);
+  const span = normalize(text);
+  // A quote taken before powers of ten were marked still reads 109 for 10^9.
+  return matchesLiteralSpan(span, normalizedArticle) || matchesLiteralSpan(span, flattenPowers(normalizedArticle));
 }
 
 /** Compare already-normalised strings without substituting any characters. */

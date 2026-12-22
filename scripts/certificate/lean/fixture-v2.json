@@ -1,0 +1,228 @@
+{
+  "format": "onco-cert-input-v2",
+  "edition": {
+    "seq": 47,
+    "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "model": "fixture-v1",
+  "claims": [
+    {
+      "id": "fx-surgery-os",
+      "tier": "moderate",
+      "premises": [
+        "fx-surgery-design",
+        "fx-surgery-mechanism"
+      ],
+      "disputes": [
+        "fx-res-overlap"
+      ],
+      "defeaters": [],
+      "refuters": [
+        {
+          "result": "fx-res-overlap",
+          "relation": "excludes",
+          "harder": false,
+          "gaps": [],
+          "kernelAnswered": true
+        }
+      ],
+      "kernelStatus": "answered"
+    },
+    {
+      "id": "fx-surgery-design",
+      "tier": "high",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": "unchallenged"
+    },
+    {
+      "id": "fx-surgery-mechanism",
+      "tier": "untested",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": "unchallenged"
+    },
+    {
+      "id": "fx-targeted-pfs",
+      "tier": "low",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [
+        {
+          "result": "fx-res-subgroup",
+          "relation": "excludes",
+          "harder": false,
+          "gaps": [
+            "population"
+          ],
+          "kernelAnswered": false
+        }
+      ],
+      "kernelStatus": "qualified"
+    },
+    {
+      "id": "fx-chemo-os",
+      "tier": "moderate",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": null
+    }
+  ],
+  "supports": {},
+  "options": [
+    {
+      "id": "fx-opt-surgery",
+      "argumentsFor": [
+        "fx-surgery-os",
+        "fx-targeted-pfs"
+      ],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "supported"
+        }
+      ]
+    },
+    {
+      "id": "fx-opt-chemo",
+      "argumentsFor": [
+        "fx-chemo-os"
+      ],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "uncertain"
+        },
+        {
+          "index": 1,
+          "verdict": "supported"
+        }
+      ]
+    },
+    {
+      "id": "fx-opt-observe",
+      "argumentsFor": [],
+      "branches": [
+        {
+          "index": 0,
+          "verdict": "uncertain"
+        }
+      ]
+    }
+  ],
+  "derivation": {
+    "grades": {
+      "fx-surgery-os": {
+        "start": "high",
+        "withoutSearch": "moderate",
+        "steps": [
+          1
+        ],
+        "effect": true
+      },
+      "fx-surgery-design": {
+        "start": "high",
+        "withoutSearch": "high",
+        "steps": [
+          0
+        ],
+        "effect": true
+      },
+      "fx-surgery-mechanism": {
+        "start": "untested",
+        "withoutSearch": "untested",
+        "steps": [
+          0
+        ],
+        "effect": true
+      },
+      "fx-targeted-pfs": {
+        "start": "low",
+        "withoutSearch": "low",
+        "steps": [
+          0
+        ],
+        "effect": true
+      },
+      "fx-chemo-os": {
+        "start": "moderate",
+        "withoutSearch": "moderate",
+        "steps": [
+          0
+        ],
+        "effect": true
+      }
+    },
+    "cases": {
+      "fx-opt-surgery": {
+        "against": [],
+        "branches": [
+          {
+            "eligibility": "applies",
+            "open": 0,
+            "dominance": [
+              [
+                "fx-opt-surgery",
+                "fx-opt-chemo"
+              ]
+            ],
+            "comparisons": [
+              [
+                "fx-opt-chemo",
+                "fx-opt-surgery",
+                [
+                  "fx-surgery-os"
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "fx-opt-chemo": {
+        "against": [],
+        "branches": [
+          {
+            "eligibility": "applies",
+            "open": 1,
+            "dominance": [],
+            "comparisons": []
+          },
+          {
+            "eligibility": "applies",
+            "open": 0,
+            "dominance": [],
+            "comparisons": []
+          }
+        ]
+      },
+      "fx-opt-observe": {
+        "against": [],
+        "branches": [
+          {
+            "eligibility": "applies",
+            "open": 0,
+            "dominance": [],
+            "comparisons": []
+          }
+        ]
+      }
+    },
+    "cuts": [
+      [
+        "early",
+        null
+      ],
+      [
+        "late",
+        "early"
+      ]
+    ]
+  }
+}

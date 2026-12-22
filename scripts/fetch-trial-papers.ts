@@ -107,7 +107,7 @@ const registryKind = (id: string) => (id.match(/^[A-Za-z]+/)?.[0] ?? "EU").toUpp
 const PRECLINICAL_ABSTRACT =/\b(mice|murine|xenografts?|in vitro|in vivo|cell lines?|preclinical|tumou?r-bearing|organoids?)\b/i;
 /** Remove markup only: a real tag starts with a letter or slash and holds no other angle bracket, so "p<0.05" survives. */
 const TAG_RE = /<\/?[a-zA-Z][^<>]*>/g;
-const clean = (s: string) => decodeEntities(s).replace(TAG_RE, " ").replace(/\s+/g, " ").trim().replace(/\s+([,.;:)])/g, "$1"); // entities first: Europe PMC encodes <i> and <sup> as &lt;i&gt;
+const clean = (s: string) => decodeEntities(s).replace(/(?<![\d.,])10\s*<sup>\s*([+−–-]?\s?\d{1,3})\s*<\/sup>/g, "10^$1").replace(TAG_RE, " ").replace(/\s+/g, " ").trim().replace(/\s+([,.;:)])/g, "$1"); // entities first: Europe PMC encodes <i> and <sup> as &lt;i&gt;
 /** House style forbids em and en dashes in rendered text: a dash between numbers reads "to", elsewhere a comma. */
 const houseDashes = (s: string) => s.replace(/(\d)\s*[–—]\s*(\d)/g, "$1 to $2").replace(/\s*[–—]\s*/g, ", ").replace(/\bas of\b/gi, "at");
 /** Structured abstracts arrive as <h4>Heading</h4>text; keep the headings as labels and the sections as paragraphs. */

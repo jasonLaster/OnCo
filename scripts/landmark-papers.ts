@@ -93,6 +93,7 @@ export function jatsToText(s?: string): string | undefined {
   if (!s) return undefined;
   const t = decodeEntities(s
     .replace(/<jats:title>\s*Abstract\s*<\/jats:title>/i, "")
+    .replace(/(?<![\d.,])10\s*<jats:sup>\s*([+−–-]?\s?\d{1,3})\s*<\/jats:sup>/g, "10^$1")
     .replace(/<jats:sup>\s*[\d,–-]+\s*<\/jats:sup>/g, "")
     .replace(/\s*<jats:(sub|sup)>\s*([^<]*?)\s*<\/jats:\1>/g, "$2")
     .replace(/<[^>]+>/g, " "))

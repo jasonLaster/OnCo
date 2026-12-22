@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
-import { selectTable, squash } from "./jats-text";
+import { markPowers, selectTable, squash } from "./jats-text";
 import { resultQuotes } from "./result-locator";
 import { inventory, digestOf, spaceFigureCaptions } from "./region-inventory";
 import { JSDOM } from "jsdom";
@@ -159,6 +159,7 @@ function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"
   const doc = dom.window.document;
   const article = doc.querySelector("article");
   if (!article) throw new Error("no <article>");
+  markPowers(article);
   const meta = article.querySelector("front > article-meta");
   const title = squash(meta?.querySelector("title-group > article-title")?.textContent ?? "");
   const journal = squash(article.querySelector("front journal-title")?.textContent ?? "");

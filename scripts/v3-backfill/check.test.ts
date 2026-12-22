@@ -250,6 +250,155 @@ describe("v3 backfill gate", () => {
       .dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
   });
 
+  it("drops batches 15 to 18's borrowed values", () => {
+    const fu = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const followUp = field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, fu);
+    const final = "At the interim analysis there were 90 deaths. As of March 14, 2019, a final analysis of OS was carried out.";
+    const itt = "Efficacy and safety analyses of overall survival were done in the intention-to-treat population.";
+    const efficacy = "The efficacy-assessable population included all treated patients.";
+    const primary = "The data cutoff for the primary OS analysis was March 14, 2019.";
+    const body = parseArticle(xml.replace("<p>", `<p>${[final, itt, efficacy, primary].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, Record<string, unknown>>; endpoints: Record<string, { label: string }>;
+      populations: Record<string, { label: string }>; results: Record<string, object> };
+    const run = (raw: unknown) => checkEntries([raw], d as never, body).dropped.map(x => x.reason);
+    d.endpoints.os.label = "Disease-free survival by stage";
+    expect(run(followUp)).toEqual(["follow-up of a wider group"]);
+    d.endpoints.os.label = "Overall survival";
+    d.results = { r: { analysis: "x", analysisRole: "interim" } };
+    expect(run(field("dataCut", "2019-03-14", final))).toEqual(["final analysis on an interim result"]);
+    expect(run(field("maturity", { final: true }, final))).toEqual(["final analysis on an interim result"]);
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "FGFR2 fusions", basis: "measured-characteristic" } } };
+    d.populations = { part: { label: "Adults with FGFR2 fusions" }, all: { label: "Adults with FGFR2 fusions or rearrangements" } };
+    d.analyses.x = { ...d.analyses.x, arms: ["a"], population: "part" };
+    expect(run(field("analysisSet", "evaluable", efficacy))).toEqual(["quote does not reach a half of the cohort"]);
+    d.results = { r: { analysis: "x" } };
+    d.endpoints.os.label = "Completed all 12 cycles";
+    expect(run(field("analysisSet", "intention-to-treat", itt))).toEqual(["intention-to-treat on an evaluable subset"]);
+    d.endpoints.os.label = "Overall survival";
+    d.populations.part.label = "Japan subset";
+    expect(run(field("dataCut", "2019-03-14", primary))).toEqual(["primary analysis cut on a subset"]);
+  });
+
+  it("keeps a measurement count and rows that lost their section out of the baseline table", () => {
+    const tr = (label: string, x = "5 (10)", y = "4 (10)", indent = "&#160;") => `<tr><td>${indent}${label}</td><td>${x}</td><td>${y}</td></tr>`;
+    const head = (label: string) => `<tr><td>${label}</td><td/><td/></tr>`;
+    const table = (rows: string) => parseArticle(xml.replace(/<tbody>[\s\S]*<\/tbody>/, `<tbody>${rows}</tbody>`));
+    const counted = table(head("Time to dose") + tr("No. of patients", "45", "30") + tr("Median (range), mo", "8 (1-9)", "7 (1-9)"));
+    const ask = (label: string, quote: string) => ({ target: "baseline", field: label, quote, value: [{ arm: "Drug", n: 45 }] });
+    expect(checkEntries([ask("Time to dose: No. of patients", "No. of patients | 45 | 30")], base(), counted).dropped.map(x => x.reason))
+      .toEqual(["denominator row, not a category"]);
+    // One label starting with a line break between indented siblings keeps its section.
+    const broken = table(head("Subtype") + tr("Luminal") + tr("Enriched", "5 (10)", "4 (10)", "\n") + tr("Basal"));
+    expect(broken.tables[0].rows[2][0].indented).toBe(true);
+    const lost = table(["Sex", "Race"].map(h => head(h) + tr("One")).join("") + head("Occupation") + tr("Clerks", "5 (10)", "4 (10)", "") +
+      tr("Traders", "6 (12)", "6 (15)", ""));
+    const out = checkEntries([row("Clerks", 5, 10, 4, 10, "Clerks | 5 (10) | 4 (10)")], base(), lost);
+    expect(out.review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
+  });
+
+  it("holds rows a table note or a broken indent changes the meaning of, and P-value text where none is printed", () => {
+    const raws = [row("Sex: Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)")];
+    const noted = xml.replace("<td>Sex</td>", "<td>Sex<sup>‡</sup></td>").replace("</table>",
+      "</table><table-wrap-foot><fn><label>‡</label><p>Excludes 12 patients randomly assigned but withdrawn before surgery.</p></fn></table-wrap-foot>");
+    expect(checkEntries(raws, base(), parseArticle(noted)).dropped.map(x => x.reason)).toEqual(["table note gives a smaller denominator"]);
+    const operative = noted.replace("<td>Sex<sup>‡</sup></td>", "<td>Operative data</td>");
+    expect(checkEntries([row("Operative data: Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)")], base(), parseArticle(operative)).dropped.map(x => x.reason))
+      .toEqual(["outcome after randomisation, not a baseline variable"]);
+    const inverted = xml.replace("<tr><td>Receptor positive", "<tr><td>&#160;Stage</td><td/><td/></tr><tr><td>Receptor positive");
+    expect(checkEntries([row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")], base(), parseArticle(inverted))
+      .review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
+    const d = base() as never as { subgroupFamilies: object; results: object };
+    d.subgroupFamilies = { f: { analysis: "x" } };
+    d.results = { r: { analysis: "x", kind: "contrast", supersedes: "old" } };
+    const family = field("multiplicity", "Nominal", "Nominal P values are presented, no adjustments for multiple testing.", "f");
+    expect(checkEntries([{ ...family, target: "subgroupFamily" }], d as never, parseArticle(xml.replace("<p>",
+      "<p>Nominal P values are presented, no adjustments for multiple testing. "))).dropped.map(x => x.reason))
+      .toEqual(["no printed P value for multiplicity"]);
+  });
+
+  it("keeps a raised power of ten, and holds rows under a spanning label", () => {
+    const raised = xml.replace("Receptor positive", "Under 10<sup>3</sup>");
+    const out = checkEntries([row("Under 103", 5, 10, 4, 10, "Under 103 | 5 (10) | 4 (10)")], base(), parseArticle(raised));
+    expect(out.entries.map(e => e.target === "baseline" && e.level)).toEqual(["Under 10^3", "Under 10^3"]);
+    const spanned = xml.replace("<tr><td>Receptor positive</td>",
+      `<tr><td rowspan="2">Site of relapse</td><td>Local</td><td>1 (2)</td><td>1</td></tr><tr><td>Peritoneum</td>`);
+    expect(checkEntries([row("Peritoneum", 5, 10, 4, 10, "Peritoneum | 5 (10) | 4 (10)")], base(), parseArticle(spanned))
+      .review.map(x => x.reason)).toEqual(["row under a spanning label"]);
+  });
+
+  it("drops the arm a left-out patient note counts short, keeping the other", () => {
+    const short = xml.replace("<tr><td>Receptor positive</td><td>5 (10)</td>",
+      "<tr><td>Source<sup>a</sup></td><td/><td/></tr><tr><td>Blood</td><td>25 (51.0)</td><td>20 (50.0)</td></tr><tr><td>Marrow</td><td>5 (10.0)</td>")
+      .replace("</table>", "</table><table-wrap-foot><p><sup>a</sup>One patient who withdrew was not included</p></table-wrap-foot>");
+    const out = checkEntries([row("Marrow", 5, 10, 4, 10, "Marrow | 5 (10.0) | 4 (10)")], base(), parseArticle(short));
+    expect(out.entries.map(e => e.target === "baseline" && e.arm)).toEqual(["Placebo"]);
+    expect(out.dropped.map(x => x.reason)).toEqual(["a sibling row is counted out of fewer patients"]);
+  });
+
+  it("keeps a subgroup off the trial's final readout, and a classification off an outcome's clock", () => {
+    const final = "At the final analysis of pathological response, pCR rates were high.";
+    const primary = "The primary outcome was obstruction after randomisation.";
+    const a = parseArticle(xml.replace("<p>", `<p>${final} ${primary} </p><p>`));
+    const d = base() as never as { results: object; endpoints: { os: { label: string } } };
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "PD-L1 below 1%" } } };
+    d.endpoints.os.label = "High-risk classification";
+    (d as never as { analyses: { x: { timeOrigin?: string } } }).analyses.x.timeOrigin = undefined;
+    expect(checkEntries([field("maturity", { final: true }, final), field("timeOrigin", "randomization", primary)], d as never, a)
+      .dropped.map(x => x.reason)).toEqual(["final analysis cut on a subset", "another outcome's definition"]);
+  });
+
+  it("drops an arm whose sibling is 100% of fewer patients, or whose note states its own size", () => {
+    const short = xml.replace("<tr><td>Receptor positive</td><td>5 (10)</td>",
+      "<tr><td>Status</td><td/><td/></tr><tr><td>&#160;High</td><td>48 (100.0)</td><td>20 (50.0)</td></tr><tr><td>&#160;Low</td><td>0 (0)</td>");
+    const out = checkEntries([row("Status: Low", 0, 0, 4, 10, "Low | 0 (0) | 4 (10)")], base(), parseArticle(short));
+    expect(out.entries.map(e => e.target === "baseline" && e.arm)).toEqual(["Placebo"]);
+    expect(out.dropped.map(x => x.reason)).toEqual(["a sibling row is counted out of fewer patients"]);
+    const noted = xml.replace("<tr><td>Receptor positive</td>", "<tr><td>Receptor positive<sup>a</sup></td>")
+      .replace("</table>", "</table><table-wrap-foot><p><sup>a</sup>n = 48 in the drug arm and n = 40 in the placebo arm</p></table-wrap-foot>");
+    const sized = checkEntries([row("Receptor positive", 5, 10, 4, 10, "Receptor positivea | 5 (10) | 4 (10)")], base(), parseArticle(noted));
+    expect(sized.entries.map(e => e.target === "baseline" && e.arm)).toEqual(["Placebo"]);
+    expect(sized.dropped.map(x => x.reason)).toEqual(["table note gives a smaller denominator"]);
+  });
+
+  it("keeps the cohort's follow-up off a comparison of levels that leave patients out", () => {
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const d = base() as never as { groups: Record<string, object>; analyses: { x: { arms: string[]; population?: string; followUp?: unknown } }; results: object; populations: object };
+    Object.assign(d.groups, { hi: { label: "High", basis: "measured-characteristic" }, lo: { label: "Low", basis: "measured-characteristic" } });
+    Object.assign(d.analyses.x, { arms: ["hi", "lo"], population: "p", followUp: undefined });
+    d.populations = { p: { label: "All patients" } };
+    const level = (definition: string, n: number) => ({ n, reportedSubgroup: { definition, parent: { id: "p" } } });
+    const run = (low: number) => {
+      d.results = { all: { population: "p", n: 100 }, hi: level("High", 40), lo: level("Low", low) };
+      return checkEntries([field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote)], d as never, parseArticle(xml)).dropped.map(x => x.reason);
+    };
+    expect(run(55)).toEqual(["follow-up of the whole cohort on those with a known value"]);
+    expect(run(60)).toEqual([]);
+  });
+
+  it("drops the header count of those asked over its Yes and No rows", () => {
+    const asked = xml.replace("<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr>",
+      "<tr><td>Mutation, No.</td><td>30</td><td>25</td></tr><tr><td>&#160;Yes</td><td>20 (66.7)</td><td>10 (40.0)</td></tr>");
+    const out = checkEntries([row("Mutation, No.", 30, undefined, 25, undefined, "Mutation, No. | 30 | 25")], base(), parseArticle(asked));
+    expect(out.entries).toEqual([]);
+    expect(out.dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
+  });
+
+  it("keeps the cohort's follow-up and maturity off rows only the result names as one level's", () => {
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const d = base() as never as { analyses: { x: { population?: string; followUp?: unknown } }; results: object; populations: object };
+    Object.assign(d.analyses.x, { population: "p", followUp: undefined });
+    d.populations = { p: { label: "All patients" } };
+    const level = { analysis: "x", population: "p", reportedSubgroup: { definition: "Low burden" } };
+    const run = (results: object, basis: "quoted" | "inferred") => {
+      d.results = results;
+      return checkEntries([{ ...field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote), basis }],
+        d as never, parseArticle(xml)).dropped.map(x => x.reason);
+    };
+    for (const basis of ["quoted", "inferred"] as const)
+      expect(run({ all: { population: "p" }, low: level }, basis)).toEqual(["cohort value on a level's rows"]);
+    expect(run({ all: { analysis: "x", population: "p" }, low: level }, "quoted")).toEqual([]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

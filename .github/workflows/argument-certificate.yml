@@ -1,0 +1,76 @@
+name: Argument certificate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - convex-edition.lock.json
+      - src/data/reasoning/**
+      - src/lib/reasoning/**
+      - scripts/certificate/**
+      - .github/workflows/argument-certificate.yml
+  pull_request:
+    paths:
+      - convex-edition.lock.json
+      - src/data/reasoning/**
+      - src/lib/reasoning/**
+      - scripts/certificate/**
+      - .github/workflows/argument-certificate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  certificate:
+    name: Lean and independent checker (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    env:
+      OUT: ${{ github.workspace }}/certificate-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run convex:materialize
+      - name: Compare fresh exports and check every model independently
+        run: bash scripts/certificate/export-twice.sh "$OUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/lean-4.37.1-linux.tar.zst
+          key: lean-4.37.1-linux-x64-dd354d8f
+      - name: Verify and unpack the pinned Lean release
+        run: |
+          archive="$HOME/lean-4.37.1-linux.tar.zst"
+          if [ ! -f "$archive" ]; then
+            curl -fL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          fi
+          echo "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Test malformed inputs, vetoes and receipt isolation
+        working-directory: scripts/certificate
+        run: |
+          python3 -I checker2/test_check.py
+          python3 -I lean/test_lean_cert.py
+          python3 -I test_pipeline.py
+      - name: Prove each model and reconcile receipts
+        run: |
+          set -o pipefail
+          export ONCO_RECEIPTS_DIR="$OUT/receipts"
+          scripts/certificate/lean/run-all.sh "$OUT/inputs" | tee "$OUT/build.log"
+          python3 -I scripts/certificate/reconcile.py "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: argument-certificate-${{ github.sha }}
+          path: |
+            certificate-run/inputs
+            certificate-run/receipts
+            certificate-run/checker.json
+            certificate-run/build.log
+            certificate-run/summary.json
+          retention-days: 21

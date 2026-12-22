@@ -1,0 +1,1011 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "clinical-evidence-dec22",
+  "wave": "correction",
+  "entities": [
+    {
+      "id": "checkmate-214",
+      "kind": "trial",
+      "name": "CheckMate 214",
+      "aka": [],
+      "tldr": "CheckMate 214 is the trial that brought dual immunotherapy to kidney cancer, with a survival advantage still visible eight years later and a fifth of patients in long-term remission.",
+      "summary": "CheckMate 214, trial NCT02231749 sponsored by Bristol Myers Squibb and reported in 2018, brought dual immunotherapy to kidney cancer, with a survival advantage still visible eight years later and a fifth of patients in long-term remission. It randomised 1,096 patients with untreated advanced clear-cell renal cell carcinoma to nivolumab plus ipilimumab or sunitinib, met its primary overall survival endpoint in intermediate and poor-risk patients with durable benefit at eight years and at the final analysis after a median 9.3 years (overall survival hazard ratio 0.71 in all patients and 0.69 in intermediate and poor-risk patients), produced complete responses in about an eighth of patients, many lasting off treatment, and led to FDA approval in April 2018, while favourable-risk patients showed no significant survival gain (final hazard ratio 0.80, 95% CI 0.59 to 1.09). It is the comparator for every later first-line trial, and no head-to-head between IO-IO and IO-TKI exists, which is the open question.",
+      "status": "positive",
+      "asOf": "2026-09-07",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02231749",
+          "url": "https://clinicaltrials.gov/study/NCT02231749"
+        },
+        {
+          "label": "CheckMate 214 final analysis, median follow-up 9.3 years (Annals of Oncology 2026)",
+          "url": "https://doi.org/10.1016/j.annonc.2026.02.017"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "rcc",
+        "clear-cell-rcc"
+      ],
+      "sections": [],
+      "technologies": [
+        "checkpoint-inhibitor"
+      ],
+      "targets": [],
+      "drugs": [
+        "nivolumab",
+        "ipilimumab",
+        "sunitinib"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "imdc-risk"
+      ],
+      "trials": [],
+      "people": [
+        "robert-motzer",
+        "laurence-albiges"
+      ],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-checkmate-214-hrqol-os-2024",
+        "paper-checkmate-214-conditional",
+        "paper-checkmate-214-8-year-annonc-2024",
+        "paper-checkmate-214-final-annonc-2026",
+        "paper-checkmate-214-tfs-5-year",
+        "paper-tomita-checkmate-214-japanese-rcc-2020"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT02231749",
+      "phase": "3",
+      "setting": "Untreated advanced clear-cell RCC: nivolumab + ipilimumab vs sunitinib",
+      "sponsor": "BMS",
+      "participation": [
+        {
+          "nct": "NCT02231749",
+          "source": "https://clinicaltrials.gov/study/NCT02231749",
+          "fetchedAt": "2026-10-07T16:52:41.601Z",
+          "studySha256": "014d42debe0099de45190cf89632c7feba675fbbe48be85f78ed5c49b69a13c3",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2026-05-27",
+          "leadSponsor": "Bristol-Myers Squibb",
+          "collaboratorCount": 1,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 1096,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 189,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Argentina",
+            "Australia",
+            "Austria",
+            "Belgium",
+            "Brazil",
+            "Canada",
+            "Chile",
+            "Colombia",
+            "Czechia",
+            "Denmark",
+            "Finland",
+            "France",
+            "Germany",
+            "Hungary",
+            "Ireland",
+            "Israel",
+            "Italy",
+            "Japan",
+            "Mexico",
+            "Netherlands",
+            "Poland",
+            "South Korea",
+            "Spain",
+            "Sweden",
+            "Taiwan",
+            "Turkey (Türkiye)",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "result": "After a median 9.3 years of follow-up, overall survival favoured nivolumab plus ipilimumab over sunitinib in all randomised patients (HR 0.71) and in the intermediate or poor risk group (HR 0.69).",
+      "started": "2014-10-16",
+      "startedType": "actual",
+      "yearReported": 2018,
+      "enrolled": 1096,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Overall survival at 108 months, intermediate or poor risk (final analysis)",
+          "primary": true,
+          "unit": "%",
+          "arms": [
+            {
+              "name": "Nivolumab + ipilimumab",
+              "n": 425,
+              "value": 30.2
+            },
+            {
+              "name": "Sunitinib",
+              "n": 422,
+              "value": 18.7
+            }
+          ],
+          "hr": 0.69,
+          "ci": [
+            0.59,
+            0.81
+          ],
+          "source": "https://pubmed.ncbi.nlm.nih.gov/41786248/"
+        },
+        {
+          "endpoint": "Overall survival at 108 months, all randomised patients (final analysis)",
+          "unit": "%",
+          "arms": [
+            {
+              "name": "Nivolumab + ipilimumab",
+              "n": 550,
+              "value": 31.4
+            },
+            {
+              "name": "Sunitinib",
+              "n": 546,
+              "value": 19.5
+            }
+          ],
+          "hr": 0.71,
+          "ci": [
+            0.62,
+            0.82
+          ],
+          "source": "https://pubmed.ncbi.nlm.nih.gov/41786248/"
+        },
+        {
+          "endpoint": "Median progression-free survival by independent review, all randomised patients (8-year report)",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Nivolumab plus ipilimumab",
+              "value": 12.4
+            },
+            {
+              "name": "Sunitinib",
+              "value": 12.3
+            }
+          ],
+          "hr": 0.88,
+          "ci": [
+            0.75,
+            1.03
+          ],
+          "source": "https://pubmed.ncbi.nlm.nih.gov/39098455/"
+        }
+      ],
+      "replication": "IO-doublet benefit replicated by IO-TKI trials (KEYNOTE-426, CheckMate 9ER, CLEAR) with different partners; no head-to-head between IO-IO and IO-TKI exists."
+    },
+    {
+      "id": "her2climb",
+      "kind": "trial",
+      "name": "HER2CLIMB",
+      "aka": [],
+      "tldr": "The first trial to prove a drug helps HER2-positive brain metastases, extending survival by four and a half months overall.",
+      "summary": "HER2CLIMB, trial NCT02614794 sponsored by Seagen, now Pfizer, and reported in 2019, was the first trial to prove that a drug helps HER2-positive brain metastases, extending survival overall and in patients with brain disease. It randomised 612 women with HER2-positive metastatic breast cancer after trastuzumab, pertuzumab and trastuzumab emtansine, including 48 percent with brain metastases at baseline or in their history (untreated, treated and stable, or treated and progressing), to tucatinib or placebo with trastuzumab and capecitabine, met its primary progression-free survival endpoint, improved overall survival and sharply reduced central nervous system progression, leading to approval in April 2020. At the final analysis, after a median 29.6 months, median overall survival was 24.7 against 19.2 months (hazard ratio 0.73, 95% CI 0.59 to 0.90). OnCo links it to HER2 as a target, tucatinib, trastuzumab, the HER2-positive brain metastases term, Nancy U. Lin and the brain as a bottleneck. Whether systemic therapy should now come before local brain treatment is the open question.",
+      "status": "positive",
+      "asOf": "2026-09-07",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02614794",
+          "url": "https://clinicaltrials.gov/study/NCT02614794"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-her2-positive",
+        "secondary-brain-tumours",
+        "her2-positive-breast-brain-metastases"
+      ],
+      "sections": [],
+      "technologies": [
+        "her2-tyrosine-kinase-inhibitors",
+        "kinase-inhibitors"
+      ],
+      "targets": [
+        "her2"
+      ],
+      "drugs": [
+        "tucatinib",
+        "trastuzumab",
+        "capecitabine"
+      ],
+      "companies": [
+        "pfizer"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "her2-brain-metastases"
+      ],
+      "trials": [],
+      "people": [
+        "nancy-lin"
+      ],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-her2climb-final-os-2022",
+        "paper-her2climb-brain-update-2023",
+        "paper-her2climb-nejm-2020"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT02614794",
+      "phase": "2",
+      "setting": "HER2+ metastatic breast cancer after trastuzumab, pertuzumab, and T-DM1, including active brain metastases: tucatinib + trastuzumab + capecitabine vs placebo + trastuzumab + capecitabine",
+      "sponsor": "Seagen (Pfizer)",
+      "participation": [
+        {
+          "nct": "NCT02614794",
+          "source": "https://clinicaltrials.gov/study/NCT02614794",
+          "fetchedAt": "2026-10-07T16:52:48.662Z",
+          "studySha256": "aa37ea6706d7b24c0d386065413d3317228d279095748d35428c91d87e35eb06",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2023-08-14",
+          "leadSponsor": "Seagen Inc.",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 612,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 176,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Australia",
+            "Austria",
+            "Belgium",
+            "Canada",
+            "Czechia",
+            "Denmark",
+            "France",
+            "Germany",
+            "Israel",
+            "Italy",
+            "Portugal",
+            "Spain",
+            "Switzerland",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "result": "At final follow-up, median overall survival was 24.7 months with tucatinib versus 19.2 with placebo (HR 0.73), both added to trastuzumab and capecitabine. Investigator-assessed progression-free survival was also longer (HR 0.57).",
+      "started": "2016-01-28",
+      "startedType": "actual",
+      "yearReported": 2019,
+      "enrolled": 612,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Progression-free survival (first 480 patients randomised)",
+          "primary": true,
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Tucatinib arm",
+              "n": 320,
+              "value": 7.8
+            },
+            {
+              "name": "Placebo arm",
+              "n": 160,
+              "value": 5.6
+            }
+          ],
+          "hr": 0.54,
+          "ci": [
+            0.42,
+            0.71
+          ],
+          "p": "<0.001",
+          "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa1914609"
+        },
+        {
+          "endpoint": "Progression-free survival (investigator assessment, all randomised patients)",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Tucatinib arm",
+              "value": 7.6
+            },
+            {
+              "name": "Placebo arm",
+              "value": 4.9
+            }
+          ],
+          "hr": 0.57,
+          "ci": [
+            0.47,
+            0.7
+          ],
+          "p": "<0.00001",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34954044/"
+        },
+        {
+          "endpoint": "Overall survival (final analysis)",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Tucatinib arm",
+              "value": 24.7
+            },
+            {
+              "name": "Placebo arm",
+              "value": 19.2
+            }
+          ],
+          "hr": 0.73,
+          "ci": [
+            0.59,
+            0.9
+          ],
+          "p": "0.004",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34954044/"
+        },
+        {
+          "endpoint": "Median new brain lesion-free survival, all randomised patients",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Tucatinib plus trastuzumab and capecitabine",
+              "value": 24.9
+            },
+            {
+              "name": "Placebo plus trastuzumab and capecitabine",
+              "value": 13.8
+            }
+          ],
+          "hr": 0.55,
+          "ci": [
+            0.36,
+            0.85
+          ],
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36454580/"
+        }
+      ],
+      "replication": "Tucatinib's CNS activity replicated in HER2CLIMB-02 (with T-DM1) and its efficacy in HER2CLIMB-05 (first-line maintenance)."
+    }
+  ],
+  "paperResults": {
+    "38060077": [
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-stop-comp",
+        "cohort": "p590-38060077-stop",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), compression arm at stopping rule",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, 17-triplet stopping-rule cohort, compression arm (n=17)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2A",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Compression | 11/17 | 0.65 (0.38 – 0.86)"
+        },
+        "contextHeader": {
+          "location": "Table 2A:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline at stopping rule (17 triplets, n=51; discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Compression therapy",
+            "numerator": 11,
+            "denominator": 17,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.38,
+              "upper": 0.86,
+              "scale": "proportion"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-stop-cryo",
+        "cohort": "p590-38060077-stop",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), cryotherapy arm at stopping rule",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, 17-triplet stopping-rule cohort, cryotherapy arm (n=17)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2A",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Cryotherapy | 7/17 | 0.41 (0.18 – 0.67)"
+        },
+        "contextHeader": {
+          "location": "Table 2A:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline at stopping rule (17 triplets, n=51; discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Cryotherapy",
+            "numerator": 7,
+            "denominator": 17,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.18,
+              "upper": 0.67,
+              "scale": "proportion"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-stop-plac",
+        "cohort": "p590-38060077-stop",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), placebo arm at stopping rule",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, 17-triplet stopping-rule cohort, placebo arm (n=17)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2A",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Placebo | 7/17 | 0.41 (0.18 – 0.67)"
+        },
+        "contextHeader": {
+          "location": "Table 2A:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline at stopping rule (17 triplets, n=51; discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Placebo (loose gloves/socks)",
+            "numerator": 7,
+            "denominator": 17,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.18,
+              "upper": 0.67,
+              "scale": "proportion"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-all-comp",
+        "cohort": "p590-38060077-all",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), compression arm (all randomised)",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, compression arm (n=22)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2B",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Compression | 13/22 | 0.59 (0.36 – 0.79)"
+        },
+        "contextHeader": {
+          "location": "Table 2B:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline (discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Compression therapy",
+            "numerator": 13,
+            "denominator": 22,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.36,
+              "upper": 0.79,
+              "scale": "proportion"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-all-cryo",
+        "cohort": "p590-38060077-all",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), cryotherapy arm (all randomised)",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, cryotherapy arm (n=20)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2B",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Cryotherapy | 9/20 | 0.45 (0.23 – 0.68)"
+        },
+        "contextHeader": {
+          "location": "Table 2B:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline (discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Cryotherapy",
+            "numerator": 9,
+            "denominator": 20,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.23,
+              "upper": 0.68,
+              "scale": "proportion"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "p590-38060077-success-all-plac",
+        "cohort": "p590-38060077-all",
+        "endpoint": "Neuropathy prevention success at 12 weeks (<5-point decrease in FACT-NTX from baseline), placebo arm (all randomised)",
+        "endpointType": "patient-reported",
+        "population": "CONTRoL (NCT03873272) stage I–III breast cancer on taxane chemotherapy, placebo arm (n=21)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2B",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10840989/",
+          "text": "Placebo | 11/21 | 0.52 (0.30 – 0.74)"
+        },
+        "contextHeader": {
+          "location": "Table 2B:",
+          "text": "Study Arm | Success Rate | Proportion (Clopper- Pearson 95% CI)"
+        },
+        "assessment": "FACT-NTX at 12 weeks from baseline (discontinuation before 12 weeks counted as failure)",
+        "groups": [
+          {
+            "group": "Placebo (loose gloves/socks)",
+            "numerator": 11,
+            "denominator": 21,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0.3,
+              "upper": 0.74,
+              "scale": "proportion"
+            }
+          }
+        ]
+      }
+    ],
+    "41357190": [
+      {
+        "id": "41357190-apap-ici-os-hr",
+        "cohort": "p791-lin-apap-ici-meta",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with cancer treated with immune checkpoint inhibitors in five retrospective studies (seven cohorts; 2,349 patients: 1,306 acetaminophen users and 1,043 non-users)",
+        "analysisUnit": "patients",
+        "groupBasis": "received-treatment",
+        "group": "Acetaminophen users",
+        "referenceGroup": "Non-users",
+        "nAnalysed": 2349,
+        "estimate": 1.29,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.16,
+          "upper": 1.44
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12678302/",
+          "location": "Results",
+          "text": "The analysis demonstrated that APAP use was significantly associated with a 29% increased risk of death (HR: 1.29; 95%CI: 1.16–1.44; Figure 2A)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "All studies included in this meta-analysis comprehensively examined the association between APAP use and OS in patients treated with ICIs, encompassing a total of 2,349 patients (APAP users: 1,306; non-users: 1,043). Notably, no heterogeneity was observed across studies (I²=0%), allowing for the application of a fixed-effect model to estimate the pooled HR."
+        }
+      },
+      {
+        "id": "41357190-apap-ici-pfs-hr",
+        "cohort": "p791-lin-apap-ici-meta",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointType": "surrogate",
+        "population": "Patients with cancer treated with immune checkpoint inhibitors in five cohorts reporting progression-free survival (1,387 patients: 777 acetaminophen users and 610 non-users)",
+        "analysisUnit": "patients",
+        "groupBasis": "received-treatment",
+        "group": "Acetaminophen users",
+        "referenceGroup": "Non-users",
+        "nAnalysed": 1387,
+        "estimate": 1.27,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.12,
+          "upper": 1.43
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12678302/",
+          "location": "Results",
+          "text": "The pooled results indicated a 27% reduction in PFS among patients receiving APAP concomitantly with ICIs (HR: 1.27; 95% CI: 1.12–1.43; Figure 2B)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "Five cohorts, including 1,387 patients (APAP users: 777; non-users: 610), assessed the impact of APAP use on PFS (11, 13, 17, 18). Consistent with OS findings, no heterogeneity was detected (I²=0%), and a fixed-effect model was utilized."
+        }
+      },
+      {
+        "id": "41357190-apap-ici-orr-or",
+        "cohort": "p791-lin-apap-ici-meta",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Objective response rate",
+        "endpointType": "surrogate",
+        "population": "Patients with cancer treated with immune checkpoint inhibitors in three cohorts reporting objective response (458 patients: 217 acetaminophen users and 241 non-users)",
+        "analysisUnit": "patients",
+        "groupBasis": "received-treatment",
+        "group": "Acetaminophen users",
+        "referenceGroup": "Non-users",
+        "nAnalysed": 458,
+        "sourceConflict": {
+          "text": "as well as a trend toward a lower objective response rate (RR: 0.78; 95% CI: 0.60–1.00)",
+          "location": "Abstract",
+          "note": "The abstract labels the pooled estimate a risk ratio (RR); the Results text and Figure 2 caption call it an odds ratio (OR). The value and interval agree."
+        },
+        "estimate": 0.78,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.6,
+          "upper": 1
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12678302/",
+          "location": "Results",
+          "text": "The combined OR suggested a non-significant trend toward reduced ORR with concurrent APAP use compared to non-use (OR: 0.78; 95% CI: 0.60-1.00; Figure 4C)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "Regarding ORR, data from three cohorts comprising 458 patients (APAP users: 217; non-users: 241) were analyzed (11, 13)."
+        }
+      }
+    ],
+    "41363801": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "mm-majestec-3-pfs-hr",
+        "timeOrigin": "randomization",
+        "cohort": "mm-majestec-3",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+        "groupBasis": "assigned-treatment",
+        "analysis": "primary",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "nAnalysed": 587,
+        "followUp": {
+          "statistic": "median",
+          "value": 34.5,
+          "unit": "months"
+        },
+        "reader": "central",
+        "source": {
+          "section": "abstract",
+          "text": "At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd. The estimated 36-month progression-free survival was 83.4% in the teclistamab-daratumumab group and 29.7% in the DPd or DVd group (hazard ratio, 0.17; 95% confidence interval, 0.12 to 0.23; P<0.001)."
+        },
+        "group": "Teclistamab plus daratumumab",
+        "referenceGroup": "DPd or DVd",
+        "estimate": 0.17,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.12,
+          "upper": 0.23
+        },
+        "context": {
+          "location": "Abstract, Results",
+          "text": "A total of 587 patients underwent randomization (291 to receive teclistamab-daratumumab and 296 to receive DPd or DVd). At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "mm-majestec-3-pfs-36m",
+        "timeOrigin": "randomization",
+        "cohort": "mm-majestec-3",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+        "groupBasis": "assigned-treatment",
+        "analysisSet": "intention-to-treat",
+        "nAnalysed": 587,
+        "followUp": {
+          "statistic": "median",
+          "value": 34.5,
+          "unit": "months"
+        },
+        "reader": "central",
+        "source": {
+          "section": "abstract",
+          "text": "At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd. The estimated 36-month progression-free survival was 83.4% in the teclistamab-daratumumab group and 29.7% in the DPd or DVd group (hazard ratio, 0.17; 95% confidence interval, 0.12 to 0.23; P<0.001)."
+        },
+        "landmark": {
+          "value": 36,
+          "unit": "months"
+        },
+        "groups": [
+          {
+            "group": "Teclistamab plus daratumumab",
+            "percent": 83.4
+          },
+          {
+            "group": "DPd or DVd",
+            "percent": 29.7
+          }
+        ],
+        "context": {
+          "location": "Abstract, Results",
+          "text": "A total of 587 patients underwent randomization (291 to receive teclistamab-daratumumab and 296 to receive DPd or DVd). At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd."
+        }
+      },
+      {
+        "kind": "landmark-rate",
+        "id": "mm-majestec-3-os-36m",
+        "timeOrigin": "randomization",
+        "cohort": "mm-majestec-3",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+        "groupBasis": "assigned-treatment",
+        "analysis": "interim",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.0001,
+          "relation": "less-than",
+          "test": "stratified log-rank"
+        },
+        "nAnalysed": 587,
+        "followUp": {
+          "statistic": "median",
+          "value": 34.5,
+          "unit": "months"
+        },
+        "maturity": {
+          "final": false,
+          "note": "First interim analysis; overall survival curves crossed around 10 months owing to early infectious deaths"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Efficacy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218738/",
+          "text": "Tec-Dara demonstrated a significantly lower risk of death than DPd/DVd (stratified log-rank test P<0.0001). Estimated 36-month overall survival rate was 83.3% (95% CI, 78.3–87.2) with Tec-Dara and 65.0% (95% CI, 58.8–70.5) with DPd/DVd (Figure 2; Table S9)."
+        },
+        "landmark": {
+          "value": 36,
+          "unit": "months"
+        },
+        "groups": [
+          {
+            "group": "Teclistamab plus daratumumab",
+            "percent": 83.3,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 78.3,
+              "upper": 87.2
+            }
+          },
+          {
+            "group": "DPd or DVd",
+            "percent": 65,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 58.8,
+              "upper": 70.5
+            }
+          }
+        ],
+        "context": {
+          "location": "Abstract, Results",
+          "text": "A total of 587 patients underwent randomization (291 to receive teclistamab-daratumumab and 296 to receive DPd or DVd). At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd."
+        }
+      }
+    ],
+    "42092150": [
+      {
+        "id": "42092150-plasma-se4-pfs-hr",
+        "cohort": "p791-zhang-cohort3-yale-melanoma-ici",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Determined from the start of ICI treatment",
+        "endpointType": "surrogate",
+        "population": "Patients with metastatic melanoma treated with immune checkpoint inhibitors at Yale Cancer Center (cohort 3) who had pretreatment plasma cfDNA whole-genome EM-seq (78 patients)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "group": "Higher pretreatment plasma SE4 level",
+        "referenceGroup": "not-stated",
+        "direction": "Shorter progression-free survival with higher plasma SE4",
+        "biomarker": "Pretreatment plasma level of spatial ecotype SE4 inferred from cell-free DNA by Liquid EcoTyper",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "nAnalysed": 78,
+        "timeOrigin": "start-of-treatment",
+        "estimate": 2.92,
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13293879/",
+          "location": "Results",
+          "text": "whereas higher SE4 levels forecasted ICI resistance, shorter PFS (P < 0.001 and HR = 2.92) and shorter OS (P = 0.006 and HR = 2.29)"
+        },
+        "context": {
+          "location": "Methods",
+          "text": "Plasma samples were collected from 78 patients with melanoma treated at Yale Cancer Center, including seven from cohort 2, who received ICI monotherapy (30 received anti-PD-1 and five received anti-CTLA-4) or combination therapy (43 received anti-PD-1 and anti-CTLA-4). Samples were collected before treatment initiation (before or on the first day of ICI cycle 1) and underwent whole-genome EM-seq."
+        }
+      },
+      {
+        "id": "42092150-plasma-se4-os-hr",
+        "cohort": "p791-zhang-cohort3-yale-melanoma-ici",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Patients with metastatic melanoma treated with immune checkpoint inhibitors at Yale Cancer Center (cohort 3) who had pretreatment plasma cfDNA whole-genome EM-seq (78 patients)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "group": "Higher pretreatment plasma SE4 level",
+        "referenceGroup": "not-stated",
+        "direction": "Shorter overall survival with higher plasma SE4",
+        "biomarker": "Pretreatment plasma level of spatial ecotype SE4 inferred from cell-free DNA by Liquid EcoTyper",
+        "hypothesisTest": {
+          "pValue": 0.006,
+          "relation": "equal"
+        },
+        "nAnalysed": 78,
+        "estimate": 2.29,
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13293879/",
+          "location": "Results",
+          "text": "whereas higher SE4 levels forecasted ICI resistance, shorter PFS (P < 0.001 and HR = 2.92) and shorter OS (P = 0.006 and HR = 2.29)"
+        },
+        "context": {
+          "location": "Methods",
+          "text": "Plasma samples were collected from 78 patients with melanoma treated at Yale Cancer Center, including seven from cohort 2, who received ICI monotherapy (30 received anti-PD-1 and five received anti-CTLA-4) or combination therapy (43 received anti-PD-1 and anti-CTLA-4). Samples were collected before treatment initiation (before or on the first day of ICI cycle 1) and underwent whole-genome EM-seq."
+        }
+      }
+    ],
+    "39317942": [
+      {
+        "id": "39317942-on-treatment-residual-tumour-frequency",
+        "cohort": "p791-sinn-gepar-on-treatment-biopsy",
+        "kind": "observed-proportion",
+        "endpoint": "Invasive tumour cells present in the on-treatment biopsy",
+        "endpointType": "biomarker",
+        "population": "Patients with invasive breast cancer and matched pre-treatment and on-treatment biopsies in the GeparQuattro, GeparQuinto and GeparSixto neoadjuvant trials (297 patients)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Histology of the primary breast tumour biopsy taken after 4 of 8 (GeparQuattro, GeparQuinto) or 2 of 6 (GeparSixto) cycles of neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "On-treatment biopsy with invasive tumour cells (tu+)",
+            "numerator": 207,
+            "denominator": 297,
+            "percent": 70
+          },
+          {
+            "group": "On-treatment biopsy without tumour cells (tu−)",
+            "numerator": 90,
+            "denominator": 297,
+            "percent": 30
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11423510/",
+          "location": "Results",
+          "text": "Residual cancer cells were present in biopsies of 207 patients (tu+; 70%) after 4 of 8 cycles (G4, G5) and 2 of 6 cycles chemotherapy (G6), respectively. 90 biopsies showed no residual disease (tu−; 30%)."
+        },
+        "context": {
+          "location": "Methods, Patients and samples",
+          "text": "Of the 1495, 1948 and 588 patients in the G4, G5, and G6 trials, respectively, 106, 145 and 61 matched pre-therapeutic and on-treatment biopsies were available in the biobank and included in the study, resulting in 312 matched pairs. 15 samples had to be excluded due to insufficient pre-treatment material, resulting in a total of 297 matched samples."
+        }
+      },
+      {
+        "id": "39317942-til-increase-pcr-or",
+        "cohort": "p791-sinn-gepar-on-treatment-biopsy",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with residual invasive tumour in the on-treatment biopsy and paired TIL data (207 patients)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "perUnit": "Each percentage-point increase in TILs from baseline to the on-treatment biopsy",
+        "biomarker": "Change in stromal tumour-infiltrating lymphocytes (TILs) between the baseline and on-treatment biopsy",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "equal"
+        },
+        "nAnalysed": 207,
+        "estimate": 1.034,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.013,
+          "upper": 1.056
+        },
+        "source": {
+          "section": "abstract",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11423510/",
+          "location": "Abstract",
+          "text": "Increasing TILs from baseline to on-treatment biopsy (if residual tumor was present) were linked to higher pCR likelihood in the overall cohort (OR 1.034, 95% CI 1.013–1.056 per % increase; p = 0.001)"
+        },
+        "context": {
+          "location": "Results, Dynamic change of TILs and Ki-67 and its association with patient outcome",
+          "text": "Paired TIL data was available for 207 patients (all samples with residual cancer on-treatment), paired Ki-67 data was available for 196 patients."
+        }
+      }
+    ]
+  },
+  "graphSlices": {
+    "metastatic-nsclc": {
+      "claims": [
+        {
+          "id": "39127176-zhou-blood-pfs-claim",
+          "statement": "In Zhou’s study of IBI351 for KRAS G12C non-small cell lung cancer after standard treatment, within the 95 patients with tissue and blood results, progression-free survival was worse with a positive blood test than with a negative test (p < 0.05).",
+          "situation": {
+            "cancer": "nsclc",
+            "driverAlteration": [
+              "kras-g12c"
+            ]
+          },
+          "intervention": [
+            "fulzerasib"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39127176-zhou-blood-pfs",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "single-arm"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

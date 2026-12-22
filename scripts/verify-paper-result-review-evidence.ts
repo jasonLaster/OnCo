@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { PaperReview } from "../src/lib/paper-result-v2";
 import { readReviews } from "./migrate-paper-results-v2";
+import { flatSourceQuote } from "./reasoning/jats-text";
 import { fetchAbstract, pubmedPmcid, sha256 as digest } from "./reasoning/abstract-source";
 import { fetchArticle, matchesLiteralSpan } from "./reasoning/verify-fulltext-spans";
 
@@ -21,8 +22,9 @@ export async function reviewSources(pmid: string, request: Request = fetch, revi
   const sources: Source[] = [];
   const errors: string[] = [];
   try {
-    const { text, provider, sha256 } = await fetchAbstract(pmid, request, undefined, metadata);
+    const { text, marked, provider, sha256 } = await fetchAbstract(pmid, request, undefined, metadata);
     sources.push({ section: "abstract", provider, sha256, text });
+    if (marked && marked !== text) sources.push({ section: "abstract", provider, sha256, text: marked });
   } catch (error) {
     errors.push(String(error));
   }
@@ -45,6 +47,8 @@ export async function reviewSources(pmid: string, request: Request = fetch, revi
       const { provider, sha256, article } = full;
       for (const text of article.abstracts) sources.push({ section: "abstract", provider, sha256, text });
       sources.push({ section: "full-text", provider, sha256, text: article.verbatim });
+      // The same article with powers of ten written as 10^9.
+      if (article.text.includes("10^")) sources.push({ section: "full-text", provider, sha256, text: article.text });
     } else errors.push(full.error);
   }
   return { pmid, pmcid, sources, errors };
@@ -56,7 +60,7 @@ export function checkEvidence(review: PaperReview, sources: Source[]) {
     Object.entries(review[kind] ?? {}).flatMap(([label, { decision, evidence }]) => {
       if (evidence === undefined) return [];
       const quote = whitespace(evidence);
-      const match = texts.find(s => matchesLiteralSpan(quote, s.text));
+      const match = texts.find(s => matchesLiteralSpan(quote, s.text) || matchesLiteralSpan(flatSourceQuote(quote), s.text));
       const status: "found" | "not-found" | "no-text-available" = match ? "found" : texts.length ? "not-found" : "no-text-available";
       return [{ pmid: review.pmid, kind, label, decision, evidence, status,
         section: match?.section, provider: match?.provider, sha256: match?.sha256, withHeadings: match?.withHeadings }];

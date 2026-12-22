@@ -4,17 +4,27 @@ import type { PaperResultsV3 } from "../../src/lib/paper-result-v3";
 import { BaselineEntrySchema, FieldEntrySchema, fieldValue, groupBy, isEmpty, type BackfillEntry } from "../../src/lib/v3-backfill";
 
 export const norm = (s: string) => s.replace(/\s+/g, " ").trim();
-type Cell = { text: string; name: string; raw: string; indented: boolean; column: number; span: number };
+type Cell = { text: string; name: string; marks: string[]; raw: string; indented: boolean; column: number; span: number };
 /** A footnote letter or symbol, never an ordinal ("1st") or a unit ("m2"). */
 const FOOTNOTE = /^(?!(st|nd|rd|th)$)([a-z]|[*†‡§¶#‖])([, ]{0,2}([a-z]|[*†‡§¶#‖]))*$/;
 /** A label without its footnote marks, which plain text would fuse into the last word. */
 function unmarked(cell: Element) {
   const copy = cell.cloneNode(true) as Element;
   for (const mark of copy.querySelectorAll('sup, xref[ref-type="table-fn"]')) if (FOOTNOTE.test((mark.textContent ?? "").trim())) mark.remove();
+  // A raised power of ten is part of the number: printed flat, 10³ reads as one hundred and three.
+  for (const up of copy.querySelectorAll("sup"))
+    if (/^[−–-]?\d+$/.test((up.textContent ?? "").trim()) && !up.querySelector("xref") && /(?<![\d.,])10$/.test(up.previousSibling?.textContent ?? "")) up.prepend("^");
   return norm(copy.textContent ?? "");
 }
 /** `head[column]` lists that column's header cells, top down. */
-type Table = { label: string; head: string[][]; rows: Cell[][] };
+type Table = { label: string; head: string[][]; rows: Cell[][]; short: string[]; left: string[]; sized: { mark: string; sizes: number[] }[]; preSurgery: boolean };
+/** A table note saying its row was counted on fewer patients than the column header. */
+const SHORT_NOTE = /\bexcludes? (\d+|\w+) (\w+ )?patients\b|\bmissing (\d+|one|two|three|four|five|six|seven|eight|nine|ten) values\b/i;
+/** A note saying a counted patient was left out of the rows it marks. */
+const LEFT_OUT = /\bpatients?\b.{0,120}\b(was|were) (not included|excluded)\b/i;
+/** The footnote marks printed on a label: superscripts, table-note links and trailing symbols. */
+const marksOn = (cell: Element) => [...[...cell.querySelectorAll('sup, xref[ref-type="table-fn"]')].map(m => (m.textContent ?? "").trim()),
+  (cell.textContent ?? "").trim().match(/[*†‡§¶#‖]+$/)?.[0] ?? ""].filter(Boolean);
 type Float = { label: string; text: string };
 export type Article = { type: string; text: string; tables: Table[]; floats?: Float[]; years: number[]; published?: number };
 
@@ -28,7 +38,7 @@ function grid(trs: Element[]) {
       const span = Number(c.getAttribute("colspan") ?? 1), down = Number(c.getAttribute("rowspan") ?? 1);
       for (let r = y; r < y + down; r++) for (let x = column; x < column + span; x++) (taken[r] ??= [])[x] = true;
       const raw = c.textContent ?? "";
-      const cell = { text: norm(raw), name: unmarked(c), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
+      const cell = { text: norm(raw), name: unmarked(c), marks: marksOn(c), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
         /padding-left|text-indent/.test(c.getAttribute("style") ?? "") };
       column += span;
       return cell;
@@ -42,10 +52,27 @@ export function parseArticle(xml: string): Article {
   const all = (sel: string, at: ParentNode = doc) => [...at.querySelectorAll(sel)];
   const tables = all("table-wrap").map(w => {
     const trs = all("tr", w), heads = trs.filter(tr => tr.closest("thead")).length || 1;
-    const cells = grid(trs), width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
+    const cells = grid(trs);
+    // The one label in a table that starts with a line break, between indented siblings, lost only its indent space.
+    const broken = cells.slice(heads).filter(r => /^\n\S/.test(r[0]?.raw ?? ""));
+    if (broken.length === 1) {
+      const i = cells.indexOf(broken[0]);
+      if (cells[i - 1]?.[0]?.indented && cells[i + 1]?.[0]?.indented && cells[i].slice(1).some(c => c.text)) cells[i][0].indented = true;
+    }
+    const width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
     const head = Array.from({ length: width }, (_, x) => cells.slice(0, heads)
       .flatMap(row => row.filter(c => c.column <= x && x < c.column + c.span).map(c => c.text).filter(Boolean)));
-    return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads) };
+    return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads),
+      short: all("table-wrap-foot fn", w).filter(n => SHORT_NOTE.test(n.textContent ?? ""))
+        .map(n => (n.querySelector("label")?.textContent ?? "").trim()).filter(Boolean),
+      left: all("table-wrap-foot p, table-wrap-foot fn", w).filter(n => LEFT_OUT.test(n.textContent ?? ""))
+        .map(n => (n.querySelector("label, sup")?.textContent ?? "").trim()).filter(Boolean),
+      sized: all("table-wrap-foot p, table-wrap-foot fn", w).flatMap(n => {
+        const mark = (n.querySelector("label, sup")?.textContent ?? "").trim(), text = norm(n.textContent ?? "");
+        const sizes = /\b(arm|group)\b/i.test(text) ? [...text.matchAll(/\bn\s*=\s*([\d,]+)/gi)].map(m => Number(m[1].replace(/,/g, ""))) : [];
+        return mark && sizes.length ? [{ mark, sizes }] : [];
+      }),
+      preSurgery: all("table-wrap-foot", w).some(n => /random(ly|i[sz]ed).{0,60}\bbefore surgery\b/i.test(n.textContent ?? "")) };
   });
   // A caption or footnote speaks for its own table or figure.
   const floats = all("table-wrap, fig").map(w => ({ label: norm(w.querySelector("label")?.textContent ?? ""),
@@ -142,7 +169,7 @@ const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b/i;
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
 /** The paper's own result rows, which say what part of its cohort each result is about. */
-export type PaperRow = { id?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
+export type PaperRow = { id?: string; endpointType?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
   subgroup?: { definition?: string; containedIn?: string; formedAt?: string; prespecified?: boolean } };
 const SUBSET = /sub-?(group|set)|post[ -]hoc/i;
 const ALL_ANALYSES = /\ball (\w+ )?analys[ei]s\b/i;
@@ -173,11 +200,53 @@ function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
   };
 }
 
-type Row = { analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
+type Row = { supersedes?: string; analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
 const rows = (d: PaperResultsV3, analysis?: string, family?: string) => (Object.values(d.results ?? {}) as Row[])
   .filter(r => (analysis !== undefined && r.analysis === analysis) || (family !== undefined && r.family === family));
 const tested = (r: Row) => (r.kind !== undefined && r.kind !== "estimate") || r.test !== undefined ||
   [...(r.groups ?? []), ...(r.estimates ?? [])].some(g => g.test !== undefined);
+
+const printsP = (r: Row) => /"p(Value)?":/.test(JSON.stringify([r.test, r.groups, r.estimates]));
+
+/** Clocks and cuts of a part of the cohort, which the cohort's own median follow-up does not describe. */
+const PART = /\blandmark\b|\bby stage\b|^week \d+$|^stage [0IV]+[ABC]?$/i;
+const COMPLETION = /^complet(ed|ion of)\b|\boff-protocol\b/i;
+
+/** The wider "A or B" group a measured subgroup is one half of, when the paper has one. */
+function halfOfAnother(id: string, d: PaperResultsV3) {
+  const own = (Object.values(d.results ?? {}) as { analysis?: string; reportedSubgroup?: { definition?: string; basis?: string } }[])
+    .filter(r => r.analysis === id);
+  const pop = d.analyses[id].population;
+  return d.analyses[id].arms.length === 1 && own.length > 0 && own.every(r => {
+    const definition = r.reportedSubgroup?.definition ?? "", part = words(definition).filter(w => w !== "other"), last = part.at(-1);
+    return r.reportedSubgroup?.basis === "measured-characteristic" && !!last && !/\bor\b/i.test(definition) &&
+      Object.entries(d.populations).some(([key, p]) => {
+        const said = new Set(words(p.label));
+        return key !== pop && part.every(w => said.has(w)) && new RegExp(`\\b(${last} or|or ${last})\\b`, "i").test(p.label);
+      });
+  });
+}
+
+/** Whether an analysis compares measured levels that together cover fewer patients than its cohort, some having no value. */
+function knownValuesOnly(id: string, d: PaperResultsV3) {
+  const analysis = d.analyses[id];
+  if (analysis.arms.length < 2 || !analysis.arms.every(k => d.groups[k].basis === "measured-characteristic")) return false;
+  const results = Object.values(d.results ?? {}) as { population?: string; n?: number; reportedSubgroup?: { definition?: string; parent?: { id?: string } } }[];
+  const most = (of: typeof results) => Math.max(0, ...of.map(r => r.n ?? 0));
+  const sizes = analysis.arms.map(k => most(results.filter(r => r.reportedSubgroup?.definition === d.groups[k].label && r.reportedSubgroup.parent?.id === analysis.population)));
+  return sizes.every(Boolean) && sizes.reduce((a, b) => a + b, 0) < most(results.filter(r => r.population === analysis.population && !r.reportedSubgroup));
+}
+
+/** The one level all of an analysis's results are about, when only the results say so: the analysis carries the whole
+ * cohort's population and no paper row linked to it is labelled. */
+function unlabelledLevel(id: string, d: PaperResultsV3, paper: PaperRow[]) {
+  const results = Object.values(d.results ?? {}) as { id?: string; analysis?: string; population?: string; reportedSubgroup?: { definition?: string } }[];
+  const own = results.filter(r => r.analysis === id), pop = d.analyses[id].population;
+  const [level, ...others] = new Set(own.map(r => r.reportedSubgroup?.definition));
+  const ids = new Set(own.map(r => r.id).filter(Boolean));
+  if (!level || others.length || paper.some(r => r.id && ids.has(r.id) && r.subgroup)) return;
+  return own.every(r => r.population === pop) && results.some(r => r.population === pop && !r.reportedSubgroup) ? level : undefined;
+}
 
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
@@ -191,6 +260,11 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
   const held = e.field.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], registry[e.id]);
   if (!isEmpty(held)) return "would overwrite";
   if (!a.text.includes(norm(e.quote))) return "quote not in XML";
+  // The cohort's median follow-up and event count are not one level's, however the value was read.
+  if (e.target === "analysis" && ["followUp", "maturity"].includes(e.field) && !ALL_ANALYSES.test(e.quote)) {
+    const level = unlabelledLevel(e.id, d, paper), said = new Set(words(e.quote));
+    if (level && !words(level).every(w => said.has(w))) return "cohort value on a level's rows";
+  }
   if (e.basis !== "quoted") return;
   if (e.target === "analysis") {
     const analysis = d.analyses[e.id];
@@ -220,6 +294,14 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "analysisSet" && e.value === "per-protocol" && late.length && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote) &&
         late.every(r => r.analysisRole === "post-hoc" && r.comparisonContext?.comparatorKind === "concurrent-nonrandomized"))
       return "per-protocol on a post hoc split";
+    // A single-arm study's whole-population sentence does not name one half of an "A or B" cohort.
+    if (["analysisSet", "maturity"].includes(e.field) && !ALL_ANALYSES.test(e.quote) && halfOfAnother(e.id, d) &&
+        !late.every(r => words(r.reportedSubgroup!.definition ?? "").every(w => words(e.quote).includes(w)))) return "quote does not reach a half of the cohort";
+    // The final analysis's cut and event count do not belong to an interim result.
+    if (["dataCut", "maturity"].includes(e.field) && late.length && late.every(r => r.analysisRole === "interim") &&
+        e.quote.split(/(?<=\.)\s+(?=[A-Z])/).some(s => /\bfinal (analysis|OS)\b/i.test(s) && !/\binterim\b/i.test(s) &&
+          (e.field === "maturity" ? !!(e.value as { final?: boolean }).final : s.includes(String(e.value).slice(0, 4)))))
+      return "final analysis on an interim result";
     const scope = scopeOf(e.id, d, paper);
     const ep = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
     const harm = analysis.analysisSet === "safety" || !!ep?.code?.startsWith("adverse") || SAFETY.test(ep?.label ?? "");
@@ -230,6 +312,19 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if ((harm || scope.markerClaim) && scope.locations.length && floats.length && !ALL_ANALYSES.test(e.quote) &&
           !floats.some(f => f.label && scope.locations.some(l => printed(f.label).test(l)))) return "note of another table or figure";
     }
+    if (e.field === "followUp" && !ALL_ANALYSES.test(e.quote)) {
+      const names = [ep?.label ?? "", analysis.population ? d.populations[analysis.population].label : "", ...analysis.arms.map(k => d.groups[k].label)];
+      if (names.some(n => PART.test(n)) && !/\blandmark\b|\bstage\b|\bweek\b/i.test(e.quote)) return "follow-up of a wider group";
+    }
+    // A data cut named for the primary analysis of the whole trial is not shown to be a subset's.
+    if (e.field === "dataCut" && scope.subset && /\bprimary (\w+ )?analysis\b/i.test(e.quote) && !SUBSET.test(e.quote) && !scope.names(e.quote))
+      return "primary analysis cut on a subset";
+    // A trial's final pathology readout is not shown to be the cut or maturity of its measured subgroups.
+    if (["dataCut", "maturity"].includes(e.field) && late.length && late.every(r => r.reportedSubgroup) &&
+        /\bfinal (pCR|analysis of patholog)/i.test(e.quote) && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "final analysis cut on a subset";
+    // An outcome's definition sets the clock of that outcome, not of a risk classification made at baseline.
+    if (e.field === "timeOrigin" && /\bclassification\b/i.test(ep?.label ?? "") && /\b(primary|secondary) (outcome|end[ -]?point)/i.test(e.quote) &&
+        !/classif/i.test(e.quote)) return "another outcome's definition";
     // The whole cohort's follow-up or maturity is not a stratum's. A data cutoff often is the same, so it is left to the reader and auditor.
     if (["followUp", "maturity"].includes(e.field) && (scope.stratum || scope.markerClaim) && !scope.names(e.quote))
       return "quote does not reach a stratum";
@@ -237,6 +332,11 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       if (harm && !SAFETY.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a safety analysis";
       if (scope.postHoc && !/post[ -]hoc/i.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a post hoc group";
       if (scope.subset && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
+      // Those with a sample to measure, or who finished or left treatment, are not named by a paper-wide sentence.
+      const ids = new Set(late.map(r => (r as { id?: string }).id));
+      const measured = paper.filter(r => ids.has(r.id));
+      if (!ALL_ANALYSES.test(e.quote) && !/biomarker|allele|complet|off-protocol/i.test(e.quote) && (COMPLETION.test(ep?.label ?? "") ||
+          (!/^time to\b|surviv/i.test(ep?.label ?? "") && measured.length && measured.every(r => r.endpointType === "biomarker")))) return "intention-to-treat on an evaluable subset";
     }
     if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
@@ -244,6 +344,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "dataCut" && harm && datedForEfficacy(e.quote, String(e.value))) return "date not tied to a safety analysis";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
+      if (knownValuesOnly(e.id, d) && !ALL_ANALYSES.test(e.quote) && !scope.names(e.quote)) return "follow-up of the whole cohort on those with a known value";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
       const endpoint = ep;
       if (harm && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
@@ -274,6 +375,9 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "multiplicity") {
       const own = rows(d, family.analysis, e.id);
       if (own.length && !own.some(tested)) return "no tested comparison for multiplicity";
+      // A sentence about P values says nothing on an update of an earlier result that prints none.
+      if (/\bp[ -]values?\b/i.test(e.quote) && !/\bintervals?\b|\bCIs?\b|subgroup|explorat|hazard ratio/i.test(e.quote) &&
+          own.length && own.every(r => r.supersedes !== undefined && !printsP(r))) return "no printed P value for multiplicity";
     }
   }
 }
@@ -309,16 +413,67 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   const heading = (r: Cell[]) => !!r[0]?.text && r.slice(1).every(c => !c.text);
   const flat = !t.rows.some(r => r[0]?.indented && r[0].text);
   if (!header && flat && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
+  // In a table that indents its other sections, a later heading with two or more unindented counts under it has lost them.
+  if (!header && !row[0].indented && !/%/.test(row[0].name)) {
+    let k = i - 1;
+    while (k > 0 && !t.rows[k][0]?.indented && !heading(t.rows[k])) k--;
+    const sections = t.rows.filter((r, n) => heading(r) && t.rows[n + 1]?.[0]?.indented).length;
+    if (k > 0 && sections >= 2 && heading(t.rows[k]) && !t.rows[k + 1]?.[0]?.indented && !t.rows[k + 2]?.[0]?.indented &&
+        t.rows.slice(k + 1, k + 3).every(r => r.slice(1).some(c => COUNT.test(c.text.replace(/\s*\(/, " (")))))
+      return review("row under a heading the table does not indent");
+  }
+  // Indented rows elsewhere, but counts set left of their own indented heading: the table's indentation cannot be trusted.
+  const inverted = t.rows.some((r, n) => heading(r) && r[0].indented && !!t.rows[n + 1] && !t.rows[n + 1][0]?.indented && !heading(t.rows[n + 1]));
+  if (!header && !row[0].indented && inverted && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
+  // A first-column cell spanning several rows names them all, and a row below its top does not carry it.
+  if (!header && row[0].column > 0 && t.rows.slice(0, i).findLast(r => r[0]?.column === 0)?.[0]?.text) return review("row under a spanning label");
   if (!header && /^(\d+|yes|no|nos|other|unknown|missing|not reported|high|intermediate|low)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   // The same words on two rows of one table mean the section that told them apart was lost.
   if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
   // "..., n" is the denominator of the question under it, not one of its answers.
   if (/,\s*n$/i.test(level)) return drop("denominator row, not a category");
+  // "..., No." with no percent over its own indented answers counts those asked, not those who said yes.
+  if (/,\s*no\.$/i.test(level) && values.every(v => v.percent === undefined) && !row[0].indented && t.rows[i + 1]?.[0]?.indented)
+    return drop("denominator row, not a category");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
     return drop("median or mean, not a count");
+  // "No. of patients" beside a median is how many had the measurement, not a category of it.
+  if (header && /^(no\.?|number) of (patients|participants)$/i.test(level)) {
+    let from = i, to = i;
+    while (t.rows[from - 1]?.[0]?.indented) from--;
+    while (t.rows[to + 1]?.[0]?.indented) to++;
+    if (t.rows.slice(from, to + 1).some(r => /^(median|mean)\b/i.test(r[0].name))) return drop("denominator row, not a category");
+  }
+  // Where patients were randomised before their operation, what was found at it came after.
+  if (t.preSurgery && t.rows.slice(0, i).some(r => heading(r) && /^(intra-?)?operative (data|findings)$/i.test(r[0].name)))
+    return drop("outcome after randomisation, not a baseline variable");
   if (OUTCOME_ROW.test(printedAs)) return drop("outcome after randomisation, not a baseline variable");
+  // A note on the row or its headings gives a smaller count than the column, which a whole-number percent cannot rule out.
+  const above = t.rows.slice(0, i).reverse().find(heading);
+  const noted = [row[0], header, above?.[0]].some(c => c?.marks.some(m => t.short.includes(m)));
+  if (noted && values.some(v => v.percent === undefined || Number.isInteger(v.percent))) return drop("table note gives a smaller denominator");
+  // Where the mark's note leaves a patient out, one percent that only works on fewer patients shows that arm's section was counted short.
+  const marked = [row[0], header, above?.[0]].some(c => c?.marks.some(m => t.left.includes(m)));
+  let from = i, to = i;
+  while (from > 0 && !heading(t.rows[from - 1])) from--;
+  while (t.rows[to + 1] && !heading(t.rows[to + 1])) to++;
+  const countedShort = (column: number, armN: number) => marked && t.rows.slice(from, to + 1).some(r => {
+    const m = r.find(c => c.column === column)?.text.match(COUNT);
+    return !!m?.[2] && !m[2].startsWith("<") &&
+      Number(m[2]) - 100 * Number(m[1].replace(/,/g, "")) / armN > 0.5 * 10 ** -(m[2].split(".")[1]?.length ?? 0) + 1e-9;
+  });
+  // A sibling printed as 100% of fewer patients than the header shows its whole section was counted on fewer.
+  let first = i, last = i;
+  while (header && t.rows[first - 1]?.[0]?.indented) first--;
+  while (header && t.rows[last + 1]?.[0]?.indented) last++;
+  const wholeOfFewer = (column: number, armN: number) => !!header && t.rows.slice(first, last + 1).some(r => {
+    const m = r.find(c => c.column === column)?.text.match(COUNT);
+    return !!m?.[2] && /^100(\.0+)?$/.test(m[2]) && 100 - 100 * Number(m[1].replace(/,/g, "")) / armN > 0.5 * 10 ** -(m[2].split(".")[1]?.length ?? 0) + 1e-9;
+  });
+  // A footnote on the row or its heading that states the arms' own sizes replaces the column header's.
+  const sizes = t.sized.filter(n => [row[0], header, above?.[0]].some(c => c?.marks.includes(n.mark))).flatMap(n => n.sizes);
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");
@@ -339,6 +494,8 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     const decimals = printed?.split(".")[1]?.length ?? 0;
     if ((v.n as number) > armN) return drop("n above the arm size");
     if (v.percent !== undefined && Math.abs(100 * (v.n as number) / armN - (v.percent as number)) > 0.5 * 10 ** -decimals + 1e-9) return drop("percent disagrees with n and arm size");
+    if (countedShort(columns[0].column, armN) || wholeOfFewer(columns[0].column, armN)) { drop("a sibling row is counted out of fewer patients"); continue; }
+    if (sizes.length && !sizes.includes(armN)) { drop("table note gives a smaller denominator"); continue; }
     const entry = BaselineEntrySchema.safeParse({ target: "baseline", variable, level, arm: v.arm, n: v.n,
       ...(v.percent === undefined ? {} : { percent: v.percent, decimals }), armN, table: t.label || "Table", basis: "quoted", quote });
     if (!entry.success) return drop("shape");

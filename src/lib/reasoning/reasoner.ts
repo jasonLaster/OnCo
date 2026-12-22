@@ -822,6 +822,8 @@ function namesAsGiven(claim: Claim, drug: string, universe: Set<string>): boolea
 export const DRUG_COMPONENTS: { readonly [drug: string]: readonly string[] } = {
   "trastuzumab-deruxtecan": ["trastuzumab"],
   "trastuzumab-emtansine": ["trastuzumab"],
+  // NCI Drug Dictionary, https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trastuzumab-rezetecan
+  "trastuzumab-rezetecan": ["trastuzumab"],
   "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
   "nab-paclitaxel": ["paclitaxel"],
   "relatlimab-nivolumab": ["relatlimab", "nivolumab"],

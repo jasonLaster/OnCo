@@ -570,3 +570,18 @@ export function corpusIntegritySummary(overview: OverviewData | undefined) {
     avgEdges,
   };
 }
+
+/** `opsConvex:dashboard` on the mirror: hosted Convex reads against the monthly spending limit. */
+export type ConvexSpend = {
+  today: string; limitUsd: number; usdPerGb: number; todayUsd: number; todayBytes: number; monthUsd: number;
+  projectedUsd: number; dailyRateUsd: number; rateDays: number; overPace: boolean;
+  days: { day: string; source: string; downloads: number; bytes: number }[];
+  collectedAt: string | null; stale: boolean; readBytes: number;
+  billed: { collectedAt: string; usd: number; periodStart?: string } | null;
+  snapshot: {
+    ci: boolean;
+    window: { from: string; to: string; executions: number } | null;
+    functions: { name: string; calls: number; cached: number; ioBytes: number; returnBytes: number }[];
+    insights: { name: string; kind: string; count: number }[];
+  } | null;
+};

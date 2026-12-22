@@ -15,9 +15,9 @@
  * The billed figure is only on the dashboard (team settings, usage). USD is payload times list price.
  */
 import { execFile } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { parseArgs, promisify } from "node:util";
 
 /** The owner's spending limit, set on 22 December 2026. */
@@ -30,7 +30,8 @@ export const USD_PER_GB = Number(process.env.ONCO_CONVEX_USD_PER_GB ?? 0.32);
 export const FULL_BYTES = 450_000_000;
 const REPO = "jasonLaster/OnCo";
 
-export type Download = { at: string; source: "ci" | "modal" | "local"; bytes: number };
+export type Source = "ci" | "modal" | "local" | "publish" | "explorer-sync";
+export type Download = { at: string; source: Source; bytes: number };
 export type Day = { day: string; bySource: Record<string, { downloads: number; gb: number }>; gb: number; usd: number; over: boolean };
 
 export const ptDay = (at: string | number) =>
@@ -71,7 +72,7 @@ export function summarize(downloads: Download[], days: string[], budgetGb = DAIL
   });
 }
 
-function modal(since: number): Download[] {
+export function modal(since: number): Download[] {
   const root = join(homedir(), ".onco-modal", "traces");
   if (!existsSync(root)) return [];
   const out: Download[] = [];
@@ -87,13 +88,14 @@ function modal(since: number): Download[] {
   return out;
 }
 
-function local(): Download[] {
+export function local(): Download[] {
   const file = process.env.ONCO_DOWNLOAD_LOG ?? join(homedir(), ".onco-modal", "convex-downloads.jsonl");
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8").split("\n").flatMap((line) => {
     try {
-      const e = JSON.parse(line) as { at: string; bytes: number };
-      return [{ at: e.at, source: "local" as const, bytes: e.bytes }];
+      const e = JSON.parse(line) as { at: string; bytes: number; dataset?: string };
+      const source: Source = e.dataset === "readback" ? "publish" : e.dataset === "explorer-sync" ? "explorer-sync" : "local";
+      return [{ at: e.at, source, bytes: e.bytes }];
     } catch { return []; }
   });
 }
@@ -110,14 +112,20 @@ async function gh(path: string, jq: string, attempt = 1): Promise<string[]> {
   }
 }
 
-async function ci(days: string[]): Promise<Download[]> {
+export async function ci(days: string[], cache = join(homedir(), ".onco-modal", "convex-ci.json")): Promise<Download[]> {
   // GitHub filters by UTC date, so ask for one day more on each side of the Pacific days.
   const from = new Date(Date.parse(days[0]) - 86_400_000).toISOString().slice(0, 10);
   const runs = await gh(`repos/${REPO}/actions/runs?created=>=${from}&per_page=100`,
-    '.workflow_runs[] | select(.name != "Secret scan" and .name != "Deploy Convex") | .id');
-  const out: Download[] = [];
+    '.workflow_runs[] | select(.name != "Secret scan" and .name != "Deploy Convex") | [.id, .status] | @tsv');
+  let known: Record<string, Download[]> = {};
+  try { known = JSON.parse(readFileSync(cache, "utf8")); } catch { /* First run. */ }
+  const found: Record<string, Download[]> = {};
+  const unfinished: Download[] = [];
   for (let i = 0; i < runs.length; i += 8) {
-    await Promise.all(runs.slice(i, i + 8).map(async (id) => {
+    await Promise.all(runs.slice(i, i + 8).map(async (row) => {
+      const [id, status] = row.split("\t");
+      if (known[id]) return void (found[id] = known[id]);
+      const out: Download[] = [];
       const steps = await gh(`repos/${REPO}/actions/runs/${id}/jobs?per_page=100`,
         '.jobs[] | .id as $job | .steps[]? | select((.name | test("Materialize Convex|convex:materialize|actions/materialize")) and .conclusion != "skipped" and .started_at != null and .completed_at != null) | [$job, .name, .started_at, .completed_at] | @tsv');
       const checked = new Set<string>();
@@ -138,9 +146,13 @@ async function ci(days: string[]): Promise<Download[]> {
           out.push({ at: start, source: "ci", bytes: FULL_BYTES });
         }
       }
+      if (status === "completed") found[id] = out;
+      else unfinished.push(...out);
     }));
   }
-  return out;
+  mkdirSync(dirname(cache), { recursive: true });
+  writeFileSync(cache, JSON.stringify(found));
+  return [...Object.values(found).flat(), ...unfinished];
 }
 
 /** A job that restored through the shared action has its cache step's post entry; an older job does not. */

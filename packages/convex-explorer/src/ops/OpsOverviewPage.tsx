@@ -1,3 +1,5 @@
+import { OpsConvexPanel } from "./OpsConvexPanel";
+import { whenPt, type ConvexSpend } from "./opsModel";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { OverviewData } from "../api";
 import { count } from "../format";
@@ -30,7 +32,9 @@ export function OpsOverviewPage({
   summary,
   ingestSummary,
   overview,
+  convex,
 }: {
+  convex?: ConvexSpend;
   curves?: CurvesData;
   summary?: SummaryData;
   ingestSummary?: IngestSummary | null;
@@ -67,6 +71,24 @@ export function OpsOverviewPage({
       detail: `${pct(todaySpend / cap, 0)} of daily budget`,
       href: opsSectionPath("compute"),
       cta: "Inspect Compute",
+    });
+  }
+  if (convex?.overPace) {
+    attention.push({
+      id: "convex-pace",
+      text: `Convex is on course for ${usd(convex.projectedUsd, 0)} this month against a ${usd(convex.limitUsd, 0)} limit (estimate).`,
+      detail: `${usd(convex.monthUsd)} so far`,
+      href: opsSectionPath("compute"),
+      cta: "Inspect Convex",
+    });
+  }
+  if (convex?.stale) {
+    attention.push({
+      id: "convex-stale",
+      text: "Convex spend figures are stale.",
+      detail: convex.collectedAt ? `Last collected ${whenPt(convex.collectedAt)}` : "Never collected",
+      href: opsSectionPath("compute"),
+      cta: "Inspect Convex",
     });
   }
   for (const c of regressed) {
@@ -173,6 +195,8 @@ export function OpsOverviewPage({
           </ul>
         )}
       </section>
+
+      <OpsConvexPanel data={convex} compact />
 
       <section>
         <div className="ops-sec-head">

@@ -49,3 +49,25 @@ limit (5 times on 20 December).
 - A `--write-lock` site cut reads all nine tables, because the server publishes no per-table hash.
 - The Argument certificate workflow does not wait for CI's cache, so a lock change costs one extra fetch.
 - `searchClaims` scans too much for broad filters. It is a reliability fault more than a cost.
+
+## Monitoring on /ops
+
+The Explorer's compute page shows today and the month to date against the $70 limit, a month-end
+projection, days, sources, the heaviest functions and Convex's own warnings; the briefing shows the
+totals and raises an attention item when the pace is over or the figures are stale (older than three
+hours). Every dollar is an estimate unless it says billed.
+
+- Collection is `ops sync-convex`. `ops sync-modal --auto` (after each Modal run) and the
+  `sync-telemetry --auto` launchd timer run it at most once an hour, from a checkout at or after this
+  change. It reads this computer's logs, GitHub and `convex insights` and `convex logs`, never Convex data.
+- Over pace, the collector files one high-severity feedback item a week, which the improvement loop
+  reads. `npx tsx scripts/convex-spend.ts --check` remains the command-line alert.
+- Convex has no usage or billing API (the Management API reference and CLI were checked on
+  22 December 2026). Copy the figure from team settings, usage, then run
+  `bun run packages/convex-mirror/src/ops.ts convex-billed 12.34 --period-start 2026-12-01`.
+- `convex logs --jsonl` reports each execution's database read bytes, but its history holds only about
+  a thousand executions, minutes at busy times, so function figures are a sample.
+- Cached query results showed zero database read bytes in that log. Export pages read about three times
+  the bytes they returned, so the payload estimate can be low for them.
+- The collection starts on the day it first runs; `ops sync-convex --days 10` backfills from the logs and
+  GitHub that still exist.

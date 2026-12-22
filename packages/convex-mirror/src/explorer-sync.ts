@@ -12,6 +12,7 @@
  * owns the published edition.
  */
 import { forgetSyncManifests, openSyncManifest } from "./sync-manifest";
+import { recordDownload } from "./shared-cache";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -2706,6 +2707,13 @@ async function cmdSync(opts: {
     statsPayload.editionContentSha256 = pub.contentSha256;
   }
   await mirror("explorerSetStats", statsPayload);
+  if (!manifest.trusted) {
+    // Listing the hashes read every live document, about the size of the documents just synced.
+    const docs = [corpus.entities, corpus.evidenceIndex, corpus.claimDocs, corpus.decisionDocs, corpus.decisionCardDocs].flat();
+    const bytes = docs.reduce((n, doc) => n + Buffer.byteLength(JSON.stringify(doc)), 0);
+    console.log(`[sync] listing hashes read about ${(bytes / 1e6).toFixed(0)} MB`);
+    recordDownload({ dataset: "explorer-sync", sha: corpus.commit, bytes, rows: docs.length });
+  }
   manifest.save(String(statsPayload.syncedAt), {
     entities: corpus.entities.map(({ entityId, sha256 }) => ({ entityId, sha256 })),
     evidenceIndex: corpus.evidenceIndex.map(({ kind, key, rev, conflictKind, conflictAffectsEstimate, facetSig }) =>

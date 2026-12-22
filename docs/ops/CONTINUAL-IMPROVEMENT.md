@@ -82,7 +82,7 @@ bun run "$ops" drain
 bun run "$ops" snapshot --out public/ops-dashboard.json
 ```
 
-Use `sync-modal`, `sync-billing` or `sync-tokens` independently. The npm equivalents are
+Use `sync-modal`, `sync-billing`, `sync-tokens` or `sync-convex` ([Convex spend](CONVEX-SPEND.md#monitoring-on-ops)) independently. The npm equivalents are
 `npm run ops:feedback -- list`, `npm run ops:sync` and `npm run ops:snapshot`. Pass `--local`
 to `snapshot` to read the public `ops:dashboard` query on loopback port 3210 without mirror
 credentials. When `node_modules/tsx` is present, `snapshot` also runs `scripts/ops-snapshot.ts`

@@ -4,6 +4,7 @@ import type { OverviewData } from "./api";
 import type { IngestSummary } from "./Ingest";
 import { OpsView, periods, type Data } from "./Ops";
 import { OpsComputePage } from "./ops/OpsComputePage";
+import { OpsConvexPanel } from "./ops/OpsConvexPanel";
 import { OpsCoveragePage } from "./ops/OpsCoveragePage";
 import { OpsFeedbackPage } from "./ops/OpsFeedbackPage";
 import {
@@ -384,5 +385,31 @@ describe("dedicated Admin & Ops pages", () => {
     expect(html).not.toContain("Stage IV NSCLC");
     expect(html).toContain("https://onco.cc/completeness/");
     expect(html).toContain("https://onco.cc/gaps/");
+  });
+});
+
+describe("Convex spend panel", () => {
+  const data = {
+    today: "2026-12-22", limitUsd: 70, usdPerGb: 0.32, todayUsd: 6.4, todayBytes: 2e10, monthUsd: 90, projectedUsd: 120,
+    dailyRateUsd: 3.2, rateDays: 3, overPace: true, days: [{ day: "2026-12-22", source: "publish", downloads: 2, bytes: 2e10 }],
+    collectedAt: "2026-12-22T18:00:00.000Z", stale: true, readBytes: 2000, billed: null,
+    snapshot: { ci: false, window: { from: "2026-12-22T17:55:00.000Z", to: "2026-12-22T18:00:00.000Z", executions: 1000 },
+      functions: [{ name: "publicExport:page", calls: 197, cached: 0, ioBytes: 1.7e8, returnBytes: 5.4e7 }],
+      insights: [{ name: "explorer:entityHashes", kind: "bytesReadLimit", count: 51 }] },
+  };
+
+  it("labels estimate, billed, staleness and what is not counted", () => {
+    const html = renderToStaticMarkup(<OpsConvexPanel data={data} />);
+    for (const text of ["stale", "estimate, not the bill", "Billed: not recorded", "Over pace", "publicExport:page",
+      "explorer:entityHashes", "not totalled", "Not counted", "CI could not be read", "170.0 MB"]) expect(html).toContain(text);
+    expect(html).toContain("is-rust");
+  });
+
+  it("shows a recorded billed figure and stays short on the briefing", () => {
+    const html = renderToStaticMarkup(<OpsConvexPanel compact data={{ ...data, stale: false, overPace: false,
+      billed: { collectedAt: "2026-12-22T18:00:00.000Z", usd: 12.5 } }} />);
+    expect(html).toContain("$12.50");
+    expect(html).not.toContain("publicExport:page");
+    expect(html).not.toContain("is-rust");
   });
 });

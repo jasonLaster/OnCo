@@ -1,3 +1,5 @@
+import { OpsConvexPanel } from "./OpsConvexPanel";
+import type { ConvexSpend } from "./opsModel";
 import { count } from "../format";
 import { setParams } from "../router";
 import { Empty, Skeleton } from "../ui";
@@ -137,10 +139,12 @@ export function OpsComputePage({
   curves,
   summary,
   days,
+  convex,
 }: {
   curves?: CurvesData;
   summary?: SummaryData;
   days: WindowDays;
+  convex?: ConvexSpend;
 }) {
   if (!curves && !summary) return <Skeleton />;
 
@@ -160,6 +164,11 @@ export function OpsComputePage({
 
   return (
     <>
+      <OpsConvexPanel data={convex} />
+
+      <div className="ops-sec-head" style={{ marginBottom: 0 }}>
+        <h2>Modal</h2>
+      </div>
       <div className="ops-controls">
         <div className="ops-pills" role="group" aria-label="Time window">
           {WINDOW_OPTIONS.map(n => (

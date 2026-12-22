@@ -11,7 +11,8 @@ const hash = async text => {
 // Never expose generic Convex function dispatch, deployment credentials or download URLs.
 // ONCO_OPS_TOKEN opens only the operations the ops CLI needs: feedback and aggregate
 // telemetry. Agents on any machine can hold it without holding the mirror's own token.
-const OPS = new Set(["opsDashboard", "opsList", "submit", "setStatus", "ingest", "restore"]);
+const OPS = new Set(["opsDashboard", "opsList", "submit", "setStatus", "ingest", "restore",
+  "convexDashboard", "ingestConvex"]);
 async function holds(request, name) {
   const token = process.env[name];
   return !!token && token.length >= 32 && await hash(request.headers.get("authorization") ?? "") === await hash("Bearer " + token);
@@ -23,6 +24,8 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   const {op, args} = await request.json();
   if (!full && !OPS.has(op)) return new Response(null, {status:403});
   if (op === "opsDashboard") return Response.json(await ctx.runQuery(anyApi.ops.dashboard, args));
+  if (op === "convexDashboard") return Response.json(await ctx.runQuery(anyApi.opsConvex.dashboard, {}));
+  if (op === "ingestConvex") return Response.json(await ctx.runMutation(anyApi.opsConvex.ingest, args));
   if (op === "opsList") return Response.json(await ctx.runQuery(anyApi.ops.list, args));
   if (["submit", "setStatus", "ingest", "restore"].includes(op)) {
     return Response.json(await ctx.runMutation(anyApi.ops[op], args));

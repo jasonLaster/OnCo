@@ -10,7 +10,9 @@ import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { gunzipSync } from "node:zlib";
 import type { OpsDashboard } from "../../../src/lib/ops-dashboard";
+import { createHash } from "node:crypto";
 import { hourOf, ptDay } from "../convex/opsMetrics.js";
+import { collectConvex, due } from "./convex-usage";
 import policy from "../convex/opsPrivacy.json";
 import { DEFAULT_LOCAL_CONFIG, MIRROR_DIR, REPO_ROOT, sha256Hex as sha } from "./client";
 import { atomicJson, batches, client, config, encode, HttpError, LEDGER, pending, post, withLock, type Call, type Client } from "./mirror";
@@ -630,6 +632,28 @@ export async function autoSync(remote: Client | null, name: string, collect: () 
   });
 }
 
+/** Send the collection, and file one feedback item a week while the month is on course to pass the limit. */
+export async function syncConvex(remote: Client | null, count: number, collect = collectConvex) {
+  const store = requireRemote(remote);
+  const data = await collect(count);
+  const changed = await store.call("ingestConvex", data);
+  const spend = await store.call("convexDashboard") as { overPace: boolean; today: string; projectedUsd: number; monthUsd: number; limitUsd: number };
+  if (spend.overPace) {
+    const week = `${spend.today.slice(0, 7)}-${Math.ceil(Number(spend.today.slice(8)) / 7)}`;
+    const item = submit({
+      area: "tooling", severity: "high", title: "Convex spend pace is over the monthly limit",
+      observation: `Estimated $${Math.round(spend.monthUsd)} this month, on course for $${Math.round(spend.projectedUsd)} against $${spend.limitUsd}. See the Convex section of the compute page.`,
+    });
+    await deliver(remote, [["submit", { ...item, id: "fb-" + createHash("sha256").update("convex-pace " + week).digest("hex").slice(0, 24) }]]);
+  }
+  return { changed, days: data.days.length, overPace: spend.overPace, projectedUsd: Math.round(spend.projectedUsd) };
+}
+/** Best effort, like the rest of the automatic sync: a store without the new functions must not fail the others. */
+async function autoConvex(remote: Client | null) {
+  if (!remote || !due()) return;
+  try { await syncConvex(remote, 2); } catch { console.error("Convex usage not synced."); }
+}
+
 const sources = { "sync-modal": modalRows, "sync-tokens": tokenRows, "sync-billing": billingRows };
 function connect() {
   const { site, token } = opsConfig();
@@ -659,7 +683,9 @@ ops register FILE
 ops recover [--prune] QUEUE_DIR...
 ops restore-export DIR
 ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]
-ops sync-modal|sync-tokens|sync-telemetry --auto`);
+ops sync-modal|sync-tokens|sync-telemetry --auto
+ops sync-convex [--days N] [--auto]
+ops convex-billed USD [--period-start YYYY-MM-DD]`);
     return 0;
   }
   const str = { type: "string" } as const;
@@ -671,6 +697,21 @@ ops sync-modal|sync-tokens|sync-telemetry --auto`);
     return 0;
   }
   const remote = connect();
+  if (command === "sync-convex") {
+    const { values } = parseArgs({ args, options: { days: str, auto: { type: "boolean" } } });
+    if (values.auto) await autoConvex(remote);
+    else print(await syncConvex(remote, Math.min(31, Math.max(1, Number(values.days ?? 2)))));
+    return 0;
+  }
+  if (command === "convex-billed") {
+    const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { "period-start": str } });
+    const usd = Number(positionals[0]);
+    if (positionals.length !== 1 || !(usd >= 0)) throw new UsageError("Expected USD");
+    print(await requireRemote(remote).call("ingestConvex", { billed: {
+      collectedAt: new Date().toISOString(), usd, ...(values["period-start"] ? { periodStart: values["period-start"] } : {}),
+    } }));
+    return 0;
+  }
   if (command === "feedback") {
     const action = args.shift();
     if (action === "list") {
@@ -755,6 +796,7 @@ ops sync-modal|sync-tokens|sync-telemetry --auto`);
       result[name] = { error: error instanceof SyntaxError ? "JSONDecodeError" : error instanceof Error && "status" in error ? "CalledProcessError" : "OSError" };
     }
   }
+  if (values.auto && (telemetry || command === "sync-modal") && !process.env.VITEST) await autoConvex(remote);
   print(result);
   return Number(failed);
 }

@@ -7,6 +7,7 @@ import { evalTables } from "./evalSchema.js";
 import { researchTables } from "./researchSchema.js";
 import { siteTables } from "./siteSchema.js";
 import { agentTables } from "./agentSchema.js";
+import * as usage from "./opsConvexFields";
 import * as ops from "./opsFields";
 
 // Small presence records let us check a complete edition without reading its payloads.
@@ -50,6 +51,11 @@ export default defineSchema({
   opsHourly: defineTable(ops.rollup).index("start", ["start"]),
   opsPacificDaily: defineTable(ops.rollup).index("start", ["start"]),
   opsDaily: defineTable(ops.daily).index("day", ["day"]),
+  opsConvexDaily: defineTable(usage.daily).index("identity", ["day", "source"]),
+  opsConvexState: defineTable(v.union(
+    v.object({key: v.literal("snapshot"), value: v.object(usage.snapshot)}),
+    v.object({key: v.literal("billed"), value: v.object(usage.billed)}),
+  )).index("key", ["key"]),
   ...evidenceTables,
   ...explorerTables,
   ...ingestTables,

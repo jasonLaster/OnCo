@@ -10,6 +10,7 @@ import { OpsCoveragePage } from "./ops/OpsCoveragePage";
 import { OpsFeedbackPage } from "./ops/OpsFeedbackPage";
 import {
   computePeriods,
+  type ConvexSpend,
   corpusIntegritySummary,
   CURVE_METRICS,
   formatCurveValue,
@@ -38,6 +39,7 @@ export type Data = CurvesData;
 
 const dashboard = makeFunctionReference<"query", { curves: boolean; refreshHour: number }, CurvesData>("ops:dashboard");
 const summaryDashboard = makeFunctionReference<"query", { days: number }, SummaryData>("ops:dashboard");
+const convexDashboard = makeFunctionReference<"query", Record<string, never>, ConvexSpend>("opsConvex:dashboard");
 const ingestSummaryQuery = makeFunctionReference<"query", Record<string, never>, IngestSummary | null>("ingestQueue:summary");
 
 export function periods(data: Data) {
@@ -305,6 +307,7 @@ export default function Ops({
     section === "feedback" ||
     section === "quality";
   const summary = useQuery(summaryDashboard, needsSummary ? { days } : "skip");
+  const convex = useQuery(convexDashboard, section === "overview" || section === "compute" ? {} : "skip");
 
   const needsIngestSummary = section === "overview" || section === "quality" || section === "coverage";
   const ingestSummary = useQuery(ingestSummaryQuery, needsIngestSummary ? {} : "skip");
@@ -323,9 +326,9 @@ export default function Ops({
       standalone={standalone}
     >
       {section === "overview" && (
-        <OpsOverviewPage curves={curves} summary={summary} ingestSummary={ingestSummary} overview={overview} />
+        <OpsOverviewPage curves={curves} summary={summary} ingestSummary={ingestSummary} overview={overview} convex={convex} />
       )}
-      {section === "compute" && <OpsComputePage curves={curves} summary={summary} days={days} />}
+      {section === "compute" && <OpsComputePage curves={curves} summary={summary} days={days} convex={convex} />}
       {section === "tokens" && <OpsTokensPage curves={curves} summary={summary} days={days} />}
       {section === "feedback" && <OpsFeedbackPage summary={summary} params={params} />}
       {section === "ingest" && <Ingest params={params} embedded />}

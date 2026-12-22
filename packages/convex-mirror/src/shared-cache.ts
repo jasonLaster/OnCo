@@ -63,7 +63,7 @@ export function saveShared(name: string, dir: string, env: Env = process.env): v
   }
 }
 
-export function recordDownload(entry: { dataset: "edition" | "site" | "readback"; sha: string; bytes: number; rows: number }, env: Env = process.env): void {
+export function recordDownload(entry: { dataset: "edition" | "site" | "readback" | "explorer-sync"; sha: string; bytes: number; rows: number }, env: Env = process.env): void {
   if (env.VITEST || env.NODE_ENV === "test") return;
   const file = env.ONCO_DOWNLOAD_LOG ?? join(homedir(), ".onco-modal", "convex-downloads.jsonl");
   try {

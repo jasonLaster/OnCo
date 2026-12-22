@@ -16,8 +16,7 @@
               "high"
             ],
             "mfPlatelets": [
-              "50-to-99",
-              "100-or-more"
+              "50-to-99"
             ]
           },
           "intervention": [
@@ -111,6 +110,663 @@
                 "checkedOn": "2026-12-12",
                 "text": "Serious (13%) and fatal (2%) hemorrhages have occurred in VONJO-treated patients with platelet counts <50 x 10^9 /L."
               }
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "id": "mpn-treatment-decision",
+          "title": "Trial evidence for myelofibrosis and polycythaemia vera",
+          "situation": {
+            "cancer": "myeloproliferative-neoplasms"
+          },
+          "options": [
+            {
+              "id": "mpn-ruxolitinib-myelofibrosis",
+              "label": "Ruxolitinib for myelofibrosis not yet treated with a JAK inhibitor, with platelets of at least 50 × 10^9/L",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-1",
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfPlatelets": [
+                  "50-to-99",
+                  "100-or-more"
+                ],
+                "mfPriorJak": [
+                  "naive"
+                ]
+              },
+              "intervention": [
+                "ruxolitinib"
+              ],
+              "conflictsWith": [
+                "mpn-fedratinib-first-line"
+              ],
+              "uncertainties": [
+                "mpn-no-momelotinib-vs-ruxolitinib-cytopenic"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-comfort-spleen",
+                  "summary": "Shrinks the spleen far more often than placebo."
+                },
+                {
+                  "claim": "mpn-comfort-symptoms",
+                  "summary": "Eases symptoms far more often than placebo."
+                },
+                {
+                  "claim": "mpn-comfort2-spleen",
+                  "summary": "Also beat the best available therapy on spleen size."
+                },
+                {
+                  "claim": "mpn-comfort-survival",
+                  "summary": "Longer survival than placebo, despite later switching."
+                },
+                {
+                  "claim": "mpn-comfort-discontinuation",
+                  "summary": "No more stopping for side effects than on placebo."
+                },
+                {
+                  "claim": "mpn-rux-label-dose",
+                  "summary": "For platelet counts ≥50 and <100 × 10^9/L, the US label gives a starting dose of 5 mg twice daily for immediate-release ruxolitinib.",
+                  "requireClaimMatch": true
+                },
+                {
+                  "claim": "mpn-simplify1-symptoms",
+                  "summary": "Eased symptoms more often than momelotinib."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-rux-cytopenias",
+                  "summary": "Can lower platelets, red cells and white cells."
+                },
+                {
+                  "claim": "mpn-comfort2-survival",
+                  "summary": "The survival difference was uncertain. Crossover from best available therapy to ruxolitinib made the long-term comparison harder to interpret."
+                },
+                {
+                  "claim": "mpn-comfort2-rpsft-5y",
+                  "summary": "The crossover-adjusted survival estimate still allowed no difference."
+                },
+                {
+                  "claim": "mpn-comfort1-zoster",
+                  "summary": "More shingles than on placebo."
+                },
+                {
+                  "claim": "mpn-rux-skin-cancer",
+                  "summary": "Risk of skin cancer; regular skin checks are advised."
+                },
+                {
+                  "claim": "mpn-simplify1-transfusion",
+                  "summary": "Fewer people were free of transfusions than on momelotinib."
+                }
+              ]
+            },
+            {
+              "id": "mpn-pelabresib-ruxolitinib",
+              "label": "Pelabresib added to ruxolitinib for myelofibrosis not yet treated with a JAK inhibitor, as tested in trials",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-1",
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfPriorJak": [
+                  "naive"
+                ],
+                "mfPlatelets": [
+                  "100-or-more"
+                ]
+              },
+              "intervention": [
+                "pelabresib",
+                "ruxolitinib"
+              ],
+              "conflictsWith": [
+                "mpn-ruxolitinib-myelofibrosis"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-manifest-spleen",
+                  "summary": "Shrinks the spleen more often than ruxolitinib alone."
+                },
+                {
+                  "claim": "mpn-manifest-anaemia",
+                  "summary": "Severe anaemia was less frequent."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-manifest-symptoms",
+                  "summary": "The extra symptom gain was not statistically clear."
+                },
+                {
+                  "claim": "mpn-manifest-thrombocytopenia",
+                  "summary": "Severe low platelets were more frequent."
+                }
+              ]
+            },
+            {
+              "id": "mpn-fedratinib-first-line",
+              "label": "Fedratinib for higher-risk myelofibrosis not yet treated with a JAK inhibitor, with platelets of at least 50",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfPriorJak": [
+                  "naive"
+                ],
+                "mfPlatelets": [
+                  "50-to-99",
+                  "100-or-more"
+                ]
+              },
+              "intervention": [
+                "fedratinib"
+              ],
+              "conflictsWith": [
+                "mpn-ruxolitinib-myelofibrosis"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-jakarta-spleen",
+                  "summary": "Shrinks the spleen far more often than placebo."
+                },
+                {
+                  "claim": "mpn-jakarta-symptoms",
+                  "summary": "Eases symptoms more often than placebo."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-fedratinib-encephalopathy",
+                  "summary": "Boxed warning for serious brain disease; thiamine must be checked."
+                },
+                {
+                  "claim": "mpn-jakarta-encephalopathy",
+                  "summary": "Serious brain disease, including Wernicke encephalopathy, was seen in the trial."
+                }
+              ]
+            },
+            {
+              "id": "mpn-fedratinib",
+              "label": "Fedratinib for higher-risk myelofibrosis after a JAK inhibitor, with platelets of at least 50",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfPriorJak": [
+                  "exposed"
+                ],
+                "mfPlatelets": [
+                  "50-to-99",
+                  "100-or-more"
+                ]
+              },
+              "intervention": [
+                "fedratinib"
+              ],
+              "conflictsWith": [
+                "mpn-momelotinib"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-jakarta2-spleen",
+                  "summary": "Some people still respond after ruxolitinib."
+                },
+                {
+                  "claim": "mpn-jakarta2-symptoms",
+                  "summary": "Some also have fewer symptoms after ruxolitinib."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-fedratinib-encephalopathy",
+                  "summary": "Boxed warning for serious brain disease; thiamine must be checked."
+                },
+                {
+                  "claim": "mpn-jakarta2-cytopenias",
+                  "summary": "Severe anaemia and low platelets are common after earlier treatment."
+                }
+              ]
+            },
+            {
+              "id": "mpn-momelotinib",
+              "label": "Momelotinib for myelofibrosis with anaemia",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-1",
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfAnaemia": [
+                  "anaemic"
+                ]
+              },
+              "intervention": [
+                "momelotinib"
+              ],
+              "conflictsWith": [
+                "mpn-danazol",
+                "mpn-pacritinib",
+                "mpn-fedratinib"
+              ],
+              "uncertainties": [
+                "mpn-no-momelotinib-vs-pacritinib",
+                "mpn-no-momelotinib-vs-ruxolitinib-cytopenic"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-momentum-symptoms",
+                  "summary": "Eases symptoms more often than danazol after a JAK inhibitor."
+                },
+                {
+                  "claim": "mpn-momentum-transfusion",
+                  "summary": "More people free of transfusions than on danazol."
+                },
+                {
+                  "claim": "mpn-momentum-anaemia",
+                  "summary": "Less severe anaemia than on danazol."
+                },
+                {
+                  "claim": "mpn-simplify1-spleen",
+                  "summary": "As a first JAK inhibitor, passed the test of being no worse than ruxolitinib on spleen size."
+                },
+                {
+                  "claim": "mpn-simplify1-transfusion",
+                  "summary": "As a first JAK inhibitor, more people were free of transfusions than on ruxolitinib."
+                },
+                {
+                  "claim": "mpn-simplify1-cytopenias",
+                  "summary": "As a first JAK inhibitor, less severe anaemia than on ruxolitinib."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-momentum-platelets",
+                  "summary": "Does not spare platelets compared with danazol."
+                },
+                {
+                  "claim": "mpn-momentum-fatal-events",
+                  "summary": "Serious and fatal events were common in this frail group."
+                },
+                {
+                  "claim": "mpn-simplify1-symptoms",
+                  "summary": "As a first JAK inhibitor, eased symptoms less often than ruxolitinib."
+                },
+                {
+                  "claim": "mpn-simplify1-neuropathy",
+                  "summary": "As a first JAK inhibitor, more nerve damage than with ruxolitinib."
+                },
+                {
+                  "claim": "mpn-simplify1-discontinuation",
+                  "summary": "As a first JAK inhibitor, more people stopped for side effects."
+                }
+              ]
+            },
+            {
+              "id": "mpn-danazol",
+              "label": "Danazol for anaemia in myelofibrosis after a JAK inhibitor",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-1",
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfAnaemia": [
+                  "anaemic"
+                ],
+                "mfPriorJak": [
+                  "exposed"
+                ]
+              },
+              "intervention": [
+                "danazol"
+              ],
+              "conflictsWith": [
+                "mpn-momelotinib"
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-momentum-symptoms",
+                  "summary": "Fewer people had symptoms halved than on momelotinib."
+                },
+                {
+                  "claim": "mpn-momentum-anaemia",
+                  "summary": "More severe anaemia than on momelotinib."
+                }
+              ]
+            },
+            {
+              "id": "mpn-pacritinib",
+              "label": "Pacritinib for myelofibrosis with platelets below 100",
+              "appliesTo": {
+                "cancer": "primary-myelofibrosis",
+                "mfRisk": [
+                  "intermediate-1",
+                  "intermediate-2",
+                  "high"
+                ],
+                "mfPlatelets": [
+                  "below-50",
+                  "50-to-99"
+                ]
+              },
+              "intervention": [
+                "pacritinib"
+              ],
+              "conflictsWith": [
+                "mpn-momelotinib"
+              ],
+              "uncertainties": [
+                "mpn-no-momelotinib-vs-pacritinib"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-persist2-spleen",
+                  "summary": "Shrinks the spleen more often than other available treatment."
+                },
+                {
+                  "claim": "mpn-pacritinib-label",
+                  "summary": "The US indication requires a platelet count below 50 billion per litre. The trial included higher counts outside that indication.",
+                  "scopeNote": {
+                    "record": "fda-vonjo-label-2026-07-30",
+                    "branch": 0,
+                    "dimension": "mfPlatelets",
+                    "option": [
+                      "below-50",
+                      "50-to-99"
+                    ],
+                    "detected": [
+                      "below-50"
+                    ]
+                  }
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-persist2-symptoms",
+                  "summary": "The symptom gain across both doses was not clear."
+                },
+                {
+                  "claim": "mpn-persist2-thrombocytopenia",
+                  "summary": "Severe low platelets were more frequent."
+                },
+                {
+                  "claim": "mpn-persist2-discontinuation",
+                  "summary": "More people stopped for side effects."
+                },
+                {
+                  "claim": "mpn-pacritinib-bleeding",
+                  "summary": "Serious and fatal bleeding have occurred."
+                }
+              ]
+            },
+            {
+              "id": "mpn-haematocrit-below-45",
+              "label": "Keep the haematocrit below 45%",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera"
+              },
+              "intervention": [
+                {
+                  "kind": "strategy",
+                  "id": "haematocrit-target-below-45"
+                }
+              ],
+              "conflictsWith": [
+                "mpn-haematocrit-45-to-50"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-cytopv-target",
+                  "summary": "Fewer cardiovascular deaths and major clots."
+                }
+              ]
+            },
+            {
+              "id": "mpn-haematocrit-45-to-50",
+              "label": "Allow a haematocrit of 45% to 50%",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera"
+              },
+              "intervention": [
+                {
+                  "kind": "strategy",
+                  "id": "haematocrit-target-45-to-50"
+                }
+              ],
+              "conflictsWith": [
+                "mpn-haematocrit-below-45"
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-cytopv-looser",
+                  "summary": "More cardiovascular deaths and major clots."
+                }
+              ]
+            },
+            {
+              "id": "mpn-ropeginterferon",
+              "label": "Ropeginterferon alfa-2b for polycythaemia vera that has not failed hydroxyurea",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera",
+                "pvHydroxyurea": [
+                  "naive",
+                  "responding"
+                ]
+              },
+              "intervention": [
+                "ropeginterferon-alfa-2b"
+              ],
+              "conflictsWith": [
+                "mpn-hydroxyurea"
+              ],
+              "uncertainties": [
+                "mpn-no-ropeginterferon-vs-ruxolitinib"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-proud-36m",
+                  "summary": "More complete responses than hydroxyurea by three years."
+                },
+                {
+                  "claim": "mpn-proud-60m-molecular",
+                  "summary": "Lowers the JAK2 mutation level far more often."
+                },
+                {
+                  "claim": "mpn-eln-interferon",
+                  "summary": "Recommended by European experts for younger people without an earlier clot."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-proud-12m",
+                  "summary": "Not shown to be as good as hydroxyurea at one year."
+                },
+                {
+                  "claim": "mpn-proud-60m-counts",
+                  "summary": "The five-year blood count difference was not clear."
+                },
+                {
+                  "claim": "mpn-ropeginterferon-boxed",
+                  "summary": "Boxed warning for serious interferon harms."
+                },
+                {
+                  "claim": "mpn-eln-low-risk",
+                  "summary": "Under 60 with no earlier clot, experts advise a blood-lowering medicine only for particular problems."
+                }
+              ]
+            },
+            {
+              "id": "mpn-hydroxyurea",
+              "label": "Hydroxyurea for polycythaemia vera that has not failed it",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera",
+                "pvHydroxyurea": [
+                  "naive",
+                  "responding"
+                ]
+              },
+              "intervention": [
+                "hydroxyurea"
+              ],
+              "conflictsWith": [
+                "mpn-ropeginterferon"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-proud-12m",
+                  "summary": "At one year, responses were no lower than with ropeginterferon."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-proud-36m",
+                  "summary": "Fewer complete responses by three years."
+                },
+                {
+                  "claim": "mpn-proud-60m-molecular",
+                  "summary": "Rarely lowers the JAK2 mutation level."
+                },
+                {
+                  "claim": "mpn-eln-low-risk",
+                  "summary": "Under 60 with no earlier clot, experts advise a blood-lowering medicine only for particular problems."
+                }
+              ]
+            },
+            {
+              "id": "mpn-ruxolitinib-polycythaemia",
+              "label": "Ruxolitinib for polycythaemia vera when hydroxyurea has failed or is not tolerated",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera",
+                "pvHydroxyurea": [
+                  "resistant-or-intolerant"
+                ]
+              },
+              "intervention": [
+                "ruxolitinib"
+              ],
+              "conflictsWith": [
+                "mpn-best-available-after-hydroxyurea"
+              ],
+              "uncertainties": [
+                "mpn-no-ropeginterferon-vs-ruxolitinib"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-response-composite",
+                  "summary": "Controls haematocrit and spleen far more often."
+                },
+                {
+                  "claim": "mpn-response-haematocrit",
+                  "summary": "Controls the haematocrit more often."
+                },
+                {
+                  "claim": "mpn-response2-haematocrit",
+                  "summary": "Also works when the spleen is not enlarged."
+                },
+                {
+                  "claim": "mpn-response-symptoms",
+                  "summary": "Eases symptoms far more often."
+                },
+                {
+                  "claim": "mpn-response-remission",
+                  "summary": "More complete blood count remissions."
+                },
+                {
+                  "claim": "mpn-majic-complete-response",
+                  "summary": "More complete responses."
+                },
+                {
+                  "claim": "mpn-majic-event-free",
+                  "summary": "Longer time free of clots, bleeding, transformation or death."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-response-zoster",
+                  "summary": "More shingles."
+                },
+                {
+                  "claim": "mpn-rux-skin-cancer",
+                  "summary": "Risk of skin cancer."
+                },
+                {
+                  "claim": "mpn-response-survival",
+                  "summary": "No clear survival difference, with or without an enlarged spleen."
+                }
+              ]
+            },
+            {
+              "id": "mpn-best-available-after-hydroxyurea",
+              "label": "Another best available therapy when hydroxyurea has failed or is not tolerated",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera",
+                "pvHydroxyurea": [
+                  "resistant-or-intolerant"
+                ]
+              },
+              "intervention": [
+                {
+                  "kind": "strategy",
+                  "id": "best-available-therapy"
+                }
+              ],
+              "conflictsWith": [
+                "mpn-ruxolitinib-polycythaemia"
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-response-haematocrit",
+                  "summary": "Haematocrit control was much less often reached than with ruxolitinib."
+                },
+                {
+                  "claim": "mpn-majic-complete-response",
+                  "summary": "Fewer complete responses than with ruxolitinib."
+                }
+              ]
+            },
+            {
+              "id": "mpn-rusfertide",
+              "label": "Rusfertide added to usual care when polycythaemia vera still needs frequent phlebotomy",
+              "appliesTo": {
+                "cancer": "polycythaemia-vera",
+                "pvPhlebotomy": [
+                  "dependent"
+                ]
+              },
+              "intervention": [
+                "rusfertide"
+              ],
+              "argumentsFor": [
+                {
+                  "claim": "mpn-verify-response",
+                  "summary": "Far fewer people still needed phlebotomy."
+                },
+                {
+                  "claim": "mpn-verify-phlebotomies",
+                  "summary": "Fewer phlebotomies."
+                }
+              ],
+              "argumentsAgainst": [
+                {
+                  "claim": "mpn-rusfertide-platelets",
+                  "summary": "Can raise the platelet count."
+                }
+              ]
             }
           ]
         }

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
+import correction from "@/data/corrections/mpn-platelet-units.bundle.json";
+import { ArgumentGraph, ClaimSchema } from "./argument";
+import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
 import { mpnTreatment } from "@/data/reasoning/mpn-treatment";
 import { graph } from "@/lib/graph";
-import { evaluateDecision } from "./decision";
+import { DecisionModelSchema, evaluateDecision } from "./decision";
 import { compareOptions } from "./reasoner";
 import type { Situation } from "./situation";
 
@@ -24,6 +26,27 @@ function pair(patient: Situation, a: string, b: string) {
 }
 
 describe("Myelofibrosis and polycythaemia vera", () => {
+  it("limits the starting-dose argument to its platelet band without narrowing the treatment", () => {
+    // Test the staged rows even before the next edition incorporates them.
+    const slice = correction.graphSlices["mpn-treatment"];
+    const dose = ClaimSchema.parse(slice.claims.find(c => c.id === "mpn-rux-label-dose"));
+    expect(dose.situation.mfPlatelets).toEqual(["50-to-99"]);
+    const candidate = DecisionModelSchema.parse(slice.decisions.find(d => d.id === model.id));
+    const staged = new ArgumentGraph({
+      ...argumentData, claims: argumentData.claims.map(c => c.id === dose.id ? dose : c),
+    }, g.results, { cancerParents: g.cancerParents });
+    for (const band of ["below-50", "50-to-99", "100-or-more", undefined] as const) {
+      const patient = { ...naive, mfPlatelets: band ? [band] : undefined };
+      const card = evaluateDecision(staged, candidate, patient).find(o => o.id === "mpn-ruxolitinib-myelofibrosis")!;
+      expect(card.eligibility, band).toBe(!band ? "undetermined" : band === "below-50" ? "ineligible" : "applies");
+      const summary = card.argumentsFor.find(a => a.claim === dose.id)?.summary;
+      if (band === "50-to-99") {
+        expect(summary).toContain("≥50 and <100 × 10^9/L");
+        expect(summary).toContain("starting dose of 5 mg twice daily for immediate-release ruxolitinib");
+      } else expect(summary, band).toBeUndefined();
+    }
+  });
+
   it("binds every result to a cohort of this slice and every current result to a claim or a defeater", () => {
     const cited = new Set([
       ...mpnTreatment.claims.flatMap(c => c.evidence?.flatMap(l => l.result ? [l.result] : []) ?? []),

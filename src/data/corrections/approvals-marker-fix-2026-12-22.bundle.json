@@ -1,0 +1,323 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "approvals-marker-fix",
+ "wave": "correction",
+ "entities": [
+  {
+   "id": "relacorilant",
+   "kind": "drug",
+   "name": "Relacorilant",
+   "aka": [],
+   "tldr": "A drug that blocks cortisol signalling in tumour cells, approved in the US in March 2026 with nab-paclitaxel for platinum-resistant ovarian cancer after one to three earlier treatments that included bevacizumab.",
+   "summary": "Relacorilant is a selective glucocorticoid receptor antagonist that blocks cortisol signalling inside tumour cells, where glucocorticoid receptor activation is a mechanism of chemotherapy resistance, so it restores sensitivity to the taxane given alongside it. Corcept's ROSELLA phase 3 trial showed that relacorilant plus nab-paclitaxel improved both progression-free and overall survival versus nab-paclitaxel alone: in 381 patients, median overall survival was 16.0 months against 11.9 months (hazard ratio 0.65) and median progression-free survival 6.5 months against 5.5 months (hazard ratio 0.70), both statistically significant. The FDA approved it on 25 March 2026 for adults with platinum-resistant epithelial ovarian, fallopian tube or primary peritoneal cancer who have had one to three earlier systemic treatment regimens, at least one of which included bevacizumab. In the EU the CHMP gave a positive opinion on 17 September 2026; the EMA page showed no European Commission decision when read on 18 November 2026. An older medicine, mifepristone, also blocks the glucocorticoid receptor and is licensed in the US to control high blood sugar in Cushing's syndrome, so relacorilant is not the first drug of its kind. It is taken as 150 mg the day before, the day of and the day after each nab-paclitaxel infusion, which is given on days 1, 8 and 15 of a 28-day cycle. The US label warns of neutropenia and severe infections and of adrenal insufficiency, and relacorilant makes steroid medicines less effective. Whether the approach extends to other chemotherapy-resistant cancers is open. For a newcomer: a drug that removes a stress-hormone shield so chemotherapy works again.",
+   "status": "approved",
+   "asOf": "2026-12-22",
+   "links": [
+    {
+     "label": "FDA label (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Relacorilant"
+    },
+    {
+     "label": "FDA approval notice (25 March 2026)",
+     "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-relacorilant-nab-paclitaxel-platinum-resistant-epithelial-ovarian-fallopian-tube-or"
+    },
+    {
+     "label": "EMA: Lifyorli (CHMP opinion, 17 September 2026)",
+     "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lifyorli"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "ovarian",
+    "platinum-resistant-ovarian-cancer",
+    "advanced-adrenocortical-carcinoma"
+   ],
+   "sections": [],
+   "technologies": [
+    "cytotoxic-chemotherapy"
+   ],
+   "targets": [],
+   "drugs": [],
+   "companies": [
+    "corcept"
+   ],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "nct07259317",
+    "nct06906341"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "brand": "Lifyorli",
+   "modality": "Small-molecule glucocorticoid receptor antagonist",
+   "mechanism": "Selective GR antagonist restoring chemosensitivity.",
+   "approvals": [
+    {
+     "region": "US",
+     "year": 2026,
+     "indication": "Platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer with nab-paclitaxel, in adults after one to three prior systemic regimens including bevacizumab"
+    }
+   ],
+   "mechanismSteps": [
+    "Cortisol binds glucocorticoid receptors in tumour cells and switches on anti-apoptotic genes",
+    "Relacorilant blocks the glucocorticoid receptor reversibly, with no activity at the mineralocorticoid receptor in laboratory assays",
+    "Pro-survival signalling induced by stress hormones is removed",
+    "Tumour cells regain sensitivity to nab-paclitaxel"
+   ],
+   "dosing": {
+    "route": "Oral",
+    "schedule": "150 mg once on the day before, the day of and the day after each nab-paclitaxel infusion (80 mg/m2 on days 1, 8 and 15 of a 28-day cycle), with food (US label, March 2026)",
+    "monitoring": "Blood counts before each nab-paclitaxel dose; signs of infection and of adrenal insufficiency",
+    "source": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-relacorilant-nab-paclitaxel-platinum-resistant-epithelial-ovarian-fallopian-tube-or"
+   },
+   "toxicity": [
+    {
+     "event": "Decreased neutrophils",
+     "anyGradePct": 74,
+     "grade3PlusPct": 44,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    },
+    {
+     "event": "Decreased haemoglobin",
+     "anyGradePct": 89,
+     "grade3PlusPct": 18,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    },
+    {
+     "event": "Fatigue",
+     "anyGradePct": 54,
+     "grade3PlusPct": 9,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    },
+    {
+     "event": "Nausea",
+     "anyGradePct": 44,
+     "grade3PlusPct": 4,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    },
+    {
+     "event": "Diarrhoea",
+     "anyGradePct": 40,
+     "grade3PlusPct": 3.7,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    },
+    {
+     "event": "Rash",
+     "anyGradePct": 24,
+     "grade3PlusPct": 3.7,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729",
+     "note": "ROSELLA, with nab-paclitaxel; US label"
+    }
+   ],
+   "access": [
+    {
+     "country": "US",
+     "reimbursement": "Medicare Part D (oral); commercial plans per formulary, often with prior authorisation",
+     "source": "https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files",
+     "asOf": "2026-09-06"
+    }
+   ],
+   "regulatoryEvents": [
+    {
+     "date": "2025-07",
+     "type": "filing",
+     "region": "US",
+     "note": "NDA submitted 14 July 2025 (ROSELLA); date from a reposted copy of Corcept's release, the company page not being readable on 18 November 2026",
+     "source": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+     "date": "2026-03-25",
+     "type": "approval",
+     "region": "US",
+     "note": "Platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer with nab-paclitaxel, after one to three prior systemic regimens including bevacizumab",
+     "source": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-relacorilant-nab-paclitaxel-platinum-resistant-epithelial-ovarian-fallopian-tube-or"
+    }
+   ]
+  },
+  {
+   "id": "vusolimogene-oderparepvec",
+   "kind": "drug",
+   "name": "Vusolimogene oderparepvec",
+   "aka": [],
+   "tldr": "Vusolimogene oderparepvec is an engineered herpes virus injected into melanoma tumours, approved in August 2026 with nivolumab after immunotherapy failure.",
+   "summary": "Vusolimogene oderparepvec (RP1) is an engineered herpes simplex virus type 1 that replicates selectively in tumour cells, expresses GM-CSF to recruit antigen-presenting cells and carries the GALV-GP R- fusogenic protein. It is injected into melanoma lesions at 1 x 10^6 PFU/mL for the first dose, then 1 x 10^7 PFU/mL every 2 weeks for eight doses in all (up to 10 mL across all lesions per dose), with nivolumab starting at week 3. In the single-arm IGNYTE trial of 140 patients whose melanoma had progressed on anti-PD-1 therapy, the published response rate was 32.9% (Journal of Clinical Oncology 2025). The FDA's own analysis is lower: in the 91 patients with at least one uninjected lesion, the US label gives a response rate of 24.2% (95% CI 15.8 to 34.3) and a median duration of response of 14.1 months. The FDA declined to approve the application twice, in complete response letters of 21 July 2025 and 10 April 2026, the second saying the data were insufficient to conclude substantial evidence of effectiveness. After an advisory committee meeting on 30 July 2026 it granted accelerated approval on 6 August 2026 for adults with unresectable advanced cutaneous melanoma that progressed on a PD-1-blocking regimen. Replimune must run a confirmatory trial, and continued approval may depend on it; the randomised phase 3 IGNYTE-3 trial was recruiting when its registry record was read on 18 November 2026. Replimune developed it. For a newcomer: a tumour-injected virus that helps immunotherapy work again in melanoma.",
+   "status": "approved",
+   "asOf": "2026-12-22",
+   "links": [
+    {
+     "label": "FDA label (DailyMed)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Vusolimogene%20oderparepvec"
+    },
+    {
+     "label": "FDA accelerated approval notice (6 August 2026)",
+     "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-vusolimogene-oderparepvec-wtpg-combination-nivolumab-melanoma"
+    },
+    {
+     "label": "FDA complete response letters for BLA 125827 (openFDA)",
+     "url": "https://api.fda.gov/transparency/crl.json?search=company_name:Replimune"
+    },
+    {
+     "label": "Wong et al., IGNYTE (J Clin Oncol 2025)",
+     "url": "https://doi.org/10.1200/JCO-25-01346"
+    }
+   ],
+   "tags": [],
+   "related": [],
+   "cancers": [
+    "melanoma",
+    "advanced-melanoma"
+   ],
+   "sections": [],
+   "technologies": [
+    "oncolytic-virus"
+   ],
+   "targets": [],
+   "drugs": [
+    "nivolumab"
+   ],
+   "companies": [
+    "replimune",
+    "bms"
+   ],
+   "institutions": [],
+   "pathways": [],
+   "terms": [],
+   "trials": [
+    "nct06264180",
+    "nct06898970"
+   ],
+   "people": [],
+   "bottlenecks": [],
+   "keyPapers": [],
+   "journals": [],
+   "dependsOn": [],
+   "notes": [],
+   "brand": "Tudriqev",
+   "code": "RP1",
+   "modality": "Oncolytic virus (HSV-1)",
+   "mechanism": "Selective replication in tumour cells, cell fusion and lysis, GM-CSF-driven antigen presentation.",
+   "approvals": [
+    {
+     "region": "US",
+     "year": 2026,
+     "indication": "Unresectable advanced cutaneous melanoma in adults after progression on a PD-1-blocking regimen, with nivolumab (accelerated)"
+    }
+   ],
+   "mechanismSteps": [
+    "Engineered HSV-1 is injected into a tumour",
+    "Virus replicates selectively in tumour cells (defective antiviral responses)",
+    "Cells lyse and fuse (GALV-GP R- fusogen), releasing antigens",
+    "Encoded GM-CSF recruits dendritic cells; interferon response follows",
+    "Nivolumab sustains the systemic T-cell response against uninjected lesions"
+   ],
+   "dosing": {
+    "route": "Intratumoural injection",
+    "schedule": "1 × 10⁶ PFU/mL first dose, then 1 × 10⁷ PFU/mL every 2 weeks, eight doses in all (1 mL per cm of tumour, up to 10 mL across all lesions per dose), with nivolumab from week 3",
+    "monitoring": "Injection-site reactions, flu-like symptoms, herpetic infection precautions",
+    "source": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-vusolimogene-oderparepvec-wtpg-combination-nivolumab-melanoma"
+   },
+   "toxicity": [
+    {
+     "event": "Fatigue",
+     "anyGradePct": 59,
+     "grade3PlusPct": 3,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Pyrexia",
+     "anyGradePct": 39,
+     "grade3PlusPct": 0,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Infections",
+     "anyGradePct": 34,
+     "grade3PlusPct": 6,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Chills",
+     "anyGradePct": 32,
+     "grade3PlusPct": 0,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Nausea",
+     "anyGradePct": 29,
+     "grade3PlusPct": 0,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Injection-site reaction",
+     "anyGradePct": 26,
+     "grade3PlusPct": 0,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    },
+    {
+     "event": "Influenza-like illness",
+     "anyGradePct": 18,
+     "grade3PlusPct": 0,
+     "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26627b8d-91ac-4f76-a213-7e25efd024d1",
+     "note": "IGNYTE, with nivolumab; US label"
+    }
+   ],
+   "access": [
+    {
+     "country": "US",
+     "reimbursement": "Medicare Part B (physician-administered); commercial plans per formulary",
+     "source": "https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files",
+     "asOf": "2026-09-06"
+    }
+   ],
+   "regulatoryEvents": [
+    {
+     "date": "2023-11",
+     "type": "designation",
+     "region": "US",
+     "note": "Breakthrough Therapy designation, anti-PD-1-failed melanoma (the FDA confirms the designation; its date was not re-verified on 18 November 2026)",
+     "source": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications"
+    },
+    {
+     "date": "2025-07-21",
+     "type": "crl",
+     "region": "US",
+     "note": "Complete response letter: the single-arm trial could not be adequately interpreted because of the heterogeneity of its patients",
+     "source": "https://api.fda.gov/transparency/crl.json?search=company_name:Replimune"
+    },
+    {
+     "date": "2026-04-10",
+     "type": "crl",
+     "region": "US",
+     "note": "Second complete response letter after resubmission: data insufficient to conclude substantial evidence of effectiveness",
+     "source": "https://api.fda.gov/transparency/crl.json?search=company_name:Replimune"
+    },
+    {
+     "date": "2026-08-06",
+     "type": "accelerated-approval",
+     "region": "US",
+     "note": "Accelerated approval with nivolumab for unresectable advanced cutaneous melanoma after a PD-1-blocking regimen (IGNYTE), following an advisory committee meeting on 30 July 2026 The confirmatory requirement was still open 0.3 years later, when the FDA's table was read.",
+     "source": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-vusolimogene-oderparepvec-wtpg-combination-nivolumab-melanoma",
+     "indication": "In combination with nivolumab for treatment of adult patients with unresectable advanced cutaneous melanoma who experienced disease progression with a programmed death receptor-1 (PD-1)-blocking antibody-based regimen"
+    }
+   ]
+  }
+ ]
+}

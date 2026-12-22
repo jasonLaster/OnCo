@@ -1,0 +1,32 @@
+{
+ "pmid": "31601514",
+ "pmcid": "PMC7518515",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "subgroupFamily",
+   "id": "family-f38134b759fc3e1e",
+   "field": "timing.at",
+   "value": "on-treatment",
+   "basis": "inferred",
+   "quote": "Time to response is defined as the time from the start of treatment until the first documented evidence of confirmed CR or PR, whichever comes first."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-d251af5486a6edb9",
+   "field": "multiplicity",
+   "value": "No adjustments were made for multiple comparisons",
+   "basis": "quoted",
+   "quote": "Furthermore, no adjustments were made for multiple comparisons, limiting the conclusions that can be drawn from the efficacy by baseline metastatic site data."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-d251af5486a6edb9",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "Median PFS, median OS, and ORR were calculated in patients with and without baseline bone, lung, and kidney metastasis from the ITT population."
+  }
+ ]
+}

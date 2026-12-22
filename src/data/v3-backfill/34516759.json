@@ -1,0 +1,124 @@
+{
+ "pmid": "34516759",
+ "pmcid": "PMC8601309",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-a821b44fa1c5742a",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 239
+   },
+   "basis": "inferred",
+   "quote": "There were 122 of 127 PFS events in the AM arm and 117 of 127 in the capecitabine arm."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-445a4d406321a464",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 189
+   },
+   "basis": "inferred",
+   "quote": "There were 90 of 127 deaths in the AM arm and 99 of 127 deaths in the capecitabine arm."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-fcd11b6d082c1bd4",
+   "field": "timeOrigin",
+   "value": "randomization",
+   "basis": "quoted",
+   "quote": "The primary FOCUS4-N outcome was PFS, defined as time from random assignment to either disease progression (according to RECIST criteria) or death from any cause."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-a6c073a0738b742f",
+   "field": "timeOrigin",
+   "value": "randomization",
+   "basis": "quoted",
+   "quote": "OS was a secondary outcome, defined as time from random assignment to death from any cause with patients censored at last recorded disease assessment, blood measurement, or anticancer treatment."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-a47dcf8a79a84a32",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "On this basis, 63%, 45%, and 33% of randomly assigned patients had data available at 8, 16, and 24 weeks, respectively, with continuous decline thereafter. Modeling was applied to data up to 48 weeks, since data became too sparse beyond this."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-dc52caf447c78f08",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "Preplanned subgroup analysis for PFS (Fig 4A) suggested better PFS with a maintenance strategy in left-sided tumors (HR 0.38 v 0.56 for right-sided, interaction P = .13), and a similar observation was seen with OS (HR 0.82 for left-sided v 1.37 for right-sided, interaction P = .076; Fig 4B)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-29839481b791a9ff",
+   "field": "prespecified",
+   "value": true,
+   "basis": "inferred",
+   "quote": "Preplanned subgroup analysis for PFS (Fig 4A) suggested better PFS with a maintenance strategy in left-sided tumors (HR 0.38 v 0.56 for right-sided, interaction P = .13), and a similar observation was seen with OS (HR 0.82 for left-sided v 1.37 for right-sided, interaction P = .076; Fig 4B)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-9dd4a17b14d0031a",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "Preplanned subgroup analysis suggests that patients with stable disease at the end of 16-week induction period may gain a significant survival benefit from maintenance capecitabine, but this is not corroborated in other studies where the same phenomenon was assessed.8"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-dc52caf447c78f08",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Minimization factors were treating hospital site, primary tumor site (right colon, left colon, or rectum), WHO performance status (0, 1, or 2), 16-week CT scan result (stable disease and partial or complete response), number of metastatic sites (none, one, or two or more), and first-line therapy regimen (fluorouracil, capecitabine, or neither; both oxaliplatin and irinotecan, irinotecan only, or neither; and cetuximab or panitumumab, bevacizumab, or no monoclonal antibody)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-29839481b791a9ff",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Minimization factors were treating hospital site, primary tumor site (right colon, left colon, or rectum), WHO performance status (0, 1, or 2), 16-week CT scan result (stable disease and partial or complete response), number of metastatic sites (none, one, or two or more), and first-line therapy regimen (fluorouracil, capecitabine, or neither; both oxaliplatin and irinotecan, irinotecan only, or neither; and cetuximab or panitumumab, bevacizumab, or no monoclonal antibody)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-dc52caf447c78f08",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Minimization factors were treating hospital site, primary tumor site (right colon, left colon, or rectum), WHO performance status (0, 1, or 2), 16-week CT scan result (stable disease and partial or complete response), number of metastatic sites (none, one, or two or more), and first-line therapy regimen (fluorouracil, capecitabine, or neither; both oxaliplatin and irinotecan, irinotecan only, or neither; and cetuximab or panitumumab, bevacizumab, or no monoclonal antibody)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-29839481b791a9ff",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Minimization factors were treating hospital site, primary tumor site (right colon, left colon, or rectum), WHO performance status (0, 1, or 2), 16-week CT scan result (stable disease and partial or complete response), number of metastatic sites (none, one, or two or more), and first-line therapy regimen (fluorouracil, capecitabine, or neither; both oxaliplatin and irinotecan, irinotecan only, or neither; and cetuximab or panitumumab, bevacizumab, or no monoclonal antibody)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-9dd4a17b14d0031a",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Patients whose tumors had remained stable or responded to treatment according to their 16-week computed tomography (CT) were assessed for eligibility for the FOCUS4-N comparison."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-9dd4a17b14d0031a",
+   "field": "timing.at",
+   "value": "randomization",
+   "basis": "inferred",
+   "quote": "Minimization factors were treating hospital site, primary tumor site (right colon, left colon, or rectum), WHO performance status (0, 1, or 2), 16-week CT scan result (stable disease and partial or complete response), number of metastatic sites (none, one, or two or more), and first-line therapy regimen (fluorouracil, capecitabine, or neither; both oxaliplatin and irinotecan, irinotecan only, or neither; and cetuximab or panitumumab, bevacizumab, or no monoclonal antibody)."
+  }
+ ]
+}

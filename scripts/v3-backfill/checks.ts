@@ -412,6 +412,9 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     // "34 of 35 patients were treated" counts who was dosed, not who could be evaluated.
     if (e.field === "analysisSet" && e.value === "evaluable" && /treated with at least one dose/i.test(e.quote) && !/evaluable/i.test(e.quote))
       return "dosed patients are not the evaluable set";
+    // "For the entire cohort" is said before matching; the matched patients are fewer.
+    if (e.field === "followUp" && /\bentire cohort\b/i.test(e.quote) && /matched/i.test(analysis.population ? d.populations[analysis.population].label : ""))
+      return "follow-up before matching on a matched analysis";
     if (e.field === "followUp" && !ALL_ANALYSES.test(e.quote)) {
       const names = [ep?.label ?? "", analysis.population ? d.populations[analysis.population].label : "", ...analysis.arms.map(k => d.groups[k].label)];
       if (names.some(n => PART.test(n)) && !/\blandmark\b|\bstage\b|\bweek\b/i.test(e.quote)) return "follow-up of a wider group";
@@ -489,6 +492,12 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
       const label = (of ? d.endpoints[of].label : "") + " " + (analysis?.population ? d.populations[analysis.population].label : "");
       if (e.value === true && RESPONDERS.test(label) && !/respon/i.test(e.quote)) return "quote does not reach a responder analysis";
     }
+    // One sentence naming both planned and post hoc analyses does not say which this family is.
+    if (e.field === "prespecified" && e.value === false && /\bpre-?specified\b/i.test(e.quote) && /\bpost[ -]hoc\b/i.test(e.quote))
+      return "sentence names planned and post hoc analyses";
+    // What is said of the blinded central review's analyses is not said of the investigator's.
+    if (e.field === "multiplicity" && /\bfor BICR analyses\b/i.test(e.quote) && /investigator/i.test(of ? d.endpoints[of].label : ""))
+      return "note on central review's analyses only";
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
     // Any multiplicity sentence, "none was made" included, means nothing on a row with no test.
     if (e.field === "multiplicity") {

@@ -1,0 +1,264 @@
+{
+ "pmid": "26525104",
+ "pmcid": "PMC4644263",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-cc764810fc6314ce",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "After selection of intron-spanning (spliced) RNA reads and exclusion of genes with low coverage (see Supplemental Experimental Procedures), we detected in platelets of healthy donors (n = 55) and localized and metastasized cancer patients (n = 228) 5,003 different protein coding and non-coding RNAs that were used for subsequent analyses."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-dd59c193c2f7ea2e",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "After selection of intron-spanning (spliced) RNA reads and exclusion of genes with low coverage (see Supplemental Experimental Procedures), we detected in platelets of healthy donors (n = 55) and localized and metastasized cancer patients (n = 228) 5,003 different protein coding and non-coding RNAs that were used for subsequent analyses."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-5ee720beb8b4d6b6",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Next, we determined the diagnostic accuracy of TEP-based pan-cancer classification in the training cohort (n = 175), employing a leave-one-out cross-validation support vector machine algorithm (SVM/LOOCV, see Experimental Procedures; Figures S1D and S1E), previously used to classify primary and metastatic tumor tissues (Ramaswamy et al., 2001, Su et al., 2001, Vapnik, 1998, Yeang et al., 2001)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-d8d532205becec5c",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Subsequent validation using a separate validation cohort (n = 108), not involved in input gene list selection and training of the algorithm, yielded a sensitivity of 97%, a specificity of 94%, and an accuracy of 96% (Figure 1G), with an area under the curve (AUC) of 0.986 to detect cancer (Figure 1H) and high predictive strength (Figure 1I)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-68273dc95ba92b42",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Subsequent validation using a separate validation cohort (n = 108), not involved in input gene list selection and training of the algorithm, yielded a sensitivity of 97%, a specificity of 94%, and an accuracy of 96% (Figure 1G), with an area under the curve (AUC) of 0.986 to detect cancer (Figure 1H) and high predictive strength (Figure 1I)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-978fa67d8c1777de",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Of note, all 39 patients with localized tumors and 33 of the 39 patients with primary tumors in the CNS were correctly classified as cancer patients (Figure 1I)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ef2a8a8a7661ecee",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Of note, all 39 patients with localized tumors and 33 of the 39 patients with primary tumors in the CNS were correctly classified as cancer patients (Figure 1I)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-887daf0d9a695f5e",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "SVM-based classification of all individual tumor classes with healthy donors resulted in clear distinction of both groups in both the training and validation cohort, with high sensitivity and specificity, and 38/39 (97%) cancer patients with localized disease were classified correctly (Figures 2B and S2C)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-2dad7544e5849116",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "We did not detect sufficient differences in mRNA levels to discriminate patients with non-metastasized from patients with metastasized tumors, suggesting that the altered platelet profile is predominantly influenced by the molecular tumor type and, to a lesser extent, by tumor progression and metastases."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-c5427fd781b401f9",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "We developed a CRC/PAAD/HBC algorithm that correctly classified the mixed TEP samples (n = 90) with an overall accuracy of 76% (mean overall accuracy random classifiers: 42%, SD: ± 5%, p < 0.01, Figure 2C)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-221e963f1f4e9e94",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "In order to determine whether the TEP mRNA profiles allowed for multiclass cancer diagnosis across all tumor types and healthy donors, we extended the SVM/LOOCV classification test using a combination of algorithms that classified each individual sample of the training cohort (n = 175) as healthy donor or one of six tumor types (Figures S2D and S2E). The results of the multiclass cancer diagnostics test resulted in an average accuracy of 71% (mean overall accuracy random classifiers: 19%, SD: ± 2%, p < 0.01, Figure 2D), demonstrating significant multiclass cancer discriminative power in the platelet mRNA profiles. The classification capacity of the multiclass SVM-based classifier was confirmed in the validation cohort of 108 samples, with an overall accuracy of 71% (Figure 2E)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-befab1c6e8009242",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "In order to determine whether the TEP mRNA profiles allowed for multiclass cancer diagnosis across all tumor types and healthy donors, we extended the SVM/LOOCV classification test using a combination of algorithms that classified each individual sample of the training cohort (n = 175) as healthy donor or one of six tumor types (Figures S2D and S2E). The results of the multiclass cancer diagnostics test resulted in an average accuracy of 71% (mean overall accuracy random classifiers: 19%, SD: ± 2%, p < 0.01, Figure 2D), demonstrating significant multiclass cancer discriminative power in the platelet mRNA profiles. The classification capacity of the multiclass SVM-based classifier was confirmed in the validation cohort of 108 samples, with an overall accuracy of 71% (Figure 2E)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-c68e6b23086b64f2",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "In order to determine whether the TEP mRNA profiles allowed for multiclass cancer diagnosis across all tumor types and healthy donors, we extended the SVM/LOOCV classification test using a combination of algorithms that classified each individual sample of the training cohort (n = 175) as healthy donor or one of six tumor types (Figures S2D and S2E). The results of the multiclass cancer diagnostics test resulted in an average accuracy of 71% (mean overall accuracy random classifiers: 19%, SD: ± 2%, p < 0.01, Figure 2D), demonstrating significant multiclass cancer discriminative power in the platelet mRNA profiles. The classification capacity of the multiclass SVM-based classifier was confirmed in the validation cohort of 108 samples, with an overall accuracy of 71% (Figure 2E)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-8821186cff90faac",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "However, of the initially misclassified samples according to the SVM algorithms choice with strongest classification strength the second ranked classification was correct in 60% of the cases."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ddad231cbf8b6419",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-f85427bef5446301",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6f4f9653cb03e4bd",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b082a2e4bb9b8a54",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ff7958ebfdd05991",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-7d5e5e960c39cb17",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-1d9c347e517e561c",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-0fb58411f1c481ed",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-3c6d8bc75b481c06",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-cc27b68da468bbf3",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-72f1527e8f0024c7",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b43297ce1beedee3",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Samples included for each organ exam (all healthy donors, all samples with primary tumor in a particular organ, and all samples with known metastases to the particular organ) were selected. Only samples with correct predictions at a particular level of the organ exam were passed to the next level for evaluation. Counts of correct and false predictions in the “mutational subtypes”-stage were determined from all individual molecular pathway SVM algorithms in which the selected samples were included."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-888f857ae44548a2",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "Mutant KRAS was detected in 62% and 39%, respectively, of plasma DNA (n = 103, kappa statistics = 0.370, p < 0.05) and platelet RNA (n = 144, kappa statistics = 0.213, p < 0.05) of patients with a KRAS mutation in primary tumor tissue."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-85d684e5d41d9200",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "In addition, surrogate RNA onco-signatures of tissue biomarkers, also in 88% of localized KRAS mutant cancer patients as measured by the tumor-specific and pan-cancer SVM/LOOCV procedures, are readily available from a minute amount (100–500 pg) of platelet RNA."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-f819184220e107b1",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Localized disease cancer patients were defined as cancer patients without known metastasis from the primary tumor to distant organ(s), as noticed by the physician or additional imaging and/or pathological tests."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-357e43cd22bffe63",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Localized disease cancer patients were defined as cancer patients without known metastasis from the primary tumor to distant organ(s), as noticed by the physician or additional imaging and/or pathological tests."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-f5eaa452e3919ffa",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "We prospectively collected and isolated blood platelets from healthy donors (n = 55) and both treated and untreated patients with early, localized (n = 39) or advanced, metastatic cancer (n = 189) diagnosed by clinical presentation and pathological analysis of tumor tissue supported by molecular diagnostics tests. The patient cohort included six tumor types, i.e., non-small cell lung carcinoma (NSCLC, n = 60), colorectal cancer (CRC, n = 41), glioblastoma (GBM, n = 39), pancreatic cancer (PAAD, n = 35), hepatobiliary cancer (HBC, n = 14), and breast cancer (BrCa, n = 39) (Figure 1B; Table 1; Table S1)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-04b3cfdceed858bf",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Tumor tissues of patients were analyzed for the presence of genetic alterations by tissue DNA sequencing, including next-generation sequencing SNaPShot, assessing 39 genes over 152 exons with an average sequencing coverage of >500, including KRAS, EGFR, and PIK3CA (Dias-Santagata et al., 2010)."
+  }
+ ]
+}

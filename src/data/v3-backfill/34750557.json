@@ -1,0 +1,82 @@
+{
+ "pmid": "34750557",
+ "pmcid": "PMC8604731",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-f5cb84c8777f5c27",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "inferred",
+   "quote": "All patients were included in the eligible population for efficacy analyses."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-f5cb84c8777f5c27",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 33
+   },
+   "basis": "quoted",
+   "quote": "All patients were included in the eligible population for efficacy analyses. The median follow-up was 24.2 months at the time of this analysis, with 33 death events. The median OS for all patients enrolled was 20.4 months (95% confidence interval (CI): 13.0–28.5, 80% CI: 15.1–27.9) and was significantly longer than the historical control of 12 months (one-sided P = 0.0014; Fig. 1a), with an observed hazard rate of 0.034."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b2d398dbb620044f",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 33
+   },
+   "basis": "quoted",
+   "quote": "All patients were included in the eligible population for efficacy analyses. The median follow-up was 24.2 months at the time of this analysis, with 33 death events. The median OS for all patients enrolled was 20.4 months (95% confidence interval (CI): 13.0–28.5, 80% CI: 15.1–27.9) and was significantly longer than the historical control of 12 months (one-sided P = 0.0014; Fig. 1a), with an observed hazard rate of 0.034."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b2cc053356610d70",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 24.2,
+     "scale": "months"
+    }
+   },
+   "basis": "quoted",
+   "quote": "All patients were included in the eligible population for efficacy analyses. The median follow-up was 24.2 months at the time of this analysis, with 33 death events."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4e57a59f3cc85c57",
+   "field": "prespecified",
+   "value": false,
+   "basis": "inferred",
+   "quote": "In a non-predefined subgroup analysis, a significant difference in ORR, PFS and OS was noted by histology."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4e57a59f3cc85c57",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "PrE0505, a phase 2, single-arm, multicenter study, enrolled patients with previously untreated, unresectable MPM (NCT02899195; Extended Data Fig. 1)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4e57a59f3cc85c57",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Demographics and disease characteristics are summarized in Table 1; median age was 68 years (range, 35–83 years), most patients were male (82%) and 75% of tumors were of epithelioid histology."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4e57a59f3cc85c57",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "inferred",
+   "quote": "Demographics and disease characteristics are summarized in Table 1; median age was 68 years (range, 35–83 years), most patients were male (82%) and 75% of tumors were of epithelioid histology."
+  }
+ ]
+}

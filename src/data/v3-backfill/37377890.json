@@ -1,0 +1,44 @@
+{
+ "pmid": "37377890",
+ "pmcid": "PMC10167933",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-3ee2d170b48a720e",
+   "field": "timeOrigin",
+   "value": "start-of-treatment",
+   "basis": "quoted",
+   "quote": "PFS was defined as the time from the date of first infusion to the date of first documented disease progression or death due to any cause."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b9013de46bda868e",
+   "field": "timeOrigin",
+   "value": "start-of-treatment",
+   "basis": "quoted",
+   "quote": "OS was defined as the time from the date of first infusion to the date of death from any cause; if date of death was unavailable, OS was censored at the last date of contact."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-3ee2d170b48a720e",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 7
+   },
+   "basis": "inferred",
+   "quote": "All subjects discontinued study participation due to disease progression and plan to begin alternate therapy or pursue hospice."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b9013de46bda868e",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 6
+   },
+   "basis": "inferred",
+   "quote": "Dates of death were available for 6 subjects; one subject's OS estimate is based on censoring at last follow-up."
+  }
+ ]
+}

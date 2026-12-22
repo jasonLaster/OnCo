@@ -1,0 +1,222 @@
+{
+ "pmid": "40980814",
+ "pmcid": "PMC12444493",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-98b6fa78dd360f32",
+   "field": "timeOrigin",
+   "value": "surgery",
+   "basis": "quoted",
+   "quote": "Breast cancer specific survival (BCSS) was defined as the time from primary surgery to death from breast cancer."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-2b265338065ff27f",
+   "field": "timeOrigin",
+   "value": "surgery",
+   "basis": "quoted",
+   "quote": "Overall survival (OS) was defined as the time from primary breast cancer surgery to death from any cause."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-bccf08e9f6b4997c",
+   "field": "dataCut",
+   "value": "2023-05-02",
+   "basis": "inferred",
+   "quote": "For individuals where follow-up was lost due to emigration, or the event of interest did not occur by the end of the study observation period (May 2, 2023), patients were censored."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-9d05cfb557dff46f",
+   "field": "dataCut",
+   "value": "2023-05-02",
+   "basis": "inferred",
+   "quote": "For individuals where follow-up was lost due to emigration, or the event of interest did not occur by the end of the study observation period (May 2, 2023), patients were censored."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-bccf08e9f6b4997c",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 5.87,
+     "scale": "years"
+    }
+   },
+   "basis": "quoted",
+   "quote": "The median follow-up time for BCSS was 5.87 years (IQR: 3.79–8.95)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3b172a8e0bdfc933",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-c995061f514f2efb",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4319509dd986dab4",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-01125cb44b17ff1b",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-d8713b2af86a1440",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-46d24eb80989bc61",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-b247095fc1f73634",
+   "field": "stratificationFactor",
+   "value": false,
+   "basis": "inferred",
+   "quote": "This retrospective, analytical, population-based cohort study included patients diagnosed with early-stage BC and treated with NACT."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3b172a8e0bdfc933",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-c995061f514f2efb",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4319509dd986dab4",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-01125cb44b17ff1b",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-d8713b2af86a1440",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-46d24eb80989bc61",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-b247095fc1f73634",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3b172a8e0bdfc933",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-c995061f514f2efb",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-4319509dd986dab4",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-01125cb44b17ff1b",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-d8713b2af86a1440",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-46d24eb80989bc61",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-b247095fc1f73634",
+   "field": "timing.at",
+   "value": "baseline-clinical",
+   "basis": "quoted",
+   "quote": "The distribution of Ki-67 expression levels pre- and post-NACT were stratified by baseline molecular tumour subtypes: ER-positive/HER2-negative, HER2-positive, and TNBC, while patients with missing data were excluded."
+  }
+ ]
+}

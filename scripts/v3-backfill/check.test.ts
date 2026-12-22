@@ -536,6 +536,30 @@ describe("v3 backfill overreach gates", () => {
   });
 });
 
+describe("v3 backfill round 4 gates", () => {
+  type Loose = ReturnType<typeof base> & Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const why = (raw: object, quote: string, change: (d: Loose) => void) => {
+    const d = base() as Loose;
+    change(d);
+    const article = parseArticle(`<article article-type="research-article"><body><p>${quote}</p></body></article>`);
+    return checkEntries([{ ...raw, basis: "quoted", quote }], d, article).dropped[0]?.reason;
+  };
+  const family = (d: Loose) => { (d.subgroupFamilies as Record<string, unknown>).f = { modifier: "Cohort", levels: [], analysis: "x" }; };
+
+  it("keeps a sentence about other patients or analyses off a row", () => {
+    expect(why({ target: "analysis", id: "x", field: "followUp", value: { statistic: "median", time: { value: 36, scale: "months" } } },
+      "For the entire cohort, the median follow-up time was 36 months.", d => { d.populations.p = { label: "Propensity-matched patients" }; d.analyses.x.population = "p"; }))
+      .toBe("follow-up before matching on a matched analysis");
+    expect(why({ target: "subgroupFamily", id: "f", field: "prespecified", value: false },
+      "Prespecified exploratory analyses of subgroups included PFS; outcomes by treatment sequence were assessed post hoc.", family))
+      .toBe("sentence names planned and post hoc analyses");
+    expect(why({ target: "subgroupFamily", id: "f", field: "multiplicity", value: "Nominal" },
+      "For BICR analyses, nominal P values, not adjusted for multiplicity, are shown.",
+      d => { family(d); d.endpoints.os.label = "Investigator-assessed PFS"; }))
+      .toBe("note on central review's analyses only");
+  });
+});
+
 describe("v3 backfill apply", () => {
   const PMID = "32240454"; // a pilot paper with unfilled analysis sets
   const plain = () => documentFor(PMID);

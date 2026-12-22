@@ -26,7 +26,7 @@ export function archive(work: string, model: string, effort: string, out = "out"
     const leadsWithoutQuote = leads ? Object.values(leads).flatMap(v => Array.isArray(v) ? v as { quote?: unknown }[] : [])
       .filter(l => typeof l?.quote !== "string" || !text.includes(norm(l.quote))).length : undefined;
     // Named by what the reader wrote, so a second run replaces its own file and a new reading adds one.
-    writeFileSync(join(ARCHIVE, pmid, `${model}-${sha256(raw).slice(0, 12)}.json`), JSON.stringify({ pmid, pmcid, model, effort,
+    writeFileSync(join(ARCHIVE, pmid, `${model.replace(/\//g, "-")}-${sha256(raw).slice(0, 12)}.json`), JSON.stringify({ pmid, pmcid, model, effort,
       briefSha256: brief, xmlSha256: existsSync(xml) ? sha256(readFileSync(xml, "utf8")) : null,
       leadsWithoutQuote, dropped: gates[pmid]?.dropped, review: gates[pmid]?.review, output: raw }, null, 1));
     kept++;

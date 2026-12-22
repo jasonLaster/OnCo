@@ -22,17 +22,15 @@ function EventRow({ e }: { e: YearEvent }) {
   const g = graph();
   const from = e.from ? g.get(e.from) : undefined;
   const refs = e.refs.map((id) => g.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  // One short class per part (.yr-* in globals.css), for the same reason the reference pills carry .k-*: a year page
-  // renders up to eight hundred of these rows, and the Tailwind utilities were most of the markup of each one.
-  // The title link's hover underline is .yr-t > a there too, not a class on every row.
+  // The list owns the styles so every dated row can keep its full text and links.
   return (
-    <li className="yr">
-      <div className="yr-h">
-        <span className="yr-d">{dateLabel(e.date)}</span>
-        <span className="yr-t">{from ? <Link href={routeFor(from)}>{e.title}</Link> : e.title}</span>
+    <li>
+      <div>
+        <span>{dateLabel(e.date)}</span>
+        <span>{from ? <Link href={routeFor(from)}>{e.title}</Link> : e.title}</span>
       </div>
-      {e.note && <p className="yr-n">{e.note}</p>}
-      {refs.length > 0 && <div className="yr-r">{refs.map((r) => <Link key={r.id} className={refChipClass(r.kind)} href={routeFor(r)}>{r.name}</Link>)}</div>}
+      {e.note && <p>{e.note}</p>}
+      {refs.length > 0 && <div>{refs.map((r) => <Link key={r.id} className={refChipClass(r.kind)} href={routeFor(r)}>{r.name}</Link>)}</div>}
     </li>
   );
 }
@@ -94,7 +92,7 @@ function GroupBlock({ group, events }: { group: YearEventGroup; events: YearEven
   return (
     <Block title={`${meta.label} (${events.length.toLocaleString("en-GB")})`} id={group}>
       <p className="text-sm text-muted mb-2 max-w-3xl">{meta.source}</p>
-      <ul className="max-w-4xl">{events.map((e, i) => <EventRow key={`${e.date}-${i}`} e={e} />)}</ul>
+      <ul className="year-events max-w-4xl">{events.map((e, i) => <EventRow key={`${e.date}-${i}`} e={e} />)}</ul>
     </Block>
   );
 }

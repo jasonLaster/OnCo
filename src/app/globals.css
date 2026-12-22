@@ -315,16 +315,14 @@
   .k-protocol { @apply bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/40 dark:text-teal-200 dark:border-teal-900; }
   .k-year { @apply bg-stone-50 text-stone-800 border-stone-200 dark:bg-stone-900 dark:text-stone-200 dark:border-stone-700; }
 
-  /* One dated line on a year page (src/components/YearRecord.tsx). Same reasoning as .k-*: a busy year renders
-     eight hundred of these rows, so the row furniture is four short classes rather than a dozen utilities repeated
-     on every line. The page's markup budget is in src/app/heavy-pages.test.ts. */
-  .yr { @apply py-2 border-t border-border first:border-t-0; }
-  .yr-h { @apply flex flex-wrap items-baseline gap-x-2 gap-y-1; }
-  .yr-d { @apply tabular-nums text-xs text-muted w-36 shrink-0; }
-  .yr-t { @apply text-[15px] min-w-0; }
-  .yr-t > a { @apply hover:underline; }
-  .yr-n { @apply text-sm text-muted mt-0.5 sm:ms-[9.5rem]; }
-  .yr-r { @apply flex flex-wrap gap-1 mt-1 sm:ms-[9.5rem]; }
+  /* YearRecord: share the date, title, optional note and reference styles across all rows. */
+  .year-events > li { @apply py-2 border-t border-border first:border-t-0; }
+  .year-events > li > div:first-child { @apply flex flex-wrap items-baseline gap-x-2 gap-y-1; }
+  .year-events > li > div:first-child > span:first-child { @apply tabular-nums text-xs text-muted w-36 shrink-0; }
+  .year-events > li > div:first-child > span:last-child { @apply text-[15px] min-w-0; }
+  .year-events > li > div:first-child > span:last-child > a { @apply hover:underline; }
+  .year-events > li > p { @apply text-sm text-muted mt-0.5 sm:ms-[9.5rem]; }
+  .year-events > li > div:not(:first-child) { @apply flex flex-wrap gap-1 mt-1 sm:ms-[9.5rem]; }
 
   /* The evidence-standing section on a record page (src/components/ReasoningStandingSection.tsx). A medicine's section
      repeats a claim's furniture dozens of times, so each part is one short class with the utilities it stood for. .rs-c
@@ -340,7 +338,7 @@
   .rs-n { @apply tabular-nums font-normal; }
   .rs-more { @apply cursor-pointer text-xs text-muted; }
 
-  /* Furniture a cancer hub repeats on every row, one short class each for the reason .rs-* and .yr-* exist: the
+  /* Furniture a cancer hub repeats on every row, one short class each for the reason .rs-* exists: the
      utilities were a measured share of /cancers/breast-cancer/ against its ceiling in src/data/page-weight.json.
      Each holds exactly the utilities it replaced, and follows .card and .chip in this layer so it wins over them as
      the utilities did. .gl* is the guideline chip row (GuidelineChip.tsx), .soc-a a standard-of-care approach line

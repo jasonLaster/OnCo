@@ -1,6 +1,8 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { canonical } from "../convex/lib/canonical.js";
 import type { SiteTableName } from "../../../src/lib/convex-site";
 import type { RpcClient } from "./client";
 import { materializeSite, verifySiteCommand, verifySiteDir } from "./site-materialize";
@@ -80,6 +82,8 @@ function sampleDataset(): Record<SiteTableName, Array<Record<string, unknown>>> 
       { slug: "country/gb", category: "country", itemCount: 1, sha256: "sc1", payloadJson: '{"iso2":"GB"}' },
       { slug: "country/de", category: "country", itemCount: 1, sha256: "sc0", payloadJson: '{"iso2":"DE"}' },
     ],
+    backfillSidecars: [],
+    backfillProvenance: [],
   };
 }
 
@@ -216,4 +220,24 @@ test("a new lock fetches only the tables an earlier materialization does not hol
   expect([...requested]).toEqual(["siteSimpleSummaries"]);
   expect(second.lock.manifestSha256).toBe(next.lock.manifestSha256);
   expect(second.dir).not.toBe(first.dir);
+});
+
+test("a lock written before an optional table existed still materializes and verifies without asking for it", async () => {
+  const root = makeTmpRoot();
+  const first = await materializeSite(mockSiteClient(sampleDataset(), 50).client, { root, writeLock: true });
+  const lockFile = join(root, "convex-site.lock.json");
+  const lock = JSON.parse(readFileSync(lockFile, "utf8"));
+  const manifest = JSON.parse(readFileSync(join(first.dir, "manifest.json"), "utf8"));
+  delete lock.tables.backfillSidecars; delete lock.tables.backfillProvenance;
+  delete manifest.tables.backfillSidecars; delete manifest.tables.backfillProvenance;
+  manifest.bytes -= 2 * "[]".length; lock.bytes = manifest.bytes;
+  const text = canonical(manifest);
+  lock.manifestSha256 = createHash("sha256").update(text).digest("hex");
+  writeFileSync(lockFile, JSON.stringify(lock));
+  rmSync(first.dir, { recursive: true, force: true });
+  const older = mockSiteClient({ ...sampleDataset() }, 50);
+  const again = await materializeSite(older.client, { root });
+  expect(again.lock.manifestSha256).toBe(lock.manifestSha256);
+  expect(existsSync(join(again.dir, "backfillSidecars.json"))).toBe(false);
+  expect(verifySiteDir(again.dir, lock).ok).toBe(true);
 });

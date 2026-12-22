@@ -15,6 +15,7 @@ import {
   loadSiteTable,
   readSiteLock,
   SITE_FORMAT,
+  OPTIONAL_SITE_TABLES,
   SITE_TABLES,
   verifySiteManifest,
   type SiteContentRawRow,
@@ -181,6 +182,9 @@ export function ensureClientBundles(root: string, siteDir: string, lock: SiteLoc
   atomicWrite(markerPath, JSON.stringify({ version: 3, manifestSha256: lock.manifestSha256 }, null, 2) + "\n");
 }
 
+/** The tables a lock pins: an optional table an older lock does not list is neither fetched nor verified. */
+const lockedTables = (lock: SiteLock) => SITE_TABLES.filter(table => lock.tables[table] || !OPTIONAL_SITE_TABLES.has(table));
+
 export function verifySiteDir(dir: string, lock: SiteLock): {
   ok: true;
   dir: string;
@@ -190,7 +194,7 @@ export function verifySiteDir(dir: string, lock: SiteLock): {
   tables: Record<SiteTableName, SiteTableMeta>;
 } {
   verifySiteManifest(dir, lock);
-  for (const table of SITE_TABLES) {
+  for (const table of lockedTables(lock)) {
     loadSiteTable(dir, lock, table);
   }
   return {
@@ -291,7 +295,7 @@ export async function materializeSite(
     ...(shouldEmitClient && sharedRoot() ? [join(sharedRoot()!, "site")] : []),
   ]) : [];
   let fetchedBytes = 0, fetchedRows = 0;
-  const fetched = await mapPool(SITE_TABLES, opts.concurrency ?? 3, async table => {
+  const fetched = await mapPool(pinned ? lockedTables(pinned) : SITE_TABLES, opts.concurrency ?? 3, async table => {
     const held = pinned && heldTable(earlier, table, pinned.tables[table]);
     if (held) return { table, json: held, meta: pinned!.tables[table] };
     const rows = await fetchSiteTable(client, table);

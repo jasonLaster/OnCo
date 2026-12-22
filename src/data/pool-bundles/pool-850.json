@@ -276,7 +276,7 @@
    "notes": [],
    "id": "paper-adhikari-patricia-cervical-atypia-menarche-bmj-open-2019",
    "name": "Is the risk of cervical atypia associated with the interval between menarche and the start of sexual activity? A population-based cohort study",
-   "tldr": "In 913 Finnish women from the hepatitis A-vaccinated control arm of the PATRICIA HPV vaccine trial followed for 4 years, 197 (21.6%) developed cervical atypia (SIL or CIN1+). A short (<3-year) interval from menarche to first sexual intercourse or oral contraceptive use did not increase HPV 16/18-associated cervical atypia, whereas Chlamydia trachomatis was associated with atypia in short-interval strata.",
+   "tldr": "In 913 Finnish women from the hepatitis A-vaccinated control arm of the PATRICIA HPV vaccine trial followed for 4 years, 197 (21.6%) developed cervical atypia (SIL or CIN1+). A short (<3-year) interval from menarche to first sexual intercourse or oral contraceptive use did not increase HPV 16/18-associated cervical atypia, whereas the Chlamydia trachomatis odds ratios were above 1 in the short-interval strata and near or below 1 in the long-interval strata (univariate, no interaction test).",
    "summary": "Prospective cohort analysis of 913 Finnish women aged 16 to 17 years at enrolment in the hepatitis A-vaccinated control arm of the PATRICIA trial who had normal baseline cytology and completed behavioural questionnaires at enrolment and 4-year exit. Over 4 years of biannual follow-up, 197 of 913 women (21.6%) developed cervical atypia (cytological SIL and/or CIN1+), including 22 (2.41%) with CIN2 and 8 (0.9%) with CIN3. In women with a short (<3-year) interval between menarche and first sexual intercourse, early start of oral contraceptives (<3 years vs 3 years or more) was not associated with increased cervical atypia (OR 0.7, 95% CI 0.4 to 1.3). HPV 16/18 infection was associated with cervical atypia in the longer (3 years or more) interval strata (OR 1.8, 95% CI 1.1 to 2.7 for menarche to first sexual intercourse; OR 1.4, 95% CI 1.0 to 2.1 for menarche to oral contraceptive start), whereas Chlamydia trachomatis showed elevated odds ratios in the short (<3-year) strata (OR 1.8, 95% CI 1.0 to 3.6 and OR 2.2, 95% CI 1.0 to 5.1).",
    "links": [
     {
@@ -323,7 +323,7 @@
     "Chlamydia trachomatis positivity had elevated odds ratios for cervical atypia in the short (<3-year) interval strata (OR 1.8, 95% CI 1.0 to 3.6 for menarche to first sexual intercourse; OR 2.2, 95% CI 1.0 to 5.1 for menarche to oral contraceptive start).",
     "Among women with a short (<3-year) interval from menarche to first sexual intercourse, starting oral contraceptives within 3 years of menarche was not associated with increased cervical atypia (OR 0.7, 95% CI 0.4 to 1.3)."
    ],
-   "whatItMeans": "In this cohort of young Finnish women not given the HPV vaccine, starting sexual activity or oral contraceptives within 3 years of menarche did not raise the risk of HPV-associated cervical precancerous changes over 4 years, though Chlamydia trachomatis infection was linked to atypia in the short-interval group.",
+   "whatItMeans": "In this cohort of young Finnish women not given the HPV vaccine, starting sexual activity or oral contraceptives within 3 years of menarche showed no clear increase in HPV-associated cervical changes over 4 years (a univariate, secondary analysis of a vaccine trial control arm), and Chlamydia trachomatis infection had higher odds of atypia in the short-interval strata but not in the long-interval strata, with no interaction test.",
    "caveats": [
     "Observational cohort analysis restricted to the 913 control-arm participants who completed both enrolment and exit questionnaires out of 2399 Finnish control-arm women in PATRICIA.",
     "The primary composite endpoint combined cytological SIL and CIN1+ to retain statistical power; high-grade CIN2 (22 cases) and CIN3 (8 cases) were too few for stratified odds ratios.",
@@ -1823,14 +1823,14 @@
     "cohort": "p850-patricia-fsi-short",
     "endpoint": "Cervical atypia (SIL and/or CIN1+)",
     "endpointType": "clinical",
-    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval under 3 years (n = 301)",
+    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval under 3 years (n = 301); the OC < 3 years stratum (OR 1.4 (0.6 to 3.0)) is the fourth HPV 16/18 stratum in the same Table 3 row and is not recorded; univariate stratified odds ratios from a secondary analysis of the control arm of a vaccine trial, with no interaction test",
     "analysisUnit": "patients",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Menarche to first sexual intercourse interval <3 years",
      "basis": "measured-characteristic"
     },
-    "analysis": "primary",
+    "analysis": "secondary",
     "group": "HPV 16/18 positive",
     "referenceGroup": "HPV 16/18 negative",
     "adjustment": "unadjusted",
@@ -1858,14 +1858,14 @@
     "cohort": "p850-patricia-fsi-long",
     "endpoint": "Cervical atypia (SIL and/or CIN1+)",
     "endpointType": "clinical",
-    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval 3 years or more (n = 566)",
+    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval 3 years or more (n = 566); the OC < 3 years stratum (OR 1.4 (0.6 to 3.0)) is the fourth HPV 16/18 stratum in the same Table 3 row and is not recorded; univariate stratified odds ratios from a secondary analysis of the control arm of a vaccine trial, with no interaction test",
     "analysisUnit": "patients",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Menarche to first sexual intercourse interval >=3 years",
      "basis": "measured-characteristic"
     },
-    "analysis": "primary",
+    "analysis": "secondary",
     "group": "HPV 16/18 positive",
     "referenceGroup": "HPV 16/18 negative",
     "adjustment": "unadjusted",
@@ -1893,14 +1893,14 @@
     "cohort": "p850-patricia-oc-long",
     "endpoint": "Cervical atypia (SIL and/or CIN1+)",
     "endpointType": "clinical",
-    "population": "PATRICIA Finnish control arm women with menarche-to-oral-contraceptive-start interval 3 years or more (n = 674)",
+    "population": "PATRICIA Finnish control arm women with menarche-to-oral-contraceptive-start interval 3 years or more (n = 674); the OC < 3 years stratum (OR 1.4 (0.6 to 3.0)) is the fourth HPV 16/18 stratum in the same Table 3 row and is not recorded; univariate stratified odds ratios from a secondary analysis of the control arm of a vaccine trial, with no interaction test",
     "analysisUnit": "patients",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Menarche to start of oral contraceptives interval >=3 years",
      "basis": "measured-characteristic"
     },
-    "analysis": "primary",
+    "analysis": "secondary",
     "group": "HPV 16/18 positive",
     "referenceGroup": "HPV 16/18 negative",
     "adjustment": "unadjusted",
@@ -1928,14 +1928,14 @@
     "cohort": "p850-patricia-fsi-short",
     "endpoint": "Cervical atypia (SIL and/or CIN1+)",
     "endpointType": "clinical",
-    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval under 3 years (n = 302)",
+    "population": "PATRICIA Finnish control arm women with menarche-to-first-sexual-intercourse interval under 3 years (n = 302); the long-interval strata printed in the same Table 3 row (FSI >= 3 years OR 0.7 (0.3 to 1.6); OC >= 3 years OR 0.8 (0.4 to 1.6)) show no association and are not recorded; univariate stratified odds ratios from a secondary analysis of the control arm of a vaccine trial, with no interaction test",
     "analysisUnit": "patients",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Menarche to first sexual intercourse interval <3 years",
      "basis": "measured-characteristic"
     },
-    "analysis": "primary",
+    "analysis": "secondary",
     "group": "Chlamydia trachomatis positive",
     "referenceGroup": "Chlamydia trachomatis negative",
     "adjustment": "unadjusted",
@@ -1963,14 +1963,14 @@
     "cohort": "p850-patricia-oc-short",
     "endpoint": "Cervical atypia (SIL and/or CIN1+)",
     "endpointType": "clinical",
-    "population": "PATRICIA Finnish control arm women with menarche-to-oral-contraceptive-start interval under 3 years (n = 192)",
+    "population": "PATRICIA Finnish control arm women with menarche-to-oral-contraceptive-start interval under 3 years (n = 192); the long-interval strata printed in the same Table 3 row (FSI >= 3 years OR 0.7 (0.3 to 1.6); OC >= 3 years OR 0.8 (0.4 to 1.6)) show no association and are not recorded; univariate stratified odds ratios from a secondary analysis of the control arm of a vaccine trial, with no interaction test",
     "analysisUnit": "patients",
     "groupBasis": "measured-characteristic",
     "subgroup": {
      "definition": "Menarche to start of oral contraceptives interval <3 years",
      "basis": "measured-characteristic"
     },
-    "analysis": "primary",
+    "analysis": "secondary",
     "group": "Chlamydia trachomatis positive",
     "referenceGroup": "Chlamydia trachomatis negative",
     "adjustment": "unadjusted",

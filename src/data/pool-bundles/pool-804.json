@@ -9,7 +9,7 @@
       "name": "The FACT-GP5 as a global tolerability measure: responsiveness and robustness to missing assessments",
       "aka": [],
       "tldr": "In a secondary analysis of 618 postmenopausal women with HR-positive advanced breast cancer in the EFECT trial (fulvestrant versus exemestane), within-person increases in clinician-reported CTCAE grade (OR 1.69), ECOG performance status (OR 1.73), and FACT nausea (OR 2.09) were associated with higher FACT-GP5 side-effect bother; accounting for missing assessments attenuated the linear time trend.",
-      "summary": "Arizmendi and colleagues evaluated the longitudinal trajectory, responsiveness, and missing-data sensitivity of the single-item Functional Assessment of Cancer Therapy GP5 (FACT-GP5) tolerability measure using data from 618 postmenopausal women with hormone receptor-positive advanced or metastatic breast cancer who completed at least one FACT-GP5 assessment in the randomized, double-blind EFECT trial (NCT00065325) comparing fulvestrant with exemestane. Under a missing-at-random cumulative link mixed model over six months, odds of greater side-effect bother increased linearly over time (OR 1.42, 95% CI 1.12 to 1.79), but in pattern mixture sensitivity models accounting for missing assessments, the linear trend was no longer statistically significant (OR 1.31, 95% CI 0.99 to 1.75) while more missing assessments were associated with higher bother (OR 1.19, 95% CI 1.03 to 1.38). Controlling for time, higher within-person CTCAE grade (OR 1.69), ECOG performance status (OR 1.73), and patient-reported nausea (OR 2.09), pain, hot flashes, and lack of energy were associated with higher FACT-GP5 bother.",
+      "summary": "Arizmendi and colleagues evaluated the longitudinal trajectory, responsiveness, and missing-data sensitivity of the single-item Functional Assessment of Cancer Therapy GP5 (FACT-GP5) tolerability measure using data from 618 postmenopausal women with hormone receptor-positive advanced or metastatic breast cancer who completed at least one FACT-GP5 assessment in the randomized, double-blind EFECT trial (NCT00065325) comparing fulvestrant with exemestane. Under a missing-at-random cumulative link mixed model over six months, the trajectory had both a significant linear term (OR 1.42, 95% CI 1.12 to 1.79) and a significant quadratic term, with the predicted probability of greater bother peaking at month 2 and then decreasing, but in pattern mixture sensitivity models accounting for missing assessments, the linear trend was no longer statistically significant (OR 1.31, 95% CI 0.99 to 1.75) while more missing assessments were associated with higher bother (OR 1.19, 95% CI 1.03 to 1.38). Controlling for time, higher within-person CTCAE grade (OR 1.69), ECOG performance status (OR 1.73), and patient-reported nausea (OR 2.09), pain, hot flashes, and lack of energy were associated with higher FACT-GP5 bother.",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -63,7 +63,7 @@
       "participants": 618,
       "findings": [
         "In 618 EFECT trial patients, within-person increases in CTCAE grade (OR 1.69, 95% CI 1.32 to 2.16), ECOG performance status (OR 1.73, 95% CI 1.32 to 2.26), and FACT-GP2 nausea (OR 2.09, 95% CI 1.74 to 2.51) were associated with higher FACT-GP5 side-effect bother.",
-        "Under a missing-at-random model, odds of higher FACT-GP5 bother increased over six months (OR 1.42, 95% CI 1.12 to 1.79), but controlling for missing assessments in pattern mixture models attenuated the linear trend (OR 1.31, 95% CI 0.99 to 1.75) and showed higher bother with more missing assessments (OR 1.19, 95% CI 1.03 to 1.38)."
+        "Under a missing-at-random model, the trajectory of FACT-GP5 bother over six months had a significant linear term (OR 1.42, 95% CI 1.12 to 1.79 per month) and a significant quadratic term (value not printed in the text), with the predicted probability peaking at month 2 and then decreasing, but controlling for missing assessments in pattern mixture models attenuated the linear trend (OR 1.31, 95% CI 0.99 to 1.75) and showed higher bother with more missing assessments (OR 1.19, 95% CI 1.03 to 1.38)."
       ],
       "whatItMeans": "The single-item FACT-GP5 tracks within-person changes in clinician-rated toxicity, performance status, and symptoms, but longitudinal summaries of side-effect bother over time can be biased if patients with worse bother drop out earlier.",
       "caveats": [
@@ -272,7 +272,7 @@
         "In treatment-adjusted multivariable models of 177Lu-PSMA-617 plus SOC, higher whole-body tumor SUVmean was associated with lower rPFS hazard (HR 0.86, 95% CI 0.82 to 0.90; P < 0.001), lower OS hazard (HR 0.88, 95% CI 0.84 to 0.91; P < 0.001), higher ORR (OR 1.39, 95% CI 1.22 to 1.58; P < 0.001), and higher confirmed PSA response (OR 1.23, 95% CI 1.16 to 1.31; P < 0.001).",
         "In the highest whole-body SUVmean quartile, 177Lu-PSMA-617 plus SOC versus SOC only achieved median rPFS of 13.8 versus 3.9 months (HR 0.34, 95% CI 0.20 to 0.56) and median OS of 21.4 versus 15.0 months (HR 0.47, 95% CI 0.32 to 0.68), compared with rPFS 5.8 versus 4.0 months (HR 0.75, 95% CI 0.45 to 1.26) and OS 14.5 versus 11.3 months (HR 0.87, 95% CI 0.60 to 1.27) in the lowest quartile."
       ],
-      "whatItMeans": "Among patients already selected as PSMA-positive by VISION visual read criteria, higher quantitative whole-body SUVmean was associated with larger benefit from 177Lu-PSMA-617, but no threshold cleanly separated non-responders, so visual eligibility remains the tested clinical standard.",
+      "whatItMeans": "Among patients already selected as PSMA-positive by VISION visual read criteria, higher quantitative whole-body SUVmean was associated with longer rPFS and OS in treatment-adjusted models and with larger apparent benefit in the highest quartile in an exploratory within-trial comparison (quartile hazard-ratio confidence intervals overlap and no interaction test is reported; median OS in the SOC-only arm also appeared longer in the highest quartile, so part of this is prognostic), but no threshold cleanly separated non-responders, so visual eligibility remains the tested clinical standard.",
       "caveats": [
         "Exploratory secondary analysis of VISION, which was not powered for quantitative PET subgroup analyses, and funded by Novartis with five Novartis employee coauthors.",
         "All participants were pre-selected by visual 68Ga-PSMA-11 PET/CT eligibility rules, so results do not address visually PSMA-negative patients or other PSMA radiotracers.",
@@ -289,7 +289,7 @@
         "kind": "relative-effect",
         "measure": "odds-ratio",
         "endpoint": "Higher FACT-GP5 side-effect bother over six months (linear time trajectory, MAR model)",
-        "endpointDefinition": "Cumulative link mixed model odds of reporting a higher category on the 5-point FACT-GP5 side-effect bother item per monthly timepoint assuming missing at random",
+        "endpointDefinition": "Cumulative link mixed model odds of reporting a higher category on the 5-point FACT-GP5 side-effect bother item per monthly timepoint assuming missing at random. The best-fitting model also had a significant quadratic term (value not printed in the text), with the predicted probability of greater bother peaking at month 2 and then decreasing, so the linear odds ratio alone does not describe the direction after month 2",
         "endpointType": "patient-reported",
         "population": "Postmenopausal women with HR-positive advanced or metastatic breast cancer in the EFECT trial (NCT00065325) who completed at least one FACT-GP5 assessment",
         "groupBasis": "single-group",
@@ -1601,7 +1601,7 @@
         "endpoint": "Radiographic progression-free survival",
         "endpointType": "surrogate",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
@@ -1625,6 +1625,11 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366674/",
           "location": "Results › Radiographic Progression-free Survival",
           "text": "Whole-body SUVmean and tumor load were associated with rPFS (HR, 0.86 [95% CI: 0.82, 0.90; P < .001] and 1.02 [95% CI: 1.01, 1.04; P < .001], respectively) in the 177Lu-PSMA-617 plus SOC arm, with SUVmean as the strongest predictor in the final treatment-adjusted multivariable model (Fig 3, Table 3). The multivariable model did not include SUVmean in the SOC only arm. A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event (radiographic progression or death) and a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576)."
+        },
+        "sourceConflict": {
+          "text": "A 1-unit increase in whole-body tumor SUVmean was associated with a 12% decrease in the risk of an rPFS event (radiographic progression or death) and a 1000-g increase in tumor load was associated with a 2% increase in the risk of an rPFS event in the overall study sample (n = 576).",
+          "location": "Results, Radiographic Progression-free Survival",
+          "note": "The text attributes the association to the 177Lu-PSMA-617 plus SOC arm but gives the sample as the overall study sample (n = 576), and the model was adjusted for study treatment; the Figure 5 legend gives 382 patients in the 177Lu-PSMA-617 plus SOC arm and 194 in SOC only for the rPFS analysis (382 + 194 = 576), so n = 576 includes the SOC-only arm."
         }
       },
       {
@@ -1635,7 +1640,7 @@
         "endpoint": "Radiographic progression-free survival",
         "endpointType": "surrogate",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body PSMA-positive tumor load",
@@ -1783,7 +1788,7 @@
         "endpoint": "Overall survival",
         "endpointType": "clinical",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",
@@ -1817,7 +1822,7 @@
         "endpoint": "Overall survival",
         "endpointType": "clinical",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body PSMA-positive tumor load",
@@ -1851,7 +1856,7 @@
         "endpoint": "Radiographic progression-free survival",
         "endpointType": "surrogate",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the rPFS quantitative 68Ga-PSMA-11 PET analysis set (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT bone tumor SUVmean",
@@ -1889,7 +1894,7 @@
         "endpoint": "Overall survival",
         "endpointType": "clinical",
         "timeOrigin": "randomization",
-        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576)",
+        "population": "VISION trial participants with pretreated PSMA-positive mCRPC in the OS quantitative 68Ga-PSMA-11 PET multivariable model (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT bone tumor SUVmean",
@@ -2045,7 +2050,7 @@
         "measure": "odds-ratio",
         "endpoint": "Confirmed PSA response",
         "endpointType": "biomarker",
-        "population": "VISION trial participants in the PSA quantitative 68Ga-PSMA-11 PET analysis set (n = 576)",
+        "population": "VISION trial participants in the PSA quantitative 68Ga-PSMA-11 PET analysis set (n = 576); n = 576 is the overall study sample of both arms in a treatment-adjusted model, although the text attributes the association to the 177Lu-PSMA-617 plus SOC arm (the arm sizes are 382 and 194 for rPFS in the Figure 5 legend)",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Baseline 68Ga-PSMA-11 PET/CT whole-body tumor SUVmean",

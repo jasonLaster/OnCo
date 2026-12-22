@@ -1,979 +1,886 @@
 {
- "format": "onco-pool-bundle-v1",
- "pool": "734",
- "wave": "90",
- "entities": [
-  {
-   "id": "paper-van-den-ende-molecular-profile-residual-tnbc-npj-breast-cancer-2026",
-   "kind": "paper",
-   "name": "Molecular profile of residual triple-negative breast cancer: opportunities for post-neoadjuvant therapeutic interventions",
-   "tldr": "In 138 people in the Netherlands whose triple-negative breast cancer responded poorly to chemotherapy before surgery and later spread, DNA sequencing of the cancer left behind found changes in genes that drugs target in other settings. Almost all carried TP53 changes and about a fifth carried PIK3CA changes. This describes the tumours. It does not test any treatment.",
-   "summary": "Retrospective multicentre cohort. Triple-negative breast cancers diagnosed 2013 to 2022 at 27 Dutch hospitals were selected through the Dutch Nationwide Pathology Databank. A poor response was defined as 50% or more residual tumour in the surgical specimen together with pathology-proven distant metastasis during follow-up. Post-neoadjuvant resection specimens from 138 patients were reviewed centrally (median age 49 years). Treatment and outcome data were available for 126 patients; median overall survival was 23 months, and median disease-free survival, approximated from pathologically confirmed recurrence, was 18 months, with no significant log-rank differences between four chemotherapy regimens or between platinum and no platinum. Of 101 specimens sequenced, 85 passed quality control for genomic analysis. TP53 was mutated in 94% of patients, ARID1A in 31% and PIK3CA in 21%; 58% (49 of 85) had one or two predicted neo-peptides. Ten genes were more often mutated than in a treatment-naive MSK-IMPACT triple-negative cohort.",
-   "asOf": "2026-12-20",
-   "links": [
+  "format": "onco-pool-bundle-v1",
+  "pool": "734",
+  "wave": "90",
+  "entities": [
     {
-     "label": "NPJ Breast Cancer 2026",
-     "url": "https://doi.org/10.1038/s41523-026-00964-7"
+      "id": "paper-van-den-ende-molecular-profile-residual-tnbc-npj-breast-cancer-2026",
+      "kind": "paper",
+      "name": "Molecular profile of residual triple-negative breast cancer: opportunities for post-neoadjuvant therapeutic interventions",
+      "tldr": "In 138 people in the Netherlands whose triple-negative breast cancer responded poorly to chemotherapy before surgery and later spread, DNA sequencing of the cancer left behind found changes in genes that drugs target in other settings. Almost all carried TP53 changes and about a fifth carried PIK3CA changes. This describes the tumours. It does not test any treatment.",
+      "summary": "Retrospective multicentre cohort. Triple-negative breast cancers diagnosed 2013 to 2022 at 27 Dutch hospitals were selected through the Dutch Nationwide Pathology Databank. A poor response was defined as 50% or more residual tumour in the surgical specimen together with pathology-proven distant metastasis during follow-up. Post-neoadjuvant resection specimens from 138 patients were reviewed centrally (median age 49 years). Treatment and outcome data were available for 126 patients; median overall survival was 23 months, and median disease-free survival, approximated from pathologically confirmed recurrence, was 18 months, with no clear difference detected in log-rank comparisons of four chemotherapy regimens (14, 65, 34 and 13 patients) or of platinum (47 patients) against no platinum (79); the comparison is non-randomised, underpowered and limited to patients who all developed distant metastasis. Of 101 specimens sequenced, 85 passed quality control for genomic analysis. TP53 was mutated in 94% of patients, ARID1A in 31% and PIK3CA in 21%; 58% (49 of 85) were reported to have one or two predicted neo-peptides, a figure that conflicts with the printed total of 208 neo-peptides and median of 3 per patient. Ten genes were more often mutated than in a treatment-naive MSK-IMPACT triple-negative cohort.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "NPJ Breast Cancer 2026",
+          "url": "https://doi.org/10.1038/s41523-026-00964-7"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42120393/"
+        }
+      ],
+      "journal": "NPJ Breast Cancer",
+      "year": 2026,
+      "doi": "10.1038/s41523-026-00964-7",
+      "pmid": "42120393",
+      "authors": "van den Ende NS, Smid M, Martens JWM, et al.",
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC13392274",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+        "accessed": "2026-12-20"
+      },
+      "findings": ["Median overall survival 23 months and median approximated disease-free survival 18 months among 126 poor responders with outcome data.", "TP53 mutated in 94%, ARID1A in 31% and PIK3CA in 21% of 85 sequenced patients.", "PI3K/AKT/mTOR pathway mutations in 45% and DNA damage response pathway mutations in 39%.", "PIK3CA mutation in 40% of metaplastic tumours versus 11% of other subtypes (p = 0.005).", "Ten genes were more often mutated than in the MSK-IMPACT treatment-naive triple-negative cohort."],
+      "whatItMeans": "Cancer left after chemotherapy in people whose disease later spread often carries changes that could in principle be matched to targeted drugs or immune approaches. This paper only lists them. Whether acting on them helps has to be tested in trials.",
+      "caveats": ["Every patient had a poor response and developed distant metastasis by definition, so survival figures describe this selected group only and cannot be compared with other triple-negative cohorts.", "Disease-free survival was not available in the registry and was approximated from pathologically confirmed recurrence after surgery.", "Sequencing was possible in 101 of 138 specimens and passed quality control in 85, so the genomic results cover about 62% of the cohort.", "Sequencing was done on specimens taken after chemotherapy. The comparison cohort (MSK-IMPACT) was treatment-naive and from a different population, so differences may reflect treatment as well as biology.", "Most ARID1A variants were at low allele frequency: 36 of 47 had a variant allele frequency below 10%.", "The regimen and platinum comparisons are non-randomised, chosen outside a trial, conditioned on treatment failure (every patient developed distant metastasis by definition) and the paper states the study \"was not powered to detect differences based on treatment regimen\". A non-significant log-rank test does not show that regimens or platinum make no difference."],
+      "participants": 138,
+      "sampleFlow": [
+        {
+          "stage": "Poor responders with post-neoadjuvant resection specimens included",
+          "n": 138,
+          "unit": "patients"
+        },
+        {
+          "stage": "Patients with treatment and outcome data",
+          "n": 126,
+          "unit": "patients"
+        },
+        {
+          "stage": "Specimens with enough tumour cells to sequence",
+          "n": 101,
+          "unit": "specimens"
+        },
+        {
+          "stage": "Specimens passing quality control for genomic analysis",
+          "n": 85,
+          "unit": "specimens"
+        }
+      ],
+      "biomarkerDefinitions": [
+        {
+          "name": "HER2-ultralow and HER2-low expression",
+          "method": "Immunohistochemistry scored by ESMO and ASCO/CAP guidelines; HER2-ultralow is weak or incomplete membrane staining in 10% or fewer of invasive tumour cells and HER2-low is an immunohistochemistry score of 1+ or 2+ without amplification",
+          "specimen": "Post-neoadjuvant resection specimen",
+          "reader": "central",
+          "cutoffBasis": "established"
+        }
+      ],
+      "aka": [],
+      "tags": [],
+      "related": [],
+      "cancers": ["tnbc"],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": []
     },
     {
-     "label": "PubMed",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/42120393/"
+      "id": "paper-lee-proteogenomic-chemotherapy-resistance-tnbc-genome-biology-2026",
+      "kind": "paper",
+      "name": "Proteogenomic decoding of chemotherapy resistance in patients with triple-negative breast cancer",
+      "tldr": "In 50 people in Korea with stage II to III triple-negative breast cancer given chemotherapy before surgery, 19 had no cancer left at surgery. Combining gene, RNA and protein profiles of the biopsies sorted tumours into five groups, and groups with immune activity did best. A five-marker score separated responders in the same patients, but it has not been tested in anyone else.",
+      "summary": "Prospective single-centre cohort at Severance Hospital. Fresh baseline biopsies were taken from 50 patients with clinical stage II to III triple-negative breast cancer between September 2020 and July 2021, before anthracycline- and taxane-based neoadjuvant chemotherapy chosen at the physician's discretion. Whole-exome sequencing, RNA sequencing, global proteomics and phosphoproteomics were run on baseline tumours, with post-treatment samples from patients who did not achieve pathological complete response. Nineteen of 50 patients (38%) had a pathological complete response; six progressed during chemotherapy and seven had recurrence, with median follow-up 33.2 months. In 41 patients with complete baseline data, clustering gave five proteogenomic subtypes; the immune-enriched subtype had a pathological complete response rate of 55.6% (5 of 9). Higher estrogen response scores were linked to lower response (14.3% versus 48.1%, P = 0.0328). A model built from five resistance factors had an area under the curve of 0.946, against 0.781 for the Lehmann classification, evaluated in the cohort that produced it. Cell-line and organoid experiments were exploratory.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Genome Biology 2026",
+          "url": "https://doi.org/10.1186/s13059-026-04053-7"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41975515/"
+        }
+      ],
+      "journal": "Genome Biology",
+      "year": 2026,
+      "doi": "10.1186/s13059-026-04053-7",
+      "pmid": "41975515",
+      "authors": "Lee DK, Kim MH, Hwang Y, et al.",
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC13077823",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+        "accessed": "2026-12-20"
+      },
+      "findings": ["Pathological complete response in 19 of 50 patients (38%).", "Immune-enriched proteogenomic subtype: pathological complete response 55.6% (5 of 9).", "Higher estrogen response score: pathological complete response 14.3% versus 48.1% (P = 0.0328).", "Five-factor model area under the curve 0.946 versus 0.781 for the Lehmann classification, in the same cohort."],
+      "whatItMeans": "Tumour protein and gene patterns may one day help predict who is unlikely to clear their cancer with standard chemotherapy. These patterns come from 50 people at one hospital and have not been confirmed in a separate group, so they cannot guide treatment today.",
+      "caveats": ["Only 50 patients and 41 with complete baseline data; some groups had very few patients, for example 2 in the xenobiotic metabolism cluster.", "The model's area under the curve of 0.946 was measured in the cohort used to build it, with no held-out test, so it is likely to overstate performance in new patients.", "Associations with response were exploratory and were not adjusted for the many pathways and genes examined.", "The cell-line and organoid experiments suggest GRK2 and AURKB as targets but were not clinical results.", "The paper prints 80.7% for 21 of 26 non-responders with a resistance factor, which is 80.8% when calculated."],
+      "participants": 50,
+      "sampleFlow": [
+        {
+          "stage": "Patients with baseline biopsies and neoadjuvant chemotherapy",
+          "n": 50,
+          "unit": "patients"
+        },
+        {
+          "stage": "Baseline tumours with complete whole-exome, RNA and protein data",
+          "n": 41,
+          "unit": "patients"
+        },
+        {
+          "stage": "Patients with matched baseline and post-treatment protein data",
+          "n": 22,
+          "unit": "patients"
+        }
+      ],
+      "aka": [],
+      "tags": [],
+      "related": [],
+      "cancers": ["tnbc"],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": []
     }
-   ],
-   "journal": "NPJ Breast Cancer",
-   "year": 2026,
-   "doi": "10.1038/s41523-026-00964-7",
-   "pmid": "42120393",
-   "authors": "van den Ende NS, Smid M, Martens JWM, et al.",
-   "paperType": "observational",
-   "studyRole": "primary-report",
-   "reading": {
-    "version": "published",
-    "source": "PubMed Central",
-    "pmcid": "PMC13392274",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-    "accessed": "2026-12-20"
-   },
-   "findings": [
-    "Median overall survival 23 months and median approximated disease-free survival 18 months among 126 poor responders with outcome data.",
-    "TP53 mutated in 94%, ARID1A in 31% and PIK3CA in 21% of 85 sequenced patients.",
-    "PI3K/AKT/mTOR pathway mutations in 45% and DNA damage response pathway mutations in 39%.",
-    "PIK3CA mutation in 40% of metaplastic tumours versus 11% of other subtypes (p = 0.005).",
-    "Ten genes were more often mutated than in the MSK-IMPACT treatment-naive triple-negative cohort."
-   ],
-   "whatItMeans": "Cancer left after chemotherapy in people whose disease later spread often carries changes that could in principle be matched to targeted drugs or immune approaches. This paper only lists them. Whether acting on them helps has to be tested in trials.",
-   "caveats": [
-    "Every patient had a poor response and developed distant metastasis by definition, so survival figures describe this selected group only and cannot be compared with other triple-negative cohorts.",
-    "Disease-free survival was not available in the registry and was approximated from pathologically confirmed recurrence after surgery.",
-    "Sequencing was possible in 101 of 138 specimens and passed quality control in 85, so the genomic results cover about 62% of the cohort.",
-    "Sequencing was done on specimens taken after chemotherapy. The comparison cohort (MSK-IMPACT) was treatment-naive and from a different population, so differences may reflect treatment as well as biology.",
-    "Most ARID1A variants were at low allele frequency: 36 of 47 had a variant allele frequency below 10%."
-   ],
-   "participants": 138,
-   "sampleFlow": [
-    {
-     "stage": "Poor responders with post-neoadjuvant resection specimens included",
-     "n": 138,
-     "unit": "patients"
-    },
-    {
-     "stage": "Patients with treatment and outcome data",
-     "n": 126,
-     "unit": "patients"
-    },
-    {
-     "stage": "Specimens with enough tumour cells to sequence",
-     "n": 101,
-     "unit": "specimens"
-    },
-    {
-     "stage": "Specimens passing quality control for genomic analysis",
-     "n": 85,
-     "unit": "specimens"
-    }
-   ],
-   "biomarkerDefinitions": [
-    {
-     "name": "HER2-ultralow and HER2-low expression",
-     "method": "Immunohistochemistry scored by ESMO and ASCO/CAP guidelines; HER2-ultralow is weak or incomplete membrane staining in 10% or fewer of invasive tumour cells and HER2-low is an immunohistochemistry score of 1+ or 2+ without amplification",
-     "specimen": "Post-neoadjuvant resection specimen",
-     "reader": "central",
-     "cutoffBasis": "established"
-    }
-   ],
-   "aka": [],
-   "tags": [],
-   "related": [],
-   "cancers": [
-    "tnbc"
-   ],
-   "sections": [],
-   "technologies": [],
-   "targets": [],
-   "drugs": [],
-   "companies": [],
-   "institutions": [],
-   "pathways": [],
-   "terms": [],
-   "trials": [],
-   "people": [],
-   "bottlenecks": [],
-   "keyPapers": [],
-   "journals": [],
-   "dependsOn": [],
-   "notes": []
-  },
-  {
-   "id": "paper-lee-proteogenomic-chemotherapy-resistance-tnbc-genome-biology-2026",
-   "kind": "paper",
-   "name": "Proteogenomic decoding of chemotherapy resistance in patients with triple-negative breast cancer",
-   "tldr": "In 50 people in Korea with stage II to III triple-negative breast cancer given chemotherapy before surgery, 19 had no cancer left at surgery. Combining gene, RNA and protein profiles of the biopsies sorted tumours into five groups, and groups with immune activity did best. A five-marker score separated responders in the same patients, but it has not been tested in anyone else.",
-   "summary": "Prospective single-centre cohort at Severance Hospital. Fresh baseline biopsies were taken from 50 patients with clinical stage II to III triple-negative breast cancer between September 2020 and July 2021, before anthracycline- and taxane-based neoadjuvant chemotherapy chosen at the physician's discretion. Whole-exome sequencing, RNA sequencing, global proteomics and phosphoproteomics were run on baseline tumours, with post-treatment samples from patients who did not achieve pathological complete response. Nineteen of 50 patients (38%) had a pathological complete response; six progressed during chemotherapy and seven had recurrence, with median follow-up 33.2 months. In 41 patients with complete baseline data, clustering gave five proteogenomic subtypes; the immune-enriched subtype had a pathological complete response rate of 55.6% (5 of 9). Higher estrogen response scores were linked to lower response (14.3% versus 48.1%, P = 0.0328). A model built from five resistance factors had an area under the curve of 0.946, against 0.781 for the Lehmann classification, evaluated in the cohort that produced it. Cell-line and organoid experiments were exploratory.",
-   "asOf": "2026-12-20",
-   "links": [
-    {
-     "label": "Genome Biology 2026",
-     "url": "https://doi.org/10.1186/s13059-026-04053-7"
-    },
-    {
-     "label": "PubMed",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/41975515/"
-    }
-   ],
-   "journal": "Genome Biology",
-   "year": 2026,
-   "doi": "10.1186/s13059-026-04053-7",
-   "pmid": "41975515",
-   "authors": "Lee DK, Kim MH, Hwang Y, et al.",
-   "paperType": "translational",
-   "studyRole": "primary-report",
-   "reading": {
-    "version": "published",
-    "source": "PubMed Central",
-    "pmcid": "PMC13077823",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-    "accessed": "2026-12-20"
-   },
-   "findings": [
-    "Pathological complete response in 19 of 50 patients (38%).",
-    "Immune-enriched proteogenomic subtype: pathological complete response 55.6% (5 of 9).",
-    "Higher estrogen response score: pathological complete response 14.3% versus 48.1% (P = 0.0328).",
-    "ITGB8 loss in both copies: pathological complete response 80.0%; single copy gain: 0.0% (P = 0.036).",
-    "Five-factor model area under the curve 0.946 versus 0.781 for the Lehmann classification, in the same cohort."
-   ],
-   "whatItMeans": "Tumour protein and gene patterns may one day help predict who is unlikely to clear their cancer with standard chemotherapy. These patterns come from 50 people at one hospital and have not been confirmed in a separate group, so they cannot guide treatment today.",
-   "caveats": [
-    "Only 50 patients and 41 with complete baseline data; some groups had very few patients, for example 2 in the xenobiotic metabolism cluster.",
-    "The model's area under the curve of 0.946 was measured in the cohort used to build it, with no held-out test, so it is likely to overstate performance in new patients.",
-    "Associations with response were exploratory and were not adjusted for the many pathways and genes examined.",
-    "The cell-line and organoid experiments suggest GRK2 and AURKB as targets but were not clinical results.",
-    "The paper prints 80.7% for 21 of 26 non-responders with a resistance factor, which is 80.8% when calculated."
-   ],
-   "participants": 50,
-   "sampleFlow": [
-    {
-     "stage": "Patients with baseline biopsies and neoadjuvant chemotherapy",
-     "n": 50,
-     "unit": "patients"
-    },
-    {
-     "stage": "Baseline tumours with complete whole-exome, RNA and protein data",
-     "n": 41,
-     "unit": "patients"
-    },
-    {
-     "stage": "Patients with matched baseline and post-treatment protein data",
-     "n": 22,
-     "unit": "patients"
-    }
-   ],
-   "aka": [],
-   "tags": [],
-   "related": [],
-   "cancers": [
-    "tnbc"
-   ],
-   "sections": [],
-   "technologies": [],
-   "targets": [],
-   "drugs": [],
-   "companies": [],
-   "institutions": [],
-   "pathways": [],
-   "terms": [],
-   "trials": [],
-   "people": [],
-   "bottlenecks": [],
-   "keyPapers": [],
-   "journals": [],
-   "dependsOn": [],
-   "notes": []
-  }
- ],
- "paperResults": {
-  "42120393": [
-   {
-    "id": "42120393-os-median",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "median-time-to-event",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Overall survival",
-    "endpointDefinition": "Time from diagnosis (needle biopsy) to death",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "unit": "months",
-    "nAnalysed": 126,
-    "groups": [
-     {
-      "group": "All patients with treatment and outcome data",
-      "median": 23
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "The median overall survival (OS) was 23 months for the entire cohort."
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    }
-   },
-   {
-    "id": "42120393-dfs-proxy-median",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "median-time-to-event",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Disease-free survival approximated by pathologically confirmed recurrence",
-    "endpointDefinition": "Time from diagnosis to any pathologically confirmed recurrence after post-neoadjuvant breast surgery; the paper used this as a proxy because disease-free survival was not available in the nationwide registry",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "unit": "months",
-    "nAnalysed": 126,
-    "groups": [
-     {
-      "group": "All patients with treatment and outcome data",
-      "median": 18
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Using pathologically confirmed recurrences after post-NAC breast surgery as a proxy for disease-free survival (DFS), the median DFS was 18 months."
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    }
-   },
-   {
-    "id": "42120393-dfs-regimen-logrank",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "comparison-test",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy) across four chemotherapy regimens",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "received-treatment",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "analysisSet": "evaluable",
-    "nAnalysed": 126,
-    "hypothesisTest": {
-     "pValue": 0.233,
-     "relation": "equal",
-     "test": "log-rank",
-     "sidedness": "two-sided"
-    },
-    "groups": [
-     "Anthracycline-based",
-     "Anthracycline and taxane-based",
-     "Anthracycline, taxane and platinum-based",
-     "Taxane and platinum-based"
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Log-rank tests showed no significant differences in DFS and OS between the four different treatment arms (DFS p = 0.233; OS p = 0.246"
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    },
-    "adjustment": "unadjusted"
-   },
-   {
-    "id": "42120393-os-regimen-logrank",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "comparison-test",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Overall survival across four chemotherapy regimens",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "received-treatment",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "analysisSet": "evaluable",
-    "nAnalysed": 126,
-    "hypothesisTest": {
-     "pValue": 0.246,
-     "relation": "equal",
-     "test": "log-rank",
-     "sidedness": "two-sided"
-    },
-    "groups": [
-     "Anthracycline-based",
-     "Anthracycline and taxane-based",
-     "Anthracycline, taxane and platinum-based",
-     "Taxane and platinum-based"
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Log-rank tests showed no significant differences in DFS and OS between the four different treatment arms (DFS p = 0.233; OS p = 0.246"
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    },
-    "adjustment": "unadjusted"
-   },
-   {
-    "id": "42120393-dfs-platinum-logrank",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "comparison-test",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy), platinum versus no platinum",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "received-treatment",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "analysisSet": "evaluable",
-    "nAnalysed": 126,
-    "hypothesisTest": {
-     "pValue": 0.706,
-     "relation": "equal",
-     "test": "log-rank",
-     "sidedness": "two-sided"
-    },
-    "groups": [
-     "Platinum-containing therapy",
-     "No platinum-containing therapy"
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Log-rank tests showed no significant differences in DFS and OS between the groups (DFS p = 0.706; OS p = 0.185"
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    },
-    "adjustment": "unadjusted"
-   },
-   {
-    "id": "42120393-os-platinum-logrank",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "comparison-test",
-    "timeOrigin": "diagnosis",
-    "endpoint": "Overall survival, platinum versus no platinum",
-    "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
-    "groupBasis": "received-treatment",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "analysisSet": "evaluable",
-    "nAnalysed": 126,
-    "hypothesisTest": {
-     "pValue": 0.185,
-     "relation": "equal",
-     "test": "log-rank",
-     "sidedness": "two-sided"
-    },
-    "groups": [
-     "Platinum-containing therapy",
-     "No platinum-containing therapy"
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Log-rank tests showed no significant differences in DFS and OS between the groups (DFS p = 0.706; OS p = 0.185"
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
-    },
-    "adjustment": "unadjusted"
-   },
-   {
-    "id": "42120393-tp53-mutation",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "TP53 mutation",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "percent": 94
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Frequently mutated genes and mutual exclusivity",
-     "text": "TP53 was the most frequently occurring mutated gene, in 94% of the patients, with VAFs ranging from 0.8% to 92% (median 51%; Fig. 2)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "TP53 mutation"
-   },
-   {
-    "id": "42120393-arid1a-mutation",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "ARID1A mutation",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "percent": 31
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Frequently mutated genes and mutual exclusivity",
-     "text": "The next most common alterations were found in the genes ARID1A (31%, VAF range 0.6–43%, median 6% with the majority frameshifts) and PIK3CA (21%, VAF range 0.9–90%, median 27%)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "ARID1A mutation"
-   },
-   {
-    "id": "42120393-pik3ca-mutation",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "PIK3CA mutation",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "percent": 21
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Frequently mutated genes and mutual exclusivity",
-     "text": "The next most common alterations were found in the genes ARID1A (31%, VAF range 0.6–43%, median 6% with the majority frameshifts) and PIK3CA (21%, VAF range 0.9–90%, median 27%)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "PIK3CA mutation"
-   },
-   {
-    "id": "42120393-pi3k-pathway-mutation",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "Mutation in the PI3K/AKT/mTOR pathway",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "percent": 45
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Pathway-level analysis",
-     "text": "Mutation in genes from the PI3K/AKT/mTOR pathway were identified in 45% of the patients, with PIK3CA and TSC2 being the most frequently altered (21% and 19%, respectively)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "PI3K/AKT/mTOR pathway mutation"
-   },
-   {
-    "id": "42120393-ddr-pathway-mutation",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "Mutation in the DNA damage response pathway",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "percent": 39
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Pathway-level analysis",
-     "text": "Mutations in the DNA damage response pathway were detected in 39% of patients, with ATM and BRCA2 as the most frequently mutated genes (15% and 14%, respectively)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "DNA damage response pathway mutation"
-   },
-   {
-    "id": "42120393-her2-low-ultralow",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "HER2-ultralow or HER2-low expression on the post-neoadjuvant specimen",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer in the Dutch cohort, central immunohistochemistry on the resection specimen",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Central immunohistochemistry on the post-neoadjuvant resection specimen",
-    "groups": [
-     {
-      "group": "All patients",
-      "percent": 60
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, General patient and tumor characteristics",
-     "text": "Regarding HER2 expression, most tumors were HER2-ultralow or HER2-low (60%)."
-    },
-    "context": {
-     "location": "Results, General patient and tumor characteristics",
-     "text": "In total, post-NAC resection specimen from 138 poor responders were included"
-    },
-    "biomarker": "HER2-ultralow or HER2-low"
-   },
-   {
-    "id": "42120393-pik3ca-metaplastic",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "reported-percentage",
-    "endpoint": "PIK3CA mutation by histologic subtype",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "measured-characteristic",
-    "analysisUnit": "patients",
-    "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
-    "groups": [
-     {
-      "group": "Metaplastic subtype",
-      "percent": 40
-     },
-     {
-      "group": "Other subtypes",
-      "percent": 11
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Frequently mutated genes and mutual exclusivity",
-     "text": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    },
-    "biomarker": "PIK3CA mutation",
-    "analysis": "exploratory",
-    "hypothesisTest": {
-     "pValue": 0.005,
-     "relation": "equal",
-     "sidedness": "two-sided"
-    }
-   },
-   {
-    "id": "42120393-neopeptide-proportion",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "observed-proportion",
-    "endpoint": "One or two predicted neo-peptides",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Computational prediction of neo-peptide binding to major histocompatibility complex from sequencing results",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "numerator": 49,
-      "denominator": 85
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Neo-peptides",
-     "text": "Our results show that more than half of the patients have one or two predicted neo-peptides (58%; 49 out of 85)."
-    }
-   },
-   {
-    "id": "42120393-mutation-count-summary",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "continuous-summary",
-    "endpoint": "Number of mutations per patient",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "measure": "Mutations per patient",
-    "measureUnit": "mutations",
-    "groups": [
-     {
-      "group": "All sequenced patients",
-      "n": 85,
-      "summary": {
-       "statistic": "median",
-       "value": 11,
-       "spread": {
-        "type": "range",
-        "lower": 3,
-        "upper": 1668
-       }
-      }
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "The total number of mutations per patient ranged from 3 to 1668 (median n = 11)"
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    }
-   },
-   {
-    "id": "42120393-burden-platinum",
-    "cohort": "erasmus-poor-responder-tnbc",
-    "kind": "comparison-test",
-    "endpoint": "Mutational burden, platinum versus no platinum-containing treatment",
-    "endpointType": "biomarker",
-    "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
-    "groupBasis": "received-treatment",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "adjustment": "unadjusted",
-    "hypothesisTest": {
-     "pValue": 0.26,
-     "relation": "equal",
-     "test": "Mann-Whitney U",
-     "sidedness": "two-sided"
-    },
-    "groups": [
-     "Platinum-containing treatment",
-     "No platinum-containing treatment"
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
-     "location": "Results, Frequently mutated genes and mutual exclusivity",
-     "text": "Moreover, the mutational burden was not significantly different between the patients with or without platinum containing treatment (median of 11 mutations in both groups; p = 0.26)."
-    },
-    "context": {
-     "location": "Results, DNA sequencing quality and overall mutational burden",
-     "text": "leaving 85 samples for genomic analysis."
-    }
-   }
   ],
-  "41975515": [
-   {
-    "id": "41975515-pcr-rate",
-    "cohort": "severance-tnbc-50",
-    "kind": "observed-proportion",
-    "endpoint": "Pathological complete response",
-    "endpointType": "surrogate",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "At surgery after neoadjuvant chemotherapy",
-    "groups": [
-     {
-      "group": "All patients",
-      "numerator": 19,
-      "denominator": 50
-     }
+  "paperResults": {
+    "42120393": [
+      {
+        "id": "42120393-os-median",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "median-time-to-event",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Overall survival",
+        "endpointDefinition": "Time from diagnosis (needle biopsy) to death",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "unit": "months",
+        "nAnalysed": 126,
+        "groups": [
+          {
+            "group": "All patients with treatment and outcome data",
+            "median": 23
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "The median overall survival (OS) was 23 months for the entire cohort."
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        }
+      },
+      {
+        "id": "42120393-dfs-proxy-median",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "median-time-to-event",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Disease-free survival approximated by pathologically confirmed recurrence",
+        "endpointDefinition": "Time from diagnosis to any pathologically confirmed recurrence after post-neoadjuvant breast surgery; the paper used this as a proxy because disease-free survival was not available in the nationwide registry",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "unit": "months",
+        "nAnalysed": 126,
+        "groups": [
+          {
+            "group": "All patients with treatment and outcome data",
+            "median": 18
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Using pathologically confirmed recurrences after post-NAC breast surgery as a proxy for disease-free survival (DFS), the median DFS was 18 months."
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        }
+      },
+      {
+        "id": "42120393-dfs-regimen-logrank",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "comparison-test",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy) across four chemotherapy regimens",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. The four regimen groups had 14, 65, 34 and 13 patients (anthracycline; anthracycline and taxane; anthracycline, taxane and platinum; taxane and platinum), a non-randomised comparison in patients selected for treatment failure",
+        "groupBasis": "received-treatment",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "nAnalysed": 126,
+        "hypothesisTest": {
+          "pValue": 0.233,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "groups": ["Anthracycline-based", "Anthracycline and taxane-based", "Anthracycline, taxane and platinum-based", "Taxane and platinum-based"],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Log-rank tests showed no significant differences in DFS and OS between the four different treatment arms (DFS p = 0.233; OS p = 0.246"
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        },
+        "adjustment": "unadjusted"
+      },
+      {
+        "id": "42120393-os-regimen-logrank",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "comparison-test",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Overall survival across four chemotherapy regimens",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. The four regimen groups had 14, 65, 34 and 13 patients (anthracycline; anthracycline and taxane; anthracycline, taxane and platinum; taxane and platinum), a non-randomised comparison in patients selected for treatment failure",
+        "groupBasis": "received-treatment",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "nAnalysed": 126,
+        "hypothesisTest": {
+          "pValue": 0.246,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "groups": ["Anthracycline-based", "Anthracycline and taxane-based", "Anthracycline, taxane and platinum-based", "Taxane and platinum-based"],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Log-rank tests showed no significant differences in DFS and OS between the four different treatment arms (DFS p = 0.233; OS p = 0.246"
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        },
+        "adjustment": "unadjusted"
+      },
+      {
+        "id": "42120393-dfs-platinum-logrank",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "comparison-test",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Disease-free survival (pathologically confirmed recurrence proxy), platinum versus no platinum",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. Platinum-containing therapy 47 patients (34 + 13) against 79 without (14 + 65), a non-randomised comparison in patients selected for treatment failure",
+        "groupBasis": "received-treatment",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "nAnalysed": 126,
+        "hypothesisTest": {
+          "pValue": 0.706,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "groups": ["Platinum-containing therapy", "No platinum-containing therapy"],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Log-rank tests showed no significant differences in DFS and OS between the groups (DFS p = 0.706; OS p = 0.185"
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        },
+        "adjustment": "unadjusted"
+      },
+      {
+        "id": "42120393-os-platinum-logrank",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "comparison-test",
+        "timeOrigin": "diagnosis",
+        "endpoint": "Overall survival, platinum versus no platinum",
+        "population": "Patients with triple-negative breast cancer and a poor response to standard neoadjuvant chemotherapy (50% or more residual tumour and pathology-proven distant metastasis during follow-up), diagnosed 2013 to 2022 at 27 Dutch hospitals. Platinum-containing therapy 47 patients (34 + 13) against 79 without (14 + 65), a non-randomised comparison in patients selected for treatment failure",
+        "groupBasis": "received-treatment",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "nAnalysed": 126,
+        "hypothesisTest": {
+          "pValue": 0.185,
+          "relation": "equal",
+          "test": "log-rank",
+          "sidedness": "two-sided"
+        },
+        "groups": ["Platinum-containing therapy", "No platinum-containing therapy"],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Log-rank tests showed no significant differences in DFS and OS between the groups (DFS p = 0.706; OS p = 0.185"
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Treatment and outcome data was available for 126 patients (91% of complete cohort)."
+        },
+        "adjustment": "unadjusted"
+      },
+      {
+        "id": "42120393-tp53-mutation",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "TP53 mutation",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "percent": 94
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Frequently mutated genes and mutual exclusivity",
+          "text": "TP53 was the most frequently occurring mutated gene, in 94% of the patients, with VAFs ranging from 0.8% to 92% (median 51%; Fig. 2)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "TP53 mutation"
+      },
+      {
+        "id": "42120393-arid1a-mutation",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "ARID1A mutation",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "percent": 31
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Frequently mutated genes and mutual exclusivity",
+          "text": "The next most common alterations were found in the genes ARID1A (31%, VAF range 0.6–43%, median 6% with the majority frameshifts) and PIK3CA (21%, VAF range 0.9–90%, median 27%)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "ARID1A mutation"
+      },
+      {
+        "id": "42120393-pik3ca-mutation",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "PIK3CA mutation",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "percent": 21
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Frequently mutated genes and mutual exclusivity",
+          "text": "The next most common alterations were found in the genes ARID1A (31%, VAF range 0.6–43%, median 6% with the majority frameshifts) and PIK3CA (21%, VAF range 0.9–90%, median 27%)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "PIK3CA mutation"
+      },
+      {
+        "id": "42120393-pi3k-pathway-mutation",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "Mutation in the PI3K/AKT/mTOR pathway",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "percent": 45
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Pathway-level analysis",
+          "text": "Mutation in genes from the PI3K/AKT/mTOR pathway were identified in 45% of the patients, with PIK3CA and TSC2 being the most frequently altered (21% and 19%, respectively)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "PI3K/AKT/mTOR pathway mutation"
+      },
+      {
+        "id": "42120393-ddr-pathway-mutation",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "Mutation in the DNA damage response pathway",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "percent": 39
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Pathway-level analysis",
+          "text": "Mutations in the DNA damage response pathway were detected in 39% of patients, with ATM and BRCA2 as the most frequently mutated genes (15% and 14%, respectively)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "DNA damage response pathway mutation"
+      },
+      {
+        "id": "42120393-her2-low-ultralow",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "HER2-ultralow or HER2-low expression on the post-neoadjuvant specimen",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer in the Dutch cohort, central immunohistochemistry on the resection specimen",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Central immunohistochemistry on the post-neoadjuvant resection specimen",
+        "groups": [
+          {
+            "group": "All patients",
+            "percent": 60
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, General patient and tumor characteristics",
+          "text": "Regarding HER2 expression, most tumors were HER2-ultralow or HER2-low (60%)."
+        },
+        "context": {
+          "location": "Results, General patient and tumor characteristics",
+          "text": "In total, post-NAC resection specimen from 138 poor responders were included"
+        },
+        "biomarker": "HER2-ultralow or HER2-low"
+      },
+      {
+        "id": "42120393-pik3ca-metaplastic",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "reported-percentage",
+        "endpoint": "PIK3CA mutation by histologic subtype",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Targeted DNA sequencing of post-neoadjuvant resection specimens",
+        "groups": [
+          {
+            "group": "Metaplastic subtype",
+            "percent": 40
+          },
+          {
+            "group": "Other subtypes",
+            "percent": 11
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Frequently mutated genes and mutual exclusivity",
+          "text": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        },
+        "biomarker": "PIK3CA mutation",
+        "analysis": "exploratory",
+        "hypothesisTest": {
+          "pValue": 0.005,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        }
+      },
+      {
+        "id": "42120393-neopeptide-proportion",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "observed-proportion",
+        "endpoint": "One or two predicted neo-peptides",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Computational prediction of neo-peptide binding to major histocompatibility complex from sequencing results",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "numerator": 49,
+            "denominator": 85
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Neo-peptides",
+          "text": "Our results show that more than half of the patients have one or two predicted neo-peptides (58%; 49 out of 85)."
+        },
+        "sourceConflict": {
+          "text": "In total, 208 neo-peptides were found (median per patient n = 3; range 1–133).",
+          "location": "Results, Neo-peptides",
+          "note": "The printed 58% (49 of 85) with one or two predicted neo-peptides cannot hold with 208 neo-peptides in total, a median of 3 per patient and a maximum of 133: 49 patients with at most two leave 36 patients for a median of 3. The figure is kept as printed and not resolved; Figure 4 and the supplement were not read."
+        }
+      },
+      {
+        "id": "42120393-mutation-count-summary",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "continuous-summary",
+        "endpoint": "Number of mutations per patient",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "measure": "Mutations per patient",
+        "measureUnit": "mutations",
+        "groups": [
+          {
+            "group": "All sequenced patients",
+            "n": 85,
+            "summary": {
+              "statistic": "median",
+              "value": 11,
+              "spread": {
+                "type": "range",
+                "lower": 3,
+                "upper": 1668
+              }
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "The total number of mutations per patient ranged from 3 to 1668 (median n = 11)"
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        }
+      },
+      {
+        "id": "42120393-burden-platinum",
+        "cohort": "erasmus-poor-responder-tnbc",
+        "kind": "comparison-test",
+        "endpoint": "Mutational burden, platinum versus no platinum-containing treatment",
+        "endpointType": "biomarker",
+        "population": "Poor-responder patients with triple-negative breast cancer whose post-neoadjuvant resection specimens passed sequencing quality control",
+        "groupBasis": "received-treatment",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "adjustment": "unadjusted",
+        "hypothesisTest": {
+          "pValue": 0.26,
+          "relation": "equal",
+          "test": "Mann-Whitney U",
+          "sidedness": "two-sided"
+        },
+        "groups": ["Platinum-containing treatment", "No platinum-containing treatment"],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392274/",
+          "location": "Results, Frequently mutated genes and mutual exclusivity",
+          "text": "Moreover, the mutational burden was not significantly different between the patients with or without platinum containing treatment (median of 11 mutations in both groups; p = 0.26)."
+        },
+        "context": {
+          "location": "Results, DNA sequencing quality and overall mutational burden",
+          "text": "leaving 85 samples for genomic analysis."
+        }
+      }
     ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "At surgical pathology evaluation, 38% of patients (n = 19) achieved a pathological complete response (pCR)."
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    },
-    "endpointDefinition": "ypT0 ypN0 on surgical pathology"
-   },
-   {
-    "id": "41975515-progression-on-chemo",
-    "cohort": "severance-tnbc-50",
-    "kind": "observed-proportion",
-    "endpoint": "Progression during neoadjuvant chemotherapy",
-    "endpointType": "clinical",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "During neoadjuvant chemotherapy",
-    "groups": [
-     {
-      "group": "All patients",
-      "numerator": 6,
-      "denominator": 50
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Progression during chemotherapy occurred in six (12%) patients and disease recurrence in seven (14%), with a median follow-up duration of 33.2 months"
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    }
-   },
-   {
-    "id": "41975515-recurrence",
-    "cohort": "severance-tnbc-50",
-    "kind": "observed-proportion",
-    "endpoint": "Disease recurrence",
-    "endpointType": "clinical",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
-    "groupBasis": "single-group",
-    "analysisUnit": "patients",
-    "assessment": "Median follow-up 33.2 months",
-    "groups": [
-     {
-      "group": "All patients",
-      "numerator": 7,
-      "denominator": 50
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Progression during chemotherapy occurred in six (12%) patients and disease recurrence in seven (14%), with a median follow-up duration of 33.2 months"
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    }
-   },
-   {
-    "id": "41975515-pcr-immune-enriched-cluster",
-    "cohort": "severance-tnbc-50",
-    "kind": "reported-percentage",
-    "endpoint": "Pathological complete response in the immune-enriched proteogenomic cluster",
-    "endpointType": "surrogate",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours assigned to the immune-enriched cluster",
-    "groupBasis": "measured-characteristic",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "assessment": "At surgery after neoadjuvant chemotherapy",
-    "groups": [
-     {
-      "group": "Immune-enriched cluster",
-      "percent": 55.6,
-      "numerator": 5,
-      "denominator": 9
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, Comprehensive NMF clustering of patients with TNBC",
-     "text": "Evaluation of treatment response revealed that the \"immune-enriched\" cluster demonstrated the highest pCR rate (55.6%; five of nine patients)"
-    },
-    "context": {
-     "location": "Results, Comprehensive NMF clustering of patients with TNBC",
-     "text": "“immune-enriched” (n = 9)"
-    }
-   },
-   {
-    "id": "41975515-pcr-by-estrogen-score",
-    "cohort": "severance-tnbc-50",
-    "kind": "reported-percentage",
-    "endpoint": "Pathological complete response by estrogen response score",
-    "endpointType": "surrogate",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours with complete proteogenomic data",
-    "groupBasis": "measured-characteristic",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "assessment": "At surgery after neoadjuvant chemotherapy",
-    "biomarker": "Estrogen response gene-set variation score from protein data",
-    "groups": [
-     {
-      "group": "Higher estrogen response score",
-      "percent": 14.3
-     },
-     {
-      "group": "Lower estrogen response score",
-      "percent": 48.1
-     }
-    ],
-    "hypothesisTest": {
-     "pValue": 0.0328,
-     "relation": "equal",
-     "sidedness": "two-sided"
-    },
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, GSEA for predictors of pCR in patients with TNBC",
-     "text": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328"
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    }
-   },
-   {
-    "id": "41975515-pcr-by-itgb8-copy-number",
-    "cohort": "severance-tnbc-50",
-    "kind": "reported-percentage",
-    "endpoint": "Pathological complete response by ITGB8 copy number",
-    "endpointType": "surrogate",
-    "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours with copy-number data",
-    "groupBasis": "measured-characteristic",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "assessment": "At surgery after neoadjuvant chemotherapy",
-    "biomarker": "ITGB8 copy number",
-    "groups": [
-     {
-      "group": "ITGB8 loss in both copies",
-      "percent": 80.0
-     },
-     {
-      "group": "Single copy gain of ITGB8",
-      "percent": 0.0
-     }
-    ],
-    "hypothesisTest": {
-     "pValue": 0.036,
-     "relation": "equal",
-     "test": "four copy-number categories compared; only two are named in the text",
-     "sidedness": "two-sided"
-    },
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, ITGB8 loss predicts favorable neoadjuvant chemotherapy response",
-     "text": "patients exhibiting ITGB8 loss in both copies had a pCR rate of 80.0%, while those exhibiting a single copy gain of ITGB8 had a pCR rate of 0% (80.0% vs. 41.7% vs. 12.6% vs. 0.0%, P = 0.036"
-    },
-    "context": {
-     "location": "Results, Patient cohort and proteogenomic analysis",
-     "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
-    }
-   },
-   {
-    "id": "41975515-resistance-factors-non-pcr",
-    "cohort": "severance-tnbc-50",
-    "kind": "observed-proportion",
-    "endpoint": "At least one proteogenomic resistance factor",
-    "endpointType": "biomarker",
-    "population": "Patients without pathological complete response among the Severance Hospital triple-negative breast cancer cohort",
-    "groupBasis": "observed-outcome",
-    "analysisUnit": "patients",
-    "analysis": "exploratory",
-    "assessment": "Five resistance factors defined from the same cohort",
-    "groups": [
-     {
-      "group": "Non-pCR patients",
-      "numerator": 21,
-      "denominator": 26
-     }
-    ],
-    "source": {
-     "section": "full-text",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
-     "location": "Results, Proteogenomic biomarker prediction model",
-     "text": "At least one resistance factor was identified in 80.7% of non-pCR patients (21 of 26; Fig. 6A)"
-    },
-    "context": {
-     "location": "Results, Proteogenomic biomarker prediction model",
-     "text": "We used five resistance factors: estrogen response early signature (global protein level), GRK2 signature (PTM-SEA NES > 2), no ITGB8 copy number loss (0 or 1 + in GISTIC), AKR1C2 (RNA level), and ABCA13 (RNA level)."
-    }
-   }
-  ]
- },
- "paperResultReviews": {
-  "42120393": {
-   "pmid": "42120393",
-   "reviewedBy": "Claude Sonnet 5.5 (pool 734)",
-   "groups": {
-    "Metaplastic subtype": {
-     "decision": "characteristic",
-     "characteristic": "histology",
-     "evidence": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
-    },
-    "Other subtypes": {
-     "decision": "characteristic",
-     "characteristic": "histology",
-     "evidence": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
-    }
-   }
+    "41975515": [
+      {
+        "id": "41975515-pcr-rate",
+        "cohort": "severance-tnbc-50",
+        "kind": "observed-proportion",
+        "endpoint": "Pathological complete response",
+        "endpointType": "surrogate",
+        "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "At surgery after neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "All patients",
+            "numerator": 19,
+            "denominator": 50
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "At surgical pathology evaluation, 38% of patients (n = 19) achieved a pathological complete response (pCR)."
+        },
+        "context": {
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
+        },
+        "endpointDefinition": "ypT0 ypN0 on surgical pathology"
+      },
+      {
+        "id": "41975515-progression-on-chemo",
+        "cohort": "severance-tnbc-50",
+        "kind": "observed-proportion",
+        "endpoint": "Progression during neoadjuvant chemotherapy",
+        "endpointType": "clinical",
+        "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "During neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "All patients",
+            "numerator": 6,
+            "denominator": 50
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Progression during chemotherapy occurred in six (12%) patients and disease recurrence in seven (14%), with a median follow-up duration of 33.2 months"
+        },
+        "context": {
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
+        }
+      },
+      {
+        "id": "41975515-recurrence",
+        "cohort": "severance-tnbc-50",
+        "kind": "observed-proportion",
+        "endpoint": "Disease recurrence",
+        "endpointType": "clinical",
+        "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital",
+        "groupBasis": "single-group",
+        "analysisUnit": "patients",
+        "assessment": "Median follow-up 33.2 months",
+        "groups": [
+          {
+            "group": "All patients",
+            "numerator": 7,
+            "denominator": 50
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Progression during chemotherapy occurred in six (12%) patients and disease recurrence in seven (14%), with a median follow-up duration of 33.2 months"
+        },
+        "context": {
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
+        }
+      },
+      {
+        "id": "41975515-pcr-immune-enriched-cluster",
+        "cohort": "severance-tnbc-50",
+        "kind": "reported-percentage",
+        "endpoint": "Pathological complete response in the immune-enriched proteogenomic cluster",
+        "endpointType": "surrogate",
+        "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours assigned to the immune-enriched cluster",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "assessment": "At surgery after neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "Immune-enriched cluster",
+            "percent": 55.6,
+            "numerator": 5,
+            "denominator": 9
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, Comprehensive NMF clustering of patients with TNBC",
+          "text": "Evaluation of treatment response revealed that the \"immune-enriched\" cluster demonstrated the highest pCR rate (55.6%; five of nine patients)"
+        },
+        "context": {
+          "location": "Results, Comprehensive NMF clustering of patients with TNBC",
+          "text": "“immune-enriched” (n = 9)"
+        }
+      },
+      {
+        "id": "41975515-pcr-by-estrogen-score",
+        "cohort": "severance-tnbc-50",
+        "kind": "reported-percentage",
+        "endpoint": "Pathological complete response by estrogen response score",
+        "endpointType": "surrogate",
+        "population": "Patients with clinical stage II to III triple-negative breast cancer given anthracycline- and taxane-based neoadjuvant chemotherapy at Severance Hospital, baseline tumours with complete proteogenomic data",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "assessment": "At surgery after neoadjuvant chemotherapy",
+        "biomarker": "Estrogen response gene-set variation score from protein data",
+        "groups": [
+          {
+            "group": "Higher estrogen response score",
+            "percent": 14.3
+          },
+          {
+            "group": "Lower estrogen response score",
+            "percent": 48.1
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.0328,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, GSEA for predictors of pCR in patients with TNBC",
+          "text": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328"
+        },
+        "context": {
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "Comprehensive proteogenomic analyses were conducted in 50 patients with TNBC treated with neoadjuvant chemotherapy"
+        }
+      },
+      {
+        "id": "41975515-resistance-factors-non-pcr",
+        "cohort": "severance-tnbc-50",
+        "kind": "observed-proportion",
+        "endpoint": "At least one proteogenomic resistance factor",
+        "endpointType": "biomarker",
+        "population": "Patients without pathological complete response among the 41 patients with complete baseline whole-exome, RNA-seq and mass-spectrometry data in the Severance Hospital triple-negative breast cancer cohort (26 of 41)",
+        "groupBasis": "observed-outcome",
+        "analysisUnit": "patients",
+        "analysis": "exploratory",
+        "assessment": "Five resistance factors defined from the same cohort",
+        "groups": [
+          {
+            "group": "Non-pCR patients among the 41 with complete baseline data",
+            "numerator": 21,
+            "denominator": 26
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077823/",
+          "location": "Results, Proteogenomic biomarker prediction model",
+          "text": "At least one resistance factor was identified in 80.7% of non-pCR patients (21 of 26; Fig. 6A)"
+        },
+        "context": {
+          "location": "Results, Patient cohort and proteogenomic analysis",
+          "text": "The proteogenomic pathway analysis was performed on baseline tumors from 41 patients with complete baseline WES, RNA-seq, and TMT-MS datasets"
+        }
+      }
+    ]
   },
-  "41975515": {
-   "pmid": "41975515",
-   "reviewedBy": "Claude Sonnet 5.5 (pool 734)",
-   "groups": {
-    "Immune-enriched cluster": {
-     "decision": "characteristic",
-     "characteristic": "other",
-     "evidence": "Evaluation of treatment response revealed that the \"immune-enriched\" cluster demonstrated the highest pCR rate (55.6%; five of nine patients)",
-     "note": "Proteogenomic cluster from non-negative matrix factorization of baseline tumour data."
+  "paperResultReviews": {
+    "42120393": {
+      "pmid": "42120393",
+      "reviewedBy": "Claude Sonnet 5.5 (pool 734)",
+      "groups": {
+        "Metaplastic subtype": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
+        },
+        "Other subtypes": {
+          "decision": "characteristic",
+          "characteristic": "histology",
+          "evidence": "The PIK3CA mutation occurred significantly more often in the metaplastic subtype compared to the other subtypes (40% versus 11%; p = 0.005)."
+        }
+      }
     },
-    "Higher estrogen response score": {
-     "decision": "characteristic",
-     "characteristic": "other",
-     "evidence": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328",
-     "note": "Estrogen response gene-set variation score from protein data; not a named paper biomarker definition."
-    },
-    "Lower estrogen response score": {
-     "decision": "characteristic",
-     "characteristic": "other",
-     "evidence": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328",
-     "note": "Estrogen response gene-set variation score from protein data; not a named paper biomarker definition."
-    },
-    "ITGB8 loss in both copies": {
-     "decision": "characteristic",
-     "characteristic": "other",
-     "evidence": "patients exhibiting ITGB8 loss in both copies had a pCR rate of 80.0%, while those exhibiting a single copy gain of ITGB8 had a pCR rate of 0%",
-     "note": "ITGB8 copy-number state; not a named paper biomarker definition."
-    },
-    "Single copy gain of ITGB8": {
-     "decision": "characteristic",
-     "characteristic": "other",
-     "evidence": "patients exhibiting ITGB8 loss in both copies had a pCR rate of 80.0%, while those exhibiting a single copy gain of ITGB8 had a pCR rate of 0%",
-     "note": "ITGB8 copy-number state; not a named paper biomarker definition."
+    "41975515": {
+      "pmid": "41975515",
+      "reviewedBy": "Claude Sonnet 5.5 (pool 734)",
+      "groups": {
+        "Immune-enriched cluster": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Evaluation of treatment response revealed that the \"immune-enriched\" cluster demonstrated the highest pCR rate (55.6%; five of nine patients)",
+          "note": "Proteogenomic cluster from non-negative matrix factorization of baseline tumour data."
+        },
+        "Higher estrogen response score": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328",
+          "note": "Estrogen response gene-set variation score from protein data; not a named paper biomarker definition."
+        },
+        "Lower estrogen response score": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "When patients were stratified by estrogen response GSVA score, those with higher scores exhibited significantly lower pCR rates (14.3% vs 48.1%, P = 0.0328",
+          "note": "Estrogen response gene-set variation score from protein data; not a named paper biomarker definition."
+        }
+      },
+      "endpoints": {
+        "Progression during neoadjuvant chemotherapy": {
+          "decision": "none",
+          "note": "The article reports progression during chemotherapy as a count, not as a defined time-to-event endpoint."
+        }
+      }
     }
-   },
-   "endpoints": {
-    "Progression during neoadjuvant chemotherapy": {
-     "decision": "none",
-     "note": "The article reports progression during chemotherapy as a count, not as a defined time-to-event endpoint."
-    }
-   }
   }
- }
 }

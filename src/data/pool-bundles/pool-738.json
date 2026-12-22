@@ -11,7 +11,7 @@
         "Khoury et al., The Oncologist 2025"
       ],
       "tldr": "In a four-center matched cohort of 256 patients with early-stage triple-negative breast cancer, pathologic complete response was 50% with neoadjuvant chemotherapy plus pembrolizumab versus 35.9% with chemotherapy alone (P = .023), and any-grade immune-related adverse events occurred in 32%.",
-      "summary": "A retrospective multi-institutional matched cohort study across four United States academic centers comparing 128 patients with early-stage triple-negative breast cancer treated with neoadjuvant chemotherapy plus pembrolizumab per the KEYNOTE-522 regimen (September 2021 to December 2022) against 128 historical controls treated with neoadjuvant chemotherapy alone (April 2000 to September 2021), matched on clinical stage, age range, race, and histologic subtype. Pathologic complete response (RCB-0) was achieved in 64 of 128 patients (50%) with chemotherapy plus pembrolizumab versus 46 of 128 (35.9%) with chemotherapy alone (P = .023), and mean residual cancer burden score was 1.1 versus 1.6 (P = .023). Across predicted non-pCR risk quartiles derived from a multivariable Firth logistic regression model in the chemotherapy-alone cohort (AUC 82.49), the between-group pCR difference reached statistical significance only in the highest-risk fourth quartile (20% [6 of 30] versus 2.9% [1 of 34], P = .044). Any-grade immune-related adverse events were documented in 41 of 128 patients (32%) receiving chemotherapy plus pembrolizumab and were associated with higher odds of pCR in multivariable analysis (OR 3.34, 95% CI 1.17 to 9.58, P = .025).",
+      "summary": "A retrospective multi-institutional matched cohort study across four United States academic centers comparing 128 patients with early-stage triple-negative breast cancer treated with neoadjuvant chemotherapy plus pembrolizumab per the KEYNOTE-522 regimen (September 2021 to December 2022) against 128 historical controls treated with neoadjuvant chemotherapy alone (April 2000 to September 2021), matched on clinical stage, age range, race, and histologic subtype. Pathologic complete response (RCB-0) was achieved in 64 of 128 patients (50%) with chemotherapy plus pembrolizumab versus 46 of 128 (35.9%) with chemotherapy alone (P = .023), and mean residual cancer burden score was 1.1 versus 1.6 (P = .023). Across predicted non-pCR risk quartiles derived from a multivariable Firth logistic regression model in the chemotherapy-alone cohort (AUC 82.49), the between-group pCR difference reached nominal statistical significance only in the fourth quartile, which was defined from the control group's own outcomes and tested without multiplicity adjustment (20% [6 of 30] versus 2.9% [1 of 34], P = .044). Any-grade immune-related adverse events were documented in 41 of 128 patients (32%) receiving chemotherapy plus pembrolizumab and were associated with higher odds of pCR in multivariable analysis (OR 3.34, 95% CI 1.17 to 9.58, P = .025).",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -67,7 +67,7 @@
       "findings": [
         "Pathologic complete response was 50% (64 of 128) with neoadjuvant chemotherapy plus pembrolizumab versus 35.9% (46 of 128) with matched historical chemotherapy alone (P = .023).",
         "Mean residual cancer burden score was 1.1 (SD 1.4) with chemotherapy plus pembrolizumab versus 1.6 (SD 1.5) with chemotherapy alone (P = .023).",
-        "In the highest-risk fourth quartile for non-pCR, pCR was 20% (6 of 30) with chemotherapy plus pembrolizumab versus 2.9% (1 of 34) with chemotherapy alone (P = .044); quartiles one through three did not reach statistical significance.",
+        "Descriptively, in the fourth quartile of predicted non-pCR risk pCR was 20% (6 of 30) with chemotherapy plus pembrolizumab versus 2.9% (1 of 34) with chemotherapy alone (P = .044, unadjusted for four quartile tests); the quartiles were defined from the control group's own outcomes, and quartiles one through three did not reach statistical significance.",
         "Any-grade immune-related adverse events occurred in 32% (41 of 128) of patients treated with chemotherapy plus pembrolizumab and were associated with higher odds of pCR in multivariable analysis (OR 3.34, 95% CI 1.17 to 9.58, P = .025)."
       ],
       "whatItMeans": "In routine academic practice, adding pembrolizumab to neoadjuvant chemotherapy was associated with higher pathologic complete response than historical chemotherapy alone, though the observed 50% rate was lower than in the randomized KEYNOTE-522 trial and requires confirmation in larger prospective cohorts.",
@@ -76,7 +76,9 @@
         "Only pathologic complete response and residual cancer burden were reported; event-free survival and overall survival were not assessed.",
         "The abstract misprints fourth-quartile pCR denominators as 1/46 and 6/64 (matching overall cohort pCR totals), whereas Table 3 reports 1/34 (2.9%) and 6/30 (20%).",
         "In Results, the univariate comparison of pCR by immune-related adverse event status prints 26 (63.4%) vs 15 (36.6%), which corresponds to pCR versus non-pCR among the 41 patients with immune-related adverse events rather than the non-irAE comparator rate; Table 5 provides the multivariable odds ratio.",
-        "Table 5 prints an inconsistent confidence interval for Other versus White race (OR 0.47, 95% CI 1.13 to 1.74), which was not extracted."
+        "Table 5 prints an inconsistent confidence interval for Other versus White race (OR 0.47, 95% CI 1.13 to 1.74), which was not extracted.",
+        "The chemotherapy regimens of the 128 historical controls (2000 to 2021) are not stated in the text; the paper prints the CT + ICI backbone (carboplatin in all patients except one) and drug dose counts for the cases only (Table 1 prints NA for the controls). The contrast is pembrolizumab plus chemotherapy against unspecified neoadjuvant chemotherapy, not pembrolizumab added to an identical backbone.",
+        "The risk quartiles were derived from a multivariable logistic model fitted to non-pCR in the control (chemotherapy-alone) patients themselves (Methods), and those same controls are then placed in the quartiles, which guarantees a low control pCR rate in the highest-risk quartile (1 of 34). Four quartile tests were run without multiplicity adjustment, so the fourth-quartile difference is not independent evidence of benefit in the highest-risk patients."
       ],
       "participants": 256
     },
@@ -792,12 +794,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "comparatorKind": "active"
         },
         {
@@ -824,12 +821,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "comparatorKind": "active"
         },
         {
@@ -856,12 +848,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "comparatorKind": "active"
         },
         {
@@ -888,12 +875,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "comparatorKind": "active"
         },
         {
@@ -920,12 +902,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "comparatorKind": "active"
         },
         {
@@ -953,7 +930,7 @@
             "cyclophosphamide"
           ],
           "comparator": [],
-          "comparatorKind": "none"
+          "comparatorKind": "active"
         },
         {
           "result": "40704692-irae-pcr-or",
@@ -980,7 +957,7 @@
             "cyclophosphamide"
           ],
           "comparator": [],
-          "comparatorKind": "none"
+          "comparatorKind": "active"
         }
       ],
       "claims": [
@@ -1009,12 +986,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "outcome": {
             "endpoint": "pathologic-complete-response"
           },
@@ -1054,12 +1026,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "outcome": {
             "endpoint": "pathologic-complete-response"
           },
@@ -1099,12 +1066,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "outcome": {
             "endpoint": "pathologic-complete-response"
           },
@@ -1144,12 +1106,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "outcome": {
             "endpoint": "pathologic-complete-response"
           },
@@ -1189,12 +1146,7 @@
             "doxorubicin",
             "cyclophosphamide"
           ],
-          "comparator": [
-            "paclitaxel",
-            "carboplatin",
-            "doxorubicin",
-            "cyclophosphamide"
-          ],
+          "comparator": [],
           "outcome": {
             "endpoint": "pathologic-complete-response"
           },
@@ -1204,7 +1156,7 @@
               "direction": "supports",
               "inference": "observational-comparison",
               "applicability": {
-                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment."
+                "subgroup": "Exploratory risk quartile derived from a multivariable model fit in the control cohort without multiplicity adjustment, with quartiles defined from the control group's own outcomes (the model predicts non-pCR in the same control patients), so the control rate in the highest-risk quartile is low by construction."
               }
             }
           ]
@@ -1345,7 +1297,7 @@
           },
           "kind": "undercutting",
           "status": "residual",
-          "statement": "Exploratory non-randomized risk-quartile subgroup with small event counts and no formal interaction test or multiplicity control; the abstract misprinted the denominators while the paper's quartile table reports the true quartile counts."
+          "statement": "Exploratory non-randomized risk-quartile subgroup with small event counts and no formal interaction test or multiplicity control; the abstract misprinted the denominators while the paper's quartile table reports the true quartile counts. The quartiles were defined from the control group's own outcomes, so a low control pCR rate in the highest-risk quartile is built in, and four quartile tests were run."
         },
         {
           "id": "p738-khoury-irae-any-grade-no-control",

@@ -8,7 +8,7 @@
       "kind": "paper",
       "name": "Compartmental analysis of T-cell clonal dynamics as a function of pathologic response to neoadjuvant PD-1 blockade in resectable non-small cell lung cancer",
       "aka": [],
-      "tldr": "In 20 resected patients given two doses of neoadjuvant nivolumab, higher post-treatment tumour T-cell clonality and more top-ranked tumour clonotypes shared with blood were associated with major pathologic response.",
+      "tldr": "In 20 resected patients given two doses of neoadjuvant nivolumab (16 with tumour TCR data and 17 with serial blood samples), higher post-treatment tumour T-cell clonality and more top-ranked tumour clonotypes shared with blood were associated with major pathologic response.",
       "summary": "Zhang and colleagues sequenced T-cell receptors from serial blood, tumour and normal lung of patients in a phase 2 trial of two preoperative nivolumab doses for resectable stage I to IIIA non-small cell lung cancer (NCT02259621). Nine of 20 resected patients had 10% or less residual viable tumour. Tumours with major pathologic response had higher T-cell clonality, a larger share of top-ranked clonotypes also found in blood and normal lung, and more clonotypes that had expanded in blood between weeks 2 and 4.",
       "asOf": "2026-12-21",
       "links": [
@@ -75,11 +75,11 @@
         "The top 1% most abundant intratumoral clonotypes occupied a median 31.6% of clonal space in patients with major pathologic response versus 18.8% without (P = 0.011).",
         "Top 1% intratumoral clonotypes that had expanded in blood between weeks 2 and 4 made up a median 17.7% in patients with major pathologic response versus 0.3% without (P = 0.012)."
       ],
-      "whatItMeans": "These exploratory comparisons in a small single-arm trial suggest that exchange of T-cell clones between blood and tumour tracks with pathologic response to neoadjuvant nivolumab, but they describe association in 20 patients and cannot show that blood clonotypes predict benefit.",
+      "whatItMeans": "These exploratory comparisons in a small single-arm trial suggest that exchange of T-cell clones between blood and tumour tracks with pathologic response to neoadjuvant nivolumab, but they describe association in 20 resected patients, of whom 16 had tumour TCR data and 17 had serial blood samples and cannot show that blood clonotypes predict benefit.",
       "caveats": [
         "Tests were Mann–Whitney or Spearman comparisons in a small single-arm cohort with no adjustment for multiple comparisons stated.",
         "Major pathologic response is a pathology surrogate, and the paper does not report survival outcomes.",
-        "Subsets of patients with serial blood or tumour TCR data were smaller than the 20 resected patients, and the number analysed in each comparison was not always printed."
+        "Subsets of patients were smaller than the 20 resected patients: the paper prints 16 patients with tumour TCR data and 17 with serial blood samples, but not the major-response split within them or the number for each normal-lung comparison."
       ]
     },
     {
@@ -87,8 +87,8 @@
       "kind": "paper",
       "name": "Concordance between whole exome sequencing of circulating tumor DNA and tumor tissue",
       "aka": [],
-      "tldr": "In 15 patients with breast, gastrointestinal, sarcoma or melanoma tumours, exome sequencing of ctDNA overlapped moderately with tumour tissue: mean Jaccard index 0.59 in breast and 0.64 in gastrointestinal cancer.",
-      "summary": "Leenanitikul and colleagues compared whole-exome sequencing of circulating tumour DNA and paired tumour biopsies in 15 patients. ctDNA fractions of 16.4% or less yielded very few variants, and concordance varied with ctDNA fraction and with the time between sample collections.",
+      "tldr": "In 15 patients with breast, gastrointestinal, sarcoma or melanoma tumours, exome sequencing of ctDNA overlapped moderately with tumour tissue in the pairs that passed a variant-yield filter: mean Jaccard index 0.59 in six pairs from five breast cancer patients and 0.64 in four pairs from four gastrointestinal cancer patients.",
+      "summary": "Leenanitikul and colleagues compared whole-exome sequencing of circulating tumour DNA and paired tumour biopsies in 15 patients; the comparative analysis kept only samples with enough identified variants. ctDNA fractions of 16.4% or less yielded very few variants, and concordance varied with ctDNA fraction and with the time between sample collections.",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -144,14 +144,15 @@
       "paperType": "observational",
       "studyRole": "primary-report",
       "findings": [
-        "Among breast cancer pairs the mean Jaccard index for non-synonymous variants was 0.59 (SD 0.16); among gastrointestinal cancer pairs it was 0.64 (SD 0.34).",
+        "Among the six breast cancer pairs (five of nine breast patients) that passed a variant-yield filter the mean Jaccard index for non-synonymous variants was 0.59 (SD 0.16); among the four gastrointestinal cancer pairs it was 0.64 (SD 0.34).",
         "The median number of non-synonymous variants identified was 3 for samples with ctDNA fractions of 16.4% or less and 95 for samples above 30%."
       ],
       "whatItMeans": "In this 15-patient technical study, ctDNA exome sequencing captured many tumour variants but missed some, and low ctDNA fractions gave too few variants for useful comparison, so a ctDNA result cannot be assumed to match a biopsy.",
       "caveats": [
         "Only 15 patients were analysed across four cancer types, and the time between ctDNA and tissue collection varied widely.",
         "The paper reports sequencing concordance, not clinical outcomes or treatment decisions.",
-        "Breast and gastrointestinal results are pooled from a few pairs each, and one outlier (GC02) drives the high gastrointestinal Jaccard spread."
+        "Breast and gastrointestinal results are pooled from a few pairs each, and one outlier (GC02) drives the high gastrointestinal Jaccard spread.",
+        "The Jaccard means come only from ctDNA samples that passed a variant-yield quality check (six pairs from five of nine breast patients, four pairs from four gastrointestinal patients); the Results say five breast patients and the Figure 4 legend six."
       ]
     }
   ],
@@ -192,7 +193,7 @@
         "kind": "comparison-test",
         "endpoint": "Post-treatment intratumoral TCR clonality",
         "endpointType": "biomarker",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the tumour-based comparisons rest on the 16 of 20 resected patients with tumour TCR data, the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "groupBasis": "observed-outcome",
         "analysis": "exploratory",
@@ -223,7 +224,7 @@
       {
         "id": "31754049-top1-clonal-space",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the tumour-based comparisons rest on the 16 of 20 resected patients with tumour TCR data, the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "analysis": "exploratory",
         "endpointType": "biomarker",
@@ -268,7 +269,7 @@
       {
         "id": "31754049-top1-in-pretreatment-blood",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the tumour-based comparisons rest on the 16 of 20 resected patients with tumour TCR data, the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "analysis": "exploratory",
         "endpointType": "biomarker",
@@ -313,7 +314,7 @@
       {
         "id": "31754049-top1-in-normal-lung",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the tumour-based comparisons rest on the 16 of 20 resected patients with tumour TCR data, the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "analysis": "exploratory",
         "endpointType": "biomarker",
@@ -358,7 +359,7 @@
       {
         "id": "31754049-top1-tumour-resident",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the tumour-based comparisons rest on the 16 of 20 resected patients with tumour TCR data, the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "analysis": "exploratory",
         "endpointType": "biomarker",
@@ -406,7 +407,7 @@
         "kind": "comparison-test",
         "endpoint": "Intratumoral clonal space of clones expanded in blood between weeks 2 and 4 of anti-PD-1 treatment",
         "endpointType": "biomarker",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the blood-expansion comparisons rest on the 17 patients with serial blood samples (16 with tumour TCR data), the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "groupBasis": "observed-outcome",
         "analysis": "exploratory",
@@ -437,7 +438,7 @@
       {
         "id": "31754049-top1-composition-expanded",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
+        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621); the blood-expansion comparisons rest on the 17 patients with serial blood samples (16 with tumour TCR data), the MPR/non-MPR split within them is not printed in the text",
         "analysisUnit": "patients",
         "analysis": "exploratory",
         "endpointType": "biomarker",
@@ -488,7 +489,7 @@
         "endpoint": "Overlap of non-synonymous variants between ctDNA and tumour whole-exome sequencing (Jaccard index)",
         "endpointDefinition": "Jaccard similarity index of the number of shared variants identified in both sample sources",
         "endpointType": "biomarker",
-        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from breast cancer patients, using the closest-collected tumour sample per patient",
+        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from breast cancer patients, using the closest-collected tumour sample per patient; six ctDNA-tumour pairs from five of the nine breast cancer patients, after excluding samples with low numbers of identified non-synonymous variants (15 patients enrolled; a preliminary quality check removed 6 samples with low variant yield, so the mean is not over all enrolled patients); the Results say five breast cancer patients and the Figure 4 legend six",
         "analysisUnit": "specimens",
         "groupBasis": "single-group",
         "analysis": "exploratory",
@@ -525,7 +526,7 @@
         "endpoint": "Overlap of non-synonymous variants between ctDNA and tumour whole-exome sequencing (Jaccard index)",
         "endpointDefinition": "Jaccard similarity index of the number of shared variants identified in both sample sources",
         "endpointType": "biomarker",
-        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from gastrointestinal cancer patients (cecum, colon, duodenum)",
+        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from gastrointestinal cancer patients (cecum, colon, duodenum); four ctDNA-tumour pairs from four gastrointestinal cancer patients, after excluding samples with low numbers of identified non-synonymous variants (15 patients enrolled; a preliminary quality check removed 6 samples with low variant yield, so the mean is not over all enrolled patients)",
         "analysisUnit": "specimens",
         "groupBasis": "single-group",
         "analysis": "exploratory",

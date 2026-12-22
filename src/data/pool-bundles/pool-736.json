@@ -8,7 +8,7 @@
       "kind": "paper",
       "name": "Normalized membrane ratio of TROP2 as a predictor of clinical outcomes with datopotamab deruxtecan in non-small-cell lung cancer",
       "aka": [],
-      "tldr": "A computational pathology score of TROP2 membrane-to-cytoplasm ratio (TROP2 NMR) was associated with longer progression-free and overall survival with datopotamab deruxtecan, but not docetaxel, in retrospective analyses of non-squamous, non-AGA non-small-cell lung cancer.",
+      "tldr": "A computational pathology score of TROP2 normalised membrane ratio (membrane relative to membrane plus cytoplasm, TROP2 NMR; a low ratio counts as positive) was associated with longer progression-free and overall survival with datopotamab deruxtecan, but not docetaxel, in retrospective analyses of non-squamous, non-AGA non-small-cell lung cancer.",
       "summary": "Garassino and colleagues developed TROP2 quantitative continuous scoring (QCS) normalized membrane ratio (NMR) in the phase 1 TROPION-PanTumor01 biomarker-evaluable population and optimized the cut-point in the non-squamous, non-AGA biomarker-evaluable subset of the randomized phase 3 TROPION-Lung01 trial. Treatment-by-biomarker interactions were reported for progression-free survival and overall survival, whereas manual TROP2 immunohistochemistry H-scoring did not predict outcomes.",
       "asOf": "2026-12-20",
       "links": [
@@ -34,30 +34,17 @@
         }
       ],
       "tags": [],
-      "related": [
-        "paper-tropion-lung01"
-      ],
-      "cancers": [
-        "nsclc"
-      ],
+      "related": ["paper-tropion-lung01"],
+      "cancers": ["nsclc"],
       "sections": [],
-      "technologies": [
-        "adc"
-      ],
-      "targets": [
-        "trop2"
-      ],
-      "drugs": [
-        "datopotamab-deruxtecan",
-        "docetaxel"
-      ],
+      "technologies": ["adc"],
+      "targets": ["trop2"],
+      "drugs": ["datopotamab-deruxtecan", "docetaxel"],
       "companies": [],
       "institutions": [],
       "pathways": [],
       "terms": [],
-      "trials": [
-        "tropion-lung01"
-      ],
+      "trials": ["tropion-lung01"],
       "people": [],
       "bottlenecks": [],
       "keyPapers": [],
@@ -103,17 +90,9 @@
           }
         ]
       },
-      "findings": [
-        "In the TROPION-Lung01 non-squamous, non-AGA biomarker-evaluable subgroup (n = 221), median progression-free survival with datopotamab deruxtecan was 7.2 months in TROP2 NMR-positive tumours versus 4.0 months in TROP2 NMR-negative tumours (HR 0.40, 95% CI 0.25 to 0.64), with a treatment-by-biomarker interaction P = 0.0098.",
-        "In the same subgroup, median overall survival with datopotamab deruxtecan was 17.0 versus 10.8 months (HR 0.45, 95% CI 0.29 to 0.74; treatment-by-biomarker interaction P = 0.014) and objective response rate was 36.8% versus 22.5%.",
-        "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related adverse events occurred in 29% versus 22% of datopotamab deruxtecan patients (TROP2 NMR-positive versus negative) and 46% versus 27% of docetaxel patients."
-      ],
+      "findings": ["In the TROPION-Lung01 non-squamous, non-AGA biomarker-evaluable subgroup (n = 221), median progression-free survival with datopotamab deruxtecan was 7.2 months in TROP2 NMR-positive tumours versus 4.0 months in TROP2 NMR-negative tumours (HR 0.40, 95% CI 0.25 to 0.64), with a treatment-by-biomarker interaction P = 0.0098.", "In the same subgroup, median overall survival with datopotamab deruxtecan was 17.0 versus 10.8 months (HR 0.45, 95% CI 0.29 to 0.74; treatment-by-biomarker interaction P = 0.014) and objective response rate was 36.8% versus 22.5%.", "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related adverse events occurred in 29% versus 22% of datopotamab deruxtecan patients (TROP2 NMR-positive versus negative) and 46% versus 27% of docetaxel patients."],
       "whatItMeans": "TROP2 normalized membrane ratio is a retrospective candidate predictive biomarker for datopotamab deruxtecan in non-squamous, non-AGA non-small-cell lung cancer that requires prospective validation.",
-      "caveats": [
-        "All TROPION-PanTumor01 and TROPION-Lung01 biomarker analyses were retrospective and restricted to patients with digitized TROP2 immunohistochemistry slides suitable for quantitative continuous scoring.",
-        "The TROP2 NMR quantile and cut-point were optimized and evaluated within the same TROPION-Lung01 non-squamous, non-AGA subgroup using bootstrap and cross-validation rather than an independent prospective phase 3 cohort.",
-        "TROPION-Lung01 did not meet its overall survival primary endpoint in the overall trial population."
-      ],
+      "caveats": ["All TROPION-PanTumor01 and TROPION-Lung01 biomarker analyses were retrospective and restricted to patients with digitized TROP2 immunohistochemistry slides suitable for quantitative continuous scoring.", "The TROP2 NMR quantile and cut-point were optimized and evaluated within the same TROPION-Lung01 non-squamous, non-AGA subgroup using bootstrap and cross-validation rather than an independent prospective phase 3 cohort.", "TROPION-Lung01 did not meet its overall survival primary endpoint in the overall trial population."],
       "registrations": [
         {
           "registry": "ClinicalTrials.gov",
@@ -140,7 +119,7 @@
         "groupBasis": "single-group",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "Baseline digitized TROP2 IHC whole-slide image",
         "nAnalysed": 115,
         "groups": [
@@ -169,7 +148,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "start-of-treatment",
         "group": "TROP2 NMR-positive",
         "referenceGroup": "TROP2 NMR-negative",
@@ -212,7 +191,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "start-of-treatment",
         "unit": "months",
         "nAnalysed": 115,
@@ -254,7 +233,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "Confirmed objective response per RECIST v1.1",
         "nAnalysed": 115,
         "groups": [
@@ -289,7 +268,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "subgroup": {
           "definition": "Non-squamous, non-AGA NSCLC assigned to datopotamab deruxtecan",
@@ -300,7 +279,7 @@
         "group": "TROP2 NMR-positive",
         "referenceGroup": "TROP2 NMR-negative",
         "adjustment": "adjusted",
-        "estimate": 0.40,
+        "estimate": 0.4,
         "confidenceInterval": {
           "levelPercent": 95,
           "lower": 0.25,
@@ -335,7 +314,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "subgroup": {
           "definition": "Non-squamous, non-AGA NSCLC assigned to docetaxel",
@@ -380,21 +359,15 @@
         "groupBasis": "assigned-treatment",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "contrast": "Datopotamab deruxtecan versus docetaxel",
         "modifier": "TROP2 NMR status (positive versus negative)",
         "adjustment": "adjusted",
         "model": {
           "type": "cox",
-          "covariates": [
-            "smoking history",
-            "ECOG PS at randomization",
-            "previous lines of therapy"
-          ],
-          "interactionTerms": [
-            "treatment by TROP2 NMR status"
-          ]
+          "covariates": ["smoking history", "ECOG PS at randomization", "previous lines of therapy"],
+          "interactionTerms": ["treatment by TROP2 NMR status"]
         },
         "hypothesisTest": {
           "pValue": 0.0098,
@@ -429,7 +402,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "unit": "months",
         "nAnalysed": 108,
@@ -470,7 +443,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "unit": "months",
         "nAnalysed": 113,
@@ -512,7 +485,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "subgroup": {
           "definition": "Non-squamous, non-AGA NSCLC assigned to datopotamab deruxtecan",
@@ -557,21 +530,15 @@
         "groupBasis": "assigned-treatment",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "contrast": "Datopotamab deruxtecan versus docetaxel",
         "modifier": "TROP2 NMR status (positive versus negative)",
         "adjustment": "adjusted",
         "model": {
           "type": "cox",
-          "covariates": [
-            "smoking history",
-            "ECOG PS at randomization",
-            "previous lines of therapy"
-          ],
-          "interactionTerms": [
-            "treatment by TROP2 NMR status"
-          ]
+          "covariates": ["smoking history", "ECOG PS at randomization", "previous lines of therapy"],
+          "interactionTerms": ["treatment by TROP2 NMR status"]
         },
         "hypothesisTest": {
           "pValue": 0.014,
@@ -606,7 +573,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "unit": "months",
         "nAnalysed": 108,
@@ -647,7 +614,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "Confirmed objective response per RECIST v1.1",
         "nAnalysed": 108,
         "groups": [
@@ -681,7 +648,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "timeOrigin": "randomization",
         "unit": "months",
         "nAnalysed": 172,
@@ -722,7 +689,7 @@
         "groupBasis": "measured-characteristic",
         "analysis": "post-hoc",
         "analysisSet": "evaluable",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "Confirmed objective response per RECIST v1.1",
         "nAnalysed": 172,
         "groups": [
@@ -756,7 +723,7 @@
         "groupBasis": "received-treatment",
         "analysis": "post-hoc",
         "analysisSet": "safety",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "During study treatment in the TROPION-Lung01 safety BEP",
         "nAnalysed": 344,
         "groups": [
@@ -810,7 +777,7 @@
         "groupBasis": "received-treatment",
         "analysis": "post-hoc",
         "analysisSet": "safety",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "During study treatment in the TROPION-Lung01 safety BEP",
         "adverseEventGrade": {
           "minimum": 3
@@ -867,7 +834,7 @@
         "groupBasis": "received-treatment",
         "analysis": "post-hoc",
         "analysisSet": "safety",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "During study treatment in the TROPION-Lung01 safety BEP",
         "adverseEventGrade": {
           "minimum": 3
@@ -924,7 +891,7 @@
         "groupBasis": "received-treatment",
         "analysis": "post-hoc",
         "analysisSet": "safety",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "During study treatment in the TROPION-Lung01 safety BEP",
         "adverseEventGrade": {
           "minimum": 3
@@ -982,7 +949,7 @@
         "groupBasis": "received-treatment",
         "analysis": "post-hoc",
         "analysisSet": "safety",
-        "biomarker": "TROP2 NMR",
+        "biomarker": "TROP2 NMR (normalised membrane ratio, membrane relative to membrane plus cytoplasm; NMR-positive means a low ratio, that is a higher cytoplasmic share of TROP2)",
         "assessment": "During study treatment in the TROPION-Lung01 safety BEP",
         "adverseEventGrade": {
           "minimum": 3
@@ -1314,7 +1281,7 @@
       "claims": [
         {
           "id": "p736-pt01-pfs-hr-claim",
-          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, TROP2 NMR-positive versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.39 (95% CI 0.22 to 0.68; P = 0.00054).",
+          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, TROP2 NMR-positive (low membrane ratio) versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.39 (95% CI 0.22 to 0.68; P = 0.00054).",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1339,7 +1306,7 @@
         },
         {
           "id": "p736-pt01-pfs-median-claim",
-          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, median progression-free survival was 5.5 months in TROP2 NMR-positive patients (n = 84) versus 2.9 months in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, median progression-free survival was 5.5 months in TROP2 NMR-positive (low membrane ratio) patients (n = 84) versus 2.9 months in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1364,7 +1331,7 @@
         },
         {
           "id": "p736-pt01-orr-claim",
-          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, the objective response rate was 22.6% in TROP2 NMR-positive patients versus 3.2% in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-PanTumor01 previously treated NSCLC biomarker-evaluable population (n = 115) treated with datopotamab deruxtecan, the objective response rate was 22.6% in TROP2 NMR-positive (low membrane ratio) patients versus 3.2% in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1388,7 +1355,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-hr-dato-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), TROP2 NMR-positive versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.40 (95% CI 0.25 to 0.64).",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), TROP2 NMR-positive (low membrane ratio) versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.40 (95% CI 0.25 to 0.64).",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1415,7 +1382,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-hr-doce-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to docetaxel (n = 113), TROP2 NMR-positive versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.94 (95% CI 0.59 to 1.49), which crosses no effect.",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to docetaxel (n = 113), TROP2 NMR-positive (low membrane ratio) versus TROP2 NMR-negative status had a progression-free survival hazard ratio of 0.94 (95% CI 0.59 to 1.49), which crosses no effect.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1469,7 +1436,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-median-dato-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), median progression-free survival was 7.2 months in TROP2 NMR-positive patients versus 4.0 months in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), median progression-free survival was 7.2 months in TROP2 NMR-positive (low membrane ratio) patients versus 4.0 months in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1496,7 +1463,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-median-doce-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to docetaxel (n = 113), median progression-free survival was 4.1 months in TROP2 NMR-positive patients versus 4.4 months in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to docetaxel (n = 113), median progression-free survival was 4.1 months in TROP2 NMR-positive (low membrane ratio) patients versus 4.4 months in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1523,7 +1490,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-os-hr-dato-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), TROP2 NMR-positive versus TROP2 NMR-negative status had an overall survival hazard ratio of 0.45 (95% CI 0.29 to 0.74).",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), TROP2 NMR-positive (low membrane ratio) versus TROP2 NMR-negative status had an overall survival hazard ratio of 0.45 (95% CI 0.29 to 0.74).",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1577,7 +1544,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-os-median-dato-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), median overall survival was 17.0 months in TROP2 NMR-positive patients versus 10.8 months in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), median overall survival was 17.0 months in TROP2 NMR-positive (low membrane ratio) patients versus 10.8 months in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1604,7 +1571,7 @@
         },
         {
           "id": "p736-tl01-nsq-nonaga-orr-dato-claim",
-          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), the objective response rate was 36.8% in TROP2 NMR-positive patients versus 22.5% in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 non-squamous, non-AGA previously treated NSCLC biomarker-evaluable subset assigned to datopotamab deruxtecan (n = 108), the objective response rate was 36.8% in TROP2 NMR-positive (low membrane ratio) patients versus 22.5% in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"],
@@ -1630,7 +1597,7 @@
         },
         {
           "id": "p736-tl01-bep-pfs-median-dato-claim",
-          "statement": "In the TROPION-Lung01 full previously treated NSCLC biomarker-evaluable population assigned to datopotamab deruxtecan (n = 172), median progression-free survival was 6.9 months in TROP2 NMR-positive patients versus 2.9 months in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 full previously treated NSCLC biomarker-evaluable population assigned to datopotamab deruxtecan (n = 172), median progression-free survival was 6.9 months in TROP2 NMR-positive (low membrane ratio) patients versus 2.9 months in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1655,7 +1622,7 @@
         },
         {
           "id": "p736-tl01-bep-orr-dato-claim",
-          "statement": "In the TROPION-Lung01 full previously treated NSCLC biomarker-evaluable population assigned to datopotamab deruxtecan (n = 172), the objective response rate was 32.7% in TROP2 NMR-positive patients versus 16.9% in TROP2 NMR-negative patients.",
+          "statement": "In the TROPION-Lung01 full previously treated NSCLC biomarker-evaluable population assigned to datopotamab deruxtecan (n = 172), the objective response rate was 32.7% in TROP2 NMR-positive (low membrane ratio) patients versus 16.9% in TROP2 NMR-negative patients.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1679,7 +1646,7 @@
         },
         {
           "id": "p736-tl01-safety-trae-all-claim",
-          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), all-grade treatment-related adverse events occurred in 92 of 106 (87%) TROP2 NMR-positive and 56 of 65 (86%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 94 of 102 (92%) and 58 of 71 (82%) receiving docetaxel.",
+          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), all-grade treatment-related adverse events occurred in 92 of 106 (87%) TROP2 NMR-positive (low membrane ratio) and 56 of 65 (86%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 94 of 102 (92%) and 58 of 71 (82%) receiving docetaxel.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1703,7 +1670,7 @@
         },
         {
           "id": "p736-tl01-safety-trae-g3-claim",
-          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related adverse events occurred in 31 of 106 (29%) TROP2 NMR-positive and 14 of 65 (22%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 47 of 102 (46%) and 19 of 71 (27%) receiving docetaxel.",
+          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related adverse events occurred in 31 of 106 (29%) TROP2 NMR-positive (low membrane ratio) and 14 of 65 (22%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 47 of 102 (46%) and 19 of 71 (27%) receiving docetaxel.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1727,7 +1694,7 @@
         },
         {
           "id": "p736-tl01-safety-stomatitis-g3-claim",
-          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related stomatitis occurred in 7 of 106 (7%) TROP2 NMR-positive and 2 of 65 (3%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 3 of 102 (3%) and 0 of 71 receiving docetaxel.",
+          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related stomatitis occurred in 7 of 106 (7%) TROP2 NMR-positive (low membrane ratio) and 2 of 65 (3%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 3 of 102 (3%) and 0 of 71 receiving docetaxel.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1751,7 +1718,7 @@
         },
         {
           "id": "p736-tl01-safety-ocular-g3-claim",
-          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related ocular surface events occurred in 3 of 106 (3%) TROP2 NMR-positive and 1 of 65 (2%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 0 of 102 and 0 of 71 receiving docetaxel.",
+          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher treatment-related ocular surface events occurred in 3 of 106 (3%) TROP2 NMR-positive (low membrane ratio) and 1 of 65 (2%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 0 of 102 and 0 of 71 receiving docetaxel.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1775,7 +1742,7 @@
         },
         {
           "id": "p736-tl01-safety-ild-g3-claim",
-          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher adjudicated drug-related interstitial lung disease occurred in 3 of 106 (3%) TROP2 NMR-positive and 1 of 65 (2%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 1 of 102 (1%) and 0 of 71 receiving docetaxel.",
+          "statement": "In the TROPION-Lung01 safety biomarker-evaluable population (n = 344), grade 3 or higher adjudicated drug-related interstitial lung disease occurred in 3 of 106 (3%) TROP2 NMR-positive (low membrane ratio) and 1 of 65 (2%) TROP2 NMR-negative patients receiving datopotamab deruxtecan, versus 1 of 102 (1%) and 0 of 71 receiving docetaxel.",
           "situation": {
             "cancer": "nsclc",
             "phase": ["metastatic-later-line"]
@@ -1801,155 +1768,231 @@
       "defeaters": [
         {
           "id": "p736-pt01-pfs-hr-no-control",
-          "target": { "claim": "p736-pt01-pfs-hr-claim" },
+          "target": {
+            "claim": "p736-pt01-pfs-hr-claim"
+          },
           "kind": "undercutting",
           "status": "open",
           "statement": "TROPION-PanTumor01 had no comparator arm and this was a retrospective post-hoc discovery analysis in which the biomarker cut-point was selected on the same cohort.",
-          "basis": { "result": "43015400-pt01-pfs-hr" }
+          "basis": {
+            "result": "43015400-pt01-pfs-hr"
+          }
         },
         {
           "id": "p736-pt01-pfs-median-no-control",
-          "target": { "claim": "p736-pt01-pfs-median-claim" },
+          "target": {
+            "claim": "p736-pt01-pfs-median-claim"
+          },
           "kind": "undercutting",
           "status": "open",
           "statement": "TROPION-PanTumor01 had no comparator arm and this was a retrospective post-hoc discovery analysis restricted to biomarker-evaluable patients.",
-          "basis": { "result": "43015400-pt01-pfs-median" }
+          "basis": {
+            "result": "43015400-pt01-pfs-median"
+          }
         },
         {
           "id": "p736-pt01-orr-no-control",
-          "target": { "claim": "p736-pt01-orr-claim" },
+          "target": {
+            "claim": "p736-pt01-orr-claim"
+          },
           "kind": "undercutting",
           "status": "open",
           "statement": "TROPION-PanTumor01 had no comparator arm and this was a retrospective post-hoc discovery analysis restricted to biomarker-evaluable patients.",
-          "basis": { "result": "43015400-pt01-orr" }
+          "basis": {
+            "result": "43015400-pt01-orr"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-hr-dato-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-pfs-hr-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-pfs-hr-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis in which the TROP2 NMR cut-point was optimized on the same TROPION-Lung01 subgroup without independent prospective validation.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-pfs-hr-dato" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-pfs-hr-dato"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-hr-doce-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-pfs-hr-doce-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-pfs-hr-doce-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis restricted to biomarker-evaluable patients, and the confidence interval crosses no effect.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-pfs-hr-doce" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-pfs-hr-doce"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-interaction-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-pfs-interaction-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-pfs-interaction-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "The TROP2 NMR cut-point was optimized by minimizing the treatment-by-biomarker interaction P value on this same retrospective TROPION-Lung01 subgroup, requiring prospective validation.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-pfs-interaction" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-pfs-interaction"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-median-dato-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-pfs-median-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-pfs-median-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis in which the cut-point was optimized on the same dataset.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-pfs-median-dato" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-pfs-median-dato"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-pfs-median-doce-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-pfs-median-doce-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-pfs-median-doce-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis restricted to biomarker-evaluable patients.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-pfs-median-doce" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-pfs-median-doce"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-os-hr-dato-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-os-hr-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-os-hr-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "TROPION-Lung01 did not meet its overall survival primary endpoint in the overall population, and this was a retrospective post-hoc biomarker subgroup analysis.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-os-hr-dato" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-os-hr-dato"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-os-interaction-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-os-interaction-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-os-interaction-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "TROPION-Lung01 did not meet its overall survival primary endpoint in the overall population, and this was a retrospective post-hoc interaction analysis without prospective validation.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-os-interaction" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-os-interaction"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-os-median-dato-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-os-median-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-os-median-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "TROPION-Lung01 did not meet its overall survival primary endpoint in the overall population, and this was a retrospective post-hoc biomarker subgroup analysis.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-os-median-dato" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-os-median-dato"
+          }
         },
         {
           "id": "p736-tl01-nsq-nonaga-orr-dato-limit",
-          "target": { "claim": "p736-tl01-nsq-nonaga-orr-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-nsq-nonaga-orr-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis without prospective validation.",
-          "basis": { "result": "43015400-tl01-nsq-nonaga-orr-dato" }
+          "basis": {
+            "result": "43015400-tl01-nsq-nonaga-orr-dato"
+          }
         },
         {
           "id": "p736-tl01-bep-pfs-median-dato-limit",
-          "target": { "claim": "p736-tl01-bep-pfs-median-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-bep-pfs-median-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis across mixed histologies and AGA statuses.",
-          "basis": { "result": "43015400-tl01-bep-pfs-median-dato" }
+          "basis": {
+            "result": "43015400-tl01-bep-pfs-median-dato"
+          }
         },
         {
           "id": "p736-tl01-bep-orr-dato-limit",
-          "target": { "claim": "p736-tl01-bep-orr-dato-claim" },
+          "target": {
+            "claim": "p736-tl01-bep-orr-dato-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc biomarker subgroup analysis across mixed histologies and AGA statuses.",
-          "basis": { "result": "43015400-tl01-bep-orr-dato" }
+          "basis": {
+            "result": "43015400-tl01-bep-orr-dato"
+          }
         },
         {
           "id": "p736-tl01-safety-trae-all-limit",
-          "target": { "claim": "p736-tl01-safety-trae-all-claim" },
+          "target": {
+            "claim": "p736-tl01-safety-trae-all-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc safety breakdown restricted to treated biomarker-evaluable patients without formal statistical comparison.",
-          "basis": { "result": "43015400-tl01-safety-trae-all" }
+          "basis": {
+            "result": "43015400-tl01-safety-trae-all"
+          }
         },
         {
           "id": "p736-tl01-safety-trae-g3-limit",
-          "target": { "claim": "p736-tl01-safety-trae-g3-claim" },
+          "target": {
+            "claim": "p736-tl01-safety-trae-g3-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc safety breakdown restricted to treated biomarker-evaluable patients without formal statistical comparison.",
-          "basis": { "result": "43015400-tl01-safety-trae-g3" }
+          "basis": {
+            "result": "43015400-tl01-safety-trae-g3"
+          }
         },
         {
           "id": "p736-tl01-safety-stomatitis-g3-limit",
-          "target": { "claim": "p736-tl01-safety-stomatitis-g3-claim" },
+          "target": {
+            "claim": "p736-tl01-safety-stomatitis-g3-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc safety breakdown restricted to treated biomarker-evaluable patients without formal statistical comparison.",
-          "basis": { "result": "43015400-tl01-safety-stomatitis-g3" }
+          "basis": {
+            "result": "43015400-tl01-safety-stomatitis-g3"
+          }
         },
         {
           "id": "p736-tl01-safety-ocular-g3-limit",
-          "target": { "claim": "p736-tl01-safety-ocular-g3-claim" },
+          "target": {
+            "claim": "p736-tl01-safety-ocular-g3-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc safety breakdown restricted to treated biomarker-evaluable patients without formal statistical comparison.",
-          "basis": { "result": "43015400-tl01-safety-ocular-g3" }
+          "basis": {
+            "result": "43015400-tl01-safety-ocular-g3"
+          }
         },
         {
           "id": "p736-tl01-safety-ild-g3-limit",
-          "target": { "claim": "p736-tl01-safety-ild-g3-claim" },
+          "target": {
+            "claim": "p736-tl01-safety-ild-g3-claim"
+          },
           "kind": "undercutting",
           "status": "residual",
           "statement": "This was a retrospective post-hoc safety breakdown restricted to treated biomarker-evaluable patients without formal statistical comparison.",
-          "basis": { "result": "43015400-tl01-safety-ild-g3" }
+          "basis": {
+            "result": "43015400-tl01-safety-ild-g3"
+          }
         }
       ]
     }

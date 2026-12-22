@@ -862,7 +862,7 @@
     "endpoint": "Quality-adjusted time without symptoms of disease progression or toxicity (Q-TWiST, average utility scores)",
     "endpointDefinition": "Utility-weighted restricted mean survival at 16 months using average patient EQ-5D-3L scores for TOX and REL",
     "endpointType": "patient-reported",
-    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck",
+    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck; the bracketed intervals printed in Table 3 are the spread of a 500-resample bootstrap mean next to a bootstrap SD of about 0.25 months, not a confidence interval for the population mean or difference, so they are not recorded as 95% intervals",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
@@ -886,31 +886,16 @@
      {
       "group": "Nivolumab",
       "mean": 5.03,
-      "confidenceInterval": {
-       "levelPercent": 95,
-       "lower": 5,
-       "upper": 5.06
-      },
       "n": 240
      },
      {
       "group": "Investigator's choice",
       "mean": 3.8,
-      "confidenceInterval": {
-       "levelPercent": 95,
-       "lower": 3.75,
-       "upper": 3.85
-      },
       "n": 121
      }
     ],
     "difference": {
-     "value": 1.23,
-     "confidenceInterval": {
-      "levelPercent": 95,
-      "lower": 1.17,
-      "upper": 1.29
-     }
+     "value": 1.23
     },
     "source": {
      "section": "full-text",
@@ -931,7 +916,7 @@
     "endpoint": "Quality-adjusted time without symptoms of disease progression or toxicity (Q-TWiST, worst utility scores)",
     "endpointDefinition": "Utility-weighted restricted mean survival at 16 months using worst patient EQ-5D-3L scores for TOX and REL",
     "endpointType": "patient-reported",
-    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck",
+    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck; the bracketed intervals printed in Table 3 are the spread of a 500-resample bootstrap mean next to a bootstrap SD of about 0.25 months, not a confidence interval for the population mean or difference, so they are not recorded as 95% intervals",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
@@ -955,31 +940,16 @@
      {
       "group": "Nivolumab",
       "mean": 4.75,
-      "confidenceInterval": {
-       "levelPercent": 95,
-       "lower": 4.72,
-       "upper": 4.78
-      },
       "n": 240
      },
      {
       "group": "Investigator's choice",
       "mean": 3.67,
-      "confidenceInterval": {
-       "levelPercent": 95,
-       "lower": 3.62,
-       "upper": 3.72
-      },
       "n": 121
      }
     ],
     "difference": {
-     "value": 1.08,
-     "confidenceInterval": {
-      "levelPercent": 95,
-      "lower": 1.02,
-      "upper": 1.13
-     }
+     "value": 1.08
     },
     "source": {
      "section": "full-text",
@@ -1052,7 +1022,7 @@
     "timeOrigin": "randomization",
     "endpoint": "Restricted mean time with grade 3 to 4 toxicity before progression (TOX)",
     "endpointType": "safety",
-    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck",
+    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck; the paper prints p < 0.001 for all comparisons, but the printed difference 0.07 (SD 0.04) gives a z of about 2 or less (P about 0.03 to 0.10), so the printed P is not recorded here",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
@@ -1066,11 +1036,6 @@
      "value": 16,
      "unit": "months",
      "statistic": "median"
-    },
-    "hypothesisTest": {
-     "pValue": 0.001,
-     "relation": "less-than",
-     "test": "Normal approximation with bootstrap variance"
     },
     "groups": [
      {
@@ -1105,7 +1070,7 @@
     "timeOrigin": "randomization",
     "endpoint": "Restricted mean time after disease progression until death (REL)",
     "endpointType": "clinical",
-    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck",
+    "population": "CheckMate 141 intent-to-treat population: adults with platinum-refractory recurrent or metastatic squamous cell carcinoma of the head and neck; the paper prints p < 0.001 for all comparisons, but the printed difference 0.72 (SD 0.34) gives a z of about 2 or less (P about 0.03 to 0.10), so the printed P is not recorded here",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
@@ -1119,11 +1084,6 @@
      "value": 16,
      "unit": "months",
      "statistic": "median"
-    },
-    "hypothesisTest": {
-     "pValue": 0.001,
-     "relation": "less-than",
-     "test": "Normal approximation with bootstrap variance"
     },
     "groups": [
      {
@@ -1332,7 +1292,7 @@
     "timeOrigin": "randomization",
     "endpoint": "Quality-adjusted time without symptoms of disease progression or toxicity (Q-TWiST)",
     "endpointType": "patient-reported",
-    "population": "CheckMate 141 patients with PD-L1-negative (<1%) recurrent or metastatic head and neck squamous cell carcinoma",
+    "population": "CheckMate 141 patients with PD-L1-negative (<1%) recurrent or metastatic head and neck squamous cell carcinoma; the paper prints p < 0.001 for all comparisons, but the printed difference 0.30 (SD 0.18) gives a z of about 2 or less (P about 0.03 to 0.10), so the printed P is not recorded here",
     "groupBasis": "assigned-treatment",
     "subgroup": {
      "definition": "PD-L1 negative (<1%)",
@@ -1351,11 +1311,6 @@
      "value": 16,
      "unit": "months",
      "statistic": "median"
-    },
-    "hypothesisTest": {
-     "pValue": 0.001,
-     "relation": "less-than",
-     "test": "Normal approximation with bootstrap variance"
     },
     "groups": [
      {
@@ -1390,7 +1345,7 @@
     "timeOrigin": "randomization",
     "endpoint": "Quality-adjusted time without symptoms of disease progression or toxicity (Q-TWiST)",
     "endpointType": "patient-reported",
-    "population": "CheckMate 141 patients with prior cetuximab exposure",
+    "population": "CheckMate 141 patients with prior cetuximab exposure; the paper prints p < 0.001 for all comparisons, but the printed difference 0.57 (SD 0.28) gives a z of about 2 or less (P about 0.03 to 0.10), so the printed P is not recorded here",
     "groupBasis": "assigned-treatment",
     "subgroup": {
      "definition": "Prior cetuximab use",
@@ -1409,11 +1364,6 @@
      "value": 16,
      "unit": "months",
      "statistic": "median"
-    },
-    "hypothesisTest": {
-     "pValue": 0.001,
-     "relation": "less-than",
-     "test": "Normal approximation with bootstrap variance"
     },
     "groups": [
      {

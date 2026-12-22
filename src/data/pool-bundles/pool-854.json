@@ -1368,7 +1368,7 @@
    },
    {
     "cohort": "p854-radiant4-lung",
-    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial",
+    "population": "Patients with advanced, progressive, well-differentiated, non-functional neuroendocrine tumours of lung origin in the RADIANT-4 trial; the percentages are computed over an evaluable subset: the Figure 2 caption says patients without a best percentage change in target lesions, or whose best change was contradicted by progressive disease or an unknown overall lesion response, were excluded, so the denominators are smaller than the 63 everolimus and 27 placebo patients (the percentages reproduce as 33 of 57 and 3 of 23; the evaluable counts are not printed in the results text)",
     "groupBasis": "assigned-treatment",
     "subgroup": {
      "definition": "Primary tumour of lung origin",
@@ -1378,7 +1378,6 @@
     },
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
-    "nAnalysed": 90,
     "context": {
      "location": "Results › Patient characteristics",
      "text": "Of the 302 patients in the RADIANT‐4 study, 90 patients had advanced, progressive, well‐differentiated, non‐functional NET of lung origin and were included in this analysis; of them, 63 received everolimus and 27 received placebo."
@@ -1391,13 +1390,11 @@
     "groups": [
      {
       "group": "Everolimus",
-      "percent": 57.9,
-      "denominator": 63
+      "percent": 57.9
      },
      {
       "group": "Placebo",
-      "percent": 13.0,
-      "denominator": 27
+      "percent": 13.0
      }
     ],
     "source": {

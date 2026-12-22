@@ -269,12 +269,12 @@
     "cohort": "p743-monaleesa2-ribociclib-mrna",
     "kind": "median-time-to-event",
     "timeOrigin": "not-stated",
-    "endpoint": "Median progression-free survival with high baseline FGFR1 mRNA",
+    "endpoint": "Median progression-free survival by baseline FGFR1 mRNA expression",
     "endpointType": "clinical",
-    "population": "MONALEESA-2 patients with ER+/HER2− advanced breast cancer treated with ribociclib plus letrozole",
+    "population": "MONALEESA-2 patients with ER+/HER2− advanced breast cancer treated with ribociclib plus letrozole; high FGFR1 mRNA gave the shorter PFS (the paper's conclusion that FGFR pathway alterations are associated with poor outcome), the low-expression median was not reached after 32 months of follow-up; ribociclib-arm n per group is not printed (evaluable mRNA in 391 of 668 randomised patients, both arms)",
     "groupBasis": "measured-characteristic",
     "subgroup": {
-     "definition": "High FGFR1 mRNA expression, above the median of baseline archival tumour samples",
+     "definition": "FGFR1 mRNA expression above (high) or below (low) the median of baseline archival tumour samples",
      "basis": "measured-characteristic",
      "prespecified": false,
      "formedAt": "before-randomization"
@@ -287,7 +287,7 @@
      "section": "full-text",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435685/",
      "location": "Results, FGFR pathway alterations are associated with poor outcome",
-     "text": "Patients with high FGFR1 mRNA expression that were treated with ribociclib plus letrozole showed a median PFS of 22.21 months."
+     "text": "Patients with high FGFR1 mRNA expression that were treated with ribociclib plus letrozole showed a median PFS of 22.21 months. In patients with low FGFR1 mRNA, a median PFS has not been reached after a follow-up of 32 months"
     },
     "context": {
      "location": "Results, FGFR pathway alterations are associated with poor outcome",
@@ -297,6 +297,10 @@
      {
       "group": "High FGFR1 mRNA, ribociclib plus letrozole",
       "median": 22.21
+     },
+     {
+      "group": "Low FGFR1 mRNA, ribociclib plus letrozole",
+      "median": "not-reached"
      }
     ]
    }
@@ -324,10 +328,16 @@
      "characteristic": "other",
      "evidence": "Patients with high FGFR1 mRNA expression that were treated with ribociclib plus letrozole showed a median PFS of 22.21 months.",
      "note": "FGFR1 mRNA above the median of baseline archival tumour samples; not a named paper biomarker definition."
+    },
+    "Low FGFR1 mRNA, ribociclib plus letrozole": {
+     "decision": "characteristic",
+     "characteristic": "other",
+     "evidence": "In patients with low FGFR1 mRNA, a median PFS has not been reached after a follow-up of 32 months",
+     "note": "FGFR1 mRNA below the median of baseline archival tumour samples; not a named paper biomarker definition."
     }
    },
    "endpoints": {
-    "Median progression-free survival with high baseline FGFR1 mRNA": {
+    "Median progression-free survival by baseline FGFR1 mRNA expression": {
      "decision": "none",
      "note": "This row is a biomarker subgroup median of progression-free survival; the paper does not define it as a separate registry endpoint."
     }

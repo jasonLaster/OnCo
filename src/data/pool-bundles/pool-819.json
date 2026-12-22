@@ -162,7 +162,7 @@
       "aka": [
         "IMpower150 safety and PRO analysis"
       ],
-      "tldr": "In 1,187 safety-evaluable patients with metastatic nonsquamous NSCLC in the phase III IMpower150 trial, grade 3 or 4 treatment-related adverse events were more common during induction than maintenance across all three arms (ABCP 48.6% vs 21.2%, BCP 44.7% vs 11.1%, ACP 40.5% vs 8.2%), while average global health status and physical functioning showed no clinically meaningful worsening through cycle 13.",
+      "tldr": "In 1,187 safety-evaluable patients with metastatic nonsquamous NSCLC in the phase III IMpower150 trial, grade 3 or 4 treatment-related adverse events were reported more often during induction than maintenance across all three arms (different phase lengths and different patients, descriptive) (ABCP 48.6% vs 21.2%, BCP 44.7% vs 11.1%, ACP 40.5% vs 8.2%), while average global health status and physical functioning showed no clinically meaningful worsening through cycle 13.",
       "summary": "Safety and patient-reported outcomes analysis of the randomized, open-label phase III IMpower150 trial comparing atezolizumab plus carboplatin and paclitaxel (ACP, n = 400 safety-evaluable), atezolizumab plus bevacizumab, carboplatin and paclitaxel (ABCP, n = 393), and bevacizumab plus carboplatin and paclitaxel (BCP, n = 394) in chemotherapy-naive metastatic nonsquamous NSCLC (data cutoff January 22, 2018; minimum follow-up 13.5 months; median 19.6 to 19.7 months). Grade 3 or 4 treatment-related adverse events occurred mostly during induction (ACP 40.5%, ABCP 48.6%, BCP 44.7%) rather than maintenance (8.2%, 21.2%, 11.1%). Serious adverse events were 28.3%, 28.5%, and 26.4% during induction and 20.0%, 26.3%, and 13.0% during maintenance. Adverse events leading to discontinuation of any study drug occurred in 13.3% (ACP), 33.8% (ABCP), and 24.9% (BCP). EORTC QLQ-C30 baseline completion exceeded 90% in every arm, and mean global health status and physical functioning did not meaningfully worsen through cycle 13 in any arm.",
       "asOf": "2026-12-21",
       "links": [
@@ -667,7 +667,7 @@
         "endpoint": "Objective response rate",
         "endpointDefinition": "CR + PR on CT scan by modified RECIST 1.1 after 2 cycles of neoadjuvant paclitaxel plus cisplatin",
         "endpointType": "surrogate",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
@@ -710,7 +710,7 @@
         "endpoint": "Tumor regression grade 1 (complete pathological regression)",
         "endpointDefinition": "Absence of residual cancer and fibrosis extending through the layers of the esophageal wall (TRG 1 vs TRG 2 to 4)",
         "endpointType": "surrogate",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
@@ -752,7 +752,7 @@
         "endpoint": "R0 surgical resection rate",
         "endpointDefinition": "No cancer at resection margins on pathological review",
         "endpointType": "surrogate",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
@@ -794,12 +794,12 @@
         "kind": "median-time-to-event",
         "endpoint": "Overall survival",
         "endpointType": "clinical",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "secondary",
-        "timeOrigin": "post-treatment",
+        "timeOrigin": "not-stated",
         "unit": "months",
         "estimator": "kaplan-meier",
         "hypothesisTest": {
@@ -842,12 +842,12 @@
         "kind": "landmark-rate",
         "endpoint": "Overall survival at 3 years",
         "endpointType": "clinical",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60: 24 GASC1-high, 36 GASC1-low); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "secondary",
-        "timeOrigin": "post-treatment",
+        "timeOrigin": "not-stated",
         "landmark": {
           "value": 3,
           "unit": "years"
@@ -887,12 +887,12 @@
         "measure": "hazard-ratio",
         "endpoint": "Overall survival",
         "endpointType": "clinical",
-        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60)",
+        "population": "Patients with locally advanced resectable esophageal squamous cell carcinoma who completed neoadjuvant paclitaxel plus cisplatin and esophagectomy (n = 60); only the 60 of 80 accrued patients who completed chemotherapy and surgery are analysed (20 excluded: 1 died, 2 declined surgery, 17 switched to definitive chemoradiotherapy), which is selection on a post-baseline outcome",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "secondary",
-        "timeOrigin": "post-treatment",
+        "timeOrigin": "not-stated",
         "nAnalysed": 60,
         "group": "GASC1-high expression",
         "referenceGroup": "GASC1-low expression",
@@ -972,7 +972,7 @@
         "endpoint": "Grade 3 or 4 treatment-related adverse events during maintenance",
         "endpointDefinition": "CTCAE v4.0 grade 3/4 treatment-related adverse events with onset on or after first dose of maintenance therapy",
         "endpointType": "safety",
-        "population": "Safety-evaluable patients entering maintenance in IMpower150 (overall safety-evaluable: ACP n = 400, ABCP n = 393, BCP n = 394)",
+        "population": "Safety-evaluable patients entering maintenance in IMpower150 (overall safety-evaluable: ACP n = 400, ABCP n = 393, BCP n = 394); patients who entered maintenance form a post-randomisation subset that differs by arm, the denominators are not printed in the text (Table 3 is image-only), and exposure is longer in the ABCP arm, so arm comparisons are not randomised",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "safety",
@@ -1051,7 +1051,7 @@
         "endpoint": "Serious adverse events during maintenance",
         "endpointDefinition": "All-cause serious adverse events with onset during the maintenance phase",
         "endpointType": "safety",
-        "population": "Safety-evaluable patients in maintenance phase of IMpower150",
+        "population": "Safety-evaluable patients in maintenance phase of IMpower150; patients who entered maintenance form a post-randomisation subset that differs by arm, the denominators are not printed in the text (Table 3 is image-only), and exposure is longer in the ABCP arm, so arm comparisons are not randomised",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "safety",
@@ -1212,20 +1212,12 @@
         "endpoint": "Objective response rate",
         "endpointDefinition": "Clinical response (CR + PR by RECIST 1.1) assessed by breast MRI from baseline to week 24",
         "endpointType": "surrogate",
-        "population": "Pre-menopausal women with ER-positive, HER2-negative, lymph node-positive breast cancer who completed 24 weeks of scheduled neoadjuvant therapy in NEST (n = 174: 87 NCT, 87 NET)",
+        "population": "Pre-menopausal women with ER-positive, HER2-negative, lymph node-positive breast cancer who completed 24 weeks of scheduled neoadjuvant therapy in NEST (n = 174: 87 NCT, 87 NET); the difference is chemotherapy minus endocrine therapy (+30.8 points) whereas the non-inferiority margin was defined for endocrine against chemotherapy, and the authors conclude endocrine therapy was not shown to be non-inferior; the printed p < 0.001 is a difference test, and the margin was -0.15",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
         "analysis": "primary",
         "assessment": "At week 24 by breast MRI",
-        "hypothesisTest": {
-          "pValue": 0.001,
-          "relation": "less-than",
-          "sidedness": "two-sided",
-          "testType": "non-inferiority",
-          "margin": -0.15,
-          "marginScale": "risk-difference"
-        },
         "groups": [
           {
             "group": "Neoadjuvant chemotherapy (AC followed by docetaxel)",
@@ -1319,11 +1311,6 @@
         "analysisSet": "evaluable",
         "analysis": "secondary",
         "assessment": "At surgery (week 24 to 26)",
-        "hypothesisTest": {
-          "pValue": 0.005,
-          "relation": "less-than",
-          "sidedness": "two-sided"
-        },
         "groups": [
           {
             "group": "Neoadjuvant chemotherapy (AC followed by docetaxel)",
@@ -1367,11 +1354,6 @@
         "analysisSet": "evaluable",
         "analysis": "secondary",
         "assessment": "At surgery (week 24 to 26)",
-        "hypothesisTest": {
-          "pValue": 0.005,
-          "relation": "less-than",
-          "sidedness": "two-sided"
-        },
         "groups": [
           {
             "group": "Neoadjuvant chemotherapy (AC followed by docetaxel)",
@@ -1479,7 +1461,7 @@
         "endpoint": "Objective response rate",
         "endpointDefinition": "Clinical response (CR + PR by RECIST 1.1) assessed by MRI in the low Ki-67 subgroup (<= 20%)",
         "endpointType": "surrogate",
-        "population": "Exploratory low Ki-67 (<= 20%) subgroup in NEST (49 NCT, 48 NET)",
+        "population": "Exploratory low Ki-67 (<= 20%) subgroup in NEST (49 NCT, 48 NET); the MRI and calliper measurements disagree in this subgroup (low Ki-67 (≤20%): calliper response 69.4% with chemotherapy against 83.3% with endocrine therapy), no interaction test is printed, and the paper describes the subgroup analysis as exploratory",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",
@@ -1513,7 +1495,7 @@
         "endpoint": "Objective response rate",
         "endpointDefinition": "Clinical response (CR + PR by RECIST 1.1) assessed by MRI in the high Ki-67 subgroup (> 20%)",
         "endpointType": "surrogate",
-        "population": "Exploratory high Ki-67 (> 20%) subgroup in NEST (36 NCT, 37 NET)",
+        "population": "Exploratory high Ki-67 (> 20%) subgroup in NEST (36 NCT, 37 NET); the MRI and calliper measurements disagree in this subgroup (high Ki-67 (>20%): calliper response 77.8% with chemotherapy against 78.4% with endocrine therapy), no interaction test is printed, and the paper describes the subgroup analysis as exploratory",
         "groupBasis": "assigned-treatment",
         "analysisUnit": "patients",
         "analysisSet": "per-protocol",

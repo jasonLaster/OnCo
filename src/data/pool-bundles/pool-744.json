@@ -8,8 +8,8 @@
       "kind": "paper",
       "name": "Chemoresistance Evolution in Triple-Negative Breast Cancer Delineated by Single-Cell Sequencing",
       "aka": [],
-      "tldr": "In 20 patients with localized triple-negative breast cancer treated with neoadjuvant epirubicin, docetaxel, and bevacizumab in the PROMIX trial, 10 of 20 achieved clonal extinction after chemotherapy; in an extended METABRIC chemotherapy-treated breast cancer cohort (N=412), high AKT1 signaling and hypoxia gene signature enrichment were each associated with worse survival (p < 0.05).",
-      "summary": "Kim and colleagues profiled longitudinal tumor biopsies from 20 treatment-naive patients with localized triple-negative breast cancer receiving neoadjuvant epirubicin and docetaxel followed by epirubicin, docetaxel, and bevacizumab in the PROMIX trial (NCT00957125) using bulk exome sequencing, plus single-cell DNA and RNA sequencing in 8 patients. Ten patients achieved clonal extinction with no detectable somatic mutations after treatment, while 10 had clonal persistence with pre-existing resistant genotypes adaptively selected and transcriptional programs acquired after chemotherapy. In an extended METABRIC cohort of 412 chemotherapy-treated breast cancer patients, high enrichment of the chemoresistance-associated AKT1 signaling and hypoxia signatures was associated with significantly worse survival (log-rank p < 0.05).",
+      "tldr": "In 20 patients with localized triple-negative breast cancer treated with neoadjuvant epirubicin, docetaxel, and bevacizumab in the PROMIX trial, 10 of 20 achieved clonal extinction after chemotherapy; in an extended METABRIC chemotherapy-treated breast cancer cohort (N=412), two of the six chemoresistance-associated gene signatures tested (AKT1 signaling and hypoxia) were associated with worse survival (p < 0.05, unadjusted for six comparisons).",
+      "summary": "Kim and colleagues profiled longitudinal tumor biopsies from 20 treatment-naive patients with localized triple-negative breast cancer receiving neoadjuvant epirubicin and docetaxel followed by epirubicin, docetaxel, and bevacizumab in the PROMIX trial (NCT00957125) using bulk exome sequencing, plus single-cell DNA and RNA sequencing in 8 patients. Ten patients achieved clonal extinction with no detectable somatic mutations after treatment, while 10 had clonal persistence with pre-existing resistant genotypes adaptively selected and transcriptional programs acquired after chemotherapy. In an extended METABRIC cohort of 412 chemotherapy-treated breast cancer patients, two of the six chemoresistance-associated signatures tested, AKT1 signaling and hypoxia, were associated with worse survival (log-rank p < 0.05, unadjusted for six comparisons).",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -68,13 +68,14 @@
       "studyRole": "primary-report",
       "findings": [
         "Among 20 treatment-naive patients with localized triple-negative breast cancer treated with neoadjuvant epirubicin and docetaxel plus bevacizumab in PROMIX (NCT00957125), 10 of 20 showed clonal extinction (no detectable somatic mutations after treatment) and 10 of 20 showed clonal persistence.",
-        "In an extended METABRIC cohort of 412 chemotherapy-treated patients with breast cancer, high enrichment (ssGSVA ≥ 0.1 vs ≤ −0.1) of the AKT1 signaling signature and the hypoxia signature were each associated with statistically significant worse survival (log-rank p < 0.05)."
+        "In an extended METABRIC cohort of 412 chemotherapy-treated patients with breast cancer, high enrichment (ssGSVA ≥ 0.1 vs ≤ −0.1) of two of the six chemoresistance-associated signatures tested (AKT1 signaling and hypoxia) was associated with worse survival (log-rank p < 0.05, unadjusted for six comparisons); the other four (degradation of ECM, CDH targets, EMT, angiogenesis) are not reported as significant in the text."
       ],
-      "whatItMeans": "Longitudinal bulk and single-cell sequencing in neoadjuvant triple-negative breast cancer indicates that resistant genotypes can be pre-existing and adaptively selected while resistant transcriptional states are acquired after chemotherapy. Two post-treatment gene signatures (AKT1 signaling and hypoxia) correlated with worse survival in a larger chemotherapy-treated breast cancer cohort, though without reported hazard ratios or multivariable adjustment.",
+      "whatItMeans": "Longitudinal bulk and single-cell sequencing in neoadjuvant triple-negative breast cancer indicates that resistant genotypes can be pre-existing and adaptively selected while resistant transcriptional states are acquired after chemotherapy. Two of six post-treatment gene signatures tested (AKT1 signaling and hypoxia) correlated with worse survival in a larger chemotherapy-treated breast cancer cohort, though without multiplicity correction, reported hazard ratios or multivariable adjustment.",
       "caveats": [
         "The PROMIX genomic cohort is small (20 patients total, with single-cell DNA and RNA sequencing in 8 patients) and reports molecular clonal extinction rather than pathological complete response rates in the main text.",
         "In the METABRIC survival analysis (N=412 chemotherapy-treated breast cancer patients across subtypes), the main text reports only log-rank p < 0.05 for AKT1 signaling and hypoxia signatures without hazard ratios, confidence intervals, exact p values, or per-group sample sizes.",
-        "Two clonal persistence cases (P12 and P16) had 0% histopathological tumor cellularity post-treatment despite residual low-frequency mutations detected by exome sequencing."
+        "Two clonal persistence cases (P12 and P16) had 0% histopathological tumor cellularity post-treatment despite residual low-frequency mutations detected by exome sequencing.",
+        "The two METABRIC survival associations are the two positives of six signatures tested (degradation of ECM, AKT1 signaling via mTOR, CDH targets, hypoxia, EMT and angiogenesis), which were themselves chosen from a screen of 50 hallmark and 4725 curated pathway signatures; no multiplicity correction is reported, so about 0.3 false positives are expected by chance among six tests at p < 0.05. The tested strata exclude patients with ssGSVA scores between -0.1 and 0.1, so the group sizes are unknown (N = 412 is the cohort before stratification)."
       ]
     }
   ],
@@ -113,9 +114,9 @@
         "cohort": "p744-kim-metabric-chemo",
         "kind": "comparison-test",
         "endpoint": "Patient survival",
-        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test",
+        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test. One of six chemoresistance-associated signatures tested, unadjusted for the six comparisons",
         "endpointType": "clinical",
-        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412)",
+        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412); tested strata exclude ssGSVA scores between −0.1 and 0.1, so group sizes are not known",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "AKT1 signaling gene signature enrichment (ssGSVA)",
@@ -147,9 +148,9 @@
         "cohort": "p744-kim-metabric-chemo",
         "kind": "comparison-test",
         "endpoint": "Patient survival",
-        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test",
+        "endpointDefinition": "Survival month and survival status in the METABRIC breast cancer cohort evaluated by Cox proportional hazard regression and log-rank test. One of six chemoresistance-associated signatures tested, unadjusted for the six comparisons",
         "endpointType": "clinical",
-        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412)",
+        "population": "Patients with breast cancer who received chemotherapy in the METABRIC cohort (N=412); tested strata exclude ssGSVA scores between −0.1 and 0.1, so group sizes are not known",
         "groupBasis": "measured-characteristic",
         "analysis": "exploratory",
         "biomarker": "Hypoxia gene signature enrichment (ssGSVA)",

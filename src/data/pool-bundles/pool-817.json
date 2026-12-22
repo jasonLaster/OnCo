@@ -502,7 +502,7 @@
     "timeOrigin": "randomization",
     "cohort": "p817-reflect-os",
     "endpoint": "Overall survival (covariate-adjusted)",
-    "endpointDefinition": "Overall survival hazard ratio for lenvatinib versus sorafenib after adjusting for alpha-fetoprotein level alone",
+    "endpointDefinition": "Overall survival hazard ratio for lenvatinib versus sorafenib after adjusting for alpha-fetoprotein level alone. AFP was chosen post hoc as the most influential univariate covariate; the covariates were not prespecified",
     "endpointType": "clinical",
     "population": "REFLECT, unresectable hepatocellular carcinoma given first-line lenvatinib or sorafenib (randomised patients)",
     "groupBasis": "assigned-treatment",
@@ -523,7 +523,7 @@
     "model": {
      "type": "cox",
      "name": "Cox model adjusted for alpha-fetoprotein alone, retaining the original stratification variables",
-     "selection": "prespecified"
+     "selection": "other"
     },
     "group": "Lenvatinib",
     "referenceGroup": "Sorafenib",
@@ -580,7 +580,7 @@
     "timeOrigin": "randomization",
     "cohort": "p817-reflect-os",
     "endpoint": "Overall survival (covariate-adjusted)",
-    "endpointDefinition": "Overall survival hazard ratio for lenvatinib versus sorafenib from the multivariable model adding post-treatment anti-cancer procedures and medications as covariates",
+    "endpointDefinition": "Overall survival hazard ratio for lenvatinib versus sorafenib from the multivariable model adding post-treatment anti-cancer procedures and medications as covariates. The model conditions on post-randomisation variables (post-treatment procedures and medications), so the hazard ratio is not a clean randomised comparison",
     "endpointType": "clinical",
     "population": "REFLECT, unresectable hepatocellular carcinoma given first-line lenvatinib or sorafenib (randomised patients)",
     "groupBasis": "assigned-treatment",

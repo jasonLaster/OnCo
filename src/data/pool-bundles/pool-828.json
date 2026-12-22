@@ -1252,17 +1252,9 @@
     "nEvents": 166,
     "timeOrigin": "start-of-treatment",
     "perUnit": "10 points increment on baseline overall VAS score",
-    "adjustment": "adjusted",
+    "adjustment": "unadjusted",
     "model": {
-     "type": "cox",
-     "selection": "stepwise",
-     "covariates": [
-      "age at study inclusion",
-      "sex",
-      "Charlson comorbidity index",
-      "ECOG performance status",
-      "baseline overall VAS score"
-     ]
+     "type": "cox"
     },
     "estimate": 1.12,
     "confidenceInterval": {
@@ -1283,7 +1275,8 @@
     "context": {
      "location": "Table 2",
      "text": "Overall VAS score Per 10 points 276 166 1.12 1.05–1.20 0.0009"
-    }
+    },
+    "endpointDefinition": "Overall survival. Backward elimination from a model with age, sex, Charlson comorbidity index, ECOG performance status and baseline overall VAS score left only the VAS score (Table 2), so the estimate equals the univariate one"
    }
   ],
   "32997575": [

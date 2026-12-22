@@ -1,0 +1,92 @@
+[
+ {
+  "report": "B4",
+  "pool": "745",
+  "pmid": "31888983",
+  "row": "31888983-seer-lung-cancer-specific-mortality-p25",
+  "action": "CHANGE",
+  "finding": "P2 post-baseline exposure typed as baseline characteristic; unsupported \"significant\"",
+  "detail": "groupBasis observed-outcome; statedSignificance removed; measure renamed mean ...; population and endpointDefinition state post-diagnosis exposure, immortal-time bias, no group sizes, legend-only stars. nAnalysed retained."
+ },
+ {
+  "report": "B4",
+  "pool": "745",
+  "pmid": "31888983",
+  "row": "31888983-seer-overall-mortality-p25",
+  "action": "CHANGE",
+  "finding": "P2 post-baseline exposure typed as baseline characteristic; unsupported \"significant\"",
+  "detail": "groupBasis observed-outcome; statedSignificance removed; measure renamed mean ...; population and endpointDefinition state post-diagnosis exposure, immortal-time bias, no group sizes, legend-only stars. nAnalysed retained."
+ },
+ {
+  "report": "B4",
+  "pool": "745",
+  "pmid": "31888983",
+  "row": "paper-newman-intratumoral-seasonal-flu-vaccine-pnas-2020",
+  "action": "CHANGE",
+  "finding": "P2 tldr \"prolonged\" without bias",
+  "detail": "tldr reworded with immortal-time bias"
+ },
+ {
+  "report": "B4",
+  "pool": "748",
+  "pmid": "29302014",
+  "row": "29302014-qpcr-score-response",
+  "action": "CHANGE",
+  "finding": "P2 P value built in by species selection",
+  "detail": "endpointDefinition states selection from the same patients, no validation cohort"
+ },
+ {
+  "report": "B4",
+  "pool": "748",
+  "pmid": "29302014",
+  "row": "paper-matson-commensal-microbiome-anti-pd1-melanoma-2018",
+  "action": "CHANGE",
+  "finding": "P2 findings bullet",
+  "detail": "\"significantly\" dropped, selection qualifier added"
+ },
+ {
+  "report": "B4",
+  "pool": "750",
+  "pmid": "39657676",
+  "row": "39657676-bcblood-dmfi-hr",
+  "action": "CHANGE",
+  "finding": "P2 endpoint name and clock disagree across legend/text/Methods",
+  "detail": "endpoint renamed to the legend endpoint, timeOrigin not-stated, sourceConflict records legend vs Methods vs text"
+ },
+ {
+  "report": "B4",
+  "pool": "750",
+  "pmid": "39657676",
+  "row": "39657676-bcblood-dmfi-15y-relapse",
+  "action": "CHANGE",
+  "finding": "P2 endpoint name; cumulative-incidence estimand unsupported",
+  "detail": "estimand removed, endpointDefinition says KM-derived approximate, sourceConflict added, diagnosis origin kept (text says post diagnosis)"
+ },
+ {
+  "report": "B4",
+  "pool": "750",
+  "pmid": "39657676",
+  "row": "39657676-bcblood-dmfs-er-pos",
+  "action": "CHANGE",
+  "finding": "P2 inferred \"distant\", registration clock, stage restriction, wrong panel",
+  "detail": "endpoint Metastasis-free survival, timeOrigin not-stated, population states restriction unconfirmed, cites S7L"
+ },
+ {
+  "report": "B4",
+  "pool": "750",
+  "pmid": "39657676",
+  "row": "39657676-bcblood-dmfs-er-neg",
+  "action": "CHANGE",
+  "finding": "P2 inferred \"distant\", registration clock, stage restriction, wrong panel",
+  "detail": "endpoint Metastasis-free survival, timeOrigin not-stated, population states restriction unconfirmed, cites S7L, direction restated as p>0.05"
+ },
+ {
+  "report": "B4",
+  "pool": "750",
+  "pmid": "39657676",
+  "row": "paper-mei-pcsk9-breast-metastasis-2025",
+  "action": "CHANGE",
+  "finding": "P2 findings bullet and caveat",
+  "detail": "ER- described as not significant; endpoint/clock caveat added"
+ }
+]

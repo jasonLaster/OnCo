@@ -72,12 +72,13 @@
     "Before matching, the median overall survival difference was 31.9 vs 24.6 months (HR 0.7, 95% CI 0.519 to 1.020, p = 0.066).",
     "Late sensory neuropathy of grade 1 or higher occurred in 21.7% with 6 cycles vs 2.0% with 4 to 5 cycles (p < 0.001), before matching."
    ],
-   "whatItMeans": "Within this single-centre group, completing 6 cycles of etoposide and cisplatin with thoracic radiotherapy went with longer survival than stopping at 4 to 5, but because patients were not randomized to the number of cycles the result cannot show that more cycles caused the benefit.",
+   "whatItMeans": "Within this single-centre group, completing 6 cycles of etoposide and cisplatin with thoracic radiotherapy went with longer survival than stopping at 4 to 5 (guarantee-time bias favours the 6-cycle group), but because patients were not randomized to the number of cycles the result cannot show that more cycles caused the benefit.",
    "caveats": [
     "Patients were grouped by the number of cycles they received, not randomized to it; people able to complete 6 cycles may have been fitter, and matching can balance only the variables it includes.",
     "Before matching, the survival difference was not statistically significant (HR 0.7, p = 0.066).",
     "Treatment spanned 2002 to 2017 at one centre; the groups differed in radiotherapy technique and in rates of prophylactic cranial irradiation before matching.",
-    "The article prints the progression-free survival hazard ratio as 0.6 in the survival results and as 0.55 in the subgroup text for the same analysis."
+    "The article prints the progression-free survival hazard ratio as 0.6 in the survival results and as 0.55 in the subgroup text for the same analysis.",
+    "Guarantee-time (immortal-time) bias: survival is counted from the start of induction chemotherapy but groups are defined by cycles completed later, and patients who stopped for progression or had 3 or fewer cycles were excluded, which favours the 6-cycle group beyond what propensity matching on baseline variables can correct."
    ]
   },
   {
@@ -293,7 +294,7 @@
     "The verified detection rate was 64% (110/171; 95% CI 56.7% to 71.5%).",
     "Regional detection rates were 40% in the prostate or prostate bed, 39% in pelvic lymph nodes and 47% in other sites; verified rates were 17%, 24% and 35%."
    ],
-   "whatItMeans": "In men whose prostate cancer had come back by PSA but whose CT, MRI or bone scans showed nothing, this PSMA-targeted PET scan found suspicious spots in almost all, and about two in three had a spot later confirmed. Confirmation was mostly by other imaging, so the true figure for finding real disease may differ.",
+   "whatItMeans": "In men whose prostate cancer had come back by PSA but whose CT, MRI or bone scans showed nothing, this PSMA-targeted PET scan found suspicious spots in almost all of the 171 who had a standard-of-truth verification (68% of the 250 with negative conventional imaging), and about two in three of those had a spot later confirmed; because verification was mostly by imaging triggered by the PET result, these rates are probably inflated. Confirmation was mostly by other imaging, so the true figure for finding real disease may differ.",
    "caveats": [
     "Single-arm study with no comparison scan in the same men; the detection rate counts any PET-positive lesion and is not an accuracy measure.",
     "Three-quarters of patients (125 of 171) were verified by follow-up imaging rather than histopathology, so a lesion not confirmed was counted as false positive by default and true-positive status may be under- or over-stated.",
@@ -310,7 +311,7 @@
     "endpoint": "Overall survival",
     "endpointDefinition": "From the initiation of induction chemotherapy until death or last follow-up",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -362,7 +363,8 @@
     "context": {
      "location": "Results › Patient characteristics",
      "text": "After PSM, 53 patients were enrolled in each group."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-hr-psm",
@@ -371,7 +373,7 @@
     "measure": "hazard-ratio",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -408,7 +410,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "After PSM, the median OS in both cohorts was 29.8 months (95% CI, 23.6–53.1 months) for 6 cycle group, 22.7 months (95% CI, 20.8–29.1 months) for 4–5 cycles group (HR 0.6 (0.388–0.924), p = 0.019, Figure 2C)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-median-psm",
@@ -417,7 +420,7 @@
     "endpoint": "Progression-free survival",
     "endpointDefinition": "From the start of induction chemotherapy to the first occurrence of objective progressive disease, death, or censoring at last follow-up",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -463,7 +466,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "Following PSM, the 6 cycles group exhibited the median PFS of 17.9 months (95% CI, 13.7–30.5 months), in contrast to 12.0 months (95% CI, 9.8–14.2 months) for the 4–5 cycles group (HR 0.6 (0.359–0.844), p = 0.006, Figure 2D)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-hr-psm",
@@ -472,7 +476,7 @@
     "measure": "hazard-ratio",
     "endpoint": "Progression-free survival",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -509,7 +513,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "Following PSM, the 6 cycles group exhibited the median PFS of 17.9 months (95% CI, 13.7–30.5 months), in contrast to 12.0 months (95% CI, 9.8–14.2 months) for the 4–5 cycles group (HR 0.6 (0.359–0.844), p = 0.006, Figure 2D)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-2y-psm",
@@ -517,7 +522,7 @@
     "kind": "landmark-rate",
     "endpoint": "Overall survival at 2 years",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -560,7 +565,8 @@
     "context": {
      "location": "Results › Patient characteristics",
      "text": "After PSM, 53 patients were enrolled in each group."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-5y-psm",
@@ -568,7 +574,7 @@
     "kind": "landmark-rate",
     "endpoint": "Overall survival at 5 years",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -611,7 +617,8 @@
     "context": {
      "location": "Results › Patient characteristics",
      "text": "After PSM, 53 patients were enrolled in each group."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-2y-psm",
@@ -619,7 +626,7 @@
     "kind": "landmark-rate",
     "endpoint": "Progression-free survival at 2 years",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -658,7 +665,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "The 2‐year PFS rates were 39.62% for the 6 cycles group and 20.75% for the 4–5 cycles group."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-5y-psm",
@@ -666,7 +674,7 @@
     "kind": "landmark-rate",
     "endpoint": "Progression-free survival at 5 years",
     "endpointType": "clinical",
-    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group)",
+    "population": "Propensity score-matched pairs of patients with limited-stage small-cell lung cancer given 6 or 4 to 5 cycles of etoposide plus cisplatin with concurrent thoracic radiotherapy (53 per group) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -705,7 +713,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "And the 5‐year PFS rates were 26.06% for the 6 cycles group and 16.98% for the 4–5 cycles group."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-median-unmatched",
@@ -714,7 +723,7 @@
     "endpoint": "Overall survival",
     "endpointDefinition": "From the initiation of induction chemotherapy until death or last follow-up",
     "endpointType": "clinical",
-    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively)",
+    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -744,7 +753,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "The median OS was longer in the 6 cycles group at 31.9 months (95% CI, 24.9–57.1 months), compared to 24.6 months (95% CI, 21.9–28.3 months) in the 4–5 cycles group (hazard ratio [HR] 0.7 (0.519–1.020, p = 0.066), Figure 2A)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-hr-unmatched",
@@ -753,7 +763,7 @@
     "measure": "hazard-ratio",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively)",
+    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -774,7 +784,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "The median OS was longer in the 6 cycles group at 31.9 months (95% CI, 24.9–57.1 months), compared to 24.6 months (95% CI, 21.9–28.3 months) in the 4–5 cycles group (hazard ratio [HR] 0.7 (0.519–1.020, p = 0.066), Figure 2A)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-median-unmatched",
@@ -782,7 +793,7 @@
     "kind": "median-time-to-event",
     "endpoint": "Progression-free survival",
     "endpointType": "clinical",
-    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively)",
+    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -812,7 +823,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "Regarding PFS, the 6 cycles group also demonstrated a longer median PFS of 19.1 months (95% CI, 14.6–33.9 months), compared to 13.4 months (95% CI, 11.9–15.5 months) in the 4–5 cycles group (HR 0.7 (0.527–1.030), p = 0.07, Figure 2B)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-pfs-hr-unmatched",
@@ -821,7 +833,7 @@
     "measure": "hazard-ratio",
     "endpoint": "Progression-free survival",
     "endpointType": "clinical",
-    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively)",
+    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -842,7 +854,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Results › Survival",
      "text": "Regarding PFS, the 6 cycles group also demonstrated a longer median PFS of 19.1 months (95% CI, 14.6–33.9 months), compared to 13.4 months (95% CI, 11.9–15.5 months) in the 4–5 cycles group (HR 0.7 (0.527–1.030), p = 0.07, Figure 2B)."
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-os-hr-multivariable",
@@ -851,7 +864,7 @@
     "measure": "hazard-ratio",
     "endpoint": "Overall survival",
     "endpointType": "clinical",
-    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively)",
+    "population": "Patients with limited-stage small-cell lung cancer given 4 to 6 cycles of etoposide plus cisplatin with concurrent accelerated hyperfractionated thoracic radiotherapy between 2002 and 2017, from a prior prospective trial (analysed retrospectively) Groups are defined by the number of cycles completed, so patients who stopped early because of progression or toxicity, or who had 3 or fewer cycles, were excluded from the 6-cycle comparison while the clock starts at induction chemotherapy; guarantee-time (immortal-time) bias favours the 6-cycle group.",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -872,7 +885,8 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043670/",
      "location": "Table 3",
      "text": "Cycles of chemotherapy | 0.6 | 0.410–0.835 | 0.003 | 0.6 | 0.436–0.872 | 0.006"
-    }
+    },
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38659392-heme-g3-unmatched",
@@ -1133,7 +1147,8 @@
      "text": "In the ITT cohort, the median PFS was 2.95 months (95% CI: 2.1‐5.1 months) and the median OS was 7.2 months (95% CI: 0.7–21.6 months)"
     },
     "groupBasis": "single-group",
-    "analysisUnit": "patients"
+    "analysisUnit": "patients",
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38689424-os-itt",
@@ -1164,7 +1179,8 @@
      "text": "In the ITT cohort, the median PFS was 2.95 months (95% CI: 2.1‐5.1 months) and the median OS was 7.2 months (95% CI: 0.7–21.6 months)"
     },
     "groupBasis": "single-group",
-    "analysisUnit": "patients"
+    "analysisUnit": "patients",
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38689424-pfs-pp",
@@ -1195,7 +1211,8 @@
      "text": "In the PP analysis, the median PFS was 3.6 months (95% CI: 2.1–5.1 months) and the median OS were 9.6 months (95% CI: 0.7‐21.6 months)"
     },
     "groupBasis": "single-group",
-    "analysisUnit": "patients"
+    "analysisUnit": "patients",
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38689424-os-pp",
@@ -1226,7 +1243,8 @@
      "text": "In the PP analysis, the median PFS was 3.6 months (95% CI: 2.1–5.1 months) and the median OS were 9.6 months (95% CI: 0.7‐21.6 months)"
     },
     "groupBasis": "single-group",
-    "analysisUnit": "patients"
+    "analysisUnit": "patients",
+    "timeOrigin": "start-of-treatment"
    },
    {
     "id": "38689424-pfs-pten-score",
@@ -1842,7 +1860,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -1878,7 +1896,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -1907,7 +1925,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -1936,7 +1954,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -1965,7 +1983,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -1994,7 +2012,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2023,7 +2041,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2052,7 +2070,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT)",
+    "population": "Men with biochemical recurrence of prostate cancer, negative baseline conventional imaging, 18F-flotufolastat PET/CT and standard-of-truth verification by histopathology or follow-up confirmatory imaging (SPOTLIGHT); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2081,7 +2099,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radical prostatectomy (with or without radiotherapy)",
+    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radical prostatectomy (with or without radiotherapy); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2110,7 +2128,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radical prostatectomy (with or without radiotherapy)",
+    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radical prostatectomy (with or without radiotherapy); only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2139,7 +2157,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radiotherapy only",
+    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radiotherapy only; only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -2168,7 +2186,7 @@
     },
     "cohort": "p802-spotlight-flotufolastat-negative-conventional",
     "endpointType": "surrogate",
-    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radiotherapy only",
+    "population": "Men with biochemical recurrence, negative baseline conventional imaging and verification, after prior radiotherapy only; only patients with a standard-of-truth verification are included (171 of 250 with negative conventional imaging), and the standard of truth is mostly follow-up confirmatory imaging triggered by the PET result, so detection and verified detection rates are inflated by verification bias",
     "groupBasis": "single-group",
     "analysisUnit": "patients",
     "analysis": "post-hoc",

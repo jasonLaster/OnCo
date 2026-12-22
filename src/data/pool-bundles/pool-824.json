@@ -1931,10 +1931,10 @@
     "kind": "observed-proportion",
     "cohort": "p824-inovate-bmb-low-resp",
     "endpoint": "Minimal residual disease negativity among CR/CRi responders",
-    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the low BMB (<50%) subgroup",
+    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the low BMB (<50%) subgroup. The denominator is CR/CRi responders only (a post-randomisation, response-selected subset that differs by arm), so the arm comparison is not a randomised comparison",
     "endpointType": "surrogate",
     "assessment": "central-lab",
-    "population": "INO-VATE trial, CR/CRi responders with baseline BMB <50%",
+    "population": "INO-VATE trial, CR/CRi responders with baseline BMB <50%; responders only, after randomisation",
     "analysisUnit": "patients",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
@@ -1963,10 +1963,10 @@
     "kind": "observed-proportion",
     "cohort": "p824-inovate-bmb-mod-resp",
     "endpoint": "Minimal residual disease negativity among CR/CRi responders",
-    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the moderate BMB (50-90%) subgroup",
+    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the moderate BMB (50-90%) subgroup. The denominator is CR/CRi responders only (a post-randomisation, response-selected subset that differs by arm), so the arm comparison is not a randomised comparison",
     "endpointType": "surrogate",
     "assessment": "central-lab",
-    "population": "INO-VATE trial, CR/CRi responders with baseline BMB 50-90%",
+    "population": "INO-VATE trial, CR/CRi responders with baseline BMB 50-90%; responders only, after randomisation",
     "analysisUnit": "patients",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
@@ -1995,10 +1995,10 @@
     "kind": "observed-proportion",
     "cohort": "p824-inovate-bmb-high-resp",
     "endpoint": "Minimal residual disease negativity among CR/CRi responders",
-    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the high BMB (>90%) subgroup",
+    "endpointDefinition": "Proportion achieving MRD negativity among patients with CR/CRi in the high BMB (>90%) subgroup. The denominator is CR/CRi responders only (a post-randomisation, response-selected subset that differs by arm), so the arm comparison is not a randomised comparison",
     "endpointType": "surrogate",
     "assessment": "central-lab",
-    "population": "INO-VATE trial, CR/CRi responders with baseline BMB >90%",
+    "population": "INO-VATE trial, CR/CRi responders with baseline BMB >90%; responders only, after randomisation",
     "analysisUnit": "patients",
     "groupBasis": "assigned-treatment",
     "analysis": "post-hoc",
@@ -2500,6 +2500,102 @@
     "context": {
      "location": "Results › Safety",
      "text": "Grade 5 TEAEs with InO vs. SC were reported in 22.6% (n = 12/53) vs. 7.0% (n = 3/43), 13.9% (n = 11/79) vs. 9.9% (n = 7/71), and 10.0% (n = 3/30) vs. 21.4% (n = 6/28) of patients with low, moderate, and high disease burden, respectively."
+    }
+   },
+   {
+    "id": "p824-inovate-os-median-low",
+    "kind": "median-time-to-event",
+    "estimator": "kaplan-meier",
+    "cohort": "p824-inovate-bmb-low",
+    "endpoint": "Overall survival",
+    "endpointDefinition": "Median overall survival from randomization in the low BMB (<50%) subgroup",
+    "endpointType": "clinical",
+    "population": "INO-VATE trial, R/R B-cell ALL with baseline BMB <50%, intention-to-treat subgroup",
+    "analysisUnit": "patients",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "randomization",
+    "unit": "months",
+    "groups": [
+     {
+      "group": "Inotuzumab ozogamicin",
+      "median": 7.4,
+      "n": 53,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 5.2,
+       "upper": 11.5
+      }
+     },
+     {
+      "group": "Standard of care chemotherapy",
+      "median": 9.1,
+      "n": 48,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 4.6,
+       "upper": 13.8
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414105/",
+     "location": "Results › Efficacy",
+     "text": "There was a trend towards improved OS in the InO vs. SC arm: HR (97.5% CI) 0.64 (0.39–1.07), p = 0.0260; 0.81 (0.54–1.20), p = 0.1109; and 0.60 (0.32–1.13), p = 0.0335, whereas median OS (95% CI, months) was 7.4 (5.2–11.5) vs. 9.1 (4.6–13.8), 7.7 (5.8–10.8) vs. 7.1 (4.9–9.4), and 7.3 (4.7–11.8) vs. 3.9 (2.1–5.0) for low, moderate, and high BMB%, respectively."
+    },
+    "context": {
+     "location": "Results › Patients and treatment",
+     "text": "In the InO vs. SC arm, 53 vs. 48, 79 vs. 83, and 30 vs. 30 patients had a BMB% < 50%, 50–90%, and >90%, respectively."
+    }
+   },
+   {
+    "id": "p824-inovate-os-median-mod",
+    "kind": "median-time-to-event",
+    "estimator": "kaplan-meier",
+    "cohort": "p824-inovate-bmb-mod",
+    "endpoint": "Overall survival",
+    "endpointDefinition": "Median overall survival from randomization in the moderate BMB (50–90%) subgroup",
+    "endpointType": "clinical",
+    "population": "INO-VATE trial, R/R B-cell ALL with baseline BMB 50–90%, intention-to-treat subgroup",
+    "analysisUnit": "patients",
+    "groupBasis": "assigned-treatment",
+    "analysis": "post-hoc",
+    "analysisSet": "intention-to-treat",
+    "timeOrigin": "randomization",
+    "unit": "months",
+    "groups": [
+     {
+      "group": "Inotuzumab ozogamicin",
+      "median": 7.7,
+      "n": 79,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 5.8,
+       "upper": 10.8
+      }
+     },
+     {
+      "group": "Standard of care chemotherapy",
+      "median": 7.1,
+      "n": 83,
+      "confidenceInterval": {
+       "levelPercent": 95,
+       "lower": 4.9,
+       "upper": 9.4
+      }
+     }
+    ],
+    "source": {
+     "section": "full-text",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414105/",
+     "location": "Results › Efficacy",
+     "text": "There was a trend towards improved OS in the InO vs. SC arm: HR (97.5% CI) 0.64 (0.39–1.07), p = 0.0260; 0.81 (0.54–1.20), p = 0.1109; and 0.60 (0.32–1.13), p = 0.0335, whereas median OS (95% CI, months) was 7.4 (5.2–11.5) vs. 9.1 (4.6–13.8), 7.7 (5.8–10.8) vs. 7.1 (4.9–9.4), and 7.3 (4.7–11.8) vs. 3.9 (2.1–5.0) for low, moderate, and high BMB%, respectively."
+    },
+    "context": {
+     "location": "Results › Patients and treatment",
+     "text": "In the InO vs. SC arm, 53 vs. 48, 79 vs. 83, and 30 vs. 30 patients had a BMB% < 50%, 50–90%, and >90%, respectively."
     }
    }
   ]

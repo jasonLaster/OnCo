@@ -8,8 +8,8 @@
       "kind": "paper",
       "name": "Applicability of liquid biopsies to represent the mutational profile of tumor tissue from different cancer entities",
       "aka": [],
-      "tldr": "In a pilot cohort of 18 patients with metastatic colorectal cancer, head and neck squamous cell carcinoma, or melanoma sequenced with a 327-gene panel, cfDNA detected tissue mutations in 11 of 16 evaluable patients (69%), with tissue-to-cfDNA mutation concordance heavily dependent on cfDNA input (21/27, 78% at 30–100 ng vs 4/65, 6% at <30 ng) and higher in CRC (63%) and melanoma (55%) than HNSCC (11%), whereas CTC sequencing was limited by WGA DNA integrity (7/16 samples, 44%) and low tissue concordance (18/206 CTC variants, 9%).",
-      "summary": "Liebs and colleagues enrolled 18 patients with metastatic colorectal cancer (CRC, n = 6), head and neck squamous cell carcinoma (HNSCC, n = 6), or melanoma (MEL, n = 6) at Charité University Hospital to compare targeted 327-gene panel sequencing of archival primary/metastatic tumor tissue (n = 30), plasma cfDNA (n = 18), and circulating tumor cells (CTCs; 7 sequenced samples from 4 patients). Across 92 somatic tissue mutations, tissue mutations were detected in 11 of 16 (69%) evaluable cfDNA samples, with overall concordance of 63% in CRC, 55% in melanoma, and 11% in HNSCC. Concordance depended strongly on cfDNA library input: 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input samples (<30 ng). Manual re-analysis confirmed 15 of 43 (35%) plasma-only mutations at subthreshold allele frequencies in tissue. Although CTCs were detected in 13 of 18 patients (72%), only 7 of 16 CTC samples (44%) passed post-WGA quality control for NGS, and only 18 of 206 (9%) CTC-derived variants matched tumor tissue.",
+      "tldr": "In a pilot cohort of 18 patients with metastatic colorectal cancer, head and neck squamous cell carcinoma, or melanoma sequenced with a 327-gene panel, cfDNA detected tissue mutations in 11 of 16 evaluable patients (69%), with tissue-to-cfDNA mutation concordance heavily dependent on cfDNA input (21/27, 78% at 30–100 ng vs 4/65, 6% at <30 ng) and, by cancer type, 63% in CRC (12 of 19 tissue mutations, by calculation), 55% in melanoma and 11% in HNSCC (62 mutations), a difference confounded by cfDNA input (HNSCC samples had far lower cfDNA concentrations), whereas CTC sequencing was limited by WGA DNA integrity (7/16 samples, 44%) and low tissue concordance (18/206 CTC variants, 9%).",
+      "summary": "Liebs and colleagues enrolled 18 patients with metastatic colorectal cancer (CRC, n = 6), head and neck squamous cell carcinoma (HNSCC, n = 6), or melanoma (MEL, n = 6) at Charité University Hospital to compare targeted 327-gene panel sequencing of archival primary/metastatic tumor tissue (n = 30), plasma cfDNA (n = 18), and circulating tumor cells (CTCs; 7 sequenced samples from 4 patients). Across 92 somatic tissue mutations, tissue mutations were detected in 11 of 16 (69%) evaluable cfDNA samples, with concordance of 63% in CRC (19 mutations), 55% in melanoma (11) and 11% in HNSCC (62), confounded by cfDNA input. Concordance depended strongly on cfDNA library input: 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input samples (<30 ng). Manual re-analysis confirmed 15 of 43 (35%) plasma-only mutations at subthreshold allele frequencies in tissue. Although CTCs were detected in 13 of 18 patients (72%), only 7 of 16 CTC samples (44%) passed post-WGA quality control for NGS, and only 18 of 206 (9%) CTC-derived variants matched tumor tissue.",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -73,7 +73,7 @@
       ],
       "findings": [
         "Across 18 patients with metastatic CRC, HNSCC, or melanoma (6 each), tissue somatic mutations were detected in 11 of 16 (69%) evaluable cfDNA samples (2 patients had no tissue mutations in the 327-gene panel).",
-        "Overall tissue-to-cfDNA mutation concordance was 63% in CRC, 55% in melanoma, and 11% in HNSCC; concordance was strongly driven by cfDNA input, with 21 of 27 (78%) tissue mutations retrieved in high-input cfDNA (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input cfDNA (<30 ng).",
+        "Tissue-to-cfDNA mutation concordance was 63% in CRC (19 tissue mutations), 55% in melanoma (11) and 11% in HNSCC (62), per-variant fractions confounded by cfDNA input (HNSCC median cfDNA 4.7 ng/ml against 139.7 ng/ml in CRC); concordance was strongly driven by cfDNA input, with 21 of 27 (78%) tissue mutations retrieved in high-input cfDNA (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input cfDNA (<30 ng).",
         "Manual re-analysis confirmed 15 of 43 (35%) plasma-derived mutations not initially called in tissue at subthreshold allele frequencies in tumor tissue.",
         "CTCs were detected in 13 of 18 patients (72%), but only 7 of 16 collected CTC samples (44%, from 4 patients) had sufficient DNA integrity after WGA for NGS, and only 18 of 206 (9%) CTC-derived variants were detected in corresponding tumor tissue."
       ],
@@ -267,7 +267,7 @@
         "endpoint": "Tissue-to-cfDNA somatic mutation concordance",
         "endpointDefinition": "Percentage of somatic tissue mutations retrieved in paired plasma cfDNA by cancer entity",
         "endpointType": "biomarker",
-        "population": "Somatic mutations identified in tumor tissue from metastatic CRC, melanoma, and HNSCC patients (92 tissue mutations across 18 patients)",
+        "population": "Somatic mutations identified in tumor tissue from metastatic CRC, melanoma, and HNSCC patients (92 tissue mutations across 18 patients). The per-cancer tissue mutation counts are CRC 19, melanoma 11 and HNSCC 62; the percentages are per-variant fractions across six patients per cancer, not per-patient rates, and the cross-cancer difference is confounded by cfDNA input (HNSCC median cfDNA 4.7 ng/ml against 139.7 ng/ml in CRC, and retrieval was 6% overall at low input)",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "variants",
         "assessment": "327-gene targeted NGS of plasma cfDNA versus matched tumor tissue",
@@ -333,7 +333,7 @@
         "endpoint": "Tissue-to-cfDNA somatic mutation concordance in high-input cfDNA",
         "endpointDefinition": "Percentage of tumor tissue somatic mutations retrieved in high-input cfDNA samples (30–100 ng) by cancer entity",
         "endpointType": "biomarker",
-        "population": "Patients with high-input cfDNA samples (30–100 ng, n = 8) across CRC, HNSCC, and melanoma",
+        "population": "Patients with high-input cfDNA samples (30–100 ng, n = 8) across CRC, HNSCC, and melanoma; the within-input comparison is less confounded than the overall cancer-type comparison, and the paper does not print the denominators per cancer",
         "groupBasis": "measured-characteristic",
         "analysisUnit": "variants",
         "assessment": "327-gene targeted NGS of high-input plasma cfDNA (30–100 ng) versus matched tumor tissue",

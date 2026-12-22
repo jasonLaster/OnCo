@@ -138,7 +138,8 @@ type Tip = { seq: number; published: number | null; inFlight: string | null };
 /** One of this module's own cuts: `cs-edition-<ms>-<uuid>`. A pool bundle's `cs-edition-<ms>-pool-...` is not (a UUID cannot start with `p`). */
 export const ownCut = (changeset: string) => /^cs-edition-\d+-(?!pool-)/.test(changeset);
 
-export async function promote(client: RpcClient, rows: Row[], commit: string) {
+/** The changes a promotion would stage, read from the live heads as stored: the same diff `promote` makes, writing nothing. */
+export async function planPromotion(client: RpcClient, rows: Row[]) {
   const tip = await client<Tip>("tip");
   const live = new Map(await mapPool(kinds, 3, async k => [k, await fetchLiveHeads(client, k)] as const));
   const dirty = [];
@@ -153,6 +154,11 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
   for (const [kind, heads] of live) for (const [key, old] of heads) {
     dirty.push({ kind, key, op: "retire", expectedHeadRev: old.rev });
   }
+  return { tip, dirty };
+}
+
+export async function promote(client: RpcClient, rows: Row[], commit: string) {
+  const { tip, dirty } = await planPromotion(client, rows);
   // The plan above is read from live heads in pages, not one snapshot. It is a proposal against the sequence read first, and
   // it is refused here if the store moved while it was read (a promotion, or a publication or rollback), so it never names
   // a sequence it did not read. Promotion then lands it only while the store is still at that sequence.
@@ -445,12 +451,23 @@ async function main() {
     "write-lock": { type: "boolean" }, force: { type: "boolean" },
   } });
   const [cmd] = positionals;
-  if (positionals.length !== 1 || !["promote-all", "materialize", "verify-parity"].includes(cmd)) {
-    throw Error("Expected promote-all | materialize [--convex-url URL] [--config FILE] [--seq N] [--out DIR] [--write-lock] [--force] | verify-parity --dir DIR");
+  if (positionals.length !== 1 || !["plan", "promote-all", "materialize", "verify-parity"].includes(cmd)) {
+    throw Error("Expected plan | promote-all | materialize [--convex-url URL] [--config FILE] [--seq N] [--out DIR] [--write-lock] [--force] | verify-parity --dir DIR");
   }
   if (cmd === "verify-parity") {
     if (!values.dir) throw Error("Missing --dir");
     return verifyParity(resolve(values.dir));
+  }
+  if (cmd === "plan") {
+    // Read-only dry run against the live heads as stored (not a Git-derived rebuild of the pinned edition): per-kind puts and
+    // retires, with the keys. Run it before promote-all; a plan larger than the intended change means a writer stored rows in
+    // an order or shape the rebuild does not reproduce (Edition 48: 62 paper entities with only their key order changed).
+    const cfg = loadConfig(values.config);
+    const client = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: values["allow-remote"] });
+    const { tip, dirty } = await planPromotion(client, rowsFromGit(await gitCorpus()));
+    const byKind: Record<string, { puts: string[]; retires: string[] }> = {};
+    for (const row of dirty) (byKind[row.kind] ??= { puts: [], retires: [] })[row.op === "put" ? "puts" : "retires"].push(row.key);
+    return { tip, changes: dirty.length, byKind: Object.fromEntries(Object.entries(byKind).map(([k, v]) => [k, { puts: v.puts.length, retires: v.retires.length, keys: [...v.puts, ...v.retires].slice(0, 80) }])) };
   }
   if (cmd === "promote-all") {
     assertRevisionRuntime("promote-all");

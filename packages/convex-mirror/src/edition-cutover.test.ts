@@ -1,4 +1,4 @@
-import { exportSequence, fieldOrder, promote, restoreOrder, rowsFromGit, type Corpus } from "./edition-cutover";
+import { exportSequence, fieldOrder, planPromotion, promote, restoreOrder, rowsFromGit, type Corpus } from "./edition-cutover";
 import { contentResultKeys, resultKeyKind } from "./result-key";
 import { sha256Hex, type RpcClient } from "./client";
 import { canonical } from "../convex/lib/canonical.js";
@@ -98,4 +98,26 @@ test("heads the Explorer sync already wrote are unchanged for the cutover: nothi
   await expect(promote(rpc, rows, "abc")).resolves.toMatchObject({ seq: 5 });
   expect(calls).not.toContain("open");
   expect(calls).not.toContain("stage");
+});
+
+test("the plan reads the live heads as stored and writes nothing: a head whose revision differs is a put", async () => {
+  const rows = rowsFromGit(fixture());
+  const corpus = fixture();
+  const syncKeys = contentResultKeys("9", corpus.paperResults["9"] as unknown as Record<string, unknown>[]);
+  const stored = rows.find(r => r.kind === "entity")!;
+  const headsOf = (kind: string) => rows.filter(r => r.kind === kind).map(({ key, rev, group, ordinal, graphId }) => ({
+    key: kind === "paper-result" ? syncKeys[ordinal] : key, group, ordinal, graphId,
+    // The same data stored in another key order has another revision, as Edition 47's 62 paper entities did.
+    rev: kind === "entity" && key === stored.key ? sha256Hex("{\"reordered\":true}") : rev,
+  }));
+  const calls: string[] = [];
+  const rpc = (async (op: string, args: Record<string, unknown>) => {
+    calls.push(op);
+    if (op === "tip") return { seq: 5, published: 5, inFlight: null };
+    if (op === "live") return { rows: headsOf(args.kind as string), isDone: true, continueCursor: "" };
+    throw Error("Unexpected " + op);
+  }) as RpcClient;
+  const { dirty } = await planPromotion(rpc, rows);
+  expect(dirty).toEqual([expect.objectContaining({ kind: "entity", key: stored.key, op: "put" })]);
+  expect(calls.every(op => op === "tip" || op === "live")).toBe(true);
 });

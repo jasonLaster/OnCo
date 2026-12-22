@@ -28,6 +28,7 @@ export const BUNDLE_COLLECTIONS = {
   claims: "claims",
   defeaters: "defeaters",
   modelInputs: "inputs",
+  decisions: "decisions",
   consumers: "consumers",
 } as const;
 export type BundleCollection = keyof typeof BUNDLE_COLLECTIONS;

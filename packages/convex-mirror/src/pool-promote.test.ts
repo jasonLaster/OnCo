@@ -31,6 +31,20 @@ const bundle = (extra: Partial<PoolBundle> = {}): PoolBundle => ({
 const loaded = (b: PoolBundle): LoadedBundle => ({ ...b, file: "pool-901.json" });
 
 describe("pool-promote dry run", () => {
+  it("updates a decision in its original slot alongside a narrower claim", () => {
+    const base = edition();
+    base.graph.slices[0][1].decisions = [{ id: "other" }, { id: "d1", title: "old" }];
+    const plan = planPromotion(base, [loaded(bundle({ graphSlices: { "slice-one": {
+      claims: [{ id: "c1", statement: "changed" }], decisions: [{ id: "d1", title: "new" }],
+    } } }))]);
+    expect(plan.problems).toEqual([]);
+    const models = plan.rows.filter(r => r.kind === "decision-model");
+    expect(models).toHaveLength(1);
+    expect(models[0]).toMatchObject({ key: "slice-one/d1", ordinal: 1, graphId: "d1" });
+    expect(JSON.parse(models[0].json)).toEqual({ id: "d1", title: "new" });
+    expect(plan.assumed!.rows["decision-model\tslice-one/d1"]).toBeDefined();
+  });
+
   it("builds edition-shaped rows, counts them by kind and reports no errors for a good bundle", () => {
     const plan = planPromotion(edition(), [loaded(bundle({
       entities: [asEntity({ id: "paper-b", kind: "paper", pmid: "200", title: "B" })],

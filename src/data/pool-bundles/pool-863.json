@@ -510,7 +510,8 @@
      "location": "Methods › Statistical methods",
      "text": "The primary endpoint was event-free survival from the time of achieving complete remission.",
      "note": "The Results sentence says five-year event-free survival rates from randomization, while the Methods define the primary endpoint as event-free survival from the time of achieving complete remission."
-    }
+    },
+    "endpointDefinition": "Event-free survival. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the Results sentence for this row says \"from randomization\""
    },
    {
     "id": "30026341-std-cir",
@@ -518,7 +519,7 @@
     "kind": "landmark-rate",
     "endpoint": "Cumulative incidence of relapse",
     "endpointType": "clinical",
-    "endpointDefinition": "Relapse with death in first complete remission as a competing risk",
+    "endpointDefinition": "Relapse with death in first complete remission as a competing risk. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the quote for this row does not give the clock, so the time origin is recorded as not stated",
     "timeOrigin": "not-stated",
     "population": "APL 2006, newly diagnosed standard-risk acute promyelocytic leukaemia (white blood cell count below 10 × 10^9/L) in complete remission, randomized to consolidation",
     "groupBasis": "assigned-treatment",
@@ -607,7 +608,8 @@
      "text": "Five-hundred and thirty-eight patients were randomized to different consolidation treatment (178, 180 and 180 in the AraC, ATO and ATRA arms, respectively)."
     },
     "analysis": "secondary",
-    "estimand": "event-free"
+    "estimand": "event-free",
+    "endpointDefinition": "Overall survival. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the quote for this row does not give the clock, so the time origin is recorded as not stated"
    },
    {
     "id": "30026341-hr-efs",
@@ -650,7 +652,8 @@
      "text": "One hundred and ninety-seven patients were randomized to consolidation therapy, 99 in the chemotherapy group and 98 in the chemotherapy plus ATO groups."
     },
     "analysis": "primary",
-    "estimand": "event-free"
+    "estimand": "event-free",
+    "endpointDefinition": "Event-free survival. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the quote for this row does not give the clock, so the time origin is recorded as not stated"
    },
    {
     "id": "30026341-hr-os",
@@ -693,7 +696,8 @@
      "text": "One hundred and ninety-seven patients were randomized to consolidation therapy, 99 in the chemotherapy group and 98 in the chemotherapy plus ATO groups."
     },
     "analysis": "secondary",
-    "estimand": "event-free"
+    "estimand": "event-free",
+    "endpointDefinition": "Overall survival. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the quote for this row does not give the clock, so the time origin is recorded as not stated"
    },
    {
     "id": "30026341-hr-cir",
@@ -701,7 +705,7 @@
     "kind": "landmark-rate",
     "endpoint": "Cumulative incidence of relapse",
     "endpointType": "clinical",
-    "endpointDefinition": "Relapse with death in first complete remission as a competing risk",
+    "endpointDefinition": "Relapse with death in first complete remission as a competing risk. The Methods define the primary endpoint as event-free survival from the time of achieving complete remission; the quote for this row does not give the clock, so the time origin is recorded as not stated",
     "timeOrigin": "not-stated",
     "population": "APL 2006, newly diagnosed high-risk acute promyelocytic leukaemia (white blood cell count above 10 × 10^9/L) in complete remission, randomized to consolidation",
     "groupBasis": "assigned-treatment",

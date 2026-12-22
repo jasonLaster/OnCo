@@ -161,6 +161,12 @@ const SAMPLE_DECISION_ROW: Row = {
 };
 
 describe("SSR handler & renderer", () => {
+  it("answers a paused crawler without rendering or reading Convex", async () => {
+    const res = { statusCode: 0, setHeader: () => {}, end: () => {} };
+    await handler({ url: "/api/ssr?__ssr_path=/claims", headers: { "user-agent": "compatible; GPTBot/1.4" } } as never, res as never);
+    expect(res.statusCode).toBe(429);
+  });
+
   it("reconstructs original URLs from Vercel rewrite query parameters", () => {
     expect(reconstructOriginalPath("/api/ssr?__ssr_path=/entities/trials/keynote-522&ssrpath=trials/keynote-522&tab=outcomes")).toBe(
       "/entities/trials/keynote-522?tab=outcomes",

@@ -15,7 +15,21 @@ export function reconstructOriginalPath(rawUrl: string): string {
   return qs ? `${pathname}?${qs}` : pathname;
 }
 
+/**
+ * Crawlers answered before any Convex read. GPTBot walking the entity pages at about 115 a minute put database
+ * I/O past the spending limit's pace on 22 December 2026 (docs/ops/CONVEX-SPEND.md). Also in public/robots.txt.
+ */
+const PAUSED_CRAWLERS = /GPTBot/i;
+
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  if (PAUSED_CRAWLERS.test(String(req.headers["user-agent"] ?? ""))) {
+    res.statusCode = 429;
+    res.setHeader("Retry-After", "86400");
+    res.setHeader("Cache-Control", "no-store");
+    res.end("Crawling is paused for this user agent. See /robots.txt.\n");
+    return;
+  }
+
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "onco.jlast.io");
   const proto = String(req.headers["x-forwarded-proto"] || "https");
   const origin = `${proto}://${host}`;

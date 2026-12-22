@@ -75,6 +75,24 @@ describe("v3 backfill gate", () => {
     expect(entries.map(e => e.target === "baseline" && e.variable)).toEqual(["Receptor positive 1st", "Receptor positive 1st"]);
   });
 
+  it("reads an arm size printed under the arm name, not one above it", () => {
+    const raws = [row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")];
+    const head = /<thead>.*<\/thead>/;
+    const under = xml.replace(head, "<thead><tr><th/><th>Drug</th><th>Placebo</th></tr><tr><th/><th>(n = 50)</th><th>(n = 40)</th></tr></thead>");
+    expect(checkEntries(raws, base(), parseArticle(under)).entries.map(e => e.target === "baseline" && e.armN)).toEqual([50, 40]);
+    const over = xml.replace(head, "<thead><tr><th/><th colspan=\"2\">Patients (n = 90)</th></tr><tr><th/><th>Drug</th><th>Placebo</th></tr></thead>");
+    expect(checkEntries(raws, base(), parseArticle(over)).entries).toEqual([]);
+  });
+
+  it("leaves rows under an unindented heading, and bare labels, for review", () => {
+    const flat = xml.replaceAll("&#160;", "");
+    const under = checkEntries([row("Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)")], base(), parseArticle(flat));
+    expect(under.review.map(x => x.reason)).toEqual(["row under a heading the table does not indent"]);
+    const bare = xml.replace("Receptor positive", "Yes");
+    const out = checkEntries([row("Yes", 5, 10, 4, 10, "Yes | 5 (10) | 4 (10)")], base(), parseArticle(bare));
+    expect(out.review.map(x => x.reason)).toEqual(["label does not say what was measured"]);
+  });
+
   it("checks follow-up against its range and the study window", () => {
     const study = { years: [2017], published: 2021 };
     const fu = (value: number, scale: string) => ({ time: { value, scale } });

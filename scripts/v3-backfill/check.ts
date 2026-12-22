@@ -1,7 +1,8 @@
 /** node_modules/.bin/tsx scripts/v3-backfill/check.ts --work DIR --model claude-sonnet-5-6 --effort low [--write]
  * Gates the worker's DIR/out/<pmid>.json, applies what passed through the converter and, with --write, stores the
  * sidecars and their provenance lines. DIR/check.json lists everything dropped or left for review. A reviewer may add
- * DIR/arms.json, {pmid: {"printed column header": "arm label"}}, for headers that word an arm differently. */
+ * DIR/arms.json, {pmid: {"printed column header": "arm label"}}, for headers that word an arm differently, and
+ * DIR/reject.json, {pmid: [[target, id, field]]}, for field values an auditor turned down. */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
@@ -13,6 +14,8 @@ const work = resolve(arg("work")), model = arg("model"), effort = arg("effort"),
 const inputs = join(work, arg("out", "out"));
 const armsFile = join(work, "arms.json");
 const headerMaps: Record<string, Record<string, string>> = existsSync(armsFile) ? JSON.parse(readFileSync(armsFile, "utf8")) : {};
+const rejectFile = join(work, "reject.json");
+const rejected: Record<string, string[][]> = existsSync(rejectFile) ? JSON.parse(readFileSync(rejectFile, "utf8")) : {};
 const report: Record<string, Pick<Checked, "dropped" | "review">> = {};
 const totals = { papers: 0, checked: 0, passed: 0, quoted: 0, inferred: 0, applied: 0, dropped: 0, review: 0 };
 const reasons: Record<string, number> = {};
@@ -34,7 +37,14 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   }
   const xml = readFileSync(join(work, "xml", pmcid + ".xml"), "utf8");
   const d = documentFor(pmid);
-  const { entries, dropped, review } = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid]);
+  const checked = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid]);
+  const { dropped, review } = checked;
+  const turnedDown = new Set((rejected[pmid] ?? []).map(x => JSON.stringify(x)));
+  const entries = checked.entries.filter(e => {
+    if (e.target === "baseline" || !turnedDown.has(JSON.stringify([e.target, e.id, e.field]))) return true;
+    review.push({ reason: "turned down by the auditor", entry: e });
+    return false;
+  });
   const sidecar: Sidecar = { pmid, pmcid, model, effort, entries };
   report[pmid] = { dropped, review };
   totals.papers++;

@@ -36,7 +36,8 @@ function grid(trs: Element[]) {
 }
 
 export function parseArticle(xml: string): Article {
-  const doc = new JSDOM(xml.replace(/<!DOCTYPE[^>]*>/, ""), { contentType: "application/xml" }).window.document;
+  const { window } = new JSDOM(xml.replace(/<!DOCTYPE[^>]*>/, ""), { contentType: "application/xml" });
+  const doc = window.document;
   const all = (sel: string, at: ParentNode = doc) => [...at.querySelectorAll(sel)];
   const tables = all("table-wrap").map(w => {
     const trs = all("tr", w), heads = trs.filter(tr => tr.closest("thead")).length || 1;
@@ -53,7 +54,9 @@ export function parseArticle(xml: string): Article {
   const years = text.split(/(?<=\.)\s+/).filter(s => /enrol|recruit|randomi[sz]|diagnos|treated|between/i.test(s))
     .flatMap(s => [...s.matchAll(/\b(19[6-9]\d|20[0-4]\d)\b/g)].map(m => Number(m[1])));
   const published = Number(doc.querySelector("article-meta pub-date year")?.textContent) || undefined;
-  return { type: doc.documentElement.getAttribute("article-type") ?? "", text: text + "\n" + norm(spaced.join(" ")), tables, years, published };
+  const type = doc.documentElement.getAttribute("article-type") ?? "";
+  window.close(); // Thousands of papers are read in one process.
+  return { type, text: text + "\n" + norm(spaced.join(" ")), tables, years, published };
 }
 
 const STOP = new Set("group arm with plus and the of patients alone a b n no".split(" "));
@@ -69,7 +72,7 @@ export function headerArm(header: string, arms: string[]) {
   return near.length && near.every(a => sameArm(a, near[0])) ? near[0] : undefined;
 }
 const sameArm = (a: string, b: string) => within(tokens(a), tokens(b)) && within(tokens(b), tokens(a));
-const headerN = (header = "") => {
+export const headerN = (header = "") => {
   const m = header.match(/(?:\b[nN]|N)\s*=\s*([\d,]+)/);
   return m ? Number(m[1].replace(/,/g, "")) : undefined;
 };
@@ -135,7 +138,7 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
   }
 }
 
-const COUNT = /^([\d,]+)\s*(?:\(\s*(<?\s*[\d.]+)\s*%?\s*\))?$/;
+export const COUNT = /^([\d,]+)\s*(?:\(\s*(<?\s*[\d.]+)\s*%?\s*\))?$/;
 const sameText = (a: string, b: string) => norm(a).toLowerCase() === norm(b).toLowerCase();
 
 type Raw = Record<string, unknown>;
@@ -162,6 +165,11 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   if (row[0].indented) for (let k = i - 1; k >= 0 && !header; k--) if (!t.rows[k][0]?.indented && t.rows[k][0]?.text) header = t.rows[k][0];
   const printedAs = header ? `${header.text}: ${row[0].text}` : row[0].text;
   const level = row[0].name, section = header?.name ?? "", variable = section || level;
+  // A table with no indentation can still group rows under a heading line, and then a bare row loses what it measured.
+  const flat = !t.rows.some(r => r[0]?.indented && r[0].text);
+  const heading = (r: Cell[]) => !!r[0]?.text && r.slice(1).every(c => !c.text);
+  if (!header && flat && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
+  if (!header && /^(\d+|yes|no|nos|other|unknown|missing)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
@@ -172,7 +180,9 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
     });
     if (columns.length !== 1 || used.has(columns[0].column)) return review("arm header not matched");
     used.add(columns[0].column);
-    const armN = headerN(namingCell(t.head[columns[0].column]));
+    // The size may be printed on a line under the arm's name, never above it, where it could be a total.
+    const head = t.head[columns[0].column], under = head.slice(head.lastIndexOf(namingCell(head)!));
+    const armN = under.map(headerN).find(n => n !== undefined);
     if (!armN) return review("arm size not in header");
     const cell = columns[0].text.match(COUNT);
     if (!cell || Number(cell[1].replace(/,/g, "")) !== v.n) return drop("n is not this arm's cell");

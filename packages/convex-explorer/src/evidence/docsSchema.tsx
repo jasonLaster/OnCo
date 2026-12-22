@@ -1,4 +1,55 @@
 import type { DocSectionHeading } from "./docsHtml";
+import { DocsJsonCode } from "./DocsJsonCode";
+import {
+  ENDPOINTS_BY_FAMILY,
+  ENTITY_ENUMS,
+  POPULATION_ENUMS,
+  REASONING_ENUMS,
+  RESULT_ENUMS,
+  SITUATION_DIMENSIONS,
+} from "./docsSchemaConstants";
+
+const CAPECITABINE_EXAMPLE = JSON.stringify({
+  id: "capecitabine",
+  kind: "drug",
+  name: "Capecitabine",
+  tldr: "Capecitabine is an oral prodrug that the body converts to fluorouracil. It is used in specified cancer treatments, and oral delivery does not remove the risk of serious toxicity.",
+  summary:
+    "Capecitabine is a fluoropyrimidine antimetabolite, converted through enzyme steps to fluorouracil.",
+  status: "approved",
+  asOf: "2026-11-11",
+  modality: "Oral fluoropyrimidine prodrug (antimetabolite)",
+  mechanism:
+    "Converted in three steps, the last by thymidine phosphorylase, to fluorouracil; FdUMP blocks thymidylate synthase and FUTP is incorporated into RNA.",
+  cancers: ["colorectal", "tnbc"],
+  trials: ["create-x"],
+});
+
+const CREATE_X_RESULT_EXAMPLE = JSON.stringify({
+  id: "create-x-os-hr-tnbc",
+  kind: "relative-effect",
+  measure: "hazard-ratio",
+  cohort: "create-x-tnbc",
+  population:
+    "Patients with triple-negative residual invasive breast cancer after neoadjuvant chemotherapy (CREATE-X subgroup)",
+  subgroup: {
+    basis: "measured-characteristic",
+    definition: "Triple-negative disease (definition and size not given in the abstract)",
+    formedAt: "before-randomization",
+    containedIn: "create-x-itt",
+  },
+  endpoint: "Overall survival",
+  endpointType: "clinical",
+  groupBasis: "assigned-treatment",
+  group: "Capecitabine",
+  referenceGroup: "Control (standard postsurgical treatment without capecitabine)",
+  estimate: 0.52,
+  confidenceInterval: { levelPercent: 95, lower: 0.3, upper: 0.9 },
+  source: {
+    section: "abstract",
+    text: "overall survival rate was 78.8% versus 70.3% (hazard ratio for death, 0.52; 95% CI, 0.30 to 0.90).",
+  },
+});
 
 export const SCHEMA_DOC_TITLE = "OnCo data schema";
 
@@ -12,6 +63,7 @@ export const SCHEMA_HEADINGS: readonly DocSectionHeading[] = [
   { id: "claim", label: "Claim, assumption and defeater" },
   { id: "decision-aid", label: "Decision aid" },
   { id: "edition", label: "Edition" },
+  { id: "constant-catalogues", label: "Constant catalogues" },
 ];
 
 function SchemaDiagram() {
@@ -276,19 +328,11 @@ export function SchemaDoc() {
 
       <p>Excerpt of the capecitabine record:</p>
 
-      <pre className="cd-code-block">{`{
-  "id": "capecitabine",
-  "kind": "drug",
-  "name": "Capecitabine",
-  "tldr": "Capecitabine is an oral prodrug that the body converts to fluorouracil. It is used in specified cancer treatments, and oral delivery does not remove the risk of serious toxicity.",
-  "summary": "Capecitabine is a fluoropyrimidine antimetabolite, converted through enzyme steps to fluorouracil.",
-  "status": "approved",
-  "asOf": "2026-11-11",
-  "modality": "Oral fluoropyrimidine prodrug (antimetabolite)",
-  "mechanism": "Converted in three steps, the last by thymidine phosphorylase, to fluorouracil; FdUMP blocks thymidylate synthase and FUTP is incorporated into RNA.",
-  "cancers": ["colorectal", "tnbc"],
-  "trials": ["create-x"]
-}`}</pre>
+      <pre className="cd-code-block">
+        <code>
+          <DocsJsonCode code={CAPECITABINE_EXAMPLE} />
+        </code>
+      </pre>
 
       <h2 id="trial">Trial, paper and cohort</h2>
       <p>
@@ -429,30 +473,11 @@ export function SchemaDoc() {
         </table>
       </div>
 
-      <pre className="cd-code-block">{`{
-  "id": "create-x-os-hr-tnbc",
-  "kind": "relative-effect",
-  "measure": "hazard-ratio",
-  "cohort": "create-x-tnbc",
-  "population": "Patients with triple-negative residual invasive breast cancer after neoadjuvant chemotherapy (CREATE-X subgroup)",
-  "subgroup": {
-    "basis": "measured-characteristic",
-    "definition": "Triple-negative disease (definition and size not given in the abstract)",
-    "formedAt": "before-randomization",
-    "containedIn": "create-x-itt"
-  },
-  "endpoint": "Overall survival",
-  "endpointType": "clinical",
-  "groupBasis": "assigned-treatment",
-  "group": "Capecitabine",
-  "referenceGroup": "Control (standard postsurgical treatment without capecitabine)",
-  "estimate": 0.52,
-  "confidenceInterval": { "levelPercent": 95, "lower": 0.30, "upper": 0.90 },
-  "source": {
-    "section": "abstract",
-    "text": "overall survival rate was 78.8% versus 70.3% (hazard ratio for death, 0.52; 95% CI, 0.30 to 0.90)."
-  }
-}`}</pre>
+      <pre className="cd-code-block">
+        <code>
+          <DocsJsonCode code={CREATE_X_RESULT_EXAMPLE} />
+        </code>
+      </pre>
 
       <h2 id="evidence-link">Evidence link</h2>
       <p>
@@ -748,6 +773,39 @@ export function SchemaDoc() {
             <tr>
               <td><code>artifacts</code></td>
               <td>SHA-256 hashes for the materialised JSON artifacts (<code>entities.json</code>, <code>paper-results.json</code>, <code>graph.json</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="constant-catalogues">Constant catalogues</h2>
+      <p>
+        Every controlled vocabulary in the schema is enumerated with exact counts on its own reference sub-page:
+      </p>
+      <div className="cd-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Sub-page</th>
+              <th>What it enumerates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/docs/schema/entities">Records and entities</a></td>
+              <td>{ENTITY_ENUMS.length} constant sets (entity kinds, statuses, relationship arrays, target roles, care protocol domains).</td>
+            </tr>
+            <tr>
+              <td><a href="/docs/schema/populations">Populations, cohorts and subgroups</a></td>
+              <td>{POPULATION_ENUMS.length} population/cohort constant sets plus all {SITUATION_DIMENSIONS.length} Situation dimensions.</td>
+            </tr>
+            <tr>
+              <td><a href="/docs/schema/results-and-endpoints">Paper results and endpoints</a></td>
+              <td>{RESULT_ENUMS.length} result constant sets (33 result kinds, time origins, interval scales) plus {Object.values(ENDPOINTS_BY_FAMILY).reduce((n, xs) => n + xs.length, 0)} canonical endpoints across {Object.keys(ENDPOINTS_BY_FAMILY).length} families.</td>
+            </tr>
+            <tr>
+              <td><a href="/docs/schema/claims-and-reasoning">Claims, assumptions and decisions</a></td>
+              <td>{REASONING_ENUMS.length} constant sets (claim kinds, inferences, transfer kinds, defeaters, composition codes and card tones/actions).</td>
             </tr>
           </tbody>
         </table>

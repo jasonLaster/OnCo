@@ -24,8 +24,14 @@ import {
   type DocPageMeta,
 } from "./docsData";
 import { DOCS_HTML_BY_SLUG, type DocSectionHeading } from "./docsHtml";
-import { BackfillDoc } from "./docsBackfill";
+import { IngestionBackfillSection } from "./docsBackfill";
 import { SchemaDoc } from "./docsSchema";
+import {
+  SchemaEntitiesDoc,
+  SchemaPopulationsDoc,
+  SchemaReasoningDoc,
+  SchemaResultsDoc,
+} from "./docsSchemaSubpages";
 import {
   SkillEvalReportDoc,
   SkillIngestDoc,
@@ -313,7 +319,8 @@ function DocsPin({
 }
 
 function DocsIndex() {
-  const corePages = DOCS_PAGES.filter(page => !page.folder);
+  const corePages = DOCS_PAGES.filter(page => !page.folder || page.slug === "schema");
+  const schemaSubPages = DOCS_PAGES.filter(page => page.folder === "schema" && page.slug !== "schema");
   const skillPages = DOCS_PAGES.filter(page => page.folder === "skills" && page.slug !== "skills");
 
   return (
@@ -398,6 +405,27 @@ function DocsIndex() {
           </li>
         ))}
       </ol>
+
+      <section className="cd-skills-section" aria-labelledby="docs-schema-constants-heading">
+        <div className="cd-skills-head">
+          <h2 id="docs-schema-constants-heading">
+            <FolderOpen size={17} aria-hidden="true" />
+            <span>Schema constant catalogues</span>
+          </h2>
+          <a href="/docs/schema">Schema overview →</a>
+        </div>
+        <ol className="cd-index cd-index-skills">
+          {schemaSubPages.map(page => (
+            <li key={page.slug}>
+              <a href={`/docs/${page.slug}`}>{page.title}</a>
+              <p>{page.summary}</p>
+              <span>
+                <code>{page.source}</code>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className="cd-live-strip" aria-label="Live Explorer views">
         <h2>Explore the live index</h2>
@@ -538,8 +566,11 @@ function DocsArticle({
           {isArchitecture && <ArchitectureWalkthrough />}
           {isKernel && <KernelArchitectureSection />}
           {isCompiler && <CompilerArchitectureSection />}
-          {doc.slug === "backfill" && <BackfillDoc />}
           {doc.slug === "schema" && <SchemaDoc />}
+          {doc.slug === "schema/entities" && <SchemaEntitiesDoc />}
+          {doc.slug === "schema/populations" && <SchemaPopulationsDoc />}
+          {doc.slug === "schema/results-and-endpoints" && <SchemaResultsDoc />}
+          {doc.slug === "schema/claims-and-reasoning" && <SchemaReasoningDoc />}
           {doc.slug === "skills" && <SkillsOverviewDoc />}
           {doc.slug === "skills/use-onco-graph" && <SkillUseGraphDoc />}
           {doc.slug === "skills/mcp" && <SkillMcpDoc />}
@@ -548,6 +579,7 @@ function DocsArticle({
           {!isArchitecture && html && (
             <div dangerouslySetInnerHTML={{ __html: html }} />
           )}
+          {doc.slug === "ingestion" && <IngestionBackfillSection />}
         </div>
 
         <nav className="cd-pager" aria-label="Documentation pagination">
@@ -602,6 +634,8 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
   }, [doc?.slug]);
 
   const corePages = DOCS_PAGES.filter(page => !page.folder);
+  const schemaIndex = DOCS_PAGES.find(page => page.slug === "schema");
+  const schemaChildren = DOCS_PAGES.filter(page => page.folder === "schema" && page.slug !== "schema");
   const skillsIndex = DOCS_PAGES.find(page => page.slug === "skills");
   const skillChildren = DOCS_PAGES.filter(page => page.folder === "skills" && page.slug !== "skills");
 
@@ -637,6 +671,60 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
               )}
             </Fragment>
           ))}
+          {schemaIndex && (
+            <div className="cd-side-folder" role="group" aria-label="Schema">
+              <a
+                href="/docs/schema"
+                className="cd-side-folder-head"
+                aria-current={doc?.slug === "schema" ? "page" : undefined}
+              >
+                <FolderOpen size={14} aria-hidden="true" />
+                <span>Schema</span>
+              </a>
+              {doc?.slug === "schema" && schemaIndex.sections.length > 0 && (
+                <ol className="cd-side-toc" aria-label={`${schemaIndex.title} sections`}>
+                  {schemaIndex.sections.map(sec => (
+                    <li key={sec.id}>
+                      <a
+                        href={`#${sec.id}`}
+                        aria-current={activeSection === sec.id ? "location" : undefined}
+                        onClick={() => setActiveSection(sec.id)}
+                      >
+                        {sec.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <div className="cd-side-folder-items">
+                {schemaChildren.map(page => (
+                  <Fragment key={page.slug}>
+                    <a
+                      href={`/docs/${page.slug}`}
+                      aria-current={doc?.slug === page.slug ? "page" : undefined}
+                    >
+                      {page.title}
+                    </a>
+                    {doc?.slug === page.slug && page.sections.length > 0 && (
+                      <ol className="cd-side-toc" aria-label={`${page.title} sections`}>
+                        {page.sections.map(sec => (
+                          <li key={sec.id}>
+                            <a
+                              href={`#${sec.id}`}
+                              aria-current={activeSection === sec.id ? "location" : undefined}
+                              onClick={() => setActiveSection(sec.id)}
+                            >
+                              {sec.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          )}
           {skillsIndex && (
             <div className="cd-side-folder" role="group" aria-label="Skills">
               <a

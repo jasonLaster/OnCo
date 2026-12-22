@@ -239,6 +239,85 @@
   stroke-width: 1.6;
 }
 
+.cd-count-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--cd-panel);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.cd-enum-section {
+  margin-top: 22px;
+}
+
+.cd-enum-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.cd-enum-chips li code {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+  background: var(--cd-panel);
+  font-size: 12px;
+}
+
+.cd-enum-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.cd-enum-inline-list code {
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--cd-panel);
+}
+
+.cd-enum-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0;
+}
+
+.cd-enum-filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cd-enum-filter-input {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 7px 11px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--cd-card);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.cd-enum-filter-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
 .cd-side-toc {
   border-left: 1px solid var(--hair);
   display: grid;

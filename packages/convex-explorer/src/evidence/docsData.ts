@@ -1,6 +1,16 @@
 import { DOCS_HTML_HEADINGS, type DocSectionHeading } from "./docsHtml";
-import { BACKFILL_HEADINGS } from "./docsBackfill";
+import { INGESTION_BACKFILL_HEADINGS } from "./docsBackfill";
 import { SCHEMA_DOC_TITLE, SCHEMA_HEADINGS } from "./docsSchema";
+import {
+  SCHEMA_ENTITIES_HEADINGS,
+  SCHEMA_ENTITIES_TITLE,
+  SCHEMA_POPULATIONS_HEADINGS,
+  SCHEMA_POPULATIONS_TITLE,
+  SCHEMA_REASONING_HEADINGS,
+  SCHEMA_REASONING_TITLE,
+  SCHEMA_RESULTS_HEADINGS,
+  SCHEMA_RESULTS_TITLE,
+} from "./docsSchemaSubpages";
 import { SKILL_DOC_TITLE, SKILL_HEADINGS } from "./docsSkill";
 import {
   EVAL_REPORT_SKILL_HEADINGS,
@@ -31,7 +41,7 @@ export interface DocPageMeta {
   /** Where the source link points when the page is not pinned to DOCS_COMMIT. */
   readonly sourceHref?: string;
   /** Optional folder grouping in the docs sidebar and index. */
-  readonly folder?: "skills";
+  readonly folder?: "skills" | "schema";
   /** True for evergreen pages that do not carry a commit/count pin banner. */
   readonly evergreen?: boolean;
 }
@@ -63,6 +73,47 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     summary:
       "The data model in plain language and exact fields: records, trials, paper results, evidence links, claims, decision aids and editions.",
     sections: SCHEMA_HEADINGS,
+    folder: "schema",
+    evergreen: true,
+  },
+  {
+    slug: "schema/entities",
+    source: "src/lib/kinds.ts",
+    title: SCHEMA_ENTITIES_TITLE,
+    summary:
+      "Enumerated entity constants with exact counts: entity kinds, statuses, relationship arrays, target roles, specificities and care protocol vocabularies.",
+    sections: SCHEMA_ENTITIES_HEADINGS,
+    folder: "schema",
+    evergreen: true,
+  },
+  {
+    slug: "schema/populations",
+    source: "src/lib/reasoning/situation/dimensions.ts",
+    title: SCHEMA_POPULATIONS_TITLE,
+    summary:
+      "Enumerated population, cohort and subgroup constants with counts, plus a searchable catalogue of all Situation dimensions and values.",
+    sections: SCHEMA_POPULATIONS_HEADINGS,
+    folder: "schema",
+    evergreen: true,
+  },
+  {
+    slug: "schema/results-and-endpoints",
+    source: "src/lib/paper-result.ts",
+    title: SCHEMA_RESULTS_TITLE,
+    summary:
+      "Enumerated PaperResult kinds, time origins, interval scales and every canonical endpoint grouped by endpoint family.",
+    sections: SCHEMA_RESULTS_HEADINGS,
+    folder: "schema",
+    evergreen: true,
+  },
+  {
+    slug: "schema/claims-and-reasoning",
+    source: "src/lib/reasoning/argument-schema.ts",
+    title: SCHEMA_REASONING_TITLE,
+    summary:
+      "Enumerated claim kinds, evidence-line inferences, transferability assumptions, defeater kinds/statuses, composition codes and decision card tones.",
+    sections: SCHEMA_REASONING_HEADINGS,
+    folder: "schema",
     evergreen: true,
   },
   {
@@ -70,8 +121,8 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     source: "docs/INGESTION.md",
     title: "Ingestion",
     summary:
-      "How a published paper becomes result rows with their source spans: pools, the ledger, the span verifier, the archive and the yield audit.",
-    sections: DOCS_HTML_HEADINGS["ingestion"] ?? [],
+      "How raw PDFs, supplements and JATS XML become verified result rows, structured backfill fields and reusable sidecars, provenance logs and archives.",
+    sections: [...(DOCS_HTML_HEADINGS["ingestion"] ?? []), ...INGESTION_BACKFILL_HEADINGS],
   },
   {
     slug: "argument-graph",
@@ -112,15 +163,6 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     summary:
       "Every evaluation command, its fixture, the floor it enforces and what it misses. Floors only rise.",
     sections: DOCS_HTML_HEADINGS["evals"] ?? [],
-  },
-  {
-    slug: "backfill",
-    source: "packages/convex-explorer/public/backfill.md",
-    sourceHref: "/backfill.md",
-    title: "Backfilling structured paper fields",
-    summary:
-      "How published papers get their structured result fields filled in: one low-cost read per paper, checks that drop what the paper cannot show, and a batch audit of what is left.",
-    sections: BACKFILL_HEADINGS,
   },
   {
     slug: "skills",
@@ -177,7 +219,12 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
 ];
 
 export function findDocPage(slug: string): DocPageMeta | undefined {
-  const normalized = slug === "skill" ? "skills/use-onco-graph" : slug;
+  const normalized =
+    slug === "skill"
+      ? "skills/use-onco-graph"
+      : slug === "backfill"
+        ? "ingestion"
+        : slug;
   return DOCS_PAGES.find(page => page.slug === normalized);
 }
 

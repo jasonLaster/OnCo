@@ -1805,11 +1805,18 @@ describe("Evidence reader rendering", () => {
     expect(evalsHtml).toContain("/docs-diagrams/evals-1.svg");
     expect(evalsHtml).not.toContain("/claims/docs/");
 
+    const ingestionHtml = renderToStaticMarkup(<DocsPage slug="ingestion" />);
+    expect(ingestionHtml).toContain('id="raw-sources-to-structured-data"');
+    expect(ingestionHtml).toContain('id="what-is-stored-for-reuse"');
+    expect(ingestionHtml).toContain("audit.ts --work DIR");
+    expect(ingestionHtml).toContain("backfill-archive");
+    expect(ingestionHtml).toContain("provenance.jsonl");
+    expect(ingestionHtml).toContain("/docs/schema");
+
+    // Legacy /docs/backfill resolves to /docs/ingestion
     const backfillHtml = renderToStaticMarkup(<DocsPage slug="backfill" />);
-    expect(backfillHtml).toContain('id="the-pipeline"');
+    expect(backfillHtml).toContain('id="raw-sources-to-structured-data"');
     expect(backfillHtml).toContain("audit.ts --work DIR");
-    expect(backfillHtml).toContain("Backfilling structured paper fields");
-    expect(backfillHtml).toContain("/docs/schema");
 
     // Multi-segment docs routes for the Skills folder and Schema page
     expect(parseEvidencePath("/docs/schema")).toEqual({
@@ -1833,6 +1840,32 @@ describe("Evidence reader rendering", () => {
     expect(schemaHtml).toContain("EvidenceLine");
     expect(schemaHtml).toContain("DecisionModel");
     expect(schemaHtml).toContain("convex-edition.lock.json");
+    expect(schemaHtml).toContain('class="jh-key"');
+    expect(schemaHtml).toContain('class="jh-num"');
+    expect(schemaHtml).toContain("/docs/schema/entities");
+    expect(schemaHtml).toContain("/docs/schema/populations");
+    expect(schemaHtml).toContain("/docs/schema/results-and-endpoints");
+    expect(schemaHtml).toContain("/docs/schema/claims-and-reasoning");
+
+    const schemaEntitiesHtml = renderToStaticMarkup(<DocsPage slug="schema/entities" />);
+    expect(schemaEntitiesHtml).toContain("Records and entities");
+    expect(schemaEntitiesHtml).toContain("Entity kinds (KINDS)");
+
+    const schemaPopulationsHtml = renderToStaticMarkup(<DocsPage slug="schema/populations" />);
+    expect(schemaPopulationsHtml).toContain("Populations, cohorts and subgroups");
+    expect(schemaPopulationsHtml).toContain("Situation dimensions");
+    expect(schemaPopulationsHtml).toContain("receptorStatus");
+    expect(schemaPopulationsHtml).toContain("CNS_ENVELOPES");
+
+    const schemaResultsHtml = renderToStaticMarkup(<DocsPage slug="schema/results-and-endpoints" />);
+    expect(schemaResultsHtml).toContain("Paper results and endpoints");
+    expect(schemaResultsHtml).toContain("relative-effect");
+    expect(schemaResultsHtml).toContain("overall-survival");
+
+    const schemaReasoningHtml = renderToStaticMarkup(<DocsPage slug="schema/claims-and-reasoning" />);
+    expect(schemaReasoningHtml).toContain("Claims, assumptions and decisions");
+    expect(schemaReasoningHtml).toContain("effect-homogeneity");
+    expect(schemaReasoningHtml).toContain("randomized-comparison");
 
     const skillsHtml = renderToStaticMarkup(<DocsPage slug="skills" />);
     expect(skillsHtml).toContain("Skills: using OnCo");

@@ -217,12 +217,12 @@ export type ChainView = {
  * the interval excluded no difference, and the GRADE tier of every claim citing the chain, recomputed on the as-of
  * graph. The demonstration of belief revision: IMbrave050 recurrence-free survival as of 2023 and as of 2026.
  */
-export function replayChain(g: ArgumentGraph, resultId: string, years: readonly AsOf[], opts: AsOfOptions = {}): ChainView[] {
+export function replayChain(g: ArgumentGraph, resultId: string, years: readonly AsOf[], opts: AsOfOptions = {}, viewAt?: (year: number) => ArgumentGraph): ChainView[] {
   const chain = chainOf(g, resultId);
   const citing = [...g.claims.values()].filter(c => c.evidence.some(l => l.result && chain.includes(l.result))).map(c => c.id).sort();
   return years.map(y => {
     const year = asOfYear(y);
-    const view = argumentGraphAsOf(g, year, opts);
+    const view = viewAt?.(year) ?? argumentGraphAsOf(g, year, opts);
     const head = [...chain].reverse().find(rid => view.results.has(rid));
     const r = head ? clinical(view.results.get(head)) : undefined;
     const lower = r?.confidenceInterval?.lower, upper = r?.confidenceInterval?.upper;

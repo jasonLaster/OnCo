@@ -43,7 +43,7 @@ export type V6Outcome = { pass: boolean; detail: string };
  * not state a dimension, an engine rule in a file another wave owns). `soft`: a quality score, counted against the axis
  * but not a release gate (sentence length, schema words in corpus prose). Neither is ever scored as a pass.
  */
-export type V6Check = { axis: V6Axis; name: string; run: (g: ArgumentGraph) => V6Outcome; knownGap?: string; soft?: true };
+export type V6Check = { axis: V6Axis; name: string; run: (g: ArgumentGraph, viewAt?: (year: number) => ArgumentGraph) => V6Outcome; knownGap?: string; soft?: true };
 export type V6Step = { label: string; model: string; patient: Situation; board?: BoardOptions };
 export type V6Trajectory = { id: number; slug: string; title: string; steps: V6Step[]; checks: V6Check[] };
 
@@ -221,8 +221,8 @@ function contextFinding(name: string, modelId: string, patient: Situation, optio
 function revision(name: string, resultId: string, expected: [year: number, head: string | null, excludesNull?: boolean][]): V6Check {
   return {
     axis: "belief-revision", name,
-    run: g => {
-      const views = replayChain(g, resultId, expected.map(e => e[0]));
+    run: (g, viewAt) => {
+      const views = replayChain(g, resultId, expected.map(e => e[0]), {}, viewAt);
       const bad: string[] = [];
       const seen: string[] = [];
       expected.forEach(([year, head, excl], i) => {
@@ -240,8 +240,8 @@ function revision(name: string, resultId: string, expected: [year: number, head:
 function tierAsOf(name: string, claim: string, year: number, relation: "unborn" | "same" | "changed"): V6Check {
   return {
     axis: "belief-revision", name,
-    run: g => {
-      const view = argumentGraphAsOf(g, year);
+    run: (g, viewAt) => {
+      const view = viewAt?.(year) ?? argumentGraphAsOf(g, year);
       const then = view.gradeClaim(claim).tier, now = g.gradeClaim(claim).tier;
       const unborn = asOfReportOf(view)?.unborn.includes(claim) ?? false;
       if (relation === "unborn") return ok(unborn && then === "untested", `${claim} as of ${year}: ${unborn ? "not yet evidenced" : "evidenced"}, ${then}; today ${now}`);
@@ -877,11 +877,19 @@ const pct = (a: number, b: number) => (b ? Math.round((1000 * a) / b) / 10 : 0);
 /** Run every trajectory against a graph (the real one by default), and score it. */
 export function runEvalV6(g: ArgumentGraph = argumentGraph()): V6Report {
   const checks: V6CheckResult[] = [];
+  // A year has one publication cutoff for this graph. Reuse that
+  // immutable view across trajectories, but never across evaluations.
+  const snapshots = new Map<number, ArgumentGraph>();
+  const viewAt = (year: number) => {
+    let view = snapshots.get(year);
+    if (!view) snapshots.set(year, view = argumentGraphAsOf(g, year));
+    return view;
+  };
   const trajectories = v6Trajectories();
   for (const t of trajectories) {
     for (const c of t.checks) {
       let out: V6Outcome;
-      try { out = c.run(g); } catch (e) { out = { pass: false, detail: `threw: ${(e as Error).message}` }; }
+      try { out = c.run(g, viewAt); } catch (e) { out = { pass: false, detail: `threw: ${(e as Error).message}` }; }
       checks.push({ trajectory: t.id, axis: c.axis, name: c.name, pass: out.pass, detail: out.detail, ...(c.knownGap ? { knownGap: c.knownGap } : {}), ...(c.soft ? { soft: true as const } : {}) });
     }
   }

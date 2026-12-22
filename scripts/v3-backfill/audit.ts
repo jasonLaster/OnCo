@@ -1,7 +1,8 @@
 /** node_modules/.bin/tsx scripts/v3-backfill/audit.ts --work DIR [--items sample.json] [--model anthropic/claude-sonnet-5.6] [--effort medium]
  * Audits DIR/sample.json (from sample.ts) with Anthropic Message Batches (ANTHROPIC_API_KEY, else through the AI Gateway) at half the standard
  * price and with no completion time promised under 24 h. The first run submits and records DIR/audit-batch.json; later
- * runs poll it. When it has ended, DIR/audit.json holds a grade per item. A missing grade is not a pass. */
+ * runs poll it. When it has ended, DIR/audit.json holds a grade per item and
+ * DIR/reject-audit.json the values to leave out (P1, or no grade): run check.ts --write --audited again. */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -37,17 +38,35 @@ async function main() {
             { type: "text", text: `## ITEMS\n${JSON.stringify(part)}\nReply with the JSON object now.` }] }] } };
       });
     });
-    const body = { requests }, key = createHash("sha256").update(JSON.stringify(body)).digest("hex");
-    const batch = await (await messages("/v1/messages/batches", { body, headers: { "Idempotency-Key": key } })).json();
-    writeFileSync(stateFile, JSON.stringify({ id: batch.id, direct: !!process.env.ANTHROPIC_API_KEY, model, effort, requests: requests.length, items: items.length, submitted: new Date().toISOString() }, null, 1));
-    console.log("submitted", batch.id, requests.length, "requests,", items.length, "items; run again to collect");
+    // The Gateway takes 4.5 MB a call and Anthropic 256 MB and 100,000 requests, so a large round goes as several batches.
+    const limit = process.env.ANTHROPIC_API_KEY ? 200e6 : 4e6, groups: typeof requests[] = [[]];
+    let size = 0;
+    for (const r of requests) {
+      const bytes = Buffer.byteLength(JSON.stringify(r));
+      if (size + bytes > limit && groups[groups.length - 1].length) { groups.push([]); size = 0; }
+      groups[groups.length - 1].push(r);
+      size += bytes;
+    }
+    const ids: string[] = [];
+    for (const group of groups) {
+      const body = { requests: group }, key = createHash("sha256").update(JSON.stringify(body)).digest("hex");
+      ids.push((await (await messages("/v1/messages/batches", { body, headers: { "Idempotency-Key": key } })).json()).id);
+      // Written after each batch, so an interrupted submission is not paid for twice without being seen.
+      writeFileSync(stateFile, JSON.stringify({ ids, complete: ids.length === groups.length, direct: !!process.env.ANTHROPIC_API_KEY, model, effort,
+        requests: requests.length, items: items.length, submitted: new Date().toISOString() }, null, 1));
+    }
+    console.log("submitted", ids.length, "batches,", requests.length, "requests,", items.length, "items; run again to collect");
     return;
   }
   const state = JSON.parse(readFileSync(stateFile, "utf8"));
   if (!!state.direct !== !!process.env.ANTHROPIC_API_KEY) throw Error(`Collect with the key it was submitted with: ${state.direct ? "ANTHROPIC_API_KEY" : "AI_GATEWAY_API_KEY"}`);
-  const batch = await (await messages(`/v1/messages/batches/${state.id}`)).json();
-  if (batch.processing_status !== "ended") return console.log(batch.processing_status, batch.request_counts);
-  const lines = (await (await messages(`/v1/messages/batches/${state.id}/results`)).text()).split("\n").filter(Boolean).map(l => JSON.parse(l));
+  if (!state.complete) throw Error("Submission was interrupted: delete audit-batch.json to submit again");
+  const lines = [];
+  for (const id of state.ids as string[]) {
+    const batch = await (await messages(`/v1/messages/batches/${id}`)).json();
+    if (batch.processing_status !== "ended") return console.log(batch.processing_status, batch.request_counts);
+    lines.push(...(await (await messages(`/v1/messages/batches/${id}/results`)).text()).split("\n").filter(Boolean).map(l => JSON.parse(l)));
+  }
   const grades: Record<string, { grade: string; why?: string }> = {};
   const tokens = { input: 0, cacheWrite: 0, cacheRead: 0, output: 0 };
   for (const line of lines) {
@@ -62,6 +81,12 @@ async function main() {
   const cost = (tokens.input + tokens.cacheWrite * 1.25 + tokens.cacheRead * 0.05 + tokens.output * 5) / 1e6;
   const graded = items.map(i => ({ ...i, key: itemKey(i), ...(grades[itemKey(i)] ?? { grade: "missing" }) }));
   writeFileSync(join(work, "audit.json"), JSON.stringify({ ...state, tokens, cost, items: graded }, null, 1));
+  // What check.ts reads: a value graded P1, or not graded at all, is not written on its next run.
+  const rejected: Record<string, string[][]> = {};
+  for (const x of graded as unknown as (Item & { grade: string; target: string; id?: string; field?: string; table?: string; variable?: string; level?: string; arm?: string })[])
+    if (x.grade !== "OK" && x.grade !== "P2") (rejected[x.pmid] ??= []).push(x.target === "baseline" ?
+      ["baseline", [x.table, x.variable, x.level, x.arm].join(" | ")] : [x.target, x.id!, x.field!]);
+  writeFileSync(join(work, "reject-audit.json"), JSON.stringify(rejected, null, 1));
   const count = (g: string) => graded.filter(x => x.grade === g).length;
   console.log({ ok: count("OK"), p2: count("P2"), p1: count("P1"), missing: count("missing"), cost: +cost.toFixed(3), tokens });
 }

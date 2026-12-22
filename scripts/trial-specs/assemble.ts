@@ -8,7 +8,7 @@ import { z } from "zod";
 import { convexEdition } from "../../src/lib/convex-edition";
 import { CNS_ENVELOPES, DecisionGateSchema, type DecisionGate } from "../../src/lib/reasoning/argument-schema";
 import {
-  ArmSpecSchema, AuthoredProtocolSpecSchema, BiomarkerGateSchema, CrossoverSchema, DiseaseGatesSchema,  
+  ArmSpecSchema, AuthoredProtocolSpecSchema, BiomarkerGateSchema, CrossoverSchema, DiseaseGatesSchema,
   protocolSpecNumberGrounding, quoteFigures, ScheduleSchema, TherapyRuleSchema, type ProtocolSource, type ProtocolSpec,
 } from "../../src/lib/reasoning/protocol-spec";
 import { unescaped, type Arm, type Input } from "./inputs";

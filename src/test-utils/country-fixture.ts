@@ -2,8 +2,7 @@ import { GLOBOCAN } from "@/lib/globocan";
 import type { Cell, GlobocanCountry } from "@/lib/globocan-core";
 import type { InstitutionInput } from "@/lib/schema";
 import { CTGOV_COUNTRY, ISO3_TO_ISO2 } from "@/data/country-codes";
-import { institutions } from "@/data/institutions";
-import { TRIAL_PARTICIPATION } from "@/data/trial-participation";
+import { ALL_INPUTS } from "@/data";
 import { TRIAL_SITES } from "@/data/trial-sites";
 
 /**
@@ -18,7 +17,7 @@ import { TRIAL_SITES } from "@/data/trial-sites";
  * the trials table and its paged file, the search index.
  *
  * Import this file FIRST in a test file, before anything that reads the data: src/lib/country-pages.ts builds its
- * code map when it loads, and src/data/index.ts joins trial captures to trial records when it loads. Vitest gives each
+ * code map when it loads, and the graph parses the already joined edition records on first access. Vitest gives each
  * test file its own modules, so nothing leaks into another file.
  *
  * The codes are from the ranges ISO 3166 leaves for private use (alpha-2 XA to XZ, alpha-3 XAA to XZZ, numeric 900 to
@@ -68,19 +67,20 @@ for (const [iso2, c] of TERRITORIES) {
 
 // Trials: the first captures in the file whose recruiting-site list is held are given a site in a fixture territory.
 // Which trials they are does not matter; the tests compare the page with what the same data functions return.
-const captured = Object.entries(TRIAL_PARTICIPATION).filter(([, readings]) => readings.length > 0 && readings.every((r) => TRIAL_SITES[r.nct]));
+const captured = ALL_INPUTS.flatMap(t => t.kind === "trial" && t.participation?.length &&
+  t.participation.every(r => TRIAL_SITES[r.nct]) ? [t.participation] : []);
 if (captured.length < BAY_TRIALS + COAST_TRIALS) throw new Error("too few trial captures for the fixture territories");
 const place = (from: number, count: number, name: string) => {
-  for (const [, readings] of captured.slice(from, from + count)) readings[0].countries = [...(readings[0].countries ?? []), name];
+  for (const readings of captured.slice(from, from + count)) readings[0].countries = [...(readings[0].countries ?? []), name];
 };
 place(0, BAY_TRIALS, "Fixture Bay");
 place(BAY_TRIALS, COAST_TRIALS, "Fixture Coast");
 // One of Fixture Bay's trials has two recruiting sites in its one town, so the "recruiting here" count is not zero.
-TRIAL_SITES[captured[0][1][0].nct].countries[FIXTURE_BAY] = [["Fixture Harbour", 2]];
+TRIAL_SITES[captured[0][0].nct].countries[FIXTURE_BAY] = [["Fixture Harbour", 2]];
 
 const hospital: InstitutionInput = {
   kind: "institution", asOf: "2026-11-16", id: FIXTURE_INSTITUTION, name: "Fixture Bay General Hospital", city: "Fixture Harbour", country: FIXTURE_BAY, lat: 0, lng: 0, institutionType: "hospital",
   tldr: "A hospital that does not exist, in a territory that does not exist: a test fixture for the automatic country page.",
   summary: "Fixture Bay General Hospital is a test fixture. It exists only while the tests of the automatic country page run, so that the page has an institution to list for a territory with no deep dive.",
 };
-institutions.push(hospital);
+ALL_INPUTS.push(hospital);

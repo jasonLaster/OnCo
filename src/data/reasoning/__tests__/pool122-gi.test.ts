@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { backfillSpikeSources, SPIKE_FILES } from "../../../../scripts/spike-sources";
+import { ALL_INPUTS } from "@/data";
+import { backfillSpikeSources } from "../../../../scripts/spike-sources";
 import { argumentGraph } from "@/data/reasoning";
 import { reviewResultNumbers } from "@/lib/paper-result";
 import { corpusYieldReport } from "@/lib/reasoning/ingestion-corpus";
@@ -20,7 +21,7 @@ describe("Pool 122 GI full text", () => {
   it("supplements the four existing publications and wires every result", () => {
     expect(Object.keys(pool122Results).sort()).toEqual(Object.keys(owners).sort());
     for (const [pmid, pmcid, count, slice] of expected) {
-      const papers = SPIKE_FILES[owners[pmid]].entities.filter(e => e.kind === "paper" && e.pmid === pmid);
+      const papers = ALL_INPUTS.filter(e => e.kind === "paper" && e.pmid === pmid);
       expect(papers, pmid).toHaveLength(1);
       const audit = report.papers.find(p => p.pmid === pmid);
       expect(audit, pmid).toMatchObject({

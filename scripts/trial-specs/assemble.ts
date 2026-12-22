@@ -12,11 +12,14 @@ import {
   protocolSpecNumberGrounding, quoteFigures, ScheduleSchema, TherapyRuleSchema, type ProtocolSource, type ProtocolSpec,
 } from "../../src/lib/reasoning/protocol-spec";
 import { unescaped, type Arm, type Input } from "./inputs";
+import { codeCopy } from "./limits";
+import { narrows } from "./narrows";
 import { arg, trialsWithPapers } from "./shared";
 
 export type Item = { field: string; value?: unknown; quote: string; src: "registry" | "paper"; exclusive?: boolean };
 export type Reading = { items: Item[]; pivotal?: number | null };
-export type Value = { trialId: string; path: string; value: unknown; quote: string; src: string };
+/** `code` marks a value code copied from the registry, with no model. */
+export type Value = { trialId: string; path: string; value: unknown; quote: string; src: string; code?: boolean };
 type Claim = { id: string; evidence?: { result?: string }[] };
 
 const flat = (s: string) => unescaped(s).replace(/\s+/g, " ").trim();
@@ -88,6 +91,7 @@ export function assemble(input: Input, reading: Reading, name: string) {
   const texts = { registry: flat(input.registry?.text ?? ""), paper: flat(input.paper?.text ?? "") };
   const exclusionAt = texts.registry.search(/exclusion criteria|key exclusion|exclusion:/i);
   const sources: ProtocolSource[] = [];
+  let coding = true;
   const cite = (path: string, quote: string, src: "registry" | "paper", value: unknown) => {
     const nct = input.registry?.nct, paper = input.paper;
     const url = src === "registry" ? `https://clinicaltrials.gov/study/${nct}` :
@@ -101,7 +105,7 @@ export function assemble(input: Input, reading: Reading, name: string) {
         url, text: quote, checkedOn: input.checkedOn, supports: [path],
         ...(inEligibility && exclusionAt >= 0 && { section: at >= exclusionAt ? "exclusion" as const : "inclusion" as const }) });
     }
-    values.push({ trialId: input.trialId, path, value, quote, src });
+    values.push({ trialId: input.trialId, path, value, quote, src, ...(coding && { code: true }) });
   };
 
   if (!input.registry) gaps.push("No registry record.");
@@ -146,7 +150,16 @@ export function assemble(input: Input, reading: Reading, name: string) {
   }
 
   const paths = new Map<number, string>(), seen = new Set<string>();
-  items.forEach((item, index) => {
+  const copied = input.registry ? codeCopy(input.registry.text) : undefined;
+  if (copied?.why) gaps.push(`No criterion is copied by code: ${copied.why}.`);
+  else if (copied?.left) gaps.push(`${copied.left} eligibility items were not copied: code could not file them without narrowing.`);
+  const own: Item[] = copied?.items ?? [];
+  const hasCriteria = own.some(i => i.field === "criterion");
+  // Code's items first, so the reader never fills a field code has filled; where code copied the lists, its criteria repeat them.
+  const queue = [...own.map((item, i) => ({ item, index: -1 - i })),
+    ...items.flatMap((item, index) => hasCriteria && item.field === "criterion" ? [] : [{ item, index }])];
+  queue.forEach(({ item, index }) => {
+    coding = index < 0;
     const { field, value, src } = item;
     const quote = typeof item.quote === "string" ? flat(item.quote) : "";
     const drop = (why: string) => void dropped.push({ field, why, quote: quote.slice(0, 200) });
@@ -161,11 +174,17 @@ export function assemble(input: Input, reading: Reading, name: string) {
     const inclusion = src === "registry" && exclusionAt >= 0 && texts.registry.indexOf(quote) < exclusionAt;
     const exclusion = src === "registry" && exclusionAt >= 0 && texts.registry.indexOf(quote) >= exclusionAt;
     const polarity = (rule: unknown) => (rule === "required" && exclusion) || (rule === "excluded" && inclusion && !NEGATES.test(quote));
+    // A typed rule the reader cut narrower than its source is not kept.
+    const narrower = (path: string, entry: unknown) => coding ? undefined : narrows(path, entry, quote, input.registry?.text ?? "");
     const add = (list: unknown[], path: string, entry: unknown) => {
+      const why = narrower(path, entry);
+      if (why) return drop(why);
       const at = `${path}[${list.length}]`;
       list.push(entry); paths.set(index, at); cite(at, quote, src, entry);
     };
     const one = (path: string, entry: unknown) => {
+      const why = narrower(path, entry);
+      if (why) return drop(why);
       if (seen.has(path)) return drop("a second value for a single field");
       seen.add(path);
       const parts = path.split(".");
@@ -238,6 +257,11 @@ export function assemble(input: Input, reading: Reading, name: string) {
     } else drop("unknown field");
   });
 
+  coding = false;
+  // A list whose every entry a gate dropped is absent, not empty.
+  for (const [holder, key] of [[spec, "therapyRules"], [spec, "biomarkerGates"], [spec.diseaseGates, "otherCriteria"],
+    ...(spec.arms ?? []).map((arm: object) => [arm, "schedules"])]) if (holder?.[key]?.length === 0) delete holder[key];
+  if (spec.diseaseGates && !Object.keys(spec.diseaseGates).length) delete spec.diseaseGates;
   const kind = design ?? spec.design;
   delete spec.design;
   if (!kind) return { spec: undefined, gaps: [...gaps, "Trial design unknown, so no spec."], dropped, values: [] as Value[], pivotal: undefined };

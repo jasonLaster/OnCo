@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { codeCopy } from "./limits";
+import { narrows } from "./narrows";
+
+const record = (inclusion: string, exclusion = "* Prior gene therapy") =>
+  `Title: A trial\n## Eligibility criteria\nInclusion Criteria:\n\n${inclusion}\n\nExclusion Criteria:\n\n${exclusion}`;
+const typed = (text: string) => Object.fromEntries(codeCopy(text).items.filter(i => i.field !== "criterion").map(i => [i.field, [i.value, i.exclusive]]));
+const criteria = (text: string) => codeCopy(text).items.filter(i => i.field === "criterion").map(i => [i.value, i.quote]);
+
+describe("codeCopy", () => {
+  it("copies each item whole, under the list it stands in", () => {
+    expect(criteria(record("* Measurable disease:\n\n  * by RECIST 1.1\n* Prior therapy is allowed", "* Active infection, except hepatitis B\n* Patients with treated metastases are eligible"))).toEqual([
+      ["required", "Measurable disease: * by RECIST 1.1"], ["excluded", "Active infection, except hepatitis B"]]);
+    expect(codeCopy(record("* Prior therapy is allowed")).left).toBe(1);
+  });
+  it("types a limit only when the item is that limit", () => {
+    expect(typed(record("* ECOG performance status of 0 to 1 at screening\n* LVEF > 50% by echocardiogram\n* Creatinine clearance ≥ 60 mL/min (Cockcroft-Gault formula)", "* QTcF > 470 msec"))).toEqual({
+      "fitness.ecogMax": [1, undefined], "cardiac.lvefMin": [50, true], "renal.minCrCl": [60, false], "cardiac.qtcFMaxMs": [{ male: 470, female: 470, exclusive: false }, undefined] });
+    for (const item of ["ECOG 0-1, or 2 if caused by the tumour", "ECOG 0-1 for patients under 75", "Serum creatinine ≤ 1.5 x ULN or creatinine clearance ≥ 50 mL/min", "eGFR ≥ 50 mL/min"])
+      expect(typed(record(`* ${item}`))).toEqual({});
+  });
+  it("types nothing when a second place speaks of the same thing", () => {
+    expect(typed(record("* ECOG 0-1", "* ECOG 2 with liver metastases"))).toEqual({});
+    expect(typed("Summary: ECOG 0-2 patients\n" + record("* ECOG 0-1"))).toEqual({});
+  });
+  it("leaves a record with cohorts, and what follows a sub-heading", () => {
+    expect(codeCopy(record("* Cohort A: PD-L1 positive")).items).toEqual([]);
+    expect(criteria(record("* Measurable disease\n\nSecond-line patients\n\n* Progression on platinum", ""))).toEqual([["required", "Measurable disease"]]);
+  });
+});
+
+describe("narrower than the source", () => {
+  it("copies no conditional or reversed item, and keeps an alternative with what it is the alternative to", () => {
+    expect(criteria(record("* Creatinine within normal limits\n* Or GFR above 70\n* Tissue as much as possible", "* Women must have a negative test"))).toEqual([["required", "Creatinine within normal limits * Or GFR above 70"]]);
+    expect(codeCopy(record("* Phase Ⅰb: measurable disease")).items).toEqual([]);
+  });
+  it("keeps a typed rule only when the whole item carries no condition", () => {
+    const registry = "* Prior gene therapy\n* Any prior chemotherapy for the current cancer\n* Active CNS metastases.";
+    expect(narrows("therapyRules", {}, "Prior gene therapy", registry)).toBeUndefined();
+    expect(narrows("therapyRules", {}, "Any prior chemotherapy for the current cancer", registry)).toBeDefined();
+    expect(narrows("therapyRules", {}, "Prior gene", registry)).toBeDefined();
+    expect(narrows("cns.policy", "excluded", "Active CNS metastases.", registry)).toBeDefined();
+    expect(narrows("cns.policy", "excluded", "Known brain metastases", registry)).toBeUndefined();
+  });
+});

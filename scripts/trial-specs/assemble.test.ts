@@ -53,7 +53,7 @@ describe("trial spec gates", () => {
     const listed = input();
     listed.registry!.text = text.replace("* Prior radiotherapy", "* " + quote);
     expect(assemble(listed, { items: [{ field: "therapy", value: { agentOrClass: "radiotherapy", phase: "prior", rule: "excluded" }, quote, src: "registry" }] }, "T1")
-      .spec?.diseaseGates?.otherCriteria).toEqual([{ criterion: quote, requirement: "excluded" }]);
+      .spec?.diseaseGates?.otherCriteria).toContainEqual({ criterion: quote, requirement: "excluded" });
   });
 
   it("records no organ limit that the paper excuses", () => {
@@ -61,8 +61,21 @@ describe("trial spec gates", () => {
     expect(excusesOrganLimit(paper)).toBe(true);
     expect(excusesOrganLimit("The risk of heart failure cannot be removed.")).toBe(false);
     const { spec, gaps } = read([{ field: "criterion", value: "excluded", quote: "Renal failure (creatinine twice normal)" }], paper);
-    expect(spec?.diseaseGates).toBeUndefined();
+    expect(JSON.stringify(spec?.diseaseGates)).not.toContain("Renal failure");
     expect(gaps.join()).toContain("excuses an organ-function limit");
+  });
+
+  it("marks what code copied, and takes no criterion from the reader where code copied the lists", () => {
+    const { values, spec } = read([{ field: "criterion", value: "required", quote: "HER2-positive disease" }, { field: "fitness.ecogMax", value: 1, quote: "ECOG performance status 0 or 1" }]);
+    expect(values.filter(v => v.path === "fitness.ecogMax")).toEqual([expect.objectContaining({ code: true })]);
+    expect(spec?.diseaseGates?.otherCriteria?.filter(c => c.criterion === "HER2-positive disease")).toHaveLength(1);
+    expect(values.every(v => v.code)).toBe(true);
+  });
+
+  it("leaves no empty list where a gate dropped every typed rule", () => {
+    const { spec, dropped } = read([{ field: "therapy", value: { agentOrClass: "radiotherapy", phase: "prior", rule: "excluded" }, quote: "Prior radio" }]);
+    expect(dropped.map(d => d.why)).toContain("a therapy rule cut from a longer item");
+    expect(spec?.therapyRules).toBeUndefined();
   });
 
   it("records no registry age that binds only some patients", () => {

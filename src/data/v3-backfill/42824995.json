@@ -1,0 +1,72 @@
+{
+ "pmid": "42824995",
+ "pmcid": "PMC13628557",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-b901e84d8858cacc",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 80.3,
+     "scale": "months"
+    }
+   },
+   "basis": "quoted",
+   "quote": "At a median follow‐up of 80.3 months (IQR: 63.1–99.9), 44 of the 143 patients treated on trial had relapsed and 16 patients had died without relapse reported (including 1 phase 1 induction death), providing 60 EFS events; the median EFS had not been reached in either arm."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-b901e84d8858cacc",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 60
+   },
+   "basis": "quoted",
+   "quote": "providing 60 EFS events; the median EFS had not been reached in either arm."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-5da762491b3af8c1",
+   "field": "timeOrigin",
+   "value": "randomization",
+   "basis": "inferred",
+   "quote": "EFS, OS, and NRM times were measured from the date of random assignment until the date of event"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-8792901385c4aae5",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Diagnostic samples (N = 133) were analyzed for mutations in NOTCH1, FBXW7, NRAS, KRAS, and PTEN"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-72e34794e02e22ed",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Diagnostic samples (N = 133) were analyzed for mutations in NOTCH1, FBXW7, NRAS, KRAS, and PTEN"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-8792901385c4aae5",
+   "field": "timing.at",
+   "value": "pre-treatment",
+   "basis": "inferred",
+   "quote": "Diagnostic samples were analyzed for level of differentiation arrest by analysis of the TCRg locus"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-72e34794e02e22ed",
+   "field": "timing.at",
+   "value": "pre-treatment",
+   "basis": "inferred",
+   "quote": "Diagnostic samples were analyzed for level of differentiation arrest by analysis of the TCRg locus"
+  }
+ ]
+}

@@ -531,27 +531,6 @@
     },
     {
       "kind": "claim",
-      "key": "iml-gallium-pfs",
-      "slice": "indolent-mantle-lymphoma",
-      "oldSha256": "4ba99a46add8b1c6e903fc0964275c03a3563525e2f3862245914bf62d54454e",
-      "newSha256": "5cb008e49baff736d75eb53e7ae74c17a84d04f2fe23513627e05688fa6795d9"
-    },
-    {
-      "kind": "claim",
-      "key": "followup-iml-gallium-pfs",
-      "slice": "indolent-mantle-lymphoma",
-      "oldSha256": "b373a91c79272ce3c6ef8f1a11a0708cacc5aa8d33e87c35518a56c2cb7ff8ce",
-      "newSha256": "9cbeef2fb231e06061ebf249815b188733e03d5fc519f97845193bd6dc4f02be"
-    },
-    {
-      "kind": "claim",
-      "key": "p184-gallium-higher-claim",
-      "slice": "indolent-mantle-lymphoma",
-      "oldSha256": "6a65d6650091a6e5af44a0b2dc3d6789591c4d022b7834968e5bfdd77d79b378",
-      "newSha256": "62766c404f93aca9d06ae6269d1e998d05cb02c97a57f44b6ecd6789a3712659"
-    },
-    {
-      "kind": "claim",
       "key": "31221782-pollux-itt-pfs-hr-claim",
       "slice": "myeloma-treatment",
       "oldSha256": "e018e64e480b9f86a67db1fa7a91b1c4844bf1e38fd2f295cd3e08dff663f135",
@@ -710,62 +689,6 @@
       "slice": "gastric-gej-treatment",
       "oldSha256": "6dc69fb1dcd72981090d96cc867a031e36eff3c0c79b6175b4059bf3a9b760d4",
       "newSha256": "6f634585615b1b2f0baa6e35df2fd5cf88e1700f68fe2fa78aabe2a3ea7d8a12"
-    },
-    {
-      "kind": "claim",
-      "key": "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor",
-      "slice": "rcc-treatment",
-      "oldSha256": "9fce59629d2fab8e165c41a09a5b396505be4af1cf1a5ef8c7495458ae2ae3d5",
-      "newSha256": "c107b43fd3936c9c6f63a9eb78857931041153a931e79d4ea42a6413ec9a90d2"
-    },
-    {
-      "kind": "claim",
-      "key": "p150-cm214-os-itt-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "32d436e00ae9d555f396e0e6186e0e3898828a253f1c3729dc193952caaf0ecb",
-      "newSha256": "10fd480c3aa8dea0e956cf9cc6ef828509884533d17b718ff2ef6dd858cb7c4a"
-    },
-    {
-      "kind": "claim",
-      "key": "35383908-ip-os-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "83d5b22cbe4f2b29cc4a5e5f14c0fc2795dde9c0897016104410a855a0f9880f",
-      "newSha256": "7d2bdbeb1759306bb92b86b5159c3af3ab7a6f1e8987e2bae2d95238bc90ee49"
-    },
-    {
-      "kind": "claim",
-      "key": "p194-cm-pfs-ip-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "e954e8921cf7285132a1eed9ea3a05249dd495b0769d828a944c2be01916acdb",
-      "newSha256": "95a3235262d9e3406a2faaa1303c052d0cf3e262a3c547f8f0e14dbf21af1724"
-    },
-    {
-      "kind": "claim",
-      "key": "p194-cm-inv-itt-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "34c09c06a6036307d77227293638d80f731089ac2538dddafb0ab2d42cf67389",
-      "newSha256": "235a00a3265052bf2aec28d113a3d5c5f8632cb6590213e11cb66deb9683e6a7"
-    },
-    {
-      "kind": "claim",
-      "key": "p194-cm-inv-ip-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "1e436c2894dfd9da70d0d7672392087c6287cb3d62717dd09a4b9ff234962d29",
-      "newSha256": "608c0382d6850724c59428e52f8a7615214ec81564c547441ed6b42eedd42cb0"
-    },
-    {
-      "kind": "claim",
-      "key": "35383908-ip-pfs-claim",
-      "slice": "rcc-treatment",
-      "oldSha256": "b39372b4d46126275d285f28c8a922880f10ed10c0dbde43c7a50525f83454ed",
-      "newSha256": "91fbee412a0903b3d9994cdc962c41fd9a24c98ddc7003c7082cfd1e1ceb2994"
-    },
-    {
-      "kind": "claim",
-      "key": "31785830-hr-0-claim",
-      "slice": "breast-radiotherapy",
-      "oldSha256": "4b72517a607677c39f41150d6fc89d69722d175abe748cee2f63499cba03d4dc",
-      "newSha256": "91abff30109599a53339867f882c1f03758bf5a1312684022432e677463d089d"
     },
     {
       "kind": "claim",
@@ -3274,33 +3197,6 @@
       "label": "p2"
     },
     {
-      "id": "iml-gallium-pfs",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "Figure 2 and Results, Chinese subgroup: HR 0.35 and 0.29, same direction as the overall claim; wide intervals are not evidence against it",
-      "before": "two disputes lines from the Chinese-subgroup PFS results",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "followup-iml-gallium-pfs",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "Figure 2 and Results, Chinese subgroup: HR 0.35 and 0.29, same direction as the overall claim; wide intervals are not evidence against it",
-      "before": "two disputes lines from the Chinese-subgroup PFS results",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p184-gallium-higher-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "Figure 2 and Results, Chinese subgroup: HR 0.35 and 0.29, same direction as the overall claim; wide intervals are not evidence against it",
-      "before": "two disputes lines from the Chinese-subgroup PFS results",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
       "id": "31221782-pollux-itt-pfs-hr",
       "kind": "paper-result",
       "severity": "P2",
@@ -3604,96 +3500,6 @@
       "source": "TAGS Supplement 1 jamaoncol-6-e193531-s001.pdf pp. 63–64, §§13.2.1, 13.2.2, 13.2.3.3",
       "before": "not-stated",
       "after": "randomization; Time to ECOG deterioration is the time from randomization to the first ECOG score of 2 or higher (Supplement 1 p. 64, §13.2.3.3)",
-      "label": "p2"
-    },
-    {
-      "id": "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-os-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p150-cm214-os-itt-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-os-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "35383908-ip-os-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-os-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p194-cm-pfs-ip-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-pfs-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p194-cm-inv-itt-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-pfs-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p194-cm-inv-ip-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-pfs-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "35383908-ip-pfs-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-ip-pfs-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p150-cm214-os-itt-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-itt-os-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "p194-cm-inv-itt-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "CheckMate 214 Japanese analysis (PMC6978670): exploratory regional estimates do not show heterogeneity against other populations, cuts or assessors; no interaction test is reported",
-      "before": "disputes line from 31633185-itt-pfs-hr",
-      "after": "removed",
-      "label": "p2"
-    },
-    {
-      "id": "31785830-hr-0-claim",
-      "kind": "claim.evidence",
-      "severity": "P2",
-      "source": "SECRAB Table 3 and footnote (PMC7005671): CMF subgroup HR 0.70 (0.44–1.13) has the same direction; the interval does not contradict the overall HR 0.62; the paper reports no evidence the effect varied by regimen",
-      "before": "disputes line from 31785830-hr-3",
-      "after": "removed",
       "label": "p2"
     },
     {

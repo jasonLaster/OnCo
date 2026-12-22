@@ -1,0 +1,442 @@
+{
+ "pmid": "41968137",
+ "pmcid": "PMC13071078",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-9a6ee0715c5139b7",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 218
+   },
+   "basis": "quoted",
+   "quote": "The primary endpoint was analyzed after 218 rPFS events (135 in the deutenzalutamide arm and 83 in the placebo arm) had occurred."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-58521c002c6ee5dc",
+   "field": "maturity",
+   "value": {
+    "eventsObserved": 218
+   },
+   "basis": "quoted",
+   "quote": "The primary endpoint was analyzed after 218 rPFS events (135 in the deutenzalutamide arm and 83 in the placebo arm) had occurred."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-a1a0da45a45d5c42",
+   "field": "dataCut",
+   "value": "2023-02-28",
+   "basis": "quoted",
+   "quote": "The data cutoff for final OS analysis was February 28, 2023."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ffdbe49e2f6c9eaa",
+   "field": "dataCut",
+   "value": "2023-02-28",
+   "basis": "inferred",
+   "quote": "The data cutoff for final OS analysis was February 28, 2023."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-cd052dc1b1fb4fe4",
+   "field": "dataCut",
+   "value": "2023-02-28",
+   "basis": "inferred",
+   "quote": "The data cutoff for final OS analysis was February 28, 2023."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-ffdbe49e2f6c9eaa",
+   "field": "maturity",
+   "value": {
+    "final": true,
+    "eventsObserved": 317
+   },
+   "basis": "inferred",
+   "quote": "The final OS analysis was conducted after 317 death events"
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-cd052dc1b1fb4fe4",
+   "field": "maturity",
+   "value": {
+    "final": true,
+    "eventsObserved": 317
+   },
+   "basis": "inferred",
+   "quote": "The final OS analysis was conducted after 317 death events"
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6a4bba5bd5503f66",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "quoted",
+   "quote": "The HR and 95% CI for the difference between treatment groups in rPFS were estimated using the stratified Cox regression model, including treatment as the explanatory variable. Analyses were performed on the intention-to-treat population."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-3359ec8c6e6a86b1",
+   "field": "analysisSet",
+   "value": "intention-to-treat",
+   "basis": "inferred",
+   "quote": "The HR and 95% CI for the difference between treatment groups in rPFS were estimated using the stratified Cox regression model, including treatment as the explanatory variable. Analyses were performed on the intention-to-treat population."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-43e95f3b126dbb21",
+   "field": "timeOrigin",
+   "value": "randomization",
+   "basis": "quoted",
+   "quote": "The primary endpoint was rPFS assessed by the investigator, defined as the time from randomization to death from any cause or the first objective evidence of radiographic disease progression"
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-3359ec8c6e6a86b1",
+   "field": "timeOrigin",
+   "value": "randomization",
+   "basis": "quoted",
+   "quote": "The primary endpoint was rPFS assessed by the investigator, defined as the time from randomization to death from any cause or the first objective evidence of radiographic disease progression"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-86e7a28190337196",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "The rPFS benefit was consistent across all prespecified subgroups, including age, presence of visceral metastases, and prior docetaxel treatment."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-86e7a28190337196",
+   "field": "timing.formedAt",
+   "value": "before-randomization",
+   "basis": "inferred",
+   "quote": "Randomization was stratified by visceral metastases and prior docetaxel treatment."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-86e7a28190337196",
+   "field": "timing.at",
+   "value": "randomization",
+   "basis": "inferred",
+   "quote": "Randomization was stratified by visceral metastases and prior docetaxel treatment."
+  },
+  {
+   "target": "baseline",
+   "variable": "Age group, n (%)",
+   "level": "< 75 years",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 193,
+   "percent": 69.9,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "< 75 years | 193 (69.9) | 85 (60.3) | 278 (66.7)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Age group, n (%)",
+   "level": "< 75 years",
+   "arm": "Placebo",
+   "n": 85,
+   "percent": 60.3,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "< 75 years | 193 (69.9) | 85 (60.3) | 278 (66.7)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Age group, n (%)",
+   "level": "≥ 75 years",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 83,
+   "percent": 30.1,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "≥ 75 years | 83 (30.1) | 56 (39.7) | 139 (33.3)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Age group, n (%)",
+   "level": "≥ 75 years",
+   "arm": "Placebo",
+   "n": 56,
+   "percent": 39.7,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "≥ 75 years | 83 (30.1) | 56 (39.7) | 139 (33.3)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Race or ethnicity, n (%)",
+   "level": "Han Chinese",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 270,
+   "percent": 97.8,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Han Chinese | 270 (97.8) | 137 (97.2) | 407 (97.6)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Race or ethnicity, n (%)",
+   "level": "Han Chinese",
+   "arm": "Placebo",
+   "n": 137,
+   "percent": 97.2,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Han Chinese | 270 (97.8) | 137 (97.2) | 407 (97.6)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Race or ethnicity, n (%)",
+   "level": "Others",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 6,
+   "percent": 2.2,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Others | 6 (2.2) | 4 (2.8) | 10 (2.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Race or ethnicity, n (%)",
+   "level": "Others",
+   "arm": "Placebo",
+   "n": 4,
+   "percent": 2.8,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Others | 6 (2.2) | 4 (2.8) | 10 (2.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "0",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 45,
+   "percent": 16.3,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "0 | 45 (16.3) | 15 (10.6) | 60 (14.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "0",
+   "arm": "Placebo",
+   "n": 15,
+   "percent": 10.6,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "0 | 45 (16.3) | 15 (10.6) | 60 (14.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "1",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 102,
+   "percent": 37,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "1 | 102 (37.0) | 53 (37.6) | 155 (37.2)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "1",
+   "arm": "Placebo",
+   "n": 53,
+   "percent": 37.6,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "1 | 102 (37.0) | 53 (37.6) | 155 (37.2)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "2",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 129,
+   "percent": 46.7,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "2 | 129 (46.7) | 73 (51.8) | 202 (48.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "ECOG performance status, n (%)",
+   "level": "2",
+   "arm": "Placebo",
+   "n": 73,
+   "percent": 51.8,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "2 | 129 (46.7) | 73 (51.8) | 202 (48.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Disease location, n (%) Visceral",
+   "level": "Disease location, n (%) Visceral",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 77,
+   "percent": 27.9,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Disease location, n (%) Visceral | 77 (27.9) | 39 (27.7) | 116 (27.8)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Disease location, n (%) Visceral",
+   "level": "Disease location, n (%) Visceral",
+   "arm": "Placebo",
+   "n": 39,
+   "percent": 27.7,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Disease location, n (%) Visceral | 77 (27.9) | 39 (27.7) | 116 (27.8)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "< 8",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 52,
+   "percent": 18.8,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "< 8 | 52 (18.8) | 33 (23.4) | 85 (20.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "< 8",
+   "arm": "Placebo",
+   "n": 33,
+   "percent": 23.4,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "< 8 | 52 (18.8) | 33 (23.4) | 85 (20.4)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "≥ 8",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 213,
+   "percent": 77.2,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "≥ 8 | 213 (77.2) | 102 (72.3) | 315 (75.5)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "≥ 8",
+   "arm": "Placebo",
+   "n": 102,
+   "percent": 72.3,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "≥ 8 | 213 (77.2) | 102 (72.3) | 315 (75.5)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "Missing",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 11,
+   "percent": 4,
+   "decimals": 1,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Missing | 11 (4.0) | 6 (4.3) | 17 (4.1)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Gleason score, n (%)",
+   "level": "Missing",
+   "arm": "Placebo",
+   "n": 6,
+   "percent": 4.3,
+   "decimals": 1,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Missing | 11 (4.0) | 6 (4.3) | 17 (4.1)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Previous abiraterone treatment, n (%)",
+   "level": "Previous abiraterone treatment, n (%)",
+   "arm": "Deutenzalutamide 80 mg daily",
+   "n": 276,
+   "percent": 100,
+   "decimals": 0,
+   "armN": 276,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Previous abiraterone treatment, n (%) | 276 (100) | 141 (100) | 417 (100)"
+  },
+  {
+   "target": "baseline",
+   "variable": "Previous abiraterone treatment, n (%)",
+   "level": "Previous abiraterone treatment, n (%)",
+   "arm": "Placebo",
+   "n": 141,
+   "percent": 100,
+   "decimals": 0,
+   "armN": 141,
+   "table": "Table 1",
+   "basis": "quoted",
+   "quote": "Previous abiraterone treatment, n (%) | 276 (100) | 141 (100) | 417 (100)"
+  }
+ ]
+}

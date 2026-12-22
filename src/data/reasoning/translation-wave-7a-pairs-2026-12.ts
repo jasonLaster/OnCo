@@ -802,7 +802,7 @@ export const translationWave7aPairs = defineTranslationWave({
           {
             id: "comparable-contrasts",
             kind: "effect-homogeneity",
-            statement: "The bevacizumab effect must persist after prior regimens in BRCA-mutated disease. The rucaparib effect must hold in platinum-sensitive relapse against the specific gemcitabine and carboplatin control.",
+            statement: "The bevacizumab effect must persist after prior regimens in BRCA-mutated disease. ARIEL4's control was weekly paclitaxel for platinum-resistant and partially platinum-sensitive disease and platinum-based chemotherapy for fully sensitive disease, not gemcitabine and carboplatin, so the rucaparib effect must hold in platinum-sensitive relapse against that mixed control.",
             from: ["ovrec-oceans-pfs", "ovrec-ariel4-pfs"],
             bridges: ["intervention", "comparator", "cancer", "tumourBrca"],
             carries: "direction-only",

@@ -975,7 +975,7 @@ export const translationPairSkips: readonly {
     slice: "ovarian-recurrent",
     optionA: "ovrec-bevacizumab-with-chemotherapy",
     optionB: "ovrec-rucaparib-brca-relapse",
-    reason: "The platinum-based control coded for ARIEL4 does not anchor the single-agent choice in resistant disease. No resistant BRCA subgroup contrast is supplied.",
+    reason: "ARIEL4's control was weekly paclitaxel for platinum-resistant and partially platinum-sensitive disease and platinum-based chemotherapy for fully sensitive disease. The evidence held here supplies no resistant BRCA subgroup contrast.",
   },
   {
     slice: "ovarian-recurrent",
@@ -999,7 +999,7 @@ export const translationPairSkips: readonly {
     slice: "ovarian-recurrent",
     optionA: "ovrec-mirvetuximab-soravtansine",
     optionB: "ovrec-rucaparib-brca-relapse",
-    reason: "ARIEL4 does not isolate the platinum-resistant, high folate receptor group or supply the single-agent reference used in MIRASOL.",
+    reason: "ARIEL4 pooled platinum-resistant and partially platinum-sensitive disease on weekly paclitaxel, so it does not isolate the platinum-resistant, high folate receptor group that MIRASOL studied.",
   },
   {
     slice: "ovarian-recurrent",
@@ -1017,7 +1017,7 @@ export const translationPairSkips: readonly {
     slice: "ovarian-recurrent",
     optionA: "ovrec-relacorilant-nab-paclitaxel",
     optionB: "ovrec-rucaparib-brca-relapse",
-    reason: "No ARIEL4 contrast specific to platinum resistance after bevacizumab or against the nab-paclitaxel control.",
+    reason: "ARIEL4's control was weekly paclitaxel or platinum-based chemotherapy, not nab-paclitaxel, and the evidence held here supplies no contrast specific to platinum resistance after bevacizumab.",
   },
   {
     slice: "ovarian-recurrent",

@@ -7,6 +7,10 @@ import {
 
 const chemo = { kind: "strategy", id: "investigator-choice-single-agent-chemotherapy" } as const;
 const platinumChemo = { kind: "strategy", id: "platinum-based-combination-chemotherapy" } as const;
+/** ARIEL4's control was chosen by platinum status: weekly paclitaxel for platinum-resistant and partially platinum-sensitive
+ * disease, platinum-based chemotherapy (a single agent or a doublet) for fully sensitive disease (PMID 39914419). It is neither
+ * platinum-based nor a combination in general, so it does not share the id of GOG-0213 and DESKTOP III's platinum combination. */
+const platinumStatusChemo = { kind: "strategy", id: "weekly-paclitaxel-or-platinum-chemotherapy-by-platinum-status" } as const;
 const surgery = { kind: "procedure", id: "secondary-cytoreductive-surgery" } as const;
 
 type Arms = { intervention: InterventionItem[]; comparator: InterventionItem[] };
@@ -21,7 +25,7 @@ export const arms = {
   olaparib: { intervention: ["olaparib"], comparator: [] },
   rucaparibMaintenance: { intervention: ["rucaparib"], comparator: [] },
   niraparib: { intervention: ["niraparib"], comparator: [] },
-  ariel4: { intervention: ["rucaparib"], comparator: [platinumChemo] },
+  ariel4: { intervention: ["rucaparib"], comparator: [platinumStatusChemo] },
   trastuzumabDeruxtecan: { intervention: ["trastuzumab-deruxtecan"], comparator: [] },
 } satisfies Record<string, Arms>;
 

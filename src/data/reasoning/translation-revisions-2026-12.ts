@@ -8,4 +8,6 @@ import type { TranslationRevision } from "@/lib/reasoning/translation-wave";
  * reviewed wording revisions (22 claims, 18 defeaters; commit c4a7ab797); Edition 48 published the TROPiCS-02
  * protocol quote on mhrpos-sg-os-to-ecog-excluded (commit 94a487a08).
  */
-export const TRANSLATION_REVISIONS: readonly TranslationRevision[] = [];
+export const TRANSLATION_REVISIONS: readonly TranslationRevision[] = [
+  { kind: "claim", id: "ovrec-bevacizumab-platinum-vs-rucaparib-indirect", reason: "State ARIEL4's control as weekly paclitaxel or platinum-based chemotherapy by platinum status, not gemcitabine and carboplatin (PMID 39914419)." },
+];

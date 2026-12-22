@@ -1442,6 +1442,7 @@ export async function buildCorpusInMemory() {
       v3doc = undefined;
     }
     if (v3doc && v3doc.results.length !== rows.length) v3doc = undefined;
+    const v3Filled = v3doc ? v3Reader.filled(pmid) : undefined;
     if (v3doc) facetPapers++;
     else facetPapersSkipped++;
     // A named row is `<pmid>/<id>`. An unnamed one is keyed by its content (result-key.ts), not its position, so adding
@@ -1513,7 +1514,7 @@ export async function buildCorpusInMemory() {
       if (conflict?.note) entry.conflictNote = clip(conflict.note, 500);
       if (rKind) entry.resultKind = rKind;
       if (entityId) entry.entityId = entityId;
-      const facets = v3doc ? resultFacets(v3doc, ordinal, hasConflict) : undefined;
+      const facets = v3doc ? resultFacets(v3doc, ordinal, hasConflict, v3Filled) : undefined;
       if (facets) {
         facetRows++;
         Object.assign(entry, facets, { facetSig: sha256Hex(canonical(facets)).slice(0, 16) });

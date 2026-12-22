@@ -68,7 +68,9 @@ function PaperResultEditorialCard({
               )}
             </div>
           )}
-          <ResultFacetStrip facets={row.facets} bodyShowsSubgroup={Boolean(subgroup)} />
+          <ResultFacetStrip facets={row.facets} bodyShowsSubgroup={Boolean(subgroup)}
+            bodyShowsFormedAt={subgroup?.formedAt === "before-randomization" || subgroup?.formedAt === "after-randomization"}
+          />
         </div>
       )}
 

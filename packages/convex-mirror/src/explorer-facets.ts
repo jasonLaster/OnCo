@@ -27,6 +27,16 @@ export type ResultFacets = {
   subgroupFormedAt?: string;
   subgroupPrespecified?: boolean;
   subgroupStrata?: string[];
+  /** When the trait was measured or the group formed, when the family states it. */
+  subgroupTimingAt?: string;
+  /** `subgroupTimingAt` was inferred, or filled by a rule or a model. */
+  subgroupTimingInferred?: boolean;
+  /** `subgroupFormedAt` was filled by a rule or a model. */
+  subgroupFormedAtInferred?: boolean;
+  /** The event the analysis counts time from. */
+  timeOrigin?: string;
+  /** `timeOrigin` was filled by a rule or a model. */
+  timeOriginInferred?: boolean;
   hasInteractionTest?: boolean;
   /** The row's subgroup family has a recorded gap: no interaction test is available for it (not reported, or not readable). */
   interactionTestGap?: boolean;
@@ -48,7 +58,9 @@ const GAP_CLAIM_ORDER: readonly InteractionGapKind[] = ["inaccessible", "figure-
 const MAX_STRATA = 8;
 
 /** The facets of `doc.results[index]`, or undefined when the row carries none. `hasConflict` is the row's own flag. */
-export function resultFacets(doc: PaperResultsV3, index: number, hasConflict = false): ResultFacets | undefined {
+export function resultFacets(
+  doc: PaperResultsV3, index: number, hasConflict = false, filled: ReadonlySet<string> = new Set(),
+): ResultFacets | undefined {
   const r = doc.results[index];
   if (!r) return undefined;
   const out: ResultFacets = {};
@@ -62,6 +74,12 @@ export function resultFacets(doc: PaperResultsV3, index: number, hasConflict = f
     out.endpointCode = endpoint.suggestedCode;
     out.endpointFamily = canonicalEndpoint(endpoint.suggestedCode)?.family;
     out.endpointCodeFrom = "suggested";
+  }
+
+  const origin = r.analysis ? doc.analyses[r.analysis]?.timeOrigin : undefined;
+  if (origin && origin !== "not-stated") {
+    out.timeOrigin = origin;
+    if (filled.has(`${r.analysis}:timeOrigin`)) out.timeOriginInferred = true;
   }
 
   const interaction = r.statistic === "interaction";
@@ -81,7 +99,14 @@ export function resultFacets(doc: PaperResultsV3, index: number, hasConflict = f
     if (family) {
       out.subgroupFamily = family.modifier;
       out.subgroupPrespecified = family.prespecified ?? undefined;
-      if (family.timing.formedAt !== "unknown") out.subgroupFormedAt = family.timing.formedAt;
+      if (family.timing.formedAt !== "unknown") {
+        out.subgroupFormedAt = family.timing.formedAt;
+        if (filled.has(`${found![0]}:timing.formedAt`)) out.subgroupFormedAtInferred = true;
+      }
+      if (family.timing.at !== "unknown") {
+        out.subgroupTimingAt = family.timing.at;
+        if (family.timing.basis !== "stated" || filled.has(`${found![0]}:timing.at`)) out.subgroupTimingInferred = true;
+      }
       const labelOf = new Map(family.levels.map(l => [l.key, l.definition]));
       const strata = (interaction ? r.levels : r.strata) ?? [];
       const names = strata.map(k => labelOf.get(k)).filter((s): s is string => !!s);

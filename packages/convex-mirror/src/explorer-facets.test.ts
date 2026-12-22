@@ -58,6 +58,7 @@ test("a subgroup estimate reports its family, levels and when the family was for
     subgroupFamily: "Menopausal status",
     subgroupPrespecified: true,
     subgroupFormedAt: "before-randomization",
+    subgroupTimingAt: "baseline",
     subgroupStrata: ["Postmenopausal"],
     interactionTestGap: true,
     interactionTestGapKind: "no-interaction-test",
@@ -67,6 +68,30 @@ test("a subgroup estimate reports its family, levels and when the family was for
   const clean = resultFacets(doc({ subgroupFamilies: { menopause: family }, results: [{ strata: ["pre"] }] }), 0);
   expect(clean?.interactionTestGap).toBeUndefined();
   expect(clean?.subgroupConflict).toBeUndefined();
+});
+
+test("timing and time origin say when a rule or a model filled them, and are left out when unknown", () => {
+  const analyses = { a: { timeOrigin: "randomization" }, b: { timeOrigin: "not-stated" }, c: {} };
+  const d = doc({
+    analyses,
+    subgroupFamilies: { menopause: family },
+    results: [{ analysis: "a", strata: ["pre"] }, { analysis: "b" }, { analysis: "c" }],
+  });
+  const stated = resultFacets(d, 0);
+  expect(stated).toMatchObject({ timeOrigin: "randomization", subgroupTimingAt: "baseline" });
+  expect(stated?.timeOriginInferred).toBeUndefined();
+  expect(stated?.subgroupTimingInferred).toBeUndefined();
+  const filled = new Set(["a:timeOrigin", "menopause:timing.at", "menopause:timing.formedAt"]);
+  expect(resultFacets(d, 0, false, filled)).toMatchObject({
+    timeOriginInferred: true,
+    subgroupTimingInferred: true,
+    subgroupFormedAtInferred: true,
+  });
+  expect(resultFacets(d, 1)).toBeUndefined();
+  expect(resultFacets(d, 2)).toBeUndefined();
+  const inferred = { ...family, timing: { at: "surgery", formedAt: "unknown", basis: "inferred" } };
+  const other = doc({ subgroupFamilies: { f: inferred }, results: [{ strata: ["pre"] }] });
+  expect(resultFacets(other, 0)).toMatchObject({ subgroupTimingAt: "surgery", subgroupTimingInferred: true });
 });
 
 test("an interaction test names its family and the levels it tests", () => {

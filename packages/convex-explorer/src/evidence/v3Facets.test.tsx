@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import type { EntityDetail, ResultFacets } from "../api";
 import { EntityDossierContent } from "./EntityDossier";
-import { endpointFacet, interactionGapChip, protocolSummariesOf, subgroupFacet } from "./model";
+import { endpointFacet, interactionGapChip, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet } from "./model";
 import { ProtocolSummarySection, ResultFacetStrip } from "./V3Facets";
 
 const noop = () => {};
@@ -74,6 +74,22 @@ describe("subgroup facets", () => {
     expect(subgroupFacet({ endpointCode: "os" })).toBeNull();
     expect(subgroupFacet(undefined)).toBeNull();
     expect(subgroupFacet({ hasInteractionTest: true })!.chips[0]).toMatchObject({ text: "Interaction test" });
+  });
+});
+
+describe("subgroup timing and time origin", () => {
+  it("shows stated values plainly, marks filled ones as inferred and shows nothing for missing ones", () => {
+    expect(subgroupTimingFacet({ subgroupTimingAt: "baseline-clinical" })).toEqual({ text: "Measured or formed at baseline", chip: undefined });
+    expect(subgroupTimingFacet({ subgroupTimingAt: "surgery", subgroupTimingInferred: true })!.chip!.text).toBe("Inferred");
+    expect(timeOriginFacet({ timeOrigin: "start-of-treatment" })).toEqual({ text: "Counted from start of treatment", chip: undefined });
+    expect(timeOriginFacet({ timeOrigin: "randomization", timeOriginInferred: true })!.chip!.text).toBe("Inferred");
+    expect(subgroupTimingFacet({ hasSubgroup: true })).toBeNull();
+    expect(timeOriginFacet({ timeOrigin: "not-stated" })).toBeNull();
+    expect(renderToStaticMarkup(<ResultFacetStrip facets={{ timeOrigin: "surgery" }} />)).toContain("Counted from surgery");
+  });
+  it("marks a filled formation time as inferred", () => {
+    const view = subgroupFacet({ hasSubgroup: true, subgroupFormedAt: "before-randomization", subgroupFormedAtInferred: true })!;
+    expect(view.chips.map(c => c.text)).toEqual(["Pre-randomization (inferred)"]);
   });
 });
 

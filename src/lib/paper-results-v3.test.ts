@@ -62,6 +62,19 @@ describe("validated paper results v3", () => {
     for (const pilot of pilotPublications) expect(publicationFromV3(reader.get(pilot.pmid)!)).toEqual(pilot);
   });
 
+  it("names the timing fields a sidecar filled, and none when there is no sidecar", () => {
+    const pmid = "19066607";
+    const doc = reader.get(pmid)!;
+    const filled = reader.filled(pmid);
+    const origins = Object.entries(doc.analyses).filter(([, a]) => a.timeOrigin).map(([id]) => `${id}:timeOrigin`);
+    expect(origins.length).toBeGreaterThan(0);
+    expect(origins.some(key => filled.has(key))).toBe(true);
+    const bare = paperResultsV3Reader(graph.cohorts, {
+      pmids: () => [pmid], results: () => paperResults[pmid], context: () => paperContextsV3()[pmid], inventory: () => undefined,
+    });
+    for (const [id, a] of Object.entries(bare.get(pmid)!.analyses)) if (!a.timeOrigin) expect(filled.has(`${id}:timeOrigin`)).toBe(Boolean(doc.analyses[id]?.timeOrigin));
+  });
+
   it("sets aside a stale review, and reads links from the inventory if the document cannot be built", () => {
     const pmid = "34914339";
     const inventory = reviewedInventories().get(pmid)!;

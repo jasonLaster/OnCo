@@ -104,6 +104,11 @@ export type PaperResultsV3Reader = {
    * estimate and no test applies. `undefined` means no inventory reviewed it, and only then may a caller guess.
    */
   interactionTests(pmid: string, resultId: string): readonly string[] | undefined;
+  /**
+   * The timing and time-origin fields of `get(pmid)` that a rule or a model filled, as `<registry id>:<field>`.
+   * Nothing in the paper's extracted rows or a reviewed inventory states them, so a reader must not show them as if it did.
+   */
+  filled(pmid: string): ReadonlySet<string>;
   /** Papers whose review no longer applies or whose document fails, one line each. */
   problems(): readonly string[];
 };
@@ -120,6 +125,7 @@ export function paperResultsV3Reader(cohorts: CohortIds, sources?: ReaderSources
 
 function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV3Reader {
   const docs = new Map<string, PaperResultsV3>();
+  const ruled = new Map<string, string[]>();
   const problems = new Map<string, string>();
   const links = new Map<string, Map<string, string[]>>();
   let all: Readonly<Record<string, PaperResultsV3>> | undefined;
@@ -127,22 +133,55 @@ function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV
   function convert(pmid: string): PaperResultsV3 | undefined {
     const cached = docs.get(pmid);
     if (cached) return cached;
+    const doc = migrate(pmid, sources.backfill?.(pmid));
+    if (doc) docs.set(pmid, doc);
+    return doc;
+  }
+
+  function migrate(pmid: string, backfill: Sidecar | undefined): PaperResultsV3 | undefined {
     const input = sources.results(pmid);
     if (!input) return;
     // The same parse and default ids as scripts/migrate-paper-results-v3.ts.
     const results = z.array(PaperResultSchema).parse(input);
-    const context = sources.context(pmid), inventory = sources.inventory(pmid), backfill = sources.backfill?.(pmid);
+    const context = sources.context(pmid), inventory = sources.inventory(pmid);
+    let fills: string[] = [];
+    const run = (ctx: PaperContext | undefined) => {
+      fills = [];
+      return migratePaperV3(pmid, results, ctx, inventory, cohorts, undefined,
+        fill => fills.push(...fill.fields.map(field => `${fill.id}:${field}`)), backfill);
+    };
     let doc: PaperResultsV3;
     try {
-      doc = migratePaperV3(pmid, results, context, inventory, cohorts, undefined, undefined, backfill);
+      doc = run(context);
     } catch (e) {
       // A review decision that no longer applies does not take the paper down, as in the version 2 reader.
       if (!context?.review) throw Error(`Results of ${pmid} do not convert to version 3: ${(e as Error).message}`);
-      doc = migratePaperV3(pmid, results, { ...context, review: undefined }, inventory, cohorts, undefined, undefined, backfill);
+      doc = run({ ...context, review: undefined });
       problems.set(pmid, `${pmid}: review set aside: ${(e as Error).message}`);
     }
-    docs.set(pmid, doc);
+    ruled.set(pmid, fills);
     return doc;
+  }
+
+  /** The rule fills, and what the sidecar added: the fields that differ from the same document read without it. */
+  function filledFields(pmid: string) {
+    const doc = convert(pmid);
+    if (!doc) return new Set<string>();
+    const out = new Set(ruled.get(pmid));
+    const backfill = sources.backfill?.(pmid);
+    if (!backfill) return out;
+    const rules = ruled.get(pmid)!;
+    const base = migrate(pmid, undefined)!;
+    ruled.set(pmid, rules);
+    for (const [id, a] of Object.entries(doc.analyses)) {
+      if (a.timeOrigin !== base.analyses[id]?.timeOrigin) out.add(`${id}:timeOrigin`);
+    }
+    for (const [id, f] of Object.entries(doc.subgroupFamilies)) {
+      const was = base.subgroupFamilies[id]?.timing;
+      if (f.timing.at !== was?.at) out.add(`${id}:timing.at`);
+      if (f.timing.formedAt !== was?.formedAt) out.add(`${id}:timing.formedAt`);
+    }
+    return out;
   }
 
   /** Every verified estimate of the inventory gets an answer. The validated document supplies the targets. If it
@@ -190,6 +229,7 @@ function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV
       return all;
     },
     get: pmid => convert(pmid),
+    filled: filledFields,
     interactionTests(pmid, resultId) {
       const inventory = sources.inventory(pmid);
       if (!inventory) return;

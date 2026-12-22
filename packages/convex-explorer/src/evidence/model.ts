@@ -574,20 +574,56 @@ export function interactionGapChip(kind: ResultFacets["interactionTestGapKind"])
   }
 }
 
+const INFERRED_TITLE =
+  "Inferred, or filled in by a rule or by a model reading the paper. Not reported in the paper's extracted result.";
+
+const inferredChip: FacetChip = { text: "Inferred", tone: "proposed", title: INFERRED_TITLE };
+
+const TIMING_AT: Record<string, string> = {
+  "baseline-clinical": "at baseline",
+  randomization: "at randomization",
+  "pre-treatment": "before treatment",
+  surgery: "at surgery",
+  "post-treatment": "after treatment",
+  "follow-up": "during follow-up",
+  "on-treatment": "during treatment",
+};
+
+/** When a subgroup's trait was measured or its group formed. Null when the data does not say. */
+export function subgroupTimingFacet(f: ResultFacets | undefined): { text: string; chip?: FacetChip } | null {
+  if (!f?.subgroupTimingAt) return null;
+  const text = TIMING_AT[f.subgroupTimingAt] ?? humanize(f.subgroupTimingAt, false);
+  return { text: "Measured or formed " + text, chip: f.subgroupTimingInferred ? inferredChip : undefined };
+}
+
+/** Where the analysis starts its clock. Null when the data does not say. */
+export function timeOriginFacet(f: ResultFacets | undefined): { text: string; chip?: FacetChip } | null {
+  if (!f?.timeOrigin || f.timeOrigin === "not-stated") return null;
+  return { text: "Counted from " + humanize(f.timeOrigin, false).toLowerCase(), chip: f.timeOriginInferred ? inferredChip : undefined };
+}
+
 /**
- * Subgroup chips. `bodyShowsSubgroup` is true where the row's own subgroup strip already prints when the family was
- * formed and whether it was prespecified, so those are not printed twice.
+ * Subgroup chips. `bodyShowsSubgroup` is true where the row's own subgroup strip already prints whether the family was
+ * prespecified, and `bodyShowsFormedAt` where it prints when the family was formed, so neither is printed twice.
  */
 export function subgroupFacet(
   f: ResultFacets | undefined,
   bodyShowsSubgroup = false,
+  bodyShowsFormedAt = bodyShowsSubgroup,
 ): { family?: string; strata: string[]; chips: FacetChip[] } | null {
   if (!f || (!f.hasSubgroup && !f.hasInteractionTest)) return null;
   const chips: FacetChip[] = [];
   if (f.hasInteractionTest) chips.push({ text: "Interaction test", tone: "plain" });
+  if (!bodyShowsFormedAt) {
+    const inferred = f.subgroupFormedAtInferred;
+    const title = inferred ? INFERRED_TITLE : undefined;
+    const suffix = inferred ? " (inferred)" : "";
+    if (f.subgroupFormedAt === "after-randomization") chips.push({ text: "Post-randomization" + suffix, tone: "warn", title });
+    if (f.subgroupFormedAt === "before-randomization") {
+      chips.push({ text: "Pre-randomization" + suffix, tone: inferred ? "proposed" : "plain", title });
+    }
+  }
   if (!bodyShowsSubgroup) {
-    if (f.subgroupFormedAt === "after-randomization") chips.push({ text: "Post-randomization", tone: "warn" });
-    if (f.subgroupFormedAt === "before-randomization") chips.push({ text: "Pre-randomization", tone: "plain" });
     if (f.subgroupPrespecified === true) chips.push({ text: "Prespecified", tone: "plain" });
     if (f.subgroupPrespecified === false) chips.push({ text: "Not stated as prespecified", tone: "warn" });
   }

@@ -304,6 +304,11 @@ export type ResultFacets = {
   subgroupFormedAt?: string;
   subgroupPrespecified?: boolean;
   subgroupStrata?: string[];
+  subgroupTimingAt?: string;
+  subgroupTimingInferred?: boolean;
+  subgroupFormedAtInferred?: boolean;
+  timeOrigin?: string;
+  timeOriginInferred?: boolean;
   hasInteractionTest?: boolean;
   interactionTestGap?: boolean;
   interactionTestGapKind?: "unreported" | "no-interaction-test" | "inaccessible" | "figure-only" | "supplement-only";

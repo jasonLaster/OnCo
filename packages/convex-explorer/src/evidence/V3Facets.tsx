@@ -1,5 +1,5 @@
 import type { Fields, ResultFacets } from "../api";
-import { endpointFacet, protocolSummariesOf, subgroupFacet, type FacetChip } from "./model";
+import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
   return (
@@ -13,10 +13,20 @@ function Chip({ chip }: { chip: FacetChip }) {
  * Schema v3 facets of one paper result: the canonical endpoint with who decided it, and the subgroup family with its
  * levels, formation time and flags. Renders nothing for a row the version 3 registries do not describe.
  */
-export function ResultFacetStrip({ facets, bodyShowsSubgroup }: { facets?: ResultFacets; bodyShowsSubgroup?: boolean }) {
+export function ResultFacetStrip({
+  facets,
+  bodyShowsSubgroup,
+  bodyShowsFormedAt,
+}: {
+  facets?: ResultFacets;
+  bodyShowsSubgroup?: boolean;
+  bodyShowsFormedAt?: boolean;
+}) {
   const endpoint = endpointFacet(facets);
-  const subgroup = subgroupFacet(facets, bodyShowsSubgroup);
-  if (!endpoint && !subgroup) return null;
+  const subgroup = subgroupFacet(facets, bodyShowsSubgroup, bodyShowsFormedAt);
+  const timing = subgroupTimingFacet(facets);
+  const origin = timeOriginFacet(facets);
+  if (!endpoint && !subgroup && !timing && !origin) return null;
   return (
     <div className="v3-facets" data-testid="v3-facets">
       {endpoint && (
@@ -35,6 +45,20 @@ export function ResultFacetStrip({ facets, bodyShowsSubgroup }: { facets?: Resul
           {subgroup.chips.map(c => (
             <Chip key={c.text} chip={c} />
           ))}
+        </div>
+      )}
+      {timing && (
+        <div className="v3-facet-row">
+          <span className="v3-facet-label">Subgroup timing</span>
+          <span>{timing.text}</span>
+          {timing.chip && <Chip chip={timing.chip} />}
+        </div>
+      )}
+      {origin && (
+        <div className="v3-facet-row">
+          <span className="v3-facet-label">Time origin</span>
+          <span>{origin.text}</span>
+          {origin.chip && <Chip chip={origin.chip} />}
         </div>
       )}
     </div>

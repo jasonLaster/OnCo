@@ -146,6 +146,9 @@ const decisionCardFields = {
   payloadJson: v.string(),
 };
 
+// Name-search candidates read to find exact names. It bounds the extra read of one text search to this many records.
+const NAME_CANDIDATES = 64;
+
 function facetToken(dim, value) {
   return "fx" + dim + String(value).toLowerCase().replace(/[^a-z0-9]+/g, "") + "x";
 }
@@ -376,6 +379,29 @@ export const searchEntities = query({
             exactHits.push(hit);
           }
         }
+      }
+
+      // Then records whose whole name is the query, ignoring case. The full-text ranking buries them under records
+      // that repeat the words. The name index finds the name as typed or with a leading capital however many names
+      // share its words; the name search finds every other casing among its best candidates.
+      const wanted = text.toLowerCase();
+      const named = [];
+      for (const spelling of new Set([text, text.charAt(0).toUpperCase() + text.slice(1)])) {
+        named.push(...(await ctx.db.query("explorerEntities").withIndex("by_name", idx => idx.eq("name", spelling)).take(8)));
+      }
+      named.push(
+        ...(await ctx.db
+          .query("explorerEntities")
+          .withSearchIndex("search_names", sq => {
+            const builder = sq.search("name", text);
+            return kind ? builder.eq("kind", kind) : builder;
+          })
+          .take(NAME_CANDIDATES)),
+      );
+      // Most connected record first when several share the name.
+      for (const hit of named.sort((a, b) => b.edgeCount - a.edgeCount)) {
+        if (hit.name.trim().toLowerCase() !== wanted || (kind && hit.kind !== kind) || !matchesExtra(hit)) continue;
+        if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
       }
 
       const hasPostFilter = Boolean(onlyConflicts || hasResults || phase || paperType || status || cleanTag);

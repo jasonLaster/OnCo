@@ -1,6 +1,13 @@
 import type { EvidenceView } from "./model";
 import { kindSlug } from "./entityModel";
 
+function encodeDocSlug(slug: string): string {
+  return slug
+    .split("/")
+    .map(segment => encodeURIComponent(segment))
+    .join("/");
+}
+
 export function evidencePath(
   view: EvidenceView,
   sliceId = "",
@@ -14,7 +21,7 @@ export function evidencePath(
         : view === "entities"
           ? "/entities"
           : view === "docs"
-            ? `/docs${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`
+            ? `/docs${sliceId ? "/" + encodeDocSlug(sliceId) : ""}`
             : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
@@ -26,7 +33,7 @@ export function evidencePath(
 
 /** Canonical URL to open the Claims engine documentation (/docs or /docs/:slug). */
 export function docsHref(slug = "", hash = ""): string {
-  const base = slug ? `/docs/${encodeURIComponent(slug)}` : "/docs";
+  const base = slug ? `/docs/${encodeDocSlug(slug)}` : "/docs";
   return hash ? `${base}#${encodeURIComponent(hash)}` : base;
 }
 

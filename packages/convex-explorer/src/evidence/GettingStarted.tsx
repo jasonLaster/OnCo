@@ -54,7 +54,7 @@ export function GettingStarted() {
           </div>
           <ul className="start-links">
             <li>
-              <a href="/docs/skill">
+              <a href="/docs/skills/use-onco-graph">
                 The skill <ArrowRight size={13} aria-hidden="true" />
               </a>
               <span>How to search, weigh objections and build a session graph.</span>

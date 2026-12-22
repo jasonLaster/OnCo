@@ -462,7 +462,7 @@ export function CompilerArchitectureSection() {
             </DocLink>{" "}
             (106 warning · 75 hold · 17 contraindicated across 7 families, SHA-256 pinned in{" "}
             <DocLink href={docsBlobUrl("src/lib/reasoning/proof-v2.ts")}>
-              <code>proof-v2.ts</code>
+              the release manifest helper
             </DocLink>
             ).
           </span>
@@ -991,20 +991,35 @@ export function ArchitectureWalkthrough() {
 
       <h2 id="go-deeper">Go deeper</h2>
       <p>
-        Every stage in this story has its own deep-dive specification and interactive tooling on its
-        dedicated doc page:
+        Every stage in this story has its own specification and interactive tooling on its
+        dedicated doc page, and the full field reference lives on{" "}
+        <DocLink href="/docs/schema">OnCo data schema</DocLink>:
       </p>
       <div className="ca-deep-grid">
+        <a className="ca-deep-card" href="/docs/schema">
+          <strong>OnCo data schema →</strong>
+          <span>
+            Plain-language guide and exact fields for records, trials, paper results, evidence
+            links, claims, decision aids and editions.
+          </span>
+        </a>
+        <a className="ca-deep-card" href="/docs/skills">
+          <strong>Skills: using OnCo →</strong>
+          <span>
+            Playbooks for tracing evidence with an agent, calling the public MCP API, ingesting a
+            paper or publishing an evaluation report.
+          </span>
+        </a>
         <a className="ca-deep-card" href="/docs/kernel">
           <strong>The reasoning kernel →</strong>
           <span>
-            Inspect all 8 kernel modules, the 26,879-claim GRADE breakdown, and full specification.
+            Inspect all 8 kernel modules, the GRADE certainty breakdown, and full specification.
           </span>
         </a>
         <a className="ca-deep-card" href="/docs/compiler#decision-compiler">
           <strong>The decision compiler →</strong>
           <span>
-            Try the live m/d/o browser program evaluator and inspect the 64 compile-time gates.
+            Try the live m/d/o browser program evaluator and inspect the compile-time gates.
           </span>
         </a>
         <a className="ca-deep-card" href="/docs/explorer#measured-scale">

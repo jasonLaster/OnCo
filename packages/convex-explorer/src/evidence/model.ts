@@ -94,7 +94,7 @@ export function buildEvidencePath(
         : view === "entities"
           ? "/entities"
           : view === "docs"
-            ? `/docs${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`
+            ? `/docs${sliceId ? "/" + sliceId.split("/").map(encodeURIComponent).join("/") : ""}`
             : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {

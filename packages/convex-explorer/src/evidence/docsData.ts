@@ -1,6 +1,17 @@
 import { DOCS_HTML_HEADINGS, type DocSectionHeading } from "./docsHtml";
 import { BACKFILL_HEADINGS } from "./docsBackfill";
+import { SCHEMA_DOC_TITLE, SCHEMA_HEADINGS } from "./docsSchema";
 import { SKILL_DOC_TITLE, SKILL_HEADINGS } from "./docsSkill";
+import {
+  EVAL_REPORT_SKILL_HEADINGS,
+  EVAL_REPORT_SKILL_TITLE,
+  INGEST_SKILL_HEADINGS,
+  INGEST_SKILL_TITLE,
+  MCP_SKILL_HEADINGS,
+  MCP_SKILL_TITLE,
+  SKILLS_OVERVIEW_HEADINGS,
+  SKILLS_OVERVIEW_TITLE,
+} from "./docsSkills";
 
 export const DOCS_COMMIT = "36f4e04d4";
 export const DOCS_FULL_COMMIT = "36f4e04d47e05e76a63b8727974ad7c6ec5d7f08";
@@ -19,6 +30,10 @@ export interface DocPageMeta {
   readonly sections: readonly DocSectionHeading[];
   /** Where the source link points when the page is not pinned to DOCS_COMMIT. */
   readonly sourceHref?: string;
+  /** Optional folder grouping in the docs sidebar and index. */
+  readonly folder?: "skills";
+  /** True for evergreen pages that do not carry a commit/count pin banner. */
+  readonly evergreen?: boolean;
 }
 
 export const ARCHITECTURE_HEADINGS: readonly DocSectionHeading[] = [
@@ -40,6 +55,15 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     summary:
       "The map: sources, ingestion, the argument graph, the reasoning kernel, the decision compiler and the surfaces that read them, with the measured size of each part.",
     sections: ARCHITECTURE_HEADINGS,
+  },
+  {
+    slug: "schema",
+    source: "src/lib/schema.ts",
+    title: SCHEMA_DOC_TITLE,
+    summary:
+      "The data model in plain language and exact fields: records, trials, paper results, evidence links, claims, decision aids and editions.",
+    sections: SCHEMA_HEADINGS,
+    evergreen: true,
   },
   {
     slug: "ingestion",
@@ -93,24 +117,68 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     slug: "backfill",
     source: "packages/convex-explorer/public/backfill.md",
     sourceHref: "/backfill.md",
-    title: "Backfilling schema v3 fields",
+    title: "Backfilling structured paper fields",
     summary:
-      "How published papers get their schema v3 fields: one low-cost read per paper, checks that drop what the paper cannot show, and a batch audit of what is left.",
+      "How published papers get their structured result fields filled in: one low-cost read per paper, checks that drop what the paper cannot show, and a batch audit of what is left.",
     sections: BACKFILL_HEADINGS,
   },
   {
-    slug: "skill",
+    slug: "skills",
+    source: "packages/convex-explorer/src/evidence/docsSkills.tsx",
+    title: SKILLS_OVERVIEW_TITLE,
+    summary:
+      "Playbooks for using OnCo: trace evidence with an agent, call the public MCP API, ingest a paper or publish an evaluation report.",
+    sections: SKILLS_OVERVIEW_HEADINGS,
+    folder: "skills",
+    evergreen: true,
+  },
+  {
+    slug: "skills/use-onco-graph",
     source: "packages/convex-explorer/public/skill.md",
     sourceHref: "/skill.md",
     title: SKILL_DOC_TITLE,
     summary:
-      "The agent skill: connect to the public MCP server, search claims and objections, and save a session graph of draft claims and decisions.",
+      "Connect an AI agent to the public evidence graph, check objections and cohort boundaries, and save a session graph of draft claims and decisions.",
     sections: SKILL_HEADINGS,
+    folder: "skills",
+    evergreen: true,
+  },
+  {
+    slug: "skills/mcp",
+    source: "https://onco.jlast.io/mcp",
+    sourceHref: "https://onco.jlast.io/mcp",
+    title: MCP_SKILL_TITLE,
+    summary:
+      "Connect Claude Code, another MCP client or curl to the public MCP endpoint with no API key, and inspect every tool parameter.",
+    sections: MCP_SKILL_HEADINGS,
+    folder: "skills",
+    evergreen: true,
+  },
+  {
+    slug: "skills/ingest-paper",
+    source: ".claude/skills/ingest-oncology-article/SKILL.md",
+    title: INGEST_SKILL_TITLE,
+    summary:
+      "Resolve identifiers, verify verbatim quotes, extract results in order, bind claims and defeaters, and review endpoint labels.",
+    sections: INGEST_SKILL_HEADINGS,
+    folder: "skills",
+    evergreen: true,
+  },
+  {
+    slug: "skills/eval-report",
+    source: ".claude/skills/eval-report/SKILL.md",
+    title: EVAL_REPORT_SKILL_TITLE,
+    summary:
+      "Gather verified run metrics and verbatim excerpts, apply editorial rules, add an Explorer report and run the build checks.",
+    sections: EVAL_REPORT_SKILL_HEADINGS,
+    folder: "skills",
+    evergreen: true,
   },
 ];
 
 export function findDocPage(slug: string): DocPageMeta | undefined {
-  return DOCS_PAGES.find(page => page.slug === slug);
+  const normalized = slug === "skill" ? "skills/use-onco-graph" : slug;
+  return DOCS_PAGES.find(page => page.slug === normalized);
 }
 
 export const GRADE_CLAIM_PSEUDOCODE = `def grade_claim(claim, graph):

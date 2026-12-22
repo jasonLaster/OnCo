@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronDown,
   ExternalLink,
+  FolderOpen,
   Maximize2,
   X,
 } from "lucide-react";
@@ -24,7 +25,14 @@ import {
 } from "./docsData";
 import { DOCS_HTML_BY_SLUG, type DocSectionHeading } from "./docsHtml";
 import { BackfillDoc } from "./docsBackfill";
-import { SkillDoc } from "./docsSkill";
+import { SchemaDoc } from "./docsSchema";
+import {
+  SkillEvalReportDoc,
+  SkillIngestDoc,
+  SkillMcpDoc,
+  SkillsOverviewDoc,
+  SkillUseGraphDoc,
+} from "./docsSkills";
 
 const SCROLL_SPY_OFFSET = 148;
 const ZOOM_LEVELS = ["fit", "100", "150", "200"] as const;
@@ -237,7 +245,33 @@ function DiagramModal({
   );
 }
 
-function DocsPin({ source, sourceHref }: { source?: string; sourceHref?: string }) {
+function DocsPin({
+  source,
+  sourceHref,
+  evergreen,
+}: {
+  source?: string;
+  sourceHref?: string;
+  evergreen?: boolean;
+}) {
+  // Evergreen pages link directly to their live source without a stale commit/count pin.
+  if (evergreen && source) {
+    const href = sourceHref ?? `${DOCS_REPO_URL}/blob/main/${source}`;
+    const external = /^https?:\/\//.test(href);
+    return (
+      <p className="cd-pin">
+        Source:{" "}
+        <a
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+        >
+          <code>{source}</code>
+          {external && <ExternalLink size={13} aria-hidden="true" />}
+        </a>
+      </p>
+    );
+  }
   // A page rendered from a live file is not pinned to DOCS_COMMIT.
   if (source && sourceHref)
     return (
@@ -279,6 +313,9 @@ function DocsPin({ source, sourceHref }: { source?: string; sourceHref?: string 
 }
 
 function DocsIndex() {
+  const corePages = DOCS_PAGES.filter(page => !page.folder);
+  const skillPages = DOCS_PAGES.filter(page => page.folder === "skills" && page.slug !== "skills");
+
   return (
     <article className="cd-article" aria-labelledby="docs-title">
       <p className="cd-kicker">
@@ -287,9 +324,8 @@ function DocsIndex() {
       </p>
       <h1 id="docs-title">How OnCo is built.</h1>
       <p className="cd-lede">
-        The technical documentation behind the Claims engine: how papers become results, how results
-        become claims, how a program grades them and how decision aids are compiled from them. Every
-        count names the command that produced it.
+        The documentation behind OnCo: how to use the evidence graph with an agent or API, how the
+        data model fits together, and how papers become verified claims and compiled decision aids.
       </p>
 
       <div className="cd-start-banner">
@@ -297,8 +333,8 @@ function DocsIndex() {
           <span className="cd-start-kicker">Recommended starting point</span>
           <strong>End-to-end walkthrough: CREATE-X from paper quote to compiled card</strong>
           <p>
-            Follow one clinical question across all five stages — Ingestion, Evidence IR, Argument
-            Graph, Reasoning Kernel, and Decision Compiler — with real JSON records at every step.
+            Follow one clinical question across all five stages: Ingestion, Evidence IR, Argument
+            Graph, Reasoning Kernel and Decision Compiler, with real JSON records at every step.
           </p>
         </div>
         <a href="/docs/architecture" className="cd-start-cta">
@@ -306,8 +342,42 @@ function DocsIndex() {
         </a>
       </div>
 
+      <section className="cd-skills-section" aria-labelledby="docs-skills-heading">
+        <div className="cd-skills-head">
+          <h2 id="docs-skills-heading">
+            <FolderOpen size={17} aria-hidden="true" />
+            <span>Skills: using OnCo</span>
+          </h2>
+          <a href="/docs/skills">All skills →</a>
+        </div>
+        <ol className="cd-index cd-index-skills">
+          {skillPages.map(page => (
+            <li key={page.slug}>
+              <a href={`/docs/${page.slug}`}>{page.title}</a>
+              <p>{page.summary}</p>
+              <span>
+                <code>{page.source}</code>
+                {page.sourceHref && (
+                  <>
+                    {" · "}
+                    <a
+                      href={page.sourceHref}
+                      target={/^https?:\/\//.test(page.sourceHref) ? "_blank" : undefined}
+                      rel={/^https?:\/\//.test(page.sourceHref) ? "noopener noreferrer" : undefined}
+                    >
+                      {/^https?:\/\//.test(page.sourceHref) ? "Live endpoint" : "Raw source"}
+                    </a>
+                  </>
+                )}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <h2 className="cd-section-heading">Architecture and data model</h2>
       <ol className="cd-index">
-        {DOCS_PAGES.map(page => (
+        {corePages.map(page => (
           <li key={page.slug}>
             <a href={`/docs/${page.slug}`}>{page.title}</a>
             <p>{page.summary}</p>
@@ -315,7 +385,10 @@ function DocsIndex() {
               <code>{page.source}</code>
               {" · "}
               <a
-                href={page.sourceHref ?? `${DOCS_REPO_URL}/blob/${DOCS_COMMIT}/${page.source}`}
+                href={
+                  page.sourceHref ??
+                  `${DOCS_REPO_URL}/blob/${page.evergreen ? "main" : DOCS_COMMIT}/${page.source}`
+                }
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -466,7 +539,12 @@ function DocsArticle({
           {isKernel && <KernelArchitectureSection />}
           {isCompiler && <CompilerArchitectureSection />}
           {doc.slug === "backfill" && <BackfillDoc />}
-          {doc.slug === "skill" && <SkillDoc />}
+          {doc.slug === "schema" && <SchemaDoc />}
+          {doc.slug === "skills" && <SkillsOverviewDoc />}
+          {doc.slug === "skills/use-onco-graph" && <SkillUseGraphDoc />}
+          {doc.slug === "skills/mcp" && <SkillMcpDoc />}
+          {doc.slug === "skills/ingest-paper" && <SkillIngestDoc />}
+          {doc.slug === "skills/eval-report" && <SkillEvalReportDoc />}
           {!isArchitecture && html && (
             <div dangerouslySetInnerHTML={{ __html: html }} />
           )}
@@ -498,7 +576,7 @@ function DocsArticle({
           )}
         </nav>
 
-        <DocsPin source={doc.source} sourceHref={doc.sourceHref} />
+        <DocsPin source={doc.source} sourceHref={doc.sourceHref} evergreen={doc.evergreen} />
       </article>
 
       {diagram && <DiagramModal diagram={diagram} onClose={() => setDiagram(null)} />}
@@ -523,6 +601,10 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
     }
   }, [doc?.slug]);
 
+  const corePages = DOCS_PAGES.filter(page => !page.folder);
+  const skillsIndex = DOCS_PAGES.find(page => page.slug === "skills");
+  const skillChildren = DOCS_PAGES.filter(page => page.folder === "skills" && page.slug !== "skills");
+
   return (
     <div className="cd-page">
       <div className="shell cd-layout">
@@ -530,7 +612,7 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
           <a href="/docs" aria-current={!slug ? "page" : undefined}>
             All docs
           </a>
-          {DOCS_PAGES.map(page => (
+          {corePages.map(page => (
             <Fragment key={page.slug}>
               <a
                 href={`/docs/${page.slug}`}
@@ -555,6 +637,45 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
               )}
             </Fragment>
           ))}
+          {skillsIndex && (
+            <div className="cd-side-folder" role="group" aria-label="Skills">
+              <a
+                href="/docs/skills"
+                className="cd-side-folder-head"
+                aria-current={doc?.slug === "skills" ? "page" : undefined}
+              >
+                <FolderOpen size={14} aria-hidden="true" />
+                <span>Skills</span>
+              </a>
+              <div className="cd-side-folder-items">
+                {skillChildren.map(page => (
+                  <Fragment key={page.slug}>
+                    <a
+                      href={`/docs/${page.slug}`}
+                      aria-current={doc?.slug === page.slug ? "page" : undefined}
+                    >
+                      {page.title}
+                    </a>
+                    {doc?.slug === page.slug && page.sections.length > 0 && (
+                      <ol className="cd-side-toc" aria-label={`${page.title} sections`}>
+                        {page.sections.map(sec => (
+                          <li key={sec.id}>
+                            <a
+                              href={`#${sec.id}`}
+                              aria-current={activeSection === sec.id ? "location" : undefined}
+                              onClick={() => setActiveSection(sec.id)}
+                            >
+                              {sec.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          )}
         </nav>
 
         {!slug ? (

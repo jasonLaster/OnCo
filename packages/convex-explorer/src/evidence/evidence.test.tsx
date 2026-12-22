@@ -1808,6 +1808,74 @@ describe("Evidence reader rendering", () => {
     const backfillHtml = renderToStaticMarkup(<DocsPage slug="backfill" />);
     expect(backfillHtml).toContain('id="the-pipeline"');
     expect(backfillHtml).toContain("audit.ts --work DIR");
+    expect(backfillHtml).toContain("Backfilling structured paper fields");
+    expect(backfillHtml).toContain("/docs/schema");
+
+    // Multi-segment docs routes for the Skills folder and Schema page
+    expect(parseEvidencePath("/docs/schema")).toEqual({
+      view: "docs",
+      sliceId: "",
+      docSlug: "schema",
+    });
+    expect(parseEvidencePath("/docs/skills/mcp")).toEqual({
+      view: "docs",
+      sliceId: "",
+      docSlug: "skills/mcp",
+    });
+    expect(buildEvidencePath("docs", "skills/mcp")).toBe("/docs/skills/mcp");
+    expect(docsHref("skills/use-onco-graph", "connect")).toBe("/docs/skills/use-onco-graph#connect");
+
+    const schemaHtml = renderToStaticMarkup(<DocsPage slug="schema" />);
+    expect(schemaHtml).toContain("OnCo data schema");
+    expect(schemaHtml).toContain("Record (Entity)");
+    expect(schemaHtml).toContain("PaperResult");
+    expect(schemaHtml).toContain("ResultBinding");
+    expect(schemaHtml).toContain("EvidenceLine");
+    expect(schemaHtml).toContain("DecisionModel");
+    expect(schemaHtml).toContain("convex-edition.lock.json");
+
+    const skillsHtml = renderToStaticMarkup(<DocsPage slug="skills" />);
+    expect(skillsHtml).toContain("Skills: using OnCo");
+    expect(skillsHtml).toContain("/docs/skills/use-onco-graph");
+    expect(skillsHtml).toContain("/docs/skills/mcp");
+    expect(skillsHtml).toContain("/docs/skills/ingest-paper");
+    expect(skillsHtml).toContain("/docs/skills/eval-report");
+
+    // Legacy /docs/skill resolves to skills/use-onco-graph
+    const legacySkillHtml = renderToStaticMarkup(<DocsPage slug="skill" />);
+    expect(legacySkillHtml).toContain("Trace the evidence behind a decision with OnCo");
+    expect(legacySkillHtml).toContain("https://onco.jlast.io/mcp");
+
+    const mcpHtml = renderToStaticMarkup(<DocsPage slug="skills/mcp" />);
+    expect(mcpHtml).toContain("Connect with the public MCP API");
+    expect(mcpHtml).toContain("claude mcp add --transport http onco https://onco.jlast.io/mcp");
+    expect(mcpHtml).toContain("search_claims");
+    expect(mcpHtml).toContain("get_paper_results");
+
+    const ingestSkillHtml = renderToStaticMarkup(<DocsPage slug="skills/ingest-paper" />);
+    expect(ingestSkillHtml).toContain("Ingest an oncology paper");
+    expect(ingestSkillHtml).toContain("fulltext-digest.ts");
+
+    const evalSkillHtml = renderToStaticMarkup(<DocsPage slug="skills/eval-report" />);
+    expect(evalSkillHtml).toContain("Publish an evaluation report");
+    expect(evalSkillHtml).toContain("evalReportsData.ts");
+
+    // No visible v1/v2/v3/v4 version labels on new or updated pages
+    for (const rendered of [
+      schemaHtml,
+      skillsHtml,
+      legacySkillHtml,
+      mcpHtml,
+      ingestSkillHtml,
+      evalSkillHtml,
+      backfillHtml,
+      evalsHtml,
+      compilerHtml,
+      archHtml,
+    ]) {
+      const visibleText = rendered.replace(/<[^>]+>/g, " ");
+      expect(visibleText).not.toMatch(/\b[vV][1-4]\b/);
+    }
 
     const missingHtml = renderToStaticMarkup(<DocsPage slug="does-not-exist" />);
     expect(missingHtml).toContain("Documentation page not found");

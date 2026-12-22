@@ -49,6 +49,18 @@ const CNS_SAYS: Record<string, RegExp> = { "asymptomatic-allowed": /asymptomatic
 
 export function contradicts(field: string, value: unknown, quote: string, source: Source): string | undefined {
   const q = flat(quote), v = (value ?? {}) as Record<string, unknown>;
+  // Causes the wave 1 audit found in the reader's values. A list marker hides the word that negates a line.
+  const bare = q.replace(/^([*•-]|\d{1,2}[.)])\s*/, "");
+  if (field === "criterion" && value !== "required" && NEGATED.test(bare)) return "a negated line not read as a requirement";
+  if (field === "criterion" && value === "excluded" && /\b(eligibility|inclusion) criteria (included|were)\b/i.test(q)) return "a list of requirements read as an exclusion";
+  if (field === "histology" && /\b(no|not|except\w*|excluding|unless|only|if|weakly)\b|\*|%/i.test(bare)) return "a histology list with a condition";
+  if (field === "biomarker" && /\b(unless|ineligible|sensitive to|low|prior to)\b/i.test(q)) return "a biomarker rule with a condition";
+  if (/^(renal|cardiac|fitness)\./.test(field) && /\bor\b[^.]{0,60}(creatinine|fraction|shortening|normal)|\bfor patients\b/i.test(q)) return "one of several routes to a limit";
+  if (field === "cardiac.lvefMin" && /\bnormal\b/i.test(q)) return "one of several routes to a limit";
+  if (field === "pulmonary.priorIldPneumonitis" && value === "excluded" && /\b(symptomatic|extensive|uncontrolled|prior to)\b/i.test(q)) return "a lung exclusion that binds only some";
+  if (field === "cns.policy" && value === "excluded" && /\bnot (been )?treated\b/i.test(q)) return "a brain-metastasis exclusion that binds only some";
+  if (field === "operability" && /recurren|relapsed|metasta/i.test(q)) return "operability given as one of several routes";
+  if (field === "schedule" && /\bbreak\b|consolidation|maintenance|induction|blinatumomab group/i.test(q)) return "the length of one part of a treatment";
   if (ENTRY.test(field) && source.src === "registry") {
     const registry = flat(source.registry), at = registry.indexOf("## Eligibility criteria");
     if (registry.indexOf(q) < at) return "an entry rule read from outside the eligibility criteria";

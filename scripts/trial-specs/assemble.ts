@@ -170,6 +170,9 @@ export function assemble(input: Input, reading: Reading, name: string) {
     if (quote.length < 3 || quote.length > 700) return drop("no quote of usable length");
     if (src !== "registry" && src !== "paper") return drop("no source named");
     if (!texts[src].includes(quote)) return drop("quote is not verbatim in its source");
+    if (src === "paper" && !input.paper!.namesTrial) return drop("the paper names neither the registry number nor the trial");
+    if (field.startsWith("enrolled.") && /subgroup|subset|post[- ]hoc|pooled|combined|japanese|chinese|asian|korean/i.test(input.paper!.title))
+      return drop("enrolled actuals from a paper on part of the trial or on several");
     if (SPEAKS[field] && !SPEAKS[field].test(quote)) return drop("quote does not speak of the field");
     if (!field.startsWith("enrolled.") && field !== "schedule" && field !== "design" && QUALIFIES.test(restOfPassage(input[src]!.text, quote, src)))
       return drop("the rest of its passage qualifies it");
@@ -334,7 +337,8 @@ async function main() {
     const reading: Reading = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { items: [] };
     const { trial, pmids } = trials.get(input.trialId)!;
     const a = assemble(input, reading, trial.name);
-    const results = new Set(ownPapers(trial, pmids, e.entities as never).flatMap(p => (e.paperResults[p] ?? []).map(r => (r as { id?: string }).id!)));
+    const read = input.paper?.namesTrial ? input.paper.pmid : undefined;
+    const results = new Set(ownPapers(trial, pmids, e.entities as never).filter(p => p === read).flatMap(p => (e.paperResults[p] ?? []).map(r => (r as { id?: string }).id!)));
     const g = a.spec ? gateFor(a.spec, a.pivotal, trial.name, claims, results) : { gap: "No spec, so no gate." };
     if (g.gap) a.gaps.push(g.gap);
     if (g.gate) a.values.push({ trialId: input.trialId, path: "gate", quote: "", src: "edition", value: {

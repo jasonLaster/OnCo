@@ -73,3 +73,12 @@ describe("gates from the second unseen audit", () => {
     expect(kept).toEqual([["required", "Measurable disease"], ["required", "Adequate organ function"], ["excluded", "Active infection"]]);
   });
 });
+
+describe("contradicts, from the wave 1 audit", () => {
+  const source = { registry: "## Eligibility criteria\n* Not pregnant\n* Histologically confirmed lymphoma * No nodular subtype", paper: "", inInclusion: true, src: "registry" as const };
+  it("refuses a negated line read as an exclusion and a histology list with a condition", () => {
+    expect(contradicts("criterion", "excluded", "* Not pregnant", source)).toBeDefined();
+    expect(contradicts("criterion", "required", "* Not pregnant", source)).toBeUndefined();
+    expect(contradicts("histology", ["lymphoma"], "Histologically confirmed lymphoma * No nodular subtype", source)).toBeDefined();
+  });
+});

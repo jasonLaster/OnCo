@@ -8,8 +8,8 @@
       "kind": "paper",
       "name": "Comparative analysis of EpCAM high-expressing and low-expressing circulating tumour cells with regard to their clonal relationship and clinical value",
       "aka": [],
-      "tldr": "In metastatic breast cancer patients, >=5 CTCs per 7.5 ml blood predicted worse PFS and OS with both EpCAM-based CellSearch (P = 0.039 and P < 0.001) and Trop-2/CD-49f EpCAM-independent enrichment (P = 0.047 and P = 0.049), while EpCAM high-expressing CTCs (MFI >75) rather than EpCAM low-expressing CTCs (MFI <12.5) drove adverse survival despite clonal similarity.",
-      "summary": "Franken and colleagues developed an EpCAM-independent immunomagnetic assay targeting Trop-2 and CD-49f on the Isoflux and modified CellSearch platforms to capture both epithelial-like and mesenchymal-like circulating tumour cells (CTCs) from patients with metastatic breast cancer enrolled in the Augusta, DETECT-III, DETECT-IV, and DETECT-V studies. In 19 CTC-positive patients evaluated by anti-EpCAM immunofluorescence intensity, the presence of EpCAM high-expressing CTCs (mean fluorescence intensity >75) was significantly associated with reduced progression-free survival (PFS) and overall survival (OS), whereas EpCAM low-expressing CTCs (MFI <12.5) showed no significant survival effect. In a matched 22-patient comparison on CellSearch, >=5 CTCs per 7.5 ml blood predicted worse PFS and OS using either EpCAM-based or Trop-2/CD-49f-based enrichment. Single-cell low-pass whole-genome copy-number profiling and targeted hotspot sequencing (PIK3CA, ESR1, AKT1, ERBB2) showed that EpCAM high- and low-expressing CTCs share clonal aberrations and mutations, and sequential Trop-2/CD-49f enrichment recovered CTCs from the EpCAM-depleted CellSearch fraction in 10 of 15 patients (66.7%).",
+      "tldr": "In metastatic breast cancer patients, >=5 CTCs per 7.5 ml blood predicted worse PFS and OS with both EpCAM-based CellSearch (P = 0.039 and P < 0.001) and Trop-2/CD-49f EpCAM-independent enrichment (P = 0.047 and P = 0.049), while, in a small 19-patient cohort, EpCAM high-expressing CTCs (MFI >75, a cut-off chosen after testing several) were associated with worse PFS and OS and EpCAM low-expressing CTCs (MFI <12.5) were not, despite clonal similarity; no test compares the two.",
+      "summary": "Franken and colleagues developed an EpCAM-independent immunomagnetic assay targeting Trop-2 and CD-49f on the Isoflux and modified CellSearch platforms to capture both epithelial-like and mesenchymal-like circulating tumour cells (CTCs) from patients with metastatic breast cancer enrolled in the Augusta, DETECT-III, DETECT-IV, and DETECT-V studies. In 19 CTC-positive patients evaluated by anti-EpCAM immunofluorescence intensity, the presence of EpCAM high-expressing CTCs (mean fluorescence intensity >75) was associated with reduced progression-free survival (PFS) and overall survival (OS) at a cut-off chosen after testing several, whereas EpCAM low-expressing CTCs (MFI <12.5) showed no significant survival effect. In a matched 22-patient comparison on CellSearch, >=5 CTCs per 7.5 ml blood predicted worse PFS and OS using either EpCAM-based or Trop-2/CD-49f-based enrichment. Single-cell low-pass whole-genome copy-number profiling and targeted hotspot sequencing (PIK3CA, ESR1, AKT1, ERBB2) showed that EpCAM high- and low-expressing CTCs share clonal aberrations and mutations, and sequential Trop-2/CD-49f enrichment recovered CTCs from the EpCAM-depleted CellSearch fraction in 10 of 15 patients (66.7%).",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -78,10 +78,10 @@
       ],
       "findings": [
         "In 22 metastatic breast cancer patients with matched CellSearch samples, >=5 CTCs per 7.5 ml blood was associated with significantly lower PFS (P = 0.039) and OS (P < 0.001) using EpCAM-based enrichment, and with significantly lower PFS (P = 0.047) and OS (P = 0.049) using Trop-2/CD-49f-based EpCAM-independent enrichment (log-rank test).",
-        "In 19 CTC-positive metastatic breast cancer patients evaluated by anti-EpCAM immunofluorescence intensity, the presence of EpCAM high-expressing CTCs (MFI >75) was significantly associated with reduced PFS and OS, whereas the presence of EpCAM low-expressing CTCs (MFI <12.5) had no significant effect on PFS or OS.",
+        "In 19 CTC-positive metastatic breast cancer patients evaluated by anti-EpCAM immunofluorescence intensity, the presence of EpCAM high-expressing CTCs (MFI >75, cut-off chosen after testing several) was associated with reduced PFS and OS, whereas the presence of EpCAM low-expressing CTCs (MFI <12.5) had no significant effect on PFS or OS.",
         "Sequential Trop-2/CD-49f enrichment of the EpCAM-depleted CellSearch fraction detected CTCs in 10 of 15 metastatic breast cancer patients (66.7%), including two patients with no CTCs detected by prior EpCAM-based CellSearch enrichment."
       ],
-      "whatItMeans": "In metastatic breast cancer, EpCAM-independent Trop-2/CD-49f enrichment captures additional CTCs—including from the EpCAM-depleted CellSearch fraction—that share clonal driver mutations and chromosomal aberrations with EpCAM-positive CTCs and retain prognostic significance at the >=5 CTCs per 7.5 ml threshold, although EpCAM high-expressing CTCs appear to drive adverse survival more strongly than EpCAM low-expressing CTCs.",
+      "whatItMeans": "In metastatic breast cancer, EpCAM-independent Trop-2/CD-49f enrichment captures additional CTCs—including from the EpCAM-depleted CellSearch fraction—that share clonal driver mutations and chromosomal aberrations with EpCAM-positive CTCs and retain prognostic significance at the >=5 CTCs per 7.5 ml threshold, although in a small cohort EpCAM high-expressing CTCs (cut-off chosen after testing several) were associated with worse survival and EpCAM low-expressing CTCs were not; no test compares the two groups.",
       "caveats": [
         "Patient cohorts are small (n = 22 for the matched CellSearch survival comparison, n = 19 for EpCAM fluorescence intensity analysis, and n = 15 for EpCAM-depleted fraction analysis).",
         "Survival comparisons are univariable log-rank tests only; hazard ratios, median survival times, event counts, follow-up duration, and multivariable adjusted models are not printed in the main text.",
@@ -237,7 +237,7 @@
         "kind": "stated-comparison",
         "endpoint": "Progression-free survival",
         "endpointType": "surrogate",
-        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19)",
+        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19); the MFI >75 cut-off was chosen after several cut-offs of mean anti-EpCAM fluorescence intensity were tried on the same 19 patients (Supplemental Fig. 5), with no independent validation, and group sizes and P values are not printed in the text",
         "groupBasis": "measured-characteristic",
         "groups": [
           {
@@ -265,7 +265,8 @@
         "context": {
           "location": "Fig. 3 legend",
           "text": "Kaplan–Meier plots of progression-free (e) and overall survival (f) of patients positive or negative for CTCs with an anti-EpCAM MFI above 75. The P values were determined by the log-rank test."
-        }
+        },
+        "analysis": "post-hoc"
       },
       {
         "id": "36823365-epcam-high-mfi75-os",
@@ -273,7 +274,7 @@
         "kind": "stated-comparison",
         "endpoint": "Overall survival",
         "endpointType": "clinical",
-        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19)",
+        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19); the MFI >75 cut-off was chosen after several cut-offs of mean anti-EpCAM fluorescence intensity were tried on the same 19 patients (Supplemental Fig. 5), with no independent validation, and group sizes and P values are not printed in the text",
         "groupBasis": "measured-characteristic",
         "groups": [
           {
@@ -301,7 +302,8 @@
         "context": {
           "location": "Fig. 3 legend",
           "text": "Kaplan–Meier plots of progression-free (e) and overall survival (f) of patients positive or negative for CTCs with an anti-EpCAM MFI above 75. The P values were determined by the log-rank test."
-        }
+        },
+        "analysis": "post-hoc"
       },
       {
         "id": "36823365-epcam-low-mfi12-5-pfs",
@@ -309,7 +311,7 @@
         "kind": "stated-comparison",
         "endpoint": "Progression-free survival",
         "endpointType": "surrogate",
-        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19)",
+        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19); about 7 of the patients are in the low-expressing group, so no significant difference cannot show that EpCAM low-expressing CTCs are prognostically neutral",
         "groupBasis": "measured-characteristic",
         "groups": [
           {
@@ -337,7 +339,8 @@
         "context": {
           "location": "Fig. 3 legend",
           "text": "Kaplan–Meier plots of progression-free survival (PFS) (c) and overall survival (OS) (d) of patients positive or negative for CTCs with an anti-EpCAM MFI below 12.5. Kaplan–Meier plots of progression-free (e) and overall survival (f) of patients positive or negative for CTCs with an anti-EpCAM MFI above 75. The P values were determined by the log-rank test."
-        }
+        },
+        "analysis": "exploratory"
       },
       {
         "id": "36823365-epcam-low-mfi12-5-os",
@@ -345,7 +348,7 @@
         "kind": "stated-comparison",
         "endpoint": "Overall survival",
         "endpointType": "clinical",
-        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19)",
+        "population": "CTC-positive metastatic breast cancer patients enriched with Trop-2/CD-49f antibodies and stained for anti-EpCAM fluorescence intensity (n = 19); about 7 of the patients are in the low-expressing group, so no significant difference cannot show that EpCAM low-expressing CTCs are prognostically neutral",
         "groupBasis": "measured-characteristic",
         "groups": [
           {
@@ -373,7 +376,8 @@
         "context": {
           "location": "Fig. 3 legend",
           "text": "Kaplan–Meier plots of progression-free survival (PFS) (c) and overall survival (OS) (d) of patients positive or negative for CTCs with an anti-EpCAM MFI below 12.5. Kaplan–Meier plots of progression-free (e) and overall survival (f) of patients positive or negative for CTCs with an anti-EpCAM MFI above 75. The P values were determined by the log-rank test."
-        }
+        },
+        "analysis": "exploratory"
       },
       {
         "id": "36823365-edf-ctc-positivity",

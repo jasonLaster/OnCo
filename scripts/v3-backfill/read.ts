@@ -83,7 +83,7 @@ async function mistral(path: string, body?: unknown) {
 export const answerText = (content: string | { type: string; text?: string }[]) =>
   typeof content === "string" ? content : content.filter(c => c.type === "text").map(c => c.text).join("");
 
-async function batch(work: string, model: string, effort: string, todo: string[], requestOf: (file: string) => object,
+export async function batch(work: string, model: string, effort: string, todo: string[], requestOf: (file: string) => object,
   keep: (pmid: string, content: string, meta: { stop: string; usage: { cost?: number } }) => void, failed: (pmid: string, e: unknown) => void) {
   const stateFile = join(work, "read-batch.json");
   if (!existsSync(stateFile)) {

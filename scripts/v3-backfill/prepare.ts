@@ -11,6 +11,7 @@ import { BACKFILL_FIELDS, isEmpty } from "../../src/lib/v3-backfill";
 import { sha256 } from "./archive";
 import { cachedXml } from "./cache";
 import { parseArticle } from "./checks";
+import { RENDER_VERSION, renderArticle } from "./render";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 
 const NOT_A_STUDY = /case report|a case of|\breview\b|meta-analys|guideline|consensus|registry|registries|\bSEER\b|surveillance|epidemiolog|population-based|global burden|incidence and mortality|mortality trends/i;
@@ -42,7 +43,7 @@ export async function download(pmcid: string) {
 async function main() {
   const work = resolve(arg("work")), n = Number(arg("n"));
   if (!work.startsWith("/") || work.startsWith(process.cwd())) throw Error("--work must be outside the repository");
-  for (const dir of ["in", "xml", "out"]) mkdirSync(join(work, dir), { recursive: true });
+  for (const dir of ["in", "xml", "text", "out"]) mkdirSync(join(work, dir), { recursive: true });
   const map: Record<string, { pmcid: string | null; oa: boolean }> =
     JSON.parse(readFileSync(arg("map", join(homedir(), "onco-evals/schema-v3-sync/backfill/pmc-map.json")), "utf8"));
   type Paper = { pmid?: string; name?: string; title?: string; pubmedIndex?: { pmid: string; publicationTypes?: string[] } };
@@ -75,6 +76,7 @@ async function main() {
       .filter(f => isEmpty(f.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], entry)));
     const arms = (keys: string[]) => keys.map(k => d.groups[k].label);
     writeFileSync(join(work, "xml", pmcid + ".xml"), xml);
+    writeFileSync(join(work, "text", `${pmcid}.r${RENDER_VERSION}.txt`), renderArticle(xml)); // What the reader reads.
     writeFileSync(join(work, "in", pmid + ".json"), JSON.stringify({ pmid, pmcid,
       analyses: Object.entries(d.analyses).filter(([id]) => !d.inventory?.analyses.includes(id)).map(([id, a]) => ({
         id, endpoint: a.endpoint && d.endpoints[a.endpoint].label, population: a.population && d.populations[a.population].label,

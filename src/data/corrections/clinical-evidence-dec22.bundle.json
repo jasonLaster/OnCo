@@ -974,5 +974,38 @@
         }
       }
     ]
+  },
+  "graphSlices": {
+    "metastatic-nsclc": {
+      "claims": [
+        {
+          "id": "39127176-zhou-blood-pfs-claim",
+          "statement": "In Zhou’s study of IBI351 for KRAS G12C non-small cell lung cancer after standard treatment, within the 95 patients with tissue and blood results, progression-free survival was worse with a positive blood test than with a negative test (p < 0.05).",
+          "situation": {
+            "cancer": "nsclc",
+            "driverAlteration": [
+              "kras-g12c"
+            ]
+          },
+          "intervention": [
+            "fulzerasib"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "progression-free-survival",
+            "timeOrigin": "not-stated"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39127176-zhou-blood-pfs",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "single-arm"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

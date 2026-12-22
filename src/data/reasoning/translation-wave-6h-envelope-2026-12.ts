@@ -183,10 +183,10 @@ const tropics02Ecog: Bound = {
   criterion: "ecog",
   population: "people with ECOG 2",
   quote: {
-    label: "TROPiCS-02, overall survival report, Methods",
-    url: "https://www.thelancet.com/article/S014067362301245X/pdf",
-    text: "Other eligibility criteria required patients to be 18 years or older, have an Eastern Cooperative Oncology Group performance status of 0 or 1, and to have at least one measurable target lesion per Response Evaluation Criteria in Solid Tumours (RECIST version 1.1).",
-    checkedOn: "2026-12-12",
+    label: "ClinicalTrials.gov NCT03901339, protocol, page 37",
+    url: "https://cdn.clinicaltrials.gov/large-docs/39/NCT03901339/Prot_000.pdf#page=37",
+    text: "ECOG performance status of 0 or 1",
+    checkedOn: "2026-12-21",
   },
 };
 const checkmate8hwEcog: Bound = {

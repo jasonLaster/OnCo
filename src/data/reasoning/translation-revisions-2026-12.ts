@@ -1,47 +1,12 @@
 import type { TranslationRevision } from "@/lib/reasoning/translation-wave";
 
-const eligibility = "Match the population to the quoted trial eligibility criteria.";
-const triplet = "Explain why the separate trials cannot rank the triplet against a BTK inhibitor.";
-
+/**
+ * Published translation records whose wording the waves changed after publication. `applyTranslationWaves` skips any id
+ * the edition already holds, so a changed statement or quote is ignored unless its id is listed here; the test pins this
+ * list to exactly the records whose JSON differs from the pinned edition. Once an edition publishes a revision it
+ * matches the edition and leaves the list: Edition 45 published the 40 reviewed wording revisions (22 claims, 18
+ * defeaters; commit c4a7ab797), so only records not yet in the pinned edition remain.
+ */
 export const TRANSLATION_REVISIONS = [
-  { kind: "claim", id: "gyn-gy018-d-pfs-to-cns", reason: eligibility },
-  { kind: "claim", id: "gyn-gy018-p-pfs-to-cns", reason: eligibility },
-  { kind: "defeater", id: "gyn-gy018-d-pfs-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "gyn-gy018-p-pfs-to-cns-excluded", reason: eligibility },
-  { kind: "claim", id: "capecitabine-dfs-residual-tnbc-without-io-ecog-envelope", reason: eligibility },
-  { kind: "claim", id: "sacituzumab-metastatic-os-cns-envelope", reason: eligibility },
-  { kind: "defeater", id: "sacituzumab-metastatic-os-cns-envelope-excluded", reason: eligibility },
-  { kind: "claim", id: "mtnbc-ascent-pfs-to-cns", reason: eligibility },
-  { kind: "claim", id: "mtnbc-ascent-os-to-cns", reason: eligibility },
-  { kind: "claim", id: "mtnbc-ascent-final-os-to-cns", reason: eligibility },
-  { kind: "claim", id: "mtnbc-db04-pfs-to-cns", reason: eligibility },
-  { kind: "defeater", id: "mtnbc-ascent-pfs-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mtnbc-ascent-os-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mtnbc-ascent-final-os-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mtnbc-db04-pfs-to-cns-excluded", reason: eligibility },
-  { kind: "claim", id: "npc-r309-pfs-hr-to-cns", reason: eligibility },
-  { kind: "defeater", id: "npc-r309-pfs-hr-to-cns-excluded", reason: eligibility },
-  { kind: "claim", id: "meso-cm-non-to-cns", reason: eligibility },
-  { kind: "claim", id: "meso-cm-histology-to-cns", reason: eligibility },
-  { kind: "claim", id: "meso-beat-interaction-to-ecog", reason: eligibility },
-  { kind: "claim", id: "meso-beat-pfs-to-ecog", reason: eligibility },
-  { kind: "defeater", id: "meso-cm-non-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "meso-cm-histology-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "meso-beat-interaction-to-ecog-excluded", reason: eligibility },
-  { kind: "defeater", id: "meso-beat-pfs-to-ecog-excluded", reason: eligibility },
-  { kind: "claim", id: "mprost-psmafore-os-to-cns", reason: eligibility },
-  { kind: "claim", id: "mprost-vision-os-to-cns", reason: eligibility },
-  { kind: "claim", id: "mprost-psmafore-rpfs-to-cns", reason: eligibility },
-  { kind: "defeater", id: "mprost-psmafore-os-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mprost-vision-os-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mprost-psmafore-rpfs-to-cns-excluded", reason: eligibility },
-  { kind: "claim", id: "mhrpos-tdxd-low-os-to-cns", reason: eligibility },
-  { kind: "claim", id: "mhrpos-tdxd-ultralow-before-chemo-to-cns", reason: eligibility },
-  { kind: "claim", id: "mhrpos-tdxd-low-after-chemo-to-cns", reason: eligibility },
-  { kind: "defeater", id: "mhrpos-tdxd-low-os-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mhrpos-tdxd-ultralow-before-chemo-to-cns-excluded", reason: eligibility },
-  { kind: "defeater", id: "mhrpos-tdxd-low-after-chemo-to-cns-excluded", reason: eligibility },
-  { kind: "claim", id: "cll-zanubrutinib-vs-pirtobrutinib-vr-indirect", reason: triplet },
-  { kind: "claim", id: "cll-acalabrutinib-vs-pirtobrutinib-vr-indirect", reason: triplet },
-  { kind: "claim", id: "wm-pirtobrutinib-vs-venetoclax-indirect", reason: "Clarify that the venetoclax result includes people without prior BTK inhibition." },
+  { kind: "defeater", id: "mhrpos-sg-os-to-ecog-excluded", reason: "Quote the TROPiCS-02 protocol eligibility line, which was checked against the source; the Lancet text could not be." },
 ] as const satisfies readonly TranslationRevision[];

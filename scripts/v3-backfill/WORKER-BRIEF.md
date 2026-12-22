@@ -69,3 +69,22 @@ printed. At most 3 entries per item. Give each item either a list or the string 
   printed), `registryId`.
 - `statedScopeLimit`: the authors' own statement of who or what the result may not apply to. `limitKind` (population,
   setting, comparator, follow-up, endpoint, other).
+
+## Extras (stored, not shown)
+
+What a later refutation check needs. Add a top-level `extras` object beside `fields` and `leads`. These are kept, not
+shown, until audited. Ids and group labels are the ones in `DIR/in/<pmid>.json`. Every entry has an exact `quote` (same
+copying rule as above). Only what the paper states: omit an entry rather than guess. A missing list means nothing found.
+
+- `analysisRole`: `[{"ids": ["analysis-…"], "role": "primary|co-primary|secondary|exploratory|post-hoc|interim", "quote"}]`.
+  The quote must name that endpoint in that role.
+- `groups`: one per group label: `{"group": "<label>", "kind": "arm|characteristic|same-as|not-an-arm", "armName": "<as
+  printed>", "drugs": ["<names as printed>"], "formed": "at-or-before-randomization|after-randomization|not-randomized",
+  "quote"}`. Responder, landmark, per-protocol and on-treatment groups are `after-randomization`.
+- `groupN`: `[{"ids": ["analysis-…"], "group": "<label>", "n": 123, "quote"}]`. The quote is the row or sentence that
+  prints this n for this analysis. Never carry an arm's total to a subgroup or a safety set.
+- `subgroupParent`: `[{"family": "family-…", "parent": "<the population these levels divide, as printed>", "quote"}]`.
+- `countUnit`: `[{"ids": ["analysis-…"], "unit": "patients|events|samples|other", "quote"}]`, only for analyses that
+  report counts (adverse events, events, responses).
+- `pComparison`: `[{"ids": ["analysis-…"], "p": "<as printed>", "groups": ["<label>", "<label>"], "quote"}]`: which
+  groups each printed P value compares. At most 30 per paper.

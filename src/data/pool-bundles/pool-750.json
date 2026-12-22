@@ -69,14 +69,15 @@
       "findings": [
         "In the Swedish BC-Blood early-stage breast cancer cohort (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis), PCSK9 rs562556 A/A homozygotes had higher distant metastatic relapse risk than G/A or G/G carriers (HR 7.66, 95% CI 1.78 to 32.90, p = 0.0029), with ~22% versus ~2% developing distant metastatic relapse at 15 years post diagnosis.",
         "Fine-Gray competing risk regression accounting for death from cardiovascular mortality confirmed higher distant metastasis risk for rs562556 A/A homozygotes (SHR 2.32, 95% CI 1.15 to 4.68, p = 0.01).",
-        "The association between PCSK9 rs562556 A/A genotype and reduced metastasis-free survival was observed in ER+ patients (p = 0.024) and borderline in ER- patients (p = 0.051)."
+        "The association between PCSK9 rs562556 A/A genotype and reduced metastasis-free survival was observed in ER+ patients (p = 0.024) and, at p = 0.051, not significant at the 0.05 level in ER- patients; the ER and subtype subgroup tests were exploratory and not adjusted for multiple testing."
       ],
       "whatItMeans": "Germline PCSK9 rs562556 homozygosity is a candidate inherited prognostic biomarker for distant metastatic relapse in early-stage breast cancer, though prospective clinical validation is needed and the variant is nearly fixed in Asian and South American populations.",
       "caveats": [
         "Most of the article reports preclinical mouse and cell-line mechanistic experiments; human clinical outcome analyses are retrospective observational cohorts.",
         "Survival hazard ratios, confidence intervals, and p-values for the TCGA-BRCA, Bertucci, Hartwig Medical Foundation, Nik-Zainal, KMplot, and SCAN-B cohorts, as well as the BC-Blood multivariable Cox models, are shown only in figure plots or supplementary figures and are not printed in the main text, so they are not extracted as structured results.",
         "For the BC-Blood early-stage subset, exact subgroup sample sizes, event counts, and median follow-up duration are not printed in the main text (last follow-up cutoff was June 30, 2019), and the wide HR confidence interval (1.78 to 32.90) indicates limited event counts.",
-        "The rs562556 A allele is nearly fixed in Asian and South American populations, limiting its prognostic utility in those populations."
+        "The rs562556 A allele is nearly fixed in Asian and South American populations, limiting its prognostic utility in those populations.",
+        "The Figure 7J legend names the endpoint distant metastasis-free survival, whereas the Methods define a distant metastasis-free interval from enrollment and the Results give the 15-year rates as post diagnosis; the 15-year percentages (about 22% and about 2%) are approximate readings of a Kaplan-Meier curve, not competing-risk cumulative incidences. The ER-status curves (Figure S7L) do not state the stage restriction or a clock."
       ]
     }
   ],
@@ -87,10 +88,10 @@
         "cohort": "p750-mei-bcblood-early-stage",
         "kind": "relative-effect",
         "measure": "hazard-ratio",
-        "endpoint": "Distant metastasis-free interval (DMFI)",
+        "endpoint": "Distant metastasis-free survival (Fig. 7J; Methods define a distant metastasis-free interval)",
         "endpointDefinition": "DMFI was defined as time from enrollment until distant metastasis.",
         "endpointType": "surrogate",
-        "timeOrigin": "registration",
+        "timeOrigin": "not-stated",
         "population": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort",
         "groupBasis": "measured-characteristic",
         "group": "PCSK9 rs562556 A/A homozygote",
@@ -124,19 +125,23 @@
         "context": {
           "location": "STAR Methods, Analysis of the BC-Blood cohort",
           "text": "DMFI was defined as time from enrollment until distant metastasis.… Cox proportional hazards regression was used to estimate crude and adjusted Hazard ratios (HRs) with 95% CI."
+        },
+        "sourceConflict": {
+          "text": "Kaplan-Meier curve of distant metastasis-free survival of early-stage breast cancer patients (defined as stage I",
+          "location": "Figure 7 legend (J); Results text says \"developing distant metastasis\"; STAR Methods define DMFI as time from enrollment until distant metastasis",
+          "note": "The Figure 7J legend names the endpoint distant metastasis-free survival, the Methods define a distant metastasis-free interval from enrollment, and the Results state the 15-year rates as post diagnosis; the paper does not reconcile the three names and time origins."
         }
       },
       {
         "id": "39657676-bcblood-dmfi-15y-relapse",
         "cohort": "p750-mei-bcblood-early-stage",
         "kind": "landmark-rate",
-        "estimand": "cumulative-incidence",
         "landmark": {
           "value": 15,
           "unit": "years"
         },
-        "endpoint": "Distant metastatic relapse",
-        "endpointDefinition": "Proportion of patients developing distant metastatic relapse at 15 years post diagnosis",
+        "endpoint": "Distant metastasis-free survival (Fig. 7J; Methods define a distant metastasis-free interval)",
+        "endpointDefinition": "Approximate proportion developing distant metastatic relapse at 15 years post diagnosis, read from the Kaplan-Meier curve of Figure 7J (about 22% and about 2%); not a competing-risk cumulative incidence",
         "endpointType": "surrogate",
         "timeOrigin": "diagnosis",
         "population": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort",
@@ -161,6 +166,11 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
           "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure 7J)",
           "text": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J)."
+        },
+        "sourceConflict": {
+          "text": "Kaplan-Meier curve of distant metastasis-free survival of early-stage breast cancer patients (defined as stage I",
+          "location": "Figure 7 legend (J); Results text says \"developing distant metastasis\"; STAR Methods define DMFI as time from enrollment until distant metastasis",
+          "note": "The Figure 7J legend names the endpoint distant metastasis-free survival, the Methods define a distant metastasis-free interval from enrollment, and the Results state the 15-year rates as post diagnosis; the paper does not reconcile the three names and time origins."
         }
       },
       {
@@ -210,15 +220,15 @@
         "id": "39657676-bcblood-dmfs-er-pos",
         "cohort": "p750-mei-bcblood-early-stage",
         "kind": "comparison-test",
-        "endpoint": "Distant metastasis-free survival",
+        "endpoint": "Metastasis-free survival",
         "endpointType": "surrogate",
-        "timeOrigin": "registration",
-        "population": "Early-stage ER-positive breast cancer patients from the Swedish BC-Blood cohort",
+        "timeOrigin": "not-stated",
+        "population": "Breast cancer patients with ER-positive disease from the Swedish BC-Blood cohort; the Figure S7 legend says \"breast cancer patients in BC-blood cohort\" and does not repeat the stage I, node-negative, grade 2 or 3 restriction of Figure 7J, so whether these are the same patients is not confirmed",
         "groupBasis": "measured-characteristic",
         "subgroup": {
           "definition": "ER+ breast cancer",
           "basis": "measured-characteristic",
-          "containedIn": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort"
+          "containedIn": "Breast cancer patients from the Swedish BC-Blood cohort (stage restriction not stated for this panel)"
         },
         "groups": [
           "PCSK9 rs562556 A/A homozygote",
@@ -240,28 +250,33 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
           "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure S7L)",
           "text": "The association between the PCSK9 rs562556 allele and reduced metastasis-free survival held for both in ER+ patients (p=0.024) and ER− patients (p=0.051) and trended in TNBC and HER2 groups, which had lower patient numbers (Figure S7L and S7M)."
+        },
+        "sourceConflict": {
+          "text": "Kaplan–Meier survival curve of breast cancer patients in BC-blood cohort divided by ER status (L) or molecular subtype (M)",
+          "location": "Figure S7 legend (L and M)",
+          "note": "The Results sentence says metastasis-free survival; the legend says survival curve and names no endpoint or clock, and does not repeat the stage restriction. Panel L shows both ER strata; panel M shows molecular subtype."
         }
       },
       {
         "id": "39657676-bcblood-dmfs-er-neg",
         "cohort": "p750-mei-bcblood-early-stage",
         "kind": "comparison-test",
-        "endpoint": "Distant metastasis-free survival",
+        "endpoint": "Metastasis-free survival",
         "endpointType": "surrogate",
-        "timeOrigin": "registration",
-        "population": "Early-stage ER-negative breast cancer patients from the Swedish BC-Blood cohort",
+        "timeOrigin": "not-stated",
+        "population": "Breast cancer patients with ER-negative disease from the Swedish BC-Blood cohort; the Figure S7 legend says \"breast cancer patients in BC-blood cohort\" and does not repeat the stage I, node-negative, grade 2 or 3 restriction of Figure 7J, so whether these are the same patients is not confirmed",
         "groupBasis": "measured-characteristic",
         "subgroup": {
           "definition": "ER- breast cancer",
           "basis": "measured-characteristic",
-          "containedIn": "Early-stage breast cancer patients (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis) from the Swedish BC-Blood cohort"
+          "containedIn": "Breast cancer patients from the Swedish BC-Blood cohort (stage restriction not stated for this panel)"
         },
         "groups": [
           "PCSK9 rs562556 A/A homozygote",
           "PCSK9 rs562556 G/A or G/G carrier"
         ],
         "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
-        "direction": "Reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes",
+        "direction": "Trend toward reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes, not significant at the 0.05 level (p = 0.051)",
         "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
         "biomarkerRole": {
           "supports": "prognostic",
@@ -274,8 +289,13 @@
         "source": {
           "section": "full-text",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11770377/",
-          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure S7M)",
+          "location": "Results, PCSK9 rs562556 as a putative prognostic biomarker in early-stage breast cancer (Figure S7L)",
           "text": "The association between the PCSK9 rs562556 allele and reduced metastasis-free survival held for both in ER+ patients (p=0.024) and ER− patients (p=0.051) and trended in TNBC and HER2 groups, which had lower patient numbers (Figure S7L and S7M)."
+        },
+        "sourceConflict": {
+          "text": "Kaplan–Meier survival curve of breast cancer patients in BC-blood cohort divided by ER status (L) or molecular subtype (M)",
+          "location": "Figure S7 legend (L and M)",
+          "note": "The Results sentence says metastasis-free survival; the legend says survival curve and names no endpoint or clock, and does not repeat the stage restriction. Panel L shows both ER strata; panel M shows molecular subtype."
         }
       }
     ]
@@ -309,6 +329,11 @@
           "decision": "none",
           "evidence": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J).",
           "note": "15-year cumulative incidence of distant metastatic relapse, distinct from survival endpoints."
+        },
+        "Distant metastasis-free survival (Fig. 7J; Methods define a distant metastasis-free interval)": {
+          "decision": "none",
+          "evidence": "Kaplan-Meier curve of distant metastasis-free survival of early-stage breast cancer patients (defined as stage I",
+          "note": "Endpoint as named in the Figure 7J legend; the Methods define a distant metastasis-free interval from enrollment."
         }
       }
     }

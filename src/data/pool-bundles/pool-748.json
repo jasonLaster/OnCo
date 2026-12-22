@@ -65,7 +65,7 @@
       "studyRole": "primary-report",
       "findings": [
         "Of 42 patients with metastatic melanoma, 16 were RECIST responders and 26 nonresponders to checkpoint blockade, a response rate of 38%.",
-        "A summation quantitative PCR score of 10 species was significantly higher in responders (P = 0.004)."
+        "A summation quantitative PCR score of 10 species, chosen because they differed between these same responders and nonresponders, was higher in responders (P = 0.004); the P value is not an independent test and no validation cohort was used."
       ],
       "whatItMeans": "These pretreatment stool findings suggest that gut bacterial composition is associated with response to anti-PD-1 therapy, but they come from one small unvalidated cohort and the mouse experiments do not show that a change in microbiota alters response in patients.",
       "caveats": [
@@ -136,7 +136,8 @@
         "context": {
           "location": "Results",
           "text": "There were 16 responders (from here on, referred to as R) and 26 nonresponders (NR), yielding a response rate of 38%"
-        }
+        },
+        "endpointDefinition": "Sum of quantitative PCR results for the 10 species that the authors selected because they were differentially enriched in responders versus nonresponders among these same 42 patients; the P value is therefore not an independent test and no separate validation cohort was used. The test and the replicate are not named in the text (Figure 2D)"
       }
     ]
   },

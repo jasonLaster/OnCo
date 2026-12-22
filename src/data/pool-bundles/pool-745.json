@@ -160,7 +160,7 @@
       "kind": "paper",
       "name": "Intratumoral injection of the seasonal flu shot converts immunologically cold tumors to hot and serves as an immunotherapy for cancer",
       "aka": [],
-      "tldr": "Primarily a preclinical mouse study of intratumoral seasonal influenza vaccination, with an accompanying SEER-Medicare observational analysis of over 34,000 lung cancer patients reporting prolonged time to 25% lung cancer-specific mortality (+12 months) and overall mortality (+19 months) among patients with influenza hospitalizations.",
+      "tldr": "Primarily a preclinical mouse study of intratumoral seasonal influenza vaccination, with an accompanying SEER-Medicare observational analysis of over 34,000 lung cancer patients reporting a longer time to 25% lung cancer-specific mortality (+12 months) and overall mortality (+19 months) among patients with an influenza hospitalization during their lung cancer course, in an analysis that cannot exclude immortal-time bias.",
       "summary": "Newman and colleagues investigated whether local influenza infection or intratumoral injection of inactivated seasonal influenza vaccine converts immunologically cold tumors to hot in mouse models (B16-F10 melanoma and 4T1 breast cancer), and surveyed the SEER-Medicare linked database of lung cancer patients followed for 100 months (n = 34,277 for lung cancer-specific mortality; n = 34,529 for overall mortality) for clinical correlation. In the SEER-Medicare cohort, patients with one or more hospitalizations for influenza virus infection during their lung cancer course had prolonged time to 25% lung cancer-specific mortality by 12 months and prolonged time to 25% overall mortality by 19 months compared with patients without recorded influenza hospitalizations. All intratumoral vaccine efficacy, checkpoint blockade synergy, and adjuvant comparisons were conducted solely in mouse models.",
       "asOf": "2026-12-21",
       "links": [
@@ -958,18 +958,17 @@
         "kind": "continuous-summary",
         "endpoint": "Time to 25% lung cancer-specific mortality (P25)",
         "endpointType": "clinical",
-        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months",
-        "groupBasis": "measured-characteristic",
+        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months; exposure group formed after diagnosis (one or more hospitalizations for influenza virus infection during the lung cancer course), not at baseline, so immortal-time bias favours the exposed group; group sizes are not printed and the unit of replication of the test behind the panel stars is not stated",
+        "groupBasis": "observed-outcome",
         "analysis": "exploratory",
         "nAnalysed": 34277,
-        "measure": "Time to lung cancer-specific mortality in 25% of patients (P25)",
+        "measure": "Mean time to lung cancer-specific mortality in 25% of patients (P25), read from bar graphs of the mortality curves",
         "measureUnit": "months",
         "difference": {
           "value": 12,
           "direction": "increase",
           "comparison": "One or more hospitalizations for influenza virus infection (FLU dx) vs no recorded hospitalization for influenza virus infection (No FLU dx)"
         },
-        "statedSignificance": "significant",
         "source": {
           "section": "full-text",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/",
@@ -979,7 +978,8 @@
         "context": {
           "location": "Figure 1 legend",
           "text": "(D) Curves of lung cancer-specific mortality in patients with lung cancer included in the SEER-Medicare linked database and followed for 100 mo, who had a recorded hospitalization for influenza virus infection (FLU dx) or not (No FLU dx) during the course of their lung cancer. n = 34,277 patients."
-        }
+        },
+        "endpointDefinition": "Difference between the exposed and unexposed bars of the Fig. 1 F and G panels; the text says only \"prolonged\", and the legend stars (P < 0.05 to P < 0.001) cover all panels without mapping to F and G"
       },
       {
         "id": "31888983-seer-overall-mortality-p25",
@@ -987,18 +987,17 @@
         "kind": "continuous-summary",
         "endpoint": "Time to 25% overall mortality (P25)",
         "endpointType": "clinical",
-        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months",
-        "groupBasis": "measured-characteristic",
+        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months; exposure group formed after diagnosis (one or more hospitalizations for influenza virus infection during the lung cancer course), not at baseline, so immortal-time bias favours the exposed group; group sizes are not printed and the unit of replication of the test behind the panel stars is not stated",
+        "groupBasis": "observed-outcome",
         "analysis": "exploratory",
         "nAnalysed": 34529,
-        "measure": "Time to overall mortality in 25% of patients (P25)",
+        "measure": "Mean time to overall mortality in 25% of patients (P25), read from bar graphs of the mortality curves",
         "measureUnit": "months",
         "difference": {
           "value": 19,
           "direction": "increase",
           "comparison": "One or more hospitalizations for influenza virus infection (FLU dx) vs no recorded hospitalization for influenza virus infection (No FLU dx)"
         },
-        "statedSignificance": "significant",
         "source": {
           "section": "full-text",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/",
@@ -1008,7 +1007,8 @@
         "context": {
           "location": "Figure 1 legend",
           "text": "(D) Curves of lung cancer-specific mortality in patients with lung cancer included in the SEER-Medicare linked database and followed for 100 mo, who had a recorded hospitalization for influenza virus infection (FLU dx) or not (No FLU dx) during the course of their lung cancer. n = 34,277 patients. (E) As in D, but assessing overall mortality. n = 34,529 patients."
-        }
+        },
+        "endpointDefinition": "Difference between the exposed and unexposed bars of the Fig. 1 F and G panels; the text says only \"prolonged\", and the legend stars (P < 0.05 to P < 0.001) cover all panels without mapping to F and G"
       }
     ]
   },

@@ -1,0 +1,164 @@
+{
+ "pmid": "30826273",
+ "pmcid": "PMC6445853",
+ "model": "mistral/mistral-5-flash",
+ "effort": "low",
+ "entries": [
+  {
+   "target": "analysis",
+   "id": "analysis-40a5e3839ccb9584",
+   "field": "analysisSet",
+   "value": "as-treated",
+   "basis": "inferred",
+   "quote": "Consistent with the previously published randomised analyses,7 5-year progression-free survival was significantly higher with mitoxantrone treatment than with idarubicin (66% [95% CI 58–73] vs 46% [33–59]; p=0·0098), although overall survival did not differ significantly between the two groups (75% [67–81] vs 63% [49–74]; p=0·10)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6166d164ae731595",
+   "field": "analysisSet",
+   "value": "as-treated",
+   "basis": "inferred",
+   "quote": "Consistent with the previously published randomised analyses,7 5-year progression-free survival was significantly higher with mitoxantrone treatment than with idarubicin (66% [95% CI 58–73] vs 46% [33–59]; p=0·0098), although overall survival did not differ significantly between the two groups (75% [67–81] vs 63% [49–74]; p=0·10)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-a5738d71eccfa1f9",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "As stratification to stem-cell transplantation or chemotherapy was guided by minimal residual disease at timepoint 1 and duration of first complete remission was similar in both groups (appendix p 8), we separately examined outcomes of patients in whom minimal residual disease at timepoint 1 was measured."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-af6f2bb67efb9071",
+   "field": "analysisSet",
+   "value": "evaluable",
+   "basis": "inferred",
+   "quote": "As stratification to stem-cell transplantation or chemotherapy was guided by minimal residual disease at timepoint 1 and duration of first complete remission was similar in both groups (appendix p 8), we separately examined outcomes of patients in whom minimal residual disease at timepoint 1 was measured."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-79d284bdf1f559b8",
+   "field": "analysisSet",
+   "value": "as-treated",
+   "basis": "inferred",
+   "quote": "To compare the prognostic effect of chemotherapy with stem-cell transplantation, the Mantel-Byar method was applied in which time starts at the moment of treatment initiation, and all patients begin in the non-transplantation group. Those who receive the transplant enter the transplantation group at the time of transplantation and remain there until death, second relapse, or censoring."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-21065ac4cbc5aa65",
+   "field": "analysisSet",
+   "value": "as-treated",
+   "basis": "inferred",
+   "quote": "To compare the prognostic effect of chemotherapy with stem-cell transplantation, the Mantel-Byar method was applied in which time starts at the moment of treatment initiation, and all patients begin in the non-transplantation group. Those who receive the transplant enter the transplantation group at the time of transplantation and remain there until death, second relapse, or censoring."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6166d164ae731595",
+   "field": "timeOrigin",
+   "value": "registration",
+   "basis": "inferred",
+   "quote": "Progression-free survival was defined as the time from relapse, by the date of registration in the ALLR3 trial until induction failure, second relapse, second tumour or death, or censoring at last contact if no events had been observed. Overall survival was defined as the time from first relapse to death, censoring at last contact if no events had been observed."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-af6f2bb67efb9071",
+   "field": "timeOrigin",
+   "value": "registration",
+   "basis": "inferred",
+   "quote": "Progression-free survival was defined as the time from relapse, by the date of registration in the ALLR3 trial until induction failure, second relapse, second tumour or death, or censoring at last contact if no events had been observed. Overall survival was defined as the time from first relapse to death, censoring at last contact if no events had been observed."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-79d284bdf1f559b8",
+   "field": "timeOrigin",
+   "value": "start-of-treatment",
+   "basis": "quoted",
+   "quote": "To compare the prognostic effect of chemotherapy with stem-cell transplantation, the Mantel-Byar method was applied in which time starts at the moment of treatment initiation, and all patients begin in the non-transplantation group."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-21065ac4cbc5aa65",
+   "field": "timeOrigin",
+   "value": "start-of-treatment",
+   "basis": "quoted",
+   "quote": "To compare the prognostic effect of chemotherapy with stem-cell transplantation, the Mantel-Byar method was applied in which time starts at the moment of treatment initiation, and all patients begin in the non-transplantation group."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-40a5e3839ccb9584",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 84,
+     "scale": "months"
+    }
+   },
+   "basis": "quoted",
+   "quote": "After a median follow-up of 84 months (IQR 48–109), progression-free survival was 60% (95% CI 54–70) and overall survival was 72% (65–78)."
+  },
+  {
+   "target": "analysis",
+   "id": "analysis-6166d164ae731595",
+   "field": "followUp",
+   "value": {
+    "statistic": "median",
+    "time": {
+     "value": 84,
+     "scale": "months"
+    }
+   },
+   "basis": "quoted",
+   "quote": "After a median follow-up of 84 months (IQR 48–109), progression-free survival was 60% (95% CI 54–70) and overall survival was 72% (65–78)."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3fdddc19ed9af3d5",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "This long-term follow-up analysis was planned once the trial closed, although the follow-up period was not specified. The primary outcome of the long-term follow-up analysis, after closure of randomisation, was defined in the study protocol as progression-free survival of patients stratified by minimal residual disease level. Secondary outcomes of the long-term follow-up cohort included progression-free survival and overall survival within risk groups, by treatment given (ie, chemotherapy or stem-cell transplantation) and the proportion of patients with minimal residual disease levels available at timepoints 1 and 2."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-cced1aa9ba3c12d4",
+   "field": "prespecified",
+   "value": true,
+   "basis": "quoted",
+   "quote": "This long-term follow-up analysis was planned once the trial closed, although the follow-up period was not specified. The primary outcome of the long-term follow-up analysis, after closure of randomisation, was defined in the study protocol as progression-free survival of patients stratified by minimal residual disease level. Secondary outcomes of the long-term follow-up cohort included progression-free survival and overall survival within risk groups, by treatment given (ie, chemotherapy or stem-cell transplantation) and the proportion of patients with minimal residual disease levels available at timepoints 1 and 2."
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-3fdddc19ed9af3d5",
+   "field": "timing.at",
+   "value": "on-treatment",
+   "basis": "quoted",
+   "quote": "Minimal residual disease was measured from bone marrow samples obtained at the end of induction (timepoint 1) and again either before stem-cell transplantation or at the end of block 3 chemotherapy (timepoint 2) by use of real-time quantitative PCR analysis of immunoglobulin and T-cell receptor gene rearrangements.7, 12"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-cced1aa9ba3c12d4",
+   "field": "timing.at",
+   "value": "on-treatment",
+   "basis": "quoted",
+   "quote": "Minimal residual disease was measured from bone marrow samples obtained at the end of induction (timepoint 1) and again either before stem-cell transplantation or at the end of block 3 chemotherapy (timepoint 2) by use of real-time quantitative PCR analysis of immunoglobulin and T-cell receptor gene rearrangements.7, 12"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-348a34dc5d59150e",
+   "field": "timing.at",
+   "value": "on-treatment",
+   "basis": "quoted",
+   "quote": "Minimal residual disease was measured from bone marrow samples obtained at the end of induction (timepoint 1) and again either before stem-cell transplantation or at the end of block 3 chemotherapy (timepoint 2) by use of real-time quantitative PCR analysis of immunoglobulin and T-cell receptor gene rearrangements.7, 12"
+  },
+  {
+   "target": "subgroupFamily",
+   "id": "family-dded94d8931b891e",
+   "field": "timing.at",
+   "value": "on-treatment",
+   "basis": "quoted",
+   "quote": "Minimal residual disease was measured from bone marrow samples obtained at the end of induction (timepoint 1) and again either before stem-cell transplantation or at the end of block 3 chemotherapy (timepoint 2) by use of real-time quantitative PCR analysis of immunoglobulin and T-cell receptor gene rearrangements.7, 12"
+  }
+ ]
+}

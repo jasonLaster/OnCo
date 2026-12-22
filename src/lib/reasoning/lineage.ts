@@ -1,3 +1,4 @@
+import verifiedHeaders from "./lineage-headers.json";
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionTool } from "@/lib/decision-tool-core";
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
@@ -73,7 +74,19 @@ export type ResultFigures = {
   numbers: number[];
 };
 
-export type SourceSpan = { section: string; location?: string; url?: string; text: string };
+type Header = (typeof verifiedHeaders)[keyof typeof verifiedHeaders];
+const byResult = new Map<string, Header>(Object.entries(verifiedHeaders));
+
+// Only the exact source row whose XML was checked can inherit its heading.
+// A mutated graph or a new edition can reuse a result ID with different text.
+function verifiedHeading(pmid: string, resultId: string, source: PaperResult["source"]) {
+  const h = byResult.get(resultId);
+  if (!h || h.pmid !== pmid || h.location !== source.location || source.section !== "full-text"
+      || !source.url?.split("/").includes(h.pmcid) || source.text !== h.text) return undefined;
+  return { pmcid: h.pmcid, table: h.table, row: h.row, headers: h.headers };
+}
+
+export type SourceSpan = { section: string; verifiedHeading?: ReturnType<typeof verifiedHeading>; tableHeader?: string; location?: string; url?: string; text: string };
 
 export type LineageNodeData =
   | { kind: "tool-card"; toolId: string; cardId: string; title: string; compiled: boolean; model?: string; gapCard: boolean }
@@ -100,7 +113,8 @@ export type LineageNodeData =
   }
   | {
     kind: "paper-result"; resultId: string; pmid: string; resultKind: string; endpoint?: string; population?: string; timeOrigin?: string;
-    cohort?: string; figures: ResultFigures; sourceSpan: SourceSpan; context?: { location?: string; text: string };
+    cohort?: string; figures: ResultFigures; sourceSpan: SourceSpan; context?: { location?: string; text: string }; contextHeader?: { location: string; text: string };
+    sourceConflict?: { location: string; text: string; note: string };
   }
   | {
     kind: "statement"; statementId: string; sha256: string; hashVerified: boolean; issuer: string; sourceKind: StatementRecord["sourceKind"];
@@ -436,12 +450,15 @@ class Tracer {
       return n;
     }
     const r = cited.result, c = clinicalOf(r);
+    const heading = verifiedHeading(cited.pmid, resultId, r.source);
     const ctxText = "context" in r ? r.context : undefined;
     const n = this.node("extraction", depth, {
       kind: "paper-result", resultId, pmid: cited.pmid, resultKind: r.kind,
       ...(c ? { endpoint: c.endpoint, population: c.population, ...(c.timeOrigin ? { timeOrigin: c.timeOrigin } : {}), ...(c.cohort ? { cohort: c.cohort } : {}) } : {}),
       figures: resultFigures(r),
-      sourceSpan: { section: r.source.section, ...(r.source.location ? { location: r.source.location } : {}), ...(r.source.url ? { url: r.source.url } : {}), text: r.source.text },
+      sourceSpan: { section: r.source.section, ...(heading ? { verifiedHeading: heading } : {}), ...(r.source.tableHeader ? { tableHeader: r.source.tableHeader } : {}), ...(r.source.location ? { location: r.source.location } : {}), ...(r.source.url ? { url: r.source.url } : {}), text: r.source.text },
+      ...("sourceConflict" in r && r.sourceConflict ? { sourceConflict: r.sourceConflict } : {}),
+      ...("contextHeader" in r && r.contextHeader ? { contextHeader: r.contextHeader } : {}),
       ...(ctxText ? { context: { ...(ctxText.location ? { location: ctxText.location } : {}), text: ctxText.text } } : {}),
     }, resultId);
     if (c?.cohort) n.children.push(this.cohort(c.cohort, depth + 1));
@@ -675,20 +692,37 @@ class Tracer {
     let verbatim = false, structured = false;
     claim.evidence.forEach((l, i) => {
       if (l.result) {
-        const r = this.g.results.get(l.result)?.result;
-        if (!r) return;
+        const cited = this.g.results.get(l.result);
+        if (!cited) return;
+        const r = cited.result;
         const ctx = "context" in r ? r.context?.text : undefined;
-        const inSpan = inText(value, r.source.text) || inText(value, ctx);
+        // As in allowedNumbers, a full-text table may print the time or denominator only in its heading.
+        // Older extractions keep the verified column labels on source itself,
+        // e.g. the confidence level in "HR (95% CI)" above an estimate.
+        const header = ("contextHeader" in r ? r.contextHeader?.text : undefined) ?? r.source.tableHeader;
+        // A claim can report both published readings. Trace only the quoted alternative,
+        // never the curator's explanation or any calculation in the conflict note.
+        const conflict = "sourceConflict" in r ? r.sourceConflict?.text : undefined;
+        const inSpan = inText(value, r.source.text) || inText(value, ctx) || inText(value, header) || inText(value, conflict);
         // The record's own fields: its figures, the confidence level an interval is read at, and the unit a per-unit
         // estimate is per ("each four week delay"), as `allowedNumbers` reads them.
         const levels: number[] = [];
         JSON.stringify(r, (k, v) => { if (k === "levelPercent" && typeof v === "number") levels.push(v); return v; });
         const perUnit = "perUnit" in r && typeof r.perUnit === "string" ? r.perUnit : undefined;
-        const inRecord = [...resultNumbers(r), ...levels].some(x => sameFigure(value, x)) || inText(value, perUnit);
+        // Endpoint definitions can state a percentage threshold absent from the results
+        // sentence. This is structured evidence only, never a verbatim match.
+        const endpoint = clinicalOf(r)?.endpoint;
+        const threshold = endpoint?.match(/[<>≤≥]\s*(\d+(?:\.\d+)?)%/);
+        const inRecord = [...resultNumbers(r), ...levels].some(x => sameFigure(value, x)) || inText(value, perUnit)
+          || (threshold && Number(threshold[1]) === value);
         const lm = "landmark" in r && r.landmark && r.landmark !== "time-not-stated" ? (r.landmark as { value: number }).value : undefined;
+        // Only the printed confidence level is attested here, never a
+        // different number in a heading (a time, sample size or footnote).
+        const inHeading = value === 95 && levels.includes(value) &&
+          verifiedHeading(cited.pmid, l.result, r.source)?.headers.some(h => /\b95\s*%/.test(h));
         if (inSpan || inRecord || (lm !== undefined && sameFigure(value, lm))) {
-          verbatim ||= inSpan;
-          structured ||= !inSpan;
+          verbatim ||= inSpan || !!inHeading;
+          structured ||= !inSpan && !inHeading;
           carriers.push(this.line(claim, l, i, depth + 1));
         }
       } else if (l.quote && inText(value, l.quote.text)) {

@@ -54,6 +54,8 @@ export type ApiLineageStatement = {
 };
 export type ApiLineageResult = {
   id: string; pmid: string; endpoint?: string; population?: string; timeOrigin?: string; figures: ResultFigures; span: SourceSpan;
+  contextHeader?: { location: string; text: string };
+  sourceConflict?: { location: string; text: string; note: string };
   cohort?: { id: string; description: string; n?: number; trials: ApiLineageTrial[] };
 };
 export type ApiLineageLine = {
@@ -146,6 +148,8 @@ class Collector {
       this.results[d.resultId] = {
         id: d.resultId, pmid: d.pmid, ...(d.endpoint ? { endpoint: d.endpoint } : {}), ...(d.population ? { population: d.population } : {}),
         ...(d.timeOrigin ? { timeOrigin: d.timeOrigin } : {}), figures: d.figures, span: d.sourceSpan,
+        ...(d.contextHeader ? { contextHeader: d.contextHeader } : {}),
+        ...(d.sourceConflict ? { sourceConflict: d.sourceConflict } : {}),
         ...(coh ? {
           cohort: {
             id: coh.cohortId, description: coh.description, ...(coh.n ? { n: coh.n } : {}),

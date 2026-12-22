@@ -28,7 +28,18 @@ const nodesOf = <K extends LineageNodeData["kind"]>(n: LineageNode, k: K) => wal
 
 describe("lineage: one target of each kind, in every slice", () => {
   it("traces a claim of every slice down through evidence and extraction to a primary source", () => {
+    // The edition now also stores standalone cohort inventories. Check their
+    // identity in the graph separately, as they cannot offer a claim to trace.
+    const inventories = new Map([["pool-795", 3], ["pool-803", 2]]);
+    expect(namedSlices.length - inventories.size).toBeGreaterThanOrEqual(72);
     for (const [slice, data] of namedSlices) {
+      if (inventories.has(slice)) {
+        for (const [key, rows] of Object.entries(data)) if (key !== "cohorts") expect(rows, slice).toEqual([]);
+        expect(data.claims).toEqual([]);
+        expect(data.cohorts.length).toBe(inventories.get(slice));
+        for (const cohort of data.cohorts) expect(g.cohorts.get(cohort.id), slice).toMatchObject(cohort);
+        continue;
+      }
       const claims = data.claims as readonly { id: string; evidence?: readonly { result?: string; quote?: unknown }[] }[];
       const resultClaim = claims.find(c => c.evidence?.some(l => l.result));
       const claim = resultClaim ?? claims.find(c => c.evidence?.some(l => l.quote));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
-import { reviewResultNumbers } from "@/lib/paper-result";
+import { reviewResultNumbers, type PaperResult } from "@/lib/paper-result";
 import { corpusYieldReport } from "@/lib/reasoning/ingestion-corpus";
 import { REASONING_BACKFILL_SOURCES } from "../../../../scripts/spike-sources";
 import { paperResults } from "@/data/paper-results";
@@ -10,7 +10,9 @@ const graph = argumentGraph();
 const report = corpusYieldReport();
 // Since the Convex cutover the pool module is no longer replayed (nothing calls its append), so its rows are read
 // from the edition: every named full-text row of the paper read from the pool's PMC source.
-const poolRows = (pmid: string) => paperResults[pmid].filter(r =>
+type Clinical = Extract<PaperResult, { kind: "relative-effect" | "median-time-to-event" |
+  "observed-proportion" | "landmark-rate" | "effect-modification-claim" }>;
+const poolRows = (pmid: keyof typeof sources) => (paperResults[pmid] as Clinical[]).filter(r =>
   r.id && r.source.section === "full-text" && r.source.url === `https://pmc.ncbi.nlm.nih.gov/articles/${sources[pmid]}/`);
 const expected = [
   ["36657089", "colon-adjuvant", 10],

@@ -780,7 +780,7 @@ export function SchemaDoc() {
 
       <h2 id="constant-catalogues">Constant catalogues</h2>
       <p>
-        Every controlled vocabulary in the schema is enumerated with exact counts on its own reference sub-page:
+        The main controlled vocabularies are enumerated with counts on its own reference sub-page:
       </p>
       <div className="cd-table">
         <table>
@@ -801,7 +801,7 @@ export function SchemaDoc() {
             </tr>
             <tr>
               <td><a href="/docs/schema/results-and-endpoints">Paper results and endpoints</a></td>
-              <td>{RESULT_ENUMS.length} result constant sets (33 result kinds, time origins, interval scales) plus {Object.values(ENDPOINTS_BY_FAMILY).reduce((n, xs) => n + xs.length, 0)} canonical endpoints across {Object.keys(ENDPOINTS_BY_FAMILY).length} families.</td>
+              <td>{RESULT_ENUMS.length} result constant sets ({RESULT_ENUMS.find(g => g.id === "paper-result-kinds")?.values.length} result kinds, time origins, interval scales) plus {Object.values(ENDPOINTS_BY_FAMILY).reduce((n, xs) => n + xs.length, 0)} canonical endpoints across {Object.keys(ENDPOINTS_BY_FAMILY).length} families.</td>
             </tr>
             <tr>
               <td><a href="/docs/schema/claims-and-reasoning">Claims, assumptions and decisions</a></td>

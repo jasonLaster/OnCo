@@ -1,6 +1,6 @@
-// Generated from src/lib/kinds.ts, src/lib/paper-result.ts, src/lib/reasoning/argument-schema.ts,
-// src/lib/reasoning/inferences.ts, and src/lib/reasoning/situation/dimensions.ts.
-// Keeps packages/convex-explorer isolated from corpus imports while enumerating exact schema constants.
+// Hand-copied from src/lib/kinds.ts, src/lib/paper-result.ts, src/lib/decision-tool-core.ts and src/lib/reasoning/
+// (argument-schema.ts, inferences.ts, situation/); evidence.test.tsx checks the copy against those sources.
+// The Explorer is isolated from corpus imports, so it cannot import them.
 
 export interface SchemaEnumGroup {
   readonly id: string;

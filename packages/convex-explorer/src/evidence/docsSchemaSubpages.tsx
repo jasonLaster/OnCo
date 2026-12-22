@@ -100,9 +100,9 @@ export function SchemaEntitiesDoc() {
   return (
     <div className="cd-rich">
       <p className="cd-lede-inline">
-        Every allowed constant for top-level <a href="/docs/schema#record">records (entities)</a>, target annotations
+        The main allowed constants for top-level <a href="/docs/schema#record">records (entities)</a>, target annotations
         and care protocols: <strong>{ENTITY_ENUMS.length} constant sets</strong> totalling{" "}
-        <strong>{totalValues} values</strong>, read directly from <code>src/lib/kinds.ts</code>.
+        <strong>{totalValues} values</strong>, copied from <code>src/lib/kinds.ts</code>.
       </p>
       <h2 id="summary">Overview</h2>
       <EnumSummaryTable groups={ENTITY_ENUMS} />
@@ -132,7 +132,7 @@ export function SchemaPopulationsDoc() {
   return (
     <div className="cd-rich">
       <p className="cd-lede-inline">
-        Every controlled constant used to describe who was studied: group formation, analysis populations, subgroup
+        The main constants used to describe who was studied: group formation, analysis populations, subgroup
         timing, cohort CNS envelopes, observation units and the full{" "}
         <strong>{SITUATION_DIMENSIONS.length}-dimension Situation vocabulary</strong> (
         <strong>{totalDimensionValues} allowed values</strong>). See{" "}
@@ -281,7 +281,7 @@ export function SchemaReasoningDoc() {
   return (
     <div className="cd-rich">
       <p className="cd-lede-inline">
-        Every controlled constant for <a href="/docs/schema#claim">claims, assumptions and defeaters</a> and{" "}
+        The main constants for <a href="/docs/schema#claim">claims, assumptions and defeaters</a> and{" "}
         <a href="/docs/schema#decision-aid">decision aids</a>: <strong>{REASONING_ENUMS.length} constant sets</strong>{" "}
         totalling <strong>{totalValues} values</strong>.
       </p>

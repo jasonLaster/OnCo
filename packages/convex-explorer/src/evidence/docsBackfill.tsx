@@ -11,7 +11,7 @@ function PipelineReuseDiagram() {
       <svg
         viewBox="0 0 820 190"
         role="img"
-        aria-label="Diagram showing how raw PDFs, supplements and JATS XML flow through preparation, reading, deterministic checking and independent auditing into reusable sidecars, provenance logs and the external reader archive"
+        aria-label="Diagram showing how open-access JATS XML flows through preparation, reading, deterministic checking and independent auditing into reusable sidecars, provenance logs and the external reader archive"
         className="cd-schema-svg"
       >
         <defs>
@@ -30,8 +30,8 @@ function PipelineReuseDiagram() {
 
         <rect x="14" y="24" width="142" height="72" rx="10" className="cd-sd-box is-neutral" />
         <text x="26" y="48" className="cd-sd-title">Raw sources</text>
-        <text x="26" y="66" className="cd-sd-sub">JATS XML, PDFs,</text>
-        <text x="26" y="82" className="cd-sd-sub">DOCX supplements</text>
+        <text x="26" y="66" className="cd-sd-sub">PMC open-access</text>
+        <text x="26" y="82" className="cd-sd-sub">JATS XML</text>
 
         <line x1="156" y1="60" x2="184" y2="60" className="cd-sd-edge" markerEnd="url(#cd-ing-arrow)" />
 
@@ -64,12 +64,12 @@ function PipelineReuseDiagram() {
         <rect x="14" y="122" width="792" height="48" rx="10" className="cd-sd-frame" />
         <text x="30" y="143" className="cd-sd-title">Kept for later reuse</text>
         <text x="30" y="160" className="cd-sd-sub">
-          Repo: verified sidecars + provenance.jsonl → published into the Convex edition. Outside repo: raw reader archive (maps, leads, extras) + cached XML.
+          Repo: checked sidecars + provenance.jsonl, applied when a paper is read. Outside repo: reader archive + cached XML.
         </text>
       </svg>
       <figcaption>
-        Raw articles are parsed once, checked against the source text, audited by a separate model, and split into
-        verified structured records for the edition plus an external archive for future sweeps.
+        Each paper's XML is read, checked against the source text, audited by a separate model, and split into checked
+        structured records in the repository plus an archive outside it for future sweeps.
       </figcaption>
     </figure>
   );
@@ -80,20 +80,21 @@ export function IngestionBackfillSection() {
     <div className="cd-rich">
       <h2 id="raw-sources-to-structured-data">From raw sources to structured data</h2>
       <p>
-        <strong>In plain words:</strong> OnCo turns messy published articles (full-text XML, typeset PDFs and
-        supplementary tables) into checked, structured fields in two stages. First, pool workers extract the paper's
+        <strong>In plain words:</strong> OnCo turns published articles (full-text XML and
+        open-access supplements) into checked, structured fields in two stages. First, pool workers extract the paper's
         headline results and claims. Then, a repeatable backfill pipeline fills in deeper structured fields from the{" "}
         <a href="/docs/schema">OnCo data schema</a> on papers that are already published, without trusting any single
-        model call.
+        model call. This section describes the scripts as they are now; the pinned commit at the foot of the page covers
+        the text above it.
       </p>
       <PipelineReuseDiagram />
 
-      <h3>Reading PDFs, supplements and JATS XML</h3>
+      <h3>Reading article XML, supplements and PDFs</h3>
       <p>
-        Open-access papers usually arrive as JATS XML from the PubMed Central open-access bucket or Europe PMC. When a
-        paper or appendix is only available as a typeset PDF or DOCX supplement, workers read its text layer through{" "}
-        <code>fulltext-digest.ts</code> and <code>pdftotext</code> so every extracted number is checked against real
-        characters in the file. Image-only tables and OCR are treated as leads only, never as verified quotes.
+        Open-access papers usually arrive as JATS XML from the PubMed Central open-access bucket or Europe PMC. Quotes
+        are verified against that XML and against the text layer of open-access supplements (PDF supplements through{" "}
+        <code>pdftotext</code>, DOCX through its document XML). A typeset article PDF can be screened for leads only
+        (<code>fulltext-digest.ts --pdf</code>). Image-only tables and OCR are leads only, never verified quotes.
       </p>
 
       <h3>Backfilling structured fields on published papers</h3>
@@ -122,17 +123,17 @@ export function IngestionBackfillSection() {
             <tr>
               <td>Prepare</td>
               <td><code>prepare.ts --n N --work DIR --rank rank.json</code></td>
-              <td>Picks open-access clinical papers with results, downloads their full-text XML, renders a clean text file and writes one task JSON per paper listing empty fields and eligible endpoint codes.</td>
+              <td>Picks open-access clinical papers with results, downloads their full-text XML, renders a clean text file and writes one task JSON per paper listing empty fields and eligible endpoint codes. It needs a PMC map (<code>--map</code>), and <code>--rank</code> takes the output of <code>rank.ts</code>.</td>
             </tr>
             <tr>
               <td>Read</td>
               <td><code>read.ts --work DIR --parallel 6</code></td>
-              <td>Makes one call per paper to Mistral 5 Flash at low reasoning effort via Vercel AI Gateway, returning a paper map, quoted field values, leads and extras.</td>
+              <td>Makes one call per paper to Mistral 5 Flash at low reasoning effort, through Mistral's Batch API at half price (through Vercel AI Gateway when no Mistral key is set). With a Mistral key, the first run submits and records <code>DIR/read-batch.json</code>; run it again to collect. Returns a paper map, field values, leads and extras.</td>
             </tr>
             <tr>
               <td>Check</td>
               <td><code>check.ts --work DIR --model mistral/mistral-5-flash --effort low</code></td>
-              <td>Independently parses the raw XML, drops values whose quote or table cannot support them, and verifies the converted paper document parses cleanly. Add <code>--write</code> to store passing entries.</td>
+              <td>Independently parses the raw XML, drops values whose quote or table cannot support them, and verifies the converted paper document parses cleanly. Run with <code>--write</code> to store passing entries before sampling.</td>
             </tr>
             <tr>
               <td>Sample</td>
@@ -153,8 +154,9 @@ export function IngestionBackfillSection() {
         </table>
       </div>
       <p>
-        <code>read.ts</code> uses <code>AI_GATEWAY_API_KEY</code>, and <code>audit.ts</code> uses{" "}
-        <code>ANTHROPIC_API_KEY</code> when set (falling back to the Gateway). Keys stay in the environment, never in
+        <code>read.ts</code> uses <code>MISTRAL_API_KEY</code> when it is set and <code>AI_GATEWAY_API_KEY</code> otherwise. The
+        Gateway has no batches for Mistral. <code>audit.ts</code> uses <code>ANTHROPIC_API_KEY</code> when it is set and the
+        Gateway otherwise. Keys stay in the environment, never in
         the repository. If <code>check.ts</code> reports unmatched arm headers, add <code>DIR/arms.json</code> mapping
         each printed column header to its arm label and rerun.
       </p>
@@ -183,21 +185,21 @@ export function IngestionBackfillSection() {
       <p>
         In a 10-paper pilot (measured on 22 December 2026) with every accepted value audited: 157 quoted values passed
         checks with 1 serious error and 2 minor errors, at $0.22 for reading (66 to 174 seconds per paper, about 5
-        minutes total) and $0.20 for auditing. On the same 10 papers, Claude Sonnet 5.6 as reader produced 155 accepted
+        minutes total) and $0.20 for auditing. The reading cost and timings were measured through the Gateway, before the Batch API. On the same 10 papers, Claude Sonnet 5.6 as reader produced 155 accepted
         values (124 shared with Mistral). On a 107-value calibration set, the batch auditor matched 103 prior grades
         including all 21 serious errors.
       </p>
       <p>
         Current limits: 10 papers is a small pilot so large-round error rates are still being measured; strict quote
-        checks sometimes drop valid values when a sentence omits the analysis name; and image-only tables are not read.
+        checks sometimes drop values that may be right when a sentence omits the analysis name; and image-only tables are not read.
       </p>
 
       <h2 id="what-is-stored-for-reuse">What is stored for later reuse</h2>
       <p>
         <strong>In plain words:</strong> at the end of a round, OnCo separates what belongs in the public dataset from
-        what stays in local archives. Verified structured fields go into the repository and the next{" "}
-        <a href="/docs/schema#edition">edition</a>, while full reader outputs and raw XML stay outside Git so future
-        sweeps can reuse them without re-reading every paper.
+        what stays in local archives. Checked fields go into the repository and reach the hosted site at the next manual sync. Full reader outputs and
+        the backfill's XML cache stay outside Git so future sweeps can reuse them without re-reading every paper
+        (eligible CC BY and CC0 originals are kept in <code>research/paper-archive/</code>).
       </p>
       <div className="cd-table">
         <table>
@@ -211,8 +213,8 @@ export function IngestionBackfillSection() {
           <tbody>
             <tr>
               <td>Per-paper sidecars</td>
-              <td><code>src/data/v3-backfill/&lt;pmid&gt;.json</code> (and published Convex edition)</td>
-              <td>Verified structured entries (<code>pmid</code>, <code>pmcid</code>, <code>model</code>, <code>effort</code>, <code>entries</code>). Merged into each paper document by <code>applyBackfill</code> so builds, queries and Explorer views reuse them without re-reading the paper.</td>
+              <td><code>src/data/v3-backfill/&lt;pmid&gt;.json</code></td>
+              <td>Checked entries (<code>quoted</code> ones are applied; <code>inferred</code> ones stay in the file) (<code>pmid</code>, <code>pmcid</code>, <code>model</code>, <code>effort</code>, <code>entries</code>). Merged into each paper document by <code>applyBackfill</code> so builds, queries and Explorer views reuse them without re-reading the paper.</td>
             </tr>
             <tr>
               <td>Provenance log</td>
@@ -221,7 +223,7 @@ export function IngestionBackfillSection() {
             </tr>
             <tr>
               <td>External reader archive</td>
-              <td><code>~/onco-evals/backfill-archive/&lt;pmid&gt;/&lt;model&gt;-&lt;sha&gt;.json</code> (outside repo)</td>
+              <td><code>$ONCO_BACKFILL_ARCHIVE/&lt;pmid&gt;/&lt;model&gt;-&lt;sha&gt;.json</code> (outside repo)</td>
               <td>Everything the reader returned, shown or not: raw output (paper map, leads, extras), <code>briefSha256</code>, <code>xmlSha256</code>, <code>leadsWithoutQuote</code>, <code>dropped</code> and <code>review</code> lists. Kept outside Git because it holds paper quotes; lets later schema sweeps mine leads without paying to read the paper again.</td>
             </tr>
             <tr>

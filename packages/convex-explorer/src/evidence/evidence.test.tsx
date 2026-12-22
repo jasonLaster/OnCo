@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Article, ClaimRow, EntityDetail, Row, Slice, Stats } from "../api";
@@ -5,6 +9,7 @@ import { annotation } from "../annotations";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
 import { DocsPage } from "./DocsPage";
 import { DOCS_PAGES } from "./docsData";
+import { ENDPOINTS_BY_FAMILY, ENTITY_ENUMS, POPULATION_ENUMS, REASONING_ENUMS, RESULT_ENUMS, SITUATION_DIMENSIONS } from "./docsSchemaConstants";
 import { TECHNICAL_WALKTHROUGH_URL, buildEntityGrid, buildPipelineRows } from "./landingModel";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
 import { EntityDirectoryRow, EntityKindSidebar, PayloadsLensView, entityDirectoryQueryArgs } from "./EntitiesDirectory";
@@ -1809,7 +1814,7 @@ describe("Evidence reader rendering", () => {
     expect(ingestionHtml).toContain('id="raw-sources-to-structured-data"');
     expect(ingestionHtml).toContain('id="what-is-stored-for-reuse"');
     expect(ingestionHtml).toContain("audit.ts --work DIR");
-    expect(ingestionHtml).toContain("backfill-archive");
+    expect(ingestionHtml).toContain("ONCO_BACKFILL_ARCHIVE");
     expect(ingestionHtml).toContain("provenance.jsonl");
     expect(ingestionHtml).toContain("/docs/schema");
 
@@ -1914,5 +1919,82 @@ describe("Evidence reader rendering", () => {
 
     const missingHtml = renderToStaticMarkup(<DocsPage slug="does-not-exist" />);
     expect(missingHtml).toContain("Documentation page not found");
+  });
+});
+
+describe("Schema constant catalogues", () => {
+  const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
+  const parse = (file: string) =>
+    ts.createSourceFile(file, readFileSync(resolve(repo, file), "utf8"), ts.ScriptTarget.Latest, true);
+  function nodes(root: ts.Node): ts.Node[] {
+    const out: ts.Node[] = [root];
+    ts.forEachChild(root, child => void out.push(...nodes(child)));
+    return out;
+  }
+  function declared(file: ts.SourceFile, name: string): ts.Node {
+    for (const node of nodes(file)) {
+      if (ts.isVariableDeclaration(node) && node.name.getText(file) === name) return node.initializer!;
+      if (ts.isTypeAliasDeclaration(node) && node.name.text === name) return node.type;
+    }
+    throw new Error(name + " not found in " + file.fileName);
+  }
+  const strings = (node: ts.Node) => nodes(node).filter(ts.isStringLiteral).map(n => n.text);
+  const property = (root: ts.Node, name: string) =>
+    nodes(root).filter(ts.isPropertyAssignment).filter(p => p.name.getText() === name).map(p => p.initializer);
+
+  const kinds = parse("src/lib/kinds.ts");
+  const paper = parse("src/lib/paper-result.ts");
+  const argument = parse("src/lib/reasoning/argument-schema.ts");
+  const tool = parse("src/lib/decision-tool-core.ts");
+  const inferences = parse("src/lib/reasoning/inferences.ts");
+  const named = (file: ts.SourceFile, name: string) => strings(declared(file, name));
+
+  it("lists exactly the values in the sources", () => {
+    const defeater = declared(argument, "DefeaterSchema");
+    const special: Record<string, () => string[]> = {
+      "analysis-roles": () => named(paper, "analysis"),
+      "analysis-sets": () => named(paper, "analysisSet"),
+      "subgroup-formed-at": () => strings(property(paper, "formedAt")[0]!),
+      "paper-result-kinds": () => property(declared(paper, "PaperResultSchema"), "kind").flatMap(strings),
+      "inferences": () => named(inferences, "INFERENCES"),
+      "defeater-kinds": () => strings(property(defeater, "kind")[0]!),
+      "defeater-statuses": () => strings(property(defeater, "status")[0]!),
+      "tool-tones": () => named(tool, "ToolTone"),
+      "tool-actions": () => named(tool, "ToolAction"),
+    };
+    const files: Record<string, ts.SourceFile> = {
+      "src/lib/kinds.ts": kinds,
+      "src/lib/paper-result.ts": paper,
+      "src/lib/reasoning/argument-schema.ts": argument,
+    };
+    for (const group of [...ENTITY_ENUMS, ...POPULATION_ENUMS, ...RESULT_ENUMS, ...REASONING_ENUMS]) {
+      const constant = group.title.match(/\(([A-Z_]+)\)/)?.[1];
+      const source = special[group.id]?.() ?? named(files[group.source]!, constant!);
+      expect(group.values, group.id).toEqual(source);
+    }
+  });
+
+  it("lists every Situation dimension and canonical endpoint", () => {
+    const folder = "src/lib/reasoning/situation/";
+    const names = named(parse(folder + "dimensions.ts"), "DIMENSION_NAMES");
+    const values = new Map<string, string[]>();
+    for (const module of ["core", "breast", "thoracic", "gi", "gu", "gynae", "heme", "skin", "cns", "head-neck", "endocrine", "sarcoma", "other"]) {
+      for (const node of nodes(parse(folder + module + ".ts"))) {
+        if (!ts.isPropertyAssignment(node) || !ts.isObjectLiteralExpression(node.initializer)) continue;
+        const list = node.initializer.properties.filter(ts.isPropertyAssignment).find(p => p.name.getText() === "values");
+        if (list) values.set(node.name.getText(), strings(list.initializer));
+      }
+    }
+    expect(SITUATION_DIMENSIONS.map(d => d.name)).toEqual(names);
+    for (const d of SITUATION_DIMENSIONS) expect(d.values, d.name).toEqual(values.get(d.name));
+
+    expect(Object.values(ENDPOINTS_BY_FAMILY).flat().sort()).toEqual(named(argument, "ENDPOINTS").sort());
+    const family = new Map(
+      nodes(declared(argument, "ENDPOINT_FAMILY"))
+        .filter(ts.isPropertyAssignment)
+        .map(p => [p.name.getText().replace(/"/g, ""), strings(p.initializer)[0]]),
+    );
+    for (const [name, endpoints] of Object.entries(ENDPOINTS_BY_FAMILY))
+      for (const endpoint of endpoints) expect(family.get(endpoint), endpoint).toBe(name);
   });
 });

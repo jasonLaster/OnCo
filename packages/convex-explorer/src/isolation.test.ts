@@ -70,7 +70,6 @@ describe("Convex isolation", () => {
         expect(path, name).not.toMatch(/(?:^|\/)src\/(?:data|lib\/graph)\b|\.json(?:\b|$)/i);
         // The skill docs page renders the hosted skill file itself rather than a copy of it.
         if (name === "evidence/docsSkill.tsx" && path === "../../public/skill.md?raw") return;
-        if (name === "evidence/docsBackfill.tsx" && path === "../../public/backfill.md?raw") return;
         if (path.startsWith("."))
           expect(resolve(dirname(resolve(root, name)), path).startsWith(root), name).toBe(true);
         else expect(imports.has(path), path).toBe(true);

@@ -121,7 +121,7 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     source: "docs/INGESTION.md",
     title: "Ingestion",
     summary:
-      "How raw PDFs, supplements and JATS XML become verified result rows, structured backfill fields and reusable sidecars, provenance logs and archives.",
+      "How article XML and open-access supplements become verified result rows, structured backfill fields and reusable sidecars, provenance logs and archives.",
     sections: [...(DOCS_HTML_HEADINGS["ingestion"] ?? []), ...INGESTION_BACKFILL_HEADINGS],
   },
   {

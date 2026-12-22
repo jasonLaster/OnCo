@@ -93,6 +93,17 @@ describe("v3 backfill gate", () => {
     expect(out.review.map(x => x.reason)).toEqual(["label does not say what was measured"]);
   });
 
+  it("keeps a general intention-to-treat sentence off a response analysis", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }> };
+    const quote = "Overall survival was analysed in the intention-to-treat population.";
+    const run = (label: string) => {
+      d.endpoints.os.label = label;
+      return checkEntries([field("analysisSet", "intention-to-treat", quote)], d as never, parseArticle(xml)).dropped.map(x => x.reason);
+    };
+    expect(run("Duration of response")).toEqual(["responders are not intention-to-treat"]);
+    expect(run("Objective response rate")).toEqual(["quote does not reach a response analysis"]);
+  });
+
   it("checks follow-up against its range and the study window", () => {
     const study = { years: [2017], published: 2021 };
     const fu = (value: number, scale: string) => ({ time: { value, scale } });

@@ -73,7 +73,8 @@ async function main() {
     writeFileSync(join(work, "xml", pmcid + ".xml"), xml);
     writeFileSync(join(work, "in", pmid + ".json"), JSON.stringify({ pmid, pmcid,
       analyses: Object.entries(d.analyses).filter(([id]) => !d.inventory?.analyses.includes(id)).map(([id, a]) => ({
-        id, endpoint: a.endpoint && d.endpoints[a.endpoint].label, arms: arms(a.arms), empty: empty("analysis", a) })),
+        id, endpoint: a.endpoint && d.endpoints[a.endpoint].label, population: a.population && d.populations[a.population].label,
+        arms: arms(a.arms), empty: empty("analysis", a) })),
       families: Object.entries(d.subgroupFamilies).filter(([id]) => !d.inventory?.families.includes(id)).map(([id, f]) => ({
         id, modifier: f.modifier, levels: f.levels.map(l => l.definition), empty: empty("subgroupFamily", f) })),
       baselineArms: Object.keys(d.baselines).length ? [] : arms([...new Set(Object.values(d.analyses).flatMap(a => a.arms))]),

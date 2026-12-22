@@ -124,6 +124,13 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
   if (e.basis !== "quoted") return;
   if (e.target === "analysis") {
     const analysis = d.analyses[e.id];
+    // A general intention-to-treat sentence does not reach a subset: responders only, or those with measurable disease.
+    if (e.field === "analysisSet" && e.value === "intention-to-treat") {
+      const label = (analysis.endpoint ? d.endpoints[analysis.endpoint].label : "") + " " +
+        (analysis.population ? d.populations[analysis.population].label : "");
+      if (/duration of (\w+ )*response|time to (\w+ )*response|responders|with (a )?response\b/i.test(label)) return "responders are not intention-to-treat";
+      if (/response|measurable/i.test(label) && !/respon|measurable/i.test(e.quote)) return "quote does not reach a response analysis";
+    }
     if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
     if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";

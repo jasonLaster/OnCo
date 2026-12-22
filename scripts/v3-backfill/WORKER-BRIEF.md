@@ -30,6 +30,8 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
 2. `basis` is `quoted` only if the quote itself states the value for those ids. Otherwise `inferred` (kept, not shown).
 3. A paper-wide `analysisSet`, `dataCut` or `maturity` is `quoted` only for analyses the quote names (the endpoint, or
    "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others.
+   Each analysis names its `population`. A paper-wide `analysisSet`, `followUp` or `dataCut` reaches only the analyses
+   of that whole population: not strata, exclusions or sensitivity cuts, and never responder-only analyses.
 4. `prespecified` needs "prespecified" or "planned" in the quote. `stratificationFactor: true` needs the stratification
    list. Absence from a list is never quoted. An adaptive design is not a prespecified subgroup.
 5. `followUp`: it must fit its own printed range and be possible within the study's dates. If it does not, leave it out.

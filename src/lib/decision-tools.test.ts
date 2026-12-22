@@ -137,13 +137,20 @@ describe("decision tools: data", () => {
       const seen = new Set<string>();
       const all = walk(t);
       expect(all.length).toBeGreaterThan(10);
+      // Keep the full walk. Building several assertion objects and serialising
+      // every answer on the success path cost more than deciding the cards.
+      const errors: string[] = [];
       for (const a of all) {
-        expect(isComplete(t, a)).toBe(true);
+        if (!isComplete(t, a)) errors.push(`incomplete: ${JSON.stringify(a)}`);
         const ids = t.decide(a);
-        expect(ids.length, `${t.id}: ${JSON.stringify(a)}`).toBeGreaterThan(0);
-        expect(new Set(ids).size, `${t.id}: duplicate card for ${JSON.stringify(a)}`).toBe(ids.length);
-        for (const id of ids) { expect(toolCard(t, id), `${t.id}: card ${id}`).toBeTruthy(); seen.add(id); }
+        if (!ids.length) errors.push(`no card: ${JSON.stringify(a)}`);
+        if (new Set(ids).size !== ids.length) errors.push(`duplicate card: ${JSON.stringify(a)}`);
+        for (const id of ids) {
+          if (!toolCard(t, id)) errors.push(`unknown card ${id}: ${JSON.stringify(a)}`);
+          seen.add(id);
+        }
       }
+      expect(errors, t.id).toEqual([]);
       const unreachable = t.cards.map((c) => c.id).filter((id) => !seen.has(id));
       expect(unreachable, `${t.id}: unreachable cards`).toEqual([]);
       // Incomplete answers are not decided.

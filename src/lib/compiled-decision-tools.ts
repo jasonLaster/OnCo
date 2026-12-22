@@ -3300,6 +3300,12 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
     lede: `Start with the exact diagnosis on your pathology report. The studies cover initial treatment, stem cell transplant and relapse in systemic disease, and previously treated skin lymphomas. ${LEDE_END}`,
     icon: "layers",
     guideline: model("t-cell-lymphoma", "t-cell-lymphoma-decision"),
+    citeAs: {
+      "https://www.nice.org.uk/guidance/ng52/chapter/Recommendations": {
+        label: "NICE NG52 recommendations on non-Hodgkin lymphoma",
+        url: "https://www.nice.org.uk/guidance/ng52/chapter/Recommendations",
+      },
+    },
     questions: [
       { id: "type", label: "Which T-cell lymphoma is on the report?", hint: "ALCL stands for anaplastic large cell lymphoma. Check whether it began in the skin or is systemic.", icon: "shape", options: [
         { value: "nos", label: "Peripheral T-cell lymphoma, not otherwise specified", set: { tclHistology: ["ptcl-nos"] } },
@@ -3664,6 +3670,14 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
 
 const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };
 for (const id of Object.keys(COMPILED_TOOL_CONFIGS)) if (INLINE_CONFIGS[id]) throw new Error(`${id} is configured twice`);
+
+// Both the index and the compiled page read this introduction. Preserve each
+// aid's scope and make the educational purpose explicit on both surfaces.
+for (const [id, config] of Object.entries(CONFIGS)) {
+  if (/not advice/i.test(config.lede)) continue;
+  const notice = /educational aid/i.test(config.lede) ? "It is not advice." : LEDE_END;
+  CONFIGS[id] = { ...config, lede: `${config.lede} ${notice}` };
+}
 
 /** The model ids compiled into aids, in the order the tools index lists them. */
 export const COMPILED_MODEL_IDS = Object.keys(CONFIGS);

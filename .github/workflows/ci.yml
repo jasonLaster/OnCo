@@ -70,6 +70,11 @@ jobs:
   # The whole suite runs well past the job limit on one runner, and three of four shards hit it too, so it runs as sixteen. Eight still timed out on shards 1 and 4.
   # Same files, same limits.
   tests:
+    # /reasoning/ and the API export read the same summary as the static build.
+    # Computing the whole benchmark inside a page render exceeded its 600s guard.
+    # Keep running the shards with in-process evaluation if the producer fails.
+    needs: build-eval
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -85,6 +90,13 @@ jobs:
       - run: npm ci
       - name: Materialize Convex edition and site cache
         run: npm run convex:materialize
+      - uses: actions/download-artifact@v4
+        if: needs.build-eval.result == 'success'
+        with:
+          name: reasoning-eval-${{ github.sha }}
+          path: ${{ runner.temp }}
+      - if: needs.build-eval.result == 'success'
+        run: echo "ONCO_BUILD_EVAL=$(cat "$RUNNER_TEMP/reasoning-eval.json")" >> "$GITHUB_ENV"
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
       # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).

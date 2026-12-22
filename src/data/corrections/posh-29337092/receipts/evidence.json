@@ -1,0 +1,40 @@
+{
+ "pmid": "29337092",
+ "pmcid": "PMC5805863",
+ "doi": "10.1016/S1470-2045(17)30891-4",
+ "edition": { "seq": 51, "manifestSha256": "bacda888d4fce62139c5f34ad5b1da9b4bc3fa684056f5b55c946f56e7136569" },
+ "sources": [
+  { "file": "mmc1.pdf", "role": "supplementary appendix", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5805863.1/mmc1.pdf", "sha256": "4559eb7eb3b2baabc68804c35eade0c745938cfe3d03783bf7893d2a91d948b0" },
+  { "file": "main.pdf", "role": "article", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5805863.1/PMC5805863.1.pdf", "sha256": "db15b418db1c79107f5d44d1f65dd157773b5eb2dc4606f1a7f65f59e05f57d1" },
+  { "file": "PMC5805863.xml", "role": "full text", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5805863/fullTextXML", "sha256": "6be8725d8ad933d032cab625c6a64b325404bb688ec7202e2cedae7113f33f8f" }
+ ],
+ "custody": "~/onco-evals/posh-29337092-sources/",
+ "analyses": [
+  {
+   "result": "p288-posh-cc-all-draw-uva",
+   "where": "Appendix Table 4, column 5 'OS by BRCA (adjusted for time to blood draw)', row 'UVA BRCA*+' (PDF page 10, printed page 9); Appendix Figure 6 (PDF page 17, printed page 16)",
+   "cells": "group 338 (84); HR 1.01 (0.81, 1.27), p 0.91; reference BRCA- 2395 (594), 1.00",
+   "adjustments": "time from diagnosis to blood draw",
+   "was": "analysis-9f58b7074a670320",
+   "now": "analysis-9fe07605bfee1117",
+   "verdict": "wrong group label and wrong adjustment status"
+  },
+  {
+   "result": "p288-posh-cc-all-draw-mva",
+   "where": "Appendix Table 4, column 5, row 'MVA BRCA*+' (PDF page 10, printed page 9)",
+   "cells": "group 338 (84); HR 0.89 (0.68, 1.17), p 0.41; reference BRCA- 2395 (594), 1.00",
+   "adjustments": "complete-case: age, BMI, grade, maximum invasive size, HER2, nodal status, ER (2, 5 and 10 years), ethnicity, taxane use, time to blood draw",
+   "was": "analysis-8b79af408bbaa25f",
+   "now": "analysis-4d50a70b4588ba9b",
+   "verdict": "wrong group label"
+  }
+ ],
+ "discriminators": [
+  "Column 5 header names BRCA, not BRCA2.",
+  "Column 4, 'OS by BRCA2', prints 137 (37) with HR 1.07 (univariable) and 0.86 (multivariable).",
+  "201 (47) BRCA1 plus 137 (37) BRCA2 equals the 338 (84) in column 5.",
+  "Appendix Figure 6 is titled by BRCA status and plots 'BRCA+', 338 (84)."
+ ],
+ "denominatorNote": "338, 84, 2395 and 594 are the group counts printed beside each row. The fitted complete-case sample size is not printed.",
+ "idChanges": { "endpoint": ["overall-survival-complete-cases-a14dc", "overall-survival-complete-cases-eca1c"], "resultIdsUnchanged": true, "groupKeysAdded": [], "otherResultsChanged": [] }
+}

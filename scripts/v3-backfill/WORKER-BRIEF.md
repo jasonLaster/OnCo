@@ -30,9 +30,10 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
 1. `quote` is copied character for character from one paragraph or row, without its bracketed id or `(indented)` mark.
 2. `basis` is `quoted` only if the quote itself states the value for those ids. Otherwise `inferred` (kept, not shown).
 3. A paper-wide `analysisSet`, `dataCut` or `maturity` is `quoted` only for analyses the quote names (the endpoint, or
-   "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others.
+   "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others. A paper-wide `followUp` is never `quoted` for an
+   adverse-event or safety analysis unless the sentence speaks of safety.
    Each analysis names its `population`. A paper-wide `analysisSet`, `followUp` or `dataCut` reaches only the analyses
-   of that whole population: not strata, exclusions or sensitivity cuts, and never responder-only analyses.
+   of that whole population (an analysis with a `subgroup` is only that part of it): not strata, exclusions or sensitivity cuts, and never responder-only analyses.
 4. `prespecified` needs "prespecified" or "planned" in the quote. `stratificationFactor: true` needs the stratification
    list. Absence from a list is never quoted. An adaptive design is not a prespecified subgroup.
 5. `followUp`: it must fit its own printed range and be possible within the study's dates. If it does not, leave it out.
@@ -68,3 +69,40 @@ printed. At most 3 entries per item. Give each item either a list or the string 
   printed), `registryId`.
 - `statedScopeLimit`: the authors' own statement of who or what the result may not apply to. `limitKind` (population,
   setting, comparator, follow-up, endpoint, other).
+
+## Extras (stored, not shown)
+
+What a later refutation check needs. Add a top-level `extras` object beside `fields` and `leads`. These are kept, not
+shown, until audited. Ids and group labels are the ones in `DIR/in/<pmid>.json`.
+
+Every entry says how it is known, in `basis`:
+
+- `"quoted"`: the paper states it. Exact `quote` (same copying rule as above).
+- `"inferred"`: you worked it out. `quote` is the text you worked it out from.
+- `"not-stated"`: you looked and the paper does not say. No value and no quote.
+
+No entry means not looked at, which is different from `not-stated`. So give every analysis, group or family a list
+applies to either a value or `not-stated`. Put ids that share an answer in one entry. Never guess.
+Write `not-stated` only after reading the paper's methods, results, tables and footnotes; a keyword search or a partial
+read is not enough. Where you have not read enough, or cannot tell which of several rows a sentence means, leave the id
+out. Do not assign values by script.
+That includes loops, index ranges and "all the others" lists: write an id only when you have matched that row to the paper.
+
+- `analysisRole`: `[{"ids": ["analysis-…"], "role": "primary|co-primary|secondary|exploratory|post-hoc|interim", "basis", "quote"}]`.
+  A quoted role needs a quote naming that endpoint in that role.
+- `groups`: one per group label: `{"group": "<label>", "kind": "arm|characteristic|same-as|not-an-arm", "armName": "<as
+  printed>", "drugs": ["<names as printed>"], "formed": "at-or-before-randomization|after-randomization|not-randomized|not-stated",
+  "basis", "quote"}`. Responder, landmark, per-protocol and on-treatment groups are `after-randomization`.
+- `groupN`: `[{"ids": ["analysis-…"], "group": "<label>", "n": 123, "basis", "quote"}]`. The quote is the row or sentence
+  that prints this n for this analysis. Never carry an arm's total to a subgroup or a safety set.
+- `subgroupParent`: `[{"family": "family-…", "parent": "<the population these levels divide, as printed>", "basis", "quote"}]`.
+- `countUnit`: `[{"ids": ["analysis-…"], "unit": "patients|events|samples|other", "basis", "quote"}]`, only for analyses
+  that report counts (adverse events, events, responses).
+- `pComparison`: `[{"ids": ["analysis-…"], "p": "<as printed>", "groups": ["<label>", "<label>"], "basis", "quote"}]`:
+  which groups each printed P value compares. At most 30 quoted or inferred entries per paper.
+- `referenceGroup`: `[{"ids": ["analysis-…"], "reference": "<group label>", "basis", "quote"}]`, for every analysis that
+  reports a hazard, odds, risk or rate ratio: which group is the denominator.
+- `endpointCode`: `[{"ids": ["analysis-…"], "code": "<from DIR/endpoint-codes.json>", "basis", "quote"}]`, only for
+  analyses marked `needsCode`. Read the definition and exclusions; if no code fits, use `"code": "none"`.
+- `notStated`: `[{"ids": ["analysis-…" or "family-…"], "field": "timeOrigin|dataCut|timing.formedAt"}]`: fields listed in
+  `empty` that you looked for and the paper does not say.

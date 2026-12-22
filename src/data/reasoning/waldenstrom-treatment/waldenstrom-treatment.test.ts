@@ -22,6 +22,6 @@ describe("Waldenström treatment", () => {
       cohort: "wm-innovate", groups: [{ percent: 8 }, { percent: 47 }],
     });
     expect(graph.results.get("wm-innovate-pfs")?.result).toMatchObject({ estimate: 0.25, maturity: { final: true } });
-    expect(graph.claims.get("wm-bruin-toxicity")?.statement).toContain("one death, from necrotising pneumonia");
+    expect(graph.claims.get("wm-bruin-toxicity")?.statement).toContain("1 treatment-related death from necrotising pneumonia");
   });
 });

@@ -120,8 +120,14 @@ describe("Treatment evidence for metastatic colorectal cancer, AML, MDS and SCLC
       const docs = REGULATORY_RECORDS.filter(r => r.affectedClaims.some(c => c.startsWith(prefix)));
       expect(new Set(docs.map(r => r.authority))).toEqual(new Set(["FDA", "EMA", "NICE"]));
     }
-    for (const [claim, status] of [["sclc-us-relapse-withdrawn", "withdrawn"], ["sclc-us-label-maintenance", "active-label"]]) {
-      expect(REGULATORY_RECORDS.find(r => r.affectedClaims.includes(claim))).toMatchObject({ status, effectiveDate: "2026-09-30" });
+    for (const [claim, status, record] of [
+      ["sclc-us-relapse-withdrawn", "withdrawn", "fda-zepzelca-relapse-withdrawn-2026-09-30"],
+      ["sclc-us-label-maintenance", "active-label", "fda-zepzelca-label-2026-09-30"],
+    ]) {
+      // Named, because records that share the FDA's withdrawals page also list this claim and sort before Zepzelca.
+      const found = REGULATORY_RECORDS.find(r => r.id === record);
+      expect(found).toMatchObject({ status, effectiveDate: "2026-09-30" });
+      expect(found?.affectedClaims).toContain(claim);
     }
   });
 

@@ -1226,3 +1226,22 @@ describe("probe 10: the regulatory chain", () => {
     expect(regulatoryKey("https://www.nice.org.uk/guidance/ta886/chapter/1-Recommendations")).not.toBe(regulatoryKey("https://www.nice.org.uk/guidance/ta851/chapter/1-Recommendations"));
   });
 });
+
+describe("the FDA withdrawn-approvals table", () => {
+  const rows = REGULATORY_RECORDS.filter(r => r.url.endsWith("/withdrawn-cancer-accelerated-approvals"));
+
+  it("lists on each row only the claim and card that quote that row", () => {
+    expect(rows.length).toBeGreaterThanOrEqual(6);
+    for (const r of rows) {
+      expect(r.affectedClaims.length, r.id).toBe(1);
+      expect(derivedImpact(registry, r), r.id).toMatchObject({ claims: r.affectedClaims, cards: r.affectedToolCards });
+    }
+    const romidepsin = rows.find(r => r.id.startsWith("fda-romidepsin"))!;
+    expect(romidepsin.affectedClaims).toEqual(["tcl-reg-fda-romidepsin-ptcl-withdrawn"]);
+    expect(romidepsin.affectedToolCards).toEqual(["t-cell-lymphoma-decision#tcl-romidepsin"]);
+  });
+
+  it("owns nothing for a row no claim has been named for", () => {
+    expect(statementsOfRecord(registry, { id: "fda-unnamed-row", url: rows[0]!.url })).toEqual([]);
+  });
+});

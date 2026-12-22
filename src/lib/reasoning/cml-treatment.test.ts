@@ -154,7 +154,7 @@ describe("Chronic-phase CML treatment", () => {
       createElement(ReasoningStandingSection, { e: graph().must("cml-pace") })));
     expect(html).toContain("arterial blockages");
     expect(html).toContain("31%");
-    expect(html).toContain("There was no control arm.");
+    expect(html).toContain("PACE had no control arm. Its response rate cannot establish benefit over another inhibitor.");
     expect(html).toContain("slice=cml-treatment");
   });
 });

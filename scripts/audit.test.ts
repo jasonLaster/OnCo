@@ -202,3 +202,28 @@ describe("a positive trial whose hazard ratio is above 1", () => {
     expect(runAudit().findings.filter((f) => f.check === "positive-hr-ge-1")).toEqual([]);
   });
 });
+
+describe("source scope", () => {
+  it("distinguishes smaller cohorts and randomised sites from an inconsistent patient count", () => {
+    const es = parse([
+      trial("subset", { enrolled: 141, summary: "Arm 1 enrolled 77 patients." }),
+      trial("sites", { enrolled: 548, summary: "We randomised 614 target sites in 548 patients." }),
+      trial("bad-sites", { enrolled: 548, summary: "We randomised 614 target sites in 550 patients." }),
+      trial("overflow", { enrolled: 60, summary: "The cohort enrolled 77 patients." }),
+      trial("total", { enrolled: 141, summary: "The trial enrolled 77 patients." }),
+    ]);
+    const findings = auditEntities(es, { now: NOW, numbers: false });
+    expect(checks(findings, "different-enrolment-scope").map(f => f.id).sort()).toEqual(["sites", "subset"]);
+    expect(checks(findings, "text-vs-structured").map(f => f.id).sort()).toEqual(["bad-sites", "overflow", "total"]);
+  });
+
+  it("requires both distinct codes and distinct registrations to separate similar trial names", () => {
+    const pair = (nct?: string) => auditEntities(parse([
+      trial("first", { name: "CheckMate 9DW", nct: "NCT04039607" }),
+      trial("second", { name: "CheckMate 9ER", nct }),
+    ]), { now: NOW, numbers: false });
+    expect(checks(pair("NCT03141177"), "similar-trial-codes")).toHaveLength(1);
+    expect(checks(pair(), "near-duplicate-levenshtein")).toHaveLength(1);
+    expect(checks(pair("NCT04039607"), "near-duplicate-levenshtein")).toHaveLength(1);
+  });
+});

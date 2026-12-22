@@ -80,6 +80,11 @@ export const TEST_COVERAGE: TestCoverageRow[] = _data.TEST_COVERAGE;
 export const TEST_COVERAGE_GAPS: TestCoverageRow[] = _data.TEST_COVERAGE_GAPS;
 
 const BY_TEST = new Map<string, TestCoverageRow[]>();
+for (const row of [...TEST_COVERAGE, ...TEST_COVERAGE_GAPS]) {
+  const rows = BY_TEST.get(row.testId);
+  if (rows) rows.push(row);
+  else BY_TEST.set(row.testId, [row]);
+}
 
 /** Every row for one test, confirmed facts first, then named gaps. Empty when nothing was looked up. */
 export function testCoverageFor(testId: string): TestCoverageRow[] {

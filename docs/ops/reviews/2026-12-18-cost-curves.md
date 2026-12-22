@@ -2363,3 +2363,22 @@ Last full hour (7:00 PM PT), against the median of the previous 24 hours:
 Traced Modal spend for Monday 21 December PT is about **$11.46** against the day's raised cap of $20 (hold $16).
 The live site probe at 9:00 PM PT passed: `/`, `/ops` and `/build-id.txt` (`6d6212a86`, no Explorer change behind
 `fork/main`) returned 200, `explorer:overview` succeeded and the 5 fixed questions had **0/5 fallbacks**.
+
+## Delta, Tuesday 22 December, 3:00 AM PT
+
+| Curve | 12 AM PT | 1 AM PT | 24-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.26 | 0 | 0.26 | ok |
+| Failed jobs $ | 0.17 | 0 | 0.066 | ok |
+| Failed share of Modal $ | 63.6% | none | 13.4% | no jobs at 1 AM; 11 PM and 12 AM were both high on under $0.30 |
+| CPU used of requested | 111.1% | none | 72.7% | no jobs |
+| Jobs over memory request | 7.7% | none | 0% | no jobs |
+| Mean job wall seconds | 115.3 | none | 111.6 | no jobs |
+| Tokens per verified result | none | none | 197,631 | insufficient |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+The 9 PM PT spike ($3.34, $1.53 failed) was mostly CI repair work. No completed CI run on main has passed
+(62 failures and 35 cancellations in the last 100), while pushes to `fork/main` deploy. Three repair rounds left
+57 failing assertions; a fourth thread (Codex Astra) started. The freshness gate (223 stale records, limit 25) and
+the missing merge and report ledger events for pool 865 went to the Ingestion Queue Manager.
+Live probe: build `bff13d5a9`, HTTP 200, overview succeeded, 0/5 search fallbacks.

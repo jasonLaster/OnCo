@@ -119,12 +119,135 @@ describe("v3 backfill gate", () => {
   });
 
   it("keeps a planned-subgroup sentence off adverse events", () => {
-    const d = base() as never as { endpoints: Record<string, { label: string }>; subgroupFamilies: Record<string, object> };
+    const d = base() as never as { endpoints: Record<string, { label: string }>; subgroupFamilies: Record<string, object>; results: object[] };
+    d.results = [{ ...result, analysis: "x" }];
     d.endpoints.os.label = "Grade 3 adverse events";
     d.subgroupFamilies = { f: { analysis: "x", timing: {}, prespecified: null } };
     const xmlPlanned = xml.replace("</body>", "<p>Subgroups for overall survival were prespecified.</p></body>");
     const raw = { target: "subgroupFamily", ids: ["f"], field: "prespecified", value: true, basis: "quoted", quote: "Subgroups for overall survival were prespecified." };
     expect(checkEntries([raw], d as never, parseArticle(xmlPlanned)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+  });
+
+  it("keeps a paper-wide follow-up off adverse events", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }> };
+    d.endpoints.os.label = "Grade 3 adverse events";
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const followUp = { statistic: "median", time: { value: 30, scale: "months" } };
+    expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+    // A safety-set analysis counts even when its label names no harm.
+    d.endpoints.os.label = "Increased liver function test";
+    (d as never as { analyses: Record<string, { analysisSet: string }> }).analyses.x.analysisSet = "safety";
+    expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+  });
+
+  it("keeps follow-up off treatment rows and multiplicity off untested ones", () => {
+    const d = base() as never as { endpoints: Record<string, { label: string }>; results: Record<string, object>; subgroupFamilies: Record<string, object> };
+    d.endpoints.os.label = "Breast-conserving surgery";
+    d.results = { r: { analysis: "x", kind: "estimate", statistic: "proportion" } };
+    d.subgroupFamilies = { f: { analysis: "x", timing: {}, multiplicity: null } };
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const plan = "A hierarchical testing procedure controlled alpha.";
+    const xmlPlanned = xml.replace("</body>", `<p>${plan}</p></body>`);
+    const raws = [field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote, "x"),
+      { target: "subgroupFamily", ids: ["f"], field: "multiplicity", value: "hierarchical", basis: "quoted", quote: plan }];
+    expect(checkEntries(raws, d as never, parseArticle(xmlPlanned)).dropped.map(x => x.reason))
+      .toEqual(["follow-up on a row not watched over time", "no tested comparison for multiplicity"]);
+  });
+
+  it("keeps whole-study values off strata, subsets and safety rows", () => {
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, { label: string }>;
+      populations: Record<string, { label: string }>; results: object[] };
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const itt = "Overall survival was analysed in the intention-to-treat population.";
+    const followUp = field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote);
+    const set = field("analysisSet", "intention-to-treat", itt);
+    const run = (raws: unknown[], paper: object[], article = parseArticle(xml)) =>
+      checkEntries(raws, d as never, article, {}, paper).dropped.map(x => x.reason);
+    d.results = [{ id: "r1", analysis: "x" }];
+    const stratum = [{ id: "r1", subgroup: { definition: "Squamous histology", containedIn: "all" } }];
+    expect(run([followUp], stratum)).toEqual(["quote does not reach a stratum"]);
+    expect(run([followUp], [{ id: "r1", subgroup: { definition: "The Japanese cohort" } }])).toEqual([]);
+    d.analyses.x = { ...d.analyses.x, cohort: "c" };
+    expect(run([set], [{ id: "r1", subgroup: { definition: "Post hoc subgroup, PD-L1 at least 5%" } }])).toEqual(["intention-to-treat on a subset"]);
+    d.endpoints.os.label = "Grade 3 adverse events";
+    expect(run([set], [])).toEqual(["intention-to-treat on a safety analysis"]);
+    // A table's note reaches the rows printed in that table, not one printed in the text.
+    const note = "Adverse events: the data cutoff was March 14, 2019.";
+    const noted = parseArticle(xml.replace("</table></table-wrap>", `</table><table-wrap-foot><p>${note}</p></table-wrap-foot></table-wrap>`));
+    const cut = field("dataCut", "2019-03-14", note);
+    expect(run([cut], [{ id: "r1", source: { location: "Results" } }], noted)).toEqual(["note of another table or figure"]);
+    expect(run([cut], [{ id: "r1", source: { location: "Table 1" } }], noted)).toEqual([]);
+  });
+
+  it("drops batch 11's borrowed sentences and keeps a stated data cutoff", () => {
+    const itt = "Efficacy was evaluated in the intention-to-treat population.";
+    const fu = "As of March 14, 2019, median follow-up was 30 months. Adverse events occurred in 5 patients.";
+    const all = "The data cutoff for all analyses was March 14, 2019.";
+    const interim = "Interim analyses of OS were planned.", planned = "The preplanned subgroup analysis for previous therapy showed benefit.";
+    const body = parseArticle(xml.replace("<p>", `<p>${[itt, fu, all, interim, planned].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, object>; subgroupFamilies: Record<string, object>; results: object[] };
+    d.results = [{ ...result, analysis: "x" }];
+    d.endpoints.os = { label: "Overall survival", code: "os" };
+    d.endpoints.ae = { label: "Grade 3 adverse events", code: "adverse-event-term" };
+    d.endpoints.dor = { label: "Duration of response" };
+    d.analyses.h = { ...d.analyses.x, endpoint: "ae", analysisSet: "safety" };
+    d.endpoints.death = { label: "Death within 30 days" };
+    d.analyses.r = { ...d.analyses.x, endpoint: "dor" };
+    d.analyses.m = { ...d.analyses.x, endpoint: "death", analysisSet: "safety" };
+    for (const [id, analysis] of [["os", "x"], ["inf", "m"], ["dor", "r"]]) d.subgroupFamilies[id] = { analysis };
+    const run = (raws: unknown[], paper: object[] = []) =>
+      checkEntries(raws, d as never, body, {}, paper as never).dropped.map(x => x.reason);
+    const set = field("analysisSet", "intention-to-treat", itt);
+    expect(run([set], [{ id: "r1", groupBasis: "single-group", analysis: "post-hoc" }])).toEqual(["intention-to-treat on a post hoc group"]);
+    expect(run([set], [{ id: "r1", subgroup: { formedAt: "after-randomization", prespecified: false } }])).toEqual(["intention-to-treat on a post hoc group"]);
+    expect(run([set], [{ id: "r1", subgroup: { formedAt: "after-randomization", prespecified: true } }])).toEqual([]);
+    expect(run([set], [{ id: "r1", groupBasis: "single-group", analysis: "primary" }])).toEqual([]);
+    expect(run([field("dataCut", "2019-03-14", fu, "h")])).toEqual(["date not tied to a safety analysis"]);
+    expect(run([field("dataCut", "2019-03-14", all, "h")])).toEqual([]);
+    const plan = (id: string, quote: string) => ({ ...field("prespecified", true, quote, id), target: "subgroupFamily" });
+    expect(run([plan("os", interim)])).toEqual([]);
+    expect(run([plan("inf", interim)])).toEqual(["planned interim analysis of another endpoint"]);
+    expect(run([plan("dor", planned)])).toEqual(["quote does not reach a responder analysis"]);
+    expect(run([plan("os", planned)])).toEqual([]);
+  });
+
+  it("drops batches 12 to 14's borrowed sentences", () => {
+    const general = "Efficacy endpoints were calculated in the evaluable set.";
+    const stretched = "For evaluable patients, the response rate was 38%. Median progression-free survival was 7 months.";
+    const named = "Duration of response was assessed in responders from the evaluable set.";
+    const dose = "Cytokines peaked 3 h post intravenous CARVac administration.";
+    const acute = "For this acute toxicity analysis, patients were analysed per protocol.";
+    const median = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const body = parseArticle(xml.replace("<p>", `<p>${[general, stretched, named, dose, acute].join(" ")} `));
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, { label: string }>; results: Record<string, object> };
+    d.endpoints.os.label = "Duration of response";
+    const run = (raw: unknown) => checkEntries([raw], d as never, body).dropped.map(x => x.reason);
+    expect(run(field("analysisSet", "evaluable", general))).toEqual(["quote does not reach a responder-only analysis"]);
+    expect(run(field("analysisSet", "evaluable", named))).toEqual([]);
+    d.endpoints.os.label = "Progression-free survival";
+    expect(run(field("analysisSet", "evaluable", stretched))).toEqual(["set named for another analysis"]);
+    d.analyses.x = { ...d.analyses.x, timeOrigin: undefined };
+    expect(run(field("timeOrigin", "start-of-treatment", dose))).toEqual(["clock restarts at each dose"]);
+    d.results = { r: { analysis: "x", analysisRole: "post-hoc", comparisonContext: { comparatorKind: "concurrent-nonrandomized" } } };
+    expect(run(field("analysisSet", "per-protocol", acute))).toEqual(["per-protocol on a post hoc split"]);
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "Screening participants", formedAt: "after-randomization" } } };
+    expect(run(field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, median))).toEqual(["quote does not reach a stratum"]);
+  });
+
+  it("keeps relapses and deaths out of the baseline table", () => {
+    const out = xml.replace("Receptor positive", "Recurrence events");
+    expect(checkEntries([row("Recurrence events", 5, 10, 4, 10, "Recurrence events | 5 (10) | 4 (10)")], base(), parseArticle(out))
+      .dropped.map(x => x.reason)).toEqual(["outcome after randomisation, not a baseline variable"]);
+  });
+
+  it("drops denominator rows and rows that lost the section telling them apart", () => {
+    const row2 = "<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr>";
+    const raw = [row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")];
+    const twice = xml.replace(row2, row2 + "<tr><td>Receptor positive</td><td>6 (12)</td><td>6 (15)</td></tr>");
+    expect(checkEntries(raw, base(), parseArticle(twice)).review.map(x => x.reason)).toEqual(["label printed on two rows"]);
+    const denom = xml.replace("Receptor positive", "Primary refractory, n");
+    expect(checkEntries([row("Primary refractory, n", 5, 10, 4, 10, "Primary refractory, n | 5 (10) | 4 (10)")], base(), parseArticle(denom))
+      .dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
   });
 
   it("renders text a quote can be taken from", () => {

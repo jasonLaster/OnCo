@@ -1,0 +1,40 @@
+{
+ "format": "onco-correction-guards-v1",
+ "label": "p1",
+ "bundle": "p1.bundle.json",
+ "removals": [],
+ "guards": [
+  {
+   "kind": "paper-result",
+   "key": "p288-posh-cc-all-draw-uva",
+   "pmid": "29337092",
+   "oldSha256": "cf1bbc1205e862c628f9cdb80cb1ff6ce87db5bae0c97871ead8a8e3d0e66ae6",
+   "newSha256": "dbee502f983d9026289cda77e678aaae3e8e47ab73a6d3a402f1eb3d20822677"
+  },
+  {
+   "kind": "paper-result",
+   "key": "p288-posh-cc-all-draw-mva",
+   "pmid": "29337092",
+   "oldSha256": "8afcc5202b923bf6d7f5c5d7cd18f8f0d76d13df969a2a788cf23f5430078ad1",
+   "newSha256": "f080a0fd746910c06da753357fd3eaac96f1495ce127e6751e8a14f863ff9e7e"
+  }
+ ],
+ "changes": [
+  {
+   "id": "p288-posh-cc-all-draw-uva",
+   "kind": "paper-result",
+   "severity": "P1",
+   "source": "PMC5805863 mmc1.pdf: Appendix Table 4 column 5 (PDF page 10, printed 9): BRCA*+ 338 (84), the same count as the all-carrier column; BRCA2 column is 137 (37). Appendix Figure 6 (PDF page 17, printed 16): BRCA+/- forest plot adjusting for time to blood draw, UVA 1.01 (0.81, 1.27), p 0.91.",
+   "before": "{\"group\":\"BRCA2-positive\",\"endpointDefinition\":\"From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for BRCA2-positive. The reference row lists 2395 patients and 594 events. The last column addresses time to blood draw. The appendix gives a different univariable estimate here despite identical BRCA counts.\",\"adjustment\":\"unadjusted\",\"model\":{\"type\":\"other\",\"name\":\"Univariable survival analysis\"},\"context\":{\"location\":\"Appendix Table 4, reference (PDF page 10)\",\"text\":\"BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)\"}}",
+   "after": "{\"group\":\"BRCA-positive\",\"endpointDefinition\":\"From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for all BRCA-positive patients (BRCA1 or BRCA2 carriers). The reference row lists 2395 patients and 594 events. This estimate is adjusted for time from diagnosis to blood draw, so it differs from the unadjusted estimate for the same patients.\",\"adjustment\":\"adjusted\",\"model\":{\"type\":\"other\",\"name\":\"Survival analysis of BRCA status adjusted for time to blood draw\",\"covariates\":[\"Time to blood draw\"]},\"context\":{\"location\":\"Appendix Table 4, column 5 header and reference row (PDF page 10); Appendix Figure 6 caption (PDF page 17)\",\"text\":\"OS by BRCA (adjusted for time to blood draw) … BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.) … Forest Plot of univariable and multivariable hazard ratios by BRCA+/- status for Overall Survival (OS), adjusting for time to blood draw.\"}}"
+  },
+  {
+   "id": "p288-posh-cc-all-draw-mva",
+   "kind": "paper-result",
+   "severity": "P1",
+   "source": "PMC5805863 mmc1.pdf: Appendix Table 4 column 5 (PDF page 10, printed 9): BRCA*+ 338 (84), the same count as the all-carrier column; BRCA2 column is 137 (37). Appendix Figure 6 (PDF page 17, printed 16): BRCA+/- forest plot adjusting for time to blood draw, UVA 1.01 (0.81, 1.27), p 0.91.",
+   "before": "{\"group\":\"BRCA2-positive\",\"endpointDefinition\":\"From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for BRCA2-positive. The reference row lists 2395 patients and 594 events.\",\"context\":{\"location\":\"Appendix Table 4, reference (PDF page 10)\",\"text\":\"BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)\"}}",
+   "after": "{\"group\":\"BRCA-positive\",\"endpointDefinition\":\"From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for all BRCA-positive patients (BRCA1 or BRCA2 carriers). The reference row lists 2395 patients and 594 events.\",\"context\":{\"location\":\"Appendix Table 4, column 5 header and reference row (PDF page 10)\",\"text\":\"OS by BRCA (adjusted for time to blood draw) … BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)\"}}"
+  }
+ ]
+}

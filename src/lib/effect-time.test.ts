@@ -186,13 +186,35 @@ describe("the rest of the corpus", () => {
     ]);
   });
 
+  // The inventory predates the later timed cohorts. Pin the direction and unit
+  // for every additional row, including each sensitivity analysis censoring year.
+  const laterPeriods = {
+    "29106448": [years(1)],
+    "29615082": [{ until: { value: 18, unit: "months" } }],
+    "36649570": [0, 1, 2, 3, 4, 5, 6, 7].map(i => i === 6
+      ? { from: { value: 5, unit: "years" } } : { until: { value: 5, unit: "years" } }),
+    "39047219": Array(2).fill({ from: { value: 5.2, unit: "years" } }),
+    "39360943": [3, 6, 3, 6].map(value => ({ from: { value, unit: "months" } })),
+    "41188218": Array.from({ length: 6 }, () => [5, 6, 7, 8, 9, 10].map(value => ({ until: { value, unit: "years" } }))).flat(),
+    "41436191": [
+      { until: { value: 12, unit: "months" } },
+      { from: { value: 12, unit: "months" }, until: { value: 36, unit: "months" } },
+      { from: { value: 36, unit: "months" } },
+    ],
+  };
+  it.each(Object.entries(laterPeriods))("preserves the reported windows in PMID %s", (pmid, expected) => {
+    const rows = ratios(pmid).filter(r => r.effectTime);
+    expect(rows.map(r => r.effectTime)).toEqual(expected);
+    for (const r of rows) expect(unsourcedNumbers(r), r.id).toEqual([]);
+  });
+
   it("holds no ratio typed against its own model or scale", () => {
     for (const { pmid, r } of all) {
       if (r.effectTime) expect(r.hazards, `${pmid} ${r.id ?? r.endpoint}`).not.toBe("proportional");
       if (r.effectTime && "at" in r.effectTime) expect(r.measure, `${pmid} ${r.id ?? r.endpoint}`).toBe("hazard-ratio");
       if (r.measure === "hazard-ratio" && timeVaryingRatioModel(r.model?.name)) expect(r.effectTime, `${pmid} ${r.id ?? r.endpoint}`).toBeDefined();
     }
-    expect(new Set(all.filter(x => x.r.effectTime).map(x => x.pmid))).toEqual(new Set([POSH, "37071094", "29946728", "38740044", "41037274", "43013837"]));
+    expect(new Set(all.filter(x => x.r.effectTime).map(x => x.pmid))).toEqual(new Set([POSH, "37071094", "29946728", "38740044", "41037274", "43013837", ...Object.keys(laterPeriods)]));
   });
 
   /**

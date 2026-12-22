@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { packClaims } from "./reasoning/claim-index";
+import type { ApiClaim } from "./reasoning/api-export";
 import { createWebMCPTools } from "./webmcp-tools";
 
 const { loadSearch, search } = vi.hoisted(() => ({ loadSearch: vi.fn(), search: vi.fn() }));
@@ -55,8 +57,8 @@ describe("WebMCP public data tools", () => {
 });
 
 describe("WebMCP reasoning tools", () => {
-  const claim = (over: Record<string, unknown>) => ({ id: "c", slice: "s", cancer: "breast-cancer", kind: "effect", statement: "", tier: "moderate", downgrades: [], openDefeaters: [], citedPmids: [], ongoingTrials: [], premises: [], ...over });
-  const claims = { version: 1, count: 3, claims: [
+  const claim = (over: Partial<ApiClaim>): ApiClaim => ({ id: "c", slice: "s", cancer: "breast-cancer", kind: "effect", statement: "", tier: "moderate", downgrades: [], openDefeaters: [], citedPmids: [], ongoingTrials: [], premises: [], ...over });
+  const claims = { version: 1, count: 3, attribution: "OnCo", disclaimer: "Test fixture", claims: [
     claim({ id: "olaparib-idfs", statement: "Olaparib lowered invasive recurrence", tier: "high", citedPmids: ["34081848"], downgrades: [] }),
     claim({ id: "capecitabine-dfs", statement: "Capecitabine lowered recurrence in a subgroup", tier: "very-low", openDefeaters: ["d1"], downgrades: [{ domain: "risk-of-bias", steps: 1, reason: "subgroup" }] }),
     claim({ id: "nsclc-absence", cancer: "nsclc", kind: "absence", statement: "No trial has reported", tier: "untested", ongoingTrials: ["NCT06284317"] }),
@@ -99,7 +101,7 @@ describe("WebMCP reasoning tools", () => {
   });
 
   it("filters claims by keyword, tier, cancer and open defeaters, before limiting", async () => {
-    fetchMock.mockResolvedValue(json(claims));
+    fetchMock.mockResolvedValue(json(packClaims(claims)));
     const t = tools();
     expect(await t.grade.execute({ query: "LOWERED recurrence", limit: 1 })).toMatchObject({ data: { total: 2, claims: [{ id: "olaparib-idfs", pubmed: ["https://pubmed.ncbi.nlm.nih.gov/34081848/"] }] } });
     expect(await t.grade.execute({ tier: "very-low" })).toMatchObject({ data: { total: 1, claims: [{ id: "capecitabine-dfs", downgrades: [{ domain: "risk-of-bias", steps: 1 }] }] } });

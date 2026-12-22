@@ -71,6 +71,10 @@ const CLASS_VALUE = String.raw`\d+(?:\.\d+)?[a-d]?\+?(?:\s*(?:or|to|and|-|/|\+)\
 const LABELS: readonly RegExp[] = [
   new RegExp(String.raw`\b(?:grades?|phases?|stages?|exons?|cohorts?|arms?|steps?|groups?|classes|class|types?|tiers?|parts?|lines?)\s*${CLASS_VALUE}`, "gi"),
   new RegExp(String.raw`\blevels?\s+[1-5][a-d]?(?=\s+(?:evidence|recommendation))`, "gi"),
+  // These are category names, as are ECOG classes. Keep adjacent counts and rates.
+  /\bHER2-0\b(?!\.\d|%)/gi,
+  /\bresidual cancer burden 0\/I\b/gi,
+  new RegExp(String.raw`\bWHO status ${CLASS_VALUE}`, "g"),
   new RegExp(String.raw`\b(?:ECOG|WHO)(?:[\s-]+(?:PS|performance\s+status))?\s*(?:of\s+|[≤≥<>]\s*)?${CLASS_VALUE}`, "g"),
   new RegExp(String.raw`\b(?:performance\s+status|PS)\s+(?:of\s+)?${CLASS_VALUE}`, "g"),
   new RegExp(String.raw`\b(?:IHC|HER2|HER-2|ISH)\s*[:=]?\s*\d\+(?:\s*(?:or|to|and|/|-)\s*\d\+?)*`, "gi"),

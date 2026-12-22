@@ -547,9 +547,19 @@ const EMPTY_TIMELINE = (): ApiTimeline => ({
   claimSlices: {}, trialRoutes: {}, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
 });
 
-function exportEval(): ApiEvalSummary {
+export function exportEval(): ApiEvalSummary {
   const r = runReasoningEval();
   return { version: r.version, compositePct: r.compositePct, assertionPct: r.assertionPct, checks: r.checks.length, passed: r.checks.filter(c => c.passed).length, axes: r.axes };
+}
+
+// CI runs the complete benchmark once for both static consumers. The artifact
+// is scoped to this workflow run and commit. Other builds evaluate in process.
+export function buildEvalSummary(serialized = process.env.ONCO_BUILD_EVAL): ApiEvalSummary {
+  if (serialized === undefined) return exportEval();
+  const { sha, summary } = JSON.parse(serialized);
+  if (!sha || sha !== process.env.GITHUB_SHA || !summary?.checks || !summary.axes?.length)
+    throw new Error("Invalid or stale reasoning build evaluation");
+  return summary;
 }
 
 let cached: ReasoningApi | undefined;
@@ -621,7 +631,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     },
     tiers,
     slices,
-    eval: graph ? (options.eval ?? EVAL_NOT_RUN) : exportEval(),
+    eval: graph ? (options.eval ?? EVAL_NOT_RUN) : buildEvalSummary(),
     decisions: decisions.map(d => ({
       id: d.id, title: d.title, slice: d.slice, cancer: d.cancer, options: d.options.length,
       headToHead: d.pairs.filter(p => p.relation === "head-to-head").length, incomparable: d.pairs.filter(p => p.relation === "incomparable").length,

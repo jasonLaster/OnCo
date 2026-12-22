@@ -1207,12 +1207,18 @@ export type ResolutionTarget = {
   unblocksInputs: string[];
 };
 
+/** Independent of the patient and model. A projection can share these across
+ * its decisions for the lifetime of one graph and defeater revision. */
+export function resolutionStandings(g: ArgumentGraph) {
+  return g.inputs.map(i => ({ input: i, s: g.inputStanding(i) }));
+}
+
 /**
  * Which open question is worth answering first, for this patient: every open defeater on an option's claims or their
  * premises, and every ongoing trial an option's unanswered questions name, ranked by what an answer would move. The
  * ranking counts; it does not guess which way an answer will go. Options that do not apply to the patient are left out.
  */
-export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: Situation, opts: { assumptions?: boolean } = {}): ResolutionTarget[] {
+export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: Situation, opts: { assumptions?: boolean } = {}, standings = resolutionStandings(g)): ResolutionTarget[] {
   const evaluated = evaluateDecision(g, model, patient);
   const relevant = evaluated.filter(o => o.applies);
   const options = relevant.length ? relevant : evaluated;
@@ -1224,7 +1230,7 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
     while (stack.length) for (const d of dependents.get(stack.pop()!) ?? []) if (!out.has(d)) { out.add(d); stack.push(d); }
     return [...out];
   };
-  const standings = g.inputs.map(i => ({ input: i, s: g.inputStanding(i) }));
+
   const inputsOnClaims = (claims: Set<string>) => g.inputs.filter((i: ModelInput) => i.claim && claims.has(i.claim)).map(i => i.id);
   const out: ResolutionTarget[] = [];
 

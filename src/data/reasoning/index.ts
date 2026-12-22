@@ -122,7 +122,20 @@ export const argumentData = {
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };
 
-export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf));
+// Edition 53 reuses the transplant trial arm for the entire consolidation option.
+// Its nbl-consolidation argument cites NCI PDQ for radiation alongside transplant.
+// Complete only the decision option, leaving the compared study arms intact.
+function completeConsolidation(model: DecisionModelInput): DecisionModelInput {
+  if (model.id !== "neuroblastoma-treatment-decision") return model;
+  return { ...model, options: model.options.map(option => {
+    if (option.id !== "nbl-tandem" || !option.argumentsFor?.some(a => a.claim === "nbl-consolidation")) return option;
+    const items = option.intervention ?? [];
+    if (items.some(item => typeof item !== "string" && item.kind === "radiotherapy")) return option;
+    return { ...option, intervention: [...items, { kind: "radiotherapy", id: "consolidation-radiotherapy" }] };
+  }) };
+}
+
+export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf).map(completeConsolidation));
 
 let cached: ArgumentGraph | undefined;
 /**

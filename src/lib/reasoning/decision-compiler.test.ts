@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
+import { argumentGraph, decisionModels, namedSlices, reasoningSlices } from "@/data/reasoning";
 import { AUDITED_DECISION_TOOLS, CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, answerAt, answerSpace, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { allowedNumbers, statementNumbers } from "./argument";
@@ -148,7 +148,17 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(reasoningSlices).toHaveLength(72);
+    // The edition also registers two cohort-only pools. Count them separately
+    // and verify their contents so they cannot replace any of the 72 clinical slices.
+    const pools = namedSlices.filter(([id]) => /^pool-/.test(id));
+    expect(pools.map(([id]) => id).sort()).toEqual(["pool-795", "pool-803"]);
+    for (const [id, data] of pools) {
+      expect(data.cohorts.length, id).toBeGreaterThan(0);
+      for (const [key, rows] of Object.entries(data)) if (key !== "cohorts") expect(rows, id).toEqual([]);
+      expect(reasoningSlices.find(s => s.slice === id)?.decisionIds).toEqual([]);
+    }
+    expect(reasoningSlices.filter(s => !s.slice.startsWith("pool-"))).toHaveLength(72);
+    expect(reasoningSlices).toHaveLength(74);
     expect(decisionModels).toHaveLength(77);
     expect(covered.size).toBe(77);
     for (const id of COMPILED_MODEL_IDS) {

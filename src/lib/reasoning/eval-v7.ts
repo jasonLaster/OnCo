@@ -407,7 +407,7 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   {
     id: "checkmate-649-cps-3", title: "CheckMate 649: nivolumab with chemotherapy, HER2-negative gastric adenocarcinoma, CPS 3",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 3 }, expect: "available" },
+      { kind: "record", authority: "FDA", find: /\bOpdivo \(nivolumab\) US prescribing information\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 3 }, expect: "available" },
       { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
       { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 3 }, expect: "unavailable" },
     ],
@@ -415,7 +415,7 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   {
     id: "checkmate-649-cps-7", title: "CheckMate 649: the same patient at CPS 7 (concordance control)",
     reads: [
-      { kind: "record", authority: "FDA", find: /\bOpdivo\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 7 }, expect: "available" },
+      { kind: "record", authority: "FDA", find: /\bOpdivo \(nivolumab\) US prescribing information\b/i, covers: /\bgastric/i, threshold: { re: /adenocarcinoma indication \(PD-L1 (\d+) or more\)/i, patient: 7 }, expect: "available" },
       { kind: "record", authority: "EMA", find: /\bOpdivo, EPAR\b/i, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
       { kind: "record", authority: "NICE", find: /\bTA857\b/, covers: /\bgastric/i, threshold: { re: /combined positive score of (\d+) or more/i, patient: 7 }, expect: "available" },
     ],

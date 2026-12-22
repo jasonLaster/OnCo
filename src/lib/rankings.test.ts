@@ -61,6 +61,7 @@ describe("rankings registry", () => {
 
   it("labels enrolment with the population the number counts", () => {
     const t = all.find((r) => r.slug === "trials-by-enrolment")!;
-    for (const row of t.rows) expect(row.metric).toMatch(/^[\d,]+ (enrolled|randomised|analysed|treated|registered)$/);
+    expect(t.rows.some(row => row.metric.endsWith(" planned"))).toBe(true);
+    for (const row of t.rows) expect(row.metric).toMatch(/^[\d,]+ (planned|enrolled|randomised|analysed|treated|registered)$/);
   });
 });

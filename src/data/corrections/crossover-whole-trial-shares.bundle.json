@@ -1,0 +1,302 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "865",
+ "wave": "90",
+ "paperResults": {
+  "37211045": [
+   {
+    "kind": "reported-percentage",
+    "id": "37211045-subseq-parp",
+    "cohort": "paola-itt",
+    "endpoint": "Subsequent PARP inhibitor therapy",
+    "endpointType": "clinical",
+    "population": "PAOLA-1 intention-to-treat population: newly diagnosed advanced ovarian cancer in clinical response after first-line platinum-based chemotherapy plus bevacizumab",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "source": {
+     "section": "abstract",
+     "location": "Abstract: Results",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37211045/",
+     "text": "Subsequent poly(ADP-ribose) polymerase inhibitor therapy was received by 105 (19.6%) olaparib patients versus 123 (45.7%) placebo patients."
+    },
+    "groups": [
+     {
+      "group": "Olaparib plus bevacizumab",
+      "percent": 19.6,
+      "numerator": 105
+     },
+     {
+      "group": "Placebo plus bevacizumab",
+      "percent": 45.7,
+      "numerator": 123
+     }
+    ],
+    "assessment": "At the final overall survival analysis"
+   }
+  ],
+  "35427471": [
+   {
+    "kind": "reported-percentage",
+    "id": "35427471-subseq-any",
+    "cohort": "mcrc-kn",
+    "endpoint": "Subsequent anticancer therapy",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "source": {
+     "section": "full-text",
+     "location": "Results",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+     "text": "In the intention-to-treat population, 52 (34%) of 153 patients in the pembrolizumab group and 121 (79%) of 154 in the chemotherapy group received subsequent anticancer therapy, including 56 (36.4%) of 154 patients in the chemotherapy group who crossed over to receive pembrolizumab (Appendix, page 7)."
+    },
+    "groups": [
+     {
+      "group": "Pembrolizumab",
+      "percent": 34,
+      "numerator": 52,
+      "denominator": 153
+     },
+     {
+      "group": "Chemotherapy with or without bevacizumab or cetuximab",
+      "percent": 79,
+      "numerator": 121,
+      "denominator": 154
+     }
+    ],
+    "assessment": "After study treatment"
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "35427471-subseq-pd1",
+    "cohort": "mcrc-kn",
+    "endpoint": "Subsequent anti-PD-1 or anti-PD-L1 therapy",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "source": {
+     "section": "full-text",
+     "location": "Supplementary appendix, Table S2 (PDF page 7). Columns: Pembrolizumab (N = 153), Chemotherapy (N = 154)",
+     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S1470204522001978-mmc1.pdf",
+     "text": "Any anti-PD-1/PD-L1 therapy, n (%) | 14 (9.2) | 93 (60.4)"
+    },
+    "groups": [
+     {
+      "group": "Pembrolizumab",
+      "percent": 9.2,
+      "numerator": 14,
+      "denominator": 153
+     },
+     {
+      "group": "Chemotherapy with or without bevacizumab or cetuximab",
+      "percent": 60.4,
+      "numerator": 93,
+      "denominator": 154
+     }
+    ],
+    "assessment": "On-protocol pembrolizumab and off-protocol therapies",
+    "context": {
+     "location": "Results",
+     "text": "In the intention-to-treat population, 52 (34%) of 153 patients in the pembrolizumab group and 121 (79%) of 154 in the chemotherapy group received subsequent anticancer therapy, including 56 (36.4%) of 154 patients in the chemotherapy group who crossed over to receive pembrolizumab (Appendix, page 7)."
+    }
+   }
+  ],
+  "36219809": [
+   {
+    "kind": "reported-percentage",
+    "id": "36219809-mono-next-pd1",
+    "cohort": "hn-k048",
+    "endpoint": "Subsequent anti-PD-1 or anti-PD-L1 therapy",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "source": {
+     "section": "full-text",
+     "location": "Table 1, Summary of Subsequent Anticancer Therapy (published only as an image in the XML; row transcribed visually and matched to the PDF text layer, PDF page 9). Columns: Pembrolizumab (n = 301), Cetuximab-Chemotherapy (n = 300), Pembrolizumab-Chemotherapy (n = 281), Cetuximab-Chemotherapy (n = 278); No. (%)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902012/",
+     "text": "Anti–PD-1/PD-L1 | 19 (6.3) | 75 (25.0) | 21 (7.5) | 69 (24.8)"
+    },
+    "groups": [
+     {
+      "group": "Pembrolizumab alone",
+      "percent": 6.3,
+      "numerator": 19,
+      "denominator": 301
+     },
+     {
+      "group": "Cetuximab plus chemotherapy",
+      "percent": 25.0,
+      "numerator": 75,
+      "denominator": 300
+     }
+    ],
+    "assessment": "After study drug discontinuation",
+    "analysis": "post-hoc",
+    "context": {
+     "location": "Results",
+     "text": "Efficacy populations included all patients allocated to pembrolizumab alone (n = 301) and cetuximab-chemotherapy (n = 300) and all patients allocated to pembrolizumab-chemotherapy (n = 281) and cetuximab-chemotherapy (n = 278) while enrollment for pembrolizumab-chemotherapy was open (Data Supplement)."
+    }
+   },
+   {
+    "kind": "reported-percentage",
+    "id": "36219809-combo-next-pd1",
+    "cohort": "hn-k048",
+    "endpoint": "Subsequent anti-PD-1 or anti-PD-L1 therapy",
+    "endpointType": "clinical",
+    "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma",
+    "groupBasis": "assigned-treatment",
+    "analysisSet": "intention-to-treat",
+    "source": {
+     "section": "full-text",
+     "location": "Table 1, Summary of Subsequent Anticancer Therapy (published only as an image in the XML; row transcribed visually and matched to the PDF text layer, PDF page 9). Columns: Pembrolizumab (n = 301), Cetuximab-Chemotherapy (n = 300), Pembrolizumab-Chemotherapy (n = 281), Cetuximab-Chemotherapy (n = 278); No. (%)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902012/",
+     "text": "Anti–PD-1/PD-L1 | 19 (6.3) | 75 (25.0) | 21 (7.5) | 69 (24.8)"
+    },
+    "groups": [
+     {
+      "group": "Pembrolizumab plus chemotherapy",
+      "percent": 7.5,
+      "numerator": 21,
+      "denominator": 281
+     },
+     {
+      "group": "Cetuximab plus chemotherapy",
+      "percent": 24.8,
+      "numerator": 69,
+      "denominator": 278
+     }
+    ],
+    "assessment": "After study drug discontinuation",
+    "analysis": "post-hoc",
+    "context": {
+     "location": "Results",
+     "text": "Efficacy populations included all patients allocated to pembrolizumab alone (n = 301) and cetuximab-chemotherapy (n = 300) and all patients allocated to pembrolizumab-chemotherapy (n = 281) and cetuximab-chemotherapy (n = 278) while enrollment for pembrolizumab-chemotherapy was open (Data Supplement)."
+    }
+   }
+  ]
+ },
+ "graphSlices": {
+  "hnscc-treatment": {
+   "cohorts": [
+    {
+     "id": "p648-kn048-jp-2019",
+     "trial": "keynote-048",
+     "containedIn": "p553-kn048-jp-all",
+     "description": "Japanese subgroup of KEYNOTE-048 at the February 2019 data cut-off (pembrolizumab 23, pembrolizumab-chemotherapy 25, EXTREME 19)",
+     "n": 67
+    }
+   ],
+   "bindings": [],
+   "claims": [],
+   "defeaters": [],
+   "modelInputs": []
+  }
+ },
+ "paperResultReviews": {
+  "35427471": {
+   "pmid": "35427471",
+   "reviewedBy": "gpt-6.2-sol",
+   "groups": {},
+   "endpoints": {
+    "Response still ongoing": {
+     "decision": "canonical",
+     "canonical": "dor",
+     "evidence": "After 36 months, approximately 76% (95% CI 62%–85%) of patients in the pembrolizumab group versus 24% (95% CI 12%–38%) in the chemotherapy group had an ongoing response (Appendix, page 8)."
+    },
+    "Crossed over to pembrolizumab on study": {
+     "decision": "canonical",
+     "canonical": "subsequent-systemic-therapy",
+     "evidence": "At data cut-off, 56 (36%) of 154 patients had crossed over on study to pembrolizumab from the chemotherapy group following progression, and an additional 37 (24%) had received anti-PD-1 or anti-PD-L1 therapies outside of the study for a proportion of 60% in the intention-to-treat population."
+    },
+    "Anti-PD-1 or anti-PD-L1 therapy outside the study": {
+     "decision": "none",
+     "evidence": "At data cut-off, 56 (36%) of 154 patients had crossed over on study to pembrolizumab from the chemotherapy group following progression, and an additional 37 (24%) had received anti-PD-1 or anti-PD-L1 therapies outside of the study for a proportion of 60% in the intention-to-treat population."
+    },
+    "Immune-mediated adverse event or infusion reaction": {
+     "decision": "canonical",
+     "canonical": "adverse-events",
+     "evidence": "Adverse events of interest (Immune-mediated adverse events and infusion reactions) were based on a list of terms specified by the sponsor, regardless of attribution to any study treatment by investigators. Reported are adverse events of interest in at least 2 patients in any group."
+    },
+    "Grade 3 or higher immune-mediated adverse event or infusion reaction": {
+     "decision": "canonical",
+     "canonical": "adverse-events",
+     "evidence": "Adverse events of interest (Immune-mediated adverse events and infusion reactions) were based on a list of terms specified by the sponsor, regardless of attribution to any study treatment by investigators. Reported are adverse events of interest in at least 2 patients in any group."
+    },
+    "Subsequent anti-PD-1 or anti-PD-L1 therapy": {
+     "decision": "canonical",
+     "canonical": "subsequent-systemic-therapy",
+     "evidence": "Any anti-PD-1/PD-L1 therapy, n (%) | 14 (9.2) | 93 (60.4)"
+    }
+   }
+  },
+  "36219809": {
+   "pmid": "36219809",
+   "reviewedBy": "gpt-6.3-astra",
+   "groups": {
+    "Cetuximab plus chemotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "cetuximab-chemotherapy",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    },
+    "Cetuximab with platinum and fluorouracil": {
+     "decision": "same-as",
+     "sameAs": "Cetuximab plus chemotherapy",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    },
+    "Pembrolizumab": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "pembrolizumab",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    },
+    "Pembrolizumab alone": {
+     "decision": "same-as",
+     "sameAs": "Pembrolizumab",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    },
+    "Pembrolizumab plus chemotherapy": {
+     "decision": "arm",
+     "record": "article",
+     "arm": "pembrolizumab-chemotherapy",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    },
+    "Pembrolizumab with platinum and fluorouracil": {
+     "decision": "same-as",
+     "sameAs": "Pembrolizumab plus chemotherapy",
+     "evidence": "randomly assigned (1:1:1) to pembrolizumab, pembrolizumab-chemotherapy, or cetuximab-chemotherapy"
+    }
+   },
+   "endpoints": {
+    "Receipt of subsequent therapy": {
+     "decision": "canonical",
+     "canonical": "subsequent-anticancer-therapy",
+     "evidence": "After study drug discontinuation, 150 (49.8%) patients in the pembrolizumab-alone group and 161 (53.7%) in the cetuximab-chemotherapy group received ≥ 1 subsequent therapy"
+    },
+    "Subsequent anti-PD-1 or anti-PD-L1 therapy": {
+     "decision": "canonical",
+     "canonical": "subsequent-systemic-therapy",
+     "evidence": "Anti–PD-1/PD-L1 | 19 (6.3) | 75 (25.0) | 21 (7.5) | 69 (24.8)"
+    }
+   }
+  },
+  "37211045": {
+   "pmid": "37211045",
+   "reviewedBy": "gpt-6.3-astra",
+   "endpoints": {
+    "Myelodysplastic syndrome, acute myeloid leukaemia or aplastic anaemia": {
+     "decision": "canonical",
+     "canonical": "adverse-event-term",
+     "evidence": "Myelodysplastic syndrome, acute myeloid leukemia, aplastic anemia, and new primary malignancy incidence remained low and balanced between arms."
+    },
+    "Subsequent PARP inhibitor therapy": {
+     "decision": "canonical",
+     "canonical": "subsequent-systemic-therapy",
+     "evidence": "Subsequent poly(ADP-ribose) polymerase inhibitor therapy was received by 105 (19.6%) olaparib patients versus 123 (45.7%) placebo patients."
+    }
+   }
+  }
+ }
+}

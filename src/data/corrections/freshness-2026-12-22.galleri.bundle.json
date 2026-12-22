@@ -1,0 +1,179 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "galleri",
+  "wave": "freshness-2026-12-22",
+  "entities": [
+    {
+      "id": "galleri",
+      "kind": "drug",
+      "name": "Galleri",
+      "aka": [],
+      "tldr": "The US Food and Drug Administration approved Galleri, a blood test that checks for several cancers at once. In the NHS-Galleri trial, three annual tests did not reduce the number of cancers found at a late stage.",
+      "summary": "Galleri is GRAIL's multi-cancer early detection test: targeted methylation sequencing of cell-free DNA, read by a machine-learned classifier that reports whether a cancer signal is present and, if so, its predicted cancer signal origin. GRAIL markets it for more than 50 cancer types. The FDA approved Galleri on 15 December 2026 for adults aged 50 or older who are neither undergoing nor referred for tests for suspected cancer. If Galleri finds a signal, it predicts where it may have started. Further tests are needed to diagnose cancer. Galleri does not replace recommended screening. Medicare coverage of FDA-authorised multi-cancer tests was enacted in February 2026 (Public Law 119-75, section 6221) for tests furnished from 1 January 2029.\n\nThe evidence. In the third CCGA case-control substudy (Klein 2021) specificity was 99.5% and sensitivity 16.8% at stage I, 40.4% at stage II, 77.0% at stage III and 90.1% at stage IV. In PATHFINDER 2 (Nature Medicine 2026; 35,878 enrolled, 32,007 analysable), single-arm, positive predictive value was 60.3%, specificity 99.64%, episode sensitivity 39.3% for all cancers and 69.8% for 12 prespecified cancers, and 185 people were screened to find one cancer. In the randomised NHS-Galleri trial (142,250 people aged 50 to 77 in England), the test-performance paper (Nature Medicine 2026) reports positive predictive values of 58.0, 50.4 and 45.8% across three rounds and episode sensitivity of 26.7 to 37.2% for all cancers, and the primary-endpoint paper (Sasieni, NEJM 2026) reports that the incidence of stage III or IV cancer did not differ between the groups (incidence rate ratio 1.03; 95% CI 0.92 to 1.14), with a stage IV incidence rate ratio of 0.86 (0.74 to 1.00) as a key secondary endpoint. Cancer deaths have not yet been reported. In people referred with symptoms (SYMPLIFY, Lancet Oncology 2023) it detected 24.2% of stage I cancers.",
+      "status": "approved",
+      "asOf": "2026-12-22",
+      "links": [
+        {
+          "label": "FDA approval order for Galleri (P260005, 15 December 2026)",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+        },
+        {
+          "label": "FDA guide to Galleri and when to avoid it",
+          "url": "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005"
+        },
+        {
+          "label": "GRAIL: FDA advisory committee vote (23 September 2026)",
+          "url": "https://grail.com/press-releases/fda-advisory-committee-votes-in-favor-of-approval-of-grails-galleri-multi-cancer-early-detection-test/"
+        },
+        {
+          "label": "NHS-Galleri primary endpoint (NEJM 2026)",
+          "url": "https://doi.org/10.1056/NEJMoa2505723"
+        },
+        {
+          "label": "Public Law 119-75, section 6221 (Medicare coverage of multi-cancer tests)",
+          "url": "https://www.congress.gov/119/plaws/publ75/PLAW-119publ75.htm"
+        },
+        {
+          "label": "GRAIL PMA announcement",
+          "url": "https://grail.com/press-releases/grail-submits-fda-premarket-approval-application-for-the-galleri-multi-cancer-early-detection-test/"
+        },
+        {
+          "label": "NHS-Galleri test performance (Nature Medicine 2026)",
+          "url": "https://doi.org/10.1038/s41591-026-04652-8"
+        }
+      ],
+      "tags": [
+        "test",
+        "mced",
+        "evidence:no-benefit"
+      ],
+      "related": [
+        "shield-mcd",
+        "cancerguard"
+      ],
+      "cancers": [
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [
+        "mced",
+        "liquid-biopsy",
+        "methylation-profiling",
+        "cfdna-methylation-testing"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [
+        "grail"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "nhs-galleri",
+        "pathfinder-2",
+        "pathfinder",
+        "ccga",
+        "strive-grail",
+        "reflection-galleri",
+        "reach-galleri-medicare",
+        "galleri-community-research-program",
+        "galleri-unintentional-weight-loss",
+        "inform-galleri",
+        "sentinel-galleri-veterans",
+        "discover-galleri-symptomatic",
+        "oc-lead"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-nhs-galleri-primary-nejm-2026",
+        "paper-nhs-galleri-performance-nat-med-2026",
+        "paper-pathfinder-2-nat-med-2026",
+        "paper-pathfinder-lancet-2023",
+        "paper-nhs-galleri-design-cancers-2022",
+        "paper-klein-ccga3-mced-validation-ann-oncol-2021",
+        "paper-liu-ccga2-methylation-ann-oncol-2020",
+        "paper-symplify-lancet-oncol-2023",
+        "paper-galleri-real-world-nat-commun-2025"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Evidence grade no-benefit for the claim that it reduces late-stage diagnosis: the one adequately sized randomised trial, NHS-Galleri, found no reduction in stage III or IV cancer after three annual rounds (incidence rate ratio 1.03). The stage IV result (0.86, confidence interval reaching 1.00) is a secondary endpoint, and whether the test reduces cancer deaths has not been tested; follow-up continues to 2031.",
+        "What a result means: in NHS-Galleri about half of positive results were cancer and the test found about a third of the cancers diagnosed in a screening round, so a negative result does not replace bowel, breast, cervical or lung screening.",
+        "GRAIL's own statements, not peer-reviewed: that adding Galleri finds four to seven times more cancers than standard screening alone, and more than 90% cancer signal origin accuracy across more than 380,000 participants (releases of 23 September and 5 October 2026).",
+        "Pancreatic ductal adenocarcinoma: the CCGA3 validation read 16.8% sensitivity at stage I across all cancers at 99.5% specificity, which is the level at which a screening test would have to find pancreatic cancer to change its outcome; no pancreatic screening indication exists (Klein 2021)."
+      ],
+      "modality": "Multi-cancer early detection blood test",
+      "mechanism": "Targeted cfDNA methylation sequencing with machine-learned cancer signal and tissue-of-origin classifier.",
+      "approvals": [
+        {
+          "region": "US",
+          "year": 2026,
+          "indication": "Screening for multiple cancers in adults aged 50 or older who are neither undergoing nor referred for diagnostic evaluation for suspected cancer. The test also predicts the origin of a detected signal.",
+          "note": "FDA premarket approval P260005. Continue recommended screening."
+        }
+      ],
+      "mechanismSteps": [
+        "Blood is drawn and cell-free DNA extracted",
+        "Targeted methylation sequencing of ~100,000 regions",
+        "Machine-learning classifier detects a shared cancer methylation signal",
+        "A second classifier predicts the tissue of origin",
+        "A positive result directs diagnostic imaging and biopsy"
+      ],
+      "toxicity": [],
+      "access": [
+        {
+          "country": "US",
+          "listPrice": "$949 self-pay (GRAIL list price)",
+          "reimbursement": "Not covered by Medicare: Public Law 119-75 (February 2026) covers FDA-authorised multi-cancer tests only from 1 January 2029. GRAIL's cost page says a discounted price may be available through certain employers and life or health insurers",
+          "source": "https://www.galleri.com/patient/the-galleri-test/cost",
+          "asOf": "2026-11-18"
+        },
+        {
+          "country": "UK",
+          "reimbursement": "The NHS-Galleri trial has finished its appointments and is no longer recruiting; no NHS rollout decision was found on 18 November 2026",
+          "asOf": "2026-11-18"
+        }
+      ],
+      "regulatoryEvents": [
+        {
+          "date": "2018-05",
+          "type": "designation",
+          "region": "US",
+          "note": "FDA Breakthrough Device designation",
+          "source": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications"
+        },
+        {
+          "date": "2021-06",
+          "type": "filing",
+          "region": "US",
+          "note": "Launched as a laboratory-developed test",
+          "source": "https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications"
+        },
+        {
+          "date": "2026-01-29",
+          "type": "filing",
+          "region": "US",
+          "note": "Premarket approval application filed",
+          "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+        },
+        {
+          "date": "2026-09-23",
+          "type": "advisory-committee",
+          "region": "US",
+          "note": "FDA Molecular and Clinical Genetics Panel meeting",
+          "source": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/september-23-2026-molecular-and-clinical-genetics-panel-medical-devices-advisory-committee-meeting"
+        },
+        {
+          "date": "2026-12-15",
+          "type": "approval",
+          "region": "US",
+          "note": "FDA approved Galleri under P260005 for multi-cancer screening.",
+          "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005a.pdf"
+        }
+      ]
+    }
+  ]
+}

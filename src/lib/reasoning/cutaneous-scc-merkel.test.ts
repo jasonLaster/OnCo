@@ -86,8 +86,11 @@ const CSCCM_PAPER_IDS = [
       [merkel, "csccm-pembrolizumab-first-line", "csccm-kn17-ae"],
     ] as const) {
       const harm = model.options.find(o => o.id === option)?.argumentsAgainst.find(a => a.claim === claim);
-      expect(g.claims.get(claim)?.statement, claim).toContain("one treatment-related death");
-      expect(harm?.summary, option).toContain("one treatment-related death");
+      // Claims can print the count as a digit while the option spells it out.
+      // Match exactly one, including the singular noun, on both surfaces.
+      const oneDeath = /(?<![\w.,])(?:one|1) treatment-related death\b/;
+      expect(g.claims.get(claim)?.statement, claim).toMatch(oneDeath);
+      expect(harm?.summary, option).toMatch(oneDeath);
     }
   });
 

@@ -1,0 +1,114 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "kwak-20979469",
+  "wave": "correction",
+  "entities": [
+    {
+      "id": "paper-kwak-crizotinib-alk-nsclc-nejm-2010",
+      "kind": "paper",
+      "name": "Anaplastic lymphoma kinase inhibition in non-small-cell lung cancer",
+      "aka": [],
+      "tldr": "1,500 tumours were screened to find 82 patients with an ALK fusion. Of those, 57 percent responded to crizotinib, a drug originally developed against a different target.",
+      "summary": "Kwak, Bang, Camidge, Shaw and colleagues screened tumour samples from approximately 1,500 patients with non-small-cell lung cancer for ALK rearrangements and enrolled 82 with advanced ALK-positive disease into an expanded cohort of the phase 1 study of crizotinib at 250 mg twice daily.\n\nThe screening ratio is the story as much as the response rate. Finding 82 eligible patients took 1,500 assays, which is the infrastructure cost of precision oncology stated plainly, and the reason molecular testing had to become routine rather than trial-specific.",
+      "asOf": "2026-09-25",
+      "links": [
+        {
+          "label": "N Engl J Med 2010",
+          "url": "https://doi.org/10.1056/NEJMoa1006448"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20979469/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT00585195",
+          "url": "https://clinicaltrials.gov/study/NCT00585195"
+        }
+      ],
+      "tags": [
+        "lung-evidence"
+      ],
+      "related": [
+        "paper-soda-eml4-alk-fusion-nature-2007",
+        "paper-alk-nsclc-n-engl-j-med-2013",
+        "paper-peters-alex-alectinib-crizotinib-nejm-2017",
+        "paper-shaw-crizotinib-ros1-nejm-2014"
+      ],
+      "cancers": [
+        "lung-cancer",
+        "nsclc",
+        "alk-positive-nsclc"
+      ],
+      "sections": [
+        "targeted-therapy"
+      ],
+      "technologies": [
+        "fish",
+        "ngs",
+        "kinase-inhibitors"
+      ],
+      "targets": [
+        "alk",
+        "met"
+      ],
+      "drugs": [
+        "crizotinib"
+      ],
+      "companies": [
+        "pfizer"
+      ],
+      "institutions": [
+        "mgh"
+      ],
+      "pathways": [],
+      "terms": [
+        "driver-mutation",
+        "oncogene-addiction",
+        "brain-metastases"
+      ],
+      "trials": [],
+      "people": [
+        "alice-shaw"
+      ],
+      "bottlenecks": [
+        "b-biomarker-validation",
+        "b-brain-delivery",
+        "b-trial-enrolment"
+      ],
+      "keyPapers": [],
+      "journals": [
+        "nejm"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "New England Journal of Medicine",
+      "year": 2010,
+      "doi": "10.1056/NEJMoa1006448",
+      "pmid": "20979469",
+      "authors": "Kwak EL, Bang YJ, Camidge DR, et al.",
+      "reading": {
+        "version": "accepted-manuscript",
+        "source": "PubMed Central",
+        "pmcid": "PMC3014291",
+        "accessed": "2026-12-18",
+        "note": "PubMed lists an erratum to the published article (N Engl J Med. 2011 Feb 10;364(6):588). It was not compared with this text."
+      },
+      "paperType": "nonrandomized-trial",
+      "findings": [
+        "Overall response rate 57 percent (47 of 82 patients: 46 confirmed partial responses and 1 confirmed complete response) at a mean treatment duration of 6.4 months.",
+        "27 patients (33 percent) had stable disease.",
+        "63 of 82 patients (77 percent) were still receiving crizotinib at data cutoff; estimated six-month progression-free survival 72 percent, with no median reached.",
+        "Side effects were mild grade 1 or 2 gastrointestinal events.",
+        "Approximately 1,500 patients were screened to identify the 82 with ALK rearrangements; those patients tended to be younger, with little or no tobacco exposure, and had adenocarcinomas."
+      ],
+      "whatItMeans": "The trial that made ALK testing worth doing. It is also the clearest case in oncology of a drug finding its disease after the fact: crizotinib entered the clinic as a MET inhibitor and became an ALK drug because somebody checked.",
+      "caveats": [
+        "Single-arm expanded phase 1 cohort, not randomised; the randomised comparison against chemotherapy came in PROFILE 1007 (paper-alk-nsclc-n-engl-j-med-2013).",
+        "Median progression-free survival was not reached at a mean treatment duration of 6.4 months, so durability could not be judged. Most of the patients had received previous treatment.",
+        "Crizotinib penetrates the central nervous system poorly, and brain progression became the dominant failure pattern; the next-generation inhibitors were built for that."
+      ],
+      "changedPractice": true,
+      "participants": 82
+    }
+  ]
+}

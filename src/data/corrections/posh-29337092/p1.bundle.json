@@ -1,0 +1,107 @@
+{
+ "format": "onco-pool-bundle-v1",
+ "pool": "posh-29337092",
+ "wave": "90",
+ "paperResults": {
+  "29337092": [
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "p288-posh-cc-all-draw-uva",
+    "timeOrigin": "diagnosis",
+    "cohort": "mst-posh",
+    "endpoint": "Overall survival (univariable, BRCA with blood draw timing model)",
+    "endpointDefinition": "From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for all BRCA-positive patients (BRCA1 or BRCA2 carriers). The reference row lists 2395 patients and 594 events. This estimate is adjusted for time from diagnosis to blood draw, so it differs from the unadjusted estimate for the same patients.",
+    "endpointType": "clinical",
+    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "hypothesisTest": {
+     "pValue": 0.91,
+     "relation": "equal"
+    },
+    "missingData": "Counts are row-specific, not a jointly complete fitted sample. Events are for follow-up, not counts at each time point.",
+    "source": {
+     "section": "full-text",
+     "location": "Appendix Table 4, column 5, Overall survival by BRCA with blood draw timing, UVA BRCA*+ (PDF page 10)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
+     "text": "UVA BRCA*+  338 (84)  0.99 (0.78, 1.24), 0.90  338 (93)  0.99 (0.80, 1.23), 0.94  201 (47)  0.93 (0.69, 1.25), 0.64  137 (37)  1.07 (0.76, 1.49), 0.71  338 (84)  1.01 (0.81, 1.27), 0.91"
+    },
+    "context": {
+     "location": "Appendix Table 4, column 5 header and reference row (PDF page 10); Appendix Figure 6 caption (PDF page 17)",
+     "text": "OS by BRCA (adjusted for time to blood draw) … BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.) … Forest Plot of univariable and multivariable hazard ratios by BRCA+/- status for Overall Survival (OS), adjusting for time to blood draw."
+    },
+    "group": "BRCA-positive",
+    "referenceGroup": "BRCA-negative",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "other",
+     "name": "Survival analysis of BRCA status adjusted for time to blood draw",
+     "covariates": [
+      "Time to blood draw"
+     ]
+    },
+    "estimate": 1.01,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.81,
+     "upper": 1.27
+    }
+   },
+   {
+    "kind": "relative-effect",
+    "measure": "hazard-ratio",
+    "id": "p288-posh-cc-all-draw-mva",
+    "timeOrigin": "diagnosis",
+    "cohort": "mst-posh",
+    "endpoint": "Overall survival (complete cases, BRCA with blood draw timing model)",
+    "endpointDefinition": "From first histological diagnosis to death from any cause. Event-free patients were censored at last follow-up. The table lists 338 patients and 84 events for all BRCA-positive patients (BRCA1 or BRCA2 carriers). The reference row lists 2395 patients and 594 events.",
+    "endpointType": "clinical",
+    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
+    "analysisUnit": "patients",
+    "groupBasis": "measured-characteristic",
+    "hypothesisTest": {
+     "pValue": 0.41,
+     "relation": "equal"
+    },
+    "missingData": "Counts are row-specific, not a jointly complete fitted sample. Events are for follow-up, not counts at each time point.",
+    "source": {
+     "section": "full-text",
+     "location": "Appendix Table 4, column 5, Overall survival by BRCA with blood draw timing, MVA BRCA*+ (PDF page 10)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
+     "text": "MVA BRCA*+  338 (84)  0.87 (0.66, 1.13), 0.29  338 (93)  0.91 (0.70, 1.17), 0.45  201 (47)  0.86 (0.61, 1.20), 0.37  137 (37)  0.86 (0.58, 1.29), 0.47  338 (84)  0.89 (0.68, 1.17), 0.41"
+    },
+    "context": {
+     "location": "Appendix Table 4, column 5 header and reference row (PDF page 10)",
+     "text": "OS by BRCA (adjusted for time to blood draw) … BRCA- (Ref.)  2395 (594) 1.00 (Ref.)  2395 (659) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)  2395 (594) 1.00 (Ref.)"
+    },
+    "group": "BRCA-positive",
+    "referenceGroup": "BRCA-negative",
+    "adjustment": "adjusted",
+    "model": {
+     "type": "other",
+     "name": "Complete-case multivariable survival analysis",
+     "covariates": [
+      "Age at diagnosis",
+      "Body mass index",
+      "Maximum invasive tumour size",
+      "Pathological nodal status",
+      "Ethnicity",
+      "Taxane use",
+      "Grade",
+      "HER2 status",
+      "Oestrogen receptor status",
+      "Time to blood draw"
+     ]
+    },
+    "hazards": "proportional",
+    "estimate": 0.89,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.68,
+     "upper": 1.17
+    }
+   }
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 import type { ArgumentGraph, Claim, Defeater } from "./argument";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKey } from "./intervention";
+import { resolutionStandings, whatIfResolved } from "./reasoner";
 import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget } from "./reasoner";
 import type { ClaimKindName, DefeaterKindName, GradeDomainName, ReasoningTier } from "./reasoning-labels";
 import { REASONING_TIERS } from "./reasoning-labels";
@@ -83,6 +84,7 @@ type GraphCache = {
   /** By model object, not id: a probe's edited copy of a model is a different object with the same id. */
   models: Map<DecisionModel, ModelOverview>;
   questions: Map<DecisionModel, ResolutionTarget[]>;
+  standings?: ReturnType<typeof resolutionStandings>;
 };
 const caches = new WeakMap<ArgumentGraph, GraphCache>();
 
@@ -268,6 +270,10 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
 export function modelOpenQuestions(g: ArgumentGraph, m: DecisionModel): ResolutionTarget[] {
   const cache = cacheOf(g);
   let r = cache.questions.get(m);
-  if (!r) cache.questions.set(m, (r = g.whatIfResolved(m, m.situation)));
+  if (!r) {
+    cache.standings ??= resolutionStandings(g);
+    r = whatIfResolved(g, m, m.situation, {}, cache.standings);
+    cache.questions.set(m, r);
+  }
   return r;
 }

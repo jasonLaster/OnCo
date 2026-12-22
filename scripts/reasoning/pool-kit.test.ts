@@ -23,7 +23,7 @@ it("accepts const tuples in the pool kit without weakening the situation schema"
   } as const;
   const pool = definePool(spec);
   const slice: PublicAdditions[string] = { cohorts: [], bindings: [], claims: [], defeaters: [] };
-  const row = PaperResultSchema.parse({ ...exampleRows()[0], id: "example" });
+  const row = PaperResultSchema.parse({ ...exampleRows().find(r => r.endpointType), id: "example" });
   pool.append("metastatic-nsclc", slice, { "123": [row] });
   expect(slice.bindings).toMatchObject([{ population, intervention: ["dabrafenib", "trametinib"], comparator: [] }]);
   expect(additions["metastatic-nsclc"].bindings).toEqual([]);
@@ -31,12 +31,11 @@ it("accepts const tuples in the pool kit without weakening the situation schema"
   for (const clinicalStage of [[], ["unknown-stage"]]) expect(SituationSchema.safeParse({ ...population, clinicalStage }).success).toBe(false);
 });
 
-it("includes all exported presets and the allowed values used by presets and later pools", async () => {
+it("includes the allowed values used by the slice and by later pools", async () => {
   const sheet = (name: string) => sliceGuide(name, namedSlices.find(([key]) => key === name)![1] as Parameters<typeof sliceGuide>[1]);
+  // The anal, melanoma and salivary situations.ts preset modules were removed at the Convex cutover, so only the
+  // values the edition's own claims and bindings use can be listed. Preset listing is covered on urothelial below.
   const anal = await sheet("anal-scc");
-  expect(anal).toContain("local: localised-anal-cancer; clinicalStage=I|II|III");
-  expect(anal).toContain("metastatic: metastatic-anal-cancer; phase=metastatic-later-line");
-  for (const name of ["first", "combination", "refractory", "precursor"]) expect(anal).toContain("\n" + name + ": ");
   expect(anal).toContain("analExtent: inoperable-local-recurrence|metastatic|operable-local-recurrence");
   expect(anal).toContain("analPriorPd1: none|given");
   expect(anal).toMatch(/^phase: .*metastatic-first-line\|metastatic-later-line/m);
@@ -108,8 +107,11 @@ it("prints compact sheets for wired slices, including earlier pools and live not
     SituationSchema.parse(JSON.parse(/^example: (.+)$/m.exec(sheet)![1]));
   }
   expect(sheets[0]).toMatch(/^slice metastatic-colorectal\n/);
-  for (const token of ["mcrc-kn", "chronos-molecular", "rasStatus", "folfox", "strategy:chemotherapy-plus-egfr-antibody"])
-    expect(sheets[0]).toContain(token);
+  for (const token of ["mcrc-kn", "chronos-molecular", "rasStatus", "folfox"]) expect(sheets[0]).toContain(token);
+  // The slice has outgrown the sheet's budget, so a token beyond it is reached with --match, whole.
+  const [, colorectal] = namedSlices.find(([key]) => key === "metastatic-colorectal")!;
+  expect(describeSlice("metastatic-colorectal", colorectal as Parameters<typeof describeSlice>[1], "egfr-antibody"))
+    .toContain("strategy:chemotherapy-plus-egfr-antibody");
   expect(sheets[1]).toMatch(/^slice metastatic-nsclc\n/);
   for (const token of ["flaura-itt", "driverAlteration", "osimertinib", "gefitinib"]) expect(sheets[1]).toContain(token);
 });
@@ -224,11 +226,12 @@ it("flags missing and duplicate bindings without requiring a claim for every pap
   ]));
 });
 
-it("probes one pool by number without requiring registration and rejects invalid selectors", () => {
+it("refuses to probe a pool with no module and rejects invalid selectors", () => {
   const probe = (id: string) => spawnSync(process.execPath,
     ["--import", "tsx", "scripts/reasoning/pool-kit.ts", "--probe", id], { encoding: "utf8" });
-  const run = probe("441");
-  expect(run.status).toBe(0);
-  expect(run.stdout).toMatch(/Pool 441 only: \d+ results, \d+ TTE, [1-9]\d* bindings, [1-9]\d* claims, 0 problems/);
-  expect(probe("../441").status).not.toBe(0);
+  // The numbered pool modules left with the Convex cutover. Pools now arrive as bundles (see bundleSection).
+  const gone = probe("441");
+  expect(gone.status).not.toBe(0);
+  expect(gone.stderr).toContain("Expected one module for pool 441, found 0");
+  expect(probe("../441").stderr).toContain("expects a pool number");
 });

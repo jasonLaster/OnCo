@@ -7,6 +7,7 @@ import { canonicalJson, migratePaper, parseEndpoint, sameName, slug, type PaperC
 import { comparedArms, PaperResultsV3Schema, statisticRefs, type PaperResultsV3, type PaperResultV3 } from "./paper-result-v3";
 import { PublicationSchema, type Publication } from "./reasoning/cohort-depth";
 import { applyBackfill, type Sidecar } from "./v3-backfill";
+import { applyRefutationRules, type GateFill } from "./v3-refutation-rules";
 import { applyBackfillRules, type RuleFill } from "./v3-backfill-rules";
 
 export type { PaperContext };
@@ -189,7 +190,7 @@ function resolveParent(d: PaperResultsV3, label: string, known: CohortIds): NonN
 
 export function migratePaperV3(pmid: string, results: readonly PaperResult[], context: PaperContext = {},
   overlay?: Publication, cohortIds?: CohortIds, ids?: readonly string[],
-  onFill?: (fill: RuleFill) => void, backfill?: Sidecar): PaperResultsV3 {
+  onFill?: (fill: RuleFill) => void, backfill?: Sidecar, onGateFill?: (fill: GateFill) => void): PaperResultsV3 {
   const v2 = migratePaper([...results], context, ids && [...ids]);
   // Statistics name the groups they compare. A subgroup or interaction level becomes a family level, so its group
   // stays only if it carries a link a level cannot hold (a designed arm, a same-as decision, drugs), or a review
@@ -249,6 +250,7 @@ export function migratePaperV3(pmid: string, results: readonly PaperResult[], co
   }
   const fills = applyBackfillRules(d);
   const parsed = backfill?.pmid === pmid ? parseFilled(d, backfill) : PaperResultsV3Schema.parse(d);
+  applyRefutationRules(parsed, onGateFill);
   if (onFill) fills.forEach(onFill);
   return parsed;
 }

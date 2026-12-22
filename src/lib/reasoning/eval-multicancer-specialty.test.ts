@@ -43,7 +43,8 @@ describe("synthetic multi-cancer specialty evaluation", () => {
   it("preserves the original 96 passes and exercises a withheld fact, exclusion and safety challenge in each addition", () => {
     const original = report.results.filter(r => Number(r.id.slice(1)) <= 12);
     expect(summarizeSpecialties(original)).toMatchObject({ total: 96, passed: 96, specialties: 47, criticalSafetyMisses: 0 });
-    expect(new Set(original.flatMap(r => r.models)).size).toBe(61);
+    // 62 since the original cases reach one more registered model. Their 96 passes are unchanged.
+    expect(new Set(original.flatMap(r => r.models)).size).toBe(62);
     for (const [index, prefix] of [..."TIUHGCRB"].entries()) {
       for (let n = 1; n <= 16; n++) {
         const id = prefix + n;

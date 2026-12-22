@@ -495,6 +495,10 @@ function TrialOverview({ data }: { data: EntityDetail }) {
   const enrolled = typeof p.enrolled === "number" ? count(p.enrolled) : "";
   const enrolledBasis = text(p.enrolledBasis);
   const enrolledNote = text(p.enrolledNote);
+  const studies = objectList(p.participation);
+  const registry = p.nct ? studies.find(row => row.nct === p.nct) : studies.length === 1 ? studies[0] : undefined;
+  const estimated = (!enrolledBasis || enrolledBasis === "registry") &&
+    registry?.enrolmentType === "ESTIMATED" && registry.enrolment === p.enrolled;
 
   return (
     <>
@@ -516,7 +520,7 @@ function TrialOverview({ data }: { data: EntityDetail }) {
             ["Design", [text(p.design) && label(text(p.design)), text(allocation.method) && label(text(allocation.method)), text(allocation.ratio)].filter(Boolean).join(" · ")],
             ["Sponsor", text(p.sponsor)],
             [
-              "Enrollment",
+              estimated ? "Estimated enrollment" : "Enrollment",
               enrolled ? (
                 <span>
                   {enrolled}

@@ -9,13 +9,13 @@ Each round works in one directory outside the repository.
 | Step | Command | What it does |
 | --- | --- | --- |
 | Prepare | `prepare.ts --n N --work DIR --rank rank.json` | Picks open-access papers with results, downloads their full text and writes one input per paper |
-| Read | `read.ts --work DIR --parallel 6` | One call per paper to Mistral 5 Flash at low reasoning effort, through Vercel AI Gateway. Returns a paper map, field values, leads and extras |
+| Read | `read.ts --work DIR --parallel 6` | One call per paper to Mistral 5 Flash at low reasoning effort, through Mistral's Batch API at half price (through Vercel AI Gateway when no Mistral key is set). Run it again to collect. Returns a paper map, field values, leads and extras |
 | Check | `check.ts --work DIR --model mistral/mistral-5-flash --effort low` | Drops values whose quote or table cannot support them. Add `--write` to store the rest |
 | Sample | `sample.ts --work DIR --all` | Lists every accepted value for audit |
 | Audit | `audit.ts --work DIR` | Claude Sonnet 5.6 at medium effort grades each value against the paper, in a message batch. Run it again to collect |
 | Reject | `check.ts … --write --audited claude-sonnet-5-6` | Leaves out every value graded as a serious error, or not graded |
 
-`read.ts` needs `AI_GATEWAY_API_KEY`. `audit.ts` uses `ANTHROPIC_API_KEY` when it is set and the Gateway otherwise. Keys stay in the environment, never in the repository.
+`read.ts` uses `MISTRAL_API_KEY` when it is set and `AI_GATEWAY_API_KEY` otherwise. The Gateway has no batches for Mistral. `audit.ts` uses `ANTHROPIC_API_KEY` when it is set and the Gateway otherwise. Keys stay in the environment, never in the repository.
 
 If `check.ts` reports unmatched arm headers, add `DIR/arms.json` mapping each printed column header to an arm, then run it again. A paper whose table has no treatment arms has nothing to map.
 

@@ -73,18 +73,32 @@ printed. At most 3 entries per item. Give each item either a list or the string 
 ## Extras (stored, not shown)
 
 What a later refutation check needs. Add a top-level `extras` object beside `fields` and `leads`. These are kept, not
-shown, until audited. Ids and group labels are the ones in `DIR/in/<pmid>.json`. Every entry has an exact `quote` (same
-copying rule as above). Only what the paper states: omit an entry rather than guess. A missing list means nothing found.
+shown, until audited. Ids and group labels are the ones in `DIR/in/<pmid>.json`.
 
-- `analysisRole`: `[{"ids": ["analysis-…"], "role": "primary|co-primary|secondary|exploratory|post-hoc|interim", "quote"}]`.
-  The quote must name that endpoint in that role.
+Every entry says how it is known, in `basis`:
+
+- `"quoted"`: the paper states it. Exact `quote` (same copying rule as above).
+- `"inferred"`: you worked it out. `quote` is the text you worked it out from.
+- `"not-stated"`: you looked and the paper does not say. No value and no quote.
+
+No entry means not looked at, which is different from `not-stated`. So give every analysis, group or family a list
+applies to either a value or `not-stated`. Put ids that share an answer in one entry. Never guess.
+
+- `analysisRole`: `[{"ids": ["analysis-…"], "role": "primary|co-primary|secondary|exploratory|post-hoc|interim", "basis", "quote"}]`.
+  A quoted role needs a quote naming that endpoint in that role.
 - `groups`: one per group label: `{"group": "<label>", "kind": "arm|characteristic|same-as|not-an-arm", "armName": "<as
-  printed>", "drugs": ["<names as printed>"], "formed": "at-or-before-randomization|after-randomization|not-randomized",
-  "quote"}`. Responder, landmark, per-protocol and on-treatment groups are `after-randomization`.
-- `groupN`: `[{"ids": ["analysis-…"], "group": "<label>", "n": 123, "quote"}]`. The quote is the row or sentence that
-  prints this n for this analysis. Never carry an arm's total to a subgroup or a safety set.
-- `subgroupParent`: `[{"family": "family-…", "parent": "<the population these levels divide, as printed>", "quote"}]`.
-- `countUnit`: `[{"ids": ["analysis-…"], "unit": "patients|events|samples|other", "quote"}]`, only for analyses that
-  report counts (adverse events, events, responses).
-- `pComparison`: `[{"ids": ["analysis-…"], "p": "<as printed>", "groups": ["<label>", "<label>"], "quote"}]`: which
-  groups each printed P value compares. At most 30 per paper.
+  printed>", "drugs": ["<names as printed>"], "formed": "at-or-before-randomization|after-randomization|not-randomized|not-stated",
+  "basis", "quote"}`. Responder, landmark, per-protocol and on-treatment groups are `after-randomization`.
+- `groupN`: `[{"ids": ["analysis-…"], "group": "<label>", "n": 123, "basis", "quote"}]`. The quote is the row or sentence
+  that prints this n for this analysis. Never carry an arm's total to a subgroup or a safety set.
+- `subgroupParent`: `[{"family": "family-…", "parent": "<the population these levels divide, as printed>", "basis", "quote"}]`.
+- `countUnit`: `[{"ids": ["analysis-…"], "unit": "patients|events|samples|other", "basis", "quote"}]`, only for analyses
+  that report counts (adverse events, events, responses).
+- `pComparison`: `[{"ids": ["analysis-…"], "p": "<as printed>", "groups": ["<label>", "<label>"], "basis", "quote"}]`:
+  which groups each printed P value compares. At most 30 quoted or inferred entries per paper.
+- `referenceGroup`: `[{"ids": ["analysis-…"], "reference": "<group label>", "basis", "quote"}]`, for every analysis that
+  reports a hazard, odds, risk or rate ratio: which group is the denominator.
+- `endpointCode`: `[{"ids": ["analysis-…"], "code": "<from DIR/endpoint-codes.json>", "basis", "quote"}]`, only for
+  analyses marked `needsCode`. Read the definition and exclusions; if no code fits, use `"code": "none"`.
+- `notStated`: `[{"ids": ["analysis-…" or "family-…"], "field": "timeOrigin|dataCut|timing.formedAt"}]`: fields listed in
+  `empty` that you looked for and the paper does not say.

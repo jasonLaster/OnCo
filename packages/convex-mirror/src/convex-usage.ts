@@ -11,15 +11,6 @@ import { MIRROR_DIR } from "./client";
 
 const DEPLOYMENT = process.env.ONCO_CONVEX_PRODUCTION ?? "expert-gazelle-103";
 const INTERVAL_MS = 3600_000;
-/** When the download fixes reached fork/main (54d571ebe): the pace before it includes the incident. */
-export const FIXED_AT = "2026-12-22T17:57:36.000Z";
-
-/** Bytes read over the last day, or since the fix if that is later. */
-export function recentPace(downloads: Download[], now: number) {
-  const from = Math.max(Date.parse(FIXED_AT), now - 86_400_000);
-  const bytes = downloads.reduce((n, d) => (Date.parse(d.at) > from && Date.parse(d.at) <= now ? n + d.bytes : n), 0);
-  return { from: new Date(from).toISOString(), bytes };
-}
 const name = (id: string) => id.replace(/\.js:/, ":");
 const functionName = /^[A-Za-z0-9_/]{1,64}:[A-Za-z0-9_]{1,64}$/;
 const time = (seconds: number) => new Date(seconds * 1000).toISOString();
@@ -37,12 +28,13 @@ export function dailyRows(downloads: Download[], days: string[]) {
   return [...rows.values()];
 }
 
-type Completion = { kind?: string; identifier?: string; timestamp?: number; cachedResult?: boolean; returnBytes?: number | string; usageStats?: { databaseIoReadBytes?: number } };
+type Completion = { executionId?: string; kind?: string; identifier?: string; timestamp?: number; cachedResult?: boolean; returnBytes?: number | string; usageStats?: { databaseIoReadBytes?: number; databaseIoWriteBytes?: number } };
 
 /** Measured database I/O by function over the recent executions `convex logs` still holds. */
 export function sampleLogs(jsonl: string) {
   const functions = new Map<string, { name: string; calls: number; cached: number; ioBytes: number; returnBytes: number }>();
   const times: number[] = [];
+  let bytes = 0;
   for (const line of jsonl.split("\n")) {
     if (!line.startsWith("{")) continue;
     let e: Completion;
@@ -52,11 +44,14 @@ export function sampleLogs(jsonl: string) {
     const row = functions.get(name(e.identifier)) ?? { name: name(e.identifier), calls: 0, cached: 0, ioBytes: 0, returnBytes: 0 };
     row.calls += 1;
     row.cached += e.cachedResult ? 1 : 0;
-    row.ioBytes += e.usageStats?.databaseIoReadBytes ?? 0;
+    const io = (e.usageStats?.databaseIoReadBytes ?? 0) + (e.usageStats?.databaseIoWriteBytes ?? 0);
+    bytes += io;
+    row.ioBytes += io;
     row.returnBytes += Number(e.returnBytes ?? 0);
     functions.set(row.name, row);
   }
   return {
+    sample: times.length > 1 ? { from: time(Math.min(...times)), to: time(Math.max(...times)), bytes } : undefined,
     window: times.length ? { from: time(Math.min(...times)), to: time(Math.max(...times)), executions: times.length } : null,
     functions: [...functions.values()].filter((f) => f.ioBytes > 0).sort((a, b) => b.ioBytes - a.ioBytes).slice(0, 10),
   };
@@ -96,7 +91,7 @@ export async function collectConvex(count = 2, now = Date.now()) {
   const sample = sampleLogs(convexCli(["logs", "--history", "1000", "--jsonl", "--success"], 20_000));
   let insights: ReturnType<typeof parseInsights> = [];
   try { insights = parseInsights(convexCli(["insights", "--json"], 30_000)); } catch { /* Not logged in as a user. */ }
-  return { days: dailyRows(downloads, days), snapshot: { collectedAt: new Date(now).toISOString(), ci: ciRead, recent: recentPace(downloads, now), ...sample, insights } };
+  return { days: dailyRows(downloads, days), snapshot: { collectedAt: new Date(now).toISOString(), ci: ciRead, ...sample, insights } };
 }
 
 /** At most one automatic collection an hour: `sync-modal --auto` runs after every gate run. */

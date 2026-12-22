@@ -1,21 +1,36 @@
 import { expect, test } from "bun:test";
-import { ingest, spend } from "../convex/opsConvex.js";
+import { addSample, ingest, period, spend } from "../convex/opsConvex.js";
 import { summarize } from "../../../scripts/convex-spend";
-import { dailyRows, FIXED_AT, parseInsights, recentPace, sampleLogs } from "./convex-usage";
+import { dailyRows, parseInsights, sampleLogs } from "./convex-usage";
 
 const NOW = Date.parse("2026-12-22T20:00:00.000Z");
 const row = (day: string, gb: number) => ({ day, source: "ci", downloads: 1, bytes: gb * 1e9 });
 
-test("month to date plus the recent rate over the days left", () => {
-  const s = spend([row("2026-11-30", 1000), row("2026-12-20", 10), row("2026-12-22", 20)], NOW);
-  expect(s.today).toBe("2026-12-22");
-  expect(s.todayUsd).toBeCloseTo(6.4);
-  expect(s.monthUsd).toBeCloseTo(9.6);
-  // 20, 0 and 10 GB over three days, then nine days left in December.
-  expect(s.projectedUsd).toBeCloseTo(9.6 + 3.2 * 9);
-  expect(s.overPace).toBe(false);
-  expect(spend([row("2026-12-22", 100)], NOW).overPace).toBe(true);
-  expect(spend([], NOW).projectedUsd).toBe(0);
+const sample = (from: string, hours: number, gb: number) => ({
+  from, to: new Date(Date.parse(from) + hours * 3600_000).toISOString(), bytes: gb * 1e9,
+});
+
+test("the billing period runs from the 18th, UTC", () => {
+  expect(new Date(period(Date.parse("2026-12-22T00:00:00Z")).start).toISOString()).toBe("2026-12-18T00:00:00.000Z");
+  expect(new Date(period(Date.parse("2027-01-17T23:00:00Z")).end).toISOString()).toBe("2027-01-18T00:00:00.000Z");
+});
+
+test("a dashboard reading plus the sampled rate, on demand over the included 50 GB", () => {
+  const reading = { collectedAt: "2026-12-22T19:00:00.000Z", ioGb: 344.7 };
+  const s = spend(reading, [sample("2026-12-22T19:00:00.000Z", 1, 0.2)], NOW);
+  expect(s.usedGb).toBeCloseTo(344.9);
+  expect(s.usedUsd).toBeCloseTo(58.98);
+  expect(s.hoursLeft).toBeCloseTo((400 - 344.9) / 0.2);
+  expect(s.overPace).toBe(true);
+  expect(spend(reading, [sample("2026-12-22T19:00:00.000Z", 1, 0.05)], NOW).overPace).toBe(false);
+  // No reading in this period, or no samples: no invented figure.
+  expect(spend({ ...reading, collectedAt: "2026-12-01T00:00:00.000Z" }, [], NOW)).toMatchObject({ usedGb: null, gbPerHour: null, overPace: false });
+});
+
+test("overlapping log samples are counted once", () => {
+  const first = sample("2026-12-22T18:00:00.000Z", 1, 1);
+  expect(addSample([first], sample("2026-12-22T18:30:00.000Z", 1, 1), NOW)).toEqual([sample("2026-12-22T18:30:00.000Z", 1, 1)]);
+  expect(addSample([first], sample("2026-12-22T19:00:00.000Z", 1, 1), NOW)).toHaveLength(2);
 });
 
 test("publish read-backs and the Explorer sync are their own sources", () => {
@@ -64,11 +79,4 @@ test("ingest keeps the larger daily figure and refuses anything but a function n
   await expect(run({ snapshot: { collectedAt: new Date(NOW).toISOString(), ci: true, window: null,
     functions: [{ name: "/Users/someone/file", calls: 1, cached: 0, ioBytes: 1, returnBytes: 1 }], insights: [] } }))
     .rejects.toThrow("Invalid function name");
-});
-
-test("recent pace starts at the fix, then covers the last day", () => {
-  const at = (iso: string) => ({ at: iso, source: "ci" as const, bytes: 1 });
-  const downloads = [at("2026-12-22T17:00:00.000Z"), at("2026-12-22T19:00:00.000Z"), at("2026-12-23T19:00:00.000Z")];
-  expect(recentPace(downloads, NOW)).toEqual({ from: FIXED_AT, bytes: 1 });
-  expect(recentPace(downloads, Date.parse("2026-12-23T20:00:00.000Z"))).toEqual({ from: "2026-12-22T20:00:00.000Z", bytes: 1 });
 });

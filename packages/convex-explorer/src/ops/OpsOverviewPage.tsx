@@ -76,8 +76,8 @@ export function OpsOverviewPage({
   if (convex?.overPace) {
     attention.push({
       id: "convex-pace",
-      text: `Convex is on course for ${usd(convex.projectedUsd, 0)} this month against a ${usd(convex.limitUsd, 0)} limit (estimate).`,
-      detail: `${usd(convex.monthUsd)} so far`,
+      text: `Convex is on course for ${usd(convex.projectedUsd ?? 0, 0)} on demand this billing period against a ${usd(convex.limitUsd, 0)} limit (estimate).`,
+      detail: `${usd(convex.usedUsd ?? 0)} so far`,
       href: opsSectionPath("compute"),
       cta: "Inspect Convex",
     });

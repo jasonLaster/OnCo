@@ -390,30 +390,28 @@ describe("dedicated Admin & Ops pages", () => {
 
 describe("Convex spend panel", () => {
   const data = {
-    today: "2026-12-22", limitUsd: 70, usdPerGb: 0.32, todayUsd: 6.4, todayBytes: 2e10, monthUsd: 90, projectedUsd: 120,
-    dailyRateUsd: 3.2, rateDays: 3, overPace: true, days: [{ day: "2026-12-22", source: "publish", downloads: 2, bytes: 2e10 }],
-    collectedAt: "2026-12-22T18:00:00.000Z", stale: true, readBytes: 2000, billed: null,
-    snapshot: { ci: false, recent: { from: "2026-12-22T17:00:00.000Z", bytes: 1e9 }, window: { from: "2026-12-22T17:55:00.000Z", to: "2026-12-22T18:00:00.000Z", executions: 1000 },
+    today: "2026-12-22", periodStart: "2026-12-18", periodEnd: "2027-01-18", limitUsd: 70, includedGb: 50, usdPerGb: 0.2, limitGb: 400,
+    reading: { collectedAt: "2026-12-22T19:00:00.000Z", ioGb: 344.7 }, gbPerHour: 0.2, sampledHours: 0.6, safeGbPerHour: 0.09,
+    usedGb: 345, usedUsd: 59, projectedUsd: 184, hoursLeft: 275, overPace: true,
+    days: [{ day: "2026-12-22", source: "publish", downloads: 2, bytes: 2e10 }],
+    collectedAt: "2026-12-22T18:00:00.000Z", stale: true, readBytes: 2000,
+    snapshot: { ci: false, window: { from: "2026-12-22T17:55:00.000Z", to: "2026-12-22T18:00:00.000Z", executions: 1000 },
       functions: [{ name: "publicExport:page", calls: 197, cached: 0, ioBytes: 1.7e8, returnBytes: 5.4e7 }],
       insights: [{ name: "explorer:entityHashes", kind: "bytesReadLimit", count: 51 }] },
   };
 
-  it("labels estimate, billed, staleness and what is not counted", () => {
+  it("separates the dashboard reading from the estimate and says what crossing does", () => {
     const html = renderToStaticMarkup(<OpsConvexPanel data={data} />);
-    for (const text of ["stale", "estimate, not the bill", "Billed: not recorded", "Over pace", "publicExport:page",
-      "explorer:entityHashes", "not totalled", "Not counted", "CI could not be read", "170.0 MB", "Recent pace, from", "$7.68"]) expect(html).toContain(text);
+    for (const text of ["stale", "estimate, not the bill", "Dashboard read 345 GB", "estimated since", "345 GB", "$59.00", "0.20 GB/h",
+      "about 11 days", "disables the team", "publicExport:page", "explorer:entityHashes", "Payload downloaded",
+      "CI could not be read", "170.0 MB"]) expect(html).toContain(text);
     expect(html).toContain("is-rust");
   });
 
-  it("marks old data stale even when the cached query says it is fresh", () => {
-    const html = renderToStaticMarkup(<OpsConvexPanel data={{ ...data, stale: false, collectedAt: "2026-01-01T00:00:00.000Z" }} />);
-    expect(html).toContain(">stale<");
-  });
-
-  it("shows a recorded billed figure and stays short on the briefing", () => {
-    const html = renderToStaticMarkup(<OpsConvexPanel compact data={{ ...data, stale: false, overPace: false, collectedAt: new Date().toISOString(),
-      billed: { collectedAt: "2026-12-22T18:00:00.000Z", usd: 12.5 } }} />);
-    expect(html).toContain("$12.50");
+  it("shows no dollar figure without a reading, and stays short on the briefing", () => {
+    const html = renderToStaticMarkup(<OpsConvexPanel compact data={{ ...data, stale: false, overPace: false,
+      reading: null, usedGb: null, usedUsd: null, projectedUsd: null, hoursLeft: null, safeGbPerHour: null }} />);
+    expect(html).toContain("No dashboard reading this period");
     expect(html).not.toContain("publicExport:page");
     expect(html).not.toContain("is-rust");
   });

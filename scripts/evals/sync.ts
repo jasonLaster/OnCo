@@ -9,8 +9,22 @@ import { byId, suites } from "./catalog";
 import { published, spanReceipts, studies } from "./history";
 import { definition, digest, type Bundle, type CatalogEntry, type Run } from "./model";
 import { destination, recoverSources, saveSources, writeSources, type Revision } from "./revisions";
-import { connection, queue, readRequest, register, restore, rpc, save, saveChecks, type Connection, type Send } from "./store";
+import { connection, home, queue, readRequest, register, restore, rpc, save, saveChecks, type Connection, type Send } from "./store";
 import { alive, readTrace, traces, traceRoot } from "./traces";
+
+/** Suite ids this machine has already seen registered on a store. */
+export function knownSuites(site: string, file = join(home, "registered-suites.json")) {
+  let saved: Record<string, string[]> = {};
+  try { saved = JSON.parse(readFileSync(file, "utf8")); } catch { /* None yet. */ }
+  return {
+    ids: new Set(saved[site] ?? []),
+    save(ids: string[]) {
+      if (ids.every(id => saved[site]?.includes(id))) return;
+      mkdirSync(home, { recursive: true });
+      writeFileSync(file, JSON.stringify({ ...saved, [site]: ids }));
+    },
+  };
+}
 
 export function pending(dir: string, imported = false) {
   const items: { path: string; bundle: Bundle }[] = [];
@@ -259,14 +273,17 @@ export async function main(args: string[]) {
   const send = rpc(config!);
   // Only an explicit registration promotes new authoring inputs. An old worktree can
   // upload a measurement without resetting the suite version for all other readers.
-  const current = opts.register ? [] : await query<Catalog>(config!, "catalog", {});
-  const existing = new Set(current.map(s => s.id));
+  // The catalogue read is about 350 KB and every upload invalidates it, so ask only about suites not seen before.
+  const known = knownSuites(config!.site);
+  const existing = new Set(definitions.every(d => known.ids.has(d.item.id)) && !opts.register
+    ? known.ids : opts.register ? [] : (await query<Catalog>(config!, "catalog", {})).map(s => s.id));
   const missing = definitions.filter(d => !existing.has(d.item.id));
   let registered = 0;
   if (missing.length) {
     const { inputs } = await import("./datasets");
     registered = await register(send, missing.map(d => ({ ...d, item: { ...d.item, preview: inputs(d) } })));
   }
+  known.save(definitions.map(d => d.item.id));
   const updates = batch.length > 50 ? await changed(send, batch) : batch;
   const result = await save(send, updates);
   result.unchanged += batch.length - updates.length;

@@ -571,16 +571,15 @@ export function corpusIntegritySummary(overview: OverviewData | undefined) {
   };
 }
 
-/** `opsConvex:dashboard` on the mirror: hosted Convex reads against the monthly spending limit. */
+/** `opsConvex:dashboard` on the mirror: database I/O against the spending limit, this billing period. */
 export type ConvexSpend = {
-  today: string; limitUsd: number; usdPerGb: number; todayUsd: number; todayBytes: number; monthUsd: number;
-  projectedUsd: number; dailyRateUsd: number; rateDays: number; overPace: boolean;
+  today: string; periodStart: string; periodEnd: string; limitUsd: number; includedGb: number; usdPerGb: number; limitGb: number;
+  reading: { collectedAt: string; ioGb: number } | null; gbPerHour: number | null; sampledHours: number; safeGbPerHour: number | null;
+  usedGb: number | null; usedUsd: number | null; projectedUsd: number | null; hoursLeft: number | null; overPace: boolean;
   days: { day: string; source: string; downloads: number; bytes: number }[];
   collectedAt: string | null; stale: boolean; readBytes: number;
-  billed: { collectedAt: string; usd: number; periodStart?: string } | null;
   snapshot: {
     ci: boolean;
-    recent?: { from: string; bytes: number };
     window: { from: string; to: string; executions: number } | null;
     functions: { name: string; calls: number; cached: number; ioBytes: number; returnBytes: number }[];
     insights: { name: string; kind: string; count: number }[];

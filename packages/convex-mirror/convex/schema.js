@@ -53,8 +53,8 @@ export default defineSchema({
   opsDaily: defineTable(ops.daily).index("day", ["day"]),
   opsConvexDaily: defineTable(usage.daily).index("identity", ["day", "source"]),
   opsConvexState: defineTable(v.union(
-    v.object({key: v.literal("snapshot"), value: v.object(usage.snapshot)}),
-    v.object({key: v.literal("billed"), value: v.object(usage.billed)}),
+    v.object({key: v.literal("snapshot"), value: v.object(usage.stored)}),
+    v.object({key: v.literal("billed"), value: v.object(usage.reading)}),
   )).index("key", ["key"]),
   ...evidenceTables,
   ...explorerTables,

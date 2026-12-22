@@ -1,19 +1,36 @@
-/** Hosted Convex's own read spend, for /ops. Only daily byte counts and public function names are stored. */
+/** Hosted Convex spend, for /ops. Only byte counts, rates and public function names are stored. */
 import { internalMutationGeneric as mutation, queryGeneric as query } from "convex/server";
 import { v } from "convex/values";
 import { ptDay } from "./opsMetrics";
-import { daily, snapshot, billed } from "./opsConvexFields";
+import { daily, snapshot, reading } from "./opsConvexFields";
 
-export const MONTHLY_LIMIT_USD = 70;
-export const USD_PER_GB = 0.32;
-const STALE_MS = 3 * 3600_000;
+// The spending limit counts only usage beyond what the plan includes, and no seat fees
+// (docs.convex.dev/dashboard/teams#billing). Database I/O is the only resource over its allowance.
+export const LIMIT_USD = 70;
+export const INCLUDED_GB = 50;
+export const USD_PER_GB = 0.2;
+export const PERIOD_DAY = 18; // the billing period starts on the 18th, UTC
+const HOUR = 3600_000;
+const STALE_MS = 3 * HOUR;
 const functionName = /^[A-Za-z0-9_/]{1,64}:[A-Za-z0-9_]{1,64}$/;
 const day = /^\d{4}-\d\d-\d\d$/;
 const iso = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/;
 const count = n => Number.isFinite(n) && n >= 0;
 
+export function period(now) {
+  const d = new Date(now);
+  const month = d.getUTCMonth() - (d.getUTCDate() < PERIOD_DAY ? 1 : 0);
+  return {start: Date.UTC(d.getUTCFullYear(), month, PERIOD_DAY), end: Date.UTC(d.getUTCFullYear(), month + 1, PERIOD_DAY)};
+}
+
+/** Samples of the deployment's log, newest last, without overlapping spans, for two days. */
+export function addSample(samples, sample, now) {
+  const kept = samples.filter(s => Date.parse(s.to) > now - 48 * HOUR && Date.parse(s.to) <= Date.parse(sample.from));
+  return [...kept, sample].slice(-96);
+}
+
 export const ingest = mutation({
-  args: {days: v.optional(v.array(v.object(daily))), snapshot: v.optional(v.object(snapshot)), billed: v.optional(v.object(billed))},
+  args: {days: v.optional(v.array(v.object(daily))), snapshot: v.optional(v.object(snapshot)), reading: v.optional(v.object(reading))},
   handler: async (ctx, args) => {
     const rows = args.days ?? [];
     if (rows.length > 256 || rows.some(r => !day.test(r.day) || !count(r.bytes) || !count(r.downloads))) throw Error("Invalid usage");
@@ -26,40 +43,51 @@ export const ingest = mutation({
       else await ctx.db.insert("opsConvexDaily", row);
       changed++;
     }
-    for (const [key, value] of [["snapshot", args.snapshot], ["billed", args.billed]]) {
+    for (const [key, value] of [["snapshot", args.snapshot], ["billed", args.reading]]) {
       if (!value) continue;
       if (!iso.test(value.collectedAt)) throw Error("Invalid usage time");
       if (value.functions?.some(f => !functionName.test(f.name)) || value.insights?.some(i => !functionName.test(i.name) || !/^[A-Za-z]{1,40}$/.test(i.kind))) {
         throw Error("Invalid function name");
       }
       if (value.functions?.length > 16 || value.insights?.length > 32) throw Error("Large snapshot");
+      if (key === "billed" && !count(value.ioGb)) throw Error("Invalid reading");
       const prev = await ctx.db.query("opsConvexState").withIndex("key", q => q.eq("key", key)).unique();
-      if (prev) await ctx.db.replace(prev._id, {key, value});
-      else await ctx.db.insert("opsConvexState", {key, value});
+      const {sample, ...stored} = value;
+      if (key === "snapshot") {
+        const samples = prev?.value.samples ?? [];
+        stored.samples = sample ? addSample(samples, sample, Date.parse(value.collectedAt)) : samples;
+      }
+      if (prev) await ctx.db.replace(prev._id, {key, value: stored});
+      else await ctx.db.insert("opsConvexState", {key, value: stored});
       changed++;
     }
     return changed;
   },
 });
 
-/** Month to date plus the recent daily rate over the days left, by Pacific calendar month. */
-export function spend(rows, now) {
-  const today = ptDay(now), month = today.slice(0, 7);
-  const usd = bytes => bytes / 1e9 * USD_PER_GB;
-  const bytesOn = d => rows.filter(r => r.day === d).reduce((n, r) => n + r.bytes, 0);
-  const monthBytes = rows.filter(r => r.day.startsWith(month)).reduce((n, r) => n + r.bytes, 0);
-  const first = rows.reduce((a, r) => r.day < a ? r.day : a, today);
-  const recent = [0, 1, 2].map(i => ptDay(now - i * 86400_000)).filter(d => d >= first);
-  const rate = recent.reduce((n, d) => n + usd(bytesOn(d)), 0) / recent.length;
-  const [year, m, date] = today.split("-").map(Number);
-  const length = new Date(Date.UTC(year, m, 0)).getUTCDate();
-  const projectedUsd = usd(monthBytes) + rate * (length - date);
+/**
+ * The last dashboard reading of database I/O, plus what the sampled rate adds since. Without a reading in this
+ * billing period there is no figure: download payloads are not I/O, because cached results read nothing.
+ */
+export function spend(recorded, samples, now) {
+  const {start, end} = period(now);
+  const recent = samples.filter(s => Date.parse(s.to) > now - 24 * HOUR);
+  const seconds = recent.reduce((n, s) => n + (Date.parse(s.to) - Date.parse(s.from)) / 1000, 0);
+  const gbPerHour = seconds >= 600 ? recent.reduce((n, s) => n + s.bytes, 0) / 1e9 / (seconds / 3600) : null;
+  const read = recorded && Date.parse(recorded.collectedAt) >= start ? recorded : null;
+  const limitGb = INCLUDED_GB + LIMIT_USD / USD_PER_GB;
+  const usedGb = read ? read.ioGb + (gbPerHour ?? 0) * Math.max(0, now - Date.parse(read.collectedAt)) / HOUR : null;
+  const usd = gb => Math.max(0, gb - INCLUDED_GB) * USD_PER_GB;
+  const hoursLeft = usedGb !== null && gbPerHour ? Math.max(0, limitGb - usedGb) / gbPerHour : null;
+  const projectedGb = usedGb !== null && gbPerHour !== null ? usedGb + gbPerHour * (end - now) / HOUR : null;
   return {
-    today, limitUsd: MONTHLY_LIMIT_USD, usdPerGb: USD_PER_GB,
-    todayUsd: usd(bytesOn(today)), todayBytes: bytesOn(today),
-    monthUsd: usd(monthBytes), monthBytes, projectedUsd, dailyRateUsd: rate, rateDays: recent.length,
-    monthShare: date / length,
-    overPace: projectedUsd > MONTHLY_LIMIT_USD || usd(monthBytes) > MONTHLY_LIMIT_USD * date / length,
+    today: ptDay(now), periodStart: new Date(start).toISOString().slice(0, 10), periodEnd: new Date(end).toISOString().slice(0, 10),
+    limitUsd: LIMIT_USD, includedGb: INCLUDED_GB, usdPerGb: USD_PER_GB, limitGb,
+    reading: read, gbPerHour, sampledHours: seconds / 3600,
+    safeGbPerHour: usedGb === null ? null : Math.max(0, limitGb - usedGb) / Math.max(1, (end - now) / HOUR),
+    usedGb, usedUsd: usedGb === null ? null : usd(usedGb),
+    projectedUsd: projectedGb === null ? null : usd(projectedGb), hoursLeft,
+    overPace: projectedGb !== null ? projectedGb > limitGb : usedGb !== null && usedGb > limitGb,
   };
 }
 
@@ -72,7 +100,7 @@ export const dashboard = query({
     const state = async key => (await ctx.db.query("opsConvexState").withIndex("key", q => q.eq("key", key)).unique())?.value ?? null;
     const latest = await state("snapshot"), recorded = await state("billed");
     return {
-      ...spend(rows, now), days: rows, snapshot: latest, billed: recorded,
+      ...spend(recorded, latest?.samples ?? [], now), days: rows, snapshot: latest,
       collectedAt: latest?.collectedAt ?? null,
       stale: !latest || now - Date.parse(latest.collectedAt) > STALE_MS,
       // What one uncached load of this panel reads.

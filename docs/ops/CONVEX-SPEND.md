@@ -1,27 +1,29 @@
 # Hosted Convex spend
 
 The deployment (`expert-gazelle-103`) hit its spending limit on 22 December 2026 at about 9:40 AM PT. The owner
-raised it to $70 a month and asked for the reads to be cut before work resumed. Daily check:
+raised it to $70 and asked for the reads to be cut before work resumed. Check on every review:
 `npx tsx scripts/convex-spend.ts --check` (see [continual improvement](CONTINUAL-IMPROVEMENT.md)).
 
-## Where 20 to 22 December went
+## What the limit counts
 
-Payload, at about 450 MB for one full materialization (333 MB edition, 117 MB site dataset). Pacific days; the 22nd
-is up to the outage. These are counts of downloads times size, not Convex's bill.
+- The billing period runs from the 18th to the 18th, in UTC.
+- The spending limit counts only usage beyond what the plan includes; seat fees do not count. Crossing the disable
+  threshold disables every project in the team, so the live Explorer stops
+  ([team docs](https://docs.convex.dev/dashboard/teams#billing)).
+- Database I/O has 50 GB included, then $0.20 a GB in US regions ([pricing](https://www.convex.dev/pricing)). On
+  22 December it was the only resource over its allowance, so $70 buys 400 GB of I/O in a period.
 
-| Source | How measured | 20 Dec | 21 Dec | 22 Dec | Total |
-| --- | --- | --- | --- | --- | --- |
-| Modal sandboxes | materialize output in traced job logs | 105 downloads | 1,512 | 94 | about 770 GB |
-| CI (21 jobs a run) | successful materialize steps on GitHub | 19 | 612 | 912 | about 690 GB |
-| CI, failed or cancelled jobs | steps of 20 s or more; how much they fetched is unknown | 5 | 188 | 55 | 0 to 110 GB |
-| Local checkouts | distinct cache timestamps still on disk (a floor) | 5 | 16 | 9 | about 14 GB |
-| Publish readbacks | one edition per lock change | 3 | 15 | 5 | about 8 GB |
-| Explorer sync, public traffic | not counted per day | | | | unknown |
+**Dashboard reading, 22 December about 12:00 PM PT** (owner's screenshots): 344.7 GB of database I/O since
+18 December, of which 294.7 GB on demand, about $59 at list price (not an invoice). 22 December UTC alone: 106.85 GB.
+Data egress: 274 MB. That left about 55 GB until 18 January, or 0.085 GB an hour.
 
-Total: about 1.5 TB. At list price ($0.20 a GB of database I/O and $0.12 of egress) that would be near $480. The
-limit that stopped it was lower, so the billed figure is evidently much smaller (cached query results and
-compressed responses are likely reasons, neither confirmed). **The dashboard usage page is the only billed figure;
-until it is compared, every dollar figure here is an upper estimate.**
+## What was downloaded, 20 to 22 December
+
+Payload from CI steps and Modal job logs: CI about 820 GB, Modal about 200 GB, local checkouts and publish readbacks
+under 25 GB: about 1 TB (Pacific days, CI an upper figure because a step with no size notice is counted as a full
+450 MB). An earlier version of this page said 1.5 TB and about $480. Both were wrong: it counted 450 MB for every
+Modal download, though many fetched only one dataset, and priced payload as if it were billed. Convex billed far less
+I/O than was downloaded, because a result served from its query cache reads nothing from the database.
 
 Heavy functions (`npx convex insights`, 72 hours): `explorer:entityHashes` read 16.8 MB a page, about 350 MB for
 the whole table on every Explorer sync; public `explorer:searchClaims` read up to 17 MB a query and failed on the
@@ -52,25 +54,19 @@ limit (5 times on 20 December).
 
 ## Monitoring on /ops
 
-The Explorer's compute page shows today and the month to date against the $70 limit, a month-end
-projection, days, sources, the heaviest functions and Convex's own warnings; the briefing shows the
-totals and raises an attention item when the pace is over or the figures are stale (older than three
-hours). Every dollar is an estimate unless it says billed.
+The compute page shows database I/O this billing period, the estimated on-demand dollars against $70, the current
+rate, how long the headroom lasts, downloads by source, the heaviest functions and Convex's own warnings; the
+briefing shows the totals and raises an attention item when the pace is over or the figures are stale.
 
-- Collection is `ops sync-convex`. `ops sync-modal --auto` (after each Modal run) and the
-  `sync-telemetry --auto` launchd timer run it at most once an hour, from a checkout at or after this
-  change. It reads this computer's logs, GitHub and `convex insights` and `convex logs`, never Convex data.
-- Over pace, the collector files one high-severity feedback item a week, which the improvement loop
-  reads. `npx tsx scripts/convex-spend.ts --check` remains the command-line alert.
-- Convex has no usage or billing API (the Management API reference and CLI were checked on
-  22 December 2026). Copy the figure from team settings, usage, then run
-  `bun run packages/convex-mirror/src/ops.ts convex-billed 12.34 --period-start 2026-12-01`.
-- `convex logs --jsonl` reports each execution's database read bytes, but its history holds only about
-  a thousand executions, minutes at busy times, so function figures are a sample.
-- Cached query results showed zero database read bytes in that log. Export pages read about three times
-  the bytes they returned, so the payload estimate can be low for them.
-- The collection starts on the day it first runs; `ops sync-convex --days 10` backfills from the logs and
-  GitHub that still exist.
+- **Read from the dashboard:** period-to-date Database I/O, copied from team settings, usage:
+  `bun run packages/convex-mirror/src/ops.ts convex-reading 344.7 --at 2026-12-22T19:03:00Z`.
+  Convex has no usage API (checked 22 December 2026). Record one daily while headroom is short.
+- **Estimated:** the reading plus the sampled rate since. `ops sync-convex` (run at most hourly by
+  `ops sync-modal --auto` and the launchd `sync-telemetry` timer) reads `convex logs`, whose history holds about a
+  thousand executions, and keeps two days of samples. Gaps are assumed to run at the same rate, so a burst between
+  samples is missed: the next dashboard reading corrects it.
+- Over pace, the collector files one high-severity feedback item a week. `convex-spend --check` exits 1 when over
+  pace, stale, or there is no reading.
 
 ## Decisions on the remaining reads (22 December 2026)
 
@@ -79,11 +75,16 @@ taken during it, `convex insights`, and CI and Modal records after the fix lande
 
 | Read | Measured | Decision |
 | --- | --- | --- |
-| `explorer:entityHashes` and the other hash listings | about 0.7 GB a full listing (claims 112 MB in 16 pages, index 71 MB in 35, entities about 350 MB), about $0.14 | Keep. The sync manifest skips it except on a machine's first sync, after seven days or after another machine synced. A separate hash table would double catalogue writes. Entity pages are now 1,000 documents, because 1,500 reached the 16 MiB read limit |
+| `explorer:entityHashes` and the other hash listings | about 0.7 GB a full listing (claims 112 MB in 16 pages, index 71 MB in 35, entities about 350 MB), about $0.14 at most | Keep. The sync manifest skips it except on a machine's first sync, after seven days or after another machine synced. A separate hash table would double catalogue writes. Entity pages are now 1,000 documents, because 1,500 reached the 16 MiB read limit |
 | Public `explorer:searchClaims` | 24 calls, 41 MB (1.7 MB a call, about $0.35 per 1,000 searches); 5 calls failed at the read limit on 20 December | No spend change. The failures are a product fault to fix in search, not a cost one |
-| Export live-row listing (`publicExport:page`) | 53 MB returned an export, about three times that read; two exports a cut, under $0.10 a cut | Keep. A change feed would save cents and complicate the two-export determinism check |
+| Export live-row listing (`publicExport:page`) | 53 MB returned an export, about three times that read; two exports a cut, under $0.10 a cut at most | Keep. A change feed would save cents and complicate the two-export determinism check |
 | Argument certificate download | since the fix, at most 0.45 GB ($0.14) once per new pin, when it runs beside CI's cache fill | Keep. Removing it means folding the workflow into CI |
 | Old checkouts | no full download from Modal or a local checkout on old code in the hour after the fix; CI's only downloads filled the new cache | Keep. Watch CI, Modal and local rows on /ops |
 
 The first cut with incremental body fetches has not happened yet (Edition 60 was cut with the old code).
 
+
+**Measured after the fix** (34 minutes of log, 10:39 to 11:13 AM PT): about 0.2 GB an hour once a one-off certificate
+download and a sync's hash listing are set aside, against 0.085 that lasts the period. The steady readers were the
+public `evals:catalog` (every eval upload asked for it, about 350 KB each time; uploads now ask only when they see a
+suite for the first time) and public `explorer:searchClaims`.

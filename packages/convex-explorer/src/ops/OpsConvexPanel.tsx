@@ -25,18 +25,14 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
   if (!data) return null;
   // The query is cached until something is written, so its own `stale` cannot flip once collection stops.
   const stale = data.stale || (!!data.collectedAt && openedAt - Date.parse(data.collectedAt) > 3 * HOUR_MS);
-  const { snapshot, billed } = data;
+  const { snapshot, reading } = data;
   const rust = data.overPace ? " is-rust" : "";
-  // The recent pace, so one bad day is not mistaken for the current rate. Too short a span says nothing.
-  const recent = snapshot?.recent && data.collectedAt ? snapshot.recent : null;
-  const hours = recent ? (Date.parse(data.collectedAt!) - Date.parse(recent.from)) / HOUR_MS : 0;
-  const perDay = recent && hours >= 1 ? ((recent.bytes / 1e9) * data.usdPerGb * 24) / hours : null;
-  const [year, monthNumber, date] = data.today.split("-").map(Number);
-  const daysLeft = new Date(Date.UTC(year!, monthNumber!, 0)).getUTCDate() - date!;
+  const rate = (n: number | null) => (n === null ? "—" : `${n.toFixed(2)} GB/h`);
+  const left = data.hoursLeft === null ? null : data.hoursLeft < 72 ? `${Math.round(data.hoursLeft)} hours` : `${Math.round(data.hoursLeft / 24)} days`;
   const daily = [...new Set(data.days.map(r => r.day))].sort().reverse();
   const bytesOn = (day: string) => data.days.filter(r => r.day === day).reduce((n, r) => n + r.bytes, 0);
   const largest = Math.max(1, ...daily.map(bytesOn));
-  const month = data.days.filter(r => r.day.startsWith(data.today.slice(0, 7)));
+  const month = data.days.filter(r => r.day >= data.periodStart);
   const sources = SOURCES.map(([source, label]) => {
     const rows = month.filter(r => r.source === source);
     const bytes = rows.reduce((n, r) => n + r.bytes, 0);
@@ -58,40 +54,40 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
 
       <div className="ops-strip cols-3">
         <div className="ops-metric">
-          <div className="ops-metric-label">Today (PT), estimated</div>
-          <div className="ops-metric-value">{usd(data.todayUsd)}</div>
-          <div className="ops-metric-note">{gb(data.todayBytes)} read</div>
-        </div>
-        <div className="ops-metric">
-          <div className="ops-metric-label">Month to date vs limit</div>
-          <div className={`ops-metric-value${rust}`}>{usd(data.monthUsd)}</div>
-          <div className="ops-progress" style={{ marginTop: 4 }}>
-            <i className={data.overPace ? "is-rust" : undefined}
-              style={{ width: `${Math.min(100, (100 * data.monthUsd) / data.limitUsd)}%` }} />
-          </div>
-          <div className="ops-metric-note">of {usd(data.limitUsd, 0)} a month</div>
-        </div>
-        <div className="ops-metric">
-          <div className="ops-metric-label">Month-end projection</div>
-          <div className={`ops-metric-value${rust}`}>{usd(data.projectedUsd, 0)}</div>
+          <div className="ops-metric-label">Database I/O, {data.periodStart} to {data.periodEnd} (UTC)</div>
+          <div className={`ops-metric-value${rust}`}>{data.usedGb === null ? "—" : `${Math.round(data.usedGb)} GB`}</div>
           <div className="ops-metric-note">
-            {data.overPace ? "Over pace" : "Within pace"} · {usd(data.dailyRateUsd)} a day over the last {data.rateDays === 1 ? "day" : `${data.rateDays} days`}
+            {reading ? `Dashboard read ${Math.round(reading.ioGb)} GB, ${whenPt(reading.collectedAt)}; estimated since` : "No dashboard reading this period"}
+          </div>
+        </div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">On-demand vs limit, estimated</div>
+          <div className={`ops-metric-value${rust}`}>{data.usedUsd === null ? "—" : usd(data.usedUsd)}</div>
+          {data.usedUsd !== null && (
+            <div className="ops-progress" style={{ marginTop: 4 }}>
+              <i className={data.overPace ? "is-rust" : undefined} style={{ width: `${Math.min(100, (100 * data.usedUsd) / data.limitUsd)}%` }} />
+            </div>
+          )}
+          <div className="ops-metric-note">
+            of {usd(data.limitUsd, 0)}; {data.includedGb} GB included, then {usd(data.usdPerGb)} a GB
+          </div>
+        </div>
+        <div className="ops-metric">
+          <div className="ops-metric-label">Current rate</div>
+          <div className={`ops-metric-value${rust}`}>{rate(data.gbPerHour)}</div>
+          <div className="ops-metric-note">
+            {left ? `Limit reached in about ${left}. ` : ""}
+            {data.safeGbPerHour === null ? "" : `${rate(data.safeGbPerHour)} lasts the period.`}
           </div>
         </div>
       </div>
 
-      {perDay !== null && (
-        <p className="ops-meta">
-          Recent pace, from {whenPt(recent!.from)} ({Math.round(hours)} hour{Math.round(hours) === 1 ? "" : "s"}):{" "}
-          {gb(recent!.bytes)} of downloads, {usd(perDay)} a day. At that rate the month ends near{" "}
-          {usd(data.monthUsd + perDay * daysLeft, 0)}. The projection above still counts earlier days in its rate.
-        </p>
-      )}
-
       <p className="ops-meta">
-        {billed
-          ? `Billed, as read from the Convex dashboard ${whenPt(billed.collectedAt)}: ${usd(billed.usd)}${billed.periodStart ? ` since ${billed.periodStart}` : ""}.`
-          : "Billed: not recorded. Convex offers no usage or billing API, so the billed figure has to be copied from its dashboard."}
+        {data.gbPerHour === null
+          ? "No rate yet: too little of the log has been sampled."
+          : `Rate from ${data.sampledHours.toFixed(1)} hours of the deployment's log in the last day. Gaps between samples are assumed to run at the same rate.`}{" "}
+        {data.projectedUsd === null ? "" : `At that rate the period ends near ${usd(data.projectedUsd, 0)} on demand. `}
+        This is not an invoice. Crossing the limit disables the team&apos;s projects, the live site included.
       </p>
 
       {compact ? (
@@ -103,7 +99,7 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
           <div className="ops-box ops-table-wrap">
             <table className="ops-table">
               <thead>
-                <tr><th>Source, this month</th><th className="num">Downloads</th><th className="num">Read</th><th className="num">Estimated</th></tr>
+                <tr><th>Downloaded this period, by source</th><th className="num">Downloads</th><th className="num">Payload</th></tr>
               </thead>
               <tbody>
                 {sources.map(s => (
@@ -111,15 +107,8 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
                     <td>{s.label}</td>
                     <td className="num">{s.downloads || "—"}</td>
                     <td className="num">{s.bytes ? gb(s.bytes) : "none recorded"}</td>
-                    <td className="num">{s.bytes ? usd((s.bytes / 1e9) * data.usdPerGb) : "—"}</td>
                   </tr>
                 ))}
-                <tr>
-                  <td>Public readers and function calls</td>
-                  <td className="num">—</td>
-                  <td className="num">not totalled</td>
-                  <td className="num">—</td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -127,7 +116,7 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
           <div className="ops-box ops-table-wrap">
             <table className="ops-table">
               <thead>
-                <tr><th>Day (PT)</th><th>Read</th><th className="num">Estimated</th></tr>
+                <tr><th>Day (PT)</th><th>Payload downloaded</th></tr>
               </thead>
               <tbody>
                 {daily.slice(0, 14).map(day => (
@@ -141,10 +130,9 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
                         </span>
                       </span>
                     </td>
-                    <td className="num">{usd((bytesOn(day) / 1e9) * data.usdPerGb)}</td>
                   </tr>
                 ))}
-                {daily.length === 0 && <tr><td colSpan={3}>No days collected.</td></tr>}
+                {daily.length === 0 && <tr><td colSpan={2}>No days collected.</td></tr>}
               </tbody>
             </table>
           </div>
@@ -152,7 +140,7 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
           <div className="ops-box ops-table-wrap">
             <table className="ops-table">
               <thead>
-                <tr><th>Heaviest functions, measured</th><th className="num">Calls</th><th className="num">Cached</th><th className="num">Database read</th><th className="num">Returned</th></tr>
+                <tr><th>Heaviest functions, measured</th><th className="num">Calls</th><th className="num">Cached</th><th className="num">Database I/O</th><th className="num">Returned</th></tr>
               </thead>
               <tbody>
                 {(snapshot?.functions ?? []).map(f => (
@@ -198,12 +186,12 @@ export function OpsConvexPanel({ data, compact = false }: { data?: ConvexSpend; 
             <summary><span>What this counts</span></summary>
             <div className="ops-disclosure-body">
               <p className="ops-meta">
-                Dollars are payload bytes at ${data.usdPerGb.toFixed(2)} a GB, the list price of database reads plus egress,
-                before anything the plan includes. Database reads can exceed the bytes returned, as the sample above shows.
-                Not counted: public readers, writes, storage, function calls, and downloads by checkouts that have since been
-                removed. Modal and local figures come from the one computer that collects them.
-                {snapshot && !snapshot.ci ? " CI could not be read in the last collection." : ""} Collected at most hourly from
-                logs and GitHub without reading Convex data; loading this panel reads about {gb(data.readBytes)} when not cached.
+                Database I/O is what Convex bills: reads that miss its query cache, and writes. Download payloads are
+                larger, because a cached result reads nothing, so they show who is downloading, not what it costs. The
+                figure is a dashboard reading, copied by hand, plus the sampled rate since. Convex has no usage API.
+                {snapshot && !snapshot.ci ? " CI could not be read in the last collection." : ""} Collected at most hourly
+                from logs and GitHub without reading Convex data; loading this panel reads about {gb(data.readBytes)} when
+                not cached.
               </p>
             </div>
           </details>

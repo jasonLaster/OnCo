@@ -637,16 +637,16 @@ export async function syncConvex(remote: Client | null, count: number, collect =
   const store = requireRemote(remote);
   const data = await collect(count);
   const changed = await store.call("ingestConvex", data);
-  const spend = await store.call("convexDashboard") as { overPace: boolean; today: string; projectedUsd: number; monthUsd: number; limitUsd: number };
+  const spend = await store.call("convexDashboard") as { overPace: boolean; today: string; projectedUsd: number | null; usedUsd: number | null; limitUsd: number; hoursLeft: number | null };
   if (spend.overPace) {
     const week = `${spend.today.slice(0, 7)}-${Math.ceil(Number(spend.today.slice(8)) / 7)}`;
     const item = submit({
-      area: "tooling", severity: "high", title: "Convex spend pace is over the monthly limit",
-      observation: `Estimated $${Math.round(spend.monthUsd)} this month, on course for $${Math.round(spend.projectedUsd)} against $${spend.limitUsd}. See the Convex section of the compute page.`,
+      area: "tooling", severity: "high", title: "Convex spend pace is over the limit",
+      observation: `Estimated on-demand $${Math.round(spend.usedUsd ?? 0)} this billing period, on course for $${Math.round(spend.projectedUsd ?? 0)} against $${spend.limitUsd}. Crossing disables the team's projects. See the Convex section of the compute page.`,
     });
     await deliver(remote, [["submit", { ...item, id: "fb-" + createHash("sha256").update("convex-pace " + week).digest("hex").slice(0, 24) }]]);
   }
-  return { changed, days: data.days.length, overPace: spend.overPace, projectedUsd: Math.round(spend.projectedUsd) };
+  return { changed, days: data.days.length, overPace: spend.overPace, projectedUsd: spend.projectedUsd, hoursLeft: spend.hoursLeft };
 }
 /** Best effort, like the rest of the automatic sync: a store without the new functions must not fail the others. */
 async function autoConvex(remote: Client | null) {
@@ -685,7 +685,7 @@ ops restore-export DIR
 ops sync|sync-modal|sync-tokens|sync-billing [--since YYYY-MM-DD]
 ops sync-modal|sync-tokens|sync-telemetry --auto
 ops sync-convex [--days N] [--auto]
-ops convex-billed USD [--period-start YYYY-MM-DD]`);
+ops convex-reading GB [--at ISO]   (period-to-date Database I/O from the Convex usage page)`);
     return 0;
   }
   const str = { type: "string" } as const;
@@ -703,13 +703,11 @@ ops convex-billed USD [--period-start YYYY-MM-DD]`);
     else print(await syncConvex(remote, Math.min(31, Math.max(1, Number(values.days ?? 2)))));
     return 0;
   }
-  if (command === "convex-billed") {
-    const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { "period-start": str } });
-    const usd = Number(positionals[0]);
-    if (positionals.length !== 1 || !(usd >= 0)) throw new UsageError("Expected USD");
-    print(await requireRemote(remote).call("ingestConvex", { billed: {
-      collectedAt: new Date().toISOString(), usd, ...(values["period-start"] ? { periodStart: values["period-start"] } : {}),
-    } }));
+  if (command === "convex-reading") {
+    const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { at: str } });
+    const ioGb = Number(positionals[0]), at = values.at ? Date.parse(values.at) : Date.now();
+    if (positionals.length !== 1 || !(ioGb >= 0) || !Number.isFinite(at)) throw new UsageError("Expected GB [--at ISO]");
+    print(await requireRemote(remote).call("ingestConvex", { reading: { collectedAt: new Date(at).toISOString(), ioGb } }));
     return 0;
   }
   if (command === "feedback") {

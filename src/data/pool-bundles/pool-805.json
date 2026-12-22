@@ -116,7 +116,7 @@
    "kind": "paper",
    "name": "SGLT2 inhibition improves PI3Kα inhibitor–induced hyperglycemia: findings from preclinical animal models and from patients in the BYLieve and SOLAR-1 trials",
    "aka": [],
-   "tldr": "In a propensity score-matched post hoc analysis of two alpelisib trials in HR-positive, HER2-negative advanced breast cancer, patients who received an SGLT2 inhibitor (n=19) had a lower risk of grade 3 or higher hyperglycemia than matched patients who did not (n=74; HR 0.294).",
+   "tldr": "In a propensity score-matched post hoc analysis of two alpelisib trials in HR-positive, HER2-negative advanced breast cancer, patients who received an SGLT2 inhibitor (n=19) had a lower hazard of grade 3 or higher hyperglycemia than matched patients who did not (n=74; HR 0.294, no interval printed), on one event in the SGLT2 inhibitor cohort against 18 in the controls.",
    "summary": "Rat experiments tested dapagliflozin and metformin alongside alpelisib. The authors then compared hyperglycemia adverse events in 19 patients who received an SGLT2 inhibitor with 74 propensity score-matched patients who did not, drawn from SOLAR-1 and BYLieve. The hazard ratios for time to a first grade 3 or higher hyperglycemia event and to a first hyperglycemia event leading to alpelisib adjustment, interruption or withdrawal were 0.294 and 0.643.",
    "asOf": "2026-12-21",
    "links": [
@@ -191,7 +191,8 @@
    "caveats": [
     "The clinical comparison is post hoc, non-randomised and small (19 patients receiving an SGLT2 inhibitor), and the SGLT2 inhibitor was started late in alpelisib treatment.",
     "The hazard ratios are printed without confidence intervals in the text.",
-    "The rat experiments are preclinical and are not extracted as patient results."
+    "The rat experiments are preclinical and are not extracted as patient results.",
+    "The SGLT2 inhibitor cohort had one grade 3 or higher hyperglycemia event (217 months of exposure) and two adjustment events, against 18 and 50 in the 74 matched controls; no interval or test is printed, and controls were assigned an artificial placebo start date."
    ],
    "registrations": [
     {
@@ -398,14 +399,15 @@
    },
    "findings": [
     "The mean duration of grade 3 or 4 neutropenia in cycle 1 was 0.68 days with F-627 and 0.71 days with filgrastim; the Hodges-Lehmann median difference was 0 days with an upper confidence limit of 0 days, within the 1-day non-inferiority margin.",
-    "The incidence of grade 3 or 4 neutropenia in cycle 1 was 34.2% versus 42.9%, and in cycle 3 was 3.5% versus 17.5% (p < 0.001); febrile neutropenia in cycle 1 occurred in 1 (0.8%) versus 2 (1.7%) patients.",
+    "The incidence of grade 3 or 4 neutropenia in cycle 1 was 34.2% versus 42.9%, and in cycle 3 was 3.5% versus 17.5% (p < 0.001), whereas cycle 2 (7/117 versus 7/107, P > 0.999) and cycle 4 (10/114 versus 10/101, P = 0.817) showed no difference, so cycle 3 is a selected contrast; febrile neutropenia in cycle 1 occurred in 1 (0.8%) versus 2 (1.7%) patients.",
     "Serious adverse events occurred in 5.0% versus 6.7% of patients and no deaths occurred."
    ],
    "whatItMeans": "A single fixed dose of F-627 per chemotherapy cycle matched daily filgrastim for neutropenia protection in this open-label trial of Chinese women receiving epirubicin plus cyclophosphamide.",
    "caveats": [
     "The trial was open-label and enrolled only Chinese women receiving four cycles of epirubicin plus cyclophosphamide.",
     "Only the full analysis set with imputed missing absolute neutrophil counts is reported; per-protocol and unimputed analyses are described as consistent but are not shown.",
-    "No multiplicity adjustment was made for the secondary endpoints."
+    "No multiplicity adjustment was made for the secondary endpoints.",
+    "The cycle 3 neutropenia incidence is one of four cycle-specific contrasts; cycles 2 (7/117 versus 7/107, P > 0.999) and 4 (10/114 versus 10/101, P = 0.817) showed no difference, and no multiplicity adjustment was made."
    ],
    "registrations": [
     {
@@ -782,10 +784,10 @@
     "endpoint": "Time to first grade 3 or higher hyperglycemia adverse event",
     "endpointType": "safety",
     "cohort": "p805-sglt2i-alpelisib-matched",
-    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not",
+    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not; event counts: one grade 3 or higher hyperglycemia event over 217 months of SGLT2 inhibitor exposure, against 18 events over 792 months in the 74 controls; no interval or P value is printed, and controls were given an artificial placebo start date constructed in the Supplementary Methods",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
-    "analysis": "post-hoc",
+    "analysis": "exploratory",
     "groups": [
      {
       "group": "SGLT2 inhibitor cohort"
@@ -813,10 +815,10 @@
     "endpoint": "Time to first hyperglycemia adverse event leading to alpelisib dose adjustment, interruption or withdrawal",
     "endpointType": "safety",
     "cohort": "p805-sglt2i-alpelisib-matched",
-    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not",
+    "population": "Patients with HR-positive, HER2-negative advanced breast cancer treated with alpelisib in SOLAR-1 or BYLieve: 19 who received an SGLT2 inhibitor and 74 propensity score-matched patients who did not; event counts: two hyperglycemia events leading to alpelisib adjustment, interruption or withdrawal over 217 months of exposure, against 50 events over 845 months in the 74 controls; no interval or P value is printed, and controls were given an artificial placebo start date constructed in the Supplementary Methods",
     "groupBasis": "received-treatment",
     "analysisUnit": "patients",
-    "analysis": "post-hoc",
+    "analysis": "exploratory",
     "groups": [
      {
       "group": "SGLT2 inhibitor cohort"

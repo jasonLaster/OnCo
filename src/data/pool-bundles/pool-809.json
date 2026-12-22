@@ -207,7 +207,7 @@
    "whatItMeans": "Virtual reality did not show a measurable pain difference from the usual gas, so it may be an option when the gas cannot be used. This is a supportive-care trial, not a cancer treatment trial.",
    "caveats": [
     "The trial did not show the hypothesised 1.5-point pain reduction.",
-    "Open-label with a self-reported pain score; 8 patients were excluded from analysis.",
+    "Open-label with a self-reported pain score; of 126 enrolled, 3 were excluded before randomisation (two ineligible, one withdrew) and 5 after randomisation because pain was not documented (4 in the virtual-reality group and 1 in the MEOPA group), an imbalance between arms.",
     "The abstract and results give slightly different P values for the pain comparison (.26 and .27); the results text is used here."
    ]
   }
@@ -690,11 +690,6 @@
     "analysis": "post-hoc",
     "analysisSet": "intention-to-treat",
     "assessment": "Fall of at least 50% from an abnormal baseline CA19-9 value",
-    "hypothesisTest": {
-     "pValue": 0.001,
-     "relation": "less-than",
-     "test": "Fisher's exact"
-    },
     "missingData": "Only patients with an abnormal baseline CA19-9 value were counted (25 and 26 patients)",
     "groups": [
      {
@@ -719,6 +714,11 @@
     "context": {
      "location": "Results",
      "text": "In the Asia patient population, 32.0% and 7.7% (P < .001) achieved a CA19‐9 response"
+    },
+    "sourceConflict": {
+     "text": "In the Asia patient population, 32.0% and 7.7% (P < .001) achieved a CA19‐9 response",
+     "location": "Results",
+     "note": "The printed P < .001 does not follow from the counts 8/25 versus 2/26 (exact Fisher test about 0.038, calculated); the same sentence prints P = .024 for the monotherapy-arm comparison (12/41 versus 4/36), where the exact test gives about 0.089, and P < .001 matches the overall-population comparison (28/97 versus 7/81, exact about 0.0006). The printed P is not recorded as a test result."
     }
    },
    {

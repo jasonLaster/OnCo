@@ -9,7 +9,7 @@
    "name": "Rebamipide gargle and benzydamine gargle in prevention and management of chemo-radiotherapy and radiotherapy-induced oral mucositis in head and neck cancer patients (randomized clinical trial)",
    "aka": [],
    "tldr": "In a single-centre randomised trial of 100 people with head and neck cancer having radiotherapy, rebamipide and benzydamine gargles did not differ significantly in how often oral mucositis occurred.",
-   "summary": "Elsaadany and colleagues randomised 100 patients with head and neck cancer receiving radiotherapy with or without chemotherapy to rebamipide or benzydamine gargle. Oral mucositis of WHO grade 1 or higher occurred in 37 of 100 patients overall, with no statistically significant difference in incidence, onset or duration between the gargles. Grade 1 mucositis was more frequent with rebamipide; burning sensation was more frequent with benzydamine and nausea with rebamipide.",
+   "summary": "Elsaadany and colleagues randomised 100 patients with head and neck cancer receiving radiotherapy with or without chemotherapy to rebamipide or benzydamine gargle. Oral mucositis of WHO grade 1 or higher occurred in 37 of 100 patients overall, with no statistically significant difference in incidence, onset or duration between the gargles. Among the 37 patients who developed mucositis, grade 1 was a larger share with rebamipide (7 of 15) than with benzydamine (2 of 22; P = 0.009, overall grade-distribution P = 0.044), which is a share of those with mucositis, not of all randomised patients; burning sensation was more frequent with benzydamine and nausea with rebamipide.",
    "asOf": "2026-12-21",
    "links": [
     {
@@ -68,7 +68,8 @@
    "caveats": [
     "The trial compared two active gargles with no placebo or no-gargle arm, so it cannot show whether either prevents oral mucositis.",
     "One participant per arm was lost (an intolerable burning sensation with benzydamine and oral graft versus host disease with rebamipide), so tables report 50 and 49 participants.",
-    "The abstract and conclusion describe rebamipide as superior in reducing severity, but the results text reports only a higher frequency of grade 1 mucositis with rebamipide (p = 0.009) and no significant difference for grades 2 or 3; the subgroup tests are not corrected for multiple comparisons."
+    "The abstract and conclusion describe rebamipide as superior in reducing severity, but the results text reports only a higher frequency of grade 1 mucositis with rebamipide (p = 0.009) and no significant difference for grades 2 or 3; the subgroup tests are not corrected for multiple comparisons.",
+    "The grade percentages (Table 4) are shares of the 37 patients who developed mucositis (15 rebamipide, 22 benzydamine), not of the randomised arms, so the higher grade 1 share with rebamipide is not a higher rate of mucositis harm; the authors also report an overall grade-distribution test of P = 0.044."
    ]
   },
   {
@@ -415,7 +416,7 @@
     "kind": "comparison-test",
     "endpoint": "Frequency of maximum WHO grade 1 oral mucositis",
     "endpointType": "clinical",
-    "population": "Patients with head and neck cancer receiving radiotherapy with or without chemotherapy in a single-centre phase III randomised trial (100 randomised; 99 in the tables)",
+    "population": "Patients with head and neck cancer receiving radiotherapy with or without chemotherapy in a single-centre phase III randomised trial (100 randomised; 99 in the tables). The grade percentages in Table 4 are shares of patients who developed oral mucositis (rebamipide 7 of 15, 46.7%; benzydamine 2 of 22, 9.1%), not shares of the randomised arms (7 of 49 and 2 of 50); the authors report an overall grade-distribution test of P = 0.044 and no significant differences for grade 2 (P = 0.157) or grade 3 (P = 0.431)",
     "groupBasis": "assigned-treatment",
     "analysisUnit": "patients",
     "analysis": "secondary",
@@ -911,7 +912,7 @@
     "endpoint": "Overall survival",
     "endpointDefinition": "Time from randomization to death from any cause",
     "endpointType": "clinical",
-    "population": "Patients with newly diagnosed metastatic hormone-sensitive prostate cancer in the intention-to-treat population of SWOG-1216 with available baseline bone pain status (n = 1197)",
+    "population": "Patients with newly diagnosed metastatic hormone-sensitive prostate cancer in the intention-to-treat population of SWOG-1216 with available baseline bone pain status; the multivariable model used complete cases only (Gleason score known for 1,129 of 1,197), so the model n is not printed",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -920,7 +921,6 @@
     "model": {
      "type": "cox"
     },
-    "nAnalysed": 1197,
     "group": "Baseline bone pain",
     "referenceGroup": "No baseline bone pain",
     "estimate": 1.66,
@@ -963,7 +963,7 @@
     "endpoint": "Progression-free survival",
     "endpointDefinition": "Time from randomization to biochemical, radiographic, or clinical progression (per Prostate Cancer Working Group 2 criteria) or death from any cause",
     "endpointType": "clinical",
-    "population": "Patients with newly diagnosed metastatic hormone-sensitive prostate cancer in the intention-to-treat population of SWOG-1216 with available baseline bone pain status (n = 1197)",
+    "population": "Patients with newly diagnosed metastatic hormone-sensitive prostate cancer in the intention-to-treat population of SWOG-1216 with available baseline bone pain status; the multivariable model used complete cases only (Gleason score known for 1,129 of 1,197), so the model n is not printed",
     "groupBasis": "measured-characteristic",
     "analysisUnit": "patients",
     "analysis": "post-hoc",
@@ -972,7 +972,6 @@
     "model": {
      "type": "cox"
     },
-    "nAnalysed": 1197,
     "group": "Baseline bone pain",
     "referenceGroup": "No baseline bone pain",
     "estimate": 1.46,

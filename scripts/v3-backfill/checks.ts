@@ -170,8 +170,8 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     const family = d.subgroupFamilies[e.id], of = family.analysis ? d.analyses[family.analysis]?.endpoint : undefined;
     if (e.field === "prespecified" && of && SAFETY.test(d.endpoints[of].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
     if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
-    // "No adjustment was made" holds for any row; a testing procedure needs something that was tested.
-    if (e.field === "multiplicity" && !/\bno\b[^.]*(adjust|alpha|multiplicity)|not (controlled|adjusted)|without (any )?adjust/i.test(e.quote)) {
+    // Any multiplicity sentence, "none was made" included, means nothing on a row with no test.
+    if (e.field === "multiplicity") {
       const own = rows(d, family.analysis, e.id);
       if (own.length && !own.some(tested)) return "no tested comparison for multiplicity";
     }

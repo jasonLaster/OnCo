@@ -292,6 +292,13 @@ const readLedger = (): Ledger | undefined => {
   try { return siteAuxData<Ledger>("recheck/source-snapshots"); } catch { return undefined; }
 };
 
+/** CI reads the pinned ledger after the site cutover. A missing ledger must still fail the gate. */
+export function requireLedger(): Ledger {
+  const ledger = readLedger();
+  if (!ledger) throw new Error("No readable source-snapshots ledger in the working tree or materialized site");
+  return ledger;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const arg = (flag: string) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };

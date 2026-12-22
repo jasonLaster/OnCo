@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { argumentData, argumentGraph, citableResults, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
@@ -11,7 +10,7 @@ import {
   proofTargetOf, sha256Hex, verifyProofBundle, type ProofBundle,
 } from "./proof";
 import { hashStatement } from "./statements";
-import { checkLedger, findSpan, LEDGER_PATH, parsePubmedXml, pilotPmids, type Ledger } from "../../../scripts/reasoning/verify-spans";
+import { checkLedger, findSpan, requireLedger, parsePubmedXml, pilotPmids, type Ledger } from "../../../scripts/reasoning/verify-spans";
 
 /**
  * Proof bundles: every claim, decision option, claim-backed model input and tool card carries a Merkle-rooted receipt
@@ -288,7 +287,7 @@ describe("proof: a change to the graph's raw text breaks the proofs that rest on
 });
 
 describe("source-span ledger (scripts/reasoning/verify-spans.ts)", () => {
-  const ledger = JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as Ledger;
+  const ledger = requireLedger();
 
   it("finds a span exactly, across whitespace, across typography, or piece by piece; never across a changed word", () => {
     const abstract = "Median OS was 21\u00B79 months (95% CI 18\u00B72\u201325\u00B76) versus 15.0 months.  The hazard ratio was 0.67.";

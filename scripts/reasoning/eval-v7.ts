@@ -6,13 +6,12 @@
  * the score, as headroom. --strict exits nonzero on any failure that is not a known gap.
  */
 import { recordEval } from "../evals/capture";
-import { readFileSync } from "node:fs";
 import { argumentGraph } from "../../src/data/reasoning";
 import { runEvalV7 } from "../../src/lib/reasoning/eval-v7";
-import { LEDGER_PATH, checkLedger } from "./verify-spans";
+import { requireLedger, checkLedger } from "./verify-spans";
 
 const g = argumentGraph();
-const report = runEvalV7(g, { ledger: () => checkLedger(g, JSON.parse(readFileSync(LEDGER_PATH, "utf8"))) });
+const report = runEvalV7(g, { ledger: () => checkLedger(g, requireLedger()) });
 const failed = report.checks.filter(c => !c.pass);
 const failedGate = report.unexpectedFailures > 0;
 recordEval(report, process.argv.includes("--strict") ? !failedGate : undefined);

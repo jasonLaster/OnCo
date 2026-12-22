@@ -1,8 +1,7 @@
 import { testMeasurement } from "../../../scripts/evals/test-report";
-import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
-import { LEDGER_PATH, checkLedger } from "../../../scripts/reasoning/verify-spans";
+import { requireLedger, checkLedger } from "../../../scripts/reasoning/verify-spans";
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { GATED_PREFERENCE_SCENARIOS, JURISDICTION_SCENARIOS, PREFERENCE_SCENARIOS, dateIn, headRecord, runEvalV7, type V7Report } from "./eval-v7";
 
@@ -14,7 +13,7 @@ const g = argumentGraph();
 let report: V7Report;
 beforeAll(() => {
   const recordResult = testMeasurement("v7");
-  report = runEvalV7(g, { ledger: () => checkLedger(g, JSON.parse(readFileSync(LEDGER_PATH, "utf8"))) });
+  report = runEvalV7(g, { ledger: () => checkLedger(g, requireLedger()) });
   recordResult(report);
 }, 300_000);
 

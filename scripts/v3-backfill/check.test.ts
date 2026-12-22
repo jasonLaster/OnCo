@@ -133,6 +133,10 @@ describe("v3 backfill gate", () => {
     const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
     const followUp = { statistic: "median", time: { value: 30, scale: "months" } };
     expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
+    // A safety-set analysis counts even when its label names no harm.
+    d.endpoints.os.label = "Increased liver function test";
+    (d as never as { analyses: Record<string, { analysisSet: string }> }).analyses.x.analysisSet = "safety";
+    expect(checkEntries([field("followUp", followUp, quote, "x")], d as never, parseArticle(xml)).dropped.map(x => x.reason)).toEqual(["quote does not reach a safety analysis"]);
   });
 
   it("renders text a quote can be taken from", () => {

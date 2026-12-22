@@ -147,7 +147,9 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
-      if (analysis.endpoint && SAFETY.test(d.endpoints[analysis.endpoint].label) && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
+      const endpoint = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
+      const safetyRow = analysis.analysisSet === "safety" || endpoint?.code?.startsWith("adverse") || SAFETY.test(endpoint?.label ?? "");
+      if (safetyRow && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
       const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
       if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
       return followUpProblem(value, e.quote, a);

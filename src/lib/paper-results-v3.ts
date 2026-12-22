@@ -2,8 +2,11 @@
  * Build and validate only the requested publication. Nothing loads until first use: the argument graph imports
  * this module, and importing the graph must not read the corpus (src/lib/reasoning/argument.test.ts).
  * Only lazy library readers are imported here, never `@/data/*`, which load the corpus when imported. */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
 import { convexEdition } from "./convex-edition";
+import { convexRoot } from "./convex-root";
 import { siteEnrolmentEnvelopes, sitePaperResultReviews } from "./convex-site";
 import { graph } from "./graph";
 import { PaperResultSchema } from "./paper-result";
@@ -11,6 +14,7 @@ import { PaperReviewSchema, type PaperReview } from "./paper-result-v2";
 import type { PaperResultsV3 } from "./paper-result-v3";
 import { migratePaperV3, type CohortIds, type PaperContext } from "./paper-result-v3-migrate";
 import type { Publication } from "./reasoning/cohort-depth";
+import { SidecarSchema, type Sidecar } from "./v3-backfill";
 
 /** Reasoning cohort ids. A parent naming one is a cohort. Otherwise it is a population of this paper. */
 export type { CohortIds };
@@ -63,12 +67,19 @@ export function paperContextsV3(): Readonly<Record<string, PaperContext>> {
   return contexts;
 }
 
+/** The checked model readings of one paper, if any. */
+export function backfillSidecar(pmid: string): Sidecar | undefined {
+  const file = join(convexRoot(), "src/data/v3-backfill", pmid.replace(/\D/g, "") + ".json");
+  return existsSync(file) ? SidecarSchema.parse(JSON.parse(readFileSync(file, "utf8"))) : undefined;
+}
+
 /** What one reader needs from the corpus. Tests substitute their own. */
 export type ReaderSources = {
   pmids(): readonly string[];
   results(pmid: string): readonly unknown[] | undefined;
   context(pmid: string): PaperContext | undefined;
   inventory(pmid: string): Publication | undefined;
+  backfill?(pmid: string): Sidecar | undefined;
 };
 
 const corpusSources: ReaderSources = {
@@ -76,6 +87,7 @@ const corpusSources: ReaderSources = {
   results: pmid => Object.hasOwn(corpus(), pmid) ? corpus()[pmid] : undefined,
   context: pmid => paperContextsV3()[pmid],
   inventory: pmid => reviewedInventories().get(pmid),
+  backfill: backfillSidecar,
 };
 
 export type PaperResultsV3Reader = {
@@ -114,14 +126,14 @@ function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV
     if (!input) return;
     // The same parse and default ids as scripts/migrate-paper-results-v3.ts.
     const results = z.array(PaperResultSchema).parse(input);
-    const context = sources.context(pmid), inventory = sources.inventory(pmid);
+    const context = sources.context(pmid), inventory = sources.inventory(pmid), backfill = sources.backfill?.(pmid);
     let doc: PaperResultsV3;
     try {
-      doc = migratePaperV3(pmid, results, context, inventory, cohorts);
+      doc = migratePaperV3(pmid, results, context, inventory, cohorts, undefined, undefined, backfill);
     } catch (e) {
       // A review decision that no longer applies does not take the paper down, as in the version 2 reader.
       if (!context?.review) throw Error(`Results of ${pmid} do not convert to version 3: ${(e as Error).message}`);
-      doc = migratePaperV3(pmid, results, { ...context, review: undefined }, inventory, cohorts);
+      doc = migratePaperV3(pmid, results, { ...context, review: undefined }, inventory, cohorts, undefined, undefined, backfill);
       problems.set(pmid, `${pmid}: review set aside: ${(e as Error).message}`);
     }
     docs.set(pmid, doc);

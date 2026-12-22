@@ -84,7 +84,9 @@ export const SubgroupFamilyV3Schema = z.strictObject({
     group: key.optional(),
   })),
 });
+// A backfilled Table 1 row knows the arm's size and the printed count, not how many were measured or missing.
 export const BaselineV3Schema = BaselineMeasurementSchema.omit({ regions: true }).extend({
+  measured: BaselineMeasurementSchema.shape.measured.optional(), missing: BaselineMeasurementSchema.shape.missing.optional(),
   arm: key.optional(), cohort: label.optional(), population: key.optional(), characteristic: characteristic.optional(),
   timing: timing.optional(), source: z.union([AnchorSchema, z.strictObject({ regions })]),
   conflict: z.union([label, z.strictObject({ anchor: AnchorSchema, note: label })]).optional(),
@@ -92,7 +94,8 @@ export const BaselineV3Schema = BaselineMeasurementSchema.omit({ regions: true }
   if (!distinct(b.levels.map(l => l.id))) ctx.addIssue({ code: "custom", message: "Duplicate baseline level" });
   else if (!b.conflict) {
     // Arithmetic depends only on the counts, partition and printed precision.
-    const errors = baselineErrors({ ...b, conflict: undefined, arm: b.arm ?? "", cohort: b.cohort ?? "",
+    const measured = b.measured ?? b.eligible;
+    const errors = baselineErrors({ ...b, measured, missing: b.missing ?? b.eligible - measured, conflict: undefined, arm: b.arm ?? "", cohort: b.cohort ?? "",
       regions: [], timing: { at: "unknown", basis: "unknown", evidence: "" } });
     if (errors.length) ctx.addIssue({ code: "custom", message: errors.join(", ") });
   }

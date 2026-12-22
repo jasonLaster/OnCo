@@ -1,0 +1,91 @@
+import { existsSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
+import { backfillSidecar } from "../../src/lib/paper-results-v3";
+import { checkEntries, followUpProblem, headerArm, parseArticle } from "./checks";
+import { documentFor, SIDECARS } from "./shared";
+
+const xml = `<article article-type="research-article"><front><article-meta><pub-date><year>2021</year></pub-date></article-meta></front><body>
+<p>Patients were enrolled between 2017 and 2018. Overall survival was analysed in the intention-to-treat population.</p>
+<p>The median follow-up was 30 months (range, 2 to 40 months). The database cutoff for the primary analysis was March 14, 2019.</p>
+<table-wrap><label>Table 1</label><table><thead><tr><th>Characteristic</th><th>Drug group (n = 50)</th><th>Placebo group (n = 40)</th></tr></thead><tbody>
+<tr><td>Sex</td><td/><td/></tr><tr><td>&#160;Female</td><td>20 (40)</td><td>10 (25)</td></tr><tr><td>&#160;Male</td><td>30 (60)</td><td>30 (75)</td></tr>
+<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr></tbody></table></table-wrap></body></article>`;
+
+const result = { id: "r1", kind: "estimate", statistic: "median", endpoint: "Overall survival", location: "Table 2" };
+const base = () => ({
+  pmid: "99", groups: { a: { label: "Drug" }, b: { label: "Placebo" } },
+  endpoints: { os: { label: "Overall survival" } }, populations: {}, biomarkers: {}, baselines: {}, gaps: [], results: [result],
+  analyses: { x: { arms: ["a", "b"], selection: "randomized", endpoint: "os", timeOrigin: "randomization" } },
+  subgroupFamilies: {},
+}) as never as Parameters<typeof applyBackfill>[0];
+
+const field = (field: string, value: unknown, quote: string, id = "x") => ({ target: "analysis", ids: [id], field, value, basis: "quoted", quote });
+const row = (label: string, a: number, p: number, b: number, q: number, quote: string) => ({
+  target: "baseline", field: label, quote, value: [{ arm: "Drug", n: a, percent: p }, { arm: "Placebo", n: b, percent: q }] });
+const reasons = (raws: unknown[]) => checkEntries(raws, base(), parseArticle(xml)).dropped.map(x => x.reason);
+
+describe("v3 backfill gate", () => {
+  it("accepts quoted values and indented rows", () => {
+    const { entries, dropped } = checkEntries([
+      field("analysisSet", "intention-to-treat", "Overall survival was analysed in the intention-to-treat population."),
+      field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, "The median follow-up was 30 months (range, 2 to 40 months)."),
+      row("Sex: Female", 20, 40, 10, 25, "Female | 20 (40) | 10 (25)"),
+      row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)"),
+    ], base(), parseArticle(xml));
+    expect(dropped).toEqual([]);
+    expect(entries).toHaveLength(6);
+    const d = base();
+    expect(applyBackfill(d, entries)).toBe(6);
+    expect(d.analyses.x).toMatchObject({ analysisSet: "intention-to-treat" });
+    expect(Object.values(d.baselines)).toHaveLength(4);
+  });
+
+  it("drops what it cannot show", () => {
+    const cut = "The database cutoff for the primary analysis was March 14, 2019.";
+    expect(reasons([
+      field("dataCut", "2019-03-14", cut),
+      field("analysisSet", "itt", "Overall survival was analysed in the intention-to-treat population."),
+      field("timeOrigin", "surgery", "Patients were enrolled between 2017 and 2018."),
+      field("maturity", { final: true }, "Overall survival is final."),
+      field("analysisSet", "safety", cut, "gone"),
+      row("Sex: Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)"),
+      row("Sex: Male", 30, 60, 30, 70, "Male | 30 (60) | 30 (75)"),
+      row("Sex: Female", 10, 40, 20, 25, "Female | 20 (40) | 10 (25)"),
+    ])).toEqual(["quote does not name the analysis", "field or value not allowed", "would overwrite", "quote not in XML", "unknown id",
+      "section header does not match the indentation", "percent is not the printed number", "n is not this arm's cell"]);
+  });
+
+  it("matches arms by header words and leaves the unsure for review", () => {
+    expect(headerArm("Arm A (pazopanib) (n = 53)", ["Pazopanib alone", "Carotuximab plus pazopanib"])).toBe("Pazopanib alone");
+    expect(headerArm("Total (n = 90)", ["Drug", "Placebo"])).toBeUndefined();
+  });
+
+  it("checks follow-up against its range and the study window", () => {
+    const study = { years: [2017], published: 2021 };
+    const fu = (value: number, scale: string) => ({ time: { value, scale } });
+    expect(followUpProblem(fu(4.6, "years"), "4.6 years (range, >1 month to 23 months)", study)).toBe("follow-up outside its range");
+    expect(followUpProblem(fu(90, "months"), "median follow-up 90 months", study)).toBe("follow-up longer than the study");
+  });
+});
+
+describe("v3 backfill apply", () => {
+  const PMID = "32240454"; // a pilot paper with unfilled analysis sets
+  const plain = () => documentFor(PMID);
+  const sidecar = (entries: Sidecar["entries"]): Sidecar => ({ pmid: PMID, pmcid: "PMC7182624", model: "m", effort: "low", entries });
+  const fill = (entries: Sidecar["entries"]) => documentFor(PMID, sidecar(entries));
+
+  it("fills quoted values only, never over one already there, and skips stale ids", () => {
+    const id = Object.entries(plain().analyses).find(([, a]) => !a.analysisSet)![0];
+    const e = (value: string, basis: "quoted" | "inferred", to = id) => ({ target: "analysis" as const, id: to, field: "analysisSet", value, basis, quote: "q" });
+    expect(fill([e("safety", "inferred")]).analyses[id].analysisSet).toBeUndefined();
+    expect(fill([e("safety", "quoted", "analysis-gone")])).toEqual(plain());
+    expect(fill([e("safety", "quoted"), e("per-protocol", "quoted")]).analyses[id].analysisSet).toBe("safety");
+  });
+
+  it("reads every committed sidecar", () => {
+    for (const f of existsSync(SIDECARS) ? readdirSync(SIDECARS).filter(x => x.endsWith(".json")) : []) {
+      expect(backfillSidecar(f.slice(0, -5))?.pmid, f).toBe(f.slice(0, -5));
+    }
+  });
+});

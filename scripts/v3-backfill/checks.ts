@@ -1,0 +1,211 @@
+/** The hard gate. An entry that fails is dropped and counted, never repaired. Node only (jsdom reads the JATS XML). */
+import { JSDOM } from "jsdom";
+import type { PaperResultsV3 } from "../../src/lib/paper-result-v3";
+import { BaselineEntrySchema, FieldEntrySchema, fieldValue, groupBy, isEmpty, type BackfillEntry } from "../../src/lib/v3-backfill";
+
+export const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+type Cell = { text: string; raw: string; indented: boolean; column: number; span: number };
+/** `head[column]` lists that column's header cells, top down. */
+type Table = { label: string; head: string[][]; rows: Cell[][] };
+export type Article = { type: string; text: string; tables: Table[]; years: number[]; published?: number };
+
+/** Lay cells on the printed grid, so a header is matched to a value by column, spans included. */
+function grid(trs: Element[]) {
+  const taken: boolean[][] = [];
+  return trs.map((tr, y) => {
+    let column = 0;
+    return [...tr.children].map(c => {
+      while (taken[y]?.[column]) column++;
+      const span = Number(c.getAttribute("colspan") ?? 1), down = Number(c.getAttribute("rowspan") ?? 1);
+      for (let r = y; r < y + down; r++) for (let x = column; x < column + span; x++) (taken[r] ??= [])[x] = true;
+      const raw = c.textContent ?? "";
+      const cell = { text: norm(raw), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
+        /padding-left|text-indent/.test(c.getAttribute("style") ?? "") };
+      column += span;
+      return cell;
+    });
+  });
+}
+
+export function parseArticle(xml: string): Article {
+  const doc = new JSDOM(xml.replace(/<!DOCTYPE[^>]*>/, ""), { contentType: "application/xml" }).window.document;
+  const all = (sel: string, at: ParentNode = doc) => [...at.querySelectorAll(sel)];
+  const tables = all("table-wrap").map(w => {
+    const trs = all("tr", w), heads = trs.filter(tr => tr.closest("thead")).length || 1;
+    const cells = grid(trs), width = Math.max(0, ...cells.flat().map(c => c.column + c.span));
+    const head = Array.from({ length: width }, (_, x) => cells.slice(0, heads)
+      .flatMap(row => row.filter(c => c.column <= x && x < c.column + c.span).map(c => c.text).filter(Boolean)));
+    return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads) };
+  });
+  const text = norm(doc.documentElement.textContent ?? "");
+  const spaced: string[] = [];
+  const walk = (n: Node) => n.nodeType === 3 ? void spaced.push(n.textContent ?? "") : n.childNodes.forEach(walk);
+  walk(doc.documentElement);
+  // Years the paper gives for when patients were seen: the study window starts at the earliest.
+  const years = text.split(/(?<=\.)\s+/).filter(s => /enrol|recruit|randomi[sz]|diagnos|treated|between/i.test(s))
+    .flatMap(s => [...s.matchAll(/\b(19[6-9]\d|20[0-4]\d)\b/g)].map(m => Number(m[1])));
+  const published = Number(doc.querySelector("article-meta pub-date year")?.textContent) || undefined;
+  return { type: doc.documentElement.getAttribute("article-type") ?? "", text: text + "\n" + norm(spaced.join(" ")), tables, years, published };
+}
+
+const STOP = new Set("group arm with plus and the of patients alone a b n no".split(" "));
+const tokens = (s: string) => new Set(s.toLowerCase().replace(/\(?\bn\s*=\s*[\d,]+\)?/g, " ").replace(/\barm [a-z]\b/g, " ")
+  .split(/[^a-z0-9]+/).filter(t => t && !STOP.has(t)));
+const within = (a: Set<string>, b: Set<string>) => a.size > 0 && [...a].every(t => b.has(t));
+/** The one arm a column header names: an exact set of words, else the only arm containing it or contained in it. */
+export function headerArm(header: string, arms: string[]) {
+  const h = tokens(header);
+  const exact = arms.filter(a => within(tokens(a), h) && within(h, tokens(a)));
+  const near = exact.length ? exact : arms.filter(a => within(h, tokens(a)) || within(tokens(a), h));
+  // Two labels with the same words ("with" for "plus") are one arm.
+  return near.length && near.every(a => sameArm(a, near[0])) ? near[0] : undefined;
+}
+const sameArm = (a: string, b: string) => within(tokens(a), tokens(b)) && within(tokens(b), tokens(a));
+/** The lowest header cell that names an arm, so a spanning "Patients (N = 114)" above it does not count. */
+const armCell = (head: string[], arms: string[]) => [...head].reverse().find(h => headerArm(h, arms) !== undefined);
+const headerN = (header = "") => {
+  const m = header.match(/\bn\s*=\s*([\d,]+)/i);
+  return m ? Number(m[1].replace(/,/g, "")) : undefined;
+};
+
+const MONTHS = { days: 1 / 30.44, weeks: 7 / 30.44, months: 1, years: 12 } as const;
+const months = (value: number, unit: string) => value * (MONTHS[(unit.toLowerCase().replace(/s?$/, "s")) as keyof typeof MONTHS] ?? NaN);
+/** Follow-up must sit inside its own printed range and be possible inside the study window. */
+export function followUpProblem(value: { time: { value: number; scale: string } }, quote: string, a: Pick<Article, "years" | "published">) {
+  const time = months(value.time.value, value.time.scale);
+  if (Number.isNaN(time)) return "follow-up unit";
+  if (!new RegExp(`(?<![\\d.])${value.time.value}(?![\\d]|\\.\\d)`).test(quote)) return "follow-up number not in quote";
+  const r = quote.match(/range[^\d]{0,12}?([\d.]+)\s*(days?|weeks?|months?|years?)?\s*(?:to|-|–|—)\s*[<>≥≤]?\s*([\d.]+)\s*(days?|weeks?|months?|years?)?/i);
+  if (r) {
+    const unit = r[4] ?? r[2] ?? value.time.scale;
+    if (time < months(Number(r[1]), r[2] ?? unit) - 0.5 || time > months(Number(r[3]), unit) + 0.5) return "follow-up outside its range";
+  }
+  if (a.years.length && a.published && time > (a.published - Math.min(...a.years) + 1) * 12) return "follow-up longer than the study";
+}
+
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 1 && !["the", "of", "to", "in", "and", "at", "rate", "time"].includes(w));
+/** Whether a sentence says which analysis it is about. */
+function namesAnalysis(quote: string, endpoint: { label: string; code?: string } | undefined) {
+  const q = quote.toLowerCase(), label = endpoint?.label.toLowerCase() ?? "";
+  if (/\ball (\w+ )?analys[ei]s\b/.test(q)) return true;
+  if (/safety|adverse|toxicit/.test(q) && /adverse|toxicit|safety|event/.test(label)) return true;
+  if (/efficacy/.test(q) && !/adverse|toxicit|safety/.test(label)) return true;
+  if (/surviv/.test(q) && /surviv/.test(label)) return true;
+  const own = words(label), said = new Set(words(q));
+  return (own.length > 0 && own.every(w => said.has(w))) || (!!endpoint?.code && said.has(endpoint.code.replace(/-/g, "")));
+}
+
+const QUOTE_MUST: Record<string, RegExp> = {
+  prespecified: /pre-?specified|pre-?planned|\bplanned\b/i, stratificationFactor: /stratif/i,
+  "timing.formedAt": /randomi|stratif/i, multiplicity: /multiplicity|multiple (comparison|testing)|hierarch|bonferroni|alpha/i,
+};
+
+/** Why a field entry is dropped, or undefined. */
+function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
+  const parsed = FieldEntrySchema.safeParse(raw);
+  if (!parsed.success) return "shape";
+  const e = parsed.data;
+  const registry: Record<string, object> = e.target === "analysis" ? d.analyses : d.subgroupFamilies;
+  if (!Object.hasOwn(registry, e.id)) return "unknown id";
+  if (!fieldValue(e)?.success) return "field or value not allowed";
+  if ((e.target === "analysis" ? d.inventory?.analyses : d.inventory?.families)?.includes(e.id)) return "reviewed by an inventory";
+  const held = e.field.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], registry[e.id]);
+  if (!isEmpty(held)) return "would overwrite";
+  if (!a.text.includes(norm(e.quote))) return "quote not in XML";
+  if (e.basis !== "quoted") return;
+  if (e.target === "analysis") {
+    const analysis = d.analyses[e.id];
+    if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
+        !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
+    if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";
+    if (e.field === "followUp") {
+      const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
+      if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
+      return followUpProblem(value, e.quote, a);
+    }
+  } else {
+    if (QUOTE_MUST[e.field] && !QUOTE_MUST[e.field].test(e.quote)) return "quote cannot show this";
+    if (e.field === "stratificationFactor" && e.value === false) return "absence cannot be quoted";
+  }
+}
+
+const COUNT = /^([\d,]+)\s*(?:\(\s*(<?\s*[\d.]+)\s*%?\s*\))?$/;
+const sameText = (a: string, b: string) => norm(a).toLowerCase() === norm(b).toLowerCase();
+
+type Raw = Record<string, unknown>;
+export type Checked = { entries: BackfillEntry[]; dropped: { reason: string; entry: unknown }[]; review: { reason: string; entry: unknown }[] };
+
+/** A worker's baseline row is {target, field: "Header: Level" or "Level", quote: "cell | cell", value: [{arm, n, percent?}]}. */
+function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], out: Checked) {
+  const drop = (reason: string) => void out.dropped.push({ reason, entry: raw });
+  const review = (reason: string) => void out.review.push({ reason, entry: raw });
+  const quote = typeof raw.quote === "string" ? norm(raw.quote) : "", field = String(raw.field ?? "");
+  const values = Array.isArray(raw.value) ? raw.value as Raw[] : [];
+  if (Object.keys(d.baselines).length) return drop("would overwrite");
+  const hits = a.tables.flatMap(t => t.rows.flatMap((row, i) => sameText(row.map(c => c.text).join(" | "), quote) ? [{ t, i }] : []));
+  if (!quote || !hits.length) return drop("quote is not a table row");
+  if (hits.length > 1) return review("row printed twice");
+  const { t, i } = hits[0], row = t.rows[i];
+  if (values.length < 1) return drop("no values");
+  if (values.length > 2 || t.head.filter(h => headerN(h.at(-1)) !== undefined && !/\b(total|overall|all)\b/i.test(h.at(-1)!)).length > 2) return review("3 or more arms");
+  // A header applies only to indented rows below it.
+  let section = "";
+  if (row[0].indented) for (let k = i - 1; k >= 0 && !section; k--) if (!t.rows[k][0]?.indented) section = t.rows[k][0]?.text ?? "";
+  const level = row[0].text, variable = section || level;
+  if (!sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
+  const made: BackfillEntry[] = [], used = new Set<number>();
+  for (const v of values) {
+    if (!arms.includes(v.arm as string)) return review("arm header not matched");
+    const columns = row.filter(c => {
+      const cell = c.column > 0 ? armCell(t.head[c.column] ?? [], arms) : undefined;
+      const named = cell === undefined ? undefined : headerArm(cell, arms);
+      return named !== undefined && sameArm(named, v.arm as string);
+    });
+    if (columns.length !== 1 || used.has(columns[0].column)) return review("arm header not matched");
+    used.add(columns[0].column);
+    const armN = headerN(armCell(t.head[columns[0].column], arms));
+    if (!armN) return review("arm size not in header");
+    const cell = columns[0].text.match(COUNT);
+    if (!cell || Number(cell[1].replace(/,/g, "")) !== v.n) return drop("n is not this arm's cell");
+    const printed = cell[2] && !cell[2].startsWith("<") ? cell[2] : undefined;
+    if (v.percent !== undefined && (typeof v.percent !== "number" || v.percent !== Number(printed))) return drop("percent is not the printed number");
+    const decimals = printed?.split(".")[1]?.length ?? 0;
+    if ((v.n as number) > armN) return drop("n above the arm size");
+    if (v.percent !== undefined && Math.abs(100 * (v.n as number) / armN - (v.percent as number)) > 0.5 * 10 ** -decimals + 1e-9) return drop("percent disagrees with n and arm size");
+    const entry = BaselineEntrySchema.safeParse({ target: "baseline", variable, level, arm: v.arm, n: v.n,
+      ...(v.percent === undefined ? {} : { percent: v.percent, decimals }), armN, table: t.label || "Table", basis: "quoted", quote });
+    if (!entry.success) return drop("shape");
+    made.push(entry.data);
+  }
+  out.entries.push(...made);
+}
+
+export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article): Checked {
+  const out: Checked = { entries: [], dropped: [], review: [] };
+  const arms = [...new Set(Object.values(d.analyses).flatMap(x => x.arms.map(k => d.groups[k].label)))];
+  const seen = new Set<string>();
+  for (const raw of raws) {
+    const r = (raw ?? {}) as Raw;
+    if (r.target === "gap") out.review.push({ reason: "gaps are not stored", entry: raw });
+    else if (r.target === "baseline") baselineRow(r, d, a, arms, out);
+    else {
+      // A worker may give one reading for several ids. Each id is judged alone.
+      const { ids, ...rest } = r;
+      for (const id of Array.isArray(ids) ? ids : [r.id]) {
+        const entry: Record<string, unknown> = { basis: "inferred", ...rest, id }, key = JSON.stringify([entry.target, id, entry.field]);
+        const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a);
+        seen.add(key);
+        if (reason) out.dropped.push({ reason, entry });
+        else out.entries.push(FieldEntrySchema.parse(entry));
+      }
+    }
+  }
+  // Levels of one variable in one arm cannot add up to more than the arm.
+  const sets = groupBy(out.entries.filter(e => e.target === "baseline"), e => [e.table, e.variable, e.arm]);
+  for (const rows of sets) {
+    if (rows.reduce((n, r) => n + r.n, 0) <= rows[0].armN) continue;
+    out.entries = out.entries.filter(e => !(rows as BackfillEntry[]).includes(e));
+    out.dropped.push(...rows.map(entry => ({ reason: "levels add up to more than the arm", entry })));
+  }
+  return out;
+}

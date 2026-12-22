@@ -2337,3 +2337,29 @@ the largest token opportunity; `eval-v4-bias.test.ts` runtime (about 14 to 23 mi
 to 10:47 AM PT, including Edition 40 pin `954822a4e` and the landing and ADC report pages), and PR 571's branch is
 **9 commits behind** `main`. Coordinator asked to say which ref is the landing branch now that `fork/main` deploys
 continuously (`ec59c7637`) and to land this review delta.
+
+## Delta, 21 December 9:00 PM PT
+
+**CI on `main` has no green run.** Every completed run kept by GitHub since runs stopped being cancelled failed. Run
+50968835440 (`6d6212a86`, 8 shards) had failing tests in several shards (8 and 9 failing files in shards 2 and 5), two
+shards and the build stopped at 30 minutes, and the freshness gate at 225 critical stale records against a limit of 25.
+A fix thread is already running under the schema v3 backfill manager, so nothing more was dispatched for it. The daily
+**Search health** workflow failed on each of the last 4 completed runs because the fork has issues disabled, and it
+checks `onco.cc` rather than the fork site. That is dispatched.
+
+Last full hour (7:00 PM PT), against the median of the previous 24 hours:
+
+| Curve | 6 PM PT | 7 PM PT | 24-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.34 | 0.14 | 0.56 | ok |
+| Modal $ per job | 0.0087 | 0.0127 | 0.0079 | regressed |
+| Failed jobs $ | 0.085 | 0.012 | 0.090 | ok |
+| CPU used of requested | 65.5% | 69.4% | 71.9% | ok |
+| Jobs over memory request | 7.7% | 0% | 0.7% | ok |
+| Mean job wall seconds | 118.8 | 184.4 | 100.7 | regressed |
+| Tokens per verified result | none | none | 201,339 | insufficient |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+Traced Modal spend for Monday 21 December PT is about **$11.46** against the day's raised cap of $20 (hold $16).
+The live site probe at 9:00 PM PT passed: `/`, `/ops` and `/build-id.txt` (`6d6212a86`, no Explorer change behind
+`fork/main`) returned 200, `explorer:overview` succeeded and the 5 fixed questions had **0/5 fallbacks**.

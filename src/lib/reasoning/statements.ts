@@ -665,10 +665,33 @@ function registryIndex(registry: StatementRegistry) {
   return cached;
 }
 
-/** The statements of a registry that a regulatory record's document owns, by NICE number, DailyMed set id or URL. */
-export function statementsOfRecord(registry: StatementRegistry, record: Pick<RegulatoryRecord, "url">): StatementRecord[] {
+/**
+ * The FDA's withdrawn-approvals table is one document holding independent decisions, so its URL says nothing about
+ * which decision a quote supports. Each record of a row names the typed practice claim that quotes the row; the row's
+ * statements, claims and cards are those of that passage alone.
+ */
+export const WITHDRAWAL_TABLE = "fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
+export const WITHDRAWAL_ROWS: Record<string, { claim: string; drug: string; cancer: string }> = {
+  "fda-ibrutinib-2023-05-18": { claim: "iml-fda-ibrutinib-withdrawal-date", drug: "ibrutinib", cancer: "mantle-cell-lymphoma" },
+  "fda-ibrutinib-mzl-2023-05-18": { claim: "iml-fda-ibrutinib-mzl-withdrawal", drug: "ibrutinib", cancer: "marginal-zone-lymphoma" },
+  "fda-opdivo-sclc-withdrawn-2020-12-29": { claim: "sclc-reg-fda-nivolumab-withdrawn", drug: "nivolumab", cancer: "sclc" },
+  "fda-romidepsin-ptcl-withdrawn-2021-07-30": { claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn", drug: "romidepsin", cancer: "peripheral-t-cell-lymphoma" },
+  "fda-tecentriq-tnbc-withdrawn-2021-10-06": { claim: "mtnbc-reg-fda-atezolizumab-withdrawn", drug: "atezolizumab", cancer: "tnbc-metastatic" },
+  "fda-zepzelca-relapse-withdrawn-2026-09-30": { claim: "sclc-us-relapse-withdrawn", drug: "lurbinectedin", cancer: "sclc" },
+};
+
+/**
+ * The statements of a registry that a regulatory record owns: those of its document, by NICE number, DailyMed set id
+ * or URL; for a row of a shared table, only the passage its row claim quotes (none for a row not named above).
+ */
+export function statementsOfRecord(registry: StatementRegistry, record: Pick<RegulatoryRecord, "id" | "url">): StatementRecord[] {
   const key = regulatoryKey(record.url);
-  return [...(registryIndex(registry).byKey.get(key) ?? [])];
+  const statements = registryIndex(registry).byKey.get(key) ?? [];
+  if (key !== WITHDRAWAL_TABLE) return [...statements];
+  const row = WITHDRAWAL_ROWS[record.id];
+  const quoted = new Set((row ? registry.claimsById.get(row.claim)?.evidence ?? [] : [])
+    .flatMap(({ quote }) => (quote && regulatoryKey(quote.url) === key ? [hashStatement(quote.text)] : [])));
+  return statements.filter(s => quoted.has(hashStatement(s.text)));
 }
 
 // ------------------------------------------------------------------------------------------------ regulatory audit
@@ -679,8 +702,8 @@ export type RegulatoryAudit = {
   counts: { records: number; heads: number; superseded: number; undated: number; statementsOwned: number; statementsRegulatory: number };
 };
 
-/** The claims and cards the registry says rest on a record's document, derived the way `affectedClaims` is declared. */
-export function derivedImpact(registry: StatementRegistry, record: Pick<RegulatoryRecord, "url">): { claims: string[]; cards: string[]; checkedOn: string | undefined } {
+/** The claims and cards the registry says rest on what a record owns, derived the way `affectedClaims` is declared. */
+export function derivedImpact(registry: StatementRegistry, record: Pick<RegulatoryRecord, "id" | "url">): { claims: string[]; cards: string[]; checkedOn: string | undefined } {
   const claims = new Set<string>(), cards = new Set<string>();
   let checkedOn: string | undefined;
   const { defeaterById } = registryIndex(registry);

@@ -8,7 +8,7 @@ import type { DecisionModel, DecisionOption } from "./decision";
 import type { CompiledCardBinding } from "./decision-compiler";
 import type { GradeEntry, GradeTier } from "./reasoner";
 import { describeSituation } from "./situation";
-import { buildStatementRegistry, extractIssuer, hashStatement, regulatoryKey, type StatementRecord, type StatementRegistry } from "./statements";
+import { buildStatementRegistry, extractIssuer, hashStatement, regulatoryKey, WITHDRAWAL_ROWS, WITHDRAWAL_TABLE, type StatementRecord, type StatementRegistry } from "./statements";
 
 /**
  * PROVENANCE LINEAGE: from anything OnCo shows down to the raw sources it rests on.
@@ -304,17 +304,6 @@ export type TraceOptions = LineageContextInput & {
   defeaterBasis?: boolean;
 };
 
-// The FDA table is one document with independent decisions. Its affectedClaims and
-// affectedToolCards are document-wide. Bind each row to the typed practice claim
-// that quotes it, then require the same passage for cards and other consumers.
-const withdrawalTable = "fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
-const withdrawalRows: Record<string, { claim: string; drug: string; cancer: string }> = {
-  "fda-ibrutinib-2023-05-18": { claim: "iml-fda-ibrutinib-withdrawal-date", drug: "ibrutinib", cancer: "mantle-cell-lymphoma" },
-  "fda-ibrutinib-mzl-2023-05-18": { claim: "iml-fda-ibrutinib-mzl-withdrawal", drug: "ibrutinib", cancer: "marginal-zone-lymphoma" },
-  "fda-zepzelca-relapse-withdrawn-2026-09-30": { claim: "sclc-us-relapse-withdrawn", drug: "lurbinectedin", cancer: "sclc" },
-  "fda-romidepsin-ptcl-withdrawn-2021-07-30": { claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn", drug: "romidepsin", cancer: "peripheral-t-cell-lymphoma" },
-};
-
 const documentIndexes = new WeakMap<LineageContext["regulatory"], Map<string, RegulatoryRecord[]>>();
 
 /** A URL alone can resolve a single document, never a row of a shared table.
@@ -336,11 +325,11 @@ export function regulatoryForPassage(ctx: LineageContext, url: string, text?: st
   const issued = records.filter(r => r.authority.toLowerCase() === (issuer === "dailymed" ? "fda" : issuer));
   const heads = issued.filter(r => r.status !== "superseded");
   const current = heads.length ? heads : issued;
-  if (key !== withdrawalTable) return current.length === 1 ? current : [];
+  if (key !== WITHDRAWAL_TABLE) return current.length === 1 ? current : [];
   if (!text) return [];
   const hash = hashStatement(text);
   const matches = current.filter(r => {
-    const row = withdrawalRows[r.id];
+    const row = WITHDRAWAL_ROWS[r.id];
     if (!row) return false;
     const claim = ctx.registry.claimsById.get(row.claim);
     return claim?.situation.cancer === row.cancer && claim.intervention.includes(row.drug)

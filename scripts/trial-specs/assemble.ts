@@ -110,6 +110,8 @@ export function assemble(input: Input, reading: Reading, name: string) {
   if (input.paper && !input.paper.namesTrial) gaps.push("The linked paper's text names neither the registry number nor the trial.");
   if (input.registry?.protocolPosted) gaps.push("A protocol is posted on the registry and was not read.");
 
+  // Built field by field and then parsed, so it has no type until the schema gives it one.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const spec: Record<string, any> = { specId: `trial:${input.trialId}`, origin: "authored", trialId: input.trialId, studyLabel: name,
     ...(input.registry && { nctId: input.registry.nct }), ...(input.paper && { pmid: input.paper.pmid }) };
 
@@ -204,7 +206,7 @@ export function assemble(input: Input, reading: Reading, name: string) {
       if (polarity(value)) return drop("polarity against the registry list it stands in");
       add(((spec.diseaseGates ??= {}).otherCriteria ??= []), "diseaseGates.otherCriteria", entry);
     } else if (field === "biomarker") {
-      const v = { ...value as Record<string, any> };
+      const v = { ...value as Record<string, unknown> } as Record<string, unknown> & { thresholdPercent?: number; comparator?: string; classifiesAs?: string };
       const { thresholdPercent, comparator, classifiesAs } = v;
       delete v.thresholdPercent; delete v.comparator; delete v.classifiesAs;
       if (thresholdPercent != null) v.positivityRule = { text: quote, thresholdPercent, comparator, classifiesAs };
@@ -238,12 +240,12 @@ export function assemble(input: Input, reading: Reading, name: string) {
 
   const kind = design ?? spec.design;
   delete spec.design;
-  if (!kind) return { spec: undefined, gaps: [...gaps, "Trial design unknown, so no spec."], dropped, values: [], pivotal: undefined };
+  if (!kind) return { spec: undefined, gaps: [...gaps, "Trial design unknown, so no spec."], dropped, values: [] as Value[], pivotal: undefined };
   spec.authorityKind = kind === "randomized" ? "randomized-protocol" : kind === "single-arm" ? "single-arm-protocol" : "observational-cohort";
   spec.gateStrength = kind === "observational" ? "conclusion-condition" : "trial-eligibility";
   if (kind === "single-arm" && input.registry && input.registry.allocation === "NON_RANDOMIZED" && input.registry.arms.length > 1)
     gaps.push("Non-randomized trial with several arms: the schema only has single-arm-protocol.");
-  if (!sources.length) return { spec: undefined, gaps: [...gaps, "Nothing quotable was read."], dropped, values: [], pivotal: undefined };
+  if (!sources.length) return { spec: undefined, gaps: [...gaps, "Nothing quotable was read."], dropped, values: [] as Value[], pivotal: undefined };
   spec.sources = sources;
   for (const [field, key] of [["fitness.ecogMax", "ecogMax"], ["renal.minCrCl", "renal"], ["cardiac.lvefMin", "cardiac"], ["diseaseGates.stageAtEntry", "stage"]] as const)
     if (!values.some(v => v.path === field)) gaps.push(`${key}: no value read from the sources.`);

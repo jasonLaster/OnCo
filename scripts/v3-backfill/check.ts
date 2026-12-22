@@ -1,6 +1,7 @@
 /** node_modules/.bin/tsx scripts/v3-backfill/check.ts --work DIR --model claude-sonnet-5-6 --effort low [--write]
  * Gates the worker's DIR/out/<pmid>.json, applies what passed through the converter and, with --write, stores the
- * sidecars and their provenance lines. DIR/check.json lists everything dropped or left for review. */
+ * sidecars and their provenance lines. DIR/check.json lists everything dropped or left for review. A reviewer may add
+ * DIR/arms.json, {pmid: {"printed column header": "arm label"}}, for headers that word an arm differently. */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { applyBackfill, type Sidecar } from "../../src/lib/v3-backfill";
@@ -10,6 +11,8 @@ import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 const PROVENANCE = "docs/ingestion/provenance.jsonl";
 const work = resolve(arg("work")), model = arg("model"), effort = arg("effort"), write = process.argv.includes("--write");
 const inputs = join(work, arg("out", "out"));
+const armsFile = join(work, "arms.json");
+const headerMaps: Record<string, Record<string, string>> = existsSync(armsFile) ? JSON.parse(readFileSync(armsFile, "utf8")) : {};
 const report: Record<string, Pick<Checked, "dropped" | "review">> = {};
 const totals = { papers: 0, checked: 0, passed: 0, quoted: 0, inferred: 0, applied: 0, dropped: 0, review: 0 };
 const reasons: Record<string, number> = {};
@@ -31,7 +34,7 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   }
   const xml = readFileSync(join(work, "xml", pmcid + ".xml"), "utf8");
   const d = documentFor(pmid);
-  const { entries, dropped, review } = checkEntries(raws, d, parseArticle(xml));
+  const { entries, dropped, review } = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid]);
   const sidecar: Sidecar = { pmid, pmcid, model, effort, entries };
   report[pmid] = { dropped, review };
   totals.papers++;

@@ -4,7 +4,15 @@ import type { PaperResultsV3 } from "../../src/lib/paper-result-v3";
 import { BaselineEntrySchema, FieldEntrySchema, fieldValue, groupBy, isEmpty, type BackfillEntry } from "../../src/lib/v3-backfill";
 
 export const norm = (s: string) => s.replace(/\s+/g, " ").trim();
-type Cell = { text: string; raw: string; indented: boolean; column: number; span: number };
+type Cell = { text: string; name: string; raw: string; indented: boolean; column: number; span: number };
+/** A footnote letter or symbol, never an ordinal ("1st") or a unit ("m2"). */
+const FOOTNOTE = /^(?!(st|nd|rd|th)$)([a-z]|[*†‡§¶#‖])([, ]{0,2}([a-z]|[*†‡§¶#‖]))*$/;
+/** A label without its footnote marks, which plain text would fuse into the last word. */
+function unmarked(cell: Element) {
+  const copy = cell.cloneNode(true) as Element;
+  for (const mark of copy.querySelectorAll('sup, xref[ref-type="table-fn"]')) if (FOOTNOTE.test((mark.textContent ?? "").trim())) mark.remove();
+  return norm(copy.textContent ?? "");
+}
 /** `head[column]` lists that column's header cells, top down. */
 type Table = { label: string; head: string[][]; rows: Cell[][] };
 export type Article = { type: string; text: string; tables: Table[]; years: number[]; published?: number };
@@ -19,7 +27,7 @@ function grid(trs: Element[]) {
       const span = Number(c.getAttribute("colspan") ?? 1), down = Number(c.getAttribute("rowspan") ?? 1);
       for (let r = y; r < y + down; r++) for (let x = column; x < column + span; x++) (taken[r] ??= [])[x] = true;
       const raw = c.textContent ?? "";
-      const cell = { text: norm(raw), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
+      const cell = { text: norm(raw), name: unmarked(c), raw, column, span, indented: /^[ \u00a0\u2002\u2003\u2009]+\S/.test(raw) ||
         /padding-left|text-indent/.test(c.getAttribute("style") ?? "") };
       column += span;
       return cell;
@@ -61,10 +69,8 @@ export function headerArm(header: string, arms: string[]) {
   return near.length && near.every(a => sameArm(a, near[0])) ? near[0] : undefined;
 }
 const sameArm = (a: string, b: string) => within(tokens(a), tokens(b)) && within(tokens(b), tokens(a));
-/** The lowest header cell that names an arm, so a spanning "Patients (N = 114)" above it does not count. */
-const armCell = (head: string[], arms: string[]) => [...head].reverse().find(h => headerArm(h, arms) !== undefined);
 const headerN = (header = "") => {
-  const m = header.match(/\bn\s*=\s*([\d,]+)/i);
+  const m = header.match(/(?:\b[nN]|N)\s*=\s*([\d,]+)/);
   return m ? Number(m[1].replace(/,/g, "")) : undefined;
 };
 
@@ -136,7 +142,7 @@ type Raw = Record<string, unknown>;
 export type Checked = { entries: BackfillEntry[]; dropped: { reason: string; entry: unknown }[]; review: { reason: string; entry: unknown }[] };
 
 /** A worker's baseline row is {target, field: "Header: Level" or "Level", quote: "cell | cell", value: [{arm, n, percent?}]}. */
-function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], out: Checked) {
+function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], out: Checked, mapped: Record<string, string>) {
   const drop = (reason: string) => void out.dropped.push({ reason, entry: raw });
   const review = (reason: string) => void out.review.push({ reason, entry: raw });
   const quote = typeof raw.quote === "string" ? norm(raw.quote) : "", field = String(raw.field ?? "");
@@ -146,24 +152,27 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   if (!quote || !hits.length) return drop("quote is not a table row");
   if (hits.length > 1) return review("row printed twice");
   const { t, i } = hits[0], row = t.rows[i];
+  // A printed header a reviewer has matched to an arm names that arm; every number gate still applies.
+  const named = (header: string) => mapped[header] ?? headerArm(header, arms);
+  const namingCell = (head: string[]) => [...head].reverse().find(h => named(h) !== undefined);
   if (values.length < 1) return drop("no values");
   if (values.length > 2 || t.head.filter(h => headerN(h.at(-1)) !== undefined && !/\b(total|overall|all)\b/i.test(h.at(-1)!)).length > 2) return review("3 or more arms");
   // A header applies only to indented rows below it.
-  let section = "";
-  if (row[0].indented) for (let k = i - 1; k >= 0 && !section; k--) if (!t.rows[k][0]?.indented) section = t.rows[k][0]?.text ?? "";
-  const level = row[0].text, variable = section || level;
-  if (!sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
+  let header: Cell | undefined;
+  if (row[0].indented) for (let k = i - 1; k >= 0 && !header; k--) if (!t.rows[k][0]?.indented && t.rows[k][0]?.text) header = t.rows[k][0];
+  const printedAs = header ? `${header.text}: ${row[0].text}` : row[0].text;
+  const level = row[0].name, section = header?.name ?? "", variable = section || level;
+  if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
   const made: BackfillEntry[] = [], used = new Set<number>();
   for (const v of values) {
     if (!arms.includes(v.arm as string)) return review("arm header not matched");
     const columns = row.filter(c => {
-      const cell = c.column > 0 ? armCell(t.head[c.column] ?? [], arms) : undefined;
-      const named = cell === undefined ? undefined : headerArm(cell, arms);
-      return named !== undefined && sameArm(named, v.arm as string);
+      const cell = c.column > 0 ? namingCell(t.head[c.column] ?? []) : undefined;
+      return cell !== undefined && sameArm(named(cell)!, v.arm as string);
     });
     if (columns.length !== 1 || used.has(columns[0].column)) return review("arm header not matched");
     used.add(columns[0].column);
-    const armN = headerN(armCell(t.head[columns[0].column], arms));
+    const armN = headerN(namingCell(t.head[columns[0].column]));
     if (!armN) return review("arm size not in header");
     const cell = columns[0].text.match(COUNT);
     if (!cell || Number(cell[1].replace(/,/g, "")) !== v.n) return drop("n is not this arm's cell");
@@ -180,14 +189,14 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   out.entries.push(...made);
 }
 
-export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article): Checked {
+export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, mapped: Record<string, string> = {}): Checked {
   const out: Checked = { entries: [], dropped: [], review: [] };
   const arms = [...new Set(Object.values(d.analyses).flatMap(x => x.arms.map(k => d.groups[k].label)))];
   const seen = new Set<string>();
   for (const raw of raws) {
     const r = (raw ?? {}) as Raw;
     if (r.target === "gap") out.review.push({ reason: "gaps are not stored", entry: raw });
-    else if (r.target === "baseline") baselineRow(r, d, a, arms, out);
+    else if (r.target === "baseline") baselineRow(r, d, a, arms, out, mapped);
     else {
       // A worker may give one reading for several ids. Each id is judged alone.
       const { ids, ...rest } = r;
@@ -196,6 +205,8 @@ export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article): Ch
         const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a);
         seen.add(key);
         if (reason) out.dropped.push({ reason, entry });
+        // A quote can list a stratification factor cut differently from the subgroup, which no script can see.
+        else if (entry.field === "stratificationFactor" && entry.basis === "quoted") out.review.push({ reason: "stratification factor needs a reviewer", entry });
         else out.entries.push(FieldEntrySchema.parse(entry));
       }
     }

@@ -61,6 +61,20 @@ describe("v3 backfill gate", () => {
     expect(headerArm("Total (n = 90)", ["Drug", "Placebo"])).toBeUndefined();
   });
 
+  it("applies a reviewed header mapping, with the arm size read from the header", () => {
+    const other = xml.replace("Drug group (n = 50)", "Enrolled<break/>N = 50");
+    const raws = [row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")];
+    expect(checkEntries(raws, base(), parseArticle(other)).entries).toEqual([]);
+    const { entries } = checkEntries(raws, base(), parseArticle(other), { "EnrolledN = 50": "Drug" });
+    expect(entries.map(e => e.target === "baseline" && e.armN)).toEqual([50, 40]);
+  });
+
+  it("leaves footnote marks out of labels and keeps ordinals", () => {
+    const marked = xml.replace("Receptor positive</td>", "Receptor positive 1<sup>st</sup><sup>a</sup></td>");
+    const { entries } = checkEntries([row("Receptor positive 1sta", 5, 10, 4, 10, "Receptor positive 1sta | 5 (10) | 4 (10)")], base(), parseArticle(marked));
+    expect(entries.map(e => e.target === "baseline" && e.variable)).toEqual(["Receptor positive 1st", "Receptor positive 1st"]);
+  });
+
   it("checks follow-up against its range and the study window", () => {
     const study = { years: [2017], published: 2021 };
     const fu = (value: number, scale: string) => ({ time: { value, scale } });

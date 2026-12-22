@@ -6,7 +6,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { traceLineage, walkLineage } from "@/lib/reasoning/lineage";
-import { replayRendering } from "@/lib/reasoning/proof-v2-format";
+import { manifestBody, replayRendering } from "@/lib/reasoning/proof-v2-format";
 import { canonicalJson, sha256Hex } from "@/lib/reasoning/proof";
 import { buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, signReleaseManifestV2, type ReleaseManifestV2 } from "@/lib/reasoning/proof-v2";
 import { ProofVerificationDrawer } from "./ProofVerificationDrawer";
@@ -105,7 +105,12 @@ describe("independent card verification", () => {
     const projection = replayRendering(bundle)!;
     bundle.rendering = { ...projection.ordered, visibleTextHash: sha256Hex(projection.text) };
     bundle.contentRoot = contentRootV2(bundle);
-    const [integrity, rendering, , current] = await open({ bundle, manifest: buildReleaseManifestV2(g, [bundle], context) });
+    // The release builder now refuses this fixture before the drawer can inspect it.
+    // Exercise both boundaries, retaining the original signature on the altered download.
+    expect(() => buildReleaseManifestV2(g, [bundle], context)).toThrow(/differs from graph reconstruction/);
+    const altered = { ...manifest, contentRoots: { [bundle.output.id]: bundle.contentRoot } };
+    altered.manifestRoot = sha256Hex(canonicalJson(manifestBody(altered)));
+    const [integrity, rendering, , current] = await open({ bundle, manifest: altered });
     expect(integrity).toMatch(/^Invalid/);
     expect(rendering).toMatch(/^Reproduced/);
     expect(current).not.toMatch(/^Current/);

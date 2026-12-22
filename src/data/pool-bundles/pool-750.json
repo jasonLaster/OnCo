@@ -27,9 +27,7 @@
       ],
       "tags": [],
       "related": [],
-      "cancers": [
-        "breast-cancer"
-      ],
+      "cancers": ["breast-cancer"],
       "sections": [],
       "technologies": [],
       "targets": [],
@@ -66,19 +64,9 @@
           "specimen": "EDTA plasma (germline DNA)"
         }
       ],
-      "findings": [
-        "In the Swedish BC-Blood early-stage breast cancer cohort (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis), PCSK9 rs562556 A/A homozygotes had higher distant metastatic relapse risk than G/A or G/G carriers (HR 7.66, 95% CI 1.78 to 32.90, p = 0.0029), with ~22% versus ~2% developing distant metastatic relapse at 15 years post diagnosis.",
-        "Fine-Gray competing risk regression accounting for death from cardiovascular mortality confirmed higher distant metastasis risk for rs562556 A/A homozygotes (SHR 2.32, 95% CI 1.15 to 4.68, p = 0.01).",
-        "The association between PCSK9 rs562556 A/A genotype and reduced metastasis-free survival was observed in ER+ patients (p = 0.024) and, at p = 0.051, not significant at the 0.05 level in ER- patients; the ER and subtype subgroup tests were exploratory and not adjusted for multiple testing."
-      ],
+      "findings": ["In the Swedish BC-Blood early-stage breast cancer cohort (stage I, lymph node negative, grade 2 or 3, aged over 50 years at diagnosis), PCSK9 rs562556 A/A homozygotes had higher distant metastatic relapse risk than G/A or G/G carriers (HR 7.66, 95% CI 1.78 to 32.90, p = 0.0029), with ~22% versus ~2% developing distant metastatic relapse at 15 years post diagnosis.", "Fine-Gray competing risk regression accounting for death from cardiovascular mortality confirmed higher distant metastasis risk for rs562556 A/A homozygotes (SHR 2.32, 95% CI 1.15 to 4.68, p = 0.01).", "The association between PCSK9 rs562556 A/A genotype and reduced metastasis-free survival was observed in ER+ patients (p = 0.024) and, at p = 0.051, not significant at the 0.05 level in ER- patients; the ER and subtype subgroup tests were exploratory and not adjusted for multiple testing."],
       "whatItMeans": "Germline PCSK9 rs562556 homozygosity is a candidate inherited prognostic biomarker for distant metastatic relapse in early-stage breast cancer, though prospective clinical validation is needed and the variant is nearly fixed in Asian and South American populations.",
-      "caveats": [
-        "Most of the article reports preclinical mouse and cell-line mechanistic experiments; human clinical outcome analyses are retrospective observational cohorts.",
-        "Survival hazard ratios, confidence intervals, and p-values for the TCGA-BRCA, Bertucci, Hartwig Medical Foundation, Nik-Zainal, KMplot, and SCAN-B cohorts, as well as the BC-Blood multivariable Cox models, are shown only in figure plots or supplementary figures and are not printed in the main text, so they are not extracted as structured results.",
-        "For the BC-Blood early-stage subset, exact subgroup sample sizes, event counts, and median follow-up duration are not printed in the main text (last follow-up cutoff was June 30, 2019), and the wide HR confidence interval (1.78 to 32.90) indicates limited event counts.",
-        "The rs562556 A allele is nearly fixed in Asian and South American populations, limiting its prognostic utility in those populations.",
-        "The Figure 7J legend names the endpoint distant metastasis-free survival, whereas the Methods define a distant metastasis-free interval from enrollment and the Results give the 15-year rates as post diagnosis; the 15-year percentages (about 22% and about 2%) are approximate readings of a Kaplan-Meier curve, not competing-risk cumulative incidences. The ER-status curves (Figure S7L) do not state the stage restriction or a clock."
-      ]
+      "caveats": ["Most of the article reports preclinical mouse and cell-line mechanistic experiments; human clinical outcome analyses are retrospective observational cohorts.", "Survival hazard ratios, confidence intervals, and p-values for the TCGA-BRCA, Bertucci, Hartwig Medical Foundation, Nik-Zainal, KMplot, and SCAN-B cohorts, as well as the BC-Blood multivariable Cox models, are shown only in figure plots or supplementary figures and are not printed in the main text, so they are not extracted as structured results.", "For the BC-Blood early-stage subset, exact subgroup sample sizes, event counts, and median follow-up duration are not printed in the main text (last follow-up cutoff was June 30, 2019), and the wide HR confidence interval (1.78 to 32.90) indicates limited event counts.", "The rs562556 A allele is nearly fixed in Asian and South American populations, limiting its prognostic utility in those populations.", "The Figure 7J legend names the endpoint distant metastasis-free survival, whereas the Methods define a distant metastasis-free interval from enrollment and the Results give the 15-year rates as post diagnosis; the 15-year percentages (about 22% and about 2%) are approximate readings of a Kaplan-Meier curve, not competing-risk cumulative incidences. The ER-status curves (Figure S7L) do not state the stage restriction or a clock."]
     }
   ],
   "paperResults": {
@@ -230,10 +218,7 @@
           "basis": "measured-characteristic",
           "containedIn": "Breast cancer patients from the Swedish BC-Blood cohort (stage restriction not stated for this panel)"
         },
-        "groups": [
-          "PCSK9 rs562556 A/A homozygote",
-          "PCSK9 rs562556 G/A or G/G carrier"
-        ],
+        "groups": ["PCSK9 rs562556 A/A homozygote", "PCSK9 rs562556 G/A or G/G carrier"],
         "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
         "direction": "Reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes",
         "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
@@ -271,10 +256,7 @@
           "basis": "measured-characteristic",
           "containedIn": "Breast cancer patients from the Swedish BC-Blood cohort (stage restriction not stated for this panel)"
         },
-        "groups": [
-          "PCSK9 rs562556 A/A homozygote",
-          "PCSK9 rs562556 G/A or G/G carrier"
-        ],
+        "groups": ["PCSK9 rs562556 A/A homozygote", "PCSK9 rs562556 G/A or G/G carrier"],
         "referenceGroup": "PCSK9 rs562556 G/A or G/G carrier",
         "direction": "Trend toward reduced metastasis-free survival in PCSK9 rs562556 A/A homozygotes, not significant at the 0.05 level (p = 0.051)",
         "biomarker": "Germline PCSK9 rs562556 (V474I) genotype",
@@ -324,11 +306,6 @@
           "decision": "none",
           "evidence": "DMFI was defined as time from enrollment until distant metastasis.",
           "note": "Distant metastasis-free interval counts distant metastasis only and censors death without distant metastasis, distinct from distant metastasis-free survival."
-        },
-        "Distant metastatic relapse": {
-          "decision": "none",
-          "evidence": "PCSK9 rs562556 A/A genotype predicted a higher risk of developing distant metastasis, with ~22% of the A/A patients developing metastatic relapse compared to that of ~2% in the G/A or G/G group at 15 years post diagnosis (p=0.0029, HR=7.66, 95% CI 1.78–32.90, Figure 7J).",
-          "note": "15-year cumulative incidence of distant metastatic relapse, distinct from survival endpoints."
         },
         "Distant metastasis-free survival (Fig. 7J; Methods define a distant metastasis-free interval)": {
           "decision": "none",

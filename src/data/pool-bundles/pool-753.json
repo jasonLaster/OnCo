@@ -27,9 +27,7 @@
       ],
       "tags": [],
       "related": [],
-      "cancers": [
-        "pancreatic"
-      ],
+      "cancers": ["pancreatic"],
       "sections": [],
       "technologies": [],
       "targets": [],
@@ -59,16 +57,9 @@
       },
       "paperType": "translational",
       "studyRole": "primary-report",
-      "findings": [
-        "In the MD Anderson discovery cohort, patients with high tumour alpha diversity (Shannon index) had a median overall survival of 9.66 years, against 1.66 years with low alpha diversity; the cohort selected patients surviving more than 5 years (median 10.14) and stage-matched patients surviving less than 5 years (median 1.62), so these medians largely reproduce the selection and are not expected survival."
-      ],
+      "findings": ["In the MD Anderson discovery cohort, patients with high tumour alpha diversity (Shannon index) had a median overall survival of 9.66 years, against 1.66 years with low alpha diversity; the cohort selected patients surviving more than 5 years (median 10.14) and stage-matched patients surviving less than 5 years (median 1.62), so these medians largely reproduce the selection and are not expected survival."],
       "whatItMeans": "These retrospective associations suggest that the tumour microbiome differs between long-term and short-term survivors of resected pancreatic cancer, but they come from small cohorts selected by survival and do not show that bacteria cause longer survival.",
-      "caveats": [
-        "Patients were selected as long-term (more than 5 years) or short-term (less than 5 years) survivors, so group medians reflect that selection and the hazard ratios come from a survival-selected sample.",
-        "Hazard ratios are unadjusted univariate Cox estimates with the cut-point set at the median; the printed direction (HR above 1 for better outcome) does not name the reference group, so the taxon and pathway hazard ratios (Saccharopolyspora 13.47, Pseudoxanthomonas 5.885, Streptomyces 4.572, xenobiotics pathway 5.198, lipid pathway 4.528) are not recorded as structured results; the taxa were also selected by LASSO logistic regression on long-term versus short-term survivor status in the same discovery patients, and pathway values are PICRUSt predictions, so those ratios would be descriptive and optimistic.",
-        "Cohort sizes differ between the text (68 tumours, 36 long-term and 32 short-term) and the Methods (22 and 21 at MD Anderson, 15 and 10 at Johns Hopkins); the pathway analysis is a PICRUSt prediction from 16S data, not measured function.",
-        "The fecal transplantation experiments were in mice and are not recorded as patient results."
-      ]
+      "caveats": ["Patients were selected as long-term (more than 5 years) or short-term (less than 5 years) survivors, so group medians reflect that selection and the hazard ratios come from a survival-selected sample.", "Hazard ratios are unadjusted univariate Cox estimates with the cut-point set at the median; the printed direction (HR above 1 for better outcome) does not name the reference group, so the taxon and pathway hazard ratios (Saccharopolyspora 13.47, Pseudoxanthomonas 5.885, Streptomyces 4.572, xenobiotics pathway 5.198, lipid pathway 4.528) are not recorded as structured results; the taxa were also selected by LASSO logistic regression on long-term versus short-term survivor status in the same discovery patients, and pathway values are PICRUSt predictions, so those ratios would be descriptive and optimistic.", "Cohort sizes differ between the text (68 tumours, 36 long-term and 32 short-term) and the Methods (22 and 21 at MD Anderson, 15 and 10 at Johns Hopkins); the pathway analysis is a PICRUSt prediction from 16S data, not measured function.", "The fecal transplantation experiments were in mice and are not recorded as patient results."]
     }
   ],
   "paperResults": {
@@ -125,36 +116,6 @@
           "characteristic": "biomarker",
           "biomarker": "Tumour microbiome alpha diversity",
           "evidence": "As expected, we found that patients with high alpha diversity had significantly prolonged overall survival (median survival: 9.66 years) than those with low alpha diversity (median survival: 1.66 years) using univariate Cox proportional hazard models (Figure 1C)."
-        },
-        "High relative abundance of Saccharopolyspora (above the median)": {
-          "decision": "characteristic",
-          "characteristic": "biomarker",
-          "biomarker": "Intratumoral Saccharopolyspora relative abundance",
-          "evidence": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "High relative abundance of Pseudoxanthomonas (above the median)": {
-          "decision": "characteristic",
-          "characteristic": "biomarker",
-          "biomarker": "Intratumoral Pseudoxanthomonas relative abundance",
-          "evidence": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "High relative abundance of Streptomyces (above the median)": {
-          "decision": "characteristic",
-          "characteristic": "biomarker",
-          "biomarker": "Intratumoral Streptomyces relative abundance",
-          "evidence": "Significantly better outcomes were predicted for PDAC patients with higher abundance of Saccharopolyspora (HR= 13.47, 95% CI 4.672–38.83), Pseudoxanthomonas (HR=5.885, 95% CI 2.37–14.61) and Streptomyces (HR= 4.572, 95% CI 2.033–10.28) (Figure 2E and Table S1A)."
-        },
-        "Enrichment of the predicted xenobiotics biodegradation pathway": {
-          "decision": "characteristic",
-          "characteristic": "biomarker",
-          "biomarker": "Predicted xenobiotics biodegradation pathway enrichment",
-          "evidence": "Significantly better outcomes were predicted for PDAC patients demonstrating enrichment in xenobiotics biodegradation and lipids metabolism pathways (HR=5.198, 95% CI 1.07–25.06 and HR=4.528, 95% CI 1.54–13.305, respectivelly) (Figure S4C)."
-        },
-        "Enrichment of the predicted lipid metabolism pathway": {
-          "decision": "characteristic",
-          "characteristic": "biomarker",
-          "biomarker": "Predicted lipid metabolism pathway enrichment",
-          "evidence": "Significantly better outcomes were predicted for PDAC patients demonstrating enrichment in xenobiotics biodegradation and lipids metabolism pathways (HR=5.198, 95% CI 1.07–25.06 and HR=4.528, 95% CI 1.54–13.305, respectivelly) (Figure S4C)."
         }
       },
       "endpoints": {}

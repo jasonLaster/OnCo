@@ -47,14 +47,15 @@ jobs:
           site: ${{ vars.ONCO_EVAL_SITE }}
           token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
 
-  # The whole suite takes about 27 minutes on one runner, so it runs as four shards. Same files, same limits.
+  # The whole suite runs well past the job limit on one runner, and three of four shards hit it too, so it runs as eight.
+  # Same files, same limits.
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,7 +68,7 @@ jobs:
       # Match the release gates: the first page render initializes the whole graph on the runner.
       # Bound graph-heavy workers to the runner's memory; preserve every page-size assertion.
       # Use the whole-page render allowance (scripts/gates-parity.test.ts keeps every runner on it).
-      - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000 --shard=${{ matrix.shard }}/4
+      - run: npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000 --shard=${{ matrix.shard }}/8
         env:
           # CI workers have aborted at 4 GiB while loading the graph, before the
           # scorers can run. Split 12 GiB across the two forks on the same runner.

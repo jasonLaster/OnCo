@@ -1,6 +1,6 @@
 # Approved-products recheck, 2026-12-22
 
-92 `approved-products` drug records were past the 90-day freshness limit (limit 25 critical). Result: 82 unchanged, 7 corrected, 3 unverifiable (left stale). Receipts per record, with URL and what the source says, are in [the JSON file](approved-products-recheck-2026-12-22.json). The content change is `src/data/pool-bundles/approved-products-recheck-2026-12-22.bundle.json`; it is not published.
+92 `approved-products` drug records were past the 90-day freshness limit (limit 25 critical). Result: 80 unchanged, 9 corrected (savolitinib and everolimus at audit), 3 unverifiable (left stale). Receipts per record, with URL and what the source says, are in [the JSON file](approved-products-recheck-2026-12-22.json). The content change is `src/data/pool-bundles/approved-products-recheck-2026-12-22.bundle.json`; it is not published.
 
 ## Corrections
 

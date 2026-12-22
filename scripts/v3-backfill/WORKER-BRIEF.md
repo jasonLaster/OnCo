@@ -34,11 +34,20 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
    adverse-event or safety analysis unless the sentence speaks of safety.
    Each analysis names its `population`. A paper-wide `analysisSet`, `followUp` or `dataCut` reaches only the analyses
    of that whole population (an analysis with a `subgroup` is only that part of it): not strata, exclusions or sensitivity cuts, and never responder-only analyses.
+   Before using one general sentence for many ids, go through them one by one: read each id's `population`, `subgroup`,
+   `arms` and `endpoint`, and leave out every id the sentence was not written about. Fewer ids is better than a stretch.
+   A safety analysis takes a `dataCut` or `followUp` only from a sentence that speaks of safety or of all analyses.
 4. `prespecified` needs "prespecified" or "planned" in the quote. `stratificationFactor: true` needs the stratification
    list. Absence from a list is never quoted. An adaptive design is not a prespecified subgroup.
+   The planned thing must be this family's subgroup analysis, for its endpoint. "Met prespecified criteria" (eligibility or
+   evaluability), a "prespecified statistical plan", a planned study, score or cut-off, and "only OS was prespecified" are
+   not that.
 5. `followUp`: it must fit its own printed range and be possible within the study's dates. If it does not, leave it out.
 6. Check `followUp` for every time-to-event analysis; do not stop at the other fields.
-7. A blank means "not filled". Never write "not reported".
+7. `timeOrigin` is where a clock starts for a time-to-event measure: quote words like "time from surgery to recurrence".
+   When something was assessed or who was counted is not a clock: a pathological response at surgery, "cases diagnosed
+   from 2012 to 2021", counts, rates and calendar trends have no time origin. Put those ids under `notStated`.
+8. A blank means "not filled". Never write "not reported".
 
 ## Baseline rows (only if `baselineArms` is not empty)
 

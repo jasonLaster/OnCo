@@ -482,6 +482,60 @@ describe("v3 backfill gate", () => {
   });
 });
 
+describe("v3 backfill overreach gates", () => {
+  type Doc = Parameters<typeof applyBackfill>[0];
+  type Loose = Record<string, { [key: string]: any }>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const why = (raw: object, quote: string, change: (d: Loose) => void = () => {}) => {
+    const d = base() as unknown as Loose;
+    delete d.analyses.x.timeOrigin;
+    change(d);
+    return checkEntries([{ basis: "quoted", quote, ...raw }], d as unknown as Doc, parseArticle(`<article><body><p>${quote}</p></body></article>`))
+      .dropped[0]?.reason;
+  };
+  const x = (field: string, value: unknown) => ({ target: "analysis", id: "x", field, value });
+  const f = (field: string, value: unknown) => ({ target: "subgroupFamily", id: "f", field, value });
+  const family = (modifier: string) => (d: Loose) => { d.subgroupFamilies.f = { modifier, levels: [], analysis: "x" }; };
+  const tested = (d: Loose) => { family("Age")(d); Object.assign(d.results[0], { analysis: "x", test: {} }); };
+
+  it("takes a time origin only from a clock", () => {
+    expect(why(x("timeOrigin", "diagnosis"), "From January 1, 2012, to December 31, 2021, there were 18,537 first-time diagnosed cases.")).toBe("no clock starts there");
+    expect(why(x("timeOrigin", "surgery"), "Upon surgery of the primary tumor, the cohort had a pCR rate of 57%.")).toBe("no clock starts there");
+    expect(why(x("timeOrigin", "diagnosis"), "Survival time was measured from the date of diagnosis to death.")).toBeUndefined();
+    expect(why(x("timeOrigin", "surgery"), "Recurrence-free survival was the time from surgery to recurrence.")).toBeUndefined();
+    expect(why(x("timeOrigin", "surgery"), "Upon surgery, response was assessed.", d => { d.endpoints.os.label = "Pathological complete response"; }))
+      .toBe("a pathology readout has no clock");
+  });
+
+  it("calls a subgroup prespecified only when the plan speaks of subgroups", () => {
+    const planned = f("prespecified", true);
+    for (const quote of ["Patients had assessable samples and met prespecified criteria.", "Only OS was prespecified before the database lock.",
+      "All the analyses were conducted in accordance with the pre-specified statistical plan."])
+      expect(why(planned, quote, family("Age"))).toBe("plan does not speak of subgroups");
+    expect(why(planned, "Prespecified subgroup analyses included age.", family("Age"))).toBeUndefined();
+    expect(why(planned, "Sensitivity in pre-specified cancer types was 39%.", family("Prespecified high-signal types"))).toBeUndefined();
+    expect(why(planned, "Preplanned subgroup analyses showed a high rate of response.", family("Age"))).toBe("planned for response, not survival");
+  });
+
+  it("drops other general sentences stretched over a row", () => {
+    const level = (name: string) => (d: Loose) => { Object.assign(d.results[0], { analysis: "x", reportedSubgroup: { definition: name } }); };
+    expect(why(x("analysisSet", "intention-to-treat"), "Overall survival was assessed in intent-to-treat, poor-risk, and favourable-risk populations.",
+      level("favourable risk"))).toBe("one of a list of populations");
+    const harm = (d: Loose) => { d.analyses.x.analysisSet = "safety"; d.endpoints.os.label = "Serious adverse event"; };
+    expect(why(x("dataCut", "2024-12-06"), "We report safety. At data cutoff (December 6, 2024), 436 patients were randomly assigned.", harm))
+      .toBe("date of the randomised count on a safety analysis");
+    expect(why(x("dataCut", "2021-01-29"), "All analyses were performed using SPSS 25.0. The data cut-off date was 29 January 2021.", harm))
+      .toBe("all analyses of the software");
+    expect(why(x("followUp", { statistic: "median", time: { value: 14, scale: "months" } }), "In cohorts A–D, combined median follow-up was 14 months.",
+      d => { d.populations.p = { label: "cohort A" }; d.analyses.x.population = "p"; })).toBe("several cohorts together on one of them");
+    expect(why(f("multiplicity", "Benjamini-Hochberg"), "Cut points were chosen by the Harrell C value with multiplicity adjustment.", tested))
+      .toBe("multiplicity of a cut-off search");
+    expect(why(f("timing.formedAt", "before-randomization"), "Management used a 1:1 randomization between maintenance and response-adapted strategy.",
+      family("Strategy"))).toBe("the groups are the randomisation itself");
+    expect(why(f("timing.formedAt", "after-randomization"), "Post hoc analyses used median pretreatment PSA and stratification factors.", family("PSA")))
+      .toBe("a post hoc analysis is not when the groups formed");
+  });
+});
+
 describe("v3 backfill apply", () => {
   const PMID = "32240454"; // a pilot paper with unfilled analysis sets
   const plain = () => documentFor(PMID);

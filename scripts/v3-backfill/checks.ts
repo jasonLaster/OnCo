@@ -264,6 +264,80 @@ function unlabelledLevel(id: string, d: PaperResultsV3, paper: PaperRow[]) {
   return own.every(r => r.population === pop) && results.some(r => r.population === pop && !r.reportedSubgroup) ? level : undefined;
 }
 
+const sentencesOf = (quote: string) => quote.split(/(?<=\.)\s+(?=[A-Z])/);
+const PLANNED = /pre-?specified|pre-?planned|\bplanned\b/i;
+/** What a plan has to speak of before it is a subgroup's: "met prespecified criteria" or "only OS was prespecified" do not. */
+const OF_SUBGROUPS = /sub-?group|sub-?set|sub-?population|stratif|forest|interaction|biomarker|correlative|according to|\banaly(sis|ses|[sz]ed)( (was|were))?( (done|performed|conducted))? (of|by|in(?! accordance)|across)\b/i;
+const PATHOLOGY = /patholog\w* (complete )?(response|remission)|\bpCR\b/i;
+const MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December)\\b";
+/** A few words of one sentence that do not run into a calendar date: "From January 2012 ... diagnosed" sets no clock. */
+const GAP = `(?: (?!${MONTH})[^ .;]+){0,8}? ?[^ .;]*?`;
+const ORIGIN_WORDS = { surgery: "(?:surg|resection|operation|\\w+ectomy|transplant)", diagnosis: "diagnos" };
+/** Whether a sentence starts a clock at surgery or diagnosis, not merely mentions when something was looked at. */
+function startsClock(quote: string, origin: keyof typeof ORIGIN_WORDS) {
+  const q = norm(quote), o = `\\b\\w*${ORIGIN_WORDS[origin]}`;
+  const said = [`\\b(from|since)\\b${GAP}${o}`,
+    `\\b(starting|started|begin\\w*|began|counted|computed|calculated|measured|defined|monitored|timed) (at|on|after|with|upon)\\b${GAP}${o}`,
+    `\\b(time|interval|months?|years?|days?|weeks?|survival|follow-?up|within|during) (after|following|of|post[- ])${GAP}${o}`,
+    `${o}\\w*(?: [^ .;]+){0,6}? (to|until|through|and) `,
+    `\\b(date of|starting point|index date|time zero)\\b${GAP}${o}`,
+    "\\bpost-?(surg|operat)[^.;]{0,60}\\b(at|within|after) \\d+ ?(days?|weeks?|months?|years?)\\b",
+  ].some(p => new RegExp(p, "i").test(q));
+  // "First diagnosed cases from 2012" is who was counted; a diagnosis clock also speaks of time.
+  return said && (origin !== "diagnosis" || /\btime\b|surviv|interval|follow|measured|calculat|computed|defined|duration|starting point|person-years|\b[A-Z]?[DPOER]FS\b|\bOS\b|within/i.test(q));
+}
+/** A sentence about the software used says "all analyses" of the software, not of the data's date. */
+const SOFTWARE = /\bSPSS\b|\bSAS\b|\bStata\b|\bsoftware\b|\bR \(?(version|statistical|Foundation)|two-sided/i;
+
+/** Why a quoted value is a general sentence stretched over something it does not cover, or a date taken for a clock. */
+function stretched(entry: unknown, d: PaperResultsV3, paper: PaperRow[]) {
+  const e = entry as { target: string; id: string; field: string; value: unknown; basis: string; quote: string }, id = e.id;
+  if (e.basis !== "quoted") return;
+  const q = e.quote, sentences = sentencesOf(q);
+  if (e.target === "subgroupFamily") {
+    const family = d.subgroupFamilies[id], analysis = family.analysis ? d.analyses[family.analysis] : undefined;
+    const endpoint = analysis?.endpoint ? d.endpoints[analysis.endpoint].label : "";
+    if (e.field === "prespecified" && e.value === true) {
+      // A modifier that calls itself prespecified is the paper's own planned set.
+      if (!PLANNED.test(family.modifier) && !sentences.some(s => PLANNED.test(s) && OF_SUBGROUPS.test(s))) return "plan does not speak of subgroups";
+      if (/surviv|progression|recurr|relapse/i.test(endpoint) && /\bresponse\b|\bORR\b/i.test(q) &&
+          !/surviv|progression|recurr|outcome|efficacy|\b[OPDE]FS\b|\bOS\b/i.test(q)) return "planned for response, not survival";
+    }
+    // "We also adjusted P values ... maximum Harrell C" corrects the search for a cut-off, not a comparison made with it.
+    if (e.field === "multiplicity" && /\bcut-?points?\b|\bHarrell\b/i.test(q)) return "multiplicity of a cut-off search";
+    // Randomisation makes the arms; "randomisation between A and B" does not say a characteristic came first.
+    if (e.field === "timing.formedAt" && e.value === "before-randomization" && /randomi[sz]ation between|\d ?: ?\d randomi/i.test(q) &&
+        !/stratif|before randomi|prior to randomi/i.test(q)) return "the groups are the randomisation itself";
+    if (e.field === "timing.formedAt" && e.value === "after-randomization" && /post[ -]hoc/i.test(q) &&
+        !/after randomi|post-?randomi|on[ -]treatment|during|respon/i.test(q)) return "a post hoc analysis is not when the groups formed";
+    return;
+  }
+  const analysis = d.analyses[id];
+  const endpoint = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined, label = endpoint?.label ?? "";
+  const population = analysis.population ? d.populations[analysis.population].label : "";
+  const results = (Object.values(d.results ?? {}) as { id?: string; analysis?: string; reportedSubgroup?: { definition?: string } }[]).filter(r => r.analysis === id);
+  const ids = new Set(results.map(r => r.id));
+  const subgroups = [...results.map(r => r.reportedSubgroup?.definition), ...paper.filter(r => ids.has(r.id)).map(r => r.subgroup?.definition)].filter(s => s !== undefined);
+  if (e.field === "timeOrigin") {
+    // Pathology is read at one operation; nothing is timed to it.
+    if (PATHOLOGY.test(label) && !/surviv|time to|-free|recurr|duration/i.test(label)) return "a pathology readout has no clock";
+    if ((e.value === "surgery" || e.value === "diagnosis") && !startsClock(q, e.value)) return "no clock starts there";
+  }
+  if (e.field === "analysisSet" && typeof e.value === "string" && e.value.endsWith("intention-to-treat") && subgroups.length) {
+    if (/intent\w*.to.treat\)?,[^.]*\bpopulations\b/i.test(q)) return "one of a list of populations";
+    if (subgroups.some(s => /respon|\bpCR\b/i.test(s))) return "responders are not intention-to-treat";
+  }
+  if (e.field === "dataCut") {
+    const harm = analysis.analysisSet === "safety" || !!endpoint?.code?.startsWith("adverse") || SAFETY.test(label);
+    const dated = sentences.filter(s => s.includes(String(e.value).slice(0, 4))), all = sentences.filter(s => ALL_ANALYSES.test(s));
+    // "At data cut-off, 436 patients had been randomly assigned" dates the enrolment, not the harms.
+    if (harm && dated.length && dated.every(s => /random/i.test(s) && !/safety|adverse|toxic|treated|received/i.test(s))) return "date of the randomised count on a safety analysis";
+    if (harm && all.length && all.every(s => SOFTWARE.test(s) && !/cut-?off|data[ -]?(cut|base lock)/i.test(s)) && !/safety|adverse|toxic/i.test(q)) return "all analyses of the software";
+  }
+  if (["followUp", "dataCut", "maturity"].includes(e.field) && /\bcombined median\b|\bcohorts [A-Z]\s*[–-]\s*[A-Z]\b/.test(q) &&
+      new Set(population.match(/\bcohort [A-Z0-9]\b/g)).size === 1) return "several cohorts together on one of them";
+}
+
 /** Why a field entry is dropped, or undefined. */
 function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
   const parsed = FieldEntrySchema.safeParse(raw);
@@ -566,7 +640,7 @@ export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, map
       const { ids, ...rest } = r;
       for (const id of Array.isArray(ids) ? ids : [r.id]) {
         const entry: Record<string, unknown> = { basis: "inferred", ...rest, id }, key = JSON.stringify([entry.target, id, entry.field]);
-        const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a, paper);
+        const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a, paper) ?? stretched(entry, d, paper);
         seen.add(key);
         if (reason) out.dropped.push({ reason, entry });
         // A quote can list a stratification factor cut differently from the subgroup, which no script can see.

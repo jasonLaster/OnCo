@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { applyBackfill, type BackfillEntry, type Sidecar } from "../../src/lib/v3-backfill";
 import { archive } from "./archive";
-import { checkEntries, parseArticle, type Checked } from "./checks";
+import { checkEntries, parseArticle, type Checked, type PaperRow } from "./checks";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
 
 const PROVENANCE = "docs/ingestion/provenance.jsonl";
@@ -47,7 +47,7 @@ for (const file of readdirSync(inputs).filter(f => /^\d+\.json$/.test(f)).sort()
   }
   const xml = readFileSync(join(work, "xml", pmcid + ".xml"), "utf8");
   const d = documentFor(pmid);
-  const checked = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid]);
+  const checked = checkEntries(raws, d, parseArticle(xml), headerMaps[pmid], paperRows()[pmid] as PaperRow[]);
   const { dropped, review } = checked;
   const entries = checked.entries.filter(e => {
     if (!rejected[pmid]?.has(key(e))) return true;

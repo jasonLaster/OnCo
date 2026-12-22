@@ -33,7 +33,7 @@ Fill only fields listed in that id's `empty`. A script checks every entry and dr
    "efficacy", "safety", "all analyses"). "The primary analysis" does not name the others. A paper-wide `followUp` is never `quoted` for an
    adverse-event or safety analysis unless the sentence speaks of safety.
    Each analysis names its `population`. A paper-wide `analysisSet`, `followUp` or `dataCut` reaches only the analyses
-   of that whole population: not strata, exclusions or sensitivity cuts, and never responder-only analyses.
+   of that whole population (an analysis with a `subgroup` is only that part of it): not strata, exclusions or sensitivity cuts, and never responder-only analyses.
 4. `prespecified` needs "prespecified" or "planned" in the quote. `stratificationFactor: true` needs the stratification
    list. Absence from a list is never quoted. An adaptive design is not a prespecified subgroup.
 5. `followUp`: it must fit its own printed range and be possible within the study's dates. If it does not, leave it out.

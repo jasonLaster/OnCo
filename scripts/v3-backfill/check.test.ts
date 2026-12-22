@@ -153,6 +153,41 @@ describe("v3 backfill gate", () => {
       .toEqual(["follow-up on a row not watched over time", "no tested comparison for multiplicity"]);
   });
 
+  it("keeps whole-study values off strata, subsets and safety rows", () => {
+    const d = base() as never as { analyses: Record<string, object>; endpoints: Record<string, { label: string }>;
+      populations: Record<string, { label: string }>; results: object[] };
+    const quote = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const itt = "Overall survival was analysed in the intention-to-treat population.";
+    const followUp = field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote);
+    const set = field("analysisSet", "intention-to-treat", itt);
+    const run = (raws: unknown[], paper: object[], article = parseArticle(xml)) =>
+      checkEntries(raws, d as never, article, {}, paper).dropped.map(x => x.reason);
+    d.results = [{ id: "r1", analysis: "x" }];
+    const stratum = [{ id: "r1", subgroup: { definition: "Squamous histology", containedIn: "all" } }];
+    expect(run([followUp], stratum)).toEqual(["quote does not reach a stratum"]);
+    expect(run([followUp], [{ id: "r1", subgroup: { definition: "The Japanese cohort" } }])).toEqual([]);
+    d.analyses.x = { ...d.analyses.x, cohort: "c" };
+    expect(run([set], [{ id: "r1", subgroup: { definition: "Post hoc subgroup, PD-L1 at least 5%" } }])).toEqual(["intention-to-treat on a subset"]);
+    d.endpoints.os.label = "Grade 3 adverse events";
+    expect(run([set], [])).toEqual(["intention-to-treat on a safety analysis"]);
+    // A table's note reaches the rows printed in that table, not one printed in the text.
+    const note = "Adverse events: the data cutoff was March 14, 2019.";
+    const noted = parseArticle(xml.replace("</table></table-wrap>", `</table><table-wrap-foot><p>${note}</p></table-wrap-foot></table-wrap>`));
+    const cut = field("dataCut", "2019-03-14", note);
+    expect(run([cut], [{ id: "r1", source: { location: "Results" } }], noted)).toEqual(["note of another table or figure"]);
+    expect(run([cut], [{ id: "r1", source: { location: "Table 1" } }], noted)).toEqual([]);
+  });
+
+  it("drops denominator rows and rows that lost the section telling them apart", () => {
+    const row2 = "<tr><td>Receptor positive</td><td>5 (10)</td><td>4 (10)</td></tr>";
+    const raw = [row("Receptor positive", 5, 10, 4, 10, "Receptor positive | 5 (10) | 4 (10)")];
+    const twice = xml.replace(row2, row2 + "<tr><td>Receptor positive</td><td>6 (12)</td><td>6 (15)</td></tr>");
+    expect(checkEntries(raw, base(), parseArticle(twice)).review.map(x => x.reason)).toEqual(["label printed on two rows"]);
+    const denom = xml.replace("Receptor positive", "Primary refractory, n");
+    expect(checkEntries([row("Primary refractory, n", 5, 10, 4, 10, "Primary refractory, n | 5 (10) | 4 (10)")], base(), parseArticle(denom))
+      .dropped.map(x => x.reason)).toEqual(["denominator row, not a category"]);
+  });
+
   it("renders text a quote can be taken from", () => {
     const text = renderArticle(xml);
     expect(text).toContain("[p2] The median follow-up was 30 months (range, 2 to 40 months).");

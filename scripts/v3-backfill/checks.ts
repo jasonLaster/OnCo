@@ -15,7 +15,8 @@ function unmarked(cell: Element) {
 }
 /** `head[column]` lists that column's header cells, top down. */
 type Table = { label: string; head: string[][]; rows: Cell[][] };
-export type Article = { type: string; text: string; tables: Table[]; years: number[]; published?: number };
+type Float = { label: string; text: string };
+export type Article = { type: string; text: string; tables: Table[]; floats?: Float[]; years: number[]; published?: number };
 
 /** Lay cells on the printed grid, so a header is matched to a value by column, spans included. */
 function grid(trs: Element[]) {
@@ -46,6 +47,9 @@ export function parseArticle(xml: string): Article {
       .flatMap(row => row.filter(c => c.column <= x && x < c.column + c.span).map(c => c.text).filter(Boolean)));
     return { label: norm(w.querySelector("label")?.textContent ?? w.getAttribute("id") ?? ""), head, rows: cells.slice(heads) };
   });
+  // A caption or footnote speaks for its own table or figure.
+  const floats = all("table-wrap, fig").map(w => ({ label: norm(w.querySelector("label")?.textContent ?? ""),
+    text: all("caption, table-wrap-foot", w).map(x => norm(x.textContent ?? "")).join(" ") }));
   const text = norm(doc.documentElement.textContent ?? "");
   const spaced: string[] = [];
   const walk = (n: Node) => n.nodeType === 3 ? void spaced.push(n.textContent ?? "") : n.childNodes.forEach(walk);
@@ -56,7 +60,7 @@ export function parseArticle(xml: string): Article {
   const published = Number(doc.querySelector("article-meta pub-date year")?.textContent) || undefined;
   const type = doc.documentElement.getAttribute("article-type") ?? "";
   window.close(); // Thousands of papers are read in one process.
-  return { type, text: text + "\n" + norm(spaced.join(" ")), tables, years, published };
+  return { type, text: text + "\n" + norm(spaced.join(" ")), tables, floats, years, published };
 }
 
 const STOP = new Set("group arm with plus and the of patients alone a b n no".split(" "));
@@ -119,6 +123,34 @@ function partOfAnother(a: PaperResultsV3["analyses"][string], d: PaperResultsV3)
 
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
+/** The paper's own result rows, which say what part of its cohort each result is about. */
+export type PaperRow = { id?: string; subgroup?: { definition?: string; containedIn?: string }; source?: { location?: string } };
+const SUBSET = /sub-?(group|set)|post[ -]hoc/i;
+const ALL_ANALYSES = /\ball (\w+ )?analys[ei]s\b/i;
+/** Where an analysis sits: inside a wider group, or reported as a subset of the randomised one, and where it is printed. */
+function scopeOf(id: string, d: PaperResultsV3, paper: PaperRow[]) {
+  const analysis = d.analyses[id];
+  const cohortOf = (r: { analysis?: string }) => r.analysis ? d.analyses[r.analysis]?.cohort : undefined;
+  const results = Object.values(d.results ?? {}) as { id?: string; analysis?: string }[];
+  const byId = new Map(paper.map(r => [r.id, r]));
+  const own = results.filter(r => r.analysis === id).map(r => byId.get(r.id)).filter(r => r !== undefined);
+  const within = own.filter(r => r.subgroup?.containedIn);
+  const label = analysis.population ? d.populations[analysis.population]?.label ?? "" : "";
+  return {
+    stratum: within.length > 0,
+    // A claim across the levels of a marker is read off those with a result for it, not off the whole cohort.
+    markerClaim: analysis.scale === "effect-modification" && analysis.analysisSet === "evaluable",
+    // A population the paper itself labels intention-to-treat keeps the value.
+    subset: !/\bITT\b|intention[ -]to[ -]treat/i.test(label) && (SUBSET.test(label) || (!!analysis.cohort && results.some(r => cohortOf(r) === analysis.cohort &&
+      SUBSET.test(byId.get(r.id)?.subgroup?.definition ?? "")))),
+    names: (quote: string) => {
+      const said = new Set(words(quote));
+      return ALL_ANALYSES.test(quote) || within.some(r => words(r.subgroup!.definition ?? "").every(w => said.has(w)));
+    },
+    locations: own.map(r => r.source?.location ?? "").filter(Boolean),
+  };
+}
+
 type Row = { analysis?: string; family?: string; kind?: string; statistic?: string; test?: unknown; groups?: { test?: unknown }[]; estimates?: { test?: unknown }[] };
 const rows = (d: PaperResultsV3, analysis?: string, family?: string) => (Object.values(d.results ?? {}) as Row[])
   .filter(r => (analysis !== undefined && r.analysis === analysis) || (family !== undefined && r.family === family));
@@ -126,7 +158,7 @@ const tested = (r: Row) => (r.kind !== undefined && r.kind !== "estimate") || r.
   [...(r.groups ?? []), ...(r.estimates ?? [])].some(g => g.test !== undefined);
 
 /** Why a field entry is dropped, or undefined. */
-function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
+function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperRow[]) {
   const parsed = FieldEntrySchema.safeParse(raw);
   if (!parsed.success) return "shape";
   const e = parsed.data;
@@ -147,15 +179,31 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article) {
       if (/duration of (\w+ )*response|time to (\w+ )*response|responders|with (a )?response\b/i.test(label)) return "responders are not intention-to-treat";
       if (/response|measurable/i.test(label) && !/respon|measurable/i.test(e.quote)) return "quote does not reach a response analysis";
     }
+    const scope = scopeOf(e.id, d, paper);
+    const ep = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
+    const harm = analysis.analysisSet === "safety" || !!ep?.code?.startsWith("adverse") || SAFETY.test(ep?.label ?? "");
+    if (["dataCut", "followUp"].includes(e.field)) {
+      // A table's or figure's own note does not reach a safety result or a marker claim printed somewhere else.
+      const floats = (a.floats ?? []).filter(f => f.text.includes(norm(e.quote)));
+      const printed = (label: string) => new RegExp(label.replace(/[.\s]+$/, "").replace(/[^\w ]/g, "\\$&") + "(?![\\d])", "i");
+      if ((harm || scope.markerClaim) && scope.locations.length && floats.length && !ALL_ANALYSES.test(e.quote) &&
+          !floats.some(f => f.label && scope.locations.some(l => printed(f.label).test(l)))) return "note of another table or figure";
+    }
+    // The whole cohort's follow-up or maturity is not a stratum's. A data cutoff often is the same, so it is left to the reader and auditor.
+    if (["followUp", "maturity"].includes(e.field) && (scope.stratum || scope.markerClaim) && !scope.names(e.quote))
+      return "quote does not reach a stratum";
+    if (e.field === "analysisSet" && e.value === "intention-to-treat") {
+      if (harm && !SAFETY.test(e.quote) && !ALL_ANALYSES.test(e.quote)) return "intention-to-treat on a safety analysis";
+      if (scope.subset && !SUBSET.test(e.quote) && !scope.names(e.quote)) return "intention-to-treat on a subset";
+    }
     if (["analysisSet", "dataCut", "maturity"].includes(e.field) &&
         !namesAnalysis(e.quote, analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined)) return "quote does not name the analysis";
     if (e.field === "dataCut" && !e.quote.includes(String(e.value).slice(0, 4))) return "date not in quote";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
-      const endpoint = analysis.endpoint ? d.endpoints[analysis.endpoint] : undefined;
-      const safetyRow = analysis.analysisSet === "safety" || endpoint?.code?.startsWith("adverse") || SAFETY.test(endpoint?.label ?? "");
-      if (safetyRow && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
+      const endpoint = ep;
+      if (harm && !SAFETY.test(e.quote)) return "quote does not reach a safety analysis";
       const value = fieldValue(e)!.data as { statistic: string; time: { value: number; scale: string } };
       if (["median", "mean"].includes(value.statistic) && !new RegExp(value.statistic, "i").test(e.quote)) return "statistic not in quote";
       // Follow-up belongs to outcomes watched over time, not to how many had a treatment or an operation.
@@ -206,10 +254,14 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   const printedAs = header ? `${header.text}: ${row[0].text}` : row[0].text;
   const level = row[0].name, section = header?.name ?? "", variable = section || level;
   // A table with no indentation can still group rows under a heading line, and then a bare row loses what it measured.
-  const flat = !t.rows.some(r => r[0]?.indented && r[0].text);
   const heading = (r: Cell[]) => !!r[0]?.text && r.slice(1).every(c => !c.text);
+  const flat = !t.rows.some(r => r[0]?.indented && r[0].text);
   if (!header && flat && t.rows.slice(0, i).some(heading)) return review("row under a heading the table does not indent");
-  if (!header && /^(\d+|yes|no|nos|other|unknown|missing)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
+  if (!header && /^(\d+|yes|no|nos|other|unknown|missing|not reported|high|intermediate|low)$|^[<>≥≤]/i.test(row[0].name)) return review("label does not say what was measured");
+  // The same words on two rows of one table mean the section that told them apart was lost.
+  if (!header && t.rows.filter(r => r[0]?.name && sameText(r[0].name, level) && !heading(r) && !r[0].indented).length > 1) return review("label printed on two rows");
+  // "..., n" is the denominator of the question under it, not one of its answers.
+  if (/,\s*n$/i.test(level)) return drop("denominator row, not a category");
   if (!sameText(field, printedAs) && !sameText(field, section ? `${section}: ${level}` : level)) return drop("section header does not match the indentation");
   // Under a "median" or "mean" heading a bare number is the statistic itself, unless the row is a counted category.
   if (/\b(median|mean)\b/i.test(printedAs) && !/[\d<>≥≤]|above|below|higher|lower/i.test(level) && values.every(v => v.percent === undefined))
@@ -242,7 +294,7 @@ function baselineRow(raw: Raw, d: PaperResultsV3, a: Article, arms: string[], ou
   out.entries.push(...made);
 }
 
-export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, mapped: Record<string, string> = {}): Checked {
+export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, mapped: Record<string, string> = {}, paper: PaperRow[] = []): Checked {
   const out: Checked = { entries: [], dropped: [], review: [] };
   const arms = [...new Set(Object.values(d.analyses).flatMap(x => x.arms.map(k => d.groups[k].label)))];
   const seen = new Set<string>();
@@ -255,7 +307,7 @@ export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, map
       const { ids, ...rest } = r;
       for (const id of Array.isArray(ids) ? ids : [r.id]) {
         const entry: Record<string, unknown> = { basis: "inferred", ...rest, id }, key = JSON.stringify([entry.target, id, entry.field]);
-        const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a);
+        const reason = seen.has(key) ? "given twice" : fieldProblem(entry, d, a, paper);
         seen.add(key);
         if (reason) out.dropped.push({ reason, entry });
         // A quote can list a stratification factor cut differently from the subgroup, which no script can see.
@@ -263,6 +315,12 @@ export function checkEntries(raws: unknown[], d: PaperResultsV3, a: Article, map
         else out.entries.push(FieldEntrySchema.parse(entry));
       }
     }
+  }
+  // Two rows under one name would be shown as one thing counted twice.
+  for (const same of groupBy(out.entries.filter(e => e.target === "baseline"), e => [e.table, e.variable, e.level, e.arm])) {
+    if (same.length < 2) continue;
+    out.entries = out.entries.filter(e => !(same as BackfillEntry[]).includes(e));
+    out.dropped.push(...same.map(entry => ({ reason: "two rows share one name", entry })));
   }
   // Levels of one variable in one arm cannot add up to more than the arm.
   const sets = groupBy(out.entries.filter(e => e.target === "baseline"), e => [e.table, e.variable, e.arm]);

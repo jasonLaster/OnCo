@@ -12,6 +12,7 @@ import { graph } from "../../src/lib/graph";
 import { BACKFILL_FIELDS, isEmpty } from "../../src/lib/v3-backfill";
 import { sha256 } from "./archive";
 import { cachedXml } from "./cache";
+import type { PaperRow } from "./checks";
 import { parseArticle } from "./checks";
 import { RENDER_VERSION, renderArticle } from "./render";
 import { arg, documentFor, paperRows, SIDECARS } from "./shared";
@@ -82,12 +83,16 @@ async function main() {
     const empty = (target: keyof typeof BACKFILL_FIELDS, entry: object) => Object.keys(BACKFILL_FIELDS[target])
       .filter(f => isEmpty(f.split(".").reduce<unknown>((x, k) => (x as Record<string, unknown> | undefined)?.[k], entry)));
     const arms = (keys: string[]) => keys.map(k => d.groups[k].label);
+    // An analysis's population is its cohort's; the part it is about is only on the paper's own rows.
+    const byId = new Map((rows as PaperRow[]).map(r => [r.id, r]));
+    const partOf = (id: string) => [...new Set((d.results as { id?: string; analysis?: string }[]).filter(r => r.analysis === id)
+      .map(r => byId.get(r.id)?.subgroup?.definition).filter(Boolean))].join("; ");
     writeFileSync(join(work, "xml", pmcid + ".xml"), xml);
     writeFileSync(join(work, "text", `${pmcid}.r${RENDER_VERSION}.txt`), renderArticle(xml)); // What the reader reads.
     writeFileSync(join(work, "in", pmid + ".json"), JSON.stringify({ pmid, pmcid,
       analyses: Object.entries(d.analyses).filter(([id]) => !d.inventory?.analyses.includes(id)).map(([id, a]) => ({
         id, endpoint: a.endpoint && d.endpoints[a.endpoint].label, population: a.population && d.populations[a.population].label,
-        arms: arms(a.arms), empty: empty("analysis", a), ...(a.endpoint && !d.endpoints[a.endpoint].code && { needsCode: true }) })),
+        arms: arms(a.arms), empty: empty("analysis", a), ...(partOf(id) && { subgroup: partOf(id) }), ...(a.endpoint && !d.endpoints[a.endpoint].code && { needsCode: true }) })),
       families: Object.entries(d.subgroupFamilies).filter(([id]) => !d.inventory?.families.includes(id)).map(([id, f]) => ({
         id, modifier: f.modifier, levels: f.levels.map(l => l.definition), empty: empty("subgroupFamily", f) })),
       baselineArms: Object.keys(d.baselines).length ? [] : arms([...new Set(Object.values(d.analyses).flatMap(a => a.arms))]),

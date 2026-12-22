@@ -8,7 +8,7 @@
       "kind": "paper",
       "name": "EGFR Status by Immunohistochemistry in Triple-Negative Breast Cancer: An Evaluation of Prevalence and Association with Clinical and Pathological Parameters",
       "aka": [],
-      "tldr": "In a retrospective cohort of 54 Iranian patients with triple-negative breast cancer, 61.1% (33/54) were EGFR-positive by immunohistochemistry, and EGFR positivity was significantly associated with higher histologic grade (grade III in 69.7% vs 38.1%, P = 0.045) but not with lymph node involvement, vascular invasion, or Ki-67 index.",
+      "tldr": "In a retrospective cohort of 54 Iranian patients with triple-negative breast cancer, 61.1% (33/54) were EGFR-positive by immunohistochemistry (any membrane or cytoplasmic staining; 21 scored only 1+ and 12 of 54, 22.2%, scored 2+ or 3+), and EGFR positivity was significantly associated with higher histologic grade (grade III in 69.7% vs 38.1%, P = 0.045) but not with lymph node involvement, vascular invasion, or Ki-67 index.",
       "summary": "Jafari and colleagues conducted a 10-year retrospective cross-sectional study (2013–2023) at Kerman University of Medical Sciences evaluating immunohistochemical EGFR expression in 54 female patients with triple-negative breast cancer confirmed on core needle biopsy. EGFR positivity was observed in 33 of 54 tumors (61.1%), and EGFR-positive tumors were more frequently histologic grade III than EGFR-negative tumors (69.7% vs 38.1%, P = 0.045). No statistically significant associations were observed between EGFR expression and age, vascular invasion, lymph node involvement, lymphocyte host response, Ki-67 proliferation index, tumor necrosis, DCIS components, or microcalcifications.",
       "asOf": "2026-12-21",
       "links": [
@@ -67,15 +67,16 @@
         }
       ],
       "findings": [
-        "Among 54 female patients with triple-negative breast cancer, 33 (61.1%) had EGFR-positive tumors by immunohistochemistry (IHC score 0: 38.9% [21/54], 1+: 38.9% [21/54], 2+: 9.3% [5/54], 3+: 13.0% [7/54]).",
+        "Among 54 female patients with triple-negative breast cancer, 33 (61.1%) had EGFR-positive tumors by immunohistochemistry, counting any staining (1+ or higher; the 1+ threshold is inferred from the Table 1 counts) (IHC score 0: 38.9% [21/54], 1+: 38.9% [21/54], 2+: 9.3% [5/54], 3+: 13.0% [7/54]).",
         "EGFR positivity was significantly associated with higher tumor histologic grade: 69.7% (23/33) of EGFR-positive tumors were grade III compared with 38.1% (8/21) of EGFR-negative tumors (P = 0.045).",
         "No statistically significant differences were observed between EGFR-positive and EGFR-negative tumors for age ≤ 50 years (69.7% vs 38.1%, P = 0.051), median age (44 vs 52 years, P = 0.157), vascular invasion (87.9% vs 71.4%, P = 0.162), lymph node involvement (21.2% vs 33.3%, P = 0.557), Ki-67 proliferation index (median 60.0% vs 47.5%, P = 0.448), tumor necrosis (60.6% vs 52.4%, P = 0.754), DCIS components (30.3% vs 19.0%, P = 0.547), or microcalcifications (3.0% vs 4.8%, P = 1.000)."
       ],
-      "whatItMeans": "EGFR overexpression is common in triple-negative breast cancer in this single-center Iranian cohort and correlates with higher histologic grade, but this cross-sectional pathology study reports no treatment response or survival outcomes and cannot establish prognostic or therapeutic utility.",
+      "whatItMeans": "Any EGFR staining was common in triple-negative breast cancer in this single-center Iranian cohort (strong 2+ or 3+ staining in 22.2%) and correlates with higher histologic grade, but this cross-sectional pathology study reports no treatment response or survival outcomes and cannot establish prognostic or therapeutic utility.",
       "caveats": [
         "Small single-center retrospective cross-sectional cohort (n = 54) from Kerman University of Medical Sciences with no clinical follow-up, survival, or treatment-response outcomes.",
         "The Methods describe categorizing EGFR expression into low (0–10%), intermediate (10–40%), and high (40–90%) percentage groups, whereas the Results and Tables report staining intensity scores (0, 1+, 2+, 3+) and a binary EGFR-positive versus EGFR-negative classification.",
-        "Multiple clinicopathological comparisons were performed without adjustment for multiple testing, and age and lymph node status were unknown in 4 patients (7.4%)."
+        "Multiple clinicopathological comparisons were performed without adjustment for multiple testing, and age and lymph node status were unknown in 4 patients (7.4%).",
+        "EGFR positivity as the authors counted it includes weak 1+ staining (21 of the 33 positive tumours); only 12 of 54 (22.2%) scored 2+ or 3+, so the 61.1% is not an overexpression rate."
       ]
     }
   ],
@@ -86,7 +87,7 @@
         "cohort": "p764-jafari-tnbc-egfr",
         "kind": "observed-proportion",
         "endpoint": "EGFR positivity by immunohistochemistry",
-        "endpointDefinition": "Tumor cells exhibiting clear membrane and/or cytoplasmic brown staining (IHC score 1+, 2+, or 3+)",
+        "endpointDefinition": "Tumor cells exhibiting clear membrane and/or cytoplasmic brown staining, counted as positive by the authors (Methods); the paper does not state that a score of 1+ is positive, but Table 1 shows 21 patients scoring 0 and 21 Negative, so the Positive class (33) comprises scores 1+, 2+ and 3+ (inferred from the counts). Of the 33, 21 scored only 1+; 2+ or 3+ staining was in 12 of 54 (5 scored 2, 7 scored 3)",
         "endpointType": "biomarker",
         "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
         "groupBasis": "single-group",
@@ -108,6 +109,57 @@
           "location": "Table 1",
           "tableHeader": "Characteristics | Subgroup | Overall",
           "text": "EGFR Class, n (%) Negative 21 (38.9) Positive 33 (61.1)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "A total of 54 patients with triple-negative breast cancer (TNBC) were evaluated."
+        }
+      },
+      {
+        "id": "41099045-egfr-ihc-score-distribution",
+        "cohort": "p764-jafari-tnbc-egfr",
+        "kind": "observed-proportion",
+        "endpoint": "EGFR immunohistochemistry score distribution",
+        "endpointDefinition": "Number of patients with each EGFR IHC score (0, 1+, 2+, 3+) in Table 1; 2+ and 3+ are the stronger staining scores",
+        "endpointType": "biomarker",
+        "population": "Female patients with triple-negative breast cancer confirmed by IHC on core needle biopsy at Kerman University of Medical Sciences (2013–2023)",
+        "groupBasis": "measured-characteristic",
+        "analysisUnit": "patients",
+        "assessment": "Immunohistochemistry on FFPE core needle biopsy tissue scored independently by two blinded pathologists",
+        "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+        "reader": "local",
+        "groups": [
+          {
+            "group": "EGFR IHC score 0",
+            "numerator": 21,
+            "denominator": 54,
+            "percent": 38.9
+          },
+          {
+            "group": "EGFR IHC score 1+",
+            "numerator": 21,
+            "denominator": 54,
+            "percent": 38.9
+          },
+          {
+            "group": "EGFR IHC score 2+",
+            "numerator": 5,
+            "denominator": 54,
+            "percent": 9.3
+          },
+          {
+            "group": "EGFR IHC score 3+",
+            "numerator": 7,
+            "denominator": 54,
+            "percent": 13.0
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520584/",
+          "location": "Table 1",
+          "tableHeader": "Characteristics | Subgroup | Overall",
+          "text": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
         },
         "context": {
           "location": "Results",
@@ -444,6 +496,30 @@
           "characteristic": "biomarker",
           "biomarker": "EGFR expression by immunohistochemistry (IHC)",
           "evidence": "When comparing EGFR-positive and EGFR-negative groups, the median age was 44 and 52 years, respectively (P = .157)."
+        },
+        "EGFR IHC score 0": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
+        },
+        "EGFR IHC score 1+": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
+        },
+        "EGFR IHC score 2+": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
+        },
+        "EGFR IHC score 3+": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "EGFR expression by immunohistochemistry (IHC)",
+          "evidence": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
         }
       },
       "endpoints": {
@@ -486,6 +562,11 @@
           "decision": "none",
           "note": "Baseline demographic characteristic, not a canonical clinical outcome endpoint.",
           "evidence": "A trend toward higher EGFR expression among younger patients was noted: 69.7% of EGFR-positive patients were ≤50 years, compared to 38.1% in the EGFR-negative group."
+        },
+        "EGFR immunohistochemistry score distribution": {
+          "decision": "none",
+          "note": "Biomarker score distribution, not a canonical clinical outcome endpoint.",
+          "evidence": "EGFR Score, n (%) 0 21 (38.9) 1 21 (38.9) 2 5 (9.3) 3 7 (13.0)"
         }
       }
     }

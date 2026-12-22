@@ -282,6 +282,14 @@ describe("the section", () => {
     });
   }
 
+  it("links large trial lists to all and only the claims citing that trial", () => {
+    for (const id of ["monarche", "keynote-522"]) {
+      const html = section(id);
+      expect(html).toContain(`tab=claims&amp;trial=${id}`);
+      expect(html).toContain(`See all ${trialReasoningView(id)!.claims.length} claims`);
+    }
+  });
+
   it("measures its own markup, so a record's section cannot grow unseen", () => {
     const kb = (id: string) => Buffer.byteLength(section(id), "utf8") / 1024;
     const sizes = Object.fromEntries(["katherine", "olympia", "adaura", "monarche", "keynote-522", "osimertinib", "pembrolizumab", "abemaciclib", "breast-cancer", "nsclc", "tnbc"].map((id) => [id, Math.round(kb(id))]));

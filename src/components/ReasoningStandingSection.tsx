@@ -236,6 +236,8 @@ function Freshness({ a }: { a: TrialFreshness }) {
 
 function TrialStanding({ v, name }: { v: TrialReasoningView; name: string }) {
   const n = v.claims.length;
+  // A closed details element still ships every statement. Keep small trials self-contained.
+  const linkAll = n > 20;
   return (
     <Frame kind="trial" title={`What the evidence for ${name} stands on`} proof={<ProofTrace claims={n} first={firstShown.trial(v)} />}
       lede={`${v.supersessionChains.length ? `${v.supersessionChains.length} ${v.supersessionChains.length === 1 ? "result has" : "results have"} been updated by later data cuts, and the page shows each in order. ` : ""}${n ? `${n} ${n === 1 ? "claim rests" : "claims rest"} on this trial, each with its certainty and what lowered it.` : "No claim in the graph rests on this trial yet."}`}>
@@ -246,7 +248,8 @@ function TrialStanding({ v, name }: { v: TrialReasoningView; name: string }) {
         </div>
       )}
       {v.supersessionChains.length > 0 && <div><h3 className="kicker mb-2">How the results were updated</h3><div className="space-y-3">{v.supersessionChains.map((c) => <Chain key={c.cuts[c.cuts.length - 1].resultId} chain={c} />)}</div></div>}
-      {n > 0 && <ClaimList title="Claims that cite this trial" claims={v.claims} cap={5} level={3} />}
+      {n > 0 && <ClaimList title="Claims that cite this trial" claims={v.claims} cap={5} level={3} linkedOverflow={linkAll} />}
+      {linkAll && <Link className="text-sm underline" href={`/reasoning/?tab=claims&trial=${encodeURIComponent(v.trial)}`}>See all {n} claims that cite {name}</Link>}
       {v.uncitedNullStrata.length > 0 && (
         <details className="card p-3">
           <summary className="cursor-pointer text-sm">Groups in this trial where the interval includes no effect, which the claims above do not cite <span className="tabular-nums text-muted">({v.uncitedNullStrata.length})</span></summary>

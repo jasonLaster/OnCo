@@ -1,0 +1,601 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "regulatory-four-dec22",
+  "wave": "correction",
+  "entities": [
+    {
+      "id": "sunitinib",
+      "kind": "drug",
+      "name": "Sunitinib",
+      "aka": [],
+      "tldr": "Sunitinib is an anti-angiogenic pill approved for pancreatic neuroendocrine tumours, kidney cancer and GIST.",
+      "summary": "Sunitinib is an oral inhibitor of VEGFR1-3, PDGFR, KIT, FLT3 and RET that blocks tumour blood-vessel growth and, in GIST, the KIT driver itself. It is approved for advanced renal cell carcinoma and imatinib-resistant GIST (2006), progressive pancreatic neuroendocrine tumours (2011, 37.5 mg daily continuously) and as adjuvant therapy in high-risk RCC (S-TRAC, 2017). The pancreatic NET phase 3 (Raymond 2011) showed PFS of 11.4 versus 5.5 months and was stopped early after its monitoring committee saw more deaths and serious adverse events with placebo and a progression-free survival difference favouring sunitinib. In kidney cancer it has been largely displaced by immunotherapy combinations and is the control arm they beat in CheckMate 214, KEYNOTE-426, CheckMate 9ER and CLEAR, while it is still standard second line in GIST. Fatigue, diarrhoea, hand-foot syndrome, hypertension and hypothyroidism are common, and the US label carries a boxed warning for liver toxicity that can be severe or fatal. For a newcomer, sunitinib defined first-line kidney cancer treatment before immunotherapy.",
+      "status": "approved",
+      "asOf": "2026-12-22",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sunitinib",
+      "links": [
+        {
+          "label": "Sutent US prescribing information",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c"
+        },
+        {
+          "label": "FDA label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Sunitinib"
+        },
+        {
+          "label": "Patient education sheet (ONS, NCODA, HOPA and ACCC): Sunitinib",
+          "url": "https://ncoda.org/pes/sunitinib/"
+        },
+        {
+          "label": "FDA: bezuclastinib with sunitinib for advanced GIST",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-bezuclastinib-combination-sunitinib-advanced-gastrointestinal-stromal-tumors"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "anti-vegf-drugs-around-surgery",
+        "hand-foot-syndrome-prevention-and-dose-modification",
+        "hypertension-and-proteinuria-on-vegf-pathway-inhibitors",
+        "hypothyroidism-on-tyrosine-kinase-inhibitors",
+        "qt-prolongation-monitoring-on-anticancer-drugs"
+      ],
+      "cancers": [
+        "neuroendocrine",
+        "rcc",
+        "sarcoma",
+        "clear-cell-rcc",
+        "chromophobe-rcc",
+        "thymic-carcinoma",
+        "metastatic-ppgl"
+      ],
+      "sections": [],
+      "technologies": [
+        "kinase-inhibitors",
+        "antiangiogenic"
+      ],
+      "targets": [
+        "vegf",
+        "kit"
+      ],
+      "drugs": [],
+      "companies": [
+        "pfizer"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "nct05043090",
+        "nct05024214",
+        "nct03091192",
+        "nct03673501",
+        "checkmate-214",
+        "keynote-426",
+        "checkmate-9er",
+        "clear"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "In kidney cancer: Motzer 2007 showed PFS 11 versus 5 months against interferon alfa, and the 2009 update gave OS 26.4 versus 21.8 months (HR 0.82, P = 0.051 on the primary log-rank test); sunitinib then served as the control arm of CheckMate 214, KEYNOTE-426, CheckMate 9ER and CLEAR. It remains an option in favourable-risk disease, where the overall survival difference with nivolumab plus ipilimumab was not statistically significant in the final CheckMate 214 analysis (HR 0.80, 95% CI 0.59 to 1.09), and in GIST, and has been generic in the US since 2021. Resistance runs through alternative angiogenic pathways (FGF, MET, AXL)."
+      ],
+      "brand": "Sutent",
+      "modality": "Small-molecule multi-kinase inhibitor (VEGFR, PDGFR, KIT)",
+      "mechanism": "Oral inhibitor of VEGFR1-3, PDGFR, KIT, FLT3, RET.",
+      "approvals": [
+        {
+          "region": "US",
+          "year": 2006,
+          "indication": "Advanced RCC; GIST after imatinib"
+        },
+        {
+          "region": "US",
+          "year": 2011,
+          "indication": "Progressive pancreatic NETs"
+        },
+        {
+          "region": "US",
+          "year": 2017,
+          "indication": "Adjuvant treatment of adults at high risk of recurrent RCC after nephrectomy (S-TRAC)"
+        }
+      ],
+      "mechanismSteps": [],
+      "dosing": {
+        "route": "Oral",
+        "schedule": "For pancreatic neuroendocrine tumours, 37.5 mg once daily continuously. For GIST or renal cell carcinoma treated with sunitinib alone, 50 mg once daily for 4 weeks followed by 2 weeks off. In the FDA-approved combination with bezuclastinib for adults with advanced GIST after imatinib, the sunitinib dose is 37.5 mg once daily.",
+        "monitoring": "Liver function, blood pressure, thyroid, cardiac function"
+      },
+      "toxicity": [
+        {
+          "event": "Diarrhoea",
+          "anyGradePct": 59,
+          "grade3PlusPct": 5,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+          "note": "Pancreatic NET phase 3 (Study 6, n=83), US label"
+        },
+        {
+          "event": "Nausea",
+          "anyGradePct": 45,
+          "grade3PlusPct": 1,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+          "note": "Pancreatic NET phase 3 (n=83), US label"
+        },
+        {
+          "event": "Hypertension",
+          "anyGradePct": 27,
+          "grade3PlusPct": 10,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+          "note": "Pancreatic NET phase 3 (n=83), US label"
+        },
+        {
+          "event": "Hand-foot syndrome",
+          "anyGradePct": 23,
+          "grade3PlusPct": 6,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+          "note": "Pancreatic NET phase 3 (n=83), US label"
+        }
+      ],
+      "access": [],
+      "regulatoryEvents": [
+        {
+          "date": "2006-01-26",
+          "type": "accelerated-approval",
+          "region": "US",
+          "note": "Accelerated approval on a surrogate endpoint, with a confirmatory trial required.",
+          "indication": "Advanced renal cell carcinoma"
+        },
+        {
+          "date": "2007-02-02",
+          "type": "conversion",
+          "region": "US",
+          "note": "Confirmed: the accelerated approval of 2006 converted to traditional approval 1.0 year after it was granted.",
+          "indication": "Advanced renal cell carcinoma"
+        }
+      ]
+    },
+    {
+      "id": "palonosetron",
+      "kind": "drug",
+      "name": "Palonosetron",
+      "aka": [
+        "Posfrea"
+      ],
+      "tldr": "Palonosetron (Aloxi) is a long-acting anti-sickness injection given once before chemotherapy; a single dose can cover both the first day and the delayed nausea that follows.",
+      "summary": "Palonosetron was approved by the FDA in July 2003 for prevention of acute and delayed nausea and vomiting with moderately emetogenic chemotherapy and acute nausea and vomiting with highly emetogenic chemotherapy, on randomised trials against ondansetron and dolasetron in which a single 0.25 mg dose was non-inferior in the acute phase and, in the two moderately emetogenic trials, gave higher complete-response rates in the delayed phase (24 to 120 hours); the label notes that superiority over other 5-HT3 antagonists in the acute phase has not been adequately shown. Post-operative nausea (2008) and a paediatric indication from one month of age (2014) followed. The EU authorised Aloxi on 22 March 2005. Drugs@FDA now lists the Aloxi brand as discontinued in the US, with a determination that this was not for safety or effectiveness reasons. Posfrea and generic palonosetron injections are approved to prevent nausea and vomiting after chemotherapy. For adults, Posfrea and some generic injections also carry an indication to prevent nausea and vomiting after surgery. The US label for generic injection ANDA206802 includes this use, while ANDA206801 lists chemotherapy-related use only. It is the 5-HT3 partner in the Akynzeo fixed combination with netupitant. The 2016 MASCC/ESMO update on moderately emetogenic chemotherapy concluded that it was not possible to suggest a specific 5-HT3 antagonist for acute emesis. Headache and constipation are the main adverse effects in chemotherapy use; in chemotherapy trials its effects on the QT interval were comparable to ondansetron and dolasetron, and a thorough QT study found no clinically relevant prolongation.",
+      "status": "approved",
+      "asOf": "2026-12-22",
+      "wikipedia": "https://en.wikipedia.org/wiki/Palonosetron",
+      "links": [
+        {
+          "label": "US label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=palonosetron"
+        },
+        {
+          "label": "NCI drug page",
+          "url": "https://www.cancer.gov/about-cancer/treatment/drugs/palonosetronhydrochloride"
+        },
+        {
+          "label": "EPAR",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aloxi"
+        },
+        {
+          "label": "MASCC/ESMO 2016: moderately emetogenic chemotherapy",
+          "url": "https://doi.org/10.1007/s00520-016-3365-1"
+        },
+        {
+          "label": "Posfrea US label",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13a201ba-c86d-48c5-a0e1-a3e0b4e6a2a7"
+        },
+        {
+          "label": "Palonosetron injection (ANDA206801) US label",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b93fae8e-2b76-421e-95bc-ba08c211a7ea"
+        },
+        {
+          "label": "Palonosetron injection (ANDA206802) US label",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9132366b-b808-46c9-b167-c1900bc116b3"
+        }
+      ],
+      "tags": [
+        "nci-list",
+        "supportive"
+      ],
+      "related": [
+        "netupitant-palonosetron",
+        "ondansetron",
+        "antiemetic-prophylaxis-by-emetic-risk",
+        "paediatric-chemotherapy-nausea-vomiting-prevention"
+      ],
+      "cancers": [],
+      "sections": [],
+      "technologies": [
+        "antiemetic-therapy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [
+        "helsinn",
+        "eisai"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "nct06904235"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "brand": "Aloxi",
+      "modality": "Second-generation 5-HT3 receptor antagonist (antiemetic)",
+      "supportive": true,
+      "mechanism": "High-affinity 5-HT3 antagonist with a half-life of about 40 hours that, in laboratory studies, also triggered receptor internalisation and inhibited crosstalk with NK1 signalling, which is thought to explain its effect on delayed emesis.",
+      "approvals": [
+        {
+          "region": "US",
+          "year": 2003,
+          "indication": "Acute and delayed nausea and vomiting with moderately emetogenic chemotherapy; acute with highly emetogenic chemotherapy (paediatric from 1 month added 2014)"
+        },
+        {
+          "region": "EU",
+          "year": 2005,
+          "indication": "Prevention of chemotherapy-induced nausea and vomiting (Aloxi)"
+        }
+      ],
+      "mechanismSteps": [],
+      "toxicity": [],
+      "access": [],
+      "regulatoryEvents": []
+    },
+    {
+      "id": "octreotide-lanreotide",
+      "kind": "drug",
+      "name": "Somatostatin analogues (octreotide, lanreotide)",
+      "aka": [
+        "Octreotide",
+        "Lanreotide",
+        "Octreotide LAR",
+        "Somatostatin analogue"
+      ],
+      "tldr": "Octreotide and lanreotide can relieve symptoms caused by hormones from neuroendocrine tumours. Lanreotide is also approved in the US to delay progression of certain advanced digestive tract and pancreatic neuroendocrine tumours.",
+      "summary": "Octreotide (1988) controls carcinoid syndrome; PROMID (2009) showed octreotide LAR delays progression in midgut NETs (TTP 14.3 vs 6.0 months); CLARINET (2014) showed lanreotide improves PFS across enteropancreatic NETs (median not reached vs 18 months, HR 0.47). Only lanreotide carries a US indication to improve progression-free survival; the US octreotide LAR label covers symptom control and says its effect on tumour growth has not been determined. Standard first-line antiproliferative therapy for SSTR-positive grade 1-2 disease; also premedication against carcinoid crisis (both from guidelines; the ESMO guideline text could not be re-read on 18 November 2026).",
+      "status": "approved",
+      "asOf": "2026-12-22",
+      "wikipedia": "https://en.wikipedia.org/wiki/Octreotide",
+      "links": [
+        {
+          "label": "FDA label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Somatostatin%20analogues"
+        },
+        {
+          "label": "Sandostatin LAR Depot US label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0b7fe9e-7000-4b79-ba3b-291ce92c14f9"
+        },
+        {
+          "label": "Somatuline Depot US label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d"
+        },
+        {
+          "label": "Patient education sheet (ONS, NCODA, HOPA and ACCC): Octreotide",
+          "url": "https://ncoda.org/pes/octreotide/"
+        },
+        {
+          "label": "Patient education sheet (ONS, NCODA, HOPA and ACCC): Lanreotide",
+          "url": "https://ncoda.org/pes/lanreotide/"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "malignant-bowel-obstruction"
+      ],
+      "cancers": [
+        "neuroendocrine",
+        "small-intestinal-net",
+        "pancreatic-net",
+        "lung-net",
+        "thymoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [
+        "sstr2"
+      ],
+      "drugs": [],
+      "companies": [
+        "novartis",
+        "ipsen"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "carcinoid-syndrome",
+        "prrt-term"
+      ],
+      "trials": [
+        "promid",
+        "clarinet",
+        "netter-1"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "brand": "Sandostatin LAR, Somatuline Depot",
+      "modality": "Peptide hormone analogue (SSTR2 agonist)",
+      "mechanism": "SSTR2/5 agonism suppresses hormone secretion and proliferation; PROMID and CLARINET established the antiproliferative effect.",
+      "approvals": [
+        {
+          "region": "US",
+          "year": 1988,
+          "indication": "Carcinoid syndrome symptoms (octreotide)"
+        },
+        {
+          "region": "US",
+          "year": 2014,
+          "indication": "Unresectable GEP-NETs to improve PFS (lanreotide)"
+        }
+      ],
+      "mechanismSteps": [
+        "Binds SSTR2 on tumour cell",
+        "Inhibits adenylyl cyclase and hormone exocytosis",
+        "Cell-cycle arrest via SHP-1/SHP-2 phosphatases",
+        "Symptom relief within days; growth slowing over months"
+      ],
+      "dosing": {
+        "route": "Deep subcutaneous or intramuscular depot",
+        "schedule": "Lanreotide for gastroenteropancreatic neuroendocrine tumours is given as 120 mg by deep subcutaneous injection every 4 weeks. For carcinoid symptoms, the US octreotide label starts with short-acting injections under the skin. Patients who respond and tolerate them can switch to 20 mg of the long-acting form by intramuscular injection every 4 weeks. Short-acting injections continue for at least 2 weeks after the first depot dose. After 2 months, the depot dose can be adjusted between 10 and 30 mg according to symptom control.",
+        "monitoring": "Gallstones, glucose, vitamin B12"
+      },
+      "toxicity": [
+        {
+          "event": "Diarrhoea",
+          "anyGradePct": 26,
+          "source": "https://doi.org/10.1056/NEJMoa1316158",
+          "note": "CLARINET, lanreotide, treatment-related (9% with placebo)"
+        },
+        {
+          "event": "Cholelithiasis",
+          "anyGradePct": 14,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d",
+          "note": "CLARINET (Study 3), lanreotide 120 mg (n=101), US label (7% with placebo); severe in 1%"
+        },
+        {
+          "event": "Hyperglycaemia",
+          "anyGradePct": 14,
+          "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d",
+          "note": "CLARINET (Study 3), lanreotide 120 mg, US label (5% with placebo)"
+        }
+      ],
+      "access": [],
+      "regulatoryEvents": []
+    },
+    {
+      "id": "cyclophosphamide",
+      "kind": "drug",
+      "name": "Cyclophosphamide",
+      "aka": [],
+      "tldr": "Cyclophosphamide is an alkylating chemotherapy that damages DNA in dividing cells. It is part of CHOP for lymphoma, AC for breast cancer and VAC for childhood sarcomas, clears lymphocytes before CAR-T and prevents graft-versus-host disease after transplant; bladder bleeding, infertility and secondary leukaemia are its harms.",
+      "summary": "Approved 1959. Backbone of CHOP/R-CHOP, AC/TC (breast), VDC/IE (Ewing), VAC (rhabdomyosarcoma), CVP, hyper-CVAD, EMA-CO; lymphodepletion before CAR-T; post-transplant cyclophosphamide for GVHD prophylaxis; low-dose metronomic use. Toxicities: myelosuppression, haemorrhagic cystitis (mesna), infertility, secondary leukaemia, cardiotoxicity at high dose. The US injection label warns that urinary tract toxicity can be fatal. It lists urinary outflow obstruction as a contraindication and describes hydration and frequent bladder emptying to reduce bladder toxicity.",
+      "status": "approved",
+      "asOf": "2026-12-22",
+      "wikipedia": "https://en.wikipedia.org/wiki/Cyclophosphamide",
+      "links": [
+        {
+          "label": "Cyclophosphamide injection, US prescribing information (BluePoint)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0afd2cc7-09e6-481a-afea-9d2e3742da46"
+        },
+        {
+          "label": "Label (DailyMed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=cyclophosphamide"
+        },
+        {
+          "label": "Patient education sheet (ONS, NCODA, HOPA and ACCC): Cyclophosphamide Given by Infusion",
+          "url": "https://ncoda.org/pes/cyclophosphamide-given-by-infusion/"
+        },
+        {
+          "label": "Patient education sheet (ONS, NCODA, HOPA and ACCC): Cyclophosphamide",
+          "url": "https://ncoda.org/pes/cyclophosphamide/"
+        }
+      ],
+      "subjectArticles": [
+        {
+          "title": "Impact of the addition of carboplatin and/or bevacizumab to neoadjuvant once-per-week paclitaxel followed by dose-dense doxorubicin and cyclophosphamide on pathologic complete response rates in stage II to III triple-negative breast cancer: CALGB 40603 (Alliance).",
+          "pmid": "25092775",
+          "doi": "10.1200/jco.2014.57.0572",
+          "pmcid": "PMC4268249",
+          "publicationTypes": [
+            "Clinical Trial, Phase II",
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Randomized Controlled Trial",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "indexedStudyTerms": [
+            "Humans"
+          ],
+          "basis": "title",
+          "term": "cyclophosphamide"
+        },
+        {
+          "title": "Intense dose-dense epirubicin, paclitaxel, cyclophosphamide versus weekly paclitaxel, liposomal doxorubicin (plus carboplatin in triple-negative breast cancer) for neoadjuvant treatment of high-risk early breast cancer (GeparOcto-GBG 84): A randomised phase III trial.",
+          "pmid": "30528802",
+          "doi": "10.1016/j.ejca.2018.10.015",
+          "publicationTypes": [
+            "Clinical Trial, Phase III",
+            "Comparative Study",
+            "Research Support, Non-U.S. Gov't",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Journal Article"
+          ],
+          "indexedStudyTerms": [
+            "Humans"
+          ],
+          "basis": "title",
+          "term": "cyclophosphamide"
+        },
+        {
+          "title": "MERTK inhibition cooperates with immunomodulatory cyclophosphamide to induce CXCL9⁺ monocyte-macrophage programming and durable anti-tumor immunity in triple negative breast cancer",
+          "doi": "10.64898/2026.02.04.703648",
+          "publicationTypes": [
+            "Preprint"
+          ],
+          "basis": "title",
+          "term": "cyclophosphamide"
+        },
+        {
+          "title": "Predictive Markers of Response to Neoadjuvant Durvalumab with Nab-Paclitaxel and Dose-Dense Doxorubicin/Cyclophosphamide in Basal-Like Triple-Negative Breast Cancer.",
+          "pmid": "35377948",
+          "doi": "10.1158/1078-0432.ccr-21-3215",
+          "pmcid": "PMC9464605",
+          "publicationTypes": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Randomized Controlled Trial",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "indexedStudyTerms": [
+            "Humans"
+          ],
+          "basis": "title",
+          "term": "Cyclophosphamide"
+        }
+      ],
+      "tags": [
+        "gap-fill",
+        "generic",
+        "who-essential"
+      ],
+      "related": [
+        "mesna",
+        "allo-hct-gvhd-prophylaxis",
+        "antiemetic-prophylaxis-by-emetic-risk",
+        "car-t-bridging",
+        "car-t-lymphodepletion",
+        "hazardous-drug-handling-in-clinical-areas",
+        "irae-pneumonitis",
+        "oral-anticancer-medicines-at-home",
+        "scalp-cooling-during-chemotherapy"
+      ],
+      "cancers": [
+        "dlbcl",
+        "breast-hr-positive",
+        "tnbc",
+        "ewing-sarcoma",
+        "rhabdomyosarcoma",
+        "neuroblastoma",
+        "all-leukemia",
+        "multiple-myeloma",
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [
+        "cytotoxic-chemotherapy",
+        "car-t",
+        "allogeneic-hsct"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "dbcg-82bc",
+        "nct06097364",
+        "nct04529772",
+        "nct06717347",
+        "nct06911502",
+        "nct06413498",
+        "nct06091865",
+        "nct06091254",
+        "nct06045806",
+        "nct05888493",
+        "nct05371093",
+        "nct03407144",
+        "nct04663347",
+        "nct04542824",
+        "nct06480565",
+        "nct04792489",
+        "nct06253663",
+        "nct07124936",
+        "nct03709680",
+        "nct05826535",
+        "nct05201248",
+        "nct07589543",
+        "nct04920617",
+        "nct07730515",
+        "nct07510815",
+        "nct07617753",
+        "nct03907852",
+        "nct07149857",
+        "nct07617805",
+        "nct06119685",
+        "nct07480928",
+        "nct05283720",
+        "nct04245839",
+        "nct03836352",
+        "nct06093841",
+        "nct07627711",
+        "nct04836507",
+        "nct06564038",
+        "nct07500220",
+        "nct07627698",
+        "nct07641036",
+        "nct04416984",
+        "nct03725059",
+        "nct07523529",
+        "nct07502287",
+        "nct05624554",
+        "nct05999994",
+        "nct06389006",
+        "nct06966700",
+        "nct06797635",
+        "nct06112379",
+        "nct05406401",
+        "nct07598955",
+        "nct04623541",
+        "nct06890884",
+        "nct05673785",
+        "nct04390399",
+        "nct06500273",
+        "nct06947967",
+        "nct06425302",
+        "nct07551362",
+        "nct06072612",
+        "eclipse"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-oner-cps-eg-score-prognosis-tnbc-neoadjuvant-bmc-cancer-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "brand": "Cytoxan / Endoxan",
+      "modality": "Alkylating agent (oxazaphosphorine prodrug)",
+      "mechanism": "Activated by hepatic cytochrome P450 enzymes, CYP2B6 among them, to 4-hydroxycyclophosphamide/phosphoramide mustard, which cross-links DNA; acrolein by-product causes bladder toxicity.",
+      "approvals": [
+        {
+          "region": "US",
+          "year": 1959,
+          "indication": "Lymphomas, leukaemias, multiple myeloma, breast, ovarian, neuroblastoma, retinoblastoma and other cancers"
+        }
+      ],
+      "mechanismSteps": [],
+      "toxicity": [],
+      "access": [],
+      "regulatoryEvents": []
+    }
+  ]
+}

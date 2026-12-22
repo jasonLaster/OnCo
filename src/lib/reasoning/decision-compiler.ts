@@ -706,7 +706,10 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     homeOf.set(o.id, m);
   }
   const allOptions = [...optionById.values()];
-  const distinguishing = DIMENSION_NAMES.filter(d => models.some(m => distinguishingDimensions(m).includes(d)));
+  // Each model scan already visits every dimension. Take the union once
+  // and retain schema order when combining multiple models.
+  const distinguished = new Set(models.flatMap(distinguishingDimensions));
+  const distinguishing = DIMENSION_NAMES.filter(d => distinguished.has(d));
   const derivedQs = config.derived ?? [];
   const nQ = config.questions.length;
   const owner = new Map<Dimension, number>();

@@ -31,14 +31,19 @@ const MAX_DRIFT = 0.2;
 
 /** Recorded 2026-09-25, after the gauge review that followed the 12,400-to-18,160 growth. */
 const RECORDED: Array<{ id: string; total: number; label: string }> = [
+  // 22 December 2026 review of the twelve rows that had drifted. The all-record gauges (sources, backlinks, orphans, tldr,
+  // summary, stale, reviewed, simple, translations, provenance) ask about every record, so the trial and paper records
+  // ingested since 4 November belong in them: 22,343 to 28,197, and 21,770 to 28,177 where a gauge leaves some kinds out.
+  // trial-outcomes, 1,545 to 1,909: finished trials from the registry ingests, the kind it asks about. citations, 3,951 to
+  // 5,455: papers behind the December evidence pools, each a paper record with reported results. No label or target changed.
   // 4 November 2026, census fill rounds: the corpus grew to 22,343 records (hospices, coalitions, scoring systems, complementary
   // products, hereditary syndromes, screening, registries, laws), 900 technologies with drawings and 3,154 organisations. These are
   // the kinds each gauge asks about, so the denominators grow; no target changed.
-  { id: "sources", total: 22343, label: "Records with a primary source" },
-  { id: "backlinks", total: 21770, label: "Records with three or more relations" },
-  { id: "orphans", total: 21770, label: "Records something links to" },
-  { id: "tldr", total: 22343, label: "TL;DRs that are full sentences" },
-  { id: "summary", total: 22343, label: "Summaries of 300 characters or more" },
+  { id: "sources", total: 28197, label: "Records with a primary source" },
+  { id: "backlinks", total: 28177, label: "Records with three or more relations" },
+  { id: "orphans", total: 28177, label: "Records something links to" },
+  { id: "tldr", total: 28197, label: "TL;DRs that are full sentences" },
+  { id: "summary", total: 28197, label: "Summaries of 300 characters or more" },
   { id: "cancer-depth", total: 453, label: "Cancers that reach a deep dive, their own or the parent's" },
   // 11 November 2026: the supportive care gap round (src/data/supportive-care-gaps-2026-11.ts) added 43 medicines used in cancer
   // care (anticoagulants, antiemetics, opioids, antibiotics, anaesthetics). They are approved products, the kind these gauges ask
@@ -62,7 +67,7 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // 1,223 to 1,545 on 30 November 2026: the registry rounds of November and the DIPG deep dive, whose census of every
   // interventional trial in diffuse intrinsic pontine glioma added completed, negative and stopped trials. A finished trial
   // is exactly what this gauge asks about, so the denominator grows; no target changed.
-  { id: "trial-outcomes", total: 1545, label: "Trials with structured outcomes, or with no results in public" },
+  { id: "trial-outcomes", total: 1909, label: "Trials with structured outcomes, or with no results in public" },
   // 700 to 1,033 on 4 November 2026: the institution gap round added records for the cancer charities, academic
   // centres, children's hospitals and national cancer societies on seven outside registers (IRS, Charity Commission,
   // AACI, Children's Oncology Group, National Cancer Grid, Japan's health ministry, UICC). Each is an institution page
@@ -94,12 +99,12 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // glossary rounds since. A reader of a rare disease wants the long version as much as for any term, so they are the
   // population this gauge asks about; their lookups come with the next scripts/fetch-term-wikipedia.ts run.
   { id: "term-wikipedia", total: 2101, label: "Terms with a Wikipedia link, or checked and found to have none" },
-  { id: "stale", total: 22343, label: "Records checked in the last 60 days" },
+  { id: "stale", total: 28197, label: "Records checked in the last 60 days" },
   { id: "kind-size", total: 18, label: "Open kinds with 25 or more records" },
-  { id: "reviewed", total: 21770, label: "Records a named human reviewer has signed off" },
-  { id: "simple", total: 22343, label: "Records with a simple explanation" },
-  { id: "translations", total: 22343, label: "Records with a TL;DR in all eight languages" },
-  { id: "provenance", total: 22343, label: "Records with git provenance" },
+  { id: "reviewed", total: 28177, label: "Records a named human reviewer has signed off" },
+  { id: "simple", total: 28197, label: "Records with a simple explanation" },
+  { id: "translations", total: 28197, label: "Records with a TL;DR in all eight languages" },
+  { id: "provenance", total: 28197, label: "Records with git provenance" },
   // 3,798 to 4,561 on 4 November 2026: the 282 pipeline products and 14 targets released with the lighter engine pages,
   // and the drugs added by the startup monitors and the coverage lists. They are drugs and targets, which is what this
   // gauge asks about, so the denominator grows; their Europe PMC snapshots come with the next fetch:research run.
@@ -110,7 +115,7 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // 3,094 to 3,951 on 11 December 2026: the papers curated for the 33 structured clinical reasoning slices, the
   // article-ingestion backfills and the full-text evidence rounds. All are key papers, the population this gauge asks
   // about, so the denominator grows; the label, target and drift threshold are unchanged.
-  { id: "citations", total: 3951, label: "Key papers with a citation count" },
+  { id: "citations", total: 5455, label: "Key papers with a citation count" },
   // 11 November 2026: the supportive care gap round (src/data/supportive-care-gaps-2026-11.ts) added 43 medicines used in cancer
   // care (anticoagulants, antiemetics, opioids, antibiotics, anaesthetics). They are approved products, the kind these gauges ask
   // about, so the denominators grow with them; no target changed.

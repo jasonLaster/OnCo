@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { SchemaCatalogSnapshot } from "../api";
 import type { DocSectionHeading } from "./docsHtml";
 import {
   ENDPOINTS_BY_FAMILY,
@@ -75,7 +76,13 @@ function EnumSummaryTable({ groups }: { groups: readonly SchemaEnumGroup[] }) {
   );
 }
 
-function EnumGroupSection({ group }: { group: SchemaEnumGroup }) {
+function EnumGroupSection({
+  group,
+  usage,
+}: {
+  group: SchemaEnumGroup;
+  usage?: Record<string, number>;
+}) {
   return (
     <section className="cd-enum-section" aria-labelledby={group.id}>
       <h2 id={group.id}>
@@ -85,35 +92,58 @@ function EnumGroupSection({ group }: { group: SchemaEnumGroup }) {
         {group.description} Source: <code>{group.source}</code>.
       </p>
       <ul className="cd-enum-chips">
-        {group.values.map(val => (
-          <li key={val}>
-            <code>{val}</code>
-          </li>
-        ))}
+        {group.values.map(val => {
+          const count = usage?.[val];
+          return (
+            <li key={val}>
+              <code>
+                {val}
+                {typeof count === "number" && (
+                  <span className="cd-chip-usage"> · {count.toLocaleString()}</span>
+                )}
+              </code>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
 }
 
-export function SchemaEntitiesDoc() {
+export function SchemaEntitiesDoc({
+  schemaCatalog,
+}: {
+  schemaCatalog?: SchemaCatalogSnapshot | null;
+}) {
   const totalValues = ENTITY_ENUMS.reduce((sum, g) => sum + g.values.length, 0);
+  const usageByGroup: Record<string, Record<string, number> | undefined> = {
+    kinds: schemaCatalog?.usage.kinds,
+    statuses: schemaCatalog?.usage.statuses,
+  };
   return (
     <div className="cd-rich">
       <p className="cd-lede-inline">
         The main allowed constants for top-level <a href="/docs/schema#record">records (entities)</a>, target annotations
         and care protocols: <strong>{ENTITY_ENUMS.length} constant sets</strong> totalling{" "}
         <strong>{totalValues} values</strong>, copied from <code>src/lib/kinds.ts</code>.
+        {schemaCatalog && (
+          <> Live corpus counts synced from Convex across <strong>{schemaCatalog.totals.entities.toLocaleString()}</strong> records.</>
+        )}
       </p>
       <h2 id="summary">Overview</h2>
       <EnumSummaryTable groups={ENTITY_ENUMS} />
       {ENTITY_ENUMS.map(g => (
-        <EnumGroupSection key={g.id} group={g} />
+        <EnumGroupSection key={g.id} group={g} usage={usageByGroup[g.id]} />
       ))}
     </div>
   );
 }
 
-export function SchemaPopulationsDoc() {
+export function SchemaPopulationsDoc({
+  schemaCatalog,
+}: {
+  schemaCatalog?: SchemaCatalogSnapshot | null;
+}) {
   const [query, setQuery] = useState("");
   const totalDimensionValues = useMemo(
     () => SITUATION_DIMENSIONS.reduce((sum, d) => sum + d.values.length, 0),
@@ -128,6 +158,10 @@ export function SchemaPopulationsDoc() {
         d.values.some(v => v.toLowerCase().includes(q)),
     );
   }, [query]);
+  const dimUsage = schemaCatalog?.usage.situationDimensions;
+  const usageByGroup: Record<string, Record<string, number> | undefined> = {
+    "group-bases": schemaCatalog?.usage.groupBases,
+  };
 
   return (
     <div className="cd-rich">
@@ -150,7 +184,7 @@ export function SchemaPopulationsDoc() {
       </p>
 
       {POPULATION_ENUMS.map(g => (
-        <EnumGroupSection key={g.id} group={g} />
+        <EnumGroupSection key={g.id} group={g} usage={usageByGroup[g.id]} />
       ))}
 
       <section className="cd-enum-section" aria-labelledby="situation-dimensions">
@@ -185,6 +219,7 @@ export function SchemaPopulationsDoc() {
               <tr>
                 <th>Dimension</th>
                 <th style={{ textAlign: "right" }}>Values</th>
+                {dimUsage && <th style={{ textAlign: "right" }}>In corpus</th>}
                 <th>Allowed values</th>
               </tr>
             </thead>
@@ -195,6 +230,11 @@ export function SchemaPopulationsDoc() {
                     <code>{dim.name}</code>
                   </td>
                   <td style={{ textAlign: "right" }}>{dim.values.length}</td>
+                  {dimUsage && (
+                    <td style={{ textAlign: "right" }}>
+                      {(dimUsage[dim.name] ?? 0).toLocaleString()}
+                    </td>
+                  )}
                   <td>
                     <span className="cd-enum-inline-list">
                       {dim.values.map(v => (
@@ -212,9 +252,18 @@ export function SchemaPopulationsDoc() {
   );
 }
 
-export function SchemaResultsDoc() {
+export function SchemaResultsDoc({
+  schemaCatalog,
+}: {
+  schemaCatalog?: SchemaCatalogSnapshot | null;
+}) {
   const families = Object.entries(ENDPOINTS_BY_FAMILY);
   const totalEndpoints = families.reduce((sum, [, xs]) => sum + xs.length, 0);
+  const epUsage = schemaCatalog?.usage.endpoints;
+  const usageByGroup: Record<string, Record<string, number> | undefined> = {
+    "paper-result-kinds": schemaCatalog?.usage.paperResultKinds,
+    "time-origins": schemaCatalog?.usage.timeOrigins,
+  };
 
   return (
     <div className="cd-rich">
@@ -228,7 +277,7 @@ export function SchemaResultsDoc() {
       <EnumSummaryTable groups={RESULT_ENUMS} />
 
       {RESULT_ENUMS.map(g => (
-        <EnumGroupSection key={g.id} group={g} />
+        <EnumGroupSection key={g.id} group={g} usage={usageByGroup[g.id]} />
       ))}
 
       <section className="cd-enum-section" aria-labelledby="canonical-endpoints">
@@ -261,9 +310,17 @@ export function SchemaResultsDoc() {
                   </td>
                   <td>
                     <span className="cd-enum-inline-list">
-                      {eps.map(ep => (
-                        <code key={ep}>{ep}</code>
-                      ))}
+                      {eps.map(ep => {
+                        const count = epUsage?.[ep];
+                        return (
+                          <code key={ep}>
+                            {ep}
+                            {typeof count === "number" && (
+                              <span className="cd-chip-usage"> · {count.toLocaleString()}</span>
+                            )}
+                          </code>
+                        );
+                      })}
                     </span>
                   </td>
                 </tr>
@@ -276,8 +333,19 @@ export function SchemaResultsDoc() {
   );
 }
 
-export function SchemaReasoningDoc() {
+export function SchemaReasoningDoc({
+  schemaCatalog,
+}: {
+  schemaCatalog?: SchemaCatalogSnapshot | null;
+}) {
   const totalValues = REASONING_ENUMS.reduce((sum, g) => sum + g.values.length, 0);
+  const usageByGroup: Record<string, Record<string, number> | undefined> = {
+    "claim-kinds": schemaCatalog?.usage.claimKinds,
+    inferences: schemaCatalog?.usage.inferences,
+    "transfer-kinds": schemaCatalog?.usage.transferKinds,
+    "defeater-kinds": schemaCatalog?.usage.defeaterKinds,
+    "defeater-statuses": schemaCatalog?.usage.defeaterStatuses,
+  };
   return (
     <div className="cd-rich">
       <p className="cd-lede-inline">
@@ -288,7 +356,7 @@ export function SchemaReasoningDoc() {
       <h2 id="summary">Overview</h2>
       <EnumSummaryTable groups={REASONING_ENUMS} />
       {REASONING_ENUMS.map(g => (
-        <EnumGroupSection key={g.id} group={g} />
+        <EnumGroupSection key={g.id} group={g} usage={usageByGroup[g.id]} />
       ))}
     </div>
   );

@@ -146,7 +146,7 @@ function createMockDb() {
   return { ctx, tables, indexCalls, paginateCalls };
 }
 
-test("all 9 additive site tables are registered in schema without disturbing existing tables", () => {
+test("all 11 additive site tables are registered in schema without disturbing existing tables", () => {
   const expected = [
     "paperResultReviews",
     "enrolmentEnvelopes",
@@ -157,6 +157,8 @@ test("all 9 additive site tables are registered in schema without disturbing exi
     "trialSites",
     "targetEnrichments",
     "siteContent",
+    "backfillSidecars",
+    "backfillProvenance",
   ];
   expect(Object.keys(siteTables)).toEqual(expected);
   expect(site.SITE_TABLE_NAMES).toEqual(expected);

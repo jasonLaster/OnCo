@@ -214,6 +214,42 @@ export const SITE_TABLES = {
       payloadJson: requireAnyString(row, "payloadJson"),
     }),
   },
+  backfillSidecars: {
+    keyOf: row => row.pmid,
+    lookup: lookupSingle("backfillSidecars", "by_pmid", "pmid"),
+    optionalFields: [],
+    normalize: row => ({
+      pmid: requireString(row, "pmid"),
+      pmcid: requireString(row, "pmcid"),
+      model: requireString(row, "model"),
+      effort: requireString(row, "effort"),
+      entryCount: requireNumber(row, "entryCount"),
+      quotedCount: requireNumber(row, "quotedCount"),
+      sha256: requireString(row, "sha256"),
+      payloadJson: requireAnyString(row, "payloadJson"),
+    }),
+  },
+  backfillProvenance: {
+    keyOf: row => row.key,
+    lookup: lookupSingle("backfillProvenance", "by_key", "key"),
+    optionalFields: ["auditModel"],
+    normalize: row => {
+      const auditModel = optionalString(row, "auditModel");
+      return {
+        key: requireString(row, "key"),
+        pmid: requireString(row, "pmid"),
+        target: requireString(row, "target"),
+        entryId: requireString(row, "entryId"),
+        model: requireString(row, "model"),
+        effort: requireString(row, "effort"),
+        audit: requireString(row, "audit"),
+        ...(auditModel !== undefined && { auditModel }),
+        date: requireString(row, "date"),
+        sha256: requireString(row, "sha256"),
+        payloadJson: requireAnyString(row, "payloadJson"),
+      };
+    },
+  },
 };
 
 export const SITE_TABLE_NAMES = Object.keys(SITE_TABLES);

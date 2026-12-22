@@ -23,6 +23,7 @@ import {
   findDocPage,
   type DocPageMeta,
 } from "./docsData";
+import type { SchemaCatalogSnapshot } from "../api";
 import { DOCS_HTML_BY_SLUG, type DocSectionHeading } from "./docsHtml";
 import { IngestionBackfillSection } from "./docsBackfill";
 import { SchemaDoc } from "./docsSchema";
@@ -448,11 +449,13 @@ function DocsArticle({
   hash,
   activeSection,
   onSelectSection,
+  schemaCatalog,
 }: {
   doc: DocPageMeta;
   hash: string;
   activeSection: string | null;
   onSelectSection: (id: string) => void;
+  schemaCatalog?: SchemaCatalogSnapshot | null;
 }) {
   const [diagram, setDiagram] = useState<DiagramModalState | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -567,10 +570,10 @@ function DocsArticle({
           {isKernel && <KernelArchitectureSection />}
           {isCompiler && <CompilerArchitectureSection />}
           {doc.slug === "schema" && <SchemaDoc />}
-          {doc.slug === "schema/entities" && <SchemaEntitiesDoc />}
-          {doc.slug === "schema/populations" && <SchemaPopulationsDoc />}
-          {doc.slug === "schema/results-and-endpoints" && <SchemaResultsDoc />}
-          {doc.slug === "schema/claims-and-reasoning" && <SchemaReasoningDoc />}
+          {doc.slug === "schema/entities" && <SchemaEntitiesDoc schemaCatalog={schemaCatalog} />}
+          {doc.slug === "schema/populations" && <SchemaPopulationsDoc schemaCatalog={schemaCatalog} />}
+          {doc.slug === "schema/results-and-endpoints" && <SchemaResultsDoc schemaCatalog={schemaCatalog} />}
+          {doc.slug === "schema/claims-and-reasoning" && <SchemaReasoningDoc schemaCatalog={schemaCatalog} />}
           {doc.slug === "skills" && <SkillsOverviewDoc />}
           {doc.slug === "skills/use-onco-graph" && <SkillUseGraphDoc />}
           {doc.slug === "skills/mcp" && <SkillMcpDoc />}
@@ -616,7 +619,15 @@ function DocsArticle({
   );
 }
 
-export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
+export function DocsPage({
+  slug,
+  hash = "",
+  schemaCatalog,
+}: {
+  slug: string;
+  hash?: string;
+  schemaCatalog?: SchemaCatalogSnapshot | null;
+}) {
   const doc = slug ? findDocPage(slug) : undefined;
   const sections = doc?.sections ?? [];
   const [activeSection, setActiveSection] = useActiveSection(sections);
@@ -775,6 +786,7 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
             hash={hash}
             activeSection={activeSection}
             onSelectSection={setActiveSection}
+            schemaCatalog={schemaCatalog}
           />
         ) : (
           <article className="cd-article" aria-labelledby="doc-missing-title">

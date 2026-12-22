@@ -355,7 +355,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ) : route.view === "blog" ? (
           <BlogPage slug={route.blogSlug ?? ""} />
         ) : route.view === "docs" ? (
-          <DocsPage slug={route.docSlug ?? ""} hash={url.hash} />
+          <DocsPage slug={route.docSlug ?? ""} hash={url.hash} schemaCatalog={stats?.schemaCatalog ?? null} />
         ) : route.view === "entities" ? (
           route.entityId ? (
             <EntityDossier

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
 import * as paths from "./convex-root";
+import { backfillSidecar } from "./paper-results-v3";
 import {
   decodeConvexSafe,
   loadSiteTable,
@@ -15,6 +16,7 @@ import {
   siteAuxData,
   siteAuxFilesByPrefix,
   siteAuxObject,
+  siteBackfillSidecars,
   siteContentCategory,
   siteContentData,
   siteContentRow,
@@ -127,6 +129,8 @@ function createFixture(overrides: Partial<Record<SiteTableName, unknown[]>> = {}
         payloadJson: JSON.stringify({ deals: ["d1"] }),
       },
     ],
+    backfillSidecars: [],
+    backfillProvenance: [],
     ...overrides,
   };
 
@@ -362,4 +366,72 @@ test("aux helpers read single rows, chunked objects/arrays in slug order, and pr
     { name: "zeta", data: { total: 2 } },
   ]);
   expect(siteAuxFilesByPrefix("nonexistent")).toEqual([]);
+});
+
+test("backfillSidecar prefers a newer Git file over a stale Convex row and never swallows tampered optional tables", () => {
+  const staleSidecar = {
+    pmid: "28564564",
+    pmcid: "PMC5500001",
+    model: "mistral/mistral-5-flash",
+    effort: "low",
+    entries: [
+      {
+        target: "analysis",
+        id: "a1",
+        field: "timeOrigin",
+        value: "surgery",
+        basis: "quoted",
+        quote: "stale convex value",
+      },
+    ],
+  };
+  const fallbackOnlySidecar = {
+    pmid: "99999999",
+    pmcid: "PMC9999999",
+    model: "mistral/mistral-5-flash",
+    effort: "low",
+    entries: [],
+  };
+  const { root, cacheDir } = createFixture({
+    backfillSidecars: [
+      {
+        pmid: staleSidecar.pmid,
+        pmcid: staleSidecar.pmcid,
+        model: staleSidecar.model,
+        effort: staleSidecar.effort,
+        entryCount: 1,
+        quotedCount: 1,
+        sha256: "b1",
+        payloadJson: JSON.stringify(staleSidecar),
+      },
+      {
+        pmid: fallbackOnlySidecar.pmid,
+        pmcid: fallbackOnlySidecar.pmcid,
+        model: fallbackOnlySidecar.model,
+        effort: fallbackOnlySidecar.effort,
+        entryCount: 0,
+        quotedCount: 0,
+        sha256: "b2",
+        payloadJson: JSON.stringify(fallbackOnlySidecar),
+      },
+    ],
+  });
+  vi.spyOn(paths, "convexRoot").mockReturnValue(root);
+
+  // Newer Git file (e.g. a correction removing a wrong entry) overrides the stale Convex row.
+  const gitDir = join(root, "src/data/v3-backfill");
+  mkdirSync(gitDir, { recursive: true });
+  writeFileSync(
+    join(gitDir, "28564564.json"),
+    JSON.stringify({ ...staleSidecar, entries: [] }),
+  );
+  expect(backfillSidecar("28564564")?.entries).toEqual([]);
+
+  // When no Git file exists, falls back to the materialized Convex sidecar row.
+  expect(backfillSidecar("99999999")?.pmcid).toBe("PMC9999999");
+
+  // Tampered optional table throws rather than silently returning [].
+  resetSiteCache();
+  writeFileSync(join(cacheDir, "backfillSidecars.json"), "corrupted");
+  expect(() => siteBackfillSidecars()).toThrow(/mismatch/i);
 });

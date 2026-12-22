@@ -13,6 +13,8 @@
  */
 import { forgetSyncManifests, openSyncManifest } from "./sync-manifest";
 import { recordDownload } from "./shared-cache";
+import { buildSchemaCatalog } from "./schema-catalog";
+import { loadLocalBackfillProvenance, loadLocalBackfillSidecars } from "./backfill-sync";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -2436,6 +2438,19 @@ export async function buildCorpusInMemory() {
     slicesJson: JSON.stringify(sliceSummaries),
     claimFacetsJson: JSON.stringify(claimFacets),
     claimCheckpointsJson: JSON.stringify(claimCheckpoints),
+    schemaCatalogJson: JSON.stringify(
+      buildSchemaCatalog({
+        entities: entities.map(e => ({ kind: e.kind, status: e.status })),
+        paperResults: Object.values(paperResults).flat() as Array<{ kind?: string; groupBasis?: string; timeOrigin?: string }>,
+        claims: reasoning.argumentData.claims,
+        bindings: reasoning.argumentData.bindings,
+        cohorts: reasoning.argumentData.cohorts,
+        defeaters: reasoning.argumentData.defeaters,
+        decisionModels: reasoning.decisionModels,
+        backfillSidecars: loadLocalBackfillSidecars().length,
+        backfillProvenance: loadLocalBackfillProvenance().length,
+      }),
+    ),
   };
 
   console.log(

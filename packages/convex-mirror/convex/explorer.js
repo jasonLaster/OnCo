@@ -281,6 +281,7 @@ export const overview = query({
             evidenceCounts: JSON.parse(stats.evidenceCountsJson),
             slices: JSON.parse(stats.slicesJson),
             claimFacets: stats.claimFacetsJson ? JSON.parse(stats.claimFacetsJson) : null,
+            schemaCatalog: stats.schemaCatalogJson ? JSON.parse(stats.schemaCatalogJson) : null,
           }
         : null,
       tip: {
@@ -2500,6 +2501,7 @@ export const setStats = internalMutation({
     slicesJson: v.string(),
     claimFacetsJson: v.optional(v.string()),
     claimCheckpointsJson: v.optional(v.string()),
+    schemaCatalogJson: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const existing = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();

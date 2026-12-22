@@ -77,6 +77,31 @@ export const siteTableFields = {
     sha256: v.string(),
     payloadJson: v.string(),
   },
+
+  backfillSidecars: {
+    pmid: v.string(),
+    pmcid: v.string(),
+    model: v.string(),
+    effort: v.string(),
+    entryCount: v.number(),
+    quotedCount: v.number(),
+    sha256: v.string(),
+    payloadJson: v.string(),
+  },
+
+  backfillProvenance: {
+    key: v.string(),
+    pmid: v.string(),
+    target: v.string(),
+    entryId: v.string(),
+    model: v.string(),
+    effort: v.string(),
+    audit: v.string(),
+    auditModel: v.optional(v.string()),
+    date: v.string(),
+    sha256: v.string(),
+    payloadJson: v.string(),
+  },
 };
 
 export const siteTables = {
@@ -118,4 +143,13 @@ export const siteTables = {
   siteContent: defineTable(siteTableFields.siteContent)
     .index("by_slug", ["slug"])
     .index("by_category", ["category", "slug"]),
+
+  backfillSidecars: defineTable(siteTableFields.backfillSidecars)
+    .index("by_pmid", ["pmid"])
+    .index("by_model", ["model", "pmid"]),
+
+  backfillProvenance: defineTable(siteTableFields.backfillProvenance)
+    .index("by_key", ["key"])
+    .index("by_pmid", ["pmid", "key"])
+    .index("by_audit", ["audit", "pmid"]),
 };

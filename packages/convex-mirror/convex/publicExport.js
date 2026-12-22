@@ -17,6 +17,8 @@ export const SITE_EXPORT_TABLES = Object.freeze([
   "trialSites",
   "targetEnrichments",
   "siteContent",
+  "backfillSidecars",
+  "backfillProvenance",
 ]);
 
 const SITE_EXPORT_TABLE_SET = new Set(SITE_EXPORT_TABLES);

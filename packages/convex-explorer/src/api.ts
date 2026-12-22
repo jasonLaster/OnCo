@@ -195,6 +195,34 @@ export type ClaimSearchArgs = {
   offset?: number;
   limit?: number;
 };
+export type SchemaCatalogSnapshot = {
+  generatedAt: string;
+  usage: {
+    kinds: Record<string, number>;
+    statuses: Record<string, number>;
+    paperResultKinds: Record<string, number>;
+    groupBases: Record<string, number>;
+    timeOrigins: Record<string, number>;
+    endpoints: Record<string, number>;
+    claimKinds: Record<string, number>;
+    inferences: Record<string, number>;
+    transferKinds: Record<string, number>;
+    defeaterKinds: Record<string, number>;
+    defeaterStatuses: Record<string, number>;
+    situationDimensions: Record<string, number>;
+  };
+  totals: {
+    entities: number;
+    paperResults: number;
+    claims: number;
+    bindings: number;
+    cohorts: number;
+    defeaters: number;
+    decisionModels: number;
+    backfillSidecars?: number;
+    backfillProvenance?: number;
+  };
+};
 export type Stats = {
   commit: string;
   syncedAt: string;
@@ -219,6 +247,7 @@ export type Stats = {
   evidenceCounts: Counts;
   slices: Slice[];
   claimFacets?: ClaimFacets | null;
+  schemaCatalog?: SchemaCatalogSnapshot | null;
 };
 export type Edition = {
   seq: number;

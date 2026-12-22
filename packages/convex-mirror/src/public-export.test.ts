@@ -94,9 +94,9 @@ function createMockDb(seed: Record<string, Array<Record<string, unknown>>> = {})
   return { ctx, paginateCalls };
 }
 
-test("SITE_EXPORT_TABLES matches the exact 9 siteSchema tables", () => {
+test("SITE_EXPORT_TABLES matches the exact 11 siteSchema tables", () => {
   expect(publicExport.SITE_EXPORT_TABLES).toEqual(Object.keys(siteTables));
-  expect(publicExport.SITE_EXPORT_TABLES).toHaveLength(9);
+  expect(publicExport.SITE_EXPORT_TABLES).toHaveLength(11);
 });
 
 test("sitePage rejects private and non-allowlisted tables", async () => {
@@ -156,7 +156,7 @@ test("sitePage allows all 9 siteSchema tables, strips _id and _creationTime, and
   }
 
   // Verify clamping on numItems <= 500 and maximumBytesRead <= 6_000_000
-  expect(paginateCalls).toHaveLength(9);
+  expect(paginateCalls).toHaveLength(11);
   for (const call of paginateCalls) {
     expect(call.opts.numItems).toBe(500);
     expect(call.opts.maximumBytesRead).toBe(6_000_000);

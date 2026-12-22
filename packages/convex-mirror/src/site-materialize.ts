@@ -54,6 +54,8 @@ export const SITE_TABLE_SORTERS: Record<
   targetEnrichments: (a, b) => cmp(String(a.targetId), String(b.targetId)),
   siteContent: (a, b) =>
     cmp(String(a.category), String(b.category)) || cmp(String(a.slug), String(b.slug)),
+  backfillSidecars: (a, b) => cmp(String(a.pmid), String(b.pmid)),
+  backfillProvenance: (a, b) => cmp(String(a.pmid), String(b.pmid)) || cmp(String(a.key), String(b.key)),
 };
 
 export const SITE_TABLE_KEY_OF: Record<SiteTableName, (row: Record<string, unknown>) => string> = {
@@ -66,6 +68,8 @@ export const SITE_TABLE_KEY_OF: Record<SiteTableName, (row: Record<string, unkno
   trialSites: row => String(row.trialId),
   targetEnrichments: row => String(row.targetId),
   siteContent: row => `${String(row.category)}:${String(row.slug)}`,
+  backfillSidecars: row => String(row.pmid),
+  backfillProvenance: row => String(row.key),
 };
 
 type SitePageResponse = {

@@ -255,6 +255,7 @@ export const explorerTables = {
     slicesJson: v.string(),
     claimFacetsJson: v.optional(v.string()),
     claimCheckpointsJson: v.optional(v.string()),
+    schemaCatalogJson: v.optional(v.string()),
   }).index("by_key", ["key"]),
 
   explorerDecisions: defineTable({

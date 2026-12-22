@@ -1852,9 +1852,40 @@ describe("Evidence reader rendering", () => {
     expect(schemaHtml).toContain("/docs/schema/results-and-endpoints");
     expect(schemaHtml).toContain("/docs/schema/claims-and-reasoning");
 
-    const schemaEntitiesHtml = renderToStaticMarkup(<DocsPage slug="schema/entities" />);
+    const schemaEntitiesHtml = renderToStaticMarkup(
+      <DocsPage
+        slug="schema/entities"
+        schemaCatalog={{
+          generatedAt: "2026-12-22T00:00:00.000Z",
+          usage: {
+            kinds: { drug: 1234 },
+            statuses: { approved: 567 },
+            paperResultKinds: {},
+            groupBases: {},
+            timeOrigins: {},
+            endpoints: {},
+            claimKinds: {},
+            inferences: {},
+            transferKinds: {},
+            defeaterKinds: {},
+            defeaterStatuses: {},
+            situationDimensions: {},
+          },
+          totals: {
+            entities: 28000,
+            paperResults: 90000,
+            claims: 39000,
+            bindings: 37000,
+            cohorts: 9700,
+            defeaters: 38000,
+            decisionModels: 77,
+          },
+        }}
+      />,
+    );
     expect(schemaEntitiesHtml).toContain("Records and entities");
     expect(schemaEntitiesHtml).toContain("Entity kinds (KINDS)");
+    expect(schemaEntitiesHtml).toContain("1,234");
 
     const schemaPopulationsHtml = renderToStaticMarkup(<DocsPage slug="schema/populations" />);
     expect(schemaPopulationsHtml).toContain("Populations, cohorts and subgroups");

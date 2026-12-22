@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { convexEdition } from "./convex-edition";
 import { convexRoot } from "./convex-root";
-import { siteEnrolmentEnvelopes, sitePaperResultReviews } from "./convex-site";
+import { siteBackfillSidecar, siteEnrolmentEnvelopes, sitePaperResultReviews } from "./convex-site";
 import { graph } from "./graph";
 import { PaperResultSchema } from "./paper-result";
 import { PaperReviewSchema, type PaperReview } from "./paper-result-v2";
@@ -67,10 +67,13 @@ export function paperContextsV3(): Readonly<Record<string, PaperContext>> {
   return contexts;
 }
 
-/** The checked model readings of one paper, if any. */
+/** The checked model readings of one paper, if any. Git files win while backfill writes to Git; falls back to Convex site cache. */
 export function backfillSidecar(pmid: string): Sidecar | undefined {
-  const file = join(convexRoot(), "src/data/v3-backfill", pmid.replace(/\D/g, "") + ".json");
-  return existsSync(file) ? SidecarSchema.parse(JSON.parse(readFileSync(file, "utf8"))) : undefined;
+  const digits = pmid.replace(/\D/g, "");
+  const file = join(convexRoot(), "src/data/v3-backfill", digits + ".json");
+  if (existsSync(file)) return SidecarSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  const fromConvex = siteBackfillSidecar(digits);
+  return fromConvex ? SidecarSchema.parse(fromConvex) : undefined;
 }
 
 /** What one reader needs from the corpus. Tests substitute their own. */

@@ -23,7 +23,15 @@ export const SITE_TABLES = [
   "trialSites",
   "targetEnrichments",
   "siteContent",
+  "backfillSidecars",
+  "backfillProvenance",
 ] as const;
+
+/** Additive site tables that may be absent from older convex-site.lock.json files until synced. */
+export const OPTIONAL_SITE_TABLES = new Set<SiteTableName>([
+  "backfillSidecars",
+  "backfillProvenance",
+]);
 
 export type SiteTableName = (typeof SITE_TABLES)[number];
 
@@ -116,6 +124,31 @@ export type TargetEnrichmentRawRow = {
   payloadJson: string;
 };
 
+export type BackfillSidecarRawRow = {
+  pmid: string;
+  pmcid: string;
+  model: string;
+  effort: string;
+  entryCount: number;
+  quotedCount: number;
+  sha256: string;
+  payloadJson: string;
+};
+
+export type BackfillProvenanceRawRow = {
+  key: string;
+  pmid: string;
+  target: string;
+  entryId: string;
+  model: string;
+  effort: string;
+  audit: string;
+  auditModel?: string;
+  date: string;
+  sha256: string;
+  payloadJson: string;
+};
+
 const DIGEST_RE = /^[a-f0-9]{64}$/;
 
 function sha256Hex(buf: Buffer): string {
@@ -161,6 +194,7 @@ export function readSiteLock(root: string): SiteLock {
   let totalBytes = 0;
   for (const table of SITE_TABLES) {
     const meta = lock.tables[table];
+    if (!meta && OPTIONAL_SITE_TABLES.has(table)) continue;
     if (
       !meta ||
       !Number.isSafeInteger(meta.rows) ||
@@ -199,14 +233,16 @@ export function verifySiteManifest(dir: string, lock: SiteLock): void {
   ) {
     throw Error("Convex site manifest does not match lock");
   }
+  const expectedTables = SITE_TABLES.filter(table => Boolean(lock.tables[table]) || !OPTIONAL_SITE_TABLES.has(table));
   const manifestKeys = Object.keys(manifest.tables);
-  if (manifestKeys.length !== SITE_TABLES.length) {
+  if (manifestKeys.length !== expectedTables.length) {
     throw Error("Convex site manifest table count does not match lock");
   }
-  for (const table of SITE_TABLES) {
+  for (const table of expectedTables) {
     const expected = lock.tables[table];
     const actual = manifest.tables[table];
     if (
+      !expected ||
       !actual ||
       actual.rows !== expected.rows ||
       actual.bytes !== expected.bytes ||
@@ -327,6 +363,8 @@ export function resetSiteCache(): void {
   translationsCache = undefined;
   translationsByLangCache = undefined;
   reviewedTranslationsCache = undefined;
+  backfillSidecarsCache = undefined;
+  backfillProvenanceCache = undefined;
   simpleSummariesCache = undefined;
   trialSitesCache = undefined;
   targetEnrichmentsCache = undefined;
@@ -678,4 +716,39 @@ export function siteTargetEnrichments(): Record<string, unknown> {
     targetEnrichmentsCache = out;
   }
   return targetEnrichmentsCache;
+}
+
+function readOptionalCachedTable<T>(table: SiteTableName): T[] {
+  const root = convexRoot();
+  if (!existsSync(join(root, "convex-site.lock.json"))) return [];
+  const lock = readSiteLock(root);
+  if (!lock.tables[table]) return [];
+  return readCachedTable<T>(table);
+}
+
+let backfillSidecarsCache: Record<string, unknown> | undefined;
+let backfillProvenanceCache: BackfillProvenanceRawRow[] | undefined;
+
+export function siteBackfillSidecars(): Record<string, unknown> {
+  if (!backfillSidecarsCache) {
+    const rows = readOptionalCachedTable<BackfillSidecarRawRow>("backfillSidecars");
+    const out: Record<string, unknown> = {};
+    for (const row of rows) {
+      out[row.pmid] = JSON.parse(row.payloadJson);
+    }
+    backfillSidecarsCache = out;
+  }
+  return backfillSidecarsCache;
+}
+
+export function siteBackfillSidecar(pmid: string): unknown | undefined {
+  const map = siteBackfillSidecars();
+  return Object.hasOwn(map, pmid) ? map[pmid] : undefined;
+}
+
+export function siteBackfillProvenance(): BackfillProvenanceRawRow[] {
+  if (!backfillProvenanceCache) {
+    backfillProvenanceCache = readOptionalCachedTable<BackfillProvenanceRawRow>("backfillProvenance");
+  }
+  return backfillProvenanceCache;
 }

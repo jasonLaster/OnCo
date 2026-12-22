@@ -243,14 +243,14 @@ const DEFS: Def[] = [
   },
   {
     slug: "trials-by-enrolment", title: "Trials by enrolment", kind: "trial",
-    basis: "Trials ordered by the number of people their record says were enrolled, randomised, analysed or treated.",
+    basis: "Trials ordered by planned enrolment or the reported number enrolled, randomised, analysed or treated.",
     metricLabel: "Enrolment", contextLabel: "Phase and cancer",
     how: "Reads the enrolled field and the enrolledBasis field that says what the number counts (the registry figure by default, or the randomised, analysed, treated or registered population from the primary paper). Numbers from different bases are placed on one scale, so a registry total and a randomised count sit side by side. The context column gives the phase and the first cancer the trial names.",
     compute: (g) => {
       const trials = g.kind("trial");
       const rows = trials.filter((t) => t.enrolled).map((t) => {
         const c = t.cancers[0] ? g.get(t.cancers[0]) : undefined;
-        return base(t, t.enrolled!, enrolmentLabel(t.enrolled!, t.enrolledBasis), `${phaseLabel(t.phase)}${c ? ` · ${c.name}` : ""}`);
+        return base(t, t.enrolled!, enrolmentLabel(t.enrolled!, t.enrolledBasis, t.participation, t.nct), `${phaseLabel(t.phase)}${c ? ` · ${c.name}` : ""}`);
       });
       return { rows, coverage: cov(rows.length, trials.length, "trials carry an enrolment figure") };
     },

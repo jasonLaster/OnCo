@@ -516,7 +516,7 @@ function kindTabs(e: Entity): Tab[] {
           <Field label="Headline result">{e.result}</Field>
           <Field label="Started">{e.started && <span title={e.startedType ? `ClinicalTrials.gov marks this start date ${e.startedType}` : "Start date as ClinicalTrials.gov states it"}>{e.started}{e.startedType === "estimated" && <span className="text-xs text-muted"> (estimated)</span>}</span>}</Field>
           <Field label="Reported">{e.yearReported}</Field>
-          <Field label="Enrolled">{e.enrolled !== undefined && <span title={e.enrolledNote ?? undefined}>{enrolmentLabel(e.enrolled, e.enrolledBasis)}{e.enrolledNote && <span className="block text-xs text-muted mt-0.5">{e.enrolledNote}</span>}</span>}</Field>
+          <Field label="Enrolment">{e.enrolled !== undefined && <span title={e.enrolledNote ?? undefined}>{enrolmentLabel(e.enrolled, e.enrolledBasis, e.participation, e.nct)}{e.enrolledNote && <span className="block text-xs text-muted mt-0.5">{e.enrolledNote}</span>}</span>}</Field>
           <Field label="Replication">{e.replication}</Field>
         </div>),
         ...(e.outcomes.length ? [{ id: "outcomes", label: "Outcomes", count: e.outcomes.length, content: <div className="space-y-4"><TrialExplainer trial={e} /><TrialOutcomes t={e} /></div> }] : []),

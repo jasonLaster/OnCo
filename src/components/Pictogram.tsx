@@ -115,7 +115,7 @@ export function TrialOutcomes({ t }: { t: Trial }) {
   const sorted = [...t.outcomes].sort((a, b) => Number(!!b.primary) - Number(!!a.primary));
   return (
     <div className="space-y-4">
-      {t.enrolled && <p className="text-sm text-muted" title={t.enrolledNote ?? undefined}>{enrolmentLabel(t.enrolled, t.enrolledBasis)}.</p>}
+      {t.enrolled && <p className="text-sm text-muted" title={t.enrolledNote ?? undefined}>{enrolmentLabel(t.enrolled, t.enrolledBasis, t.participation, t.nct)}.</p>}
       <div className="grid gap-3 lg:grid-cols-2">{sorted.map((o, i) => <Pictogram key={i} o={o} />)}</div>
       <SurvivalCurves t={t} />
       <OutcomeTable t={t} />

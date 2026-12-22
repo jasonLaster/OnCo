@@ -1,0 +1,79 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "grade-33253641",
+  "wave": "correction",
+  "paperResults": {
+    "33253641": [
+      {
+        "kind": "reported-percentage",
+        "id": "p245-cs-severe",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p245-treated",
+        "endpoint": "Grade 3 or 4 adverse events of any cause",
+        "endpointType": "safety",
+        "population": "All CS-003 participants who received at least one dose, including those later excluded from efficacy analyses",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7988888/",
+          "text": "Grade 3 or 4 adverse events occurred in 29 (18%) of 157 patients, of whom only six (4%) had events that were study drug-related (two cases of micturition urgency, and one case each of bladder spasms, urinary incontinence, syncope, and hypertension)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "157 eligible patients were enrolled and received at least one dose of nadofaragene firadenovec."
+        },
+        "assessment": "During the study after the first dose",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 4
+        },
+        "groups": [
+          {
+            "group": "Nadofaragene firadenovec",
+            "percent": 18,
+            "numerator": 29,
+            "denominator": 157
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p245-cs-related",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p245-treated",
+        "endpoint": "Grade 3 or 4 drug-related adverse events",
+        "endpointType": "safety",
+        "population": "All CS-003 participants who received at least one dose, including those later excluded from efficacy analyses",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "safety",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7988888/",
+          "text": "Grade 3 or 4 adverse events occurred in 29 (18%) of 157 patients, of whom only six (4%) had events that were study drug-related (two cases of micturition urgency, and one case each of bladder spasms, urinary incontinence, syncope, and hypertension)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "157 eligible patients were enrolled and received at least one dose of nadofaragene firadenovec."
+        },
+        "assessment": "During the study after the first dose",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 4
+        },
+        "groups": [
+          {
+            "group": "Nadofaragene firadenovec",
+            "percent": 4,
+            "numerator": 6,
+            "denominator": 157
+          }
+        ]
+      }
+    ]
+  }
+}

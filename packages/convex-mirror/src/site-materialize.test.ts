@@ -191,3 +191,29 @@ test("fails closed when remote content differs from pinned lock without --write-
 
   await expect(materializeSite(changedClient.client, { root })).rejects.toThrow(/manifestSha256 mismatch/);
 });
+
+test("a new lock fetches only the tables an earlier materialization does not hold", async () => {
+  const root = makeTmpRoot();
+  const data = sampleDataset();
+  const first = await materializeSite(mockSiteClient(data, 50).client, { root, writeLock: true });
+  const lockFile = join(root, "convex-site.lock.json");
+  const before = readFileSync(lockFile, "utf8");
+
+  // The next dataset differs in one table; cut its lock in a second root.
+  data.siteSimpleSummaries.push({ entityId: "new-entity", text: "added", sha256: "ss3" });
+  const other = makeTmpRoot();
+  const next = await materializeSite(mockSiteClient(data, 50).client, { root: other, writeLock: true });
+  writeFileSync(lockFile, JSON.stringify(next.lock));
+  expect(before).not.toBe(readFileSync(lockFile, "utf8"));
+
+  const requested = new Set<unknown>();
+  const inner = mockSiteClient(data, 50).client;
+  const counting = Object.assign((async (op: string, args: Record<string, unknown>) => {
+    requested.add(args.table);
+    return inner(op, args);
+  }) as RpcClient, { endpoint: inner.endpoint, site: inner.site });
+  const second = await materializeSite(counting, { root });
+  expect([...requested]).toEqual(["siteSimpleSummaries"]);
+  expect(second.lock.manifestSha256).toBe(next.lock.manifestSha256);
+  expect(second.dir).not.toBe(first.dir);
+});

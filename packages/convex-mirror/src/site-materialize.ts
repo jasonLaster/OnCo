@@ -6,7 +6,7 @@
  *   bun run packages/convex-mirror/src/site-materialize.ts verify [--dir DIR]
  */
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -33,7 +33,7 @@ import {
   sha256Hex,
   type RpcClient,
 } from "./client";
-import { recordDownload, restoreShared, saveShared } from "./shared-cache";
+import { recordDownload, restoreShared, saveShared, sharedRoot } from "./shared-cache";
 
 function cmp(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
@@ -231,6 +231,19 @@ export async function fetchSiteTable(
   return rows;
 }
 
+function siteDirs(roots: string[]): string[] {
+  return roots.flatMap(root => existsSync(root) ? readdirSync(root).map(name => join(root, name)) : []);
+}
+
+function heldTable(dirs: string[], table: SiteTableName, meta: SiteTableMeta): string | undefined {
+  for (const dir of dirs) {
+    const file = join(dir, `${table}.json`);
+    if (!existsSync(file) || statSync(file).size !== meta.bytes) continue;
+    const json = readFileSync(file, "utf8");
+    if (sha256Hex(json) === meta.sha256) return json;
+  }
+}
+
 export async function materializeSite(
   client: RpcClient,
   opts: {
@@ -268,11 +281,21 @@ export async function materializeSite(
     }
   }
 
+  // A table whose pinned SHA-256 an earlier materialization already holds is not fetched again.
+  const earlier = pinned && !force ? siteDirs([
+    join(root, ".convex-edition", "site"),
+    ...(shouldEmitClient && sharedRoot() ? [join(sharedRoot()!, "site")] : []),
+  ]) : [];
+  let fetchedBytes = 0, fetchedRows = 0;
   const fetched = await mapPool(SITE_TABLES, opts.concurrency ?? 3, async table => {
+    const held = pinned && heldTable(earlier, table, pinned.tables[table]);
+    if (held) return { table, json: held, meta: pinned!.tables[table] };
     const rows = await fetchSiteTable(client, table);
     const json = canonical(JSON.parse(JSON.stringify(rows)));
     const bytes = Buffer.byteLength(json, "utf8");
     const sha256 = sha256Hex(json);
+    fetchedBytes += bytes;
+    fetchedRows += rows.length;
     return { table, json, meta: { rows: rows.length, bytes, sha256 } as SiteTableMeta };
   });
 
@@ -324,7 +347,7 @@ export async function materializeSite(
   if (writeLock) {
     atomicWrite(lockPath, lockText);
   }
-  recordDownload({ dataset: "site", sha: manifestSha256, bytes: totalBytes, rows: totalRows });
+  recordDownload({ dataset: "site", sha: manifestSha256, bytes: fetchedBytes, rows: fetchedRows });
   if (shouldEmitClient) {
     saveShared(join("site", manifestSha256), dir);
     ensureClientBundles(root, dir, pinned ?? lock, true);

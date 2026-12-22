@@ -51,6 +51,11 @@ under its lock hash ([guard](../../scripts/convex-download-guard.test.ts)). Loca
 `~/.cache/onco/convex-edition` (`ONCO_EDITION_CACHE=off` disables it), and each real download is appended to
 `~/.onco-modal/convex-downloads.jsonl`.
 
+A new edition or site lock does not mean a full download. Revision bodies are kept by SHA-256 and only new ones are
+fetched (a repeat export of Edition 59 went from 335 MB to 53 MB), by materialize, the publish readback and CI alike;
+site tables whose SHA-256 is unchanged are reused. `ONCO_BODY_STORE=off` reads every body back from the server. The
+Explorer sync likewise remembers its last hashes on this machine (`ONCO_SYNC_FULL_HASHES=1` reads them again).
+
 ## Follow-up operational items
 
 | Item | Notes |

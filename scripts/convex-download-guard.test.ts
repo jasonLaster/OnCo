@@ -19,9 +19,9 @@ describe("workflows restore the Convex cache before materializing", () => {
 
   it("the shared action keys each dataset on its own lock hash", () => {
     expect(action).toContain("key: convex-edition-v1-${{ steps.pins.outputs.edition }}");
-    expect(action).toContain("key: convex-site-v1-${{ steps.pins.outputs.site }}");
+    expect(action).toContain("key: convex-site-v2-${{ steps.pins.outputs.site }}");
     // Verification stays: a restored cache is checked against the lock like a download.
-    expect(action).toContain("run: npm run convex:materialize");
+    expect(action).toContain("npm run convex:materialize || status=$?");
   });
 
   it("every CI job that loads the corpus waits for the one that fills the cache", () => {

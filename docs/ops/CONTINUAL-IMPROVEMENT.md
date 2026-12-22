@@ -223,7 +223,13 @@ bun run scripts/ops-trends.ts            # days, waves, gaps and the top five op
 bun run scripts/ops-trends.ts --write    # also update the series and redraw the chart
 bun run scripts/ops-trends.ts --hours 24 --check  # exit 1 on an hourly regression
 bun run scripts/ops-trends.ts --daily --check     # retain the daily regression check
+npx tsx scripts/convex-spend.ts --check           # hosted Convex reads against the monthly spending limit
 ```
+
+**Convex reads are a spend line beside Modal.** Run the last command on every review. It reports payload GB per
+Pacific day from CI, Modal and this machine, against 7 GB a day and the owner's $70 monthly limit; exit 1 means stop
+and find the source. It is an estimate at list price: the billed figure is on the Convex dashboard usage page, and the
+Explorer sync and public traffic are not counted.
 
 `npm run ops:trends` is the same command. Options: `--since` (default 2026-12-11), `--window` days for
 opportunities (default 3), `--margin` percent for `--check` (default 25), `--billing FILE` to read a saved

@@ -11,6 +11,7 @@
  * edition and writes derived tables only. Evidence promotion is opt-in (`--promote-evidence`) so `edition-cutover.ts`
  * owns the published edition.
  */
+import { forgetSyncManifests, openSyncManifest } from "./sync-manifest";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -2482,6 +2483,11 @@ async function cmdSync(opts: {
   const mirror = createRpcClient(cfg.site, cfg.token, "/mirror", { allowRemote: opts.allowRemote });
   const evidenceClient = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: opts.allowRemote });
 
+  // The deployment's last sync stamp decides whether this machine's record of it is still good.
+  const { value: overview } = await queryPublic<{ stats: { syncedAt?: string } | null }>(cfg.convexUrl, "explorer:overview");
+  const manifest = openSyncManifest(cfg.site, overview.stats?.syncedAt ?? null);
+  console.log(`[sync] existing hashes: ${manifest.trusted ? "from this machine's last sync" : "read from the deployment"}`);
+
   console.log("[sync] loading full OnCo graph + evidence corpus in memory...");
   const corpus = await buildCorpusInMemory();
   console.log(
@@ -2514,7 +2520,7 @@ async function cmdSync(opts: {
 
   // 2. Catalog Entities (incremental by sha256)
   const tEnt = performance.now();
-  const existingRows = await fetchAllPages<{ entityId: string; sha256: string }>(mirror, "explorerEntityHashes");
+  const existingRows = await manifest.rows("entities", () => fetchAllPages<{ entityId: string; sha256: string }>(mirror, "explorerEntityHashes"));
   const existingEntities = new Map(existingRows.map(r => [r.entityId, r.sha256]));
   const desiredIds = new Set(corpus.entities.map(e => e.entityId));
   const toUpsert = corpus.entities.filter(e => existingEntities.get(e.entityId) !== e.sha256);
@@ -2561,11 +2567,11 @@ async function cmdSync(opts: {
 
   // 4. Searchable Evidence Index (incremental by rev)
   const tIdx = performance.now();
-  const existingIdxRows = await fetchAllPages<Pick<EvidenceIndexDoc, "kind" | "key" | "rev" | "facetSig"> & ConflictFields>(
+  const existingIdxRows = await manifest.rows("evidenceIndex", () => fetchAllPages<Pick<EvidenceIndexDoc, "kind" | "key" | "rev" | "facetSig"> & ConflictFields>(
     mirror,
     "explorerEvidenceRevs",
     2500,
-  );
+  ));
   const existingIdx = new Map(existingIdxRows.map(r => [`${r.kind}\0${r.key}`, r]));
   const desiredIdxKeys = new Set(corpus.evidenceIndex.map(r => `${r.kind}\0${r.key}`));
   // Derived classification can change independently of the canonical evidence body.
@@ -2606,11 +2612,11 @@ async function cmdSync(opts: {
 
   // 4b. Faceted Claims Index (incremental by sha256)
   const tClaims = performance.now();
-  const existingClaimRows = await fetchAllPages<{ claimKey: string; sha256: string }>(
+  const existingClaimRows = await manifest.rows("claims", () => fetchAllPages<{ claimKey: string; sha256: string }>(
     mirror,
     "explorerClaimHashes",
     2500,
-  );
+  ));
   const existingClaims = new Map(existingClaimRows.map(r => [r.claimKey, r.sha256]));
   const desiredClaimKeys = new Set(corpus.claimDocs.map(c => c.claimKey));
   const claimsToUpsert = corpus.claimDocs.filter(c => existingClaims.get(c.claimKey) !== c.sha256);
@@ -2640,11 +2646,11 @@ async function cmdSync(opts: {
 
   // 4c. Precomputed Decision Reports & Compiled Option Cards (incremental by sha256)
   const tDec = performance.now();
-  const existingDecRows = await fetchAllPages<{ decisionId: string; sha256: string }>(
+  const existingDecRows = await manifest.rows("decisions", () => fetchAllPages<{ decisionId: string; sha256: string }>(
     mirror,
     "explorerDecisionHashes",
     500,
-  );
+  ));
   const existingDecs = new Map(existingDecRows.map(r => [r.decisionId, r.sha256]));
   const desiredDecIds = new Set(corpus.decisionDocs.map(d => d.decisionId));
   const decsToUpsert = corpus.decisionDocs.filter(d => existingDecs.get(d.decisionId) !== d.sha256);
@@ -2663,11 +2669,11 @@ async function cmdSync(opts: {
     decsPruned += res.deleted;
   }
 
-  const existingCardRows = await fetchAllPages<{ cardKey: string; sha256: string }>(
+  const existingCardRows = await manifest.rows("cards", () => fetchAllPages<{ cardKey: string; sha256: string }>(
     mirror,
     "explorerDecisionCardHashes",
     1000,
-  );
+  ));
   const existingCards = new Map(existingCardRows.map(r => [r.cardKey, r.sha256]));
   const desiredCardKeys = new Set(corpus.decisionCardDocs.map(c => c.cardKey));
   const cardsToUpsert = corpus.decisionCardDocs.filter(c => existingCards.get(c.cardKey) !== c.sha256);
@@ -2700,6 +2706,14 @@ async function cmdSync(opts: {
     statsPayload.editionContentSha256 = pub.contentSha256;
   }
   await mirror("explorerSetStats", statsPayload);
+  manifest.save(String(statsPayload.syncedAt), {
+    entities: corpus.entities.map(({ entityId, sha256 }) => ({ entityId, sha256 })),
+    evidenceIndex: corpus.evidenceIndex.map(({ kind, key, rev, conflictKind, conflictAffectsEstimate, facetSig }) =>
+      ({ kind, key, rev, conflictKind, conflictAffectsEstimate, facetSig })),
+    claims: corpus.claimDocs.map(({ claimKey, sha256 }) => ({ claimKey, sha256 })),
+    decisions: corpus.decisionDocs.map(({ decisionId, sha256 }) => ({ decisionId, sha256 })),
+    cards: corpus.decisionCardDocs.map(({ cardKey, sha256 }) => ({ cardKey, sha256 })),
+  });
 
   const receipt = {
     ok: true,
@@ -2915,6 +2929,9 @@ async function cmdSyncDecisions(opts: {
     targetLabel = cfg.site;
     mirror = createRpcClient(cfg.site, cfg.token, "/mirror", { allowRemote: opts.allowRemote });
   }
+
+  // This command changes decision tables without stamping syncedAt, so the full sync must read them again.
+  forgetSyncManifests();
 
   const maxBatchBytes = opts.viaConvexCli ? 120_000 : 750_000;
   const maxDecCount = opts.viaConvexCli ? 10 : 30;

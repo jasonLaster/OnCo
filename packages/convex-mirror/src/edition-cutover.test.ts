@@ -1,4 +1,8 @@
 import { exportSequence, fieldOrder, planPromotion, promote, restoreOrder, rowsFromGit, type Corpus } from "./edition-cutover";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { COLLECTIONS } from "../convex/lib/collections.js";
 import { contentResultKeys, resultKeyKind } from "./result-key";
 import { sha256Hex, type RpcClient } from "./client";
 import { canonical } from "../convex/lib/canonical.js";
@@ -120,4 +124,40 @@ test("the plan reads the live heads as stored and writes nothing: a head whose r
   const { dirty } = await planPromotion(rpc, rows);
   expect(dirty).toEqual([expect.objectContaining({ kind: "entity", key: stored.key, op: "put" })]);
   expect(calls.every(op => op === "tip" || op === "live")).toBe(true);
+});
+
+test("an export fetches only the bodies its store does not hold, and verifies what it reuses", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-export-"));
+  const store = join(dir, "store.gz");
+  const kindsList = ["entity", "paper-result", "slice", "cohort-protocol", ...Object.values(COLLECTIONS)];
+  const body = (kind: string, v = 1) => JSON.stringify({ kind, v });
+  const bodiesBySha = new Map<string, string>();
+  const heads = new Map<string, object>();
+  const put = (kind: string, v = 1) => {
+    const json = body(kind, v), rev = sha256Hex(json);
+    bodiesBySha.set(rev, json);
+    heads.set(kind, { key: kind + "-1", rev, bytes: Buffer.byteLength(json), ordinal: 0, seq: 1 });
+  };
+  kindsList.forEach(k => put(k));
+  let asked = 0;
+  const rpc = (async (op: string, args: { kind?: string; revs?: string[] }) => {
+    if (op === "kinds") return [...kindsList];
+    if (op === "page") return { rows: [heads.get(args.kind!)], isDone: true, continueCursor: "" };
+    asked += args.revs!.length;
+    return args.revs!.map(rev => bodiesBySha.get(rev));
+  }) as never;
+  try {
+    const first = await exportSequence(rpc, 1, undefined, store);
+    expect(asked).toBe(kindsList.length);
+    asked = 0;
+    const second = await exportSequence(rpc, 1, undefined, store);
+    expect(asked).toBe(0);
+    expect(second.summary).toEqual(first.summary);
+    put("claim", 2);
+    const third = await exportSequence(rpc, 1, undefined, store);
+    expect(asked).toBe(1);
+    expect(third.records.get("claim")![0].body).toEqual({ kind: "claim", v: 2 });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

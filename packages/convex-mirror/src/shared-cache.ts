@@ -16,7 +16,7 @@ import { dirname, join } from "node:path";
 
 type Env = Record<string, string | undefined>;
 
-function sharedRoot(env: Env): string | undefined {
+export function sharedRoot(env: Env = process.env): string | undefined {
   if (env.ONCO_EDITION_CACHE === "off") return;
   if (env.ONCO_EDITION_CACHE) return env.ONCO_EDITION_CACHE;
   // Tests must not read or fill the machine's cache.
@@ -63,7 +63,7 @@ export function saveShared(name: string, dir: string, env: Env = process.env): v
   }
 }
 
-export function recordDownload(entry: { dataset: "edition" | "site"; sha: string; bytes: number; rows: number }, env: Env = process.env): void {
+export function recordDownload(entry: { dataset: "edition" | "site" | "readback"; sha: string; bytes: number; rows: number }, env: Env = process.env): void {
   if (env.VITEST || env.NODE_ENV === "test") return;
   const file = env.ONCO_DOWNLOAD_LOG ?? join(homedir(), ".onco-modal", "convex-downloads.jsonl");
   try {

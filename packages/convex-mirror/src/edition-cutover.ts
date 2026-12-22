@@ -12,6 +12,7 @@ import type { RawGraph } from "../../../scripts/convex/phase3-lib";
 import { convexEdition, encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
 import { canonical } from "../convex/lib/canonical.js";
 import { contentResultKeys } from "./result-key";
+import { bodyStorePath, loadBodies, saveBodies } from "./body-store";
 import { recordDownload, restoreShared, saveShared } from "./shared-cache";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
@@ -219,7 +220,11 @@ function compare(a: LiveHead, b: LiveHead) {
     || a.ordinal! - b.ordinal! || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
 }
 
-export async function exportSequence(client: RpcClient, seq: number, desired?: Row[]) {
+export async function exportSequence(client: RpcClient, seq: number, desired?: Row[], store = bodyStorePath(REPO_ROOT)) {
+  const known = loadBodies(store);
+  const current = new Map<string, string>();
+  // What actually crossed the wire: list rows and the bodies the store lacked.
+  let fetchedBytes = 0;
   const content: string[] = [];
   const files = [];
   const records = new Map<string, Revision[]>();
@@ -230,25 +235,37 @@ export async function exportSequence(client: RpcClient, seq: number, desired?: R
     do {
       const page: Page = await client("page", { kind, seq, paginationOpts: { cursor, numItems: 2000 } });
       heads.push(...page.rows);
+      fetchedBytes += Buffer.byteLength(JSON.stringify(page.rows));
       cursor = page.isDone ? null : page.continueCursor;
     } while (cursor !== null);
     if (!heads.length) continue;
     if (!kinds.includes(kind) || new Set(heads.map(h => h.key)).size !== heads.length) throw Error("Unexpected or duplicate rows: " + kind);
     const batches: LiveHead[][] = [];
+    const missing: LiveHead[] = [];
     let size = 0;
     for (const head of heads.sort(compare)) {
       if (!head.bytes || !head.seq || head.seq > seq || !Number.isSafeInteger(head.ordinal)) throw Error("Incomplete revision: " + head.key);
-      if (!batches.length || batches.at(-1)!.length >= 800 || size + head.bytes > 2 * 1024 * 1024) {
+      const stored = known.get(head.rev);
+      if (stored !== undefined && sha256Hex(stored) === head.rev) current.set(head.rev, stored);
+      else missing.push(head);
+    }
+    for (const head of missing) {
+      if (!batches.length || batches.at(-1)!.length >= 800 || size + head.bytes! > 2 * 1024 * 1024) {
         batches.push([]);
         size = 0;
       }
       batches.at(-1)!.push(head);
-      size += head.bytes;
+      size += head.bytes!;
     }
-    const parts = await mapPool(batches, 4, async batch => {
+    await mapPool(batches, 4, async batch => {
       const bodies = await client<string[]>("bodies", { revs: batch.map(h => h.rev) });
-      return batch.map((head, i) => {
-        const json = bodies[i];
+      batch.forEach((head, i) => {
+        current.set(head.rev, bodies[i]);
+        fetchedBytes += head.bytes!;
+      });
+    });
+    const rows: Revision[] = heads.map(head => {
+        const json = current.get(head.rev)!;
         if (sha256Hex(json) !== head.rev || Buffer.byteLength(json) !== head.bytes) throw Error("Body SHA-256 mismatch: " + head.key);
         const id = kind + "\t" + head.key;
         if (expected) {
@@ -259,10 +276,8 @@ export async function exportSequence(client: RpcClient, seq: number, desired?: R
           expected.delete(id);
         }
         content.push(id + "\t" + head.rev + "\n");
-        return { ...head, body: JSON.parse(json) } as Revision;
-      });
+      return { ...head, body: JSON.parse(json) } as Revision;
     });
-    const rows = parts.flat();
     records.set(kind, rows);
     const data = rows.map(({ body, graphId, group, key, ordinal, rev, seq }) =>
       canonical({ body, ...(graphId !== undefined && { graphId }), ...(group !== undefined && { group }), key, ordinal, rev, seq }) + "\n").join("");
@@ -273,7 +288,8 @@ export async function exportSequence(client: RpcClient, seq: number, desired?: R
   const manifest = canonical({ format: EDITION_FORMAT, seq, files, contentSha256 });
   const summary = { seq, manifestSha256: sha256Hex(manifest), contentSha256, rows: content.length,
     bytes: files.reduce((n, file) => n + file.bytes, 0) };
-  return { summary, manifest, files, records };
+  saveBodies(store, current);
+  return { summary, manifest, files, records, fetchedBytes };
 }
 
 async function promoteAll(client: RpcClient) {
@@ -283,8 +299,9 @@ async function promoteAll(client: RpcClient) {
   const rows = rowsFromGit(await gitCorpus());
   if (commit !== head()) throw Error("HEAD moved during export");
   const { seq, expected } = await promote(client, rows, commit);
-  const { summary, records } = await exportSequence(client, seq, rows);
+  const { summary, records, fetchedBytes } = await exportSequence(client, seq, rows);
   reconstruct(records); // Never publish an edition that the reader cannot assemble.
+  recordDownload({ dataset: "readback", sha: summary.manifestSha256, bytes: fetchedBytes, rows: summary.rows });
   // The edition about to be published is the one this run produced, and it is still the newest: another promotion since
   // would leave the pointer on an older edition than the heads.
   const now = await client<Tip>("tip");
@@ -391,7 +408,7 @@ export async function materialize(client: RpcClient, seq?: number, out?: string,
   if (!record || (seq && seq !== record.seq) || (pinned && pinned.manifestSha256 !== record.manifestSha256)) {
     throw Error("Missing or unpinned Convex edition");
   }
-  const { records, summary, files, manifest } = await exportSequence(client, record.seq);
+  const { records, summary, files, manifest, fetchedBytes } = await exportSequence(client, record.seq);
   for (const k of Object.keys(summary) as (keyof typeof summary)[]) {
     if (summary[k] !== record[k]) throw Error("Convex edition mismatch: " + k);
   }
@@ -415,7 +432,7 @@ export async function materialize(client: RpcClient, seq?: number, out?: string,
   const text = JSON.stringify(lock, null, 2) + "\n";
   atomicWrite(join(dir, "convex-edition.lock.json"), text);
   if (writeLock) atomicWrite(join(REPO_ROOT, "convex-edition.lock.json"), text);
-  recordDownload({ dataset: "edition", sha: lock.manifestSha256, bytes: lock.bytes, rows: lock.rows });
+  recordDownload({ dataset: "edition", sha: lock.manifestSha256, bytes: fetchedBytes, rows: lock.rows });
   if (!out) saveShared(lock.manifestSha256, dir);
   return { dir, lock };
 }

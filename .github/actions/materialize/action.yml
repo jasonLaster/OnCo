@@ -42,8 +42,8 @@ runs:
       if: inputs.probe == 'true'
       uses: actions/cache/restore@v4
       with:
-        path: .convex-edition/site/${{ steps.pins.outputs.site }}
-        key: convex-site-v1-${{ steps.pins.outputs.site }}
+        path: .convex-edition/site
+        key: convex-site-v2-${{ steps.pins.outputs.site }}
         lookup-only: true
     - id: edition-full
       if: inputs.probe != 'true'
@@ -55,15 +55,35 @@ runs:
       if: inputs.probe != 'true'
       uses: actions/cache@v4
       with:
-        path: .convex-edition/site/${{ steps.pins.outputs.site }}
-        key: convex-site-v1-${{ steps.pins.outputs.site }}
-    # The annotation is what the daily spend report counts: each one is a download from hosted Convex.
+        path: .convex-edition/site
+        key: convex-site-v2-${{ steps.pins.outputs.site }}
+        # The previous dataset: only the tables whose SHA-256 changed are fetched.
+        restore-keys: convex-site-v2-
+    # The last edition's revision bodies, so a new edition fetches only what changed. Skipped on a warm edition.
     - if: inputs.probe != 'true' && steps.edition-full.outputs.cache-hit != 'true'
-      shell: bash
-      run: echo "::notice title=Convex download::edition ${{ steps.pins.outputs.edition }}"
-    - if: inputs.probe != 'true' && steps.site-full.outputs.cache-hit != 'true'
-      shell: bash
-      run: echo "::notice title=Convex download::site ${{ steps.pins.outputs.site }}"
+      uses: actions/cache@v4
+      with:
+        path: .convex-edition/bodies
+        key: convex-bodies-v1-${{ steps.pins.outputs.edition }}
+        restore-keys: convex-bodies-v1-
+    # The annotations are what the daily spend report counts: each is a read from hosted Convex, in bytes fetched.
     - if: inputs.probe != 'true'
       shell: bash
-      run: npm run convex:materialize
+      env:
+        ONCO_DOWNLOAD_LOG: ${{ runner.temp }}/convex-downloads.jsonl
+      run: |
+        rm -f "$ONCO_DOWNLOAD_LOG"
+        status=0
+        npm run convex:materialize || status=$?
+        if [ -f "$ONCO_DOWNLOAD_LOG" ]; then
+          node -e '
+            for (const line of require("fs").readFileSync(process.env.ONCO_DOWNLOAD_LOG, "utf8").split("\n").filter(Boolean)) {
+              const e = JSON.parse(line);
+              console.log("::notice title=Convex download::" + e.dataset + " " + e.bytes);
+            }'
+        fi
+        # Keep one site dataset, so the cache does not grow with every lock.
+        if [ "$status" = 0 ]; then
+          find .convex-edition/site -mindepth 1 -maxdepth 1 ! -name '${{ steps.pins.outputs.site }}' -exec rm -rf {} +
+        fi
+        exit $status

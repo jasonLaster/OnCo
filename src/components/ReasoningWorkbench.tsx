@@ -436,10 +436,12 @@ function ClaimRow({ c, trace }: { c: ApiClaim; trace: Trace }) {
 }
 
 /** Filters a link can set: /reasoning/?tab=claims&cancer=<id>&q=<words> opens the claim search with them, loaded. */
-type ClaimPreset = { q?: string; cancer?: string };
+type ClaimPreset = { trial?: string; q?: string; cancer?: string };
 
 function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) {
-  const [state, load] = useJson<ApiClaims, ClaimIndex>(unpackClaims);
+  const [state, load] = useJson<ApiClaims & Pick<ClaimIndex, "byTrial">, ClaimIndex>(
+    wire => ({ ...unpackClaims(wire), byTrial: wire.byTrial }));
+  const [trial, setTrial] = useState(preset?.trial ?? "");
   const [q, setQ] = useState(preset?.q ?? "");
   const [cancer, setCancer] = useState(preset?.cancer ?? "");
   // A link that set filters wants the results, not a button: load once on arrival.
@@ -456,15 +458,17 @@ function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) 
   // "Any" over an empty list. The reader is told which one was set aside.
   const dropped = claims && cancer && !cancers.includes(cancer) ? cancer : undefined;
   const active = dropped ? "" : cancer;
-  const sig = `${q}|${active}|${tier}|${open}`;
+  const sig = `${trial}|${q}|${active}|${tier}|${open}`;
   const [paging, setPaging] = useState({ sig, n: PAGE });
   const shown = paging.sig === sig ? paging.n : PAGE;
   const hits = useMemo(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return (claims ?? []).filter((c) => (!active || c.cancer === active) && (!tier || c.tier === tier)
+    const offsets = trial && state.data && Object.hasOwn(state.data.byTrial, trial) ? state.data.byTrial[trial] : [];
+    const candidates = trial && claims ? offsets.map(i => claims[i]) : claims ?? [];
+    return candidates.filter((c) => (!active || c.cancer === active) && (!tier || c.tier === tier)
       && (!open || (c.openDefeaters.length > 0) === (open === "yes"))
       && terms.every((t) => `${c.id} ${c.statement}`.toLowerCase().includes(t)));
-  }, [claims, q, active, tier, open]);
+  }, [claims, q, active, tier, open, trial, state.data]);
   if (!claims) {
     return (
       <div className="mt-3">
@@ -481,6 +485,7 @@ function ClaimSearch({ trace, preset }: { trace: Trace; preset?: ClaimPreset }) 
         <label className="text-xs text-muted flex flex-col gap-1">Certainty<select value={tier} onChange={(e) => setTier(e.target.value)} className={FIELD}><option value="">Any</option>{TIERS.map((t) => <option key={t} value={t}>{TIER_LABEL[t]}</option>)}</select></label>
         <label className="text-xs text-muted flex flex-col gap-1">Open objections<select value={open} onChange={(e) => setOpen(e.target.value)} className={FIELD}><option value="">Any</option><option value="yes">Some</option><option value="no">None</option></select></label>
       </div>
+      {trial && <p className="text-sm mt-2">Claims citing {trial} · <button type="button" className="underline" onClick={() => setTrial("")}>Clear trial filter</button></p>}
       {dropped && <p className="text-sm text-muted mt-2" role="status">No claim is recorded for the cancer “{dropped}” in the link, so claims for every cancer are shown.</p>}
       <p className="text-sm text-muted mt-2" aria-live="polite">{hits.length} of {claims.length} claims</p>
       <ul className="divide-y divide-border">{hits.slice(0, shown).map((c) => <ClaimRow key={c.id} c={c} trace={trace} />)}</ul>
@@ -742,9 +747,9 @@ export function ReasoningWorkbench({ decisions, cancers, proof }: { decisions: {
       const asked = params.get("tab");
       const t = TABS.find((x) => x.id === asked);
       if (t) setTab(t.id);
-      const pc = params.get("cancer"), pq = params.get("q");
-      if (t?.id === "claims" && (pc || pq)) {
-        setClaimPreset({ cancer: pc && /^[a-z0-9-]+$/.test(pc) ? pc : undefined, q: pq ? pq.slice(0, 80) : undefined });
+      const pc = params.get("cancer"), pq = params.get("q"), trial = params.get("trial");
+      if (t?.id === "claims" && (pc || pq || trial)) {
+        setClaimPreset({ trial: trial ?? undefined, cancer: pc && /^[a-z0-9-]+$/.test(pc) ? pc : undefined, q: pq ? pq.slice(0, 80) : undefined });
       }
       const claim = params.get("claim"), slice = params.get("slice");
       if (claim && slice && /^[a-z0-9-]+$/.test(claim) && /^[a-z0-9-]+$/.test(slice)) setTracing({ kind: "claim", claimId: claim, file: { slice } });

@@ -652,7 +652,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
   const api: ReasoningApi = {
     index,
     fullClaims,
-    get claims() { return packed ??= packClaims(fullClaims); },
+    get claims() { return packed ??= packClaims(fullClaims, id => projectClaim(g, id).trials); },
     audits: options.audits === false ? EMPTY_AUDITS() : exportAudits(g),
     decisions,
     timeline: (options.timeline ?? options.audits !== false) ? exportTimeline(g) : EMPTY_TIMELINE(),

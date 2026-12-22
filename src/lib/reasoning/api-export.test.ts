@@ -11,6 +11,7 @@ import { DIMENSION_META, DIMENSION_NAMES, type Situation } from "./situation";
 import { replayRegulatoryAsOf } from "./statements";
 import { API_TIERS, buildReasoningApi, exportTimeline, mergeOpenQuestions, reasoningApiFiles, REASONING_API_BASE, type ApiDecision, type ApiOpenQuestion } from "./api-export";
 import { corpusLineageContext } from "./lineage-export";
+import { trialReasoningView } from "./entity-views";
 import { claimProofRoots, computeGraphSha256 } from "./proof";
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
@@ -63,11 +64,19 @@ describe("reasoning API export", () => {
     expect(buildReasoningApi(g, { audits: false, openQuestions: false, proofs: true }).claims.proof).toEqual(api.index.proof);
   }, SLOW_MS);
 
+  it("indexes the same claims as the trial pages, including multi-trial claims", () => {
+    for (const id of ["monarche", "keynote-522", "olympia"]) {
+      const ids = api.claims.byTrial[id].map(i => api.claims.rows[i][0]);
+      expect(ids.sort()).toEqual(trialReasoningView(id)!.claims.map(c => c.id).sort());
+    }
+  });
+
   it("keeps the claim index lean: about half a kilobyte a claim", () => {
     // Measure the exact file both clients fetch, including its proof and attribution.
     expect(reasoningApiFiles(api).find(f => f.path === CLAIM_INDEX_FILE)?.data).toBe(api.claims);
     const json = JSON.stringify(api.claims);
     const bytes = Buffer.byteLength(json);
+    console.info(`Packed claim index: ${bytes} bytes for ${api.claims.count} claims`);
     expect(bytes / api.claims.count).toBeLessThan(560);
     expect(unpackClaims(JSON.parse(json))).toEqual(api.fullClaims);
   });

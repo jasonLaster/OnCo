@@ -12,12 +12,15 @@ type Row = [
   downgrades: Step[], openDefeaters: string[], citedPmids: string[], ongoingTrials: string[], premises: string[],
   cuts?: ApiClaim["supersededByCuts"], supersededOnly?: true,
 ];
-export type ClaimIndex = Omit<ApiClaims, "claims"> & { classifications: Classification[]; rows: Row[] };
+export type ClaimIndex = Omit<ApiClaims, "claims"> & { byTrial: Record<string, number[]>; classifications: Classification[]; rows: Row[] };
 
-export function packClaims({ claims, ...meta }: ApiClaims): ClaimIndex {
+export function packClaims({ claims, ...meta }: ApiClaims, trialsOf?: (id: string) => readonly string[]): ClaimIndex {
   const classifications: Classification[] = [];
   const ids = new Map<string, number>();
-  const rows = claims.map((c): Row => {
+  // Row offsets keep trial links exact without repeating claim IDs or changing claims.json.
+  const byTrial: Record<string, number[]> = Object.create(null);
+  const rows = claims.map((c, offset): Row => {
+    for (const trial of trialsOf?.(c.id) ?? []) (byTrial[trial] ??= []).push(offset);
     const steps = c.downgrades.map(({ domain, steps, reason, status }): Step =>
       status ? [domain, steps, reason, status] : [domain, steps, reason]);
     const classification: Classification = [c.slice, c.cancer, c.kind, c.tier];
@@ -34,10 +37,11 @@ export function packClaims({ claims, ...meta }: ApiClaims): ClaimIndex {
     if (c.supersededOnly) row[9] = true;
     return row;
   });
-  return { ...meta, classifications, rows };
+  return { ...meta, byTrial, classifications, rows };
 }
 
-export function unpackClaims({ classifications, rows, ...meta }: ClaimIndex): ApiClaims {
+export function unpackClaims({ classifications, rows, byTrial, ...meta }: ClaimIndex): ApiClaims {
+  void byTrial; // Search-only offsets are not part of the public claims.json object.
   const claims = rows.map(([id, index, statement, ledger, openDefeaters,
     citedPmids, ongoingTrials, premises, supersededByCuts, supersededOnly]): ApiClaim => {
     const [slice, cancer, kind, tier] = classifications[index];

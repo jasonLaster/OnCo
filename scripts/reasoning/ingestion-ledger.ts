@@ -295,7 +295,8 @@ export async function preflightAbstracts(candidates: string[], ctx: LocalCoverag
     if (sources.size >= capacity) break;
     probed++;
     try {
-      const { text, ...source } = await read(pmid);
+      // The ledger stores only assignment metadata. Both text and marked contain the abstract.
+      const { text, marked: _marked, ...source } = await read(pmid);
       if (!text.trim()) throw Error("empty abstract");
       sources.set(pmid, { ...source, section: "abstract", tables: 0, supplements: 0 });
     } catch (error) {

@@ -596,7 +596,9 @@ describe("prostate papers read in full", () => {
     expect(interactions?.map(r => r.hypothesisTest.pValue)).toEqual([
       0.00005, 0.0000977, 0.00035, 0.0000314, 2.53e-6, 0.088, 0.732,
     ]);
-    expect(interactions?.[4].source.text).toContain("2.53 × 10−6");
+    // PMC9173627, Table 2 footnote: 10<sup>−6</sup>. The JATS reader
+    // preserves the exponent with a caret so it cannot read as subtraction.
+    expect(interactions?.[4].source.text).toBe("LIFS interaction p < 0.001 [p = 2.53 × 10^−6]");
     expect(interactions?.slice(5)).toMatchObject([
       { modifier: "Radiotherapy schedule nominated before randomization" },
       {

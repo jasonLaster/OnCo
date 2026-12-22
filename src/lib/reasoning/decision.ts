@@ -348,6 +348,16 @@ export function evaluateDecision(
           : [{ dimension: "cancer", kind: "differs", claim: [b.cancer], result: [patient.cancer] } satisfies DimensionGap]
         : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
+    // A starting dose can have a narrower range than the treatment itself.
+    // Keep subgroup evidence visible by default. Only explicitly conditional
+    // arguments require a known match, including for the open-defeater list.
+    const applicable = (args: DecisionOption["argumentsFor"]) => args.filter(a => {
+      if (!a.requireClaimMatch) return true;
+      const claim = graph.claims.get(a.claim);
+      return applies && claim && eligibilityOf(patient, claim.situation, graph.cancerParents).eligibility === "applies";
+    });
+    const argumentsFor = applicable(opt.argumentsFor);
+    const argumentsAgainst = applicable(opt.argumentsAgainst);
     const summarize = (args: { claim: string; summary: string }[]) =>
       args.map(a => {
         const s = graph.standing(a.claim);
@@ -361,8 +371,8 @@ export function evaluateDecision(
       });
 
     const citedClaims = new Set([
-      ...opt.argumentsFor.map(a => a.claim),
-      ...opt.argumentsAgainst.map(a => a.claim),
+      ...argumentsFor.map(a => a.claim),
+      ...argumentsAgainst.map(a => a.claim),
       ...opt.uncertainties,
     ]);
     const openDefeaters = [...new Set(
@@ -388,8 +398,8 @@ export function evaluateDecision(
       criteria,
       situationEligibility: situational.eligibility,
       eligibilityGaps,
-      argumentsFor: summarize(opt.argumentsFor),
-      argumentsAgainst: summarize(opt.argumentsAgainst),
+      argumentsFor: summarize(argumentsFor),
+      argumentsAgainst: summarize(argumentsAgainst),
       uncertainties,
       openDefeaters,
     };

@@ -24,6 +24,8 @@ export const DecisionArgumentSchema = z.strictObject({
   claim: id,
   /** Short clinical label explaining why this claim weighs for or against the option. */
   summary: z.string().min(1),
+  /** Show this argument only when its narrower claim applies, without restricting the option. */
+  requireClaimMatch: z.literal(true).optional(),
   /** The summary explains this exact difference between the option and the scope detected in a cited record. */
   scopeNote: z.strictObject({
     record: id, branch: z.number().int().nonnegative(), dimension: z.enum(DIMENSION_NAMES),

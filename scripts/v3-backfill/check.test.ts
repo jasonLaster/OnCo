@@ -234,6 +234,24 @@ describe("v3 backfill gate", () => {
     expect(run(field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, median))).toEqual(["quote does not reach a stratum"]);
   });
 
+  it("keeps the trial's follow-up off levels, questionnaires and safety conclusions", () => {
+    const trial = "The median follow-up was 30 months (range, 2 to 40 months).";
+    const own = "Among patients with low burden, median follow-up was 30 months.";
+    const concluding = "This analysis, at 30 months median follow-up, shows an improved safety profile.";
+    const body = parseArticle(xml.replace("<p>", `<p>${own} ${concluding} `));
+    const d = base() as never as { endpoints: Record<string, { label: string }>; results: object };
+    const run = (quote: string) => checkEntries([field("followUp", { statistic: "median", time: { value: 30, scale: "months" } }, quote)],
+      d as never, body).dropped.map(x => x.reason);
+    d.results = { r: { analysis: "x", reportedSubgroup: { definition: "Low metastatic burden" } } };
+    expect(run(trial)).toEqual(["follow-up of the whole cohort on a subgroup"]);
+    expect(run(own)).toEqual([]);
+    d.results = { r: { analysis: "x" } };
+    d.endpoints.os.label = "Global quality of life, among survivors";
+    expect(run(trial)).toEqual(["follow-up of the trial on a quality-of-life row"]);
+    d.endpoints.os.label = "Discontinuation for cardiac adverse events";
+    expect(run(concluding)).toEqual(["conclusion about safety is not a safety follow-up"]);
+  });
+
   it("keeps relapses and deaths out of the baseline table", () => {
     const out = xml.replace("Receptor positive", "Recurrence events");
     expect(checkEntries([row("Recurrence events", 5, 10, 4, 10, "Recurrence events | 5 (10) | 4 (10)")], base(), parseArticle(out))

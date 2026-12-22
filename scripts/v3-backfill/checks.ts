@@ -168,6 +168,9 @@ const OUTCOME_ROW = /\b(relapse|recurrence|death)s? events?\b/i;
 
 const SAFETY = /adverse|toxicit|safety|\bAEs?\b|neutropenia|discontinuation|dose (reduction|interruption)/i;
 
+const PATIENT_REPORTED = /quality[ -]of[ -]life|\bQoL\b|\bHRQ[oO]L\b|QLQ|patient[ -]reported/i;
+const SOME_PATIENTS = /\b(patients|participants|cohorts?|populations?|among|sub-?(group|set)s?)\b/i;
+const PROFILE = /\b(safety|tolerability)([\/ ](and )?(safety|tolerability))? profile\b/i;
 /** The paper's own result rows, which say what part of its cohort each result is about. */
 export type PaperRow = { id?: string; endpointType?: string; groupBasis?: string; analysis?: string; source?: { location?: string };
   subgroup?: { definition?: string; containedIn?: string; formedAt?: string; prespecified?: boolean } };
@@ -344,6 +347,13 @@ function fieldProblem(raw: unknown, d: PaperResultsV3, a: Article, paper: PaperR
     if (e.field === "dataCut" && harm && datedForEfficacy(e.quote, String(e.value))) return "date not tied to a safety analysis";
     if (e.field === "followUp") {
       if (partOfAnother(analysis, d)) return "follow-up of a wider group";
+      // A sentence that names no patients at all is the trial's, so it is not one subgroup level's.
+      if (late.length && late.every(r => r.reportedSubgroup) && !SOME_PATIENTS.test(e.quote) && !ALL_ANALYSES.test(e.quote) && !scope.names(e.quote) &&
+          !late.some(r => words(r.reportedSubgroup!.definition ?? "").every(w => words(e.quote).includes(w)))) return "follow-up of the whole cohort on a subgroup";
+      // Questionnaires are answered at their own visits, by those still there to answer.
+      if (PATIENT_REPORTED.test(ep?.label ?? "") && !PATIENT_REPORTED.test(e.quote)) return "follow-up of the trial on a quality-of-life row";
+      // "... an improved safety profile" concludes something about harms; it does not say how long they were watched.
+      if (harm && PROFILE.test(e.quote)) return "conclusion about safety is not a safety follow-up";
       if (knownValuesOnly(e.id, d) && !ALL_ANALYSES.test(e.quote) && !scope.names(e.quote)) return "follow-up of the whole cohort on those with a known value";
       // A paper's overall follow-up sentence says nothing about how long adverse events were watched.
       const endpoint = ep;

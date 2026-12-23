@@ -160,7 +160,7 @@ export const THERAPY_PATTERNS: Array<[string, RegExp]> = [
   ["PD-1 / PD-L1 inhibitor", /\b(?:anti-?PD-?(?:1|L1)|PD-?(?:1|L1) (?:inhibitor|antibod|blockade)|checkpoint inhibitor|immune checkpoint|(?:chemo|photo)?immunotherapy|pembrolizumab|nivolumab|atezolizumab|durvalumab|cemiplimab|avelumab|dostarlimab|tislelizumab|toripalimab|Keytruda|Opdivo|Tecentriq|Imfinzi)/i],
   ["CTLA-4 inhibitor", /anti-?CTLA-?4|ipilimumab|tremelimumab/i],
   ["CDK4/6 inhibitor", /CDK ?4\/?6|palbociclib|ribociclib|abemaciclib/i],
-  ["endocrine therapy", /\b(?:endocrine therapy|(?:chemo)?hormonal therapy|hormone therapy|aromatase inhibitor|letrozole|anastrozole|exemestane|tamoxifen|fulvestrant|SERD\b)/i],
+  ["endocrine therapy", /\b(?:endocrine therapy|(?:chemo)?hormonal therapy|chemoendocrine therapy|hormone therapy|aromatase inhibitor|letrozole|anastrozole|exemestane|tamoxifen|fulvestrant|SERD\b)/i],
   ["PARP inhibitor", /PARP inhibitor|\bPARPi\b|olaparib|niraparib|rucaparib|talazoparib/i],
   ["EGFR TKI", /EGFR[- ]?TKI|osimertinib|erlotinib|gefitinib|afatinib|lazertinib|amivantamab/i],
   ["ALK TKI", /\b(?:ALK[- ]?(?:TKI|inhibitor)|alectinib|(?:deu)?lorlatinib|brigatinib|crizotinib)/i],
@@ -168,8 +168,8 @@ export const THERAPY_PATTERNS: Array<[string, RegExp]> = [
   ["BRAF/MEK inhibitor", /BRAF (?:and\/or )?(?:MEK )?inhibitor|dabrafenib|trametinib|encorafenib|binimetinib|vemurafenib|cobimetinib/i],
   ["taxane", /\b(?:taxanes?\b|(?:nab-?)?paclitaxel|docetaxel)/i],
   ["platinum", /\bplatinum\b|cisplatin|carboplatin|oxaliplatin/i],
-  ["anthracycline", /\b(?:anthracycline|(?:al)?doxorubicin|epirubicin)/i],
-  ["fluoropyrimidine", /\b(?:fluoropyrimidine|5-?FU|fluorouracil|capecitabine|m?FOLFOX|m?FOLFIRI|m?FOLFIRINOX|CAPOX|XELOX)/i],
+  ["anthracycline", /\b(?:anthracycline|(?:al|epi)?doxorubicin|epirubicin)/i],
+  ["fluoropyrimidine", /\b(?:fluoropyrimidine|5-?FU|fluorouracil|capecitabine|(?:m|mod|cm)?FOLF(?:OX|IRI|IRINOX)|m?CAPOX|E?XELOX|LV5FU2)/i],
   ["gemcitabine", /gemcitabine/i],
   ["irinotecan", /irinotecan/i],
   ["temozolomide", /temozolomide/i],
@@ -187,17 +187,17 @@ export const THERAPY_PATTERNS: Array<[string, RegExp]> = [
   ["BTK inhibitor", /BTK inhibitor|ibrutinib|acalabrutinib|zanubrutinib|pirtobrutinib/i],
   ["venetoclax", /venetoclax|BCL-?2 inhibitor/i],
   ["anti-CD20 antibody", /anti-?CD20|rituximab|obinutuzumab/i],
-  ["CAR-T", /\b(?:(?:u|go)?CAR[- ]?T\b|chimeric antigen receptor|axicabtagene|tisagenlecleucel|lisocabtagene)/i],
+  ["CAR-T", /\b(?:(?:u|go)?CAR[- ]?T(?:s\b|ITUDE|(?![a-z]))|chimeric antigen receptor|axicabtagene|tisagenlecleucel|lisocabtagene)/i],
   ["bispecific antibody", /bispecific|T-cell engager|\bBiTE\b|glofitamab|epcoritamab|mosunetuzumab|tarlatamab|blinatumomab/i],
   ["hypomethylating agent", /\b(?:hypomethylating|azacitidine|(?:gua)?decitabine)/i],
   ["FLT3 inhibitor", /FLT3 inhibitor|gilteritinib|midostaurin|quizartinib/i],
   ["stem cell transplant", /stem[- ]cell transplant|\bHSCT\b|\bASCT\b|\ballo-?SCT\b|autologous transplant|allogeneic transplant/i],
-  ["radiotherapy", /\b(?:(?:chemo)?radiotherapy|radiation therapy|XRT\b|RT\b)/],
-  ["chemotherapy", /\b(?:(?:poly|immuno)?chemotherapy|cytotoxic)/i],
+  ["radiotherapy", /\b(?:[A-Za-z]*radiotherapy|[A-Za-z]*radiation therapy|XRT\b|RT\b)/],
+  ["chemotherapy", /\b(?:(?!non)[a-z]*chemotherapy|cytotoxic)/i],
 ];
 
 const NEGATIVE_BM = /(negative|wild[- ]?type|\bWT\b|without|lacking|absence of|no (?:known )?(?:[A-Za-z0-9-]+\s){0,3}(?:mutation|alteration|amplification|expression|rearrangement|fusion))/i;
-const REQUIRED_CUE = /(\b(?:positive|mutat|alteration|amplif|(?:over)?express|rearrang|fusion|documented|confirmed|known|deficien|high|status)|\+\b|≥|>=)/i;
+const REQUIRED_CUE = /(\b(?:(?:sero)?positive|(?:un|co|hyper|ultra|epi)?mutat|alteration|amplif|(?:over|co)?express|rearrang|fusion|documented|confirmed|known|deficien|high|status)|\+\b|≥|>=)/i;
 const NEGATED_MARKER_PREFIX = /\b(?:(?:no|without)(?:\s+(?:any|known|detectable|documented|confirmed|clear))*(?:\s+evidence\s+of)?|(?:absence|lack)\s+of|lacking|negative\s+for|not)\s*$/i;
 type MarkerPolarity = "positive" | "negative" | "unclear";
 
@@ -376,10 +376,10 @@ export function tagCriterion(text: string, kind: CriterionKind): CriterionTags {
   for (const [name, re] of THERAPY_PATTERNS) if (re.test(s)) therapies.push(name);
   if (therapies.length) {
     const noPrior = /\bno prior\b|\bnaive\b|\bnaïve\b|not (?:have )?(?:previously )?(?:received|been treated)|without prior|has not received|never (?:received|been treated)|must not have|no previous/i.test(s);
-    const priorCue = /\b(?:prior\b|previous(?:ly)?\b|progress(?:ed|ion) (?:on|during|after|following)|(?:chemo)?refractory|relapsed|after|following|must have received|pre-?treated|exposure|history of|treated with|received)/i.test(s);
+    const priorCue = /\b(?:prior\b|previous(?:ly)?\b|progress(?:ed|ion) (?:on|during|after|following)|(?:chemo)?refractory|relapsed|after|following|must have received|pre-?treated|exposure|history of|(?:re)?treated with|received)/i.test(s);
     if (kind === "inclusion" && noPrior) t.priorTherapyExcluded = therapies;
     else if (kind === "inclusion" && priorCue) t.priorTherapyRequired = therapies;
-    else if (kind === "exclusion" && (priorCue || /\b(?:treatment with|therapy with|use of|within \d+ (?:days|weeks))/i.test(s))) t.priorTherapyExcluded = therapies;
+    else if (kind === "exclusion" && (priorCue || /\b(?:(?:re|pre-?)?treatment with|[a-z-]*therapy with|(?:re)?use of|within \d+ (?:days|weeks))/i.test(s))) t.priorTherapyExcluded = therapies;
   }
 
   return t;

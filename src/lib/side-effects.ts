@@ -144,7 +144,7 @@ export function modalityClass(m: string): string {
   if (/car-t|\btil\b|tumou?r-infiltrating|tcr-t/i.test(m)) return "Cell therapy";
   if (/radioligand|alpha[- ](?:therapy|emitt|particle)|targeted alpha|theranostic|radiopharm|radioactive/i.test(m)) return "Radiopharmaceutical";
   if (/cdk4\/6|cdk4/i.test(m)) return "CDK4/6 inhibitor";
-  if (/\bparp\b/i.test(m)) return "PARP inhibitor";
+  if (/\bparp/i.test(m)) return "PARP inhibitor";
   if (/btk/i.test(m)) return "BTK inhibitor";
   if (/kras|ras\(on\)/i.test(m)) return "RAS inhibitor";
   if (/kinase|tki/i.test(m)) return "Kinase inhibitor";

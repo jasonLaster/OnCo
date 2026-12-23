@@ -116,6 +116,19 @@ describe("classifier patterns are word-bounded", () => {
     expect(tagCriterion("Prior CAR-T therapy", "exclusion").priorTherapyExcluded).toContain("CAR-T");
   });
 
+  it("keeps suffixed and prefixed spellings of the same treatment or marker", () => {
+    expect(sideEffectClass("Small-molecule PARP1 inhibitor")).toBe("PARP inhibitor");
+    const required = (text: string) => tagCriterion(text, "inclusion").priorTherapyRequired;
+    expect(required("Prior Chemoradiotherapy")).toContain("radiotherapy");
+    expect(required("Prior electrochemotherapy")).toContain("chemotherapy");
+    expect(required("Prior EXELOX")).toContain("fluoropyrimidine");
+    for (const t of ["Prior CAR-Ts", "Prior CART19", "Prior UCART19", "Treated in CARTITUDE-4 after prior therapy"]) expect(required(t), t).toContain("CAR-T");
+    expect(required("Prior surgery for scar tissue of the cartilage")).toBeUndefined();
+    expect(tagCriterion("Chemotherapy with cisplatin", "exclusion").priorTherapyExcluded).toContain("chemotherapy");
+    expect(tagCriterion("Excluded because of chemotherapy", "exclusion").priorTherapyExcluded).toBeUndefined();
+    expect(tagCriterion("Unmutated IGHV; TP53 comutation", "inclusion").biomarkers).toContain("TP53");
+  });
+
   it("modular engine does not read irreversible as reversible or mid-word fragments as components", () => {
     const byId = new Map(engine().formats.flatMap((f) => f.drugs).map((d) => [d.id, d]));
     expect(byId.get("osimertinib")?.components.binding?.id).toBe("covalent");

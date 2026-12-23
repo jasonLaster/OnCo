@@ -2422,3 +2422,20 @@ Daily view: agent minutes per pool (34.3 against 22.6) and uncached tokens per v
 2,940) are still regressed, and validate p90 is newly regressed (64 s against 34 s). The continual improvement
 manager has taken over from the coordinator. Live probe: HTTP 200, build `00d8eb474`, overview succeeded, 0 of 5
 search fallbacks. The last completed CI runs on main failed.
+
+## Delta, Tue 22 Dec 8:55 PM PT
+
+| Curve, hour from 6 PM PT (7 PM idle) | Value | Median, previous 24 active hours |
+| --- | ---: | ---: |
+| Estimated Modal $ | 0.17 | 0.18 |
+| Failed jobs $ | 0.11 | 0.11 |
+| CPU used % | 105.5 | 97.1 |
+| Jobs over memory request % | 0 | 1.9 |
+| Mean job wall seconds | 68 | 136 |
+| Full-suite runs | 0 | 0 |
+
+- 4 PM and 5 PM PT cost $1.80 and $0.49, with 87% and 97% on failed jobs (CI repair rounds).
+- Daily view, regressed against the 7-day median: validate p90 117 s against 34 s, uncached tokens per verified result 4,964 against 2,940, output tokens 1,236 against 838, agent minutes per pool 36 against 23.
+- CI product commits held for the owner are now on fork/main. The latest finished CI runs are red with 9 failing test names, and a run takes 42 to 48 minutes.
+- Search health failed: 1 record not in the first 100 results, 36 below the top three. Fix `ed63dbfe5` is not landed.
+- Live site: 200, build `5f2adeacb` (fork/main head), overview ok, AI search 0 of 5 fallbacks.

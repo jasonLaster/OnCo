@@ -1,7 +1,7 @@
 import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import { Check, Copy, Moon, Sun } from "lucide-react";
-import { api, type ClaimRow } from "../api";
+import { api, type ClaimRow, type ClaimSearchArgs } from "../api";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
 import { DocsPage } from "./DocsPage";
@@ -14,6 +14,7 @@ import { Inspector } from "./Inspector";
 import { LandingPage } from "./LandingPage";
 import { ClaimsListHead, ClaimsMobileNav, ClaimsSidebar, LedgerList } from "./Ledger";
 import { AppPanes, PaneEmpty } from "./AppPanes";
+import { useInfiniteList, useListScrollMemory } from "./useInfiniteList";
 import { SiteFooter } from "./SiteFooter";
 import {
   buildEvidenceUrl,
@@ -46,6 +47,13 @@ function Copier({ value }: { value: string }) {
     </button>
   );
 }
+
+type ClaimPage = { items: ClaimRow[]; offset: number; hasMore: boolean; totalMatched: number; truncated: boolean };
+
+const claimItems = (page: ClaimPage) => page.items;
+const claimKeyOf = (row: ClaimRow) => row.key;
+const claimCursor = (page: ClaimPage) =>
+  page.hasMore && page.items.length ? String(page.offset + page.items.length) : null;
 
 export class ErrorBoundary extends Component<{ children: ReactNode; convexUrl?: string }, { failed: boolean }> {
   state = { failed: false };
@@ -108,7 +116,21 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const listArgs = searchArgsFromState(state);
   const liveListData = useQuery(api.searchClaims, isClaims ? listArgs : "skip");
   const listData = useSsrFallback(liveListData, "searchClaims", isClaims ? listArgs : "skip");
-  const items = listData?.items ?? [];
+  const useNextPage = (cursor: string | null) =>
+    useQuery(api.searchClaims, cursor ? ({ ...listArgs, offset: Number(cursor) } satisfies ClaimSearchArgs) : "skip");
+  const listKey = isClaims ? JSON.stringify(listArgs) : null;
+  const more = useInfiniteList<ClaimPage, ClaimRow>({
+    queryKey: listKey,
+    firstPage: listData,
+    itemsOf: claimItems,
+    keyOf: claimKeyOf,
+    nextCursor: claimCursor,
+    useNextPage,
+  });
+  const { items } = more;
+  const totalMatched = more.lastPage?.totalMatched ?? items.length;
+  const truncated = Boolean(more.lastPage?.truncated);
+  useListScrollMemory("Claims list", listKey);
 
   const inList = state.claim
     ? items.find(r => r.key === state.claim)
@@ -129,6 +151,13 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const selectedRow: ClaimRow | undefined = isClaims ? (inList ?? directData?.items?.[0]) : undefined;
 
   const selectedIndex = selectedRow ? items.findIndex(r => r.key === selectedRow.key) : -1;
+  // Stepping with j/k or the arrows reaches the end of what is loaded before the list's foot comes into view.
+  const nearLoadedEnd = selectedIndex >= 0 && selectedIndex >= items.length - 3;
+  const { loadMore } = more;
+  useEffect(() => {
+    if (nearLoadedEnd) loadMore();
+  }, [nearLoadedEnd, loadMore]);
+
   const selectRow = (row: ClaimRow) => update({ claim: row.key, claimId: undefined, tab: undefined });
 
   const stepTo = (nextIndex: number) => {
@@ -268,8 +297,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       position={
         selectedIndex >= 0
           ? {
-              index: selectedIndex,
-              total: items.length,
+              index: state.offset + selectedIndex,
+              total: truncated ? state.offset + items.length : totalMatched,
               prevHref:
                 selectedIndex > 0
                   ? buildEvidenceUrl(url.searchParams, {
@@ -423,18 +452,19 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
                 <ClaimsListHead
                   facets={facets}
                   state={state}
-                  totalMatched={listData?.totalMatched ?? items.length}
+                  totalMatched={totalMatched}
                   shownCount={items.length}
                   loading={!listData}
-                  truncated={Boolean(listData?.truncated)}
+                  truncated={truncated}
                   onUpdate={changes => update(changes, true)}
                 />
                 <LedgerList
                   items={items}
                   facets={facets}
                   loading={!listData}
-                  totalMatched={listData?.totalMatched ?? items.length}
-                  hasMore={Boolean(listData?.hasMore)}
+                  totalMatched={totalMatched}
+                  truncated={truncated}
+                  more={more}
                   state={state}
                   currentParams={url.searchParams}
                   selectedKey={selectedRow?.key}

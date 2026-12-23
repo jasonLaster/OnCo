@@ -45,7 +45,7 @@ import {
   type StudyGroup,
 } from "../claimView";
 import { classifyConflict, diffTokens, type DiffToken } from "../conflict";
-import { estimateParts, label, object, text } from "../format";
+import { count, estimateParts, label, object, text } from "../format";
 import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
 import {
@@ -883,7 +883,7 @@ export function Inspector({
                 </span>
               )}
               <span>
-                {position.index + 1} of {position.total}
+                {count(position.index + 1)} of {count(position.total)}
               </span>
               {position.nextHref ? (
                 <a className="step-btn" aria-label="Next claim" href={position.nextHref}>

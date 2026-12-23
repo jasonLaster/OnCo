@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
 import { Combobox } from "./Combobox";
+import { InfiniteListFooter, type LoadMoreControls } from "./useInfiniteList";
 import {
-  EVIDENCE_PAGE_SIZE,
   FOCUS_MODES,
   buildEvidenceUrl,
   claimOverline,
@@ -21,7 +21,7 @@ export interface LedgerProps {
   items: ClaimRow[];
   loading: boolean;
   totalMatched: number;
-  hasMore: boolean;
+  more?: LoadMoreControls;
   truncated: boolean;
   state: EvidenceQueryState;
   currentParams?: URLSearchParams;
@@ -405,24 +405,19 @@ export function ClaimsListHead({
   );
 }
 
-function scrollListTop() {
-  if (typeof document === "undefined") return;
-  const pane = document.querySelector(".app-pane-list");
-  if (pane && pane.scrollHeight > pane.clientHeight) pane.scrollTo?.({ top: 0, behavior: "smooth" });
-  else window.scrollTo?.({ top: 0, behavior: "smooth" });
-}
-
 export function LedgerList({
   items,
   facets,
   loading,
   totalMatched,
-  hasMore,
+  truncated,
+  more,
   state,
   currentParams,
   selectedKey,
   onUpdate,
 }: Omit<LedgerProps, "stats" | "truncated" | "onSelect"> & {
+  truncated?: boolean;
   onSelect?: (row: ClaimRow) => void;
 }) {
   if (loading) {
@@ -463,11 +458,19 @@ export function LedgerList({
     );
   }
 
-  const totalPages = Math.max(1, Math.ceil(totalMatched / EVIDENCE_PAGE_SIZE));
-  const currentPage = Math.floor(state.offset / EVIDENCE_PAGE_SIZE) + 1;
-
   return (
     <>
+      {state.offset > 0 && (
+        // An older page link starts the list partway down.
+        <div className="ent-scroll-footer">
+          <span className="ent-scroll-done">
+            Starting at claim {count(state.offset + 1)}.{" "}
+            <button type="button" className="text-action" onClick={() => onUpdate({ offset: undefined })}>
+              Show from the first claim
+            </button>
+          </span>
+        </div>
+      )}
       <div className="plist" role="list">
         {items.map(row => {
           const standing = claimStanding(row);
@@ -499,33 +502,17 @@ export function LedgerList({
         })}
       </div>
 
-      {(state.offset > 0 || hasMore) && (
-        <nav className="pager pane-pager" aria-label="Claims pages">
-          <button
-            type="button"
-            disabled={state.offset <= 0}
-            onClick={() => {
-              const prev = Math.max(0, state.offset - EVIDENCE_PAGE_SIZE);
-              onUpdate({ offset: prev > 0 ? String(prev) : undefined });
-              scrollListTop();
-            }}
-          >
-            <ArrowLeft size={15} /> Previous
-          </button>
-          <span>
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={!hasMore}
-            onClick={() => {
-              onUpdate({ offset: String(state.offset + EVIDENCE_PAGE_SIZE) });
-              scrollListTop();
-            }}
-          >
-            Next <ArrowRight size={15} />
-          </button>
-        </nav>
+      {more && (
+        <InfiniteListFooter
+          more={more}
+          noun="claims"
+          loaded={`${count(items.length)} of ${count(totalMatched)}${truncated ? "+" : ""} loaded`}
+          done={
+            truncated
+              ? "End of the results this search can reach. Narrow the filters to see others."
+              : `End of the list · ${count(totalMatched)} ${totalMatched === 1 ? "claim" : "claims"}`
+          }
+        />
       )}
     </>
   );

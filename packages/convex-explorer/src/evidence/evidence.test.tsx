@@ -254,7 +254,6 @@ describe("Evidence reader rendering", () => {
         items={[row]}
         loading={false}
         totalMatched={1}
-        hasMore={false}
         state={parseEvidenceParams(new URLSearchParams())}
         onUpdate={() => {}}
       />,
@@ -2101,5 +2100,35 @@ describe("claims filter typeahead", () => {
     );
     expect(html).toContain('role="combobox"');
     expect(html).toContain("Small-cell lung cancer (2)");
+  });
+});
+
+describe("claims infinite list", () => {
+  const list = (url: string, more: { canLoadMore: boolean; isLoadingMore: boolean }) =>
+    renderToStaticMarkup(
+      <LedgerList
+        items={[makeClaim()]}
+        loading={false}
+        totalMatched={500}
+        more={{ ...more, loadMore: () => {}, sentinelRef: () => {} }}
+        state={parseEvidenceParams(new URLSearchParams(url))}
+        onUpdate={() => {}}
+      />,
+    );
+
+  it("ends in a load-more foot instead of pages", () => {
+    const html = list("", { canLoadMore: true, isLoadingMore: false });
+    expect(html).toContain("Load more claims");
+    expect(html).toContain("1 of 500 loaded");
+    expect(html).not.toContain("Next");
+    expect(html).not.toContain("Starting at claim");
+    expect(list("", { canLoadMore: true, isLoadingMore: true })).toContain("Loading more claims");
+    expect(list("", { canLoadMore: false, isLoadingMore: false })).toContain("End of the list · 500 claims");
+  });
+
+  it("starts an old ?offset= link partway down and offers the top", () => {
+    const html = list("offset=80", { canLoadMore: true, isLoadingMore: false });
+    expect(html).toContain("Starting at claim 81.");
+    expect(html).toContain("Show from the first claim");
   });
 });

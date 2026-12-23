@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import {
   Activity,
@@ -20,7 +20,6 @@ import {
   Lightbulb,
   Link2,
   ListChecks,
-  Loader2,
   Map as MapIcon,
   Newspaper,
   Pill,
@@ -48,6 +47,7 @@ import {
 import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { AppPanes, PaneEmpty } from "./AppPanes";
+import { InfiniteListFooter, useInfiniteList } from "./useInfiniteList";
 import { EntityDossier } from "./EntityDossier";
 
 export const DIRECTORY_PAGE_SIZE = 40;
@@ -603,45 +603,19 @@ export interface EntitiesDirectoryProps {
   onNavigate: (dest: string, replace?: boolean) => void;
 }
 
-interface InfiniteScrollState {
-  key: string;
-  extraItems: Entity[];
-  pendingCursor: string | null;
-  tailCursor: string | null;
-  tailDone: boolean;
-}
+type EntityPage = { items: Entity[]; mode: string; continueCursor?: string | null; isDone?: boolean };
+
+const entityItems = (page: EntityPage) => page.items;
+const entityKey = (entity: Entity) => entity.entityId;
+const entityCursor = (page: EntityPage) => (page.mode === "browse" && !page.isDone ? page.continueCursor || null : null);
 
 export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onNavigate }: EntitiesDirectoryProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const countMap = useMemo(() => new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count])), [stats]);
   const hasSearch = Boolean(state.q.trim());
   const { isPayloads, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(activeKind, state);
   const config = kindDirectoryConfig(effectiveKind);
-
-  const queryKey = useMemo(() => JSON.stringify(listArgs), [listArgs]);
-  const [scrollState, setScrollState] = useState<InfiniteScrollState>(() => ({
-    key: queryKey,
-    extraItems: [],
-    pendingCursor: null,
-    tailCursor: null,
-    tailDone: false,
-  }));
-
-  useEffect(() => {
-    setScrollState(prev =>
-      prev.key === queryKey
-        ? prev
-        : {
-            key: queryKey,
-            extraItems: [],
-            pendingCursor: null,
-            tailCursor: null,
-            tailDone: false,
-          },
-    );
-  }, [queryKey]);
 
   const livePayloadData = useQuery(api.searchEntities, payloadArgs);
   const payloadData = useSsrFallback(livePayloadData, "searchEntities", payloadArgs);
@@ -649,90 +623,17 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
   const liveFirstPage = useQuery(api.searchEntities, listArgs);
   const firstPage = useSsrFallback(liveFirstPage, "searchEntities", listArgs);
 
-  const activePendingCursor = scrollState.key === queryKey ? scrollState.pendingCursor : null;
-  const nextPageArgs =
-    listArgs !== "skip" && activePendingCursor ? { ...listArgs, cursor: activePendingCursor } : ("skip" as const);
-  const nextPageData = useQuery(api.searchEntities, nextPageArgs);
-
-  useEffect(() => {
-    if (!activePendingCursor || !nextPageData) return;
-    setScrollState(prev => {
-      if (prev.key !== queryKey || prev.pendingCursor !== activePendingCursor) return prev;
-      const seen = new Set<string>([
-        ...(firstPage?.items ?? []).map(x => x.entityId),
-        ...prev.extraItems.map(x => x.entityId),
-      ]);
-      const appended = nextPageData.items.filter(x => !seen.has(x.entityId));
-      const nextCursor =
-        !nextPageData.isDone && nextPageData.continueCursor && nextPageData.continueCursor !== activePendingCursor
-          ? nextPageData.continueCursor
-          : null;
-      return {
-        key: queryKey,
-        extraItems: appended.length ? [...prev.extraItems, ...appended] : prev.extraItems,
-        pendingCursor: null,
-        tailCursor: nextCursor,
-        tailDone: !nextCursor,
-      };
-    });
-  }, [activePendingCursor, nextPageData, queryKey, firstPage]);
-
-  const items = useMemo(() => {
-    const base = firstPage?.items ?? [];
-    if (scrollState.key !== queryKey || !scrollState.extraItems.length) return base;
-    const seen = new Set(base.map(x => x.entityId));
-    const merged = [...base];
-    for (const item of scrollState.extraItems) {
-      if (!seen.has(item.entityId)) {
-        seen.add(item.entityId);
-        merged.push(item);
-      }
-    }
-    return merged;
-  }, [firstPage, scrollState, queryKey]);
-
-  const hasProgressed = scrollState.key === queryKey && (scrollState.extraItems.length > 0 || scrollState.tailDone);
-  const effectiveContinueCursor = hasProgressed
-    ? scrollState.tailDone
-      ? null
-      : scrollState.tailCursor
-    : firstPage?.isDone
-      ? null
-      : (firstPage?.continueCursor ?? null);
-
-  const canLoadMore = !isPayloads && firstPage?.mode === "browse" && Boolean(effectiveContinueCursor);
-  const isLoadingMore = Boolean(activePendingCursor);
-
-  const triggerLoadMore = useCallback(() => {
-    if (!canLoadMore || isLoadingMore || !effectiveContinueCursor) return;
-    setScrollState(prev => ({
-      ...(prev.key === queryKey
-        ? prev
-        : {
-            key: queryKey,
-            extraItems: [],
-            tailCursor: null,
-            tailDone: false,
-          }),
-      pendingCursor: effectiveContinueCursor,
-    }));
-  }, [canLoadMore, isLoadingMore, effectiveContinueCursor, queryKey]);
-
-  useEffect(() => {
-    if (!canLoadMore || isLoadingMore || typeof IntersectionObserver === "undefined") return;
-    const node = sentinelRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          triggerLoadMore();
-        }
-      },
-      { rootMargin: "360px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [canLoadMore, isLoadingMore, triggerLoadMore]);
+  const useNextPage = (cursor: string | null) =>
+    useQuery(api.searchEntities, listArgs !== "skip" && cursor ? { ...listArgs, cursor } : "skip");
+  const more = useInfiniteList<EntityPage, Entity>({
+    queryKey: listArgs === "skip" || isPayloads ? null : JSON.stringify(listArgs),
+    firstPage,
+    itemsOf: entityItems,
+    keyOf: entityKey,
+    nextCursor: entityCursor,
+    useNextPage,
+  });
+  const { items } = more;
 
   const activeMeta = effectiveKind && !isPayloads ? kindMeta(effectiveKind) : undefined;
   const activeKindTotal = effectiveKind && !isPayloads ? countMap.get(effectiveKind) : stats?.totalEntities;
@@ -895,7 +796,7 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
         ? `${count(items.length)} ${items.length === 1 ? "match" : "matches"}`
         : activeKindTotal != null && !hasFilters
           ? `${count(items.length)} of ${count(activeKindTotal)}`
-          : `${count(items.length)}${canLoadMore ? "+" : ""}`;
+          : `${count(items.length)}${more.canLoadMore ? "+" : ""}`;
 
   const hasKindFilters = config.quickSlices.length > 0 || config.showResultToggles || showStatusSelect || showTagSelect;
 
@@ -1143,22 +1044,12 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
             ))}
           </div>
 
-          <div ref={sentinelRef} className="ent-scroll-footer" aria-live="polite">
-            {isLoadingMore ? (
-              <div className="ent-scroll-status" role="status">
-                <Loader2 size={15} className="ent-spin" aria-hidden="true" />
-                Loading more {kindName}…
-              </div>
-            ) : canLoadMore ? (
-              <button type="button" className="ent-load-more-btn" onClick={triggerLoadMore}>
-                Load more {kindName}
-                <span className="ent-load-more-meta">
-                  {count(items.length)}
-                  {activeKindTotal != null && !hasFilters ? ` of ${count(activeKindTotal)}` : ""} loaded
-                </span>
-              </button>
-            ) : (
-              <div className="ent-scroll-done">
+          <InfiniteListFooter
+            more={more}
+            noun={kindName}
+            loaded={`${count(items.length)}${activeKindTotal != null && !hasFilters ? ` of ${count(activeKindTotal)}` : ""} loaded`}
+            done={
+              <>
                 Showing all {count(items.length)}{" "}
                 {hasSearch
                   ? items.length === 1
@@ -1170,9 +1061,9 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
                 {activeKindTotal != null && !hasFilters && items.length < activeKindTotal
                   ? ` (of ${count(activeKindTotal)} total)`
                   : ""}
-              </div>
-            )}
-          </div>
+              </>
+            }
+          />
         </>
       )}
     </>

@@ -51,7 +51,8 @@ import {
 } from "./evalTraceModel";
 import { ArgumentFlow } from "./GraphView";
 import { Combobox, matchOptions } from "./Combobox";
-import { ClaimsDirectory, LedgerList } from "./Ledger";
+import { ClaimsListHead, ClaimsMobileNav, ClaimsSidebar, LedgerList } from "./Ledger";
+import { AppPanes, clampPane, readStoredWidths, PANE_DEFAULTS } from "./AppPanes";
 import { parseEvidenceParams as claimsState } from "./model";
 import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
@@ -857,7 +858,8 @@ describe("Evidence reader rendering", () => {
     );
     expect(drugRowHtml).toContain("Approved");
     expect(drugRowHtml).toContain("184 connections");
-    expect(drugRowHtml).toContain("NCI list");
+    // The list row stays two lines: tags belong to the dossier, not the list.
+    expect(drugRowHtml).not.toContain("NCI list");
     expect(drugRowHtml).not.toContain("ctgov-ingest");
 
     const payloadsHtml = renderToStaticMarkup(
@@ -2033,31 +2035,49 @@ describe("Schema constant catalogues", () => {
 });
 
 describe("claims directory layout", () => {
-  it("puts every claim filter in the left sidebar, with search, sort and chips beside the list", () => {
+  it("puts every claim filter in the sidebar pane, with search, sort and chips heading the list pane", () => {
+    const state = claimsState(new URLSearchParams("focus=safety&drug=osimertinib&stage=III"));
     const html = renderToStaticMarkup(
-      <ClaimsDirectory
-        state={claimsState(new URLSearchParams("focus=safety&drug=osimertinib&stage=III"))}
-        totalClaims={1200}
-        totalMatched={80}
-        shownCount={40}
-        loading={false}
-        truncated={false}
-        onUpdate={() => {}}
-      >
-        <p>rows</p>
-      </ClaimsDirectory>,
+      <AppPanes
+        sidebarLabel="Claim filters"
+        listLabel="Claims list"
+        detailLabel="Selected claim"
+        hasDetail={false}
+        sidebar={<ClaimsSidebar totalClaims={1200} state={state} onUpdate={() => {}} />}
+        mobileNav={<ClaimsMobileNav totalClaims={1200} state={state} onUpdate={() => {}} />}
+        list={
+          <ClaimsListHead
+            state={state}
+            totalMatched={80}
+            shownCount={40}
+            loading={false}
+            truncated={false}
+            onUpdate={() => {}}
+          />
+        }
+        detail={<p>detail</p>}
+      />,
     );
     const sidebar = html.slice(html.indexOf("<aside"), html.indexOf("</aside>"));
     for (const name of ["cancer", "setting", "claim kind", "drug", "target", "endpoint", "subtype"]) {
       expect(sidebar).toContain(`aria-label="Filter by ${name}"`);
     }
     expect(sidebar).toContain('aria-pressed="true">Safety');
-    const main = html.slice(html.indexOf("</aside>"));
-    expect(main).toContain('type="search"');
-    expect(main).toContain('aria-label="Sort claims"');
-    expect(main).toContain("Stage · III");
-    expect(main).toContain("1–40 of 80");
-    expect(html).toContain('aria-controls="claims-mobile-filters"');
+    const list = html.slice(html.indexOf('aria-label="Claims list"'), html.indexOf('aria-label="Selected claim"'));
+    expect(list).toContain('type="search"');
+    expect(list).toContain('aria-label="Sort claims"');
+    expect(list).toContain("Stage · III");
+    expect(list).toContain("1–40 of 80");
+    expect(list).toContain('aria-controls="claims-mobile-filters"');
+    expect(html.match(/role="separator"/g)).toHaveLength(2);
+  });
+
+  it("clamps stored pane widths and falls back to defaults", () => {
+    expect(readStoredWidths(null)).toEqual(PANE_DEFAULTS);
+    expect(readStoredWidths("not json")).toEqual(PANE_DEFAULTS);
+    expect(readStoredWidths('{"sidebar":20,"list":9000}')).toEqual({ sidebar: 180, list: 640 });
+    expect(readStoredWidths('{"list":420}')).toEqual({ sidebar: PANE_DEFAULTS.sidebar, list: 420 });
+    expect(clampPane("list", 300.4)).toBe(300);
   });
 });
 

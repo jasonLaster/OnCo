@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import {
   Activity,
@@ -36,19 +36,19 @@ import { count, label } from "../format";
 import {
   ENTITY_SIDEBAR_GROUPS,
   PAYLOAD_FAMILY_TERMS,
-  displayEntityTags,
   formatTagLabel,
   kindDirectoryConfig,
   kindLabel,
   kindMeta,
   paperTypeDisplay,
   phaseDisplay,
-  statusTone,
   type EntitiesQueryState,
   type QuickSliceOption,
 } from "./entityModel";
 import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
+import { AppPanes, PaneEmpty } from "./AppPanes";
+import { EntityDossier } from "./EntityDossier";
 
 export const DIRECTORY_PAGE_SIZE = 40;
 
@@ -94,7 +94,11 @@ export function entityDirectoryQueryArgs(activeKind: string, state: EntitiesQuer
       isPayloads: true as const,
       effectiveKind,
       activeSort,
-      payloadArgs: { entityIds: PAYLOAD_FAMILY_TERMS.map(p => p.termId), kind: "term", limit: 30 },
+      payloadArgs: {
+        entityIds: PAYLOAD_FAMILY_TERMS.map(p => p.termId),
+        kind: "term",
+        limit: 30,
+      },
       listArgs: "skip" as const,
     };
   }
@@ -124,103 +128,77 @@ function isEvidenceKind(kind: string): boolean {
   return kind === "trial" || kind === "paper";
 }
 
-export function EntityDirectoryRow({ entity: e, showKind }: { entity: Entity; showKind: boolean }) {
+/** List-pane query params, carried into entity links so the list survives opening a record. */
+export function entityListParams(state: EntitiesQueryState): Record<string, string | undefined> {
+  return {
+    q: state.q || undefined,
+    sort: state.sort,
+    full: state.fullText ? "1" : undefined,
+    results: state.hasResults ? "1" : undefined,
+    conflicts: state.conflicts ? "1" : undefined,
+    phase: state.phase || undefined,
+    paperType: state.paperType || undefined,
+    status: state.status || undefined,
+    tag: state.tag || undefined,
+  };
+}
+
+/** One line of name, one line of context: the simple list row shared with claims and decisions. */
+export function EntityDirectoryRow({
+  entity: e,
+  showKind,
+  href,
+  selected = false,
+}: {
+  entity: Entity;
+  showKind: boolean;
+  href?: string;
+  selected?: boolean;
+}) {
   const hasConflicts = e.conflictCount > 0;
-  const hasResults = e.resultCount > 0;
   const evidenceKind = isEvidenceKind(e.kind);
-  const cleanTags = displayEntityTags(e.tags, e.kind, evidenceKind ? 2 : 3);
-  const sTone = statusTone(e.status);
+  const metric =
+    evidenceKind && e.resultCount > 0
+      ? `${count(e.resultCount)} ${e.resultCount === 1 ? "result" : "results"}`
+      : `${count(e.edgeCount)} ${e.edgeCount === 1 ? "connection" : "connections"}`;
+  const tone = hasConflicts
+    ? "contested"
+    : (evidenceKind && e.resultCount > 0) || (!evidenceKind && e.edgeCount >= 30)
+      ? "supported"
+      : "neutral";
 
-  const metaParts: string[] = [];
-  if (e.journal) metaParts.push(e.journal);
-  if (e.year && e.kind !== "year") metaParts.push(String(e.year));
-  if (e.nctId) metaParts.push(e.nctId);
-  else if (e.pmid) metaParts.push(`PMID ${e.pmid}`);
-
-  const highConnectivity = !evidenceKind && e.edgeCount >= 30;
-  const hasOverline = Boolean(
-    showKind || e.phase || e.paperType || e.status || metaParts.length > 0 || e.hasFullText || hasConflicts,
-  );
+  const context: string[] = [];
+  if (showKind) context.push(kindLabel(e.kind));
+  if (e.phase) context.push(phaseDisplay(e.phase));
+  if (e.paperType) context.push(paperTypeDisplay(e.paperType));
+  if (e.status) context.push(label(e.status));
+  if (e.journal) context.push(e.journal);
+  if (e.year && e.kind !== "year") context.push(String(e.year));
+  if (e.nctId) context.push(e.nctId);
+  else if (e.pmid) context.push(`PMID ${e.pmid}`);
 
   return (
-    <article role="listitem" className="lrow ent-row" data-entity={e.entityId}>
-      <a href={entityHref(e.entityId, e.kind)} className="lrow-trigger ent-row-trigger">
-        <div className="lrow-main">
-          {hasOverline && (
-            <div className="lrow-overline ent-row-overline">
-              {showKind && (
-                <span className="ent-badge ent-badge-kind">
-                  <KindIcon kind={e.kind} size={11} />
-                  {kindLabel(e.kind)}
-                </span>
-              )}
-              {e.phase && <span className="ent-badge ent-badge-phase">{phaseDisplay(e.phase)}</span>}
-              {e.paperType && <span className="ent-badge ent-badge-type">{paperTypeDisplay(e.paperType)}</span>}
-              {e.status && (
-                <span className={`ent-badge ent-badge-status is-${sTone}`}>{label(e.status)}</span>
-              )}
-              {metaParts.length > 0 && <span className="ent-meta-text">{metaParts.join(" · ")}</span>}
-              {e.hasFullText && <em className="cue-decision">Full text</em>}
-              {hasConflicts && (
-                <em className="cue-conflict">
-                  {count(e.conflictCount)} {e.conflictCount === 1 ? "conflict" : "conflicts"}
-                </em>
-              )}
-            </div>
+    <article role="listitem" className="plist-item" data-entity={e.entityId}>
+      <a
+        href={href ?? entityHref(e.entityId, e.kind)}
+        className={"plist-row" + (selected ? " is-selected" : "")}
+        aria-current={selected ? "true" : undefined}
+        title={e.tldr || undefined}
+      >
+        <span className="plist-title">
+          {showKind && <KindIcon kind={e.kind} size={13} className="plist-kind" />}
+          {e.name}
+        </span>
+        <span className="plist-meta">
+          <span className={"plist-dot is-" + tone} />
+          <span className="plist-standing">{metric}</span>
+          {hasConflicts && (
+            <span className="plist-conflict">
+              {count(e.conflictCount)} {e.conflictCount === 1 ? "conflict" : "conflicts"}
+            </span>
           )}
-
-          <h2 className="lrow-statement ent-row-title">{e.name}</h2>
-
-          {e.tldr && (
-            <div className="lrow-provenance ent-row-tldr">
-              <span className="lrow-study">{e.tldr}</span>
-            </div>
-          )}
-
-          {cleanTags.length > 0 && (
-            <div className="ent-row-tags">
-              {cleanTags.map(t => (
-                <span key={t} className="ent-tag-pill">
-                  {formatTagLabel(t)}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="lrow-standing ent-row-standing">
-          {evidenceKind ? (
-            hasResults ? (
-              <>
-                <span className={"status-mark " + (hasConflicts ? "is-contested" : "is-supported")}>
-                  <i aria-hidden="true" />
-                  {count(e.resultCount)} {e.resultCount === 1 ? "result" : "results"}
-                </span>
-                <small>
-                  {count(e.edgeCount)} {e.edgeCount === 1 ? "connection" : "connections"}
-                </small>
-              </>
-            ) : (
-              <>
-                <span className="status-mark is-neutral">
-                  <i aria-hidden="true" />
-                  {count(e.edgeCount)} {e.edgeCount === 1 ? "connection" : "connections"}
-                </span>
-                <small>No extracted results</small>
-              </>
-            )
-          ) : (
-            <>
-              <span className={"status-mark " + (highConnectivity ? "is-supported" : "is-neutral")}>
-                <i aria-hidden="true" />
-                {count(e.edgeCount)} {e.edgeCount === 1 ? "connection" : "connections"}
-              </span>
-              <small className="ent-id-mono">{e.kind === "year" && e.year ? `Year ${e.year}` : e.entityId}</small>
-            </>
-          )}
-        </div>
-
-        <ArrowRight className="lrow-arrow" size={16} aria-hidden="true" />
+          {context.length > 0 && <span className="plist-context">{context.join(" · ")}</span>}
+        </span>
       </a>
     </article>
   );
@@ -438,9 +416,28 @@ export function PayloadsLensView({
   );
 }
 
-const MOBILE_QUICK_KINDS = ["trial", "paper", "drug", "cancer", "target", "biomarker", "institution", "payloads"] as const;
+const MOBILE_QUICK_KINDS = [
+  "trial",
+  "paper",
+  "drug",
+  "cancer",
+  "target",
+  "biomarker",
+  "institution",
+  "payloads",
+] as const;
 
-export function EntityKindSidebar({
+function useKindCounts(stats: Stats | null) {
+  const countMap = new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count]));
+  const payloadFamilyCount = new Set([
+    ...PAYLOAD_FAMILY_TERMS.map(p => p.familyId),
+    ...(stats?.claimFacets?.payloads ?? []).map(p => p.value),
+  ]).size;
+  return (k: string): number | undefined => (k === "payloads" ? payloadFamilyCount : countMap.get(k));
+}
+
+/** Kind switcher and drawer shown in place of the sidebar on narrow screens. */
+export function EntityKindMobileNav({
   stats,
   activeKind,
   mobileOpen,
@@ -453,19 +450,8 @@ export function EntityKindSidebar({
   onToggleMobile: () => void;
   onSelectKind: () => void;
 }) {
-  const countMap = new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count]));
-  const payloadFamilyCount = new Set([
-    ...PAYLOAD_FAMILY_TERMS.map(p => p.familyId),
-    ...(stats?.claimFacets?.payloads ?? []).map(p => p.value),
-  ]).size;
-
-  const countFor = (k: string): number | undefined => {
-    if (k === "payloads") return payloadFamilyCount;
-    return countMap.get(k);
-  };
-
+  const countFor = useKindCounts(stats);
   const activeCount = activeKind ? countFor(activeKind) : stats?.totalEntities;
-
   return (
     <>
       {/* Mobile compact kind switcher + collapsible all-kinds drawer */}
@@ -538,42 +524,72 @@ export function EntityKindSidebar({
           </nav>
         )}
       </div>
+    </>
+  );
+}
 
-      {/* Desktop sticky left sidebar listing all 21 kinds + ADC Payloads */}
-      <aside className="ent-sidebar" aria-label="Entity kinds">
-        <div className="ent-sidebar-head">
-          <div className="ent-sidebar-kicker">Entity Directory</div>
-          <div className="ent-sidebar-total">
-            {stats ? `${count(stats.totalEntities)} records · 21 kinds` : "21 structured kinds"}
-          </div>
+/** Sidebar pane of the entities workspace: every kind, grouped. */
+export function EntityKindNav({
+  stats,
+  activeKind,
+  filters,
+}: {
+  stats: Stats | null;
+  activeKind: string;
+  /** Filters for the active kind, shown between the heading and the kind list. */
+  filters?: ReactNode;
+}) {
+  const countFor = useKindCounts(stats);
+  return (
+    <>
+      <div className="pane-sidebar-head">
+        <div className="pane-sidebar-kicker">Entity directory</div>
+        <div className="pane-sidebar-total">
+          {stats ? `${count(stats.totalEntities)} records · 21 kinds` : "21 structured kinds"}
         </div>
+      </div>
+      {filters}
 
-        <nav className="ent-sidebar-nav" aria-label="Browse by entity kind">
-          {ENTITY_SIDEBAR_GROUPS.map(group => (
-            <div key={group.id} className="ent-sidebar-group">
-              <div className="ent-sidebar-group-label">{group.label}</div>
-              <div className="ent-sidebar-list">
-                {group.kinds.map(k => {
-                  const active = activeKind === k;
-                  const n = countFor(k);
-                  return (
-                    <a
-                      key={k}
-                      href={entitiesHref(k)}
-                      className={"ent-kind-link" + (active ? " is-active" : "") + (k === "payloads" ? " is-lens" : "")}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      <KindIcon kind={k} size={15} className="ent-kind-icon" />
-                      <span className="ent-kind-name">{kindLabel(k, true)}</span>
-                      {n != null && <span className="ent-kind-count">{count(n)}</span>}
-                    </a>
-                  );
-                })}
-              </div>
+      <nav className="ent-sidebar-nav" aria-label="Browse by entity kind">
+        {ENTITY_SIDEBAR_GROUPS.map(group => (
+          <div key={group.id} className="ent-sidebar-group">
+            <div className="ent-sidebar-group-label">{group.label}</div>
+            <div className="ent-sidebar-list">
+              {group.kinds.map(k => {
+                const active = activeKind === k;
+                const n = countFor(k);
+                return (
+                  <a
+                    key={k}
+                    href={entitiesHref(k)}
+                    className={"ent-kind-link" + (active ? " is-active" : "") + (k === "payloads" ? " is-lens" : "")}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    <KindIcon kind={k} size={15} className="ent-kind-icon" />
+                    <span className="ent-kind-name">{kindLabel(k, true)}</span>
+                    {n != null && <span className="ent-kind-count">{count(n)}</span>}
+                  </a>
+                );
+              })}
             </div>
-          ))}
-        </nav>
-      </aside>
+          </div>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+export function EntityKindSidebar(props: {
+  stats: Stats | null;
+  activeKind: string;
+  mobileOpen: boolean;
+  onToggleMobile: () => void;
+  onSelectKind: () => void;
+}) {
+  return (
+    <>
+      <EntityKindMobileNav {...props} />
+      <EntityKindNav stats={props.stats} activeKind={props.activeKind} />
     </>
   );
 }
@@ -581,6 +597,8 @@ export function EntityKindSidebar({
 export interface EntitiesDirectoryProps {
   stats: Stats | null;
   activeKind: string;
+  /** The open record, shown in the detail pane. */
+  entityId?: string;
   state: EntitiesQueryState;
   onNavigate: (dest: string, replace?: boolean) => void;
 }
@@ -593,16 +611,13 @@ interface InfiniteScrollState {
   tailDone: boolean;
 }
 
-export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: EntitiesDirectoryProps) {
+export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onNavigate }: EntitiesDirectoryProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const countMap = useMemo(() => new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count])), [stats]);
   const hasSearch = Boolean(state.q.trim());
-  const { isPayloads, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(
-    activeKind,
-    state,
-  );
+  const { isPayloads, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(activeKind, state);
   const config = kindDirectoryConfig(effectiveKind);
 
   const queryKey = useMemo(() => JSON.stringify(listArgs), [listArgs]);
@@ -636,9 +651,7 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
 
   const activePendingCursor = scrollState.key === queryKey ? scrollState.pendingCursor : null;
   const nextPageArgs =
-    listArgs !== "skip" && activePendingCursor
-      ? { ...listArgs, cursor: activePendingCursor }
-      : ("skip" as const);
+    listArgs !== "skip" && activePendingCursor ? { ...listArgs, cursor: activePendingCursor } : ("skip" as const);
   const nextPageData = useQuery(api.searchEntities, nextPageArgs);
 
   useEffect(() => {
@@ -743,7 +756,7 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
     const nextKind = changes.kind !== undefined ? changes.kind : activeKind;
     const kindChanged = changes.kind !== undefined && changes.kind !== activeKind;
 
-    const dest = entitiesHref(nextKind, {
+    const params = {
       q: "q" in changes ? changes.q : state.q || undefined,
       sort: "sort" in changes ? changes.sort : kindChanged ? undefined : state.sort,
       full: "full" in changes ? changes.full : kindChanged ? undefined : state.fullText ? "1" : undefined,
@@ -755,7 +768,15 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
       status: "status" in changes ? changes.status : kindChanged ? undefined : state.status || undefined,
       tag: "tag" in changes ? changes.tag : kindChanged ? undefined : state.tag || undefined,
       cursor: "cursor" in changes ? changes.cursor : undefined,
-    });
+    };
+    const dest =
+      entityId && !kindChanged
+        ? entityHref(entityId, activeKind || undefined, {
+            ...params,
+            cursor: undefined,
+            tab: state.tab || undefined,
+          })
+        : entitiesHref(nextKind, params);
     onNavigate(dest, replace);
   };
 
@@ -774,13 +795,13 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
 
   const hasFilters = Boolean(
     state.q.trim() ||
-      state.fullText ||
-      state.hasResults ||
-      state.conflicts ||
-      state.phase ||
-      state.paperType ||
-      state.status ||
-      state.tag,
+    state.fullText ||
+    state.hasResults ||
+    state.conflicts ||
+    state.phase ||
+    state.paperType ||
+    state.status ||
+    state.tag,
   );
 
   const isSliceActive = (slice: QuickSliceOption): boolean => {
@@ -812,8 +833,7 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
 
   // Secondary selects: Trials get Outcome/Status dropdown; Drugs & Technologies get Domain Focus (tag) dropdown.
   const showStatusSelect = effectiveKind === "trial" && config.statusOptions.length > 0;
-  const showTagSelect =
-    (effectiveKind === "drug" || effectiveKind === "technology") && config.tagOptions.length > 0;
+  const showTagSelect = (effectiveKind === "drug" || effectiveKind === "technology") && config.tagOptions.length > 0;
 
   const activeChips: { key: string; text: string; onClear: () => void }[] = [];
   if (state.phase) {
@@ -866,289 +886,334 @@ export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: Enti
     });
   }
 
+  const kindName = effectiveKind ? kindLabel(effectiveKind, true).toLowerCase() : "records";
+  const listParams = entityListParams(state);
+  const countText =
+    firstPage === undefined
+      ? "Loading…"
+      : hasSearch
+        ? `${count(items.length)} ${items.length === 1 ? "match" : "matches"}`
+        : activeKindTotal != null && !hasFilters
+          ? `${count(items.length)} of ${count(activeKindTotal)}`
+          : `${count(items.length)}${canLoadMore ? "+" : ""}`;
+
+  const hasKindFilters = config.quickSlices.length > 0 || config.showResultToggles || showStatusSelect || showTagSelect;
+
+  const kindFilters = hasKindFilters ? (
+    <div className="pane-sidebar-filters" aria-label={`Filter ${kindName}`} role="group">
+      {config.quickSlices.length > 0 && (
+        <div className="ent-sidebar-group">
+          <div className="ent-sidebar-group-label">{config.sliceLabel ?? "Quick slices"}</div>
+          <div className="ent-sidebar-list" role="group" aria-label={config.sliceLabel ?? "Quick slices"}>
+            <button
+              type="button"
+              className={"ent-kind-link" + (!hasActivePrimarySlice ? " is-active" : "")}
+              aria-pressed={!hasActivePrimarySlice}
+              onClick={clearPrimarySlice}
+            >
+              All
+            </button>
+            {config.quickSlices.map(slice => {
+              const active = isSliceActive(slice);
+              return (
+                <button
+                  key={`${slice.facet}:${slice.value}`}
+                  type="button"
+                  className={"ent-kind-link" + (active ? " is-active" : "")}
+                  aria-pressed={active}
+                  onClick={() => toggleSlice(slice)}
+                >
+                  {slice.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {showStatusSelect && (
+        <label className="ent-sidebar-group claims-facet">
+          <span className="ent-sidebar-group-label">Outcome or status</span>
+          <select
+            aria-label="Filter by outcome or status"
+            className={"ent-select" + (state.status ? " is-active" : "")}
+            value={state.status}
+            onChange={e =>
+              updateDirectory({
+                status: e.target.value || undefined,
+                cursor: undefined,
+              })
+            }
+          >
+            <option value="">All outcomes &amp; statuses</option>
+            {config.statusOptions.map(o => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {showTagSelect && (
+        <label className="ent-sidebar-group claims-facet">
+          <span className="ent-sidebar-group-label">Category</span>
+          <select
+            aria-label="Filter by category"
+            className={"ent-select" + (state.tag ? " is-active" : "")}
+            value={state.tag}
+            onChange={e =>
+              updateDirectory({
+                tag: e.target.value || undefined,
+                cursor: undefined,
+              })
+            }
+          >
+            <option value="">All categories</option>
+            {config.tagOptions.map(o => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {config.showResultToggles && (
+        <div className="ent-sidebar-group">
+          <div className="ent-sidebar-group-label">Evidence</div>
+          <div className="ent-sidebar-list" role="group" aria-label="Evidence coverage filters">
+            <button
+              type="button"
+              className={"ent-kind-link" + (state.hasResults ? " is-active" : "")}
+              aria-pressed={state.hasResults}
+              onClick={() =>
+                updateDirectory({
+                  results: state.hasResults ? undefined : "1",
+                  cursor: undefined,
+                })
+              }
+            >
+              Has results
+            </button>
+            <button
+              type="button"
+              className={"ent-kind-link" + (state.fullText ? " is-active" : "")}
+              aria-pressed={state.fullText}
+              onClick={() =>
+                updateDirectory({
+                  full: state.fullText ? undefined : "1",
+                  cursor: undefined,
+                })
+              }
+            >
+              Full text
+            </button>
+            <button
+              type="button"
+              className={"ent-kind-link" + (state.conflicts ? " is-active" : "")}
+              aria-pressed={state.conflicts}
+              onClick={() =>
+                updateDirectory({
+                  conflicts: state.conflicts ? undefined : "1",
+                  cursor: undefined,
+                })
+              }
+            >
+              Conflicts
+            </button>
+          </div>
+        </div>
+      )}
+
+      {hasFilters && (
+        <button type="button" className="text-action pane-sidebar-clear" onClick={resetAllFilters}>
+          Clear all filters
+        </button>
+      )}
+    </div>
+  ) : undefined;
+
+  const sidebar = <EntityKindNav stats={stats} activeKind={effectiveKind} filters={kindFilters} />;
+
+  const list = isPayloads ? (
+    <PayloadsLensView stats={stats} payloadTerms={payloadData?.items ?? []} loading={payloadData === undefined} />
+  ) : (
+    <>
+      <div className="pane-list-head" role="search" aria-label="Filter and sort entities">
+        <div className="pane-list-title">
+          <KindIcon kind={effectiveKind || "trial"} size={16} className="ent-head-icon" />
+          <h1>{activeMeta ? activeMeta.plural : "All entities"}</h1>
+          <span className="pane-list-count" aria-live="polite">
+            {countText}
+          </span>
+          <select
+            aria-label="Sort entities"
+            className="pane-list-sort"
+            value={hasSearch && !state.sort ? "" : activeSort}
+            onChange={e =>
+              updateDirectory({
+                sort: e.target.value || undefined,
+                cursor: undefined,
+              })
+            }
+          >
+            {hasSearch && <option value="">Relevance</option>}
+            {config.sortOptions.map(opt => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <label className="search-wrap pane-search">
+          <Search size={14} aria-hidden="true" />
+          <input
+            type="search"
+            aria-label={`Search ${activeMeta ? activeMeta.plural.toLowerCase() : "entities"}`}
+            placeholder={config.searchPlaceholder}
+            value={state.q}
+            onChange={e => updateDirectory({ q: e.target.value || undefined, cursor: undefined }, true)}
+          />
+          {state.q ? (
+            <button
+              type="button"
+              className="icon-clear"
+              aria-label="Clear search"
+              onClick={() => updateDirectory({ q: undefined, cursor: undefined }, true)}
+            >
+              <X size={14} />
+            </button>
+          ) : (
+            <kbd className="ent-kbd" aria-hidden="true">
+              /
+            </kbd>
+          )}
+        </label>
+        {hasSearch && effectiveKind && (
+          <button
+            type="button"
+            className="text-action pane-cross-search"
+            onClick={() => updateDirectory({ kind: "", cursor: undefined })}
+          >
+            Search all 21 kinds
+          </button>
+        )}
+        {activeChips.length > 0 && (
+          <div className="active-strip" aria-label="Active filters">
+            {activeChips.map(chip => (
+              <button key={chip.key} type="button" className="chip" onClick={chip.onClear}>
+                {chip.text}
+                <X size={12} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {firstPage === undefined ? (
+        <div className="loading" role="status">
+          Reading {kindName}…
+        </div>
+      ) : !items.length ? (
+        <div className="empty" role="status">
+          <p>
+            No matching records.{" "}
+            {/^NCT\d+$/i.test(state.q.trim())
+              ? "Some registry IDs appear only inside trial details — try searching by trial name or acronym."
+              : "Try clearing a filter or broadening your search."}
+          </p>
+          {hasFilters && (
+            <button type="button" className="text-action" onClick={resetAllFilters}>
+              Reset filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="plist" role="list">
+            {items.map(e => (
+              <EntityDirectoryRow
+                key={e.entityId}
+                entity={e}
+                showKind={!effectiveKind}
+                href={entityHref(e.entityId, e.kind, listParams)}
+                selected={e.entityId === entityId}
+              />
+            ))}
+          </div>
+
+          <div ref={sentinelRef} className="ent-scroll-footer" aria-live="polite">
+            {isLoadingMore ? (
+              <div className="ent-scroll-status" role="status">
+                <Loader2 size={15} className="ent-spin" aria-hidden="true" />
+                Loading more {kindName}…
+              </div>
+            ) : canLoadMore ? (
+              <button type="button" className="ent-load-more-btn" onClick={triggerLoadMore}>
+                Load more {kindName}
+                <span className="ent-load-more-meta">
+                  {count(items.length)}
+                  {activeKindTotal != null && !hasFilters ? ` of ${count(activeKindTotal)}` : ""} loaded
+                </span>
+              </button>
+            ) : (
+              <div className="ent-scroll-done">
+                Showing all {count(items.length)}{" "}
+                {hasSearch
+                  ? items.length === 1
+                    ? "search match"
+                    : "search matches"
+                  : effectiveKind
+                    ? kindLabel(effectiveKind, items.length !== 1).toLowerCase()
+                    : "records"}
+                {activeKindTotal != null && !hasFilters && items.length < activeKindTotal
+                  ? ` (of ${count(activeKindTotal)} total)`
+                  : ""}
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </>
+  );
+
   return (
-    <div className="workspace-wrap">
-      <div className="ent-shell">
-        <EntityKindSidebar
+    <AppPanes
+      sidebarLabel="Entity kinds and filters"
+      listLabel={effectiveKind ? `${kindLabel(effectiveKind, true)} directory` : "Entity directory"}
+      detailLabel="Selected entity"
+      hasDetail={Boolean(entityId)}
+      detailKey={entityId}
+      sidebar={sidebar}
+      mobileNav={
+        <EntityKindMobileNav
           stats={stats}
           activeKind={effectiveKind}
           mobileOpen={mobileMenuOpen}
           onToggleMobile={() => setMobileMenuOpen(o => !o)}
           onSelectKind={() => setMobileMenuOpen(false)}
         />
-
-        <section className="ent-main" aria-label={effectiveKind ? `${kindLabel(effectiveKind, true)} directory` : "Entity directory"}>
-          {isPayloads ? (
-            <PayloadsLensView
-              stats={stats}
-              payloadTerms={payloadData?.items ?? []}
-              loading={payloadData === undefined}
-            />
-          ) : (
-            <>
-              <div className="ent-blurb-bar">
-                <p>
-                  {activeMeta?.blurb ??
-                    "Search across all 21 entity kinds by name, acronym, PMID, NCT ID, or entity ID. Every record links to extracted results and ledger claims."}
-                </p>
-              </div>
-
-              <section className="ent-sticky-head" aria-label="Filter and sort entities">
-                <div className="ent-head-top">
-                  <div className="ent-head-title-wrap">
-                    <KindIcon kind={effectiveKind || "trial"} size={20} className="ent-head-icon" />
-                    <h1>{activeMeta ? activeMeta.plural : "All 21 entity kinds"}</h1>
-                    <span className="ent-head-count" aria-live="polite">
-                      {firstPage === undefined
-                        ? "Loading…"
-                        : hasSearch
-                          ? `${count(items.length)} ${items.length === 1 ? "match" : "matches"}`
-                          : activeKindTotal != null && !hasFilters
-                            ? `${count(items.length)} of ${count(activeKindTotal)}`
-                            : `${count(items.length)} loaded${canLoadMore ? "+" : ""}`}
-                    </span>
-                  </div>
-
-                  <div className="ent-head-right">
-                    {hasFilters && (
-                      <button type="button" className="text-action" onClick={resetAllFilters}>
-                        Clear
-                      </button>
-                    )}
-                    <label className="ent-sort-wrap">
-                      <span className="sr-only">Sort entities</span>
-                      <select
-                        aria-label="Sort entities"
-                        className="ent-select"
-                        value={hasSearch && !state.sort ? "" : activeSort}
-                        onChange={e => updateDirectory({ sort: e.target.value || undefined, cursor: undefined })}
-                      >
-                        {hasSearch && <option value="">Sort · Relevance</option>}
-                        {config.sortOptions.map(opt => (
-                          <option key={opt.value} value={opt.value}>
-                            Sort · {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-                </div>
-
-                <div className="ent-head-controls">
-                  <label className="search-wrap">
-                    <Search size={15} aria-hidden="true" />
-                    <input
-                      type="search"
-                      aria-label={`Search ${activeMeta ? activeMeta.plural.toLowerCase() : "entities"}`}
-                      placeholder={config.searchPlaceholder}
-                      value={state.q}
-                      onChange={e => updateDirectory({ q: e.target.value || undefined, cursor: undefined }, true)}
-                    />
-                    {state.q ? (
-                      <button
-                        type="button"
-                        className="icon-clear"
-                        aria-label="Clear search"
-                        onClick={() => updateDirectory({ q: undefined, cursor: undefined }, true)}
-                      >
-                        <X size={14} />
-                      </button>
-                    ) : (
-                      <kbd className="ent-kbd" aria-hidden="true">
-                        /
-                      </kbd>
-                    )}
-                  </label>
-
-                  {showStatusSelect && (
-                    <select
-                      aria-label="Filter by outcome or status"
-                      className="ent-select"
-                      value={state.status}
-                      onChange={e => updateDirectory({ status: e.target.value || undefined, cursor: undefined })}
-                    >
-                      <option value="">All outcomes &amp; statuses</option>
-                      {config.statusOptions.map(o => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-
-                  {showTagSelect && (
-                    <select
-                      aria-label="Filter by category"
-                      className="ent-select"
-                      value={state.tag}
-                      onChange={e => updateDirectory({ tag: e.target.value || undefined, cursor: undefined })}
-                    >
-                      <option value="">All categories</option>
-                      {config.tagOptions.map(o => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-
-                  {hasSearch && effectiveKind && (
-                    <button
-                      type="button"
-                      className="ent-cross-search-btn"
-                      onClick={() => updateDirectory({ kind: "", cursor: undefined })}
-                    >
-                      Search all 21 kinds
-                    </button>
-                  )}
-                </div>
-
-                {(config.quickSlices.length > 0 || config.showResultToggles) && (
-                  <div className="ent-facet-bar">
-                    {config.quickSlices.length > 0 && (
-                      <div className="ent-slice-strip" role="group" aria-label={config.sliceLabel ?? "Quick slices"}>
-                        {config.sliceLabel && <span className="ent-slice-label">{config.sliceLabel}</span>}
-                        <button
-                          type="button"
-                          className={"ent-slice-pill" + (!hasActivePrimarySlice ? " is-active" : "")}
-                          aria-pressed={!hasActivePrimarySlice}
-                          onClick={clearPrimarySlice}
-                        >
-                          All
-                        </button>
-                        {config.quickSlices.map(slice => {
-                          const active = isSliceActive(slice);
-                          return (
-                            <button
-                              key={`${slice.facet}:${slice.value}`}
-                              type="button"
-                              className={"ent-slice-pill" + (active ? " is-active" : "")}
-                              aria-pressed={active}
-                              onClick={() => toggleSlice(slice)}
-                            >
-                              {slice.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {config.showResultToggles && (
-                      <div className="ent-toggle-group" role="group" aria-label="Evidence coverage filters">
-                        <button
-                          type="button"
-                          className={"ent-toggle-chip" + (state.hasResults ? " is-active" : "")}
-                          aria-pressed={state.hasResults}
-                          onClick={() =>
-                            updateDirectory({ results: state.hasResults ? undefined : "1", cursor: undefined })
-                          }
-                        >
-                          Has results
-                        </button>
-                        <button
-                          type="button"
-                          className={"ent-toggle-chip" + (state.fullText ? " is-active" : "")}
-                          aria-pressed={state.fullText}
-                          onClick={() =>
-                            updateDirectory({ full: state.fullText ? undefined : "1", cursor: undefined })
-                          }
-                        >
-                          Full text
-                        </button>
-                        <button
-                          type="button"
-                          className={"ent-toggle-chip is-rust" + (state.conflicts ? " is-active" : "")}
-                          aria-pressed={state.conflicts}
-                          onClick={() =>
-                            updateDirectory({ conflicts: state.conflicts ? undefined : "1", cursor: undefined })
-                          }
-                        >
-                          Conflicts
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {activeChips.length > 1 && (
-                  <div className="ent-active-chips" aria-label="Active filters">
-                    {activeChips.map(chip => (
-                      <button key={chip.key} type="button" className="chip" onClick={chip.onClear}>
-                        {chip.text}
-                        <X size={12} aria-hidden="true" />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <div className="lhead ent-list-head" aria-hidden="true">
-                  <strong>{config.columns[0]}</strong>
-                  <span>{config.columns[1]}</span>
-                </div>
-              </section>
-
-              {firstPage === undefined ? (
-                <div className="loading" role="status">
-                  Reading {effectiveKind ? kindLabel(effectiveKind, true).toLowerCase() : "entities"}…
-                </div>
-              ) : !items.length ? (
-                <div className="empty" role="status">
-                  <p>
-                    No matching records.{" "}
-                    {/^NCT\d+$/i.test(state.q.trim())
-                      ? "Some registry IDs appear only inside trial details — try searching by trial name or acronym."
-                      : "Try clearing a filter or broadening your search."}
-                  </p>
-                  {hasFilters && (
-                    <button type="button" className="text-action" onClick={resetAllFilters}>
-                      Reset filters
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <>
-                  <div className="ledger ent-ledger" role="list">
-                    {items.map(e => (
-                      <EntityDirectoryRow key={e.entityId} entity={e} showKind={!effectiveKind} />
-                    ))}
-                  </div>
-
-                  <div ref={sentinelRef} className="ent-scroll-footer" aria-live="polite">
-                    {isLoadingMore ? (
-                      <div className="ent-scroll-status" role="status">
-                        <Loader2 size={15} className="ent-spin" aria-hidden="true" />
-                        Loading more {effectiveKind ? kindLabel(effectiveKind, true).toLowerCase() : "records"}…
-                      </div>
-                    ) : canLoadMore ? (
-                      <button type="button" className="ent-load-more-btn" onClick={triggerLoadMore}>
-                        Load more {effectiveKind ? kindLabel(effectiveKind, true).toLowerCase() : "records"}
-                        <span className="ent-load-more-meta">
-                          {count(items.length)}
-                          {activeKindTotal != null && !hasFilters ? ` of ${count(activeKindTotal)}` : ""} loaded
-                        </span>
-                      </button>
-                    ) : (
-                      <div className="ent-scroll-done">
-                        Showing all {count(items.length)}{" "}
-                        {hasSearch
-                          ? items.length === 1
-                            ? "search match"
-                            : "search matches"
-                          : effectiveKind
-                            ? kindLabel(effectiveKind, items.length !== 1).toLowerCase()
-                            : "records"}
-                        {activeKindTotal != null && !hasFilters && items.length < activeKindTotal
-                          ? ` (of ${count(activeKindTotal)} total)`
-                          : ""}
-                      </div>
-                    )}
-                  </div>
-                </>
-              )}
-            </>
-          )}
-        </section>
-      </div>
-    </div>
+      }
+      list={list}
+      detail={
+        isPayloads ? undefined : entityId ? (
+          <EntityDossier
+            entityId={entityId}
+            routeKind={activeKind}
+            stats={stats}
+            tab={state.tab}
+            selectedPmid={state.pmid}
+            listParams={listParams}
+            onNavigate={onNavigate}
+          />
+        ) : (
+          <PaneEmpty title={`Select ${effectiveKind ? `a ${kindLabel(effectiveKind).toLowerCase()}` : "a record"}`}>
+            {activeMeta?.blurb ??
+              "Search across all 21 entity kinds by name, acronym, PMID, NCT ID or entity ID. Every record links to extracted results and ledger claims."}
+          </PaneEmpty>
+        )
+      }
+    />
   );
 }

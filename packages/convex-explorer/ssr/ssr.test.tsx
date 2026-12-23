@@ -290,8 +290,8 @@ describe("SSR handler & renderer", () => {
     expect(dir.status).toBe(200);
     expect(dir.html).toContain("KEYNOTE-522");
     expect(dir.html).toContain("7,139");
-    expect(dir.html).toContain("ent-sidebar");
-    expect(dir.html).toContain("ent-sticky-head");
+    expect(dir.html).toContain("app-pane-sidebar");
+    expect(dir.html).toContain("pane-list-head");
     expect(dir.html).toContain("Phase 3");
     expect(dir.html).not.toContain("more-kinds-select");
 

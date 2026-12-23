@@ -2179,6 +2179,7 @@ export function EntityDossier({
   stats,
   tab,
   selectedPmid,
+  listParams = {},
   onNavigate,
 }: {
   entityId: string;
@@ -2186,6 +2187,8 @@ export function EntityDossier({
   stats: Stats | null;
   tab: string;
   selectedPmid: string;
+  /** Directory list params kept in the URL beside the open record. */
+  listParams?: Record<string, string | undefined>;
   onNavigate: (dest: string, replace?: boolean) => void;
 }) {
   const entityArgs = { entityId };
@@ -2197,11 +2200,13 @@ export function EntityDossier({
     if (!data) return;
     if (routeKind !== data.entity.kind || entityId !== data.entity.entityId) {
       const canonical = entityHref(data.entity.entityId, data.entity.kind, {
+        ...listParams,
         tab: tab && tab !== "overview" ? tab : undefined,
         pmid: selectedPmid || undefined,
       });
       onNavigate(canonical, true);
     }
+    // listParams is rebuilt each render from the same URL, so it is left out of the dependencies.
   }, [data, routeKind, entityId, tab, selectedPmid, onNavigate]);
 
   const claimsSpec = data
@@ -2244,6 +2249,7 @@ export function EntityDossier({
     const nextPmid = "pmid" in changes ? changes.pmid : selectedPmid || undefined;
     onNavigate(
       entityHref(data.entity.entityId, data.entity.kind, {
+        ...listParams,
         tab: nextTab && nextTab !== "overview" ? nextTab : undefined,
         pmid: nextPmid || undefined,
       }),

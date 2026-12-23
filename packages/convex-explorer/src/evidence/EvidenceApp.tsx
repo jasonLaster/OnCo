@@ -9,11 +9,11 @@ import { BlogPage } from "./BlogPage";
 import { findBlogPost } from "./blogData";
 import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
-import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
 import { LandingPage } from "./LandingPage";
-import { ClaimsDirectory, FilterBar, LedgerList } from "./Ledger";
+import { ClaimsListHead, ClaimsMobileNav, ClaimsSidebar, LedgerList } from "./Ledger";
+import { AppPanes, PaneEmpty } from "./AppPanes";
 import { SiteFooter } from "./SiteFooter";
 import {
   buildEvidenceUrl,
@@ -22,7 +22,6 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
-import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { useTheme } from "../useTheme";
 
@@ -57,7 +56,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode; convexUrl?: 
     if (this.state.failed) {
       return (
         <div className="shell empty" role="alert">
-          <p>Couldn’t load evidence{this.props.convexUrl ? ` from ${this.props.convexUrl}` : ""}.</p>
+          <p>
+            Couldn’t load evidence
+            {this.props.convexUrl ? ` from ${this.props.convexUrl}` : ""}.
+          </p>
           <button type="button" className="text-action" onClick={() => location.reload()}>
             Retry
           </button>
@@ -127,8 +129,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const selectedRow: ClaimRow | undefined = isClaims ? (inList ?? directData?.items?.[0]) : undefined;
 
   const selectedIndex = selectedRow ? items.findIndex(r => r.key === selectedRow.key) : -1;
-  const selectRow = (row: ClaimRow) =>
-    update({ claim: row.key, claimId: undefined, tab: undefined });
+  const selectRow = (row: ClaimRow) => update({ claim: row.key, claimId: undefined, tab: undefined });
 
   const stepTo = (nextIndex: number) => {
     const next = items[nextIndex];
@@ -158,9 +159,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       document.title = "Reasoning Graph · OnCo Evidence";
     } else if (route.view === "entities") {
       if (!route.entityId) {
-        document.title = route.entityKind
-          ? `${kindLabel(route.entityKind, true)} · OnCo Entities`
-          : "Entities · OnCo";
+        document.title = route.entityKind ? `${kindLabel(route.entityKind, true)} · OnCo Entities` : "Entities · OnCo";
       }
     } else {
       document.title = selectedRow
@@ -193,7 +192,12 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       }
       if (!isClaims || inField || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape" && (state.claim || state.claimId)) {
-        update({ claim: undefined, claimId: undefined, tab: undefined, mode: undefined });
+        update({
+          claim: undefined,
+          claimId: undefined,
+          tab: undefined,
+          mode: undefined,
+        });
       } else if (e.key === "j" && selectedIndex >= 0 && selectedIndex < items.length - 1) {
         stepTo(selectedIndex + 1);
       } else if (e.key === "k" && selectedIndex > 0) {
@@ -242,12 +246,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
-  const showSplit = isClaims && inspecting && !state.full;
-  const wideBar =
-    (isClaims && !showFullDossier) ||
-    route.view === "decisions" ||
-    route.view === "graph" ||
-    (route.view === "entities" && !route.entityId);
+  // Claims, entities and decisions share the full-width three-pane application layout.
+  const appLayout = (isClaims && !showFullDossier) || route.view === "decisions" || route.view === "entities";
+  const wideBar = appLayout || route.view === "graph";
   const entitiesState = parseEntitiesParams(url.searchParams);
 
   const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
@@ -294,9 +295,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   );
 
   return (
-    <div onClick={onNavClick}>
+    <div onClick={onNavClick} className={appLayout ? "is-app-layout" : undefined}>
       <header>
-        <nav className={"bar" + (wideBar ? " is-wide" : "")} aria-label="Primary">
+        <nav className={"bar" + (appLayout ? " is-app" : wideBar ? " is-wide" : "")} aria-label="Primary">
           <a href="/" className="brand">
             <i aria-hidden="true" />
             OnCo
@@ -305,20 +306,26 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
               Entities
             </a>
-            <span className="nav-sep" aria-hidden="true">·</span>
+            <span className="nav-sep" aria-hidden="true">
+              ·
+            </span>
             <a href="/claims" aria-current={route.view === "claims" ? "page" : undefined}>
               Claims
             </a>
             <a href="/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
               Decisions
             </a>
-            <span className="nav-sep" aria-hidden="true">·</span>
+            <span className="nav-sep" aria-hidden="true">
+              ·
+            </span>
             <a href="/graph" aria-current={route.view === "graph" ? "page" : undefined}>
               Graph
             </a>
             <a href="/evals">Evals</a>
             <a href="/ops">Ops</a>
-            <span className="nav-sep" aria-hidden="true">·</span>
+            <span className="nav-sep" aria-hidden="true">
+              ·
+            </span>
             <a href="/blog" aria-current={route.view === "blog" ? "page" : undefined}>
               Blog
             </a>
@@ -358,23 +365,13 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ) : route.view === "docs" ? (
           <DocsPage slug={route.docSlug ?? ""} hash={url.hash} schemaCatalog={stats?.schemaCatalog ?? null} />
         ) : route.view === "entities" ? (
-          route.entityId ? (
-            <EntityDossier
-              entityId={route.entityId}
-              routeKind={route.entityKind ?? ""}
-              stats={stats}
-              tab={entitiesState.tab}
-              selectedPmid={entitiesState.pmid}
-              onNavigate={go}
-            />
-          ) : (
-            <EntitiesDirectory
-              stats={stats}
-              activeKind={route.entityKind ?? ""}
-              state={entitiesState}
-              onNavigate={go}
-            />
-          )
+          <EntitiesDirectory
+            stats={stats}
+            activeKind={route.entityKind ?? ""}
+            entityId={route.entityId}
+            state={entitiesState}
+            onNavigate={go}
+          />
         ) : route.view === "decisions" ? (
           !stats ? (
             <div className="shell loading" role="status">
@@ -386,7 +383,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               sliceId={route.sliceId}
               decisionId={url.searchParams.get("decision") ?? ""}
               traceClaimId={url.searchParams.get("claim") ?? ""}
-              onSelectSlice={sId => go(decisionHref(sId))}
             />
           )
         ) : route.view === "graph" ? (
@@ -395,20 +391,36 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               Reading reasoning graph…
             </div>
           ) : (
-            <AtlasGraphView
-              stats={stats}
-              routeSliceId={route.sliceId}
-              params={url.searchParams}
-              onNavigate={go}
-            />
+            <AtlasGraphView stats={stats} routeSliceId={route.sliceId} params={url.searchParams} onNavigate={go} />
           )
         ) : showFullDossier ? (
           inspectorNode
-        ) : showSplit ? (
-          <div className="workspace-wrap">
-            <div className="workspace">
-              <section className="ledger-rail" aria-label="Claims list">
-                <FilterBar
+        ) : (
+          <AppPanes
+            sidebarLabel="Claim filters"
+            listLabel="Claims list"
+            detailLabel="Selected claim"
+            hasDetail={Boolean(state.claim || state.claimId)}
+            detailKey={state.claim || state.claimId}
+            sidebar={
+              <ClaimsSidebar
+                facets={facets}
+                totalClaims={stats?.totalClaims}
+                state={state}
+                onUpdate={changes => update(changes, true)}
+              />
+            }
+            mobileNav={
+              <ClaimsMobileNav
+                facets={facets}
+                totalClaims={stats?.totalClaims}
+                state={state}
+                onUpdate={changes => update(changes, true)}
+              />
+            }
+            list={
+              <>
+                <ClaimsListHead
                   facets={facets}
                   state={state}
                   totalMatched={listData?.totalMatched ?? items.length}
@@ -426,57 +438,33 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
                   state={state}
                   currentParams={url.searchParams}
                   selectedKey={selectedRow?.key}
-                  compact
                   onUpdate={changes => update(changes)}
                 />
-              </section>
-              <aside className="inspector-pane" aria-label="Selected claim">
-                {inspectorNode}
-              </aside>
-            </div>
-          </div>
-        ) : (
-          <ClaimsDirectory
-            facets={facets}
-            totalClaims={stats?.totalClaims}
-            state={state}
-            totalMatched={listData?.totalMatched ?? items.length}
-            shownCount={items.length}
-            loading={!listData}
-            truncated={Boolean(listData?.truncated)}
-            onUpdate={changes => update(changes, true)}
-          >
-            {(state.claim || state.claimId) && directData !== undefined && !selectedRow && (
-              <div className="empty" role="status">
-                <p>
-                  Claim <code>{state.claim || state.claimId}</code> was not found in the live index.
-                </p>
-                <button
-                  type="button"
-                  className="text-action"
-                  onClick={() => update({ claim: undefined, claimId: undefined })}
-                >
-                  Return to all claims
-                </button>
-              </div>
-            )}
-
-            <LedgerList
-              items={items}
-              facets={facets}
-              loading={!listData}
-              totalMatched={listData?.totalMatched ?? items.length}
-              hasMore={Boolean(listData?.hasMore)}
-              state={state}
-              currentParams={url.searchParams}
-              selectedKey={selectedRow?.key}
-              onUpdate={changes => update(changes)}
-            />
-          </ClaimsDirectory>
+              </>
+            }
+            detail={
+              inspectorNode ||
+              ((state.claim || state.claimId) && directData !== undefined ? (
+                <PaneEmpty title="Claim not found">
+                  <code>{state.claim || state.claimId}</code> is not in the live index.{" "}
+                  <a href={backToLedgerHref}>Return to all claims</a>
+                </PaneEmpty>
+              ) : state.claim || state.claimId ? (
+                <div className="loading" role="status">
+                  Reading claim…
+                </div>
+              ) : (
+                <PaneEmpty title="Select a claim">
+                  Each claim opens here with its primary clinical estimate, the verbatim source passage and any open
+                  objections. Use <kbd>j</kbd> and <kbd>k</kbd> to move through the list.
+                </PaneEmpty>
+              ))
+            }
+          />
         )}
       </main>
 
-      {route.view !== "graph" && <SiteFooter />}
+      {route.view !== "graph" && !appLayout && <SiteFooter />}
     </div>
   );
 }

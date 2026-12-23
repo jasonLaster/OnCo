@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
@@ -6,14 +6,11 @@ import { Combobox } from "./Combobox";
 import {
   EVIDENCE_PAGE_SIZE,
   FOCUS_MODES,
-  activeExtraFilterCount,
   buildEvidenceUrl,
   claimOverline,
   claimStanding,
   hasSecondaryFilters,
-  headlineFigure,
   optionLabel,
-  primaryStudyCaption,
   type EvidenceQueryState,
   type FocusMode,
 } from "./model";
@@ -29,7 +26,6 @@ export interface LedgerProps {
   state: EvidenceQueryState;
   currentParams?: URLSearchParams;
   selectedKey?: string;
-  compact?: boolean;
   onUpdate: (changes: Record<string, string | undefined>) => void;
   onSelect: (row: ClaimRow) => void;
 }
@@ -60,18 +56,48 @@ function hasAnyFilter(state: EvidenceQueryState): boolean {
   );
 }
 
-function countReadout(state: EvidenceQueryState, shownCount: number, totalMatched: number, loading: boolean, truncated: boolean) {
+function countReadout(
+  state: EvidenceQueryState,
+  shownCount: number,
+  totalMatched: number,
+  loading: boolean,
+  truncated: boolean,
+) {
   if (loading) return "Searching…";
   if (!shownCount) return "0 claims";
   return `${count(state.offset + 1)}–${count(state.offset + shownCount)} of ${count(totalMatched)}${truncated ? "+" : ""}`;
 }
 
-function ActiveChips({ facets, state, setFilter }: { facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+function ActiveChips({
+  facets,
+  state,
+  setFilter,
+}: {
+  facets?: ClaimFacets | null;
+  state: EvidenceQueryState;
+  setFilter: Update;
+}) {
   const chips: { key: string; label: string }[] = [];
-  if (state.drug) chips.push({ key: "drug", label: `Drug · ${optionLabel(facets?.drugs, state.drug)}` });
-  if (state.target) chips.push({ key: "target", label: `Target · ${optionLabel(facets?.targets, state.target)}` });
-  if (state.endpoint) chips.push({ key: "endpoint", label: `Endpoint · ${optionLabel(facets?.endpoints, state.endpoint)}` });
-  if (state.subtype) chips.push({ key: "subtype", label: `Subtype · ${optionLabel(facets?.subtypes, state.subtype)}` });
+  if (state.drug)
+    chips.push({
+      key: "drug",
+      label: `Drug · ${optionLabel(facets?.drugs, state.drug)}`,
+    });
+  if (state.target)
+    chips.push({
+      key: "target",
+      label: `Target · ${optionLabel(facets?.targets, state.target)}`,
+    });
+  if (state.endpoint)
+    chips.push({
+      key: "endpoint",
+      label: `Endpoint · ${optionLabel(facets?.endpoints, state.endpoint)}`,
+    });
+  if (state.subtype)
+    chips.push({
+      key: "subtype",
+      label: `Subtype · ${optionLabel(facets?.subtypes, state.subtype)}`,
+    });
   if (state.stage) chips.push({ key: "stage", label: `Stage · ${state.stage}` });
   if (state.sliceId) chips.push({ key: "sliceId", label: `Slice · ${state.sliceId}` });
   if (!chips.length) return null;
@@ -88,18 +114,70 @@ function ActiveChips({ facets, state, setFilter }: { facets?: ClaimFacets | null
 }
 
 const FACETS = [
-  { key: "cancer", label: "Cancer", all: "All cancers", aria: "Filter by cancer", facet: "cancers" },
-  { key: "setting", label: "Setting", all: "All settings", aria: "Filter by setting", facet: "settings" },
-  { key: "claimKind", label: "Claim kind", all: "All kinds", aria: "Filter by claim kind", facet: "claimKinds" },
-  { key: "drug", label: "Drug", all: "All drugs", aria: "Filter by drug", facet: "drugs" },
-  { key: "target", label: "Target", all: "All targets", aria: "Filter by target", facet: "targets" },
-  { key: "endpoint", label: "Endpoint", all: "All endpoints", aria: "Filter by endpoint", facet: "endpoints" },
-  { key: "subtype", label: "Subtype", all: "All subtypes", aria: "Filter by subtype", facet: "subtypes" },
+  {
+    key: "cancer",
+    label: "Cancer",
+    all: "All cancers",
+    aria: "Filter by cancer",
+    facet: "cancers",
+  },
+  {
+    key: "setting",
+    label: "Setting",
+    all: "All settings",
+    aria: "Filter by setting",
+    facet: "settings",
+  },
+  {
+    key: "claimKind",
+    label: "Claim kind",
+    all: "All kinds",
+    aria: "Filter by claim kind",
+    facet: "claimKinds",
+  },
+  {
+    key: "drug",
+    label: "Drug",
+    all: "All drugs",
+    aria: "Filter by drug",
+    facet: "drugs",
+  },
+  {
+    key: "target",
+    label: "Target",
+    all: "All targets",
+    aria: "Filter by target",
+    facet: "targets",
+  },
+  {
+    key: "endpoint",
+    label: "Endpoint",
+    all: "All endpoints",
+    aria: "Filter by endpoint",
+    facet: "endpoints",
+  },
+  {
+    key: "subtype",
+    label: "Subtype",
+    all: "All subtypes",
+    aria: "Filter by subtype",
+    facet: "subtypes",
+  },
 ] as const;
 
 type Facet = (typeof FACETS)[number];
 
-function FacetCombobox({ facet: f, facets, state, setFilter }: { facet: Facet; facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+function FacetCombobox({
+  facet: f,
+  facets,
+  state,
+  setFilter,
+}: {
+  facet: Facet;
+  facets?: ClaimFacets | null;
+  state: EvidenceQueryState;
+  setFilter: Update;
+}) {
   return (
     <Combobox
       ariaLabel={f.aria}
@@ -126,16 +204,25 @@ function SidebarFacets(props: { facets?: ClaimFacets | null; state: EvidenceQuer
 }
 
 const SORT_OPTIONS = [
-  { value: "priority", label: "Sort · Decision-cited first" },
-  { value: "newest", label: "Sort · Newest study" },
-  { value: "relevance", label: "Sort · Search relevance" },
+  { value: "priority", label: "Decision-cited first" },
+  { value: "newest", label: "Newest study" },
+  { value: "relevance", label: "Search relevance" },
 ];
 
-function SortCombobox({ state, setFilter }: { state: EvidenceQueryState; setFilter: Update }) {
+function SortCombobox({
+  state,
+  setFilter,
+  className,
+}: {
+  state: EvidenceQueryState;
+  setFilter: Update;
+  className?: string;
+}) {
   return (
     <Combobox
       ariaLabel="Sort claims"
       searchable={false}
+      className={className}
       value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
       options={SORT_OPTIONS}
       onChange={sort => setFilter({ sort })}
@@ -143,247 +230,186 @@ function SortCombobox({ state, setFilter }: { state: EvidenceQueryState; setFilt
   );
 }
 
-/** Claims list laid out like the entities directory: filters in the left sidebar, a drawer on phones. */
-export function ClaimsDirectory({
+function FocusButtons({
+  state,
+  className,
+  onFocus,
+}: {
+  state: EvidenceQueryState;
+  className: string;
+  onFocus: (id: FocusMode) => void;
+}) {
+  return (
+    <>
+      {FOCUS_MODES.map(m => (
+        <button
+          key={m.id}
+          type="button"
+          className={className + (state.focus === m.id ? " is-active" : "")}
+          aria-pressed={state.focus === m.id}
+          onClick={() => onFocus(m.id)}
+        >
+          {m.label}
+        </button>
+      ))}
+    </>
+  );
+}
+
+function filterSetter(onUpdate: Update): Update {
+  return changes => onUpdate({ ...changes, offset: undefined, claimId: undefined });
+}
+
+/** Left pane of the claims workspace: views and every facet filter. */
+export function ClaimsSidebar({
   facets,
   totalClaims,
+  state,
+  onUpdate,
+}: {
+  facets?: ClaimFacets | null;
+  totalClaims?: number;
+  state: EvidenceQueryState;
+  onUpdate: Update;
+}) {
+  const setFilter = filterSetter(onUpdate);
+  return (
+    <>
+      <div className="pane-sidebar-head">
+        <div className="pane-sidebar-kicker">Evidence ledger</div>
+        {totalClaims != null && <div className="pane-sidebar-total">{count(totalClaims)} structured claims</div>}
+      </div>
+      <div className="ent-sidebar-group">
+        <div className="ent-sidebar-group-label">View</div>
+        <div className="ent-sidebar-list" role="group" aria-label="Evidence focus">
+          <FocusButtons
+            state={state}
+            className="ent-kind-link"
+            onFocus={id => setFilter({ focus: id === "all" ? undefined : id })}
+          />
+        </div>
+      </div>
+      <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
+      {hasAnyFilter(state) && (
+        <button type="button" className="text-action pane-sidebar-clear" onClick={() => onUpdate(CLEARED_FILTERS)}>
+          Clear all filters
+        </button>
+      )}
+    </>
+  );
+}
+
+/** Focus pills and a filter drawer, shown in place of the sidebar on narrow screens. */
+export function ClaimsMobileNav({
+  facets,
+  totalClaims,
+  state,
+  onUpdate,
+}: {
+  facets?: ClaimFacets | null;
+  totalClaims?: number;
+  state: EvidenceQueryState;
+  onUpdate: Update;
+}) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const setFilter = filterSetter(onUpdate);
+  const facetCount = FACETS.filter(f => state[f.key]).length;
+  const focusLabel = FOCUS_MODES.find(m => m.id === state.focus)?.label;
+  return (
+    <div className="ent-mobile-nav">
+      <div className="ent-mobile-bar">
+        <div className="ent-mobile-current">
+          <strong>{state.focus === "all" ? "All claims" : focusLabel}</strong>
+          {totalClaims != null && state.focus === "all" && (
+            <span className="ent-mobile-count">{count(totalClaims)}</span>
+          )}
+        </div>
+        <button
+          type="button"
+          className={"ent-mobile-toggle" + (mobileOpen ? " is-open" : "")}
+          aria-expanded={mobileOpen}
+          aria-controls="claims-mobile-filters"
+          onClick={() => setMobileOpen(o => !o)}
+        >
+          <SlidersHorizontal size={14} aria-hidden="true" />
+          Filters{facetCount > 0 ? ` · ${facetCount}` : ""}
+          <ChevronDown size={14} className="ent-mobile-chev" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="ent-mobile-strip" role="group" aria-label="Evidence focus">
+        <FocusButtons
+          state={state}
+          className="ent-mobile-pill"
+          onFocus={id => setFilter({ focus: id === "all" ? undefined : id })}
+        />
+      </div>
+      {mobileOpen && (
+        <div id="claims-mobile-filters" className="ent-mobile-drawer">
+          <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Sticky head of the claims list pane: title, count, sort, search and active chips. */
+export function ClaimsListHead({
+  facets,
   state,
   totalMatched,
   shownCount,
   loading,
   truncated,
   onUpdate,
-  children,
 }: {
   facets?: ClaimFacets | null;
-  totalClaims?: number;
   state: EvidenceQueryState;
   totalMatched: number;
   shownCount: number;
   loading: boolean;
   truncated: boolean;
   onUpdate: Update;
-  children: ReactNode;
 }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const setFilter: Update = changes => onUpdate({ ...changes, offset: undefined, claimId: undefined });
-  const setFocus = (id: FocusMode) => setFilter({ focus: id === "all" ? undefined : id });
-  const facetCount = FACETS.filter(f => state[f.key]).length;
-  const focusLabel = FOCUS_MODES.find(m => m.id === state.focus)?.label;
-
+  const setFilter = filterSetter(onUpdate);
   return (
-    <div className="workspace-wrap">
-      <div className="ent-shell">
-        <div className="ent-mobile-nav">
-          <div className="ent-mobile-bar">
-            <div className="ent-mobile-current">
-              <strong>{state.focus === "all" ? "All claims" : focusLabel}</strong>
-              {totalClaims != null && state.focus === "all" && (
-                <span className="ent-mobile-count">{count(totalClaims)}</span>
-              )}
-            </div>
-            <button
-              type="button"
-              className={"ent-mobile-toggle" + (mobileOpen ? " is-open" : "")}
-              aria-expanded={mobileOpen}
-              aria-controls="claims-mobile-filters"
-              onClick={() => setMobileOpen(o => !o)}
-            >
-              <SlidersHorizontal size={14} aria-hidden="true" />
-              Filters{facetCount > 0 ? ` · ${facetCount}` : ""}
-              <ChevronDown size={14} className="ent-mobile-chev" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="ent-mobile-strip" role="group" aria-label="Evidence focus">
-            {FOCUS_MODES.map(m => (
-              <button
-                key={m.id}
-                type="button"
-                className={"ent-mobile-pill" + (state.focus === m.id ? " is-active" : "")}
-                aria-pressed={state.focus === m.id}
-                onClick={() => setFocus(m.id)}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-          {mobileOpen && (
-            <div id="claims-mobile-filters" className="ent-mobile-drawer">
-              <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
-            </div>
-          )}
-        </div>
-
-        <aside className="ent-sidebar" aria-label="Claim filters">
-          <div className="ent-sidebar-head">
-            <div className="ent-sidebar-kicker">Evidence ledger</div>
-            {totalClaims != null && <div className="ent-sidebar-total">{count(totalClaims)} structured claims</div>}
-          </div>
-          <div className="ent-sidebar-group">
-            <div className="ent-sidebar-group-label">View</div>
-            <div className="ent-sidebar-list" role="group" aria-label="Evidence focus">
-              {FOCUS_MODES.map(m => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={"ent-kind-link" + (state.focus === m.id ? " is-active" : "")}
-                  aria-pressed={state.focus === m.id}
-                  onClick={() => setFocus(m.id)}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
-        </aside>
-
-        <section className="ent-main claims-main" aria-label="Claims ledger">
-          <div className="ent-blurb-bar">
-            <p>
-              Claims and the evidence behind them. Select any claim to inspect its primary clinical estimate,
-              verbatim source passage, and open objections.
-            </p>
-          </div>
-          <section className="ent-sticky-head" aria-label="Filter claims">
-            <div className="ent-head-top">
-              <div className="ent-head-title-wrap">
-                <h1>Claims</h1>
-                <span className="ent-head-count" aria-live="polite">
-                  {countReadout(state, shownCount, totalMatched, loading, truncated)}
-                </span>
-              </div>
-              <div className="ent-head-right">
-                {hasAnyFilter(state) && (
-                  <button type="button" className="text-action" onClick={() => onUpdate(CLEARED_FILTERS)}>
-                    Clear
-                  </button>
-                )}
-                <SortCombobox state={state} setFilter={setFilter} />
-              </div>
-            </div>
-            <div className="ent-head-controls">
-              <label className="search-wrap">
-                <Search size={15} aria-hidden="true" />
-                <input
-                  type="search"
-                  aria-label="Search claims, trials, drugs or biomarkers"
-                  placeholder="Search claims, trials, drugs or biomarkers…"
-                  value={state.q}
-                  onChange={e => setFilter({ q: e.target.value })}
-                />
-                {state.q && (
-                  <button type="button" className="icon-clear" aria-label="Clear search" onClick={() => setFilter({ q: undefined })}>
-                    <X size={14} />
-                  </button>
-                )}
-              </label>
-            </div>
-            <ActiveChips facets={facets} state={state} setFilter={setFilter} />
-          </section>
-          {children}
-        </section>
+    <div className="pane-list-head" role="search" aria-label="Filter claims">
+      <div className="pane-list-title">
+        <h1>Claims</h1>
+        <span className="pane-list-count" aria-live="polite">
+          {countReadout(state, shownCount, totalMatched, loading, truncated)}
+        </span>
+        <SortCombobox state={state} setFilter={setFilter} className="pane-list-sort" />
       </div>
+      <label className="search-wrap pane-search">
+        <Search size={14} aria-hidden="true" />
+        <input
+          type="search"
+          aria-label="Search claims, trials, drugs or biomarkers"
+          placeholder="Search claims, trials, drugs…"
+          value={state.q}
+          onChange={e => setFilter({ q: e.target.value })}
+        />
+        {state.q && (
+          <button
+            type="button"
+            className="icon-clear"
+            aria-label="Clear search"
+            onClick={() => setFilter({ q: undefined })}
+          >
+            <X size={14} />
+          </button>
+        )}
+      </label>
+      <ActiveChips facets={facets} state={state} setFilter={setFilter} />
     </div>
   );
 }
 
-/** Stacked controls for the narrow claims rail beside an open claim. */
-export function FilterBar({
-  facets,
-  state,
-  totalMatched,
-  shownCount,
-  loading,
-  truncated,
-  onUpdate,
-}: {
-  facets?: ClaimFacets | null;
-  state: EvidenceQueryState;
-  totalMatched: number;
-  shownCount: number;
-  loading: boolean;
-  truncated: boolean;
-  onUpdate: (changes: Record<string, string | undefined>) => void;
-}) {
-  const extraCount = activeExtraFilterCount(state);
-  const [moreOpen, setMoreOpen] = useState(() => hasSecondaryFilters(state));
-
-  const setFilter = (changes: Record<string, string | undefined>) =>
-    onUpdate({ ...changes, offset: undefined, claimId: undefined });
-
-  return (
-    <section className="controls is-compact" aria-label="Filter claims">
-      <div className="filters">
-        <label className="search-wrap">
-          <Search size={16} aria-hidden="true" />
-          <input
-            type="search"
-            aria-label="Search claims, trials, drugs or biomarkers"
-            placeholder="Search claims, trials, drugs or biomarkers…"
-            value={state.q}
-            onChange={e => setFilter({ q: e.target.value })}
-          />
-          {state.q && (
-            <button
-              type="button"
-              className="icon-clear"
-              aria-label="Clear search"
-              onClick={() => setFilter({ q: undefined })}
-            >
-              <X size={14} />
-            </button>
-          )}
-        </label>
-        <FacetCombobox facet={FACETS[0]} facets={facets} state={state} setFilter={setFilter} />
-      </div>
-
-      <div className="tools">
-        <div className="switch" role="group" aria-label="Evidence focus">
-          {FOCUS_MODES.map((m: { id: FocusMode; label: string }) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={state.focus === m.id}
-              onClick={() => setFilter({ focus: m.id === "all" ? undefined : m.id })}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-        <div className="tools-right">
-          <button
-            type="button"
-            className={"more-toggle" + (moreOpen || extraCount > 0 ? " is-active" : "")}
-            aria-expanded={moreOpen}
-            onClick={() => setMoreOpen(v => !v)}
-          >
-            <SlidersHorizontal size={14} />
-            More{extraCount > 0 ? ` · ${extraCount}` : ""}
-          </button>
-          {hasAnyFilter(state) && (
-            <button type="button" className="text-action" onClick={() => onUpdate(CLEARED_FILTERS)}>
-              Clear
-            </button>
-          )}
-          <span className="count-readout">
-            {countReadout(state, shownCount, totalMatched, loading, truncated)}
-          </span>
-        </div>
-      </div>
-
-      {moreOpen && (
-        <div className="extra-filters">
-          {FACETS.slice(1).map(f => (
-            <FacetCombobox key={f.key} facet={f} facets={facets} state={state} setFilter={setFilter} />
-          ))}
-          <SortCombobox state={state} setFilter={setFilter} />
-        </div>
-      )}
-
-      <ActiveChips facets={facets} state={state} setFilter={setFilter} />
-    </section>
-  );
+function scrollListTop() {
+  if (typeof document === "undefined") return;
+  const pane = document.querySelector(".app-pane-list");
+  if (pane && pane.scrollHeight > pane.clientHeight) pane.scrollTo?.({ top: 0, behavior: "smooth" });
+  else window.scrollTo?.({ top: 0, behavior: "smooth" });
 }
 
 export function LedgerList({
@@ -395,9 +421,10 @@ export function LedgerList({
   state,
   currentParams,
   selectedKey,
-  compact = false,
   onUpdate,
-}: Omit<LedgerProps, "stats" | "truncated" | "onSelect"> & { onSelect?: (row: ClaimRow) => void }) {
+}: Omit<LedgerProps, "stats" | "truncated" | "onSelect"> & {
+  onSelect?: (row: ClaimRow) => void;
+}) {
   if (loading) {
     return (
       <div className="loading" role="status">
@@ -441,18 +468,10 @@ export function LedgerList({
 
   return (
     <>
-      <div className={"ledger" + (compact ? " is-compact" : "")} role="list">
-        {!compact && (
-          <div className="lhead" aria-hidden="true">
-            <strong>Claim &amp; primary evidence</strong>
-            <span>Standing</span>
-          </div>
-        )}
+      <div className="plist" role="list">
         {items.map(row => {
           const standing = claimStanding(row);
-          const overline = claimOverline(row, facets);
-          const figure = headlineFigure(row);
-          const study = primaryStudyCaption(row);
+          const context = claimOverline(row, facets).slice(0, 2);
           const isSelected = row.key === selectedKey;
           const rowHref = buildEvidenceUrl(currentParams ?? new URLSearchParams(), {
             claim: row.key,
@@ -460,40 +479,20 @@ export function LedgerList({
             tab: undefined,
           });
           return (
-            <article
-              key={row.key}
-              role="listitem"
-              className={"lrow" + (isSelected ? " is-selected" : "")}
-              data-claim={row.key}
-            >
+            <article key={row.key} role="listitem" className="plist-item" data-claim={row.key}>
               <a
                 href={rowHref}
-                className="lrow-trigger"
+                className={"plist-row" + (isSelected ? " is-selected" : "")}
                 aria-current={isSelected ? "true" : undefined}
+                data-selected={isSelected ? "true" : undefined}
               >
-                <div className="lrow-main">
-                  <div className="lrow-overline">
-                    <span>{overline.join(" · ")}</span>
-                    {row.inDecision && <em className="cue-decision">Decision</em>}
-                  </div>
-                  <h2 className="lrow-statement">{row.statement}</h2>
-                  {(figure || study) && (
-                    <div className="lrow-provenance">
-                      {figure && <strong className="lrow-figure">{figure}</strong>}
-                      {study && <span className="lrow-study">{study}</span>}
-                    </div>
-                  )}
-                </div>
-
-                <div className="lrow-standing">
-                  <span className={"status-mark is-" + standing.tone}>
-                    <i aria-hidden="true" />
-                    {standing.label}
-                  </span>
-                  {!compact && <small>{standing.detail}</small>}
-                </div>
-
-                {!compact && <ArrowRight className="lrow-arrow" size={16} aria-hidden="true" />}
+                <span className="plist-title">{row.statement}</span>
+                <span className="plist-meta">
+                  <span className={"plist-dot is-" + standing.tone} title={standing.detail} />
+                  <span className="plist-standing">{standing.label}</span>
+                  {context.length > 0 && <span className="plist-context">{context.join(" · ")}</span>}
+                  {row.inDecision && <em className="plist-cue">Decision</em>}
+                </span>
               </a>
             </article>
           );
@@ -501,14 +500,14 @@ export function LedgerList({
       </div>
 
       {(state.offset > 0 || hasMore) && (
-        <nav className="pager" aria-label="Claims pages">
+        <nav className="pager pane-pager" aria-label="Claims pages">
           <button
             type="button"
             disabled={state.offset <= 0}
             onClick={() => {
               const prev = Math.max(0, state.offset - EVIDENCE_PAGE_SIZE);
               onUpdate({ offset: prev > 0 ? String(prev) : undefined });
-              window.scrollTo?.({ top: 0, behavior: "smooth" });
+              scrollListTop();
             }}
           >
             <ArrowLeft size={15} /> Previous
@@ -521,7 +520,7 @@ export function LedgerList({
             disabled={!hasMore}
             onClick={() => {
               onUpdate({ offset: String(state.offset + EVIDENCE_PAGE_SIZE) });
-              window.scrollTo?.({ top: 0, behavior: "smooth" });
+              scrollListTop();
             }}
           >
             Next <ArrowRight size={15} />

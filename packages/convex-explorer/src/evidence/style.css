@@ -6419,3 +6419,502 @@ input[type="search"]::-webkit-search-results-decoration {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Application layout — claims, entities and decisions share three panes:
+   a tinted filter sidebar, a simple list and the open record. The sidebar and
+   list are resizable (AppPanes.tsx); each pane scrolls on its own.
+   ========================================================================== */
+
+.bar.is-app {
+  width: auto;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.is-app-layout main {
+  min-height: 0;
+}
+
+.app-panes {
+  display: grid;
+  grid-template-columns: var(--pane-sidebar, 232px) 0 var(--pane-list, 380px) 0 minmax(0, 1fr);
+  height: calc(100dvh - 65px);
+  overflow: hidden;
+}
+
+.app-panes.no-detail {
+  grid-template-columns: var(--pane-sidebar, 232px) 0 minmax(0, 1fr);
+}
+
+.app-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.app-pane-sidebar {
+  background: var(--stone);
+  padding: 16px 10px 32px;
+}
+
+.app-pane-list {
+  background: var(--paper);
+}
+
+.app-pane-detail {
+  container-type: inline-size;
+  background: var(--paper);
+  padding: 0 32px 56px;
+}
+
+.app-pane-mobile-nav {
+  display: none;
+}
+
+/* A page with no detail pane (ADC payloads) lays its content out across the list pane. */
+.app-panes.no-detail .app-pane-list {
+  padding: 0 32px 48px;
+}
+
+/* Resize handles: a hairline with a wider invisible grip. */
+.pane-handle {
+  position: relative;
+  z-index: 4;
+  width: 0;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.pane-handle::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5px;
+}
+
+.pane-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--hair);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.pane-handle:hover::after,
+.pane-handle.is-active::after,
+.pane-handle:focus-visible::after {
+  background: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.pane-handle:focus-visible {
+  outline: none;
+}
+
+html.is-resizing-panes,
+html.is-resizing-panes * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* Sidebar */
+.pane-sidebar-head {
+  padding: 0 10px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.pane-sidebar-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.pane-sidebar-total {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.app-pane-sidebar .ent-kind-link:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.app-pane-sidebar .ent-kind-link.is-active,
+.app-pane-sidebar .ent-kind-link[aria-current="page"] {
+  background: var(--surface);
+  box-shadow:
+    inset 3px 0 0 var(--blue),
+    0 0 0 1px var(--hair-soft);
+}
+
+:root[data-theme="dark"] .app-pane-sidebar .ent-kind-link.is-active,
+:root[data-theme="dark"] .app-pane-sidebar .ent-kind-link[aria-current="page"] {
+  background: var(--tint);
+}
+
+.app-pane-sidebar .ent-select {
+  background: var(--surface);
+}
+
+.pane-sidebar-filters {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.pane-sidebar-clear {
+  margin: 4px 10px 0;
+  font-size: 12.5px;
+}
+
+/* List */
+.pane-list-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+}
+
+.pane-list-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pane-list-title h1 {
+  font: 560 19px/1.2 var(--serif);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.pane-list-title .ent-head-icon {
+  color: var(--blue);
+}
+
+.pane-list-count {
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.pane-list-sort {
+  margin-left: auto;
+  min-width: 0;
+  max-width: 55%;
+  font-size: 12.5px;
+  color: var(--dim);
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+.pane-list-sort:hover {
+  color: var(--ink);
+}
+
+.pane-list-sort.combo-trigger {
+  padding: 3px 4px 3px 8px;
+  border-color: transparent;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dim);
+}
+
+.pane-list-sort.combo-trigger:hover,
+.pane-list-sort.combo-trigger[aria-expanded="true"] {
+  border-color: var(--hair);
+  color: var(--ink);
+}
+
+.pane-search {
+  min-width: 0;
+}
+
+.pane-search input {
+  padding: 7px 0;
+  font-size: 13.5px;
+}
+
+.pane-cross-search {
+  justify-self: start;
+  font-size: 12.5px;
+}
+
+.pane-list-head .active-strip {
+  margin: 0;
+}
+
+.plist {
+  display: flex;
+  flex-direction: column;
+}
+
+.plist-row {
+  display: grid;
+  gap: 3px;
+  padding: 10px 16px 11px;
+  border-bottom: 1px solid var(--hair-soft);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 transparent;
+}
+
+.plist-row:hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+.plist-row.is-selected {
+  background: var(--tint);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.plist-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.38;
+}
+
+.plist-row.is-selected .plist-title {
+  font-weight: 620;
+}
+
+.plist-kind {
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: var(--muted);
+}
+
+.plist-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.plist-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--muted);
+}
+
+.plist-dot.is-supported {
+  background: var(--blue);
+}
+
+.plist-dot.is-contested {
+  background: var(--rust);
+}
+
+.plist-standing {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.plist-conflict {
+  color: var(--rust);
+  flex-shrink: 0;
+}
+
+.plist-context {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plist-context::before,
+.plist-conflict::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+.plist-cue {
+  margin-left: auto;
+  padding-left: 6px;
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.app-pane-list .loading,
+.app-pane-list .empty,
+.pane-note {
+  padding: 32px 16px;
+}
+
+.app-pane-list .pager {
+  padding: 14px 10px 24px;
+}
+
+.app-pane-list .ent-scroll-footer {
+  padding: 14px 16px 24px;
+}
+
+/* Detail */
+.pane-empty {
+  display: grid;
+  gap: 8px;
+  max-width: 440px;
+  min-height: 70%;
+  margin: 0 auto;
+  padding: 72px 12px;
+  align-content: center;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pane-empty strong {
+  font: 520 21px/1.25 var(--serif);
+  color: var(--ink);
+}
+
+.pane-empty kbd {
+  padding: 0 5px;
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  font: 12px var(--mono);
+  background: var(--surface);
+}
+
+.app-pane-detail .entity-dossier-shell,
+.app-pane-detail .shell {
+  width: auto;
+  max-width: 1120px;
+}
+
+.app-pane-detail .dossier-bar {
+  margin: 0 -32px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.pane-back {
+  display: none;
+}
+
+@container (max-width: 900px) {
+  .entity-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .entity-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--hair);
+    padding-top: 20px;
+  }
+}
+
+/* Below 1100px the sidebar folds into the list pane's drawer. */
+@media (max-width: 1100px) {
+  .app-panes {
+    grid-template-columns: var(--pane-list, 380px) 0 minmax(0, 1fr);
+  }
+
+  .app-panes.no-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-pane-sidebar,
+  .app-panes > .pane-handle:first-of-type {
+    display: none;
+  }
+
+  .app-pane-mobile-nav {
+    display: block;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--hair);
+    background: var(--stone);
+  }
+
+  .app-pane-mobile-nav .ent-mobile-nav {
+    display: block;
+  }
+}
+
+/* Phones: one pane at a time, scrolling with the page. */
+@media (max-width: 760px) {
+  .bar.is-app {
+    padding: 0 4%;
+  }
+
+  .app-panes,
+  .app-panes.no-detail {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .app-pane {
+    overflow: visible;
+  }
+
+  .app-panes > .pane-handle {
+    display: none;
+  }
+
+  .app-panes.has-detail .app-pane-list,
+  .app-panes:not(.has-detail) .app-pane-detail {
+    display: none;
+  }
+
+  .app-pane-detail {
+    padding: 0 4% 48px;
+  }
+
+  .app-pane-detail .dossier-bar {
+    margin: 0 -4%;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .pane-back {
+    display: inline-flex;
+  }
+
+  .dossier-bar:has(.pane-back) {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .dossier-bar-left:has(.pane-back) .dossier-bar-title,
+  .dossier-bar-left:has(.pane-back) .count-readout {
+    display: none;
+  }
+
+  .app-panes.no-detail .app-pane-list {
+    padding: 0 4% 40px;
+  }
+}

@@ -312,12 +312,15 @@ export const siteUpsertBatch = internalMutation({
   args: {
     table: v.string(),
     rows: v.array(v.any()),
+    // Replace-only: the hash each row must still have (or already the new one). Any other state stops the whole batch.
+    expected: v.optional(v.array(v.object({ key: v.string(), sha256: v.string() }))),
   },
-  handler: async (ctx, { table, rows }) => {
+  handler: async (ctx, { table, rows, expected }) => {
     const spec = getTableSpec(table);
     if (rows.length > MAX_UPSERT_BATCH) {
       throw Error(`Batch too large: ${rows.length} > ${MAX_UPSERT_BATCH}`);
     }
+    const base = expected && new Map(expected.map(e => [e.key, e.sha256]));
     let inserted = 0;
     let updated = 0;
     let unchanged = 0;
@@ -328,6 +331,9 @@ export const siteUpsertBatch = internalMutation({
       const doc = spec.normalize(raw);
       const key = spec.keyOf(doc);
       const existing = await spec.lookup(ctx, key);
+      if (base && (!existing || (existing.sha256 !== doc.sha256 && existing.sha256 !== base.get(key)))) {
+        throw Error(`Row moved or is missing: ${key}`);
+      }
       if (!existing) {
         await ctx.db.insert(table, doc);
         inserted++;

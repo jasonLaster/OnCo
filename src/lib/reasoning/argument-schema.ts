@@ -1,3 +1,4 @@
+import { AgeConditionalSchema } from "./age-conditional";
 import { z } from "zod";
 import { TIME_ORIGINS, type PaperResult } from "../paper-result";
 import type { AuthorityKind, GateStrength } from "./protocol-spec";
@@ -161,6 +162,8 @@ export const EnrolmentEnvelopeSchema = z.strictObject({
   /** Age bounds in completed years, inclusive. */
   ageMin: z.number().nonnegative().optional(),
   ageMax: z.number().positive().optional(),
+  /** A part of the age range where admission also turned on a condition (age-conditional.ts). */
+  ageConditional: AgeConditionalSchema.optional(),
   cns: z.enum(CNS_ENVELOPES).optional(),
   /** Whether leptomeningeal disease was admitted, when the protocol says so separately from brain metastases. */
   leptomeningeal: z.enum(["excluded", "allowed"]).optional(),

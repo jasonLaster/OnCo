@@ -450,6 +450,12 @@ export function UnifiedCohortCard({ row }: { row: Row }) {
     if (env.ecogMax != null) envPairs.push(["ECOG max", `0–${env.ecogMax}`]);
     if (env.ageMin != null || env.ageMax != null)
       envPairs.push(["Age bounds", `${env.ageMin ?? "—"} to ${env.ageMax ?? "—"} yr`]);
+    const conditional = env.ageConditional ? object(env.ageConditional) : null;
+    if (conditional?.condition != null) {
+      const from = conditional.min == null ? "" : `${conditional.minExclusive ? "over" : "from"} ${conditional.min} `;
+      const to = conditional.max == null ? "" : `${conditional.maxExclusive ? "under" : "up to"} ${conditional.max}`;
+      envPairs.push(["Age condition", `Ages ${(from + to).trim()}: admitted only ${text(conditional.condition)}`]);
+    }
     if (env.cns) envPairs.push(["CNS mets", humanize(text(env.cns), false)]);
     if (env.renalMinCrCl != null)
       envPairs.push(["Min CrCl", `${env.renalMinCrClExclusive ? ">" : "≥"}${env.renalMinCrCl} mL/min`]);

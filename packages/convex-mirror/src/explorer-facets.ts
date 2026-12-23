@@ -13,6 +13,7 @@
  * an endpoint a reviewer judged to be none, awaiting confirmation). Only the first two are decisions.
  */
 import { canonicalEndpoint } from "../../../src/lib/canonical-endpoints";
+import { ageConditionalWords } from "../../../src/lib/reasoning/age-conditional";
 import type { PaperResultsV3 } from "../../../src/lib/paper-result-v3";
 import type { ProtocolSpec, TimeWindow } from "../../../src/lib/reasoning/protocol-spec";
 
@@ -200,6 +201,8 @@ export function summarizeProtocolSpec(spec: ProtocolSpec): ProtocolSummary {
   if (fitness?.kpsMin !== undefined) eligibility.push(`KPS ≥ ${fitness.kpsMin}`);
   if (fitness?.ageMin !== undefined) eligibility.push(`Age ≥ ${fitness.ageMin}`);
   if (fitness?.ageMax !== undefined) eligibility.push(`Age ≤ ${fitness.ageMax}`);
+  // Directly after the bounds it qualifies, and never clipped: a bound read without its condition misleads.
+  if (fitness?.ageConditional) eligibility.push(ageConditionalWords(fitness.ageConditional));
   if (cns?.policy) eligibility.push(`CNS: ${cns.policy}`);
   if (cns?.leptomeningeal) eligibility.push(`Leptomeningeal disease ${cns.leptomeningeal}`);
   if (renal?.minCrCl !== undefined) eligibility.push(`CrCl ${renal.exclusive ? ">" : "≥"} ${renal.minCrCl} mL/min`);

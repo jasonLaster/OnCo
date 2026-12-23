@@ -490,7 +490,9 @@ describe("the corpus", () => {
 
   it("avoids a spurious under-70 caveat on the 29 adult boards from Wave 17I", () => {
     const eg = envelopeGraph(g);
-    const adult = new Set(enrolmentEnvelopesWave16.filter(e => e.ageMin === 18 && (e.ageMax ?? Infinity) >= 70).map(e => e.cohortId));
+    const adults = enrolmentEnvelopesWave16.filter(e => e.ageMin === 18 && (e.ageMax ?? Infinity) >= 70);
+    // A conditional age rule makes a caveat for a younger adult correct, not spurious (age-conditional.test.ts).
+    const adult = new Set(adults.filter(e => !e.ageConditional).map(e => e.cohortId));
     const checked = new Set<string>();
     for (const model of decisionModels) for (const option of model.options) {
       if (!optionRootCohorts(g, option).some(id => adult.has(id))) continue;

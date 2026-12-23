@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CNS_ENVELOPES, QuoteSchema, type EnrolmentEnvelope as CohortEnvelope } from "./argument-schema";
 import type { PriorTherapyExclusion } from "./enrolment-envelope";
+import { AgeConditionalSchema } from "./age-conditional";
 import type { Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-schema";
 
 /**
@@ -319,6 +320,7 @@ export const FitnessSchema = z.strictObject({
   kpsMin: z.number().int().min(0).max(100).optional(),
   ageMin: z.number().nonnegative().optional(),
   ageMax: z.number().positive().optional(),
+  ageConditional: AgeConditionalSchema.optional(),
 });
 
 export const CnsBoundSchema = z.strictObject({
@@ -477,7 +479,7 @@ export const AuthoredProtocolSpecSchema = ProtocolSpecSchema.safeExtend({ origin
  * so this is how a quotation is traced to the spec field it supports.
  */
 export const LEGACY_FIELD_TO_SPEC_PATH: Readonly<Record<string, string>> = {
-  ecogMax: "fitness.ecogMax", kpsMin: "fitness.kpsMin", ageMin: "fitness.ageMin", ageMax: "fitness.ageMax",
+  ecogMax: "fitness.ecogMax", kpsMin: "fitness.kpsMin", ageMin: "fitness.ageMin", ageMax: "fitness.ageMax", ageConditional: "fitness.ageConditional",
   cns: "cns.policy", leptomeningeal: "cns.leptomeningeal",
   renalMinCrCl: "renal.minCrCl", renalMinCrClExclusive: "renal.exclusive", renalMinCrClFemale: "renal.female",
   renalSerumCreatinineAlternative: "renal.serumCrAlt",
@@ -498,7 +500,7 @@ type EnvelopeSourceLike = Pick<EnvelopeSource, "label" | "url" | "text" | "check
 
 /** Every field any legacy envelope shape carries, so one adapter reads all three. */
 export type LegacyEnvelopeFields = Partial<Pick<Wave16Envelope,
-  "ecogMax" | "kpsMin" | "ageMin" | "ageMax" | "cns" | "renalMinCrCl" | "renalMinCrClExclusive" | "renalMinCrClFemale" |
+  "ecogMax" | "kpsMin" | "ageMin" | "ageMax" | "ageConditional" | "cns" | "renalMinCrCl" | "renalMinCrClExclusive" | "renalMinCrClFemale" |
   "renalSerumCreatinineAlternative" | "lvefMin" | "lvefMinExclusive" | "qtcFMaxMs" | "enrolled" | "notes" | "unverified"
 >> & Partial<Pick<CohortEnvelope, "leptomeningeal" | "organNotes">> & { sources: readonly EnvelopeSourceLike[] };
 
@@ -525,7 +527,10 @@ const sourceOf = (s: EnvelopeSourceLike): ProtocolSource => compact({
 /** The fields of a legacy envelope, placed in the spec's blocks. Absent legacy fields stay absent. */
 function fieldsOf(e: LegacyEnvelopeFields) {
   return compact({
-    fitness: block({ ecogMax: e.ecogMax, kpsMin: e.kpsMin, ageMin: e.ageMin, ageMax: e.ageMax }),
+    fitness: block({
+      ecogMax: e.ecogMax, kpsMin: e.kpsMin, ageMin: e.ageMin, ageMax: e.ageMax,
+      ageConditional: e.ageConditional ? { ...e.ageConditional } : undefined,
+    }),
     cns: block({ policy: e.cns, leptomeningeal: e.leptomeningeal }),
     renal: block({ minCrCl: e.renalMinCrCl, exclusive: e.renalMinCrClExclusive, female: e.renalMinCrClFemale, serumCrAlt: e.renalSerumCreatinineAlternative }),
     cardiac: block({ lvefMin: e.lvefMin, lvefExclusive: e.lvefMinExclusive, qtcFMaxMs: e.qtcFMaxMs }),
@@ -674,6 +679,7 @@ function legacySource(s: ProtocolSource): EnvelopeSource {
 function legacyFieldsOf(s: ProtocolSpec) {
   return compact({
     ecogMax: s.fitness?.ecogMax, kpsMin: s.fitness?.kpsMin, ageMin: s.fitness?.ageMin, ageMax: s.fitness?.ageMax,
+    ageConditional: s.fitness?.ageConditional ? { ...s.fitness.ageConditional } : undefined,
     cns: s.cns?.policy, leptomeningeal: s.cns?.leptomeningeal,
     renalMinCrCl: s.renal?.minCrCl, renalMinCrClExclusive: s.renal?.exclusive, renalMinCrClFemale: s.renal?.female,
     renalSerumCreatinineAlternative: s.renal?.serumCrAlt,
@@ -755,6 +761,7 @@ export function protocolSpecNumbers(s: ProtocolSpec): SpecNumber[] {
   const out: SpecNumber[] = [];
   const add = (field: string, value: number | undefined) => { if (value !== undefined) out.push({ field, value }); };
   add("ecogMax", s.fitness?.ecogMax); add("ageMin", s.fitness?.ageMin); add("ageMax", s.fitness?.ageMax);
+  add("ageConditional.min", s.fitness?.ageConditional?.min); add("ageConditional.max", s.fitness?.ageConditional?.max);
   add("renalMinCrCl", s.renal?.minCrCl); add("renalMinCrClFemale", s.renal?.female); add("lvefMin", s.cardiac?.lvefMin);
   for (const [k, v] of Object.entries(s.enrolled ?? {})) if (typeof v === "number") add(`enrolled.${k}`, v);
   add("kpsMin", s.fitness?.kpsMin);

@@ -306,19 +306,29 @@ export function applyPoolBundles(base: Edition, bundles: PoolBundle[]): Edition 
     }
   }
 
-  const finalEntities: Edition["entities"] = [];
   entities.forEach((e, i) => {
-    if (retired.has(e.id)) return;
-    if (e.kind === "paper") {
-      const pmid = paperPmid(e);
-      if (pmid && paperResults[pmid] && (touched.has(pmid) || upserted.has(i))) {
-        finalEntities.push({ ...e, reportedResults: paperResults[pmid] } as Entity);
-        return;
-      }
+    if (e.kind !== "paper") return;
+    const pmid = paperPmid(e);
+    if (pmid && paperResults[pmid] && (touched.has(pmid) || upserted.has(i))) {
+      entities[i] = { ...e, reportedResults: paperResults[pmid] } as Entity;
     }
-    finalEntities.push(e);
   });
-  return { entities: finalEntities, paperResults, graph: { ...base.graph, slices } };
+  if (retired.size) fillRetired(entities, retired);
+  return { entities, paperResults, graph: { ...base.graph, slices } };
+}
+
+/**
+ * Remove retired entities without leaving a gap. The edition reader requires entity ordinals to run 0..n-1
+ * (`ordered` in edition-cutover.ts) and refuses the whole edition otherwise, so each hole is filled by the last
+ * entity: one row moves per retirement and every other entity keeps its ordinal.
+ */
+function fillRetired(entities: Entity[], retired: Set<string>): void {
+  for (let i = 0; i < entities.length; i++) {
+    if (!retired.has(entities[i].id)) continue;
+    let last = entities.pop()!;
+    while (entities.length > i && retired.has(last.id)) last = entities.pop()!;
+    if (entities.length > i) entities[i] = last;
+  }
 }
 
 export type ReviewRow = { pmid: string; decisionCount: number; payload: unknown };

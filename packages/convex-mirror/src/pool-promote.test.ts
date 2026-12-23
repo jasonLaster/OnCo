@@ -147,7 +147,7 @@ describe("pool-promote dry run", () => {
     expect(shifted.problems.join()).toContain("update changed content key");
   });
 
-  it("retires an entity without shifting later entity ordinals and checks the retired head in placementRefusal", () => {
+  it("retires an entity without leaving an ordinal gap and checks the retired head in placementRefusal", () => {
     const base: Edition = {
       entities: [
         asEntity({ id: "trial-retire", kind: "trial", name: "Ingest" }),
@@ -167,9 +167,10 @@ describe("pool-promote dry run", () => {
     expect(plan.problems).toEqual([]);
     expect(plan.counts).toEqual({ entity: 2, "entity:retire": 1 });
     const byKey = new Map(plan.rows.map(r => [r.key, r]));
-    // Surviving entities keep their pinned ordinals (1 and 2), never shifting onto ordinal 0.
+    // The last entity fills the freed ordinal 0; the edition reader refuses a gap. The others keep theirs.
     expect(byKey.get("trial-keep")).toMatchObject({ op: "put", ordinal: 1, group: "trial", graphId: "trial-keep" });
-    expect(byKey.get("term-ref")).toMatchObject({ op: "put", ordinal: 2, group: "term", graphId: "term-ref" });
+    expect(byKey.get("term-ref")).toMatchObject({ op: "put", ordinal: 0, group: "term", graphId: "term-ref" });
+    expect(plan.assumed!.rows["entity\tterm-ref"]).toMatchObject({ ordinal: 2 });
     expect(byKey.get("trial-retire")).toEqual({ kind: "entity", key: "trial-retire", op: "retire" });
     expect(plan.assumed!.rows["entity\ttrial-retire"]).toMatchObject({ ordinal: 0, group: "trial", graphId: "trial-retire" });
 
@@ -180,8 +181,22 @@ describe("pool-promote dry run", () => {
       ["term-ref", { key: "term-ref", ...plan.assumed!.rows["entity\tterm-ref"] }],
     ])]]);
     expect(placementRefusal(plan, live)).toBeUndefined();
+    const appended = new Map([["entity", new Map([...live.get("entity")!, ["late", { key: "late", ordinal: 3, rev: "0" }]])]]);
+    expect(placementRefusal(plan, appended as never)).toContain("would leave an ordinal gap");
     live.get("entity")!.delete("trial-retire");
-    expect(placementRefusal(plan, live)).toContain("trial-retire is no longer live");
+    expect(placementRefusal(plan, live)).toContain("2 live, the edition had 3");
+
+    // A moved entity is written even when the bundle does not name it.
+    const unnamed = planPromotion({ ...base, entities: [base.entities[0], base.entities[1]] },
+      [loaded(bundle({ retireEntities: ["trial-retire"] }))]);
+    expect(unnamed.rows).toEqual([
+      expect.objectContaining({ key: "trial-keep", op: "put", ordinal: 0 }),
+      { kind: "entity", key: "trial-retire", op: "retire" },
+    ]);
+
+    // Refuses a retirement that something still names.
+    expect(planPromotion(base, [loaded(bundle({ retireEntities: ["trial-retire"] }))]).problems)
+      .toEqual(["Retired entity trial-retire is still named by entity term-ref"]);
 
     // Refuses retiring a missing entity.
     expect(planPromotion(base, [loaded(bundle({ retireEntities: ["ghost"] }))]).problems.join()).toContain("Cannot retire missing entity ghost");

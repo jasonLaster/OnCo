@@ -42,6 +42,8 @@ export type ReviewUpsert = { pmid: string; decisionCount: number; sha256: string
 export type Seen = { ordinal: number; rev: string; group?: string; graphId?: string };
 export type Assumed = {
   rows: Record<string, Seen>;
+  /** Set when the plan retires entities: how many the edition held. Filling a freed ordinal is only right against that many. */
+  entities?: number;
   scopes: { kind: string; group: string; keys: Record<string, { ordinal: number; rev: string }> }[];
 };
 export type Promotion = {
@@ -58,7 +60,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 const MAX_BODY = 512 * 1024; // as edition-cutover
 const MAX_REVIEW = 750_000; // as the retired site-sync-reasoning
 
-type Spec = { upserted: Set<string>; retired: Set<string>; touched: Set<string>; slices: Set<string>; written: Map<string, Set<string>> };
+type Spec = { upserted: Set<string>; retired: Set<string>; moved: Set<string>; touched: Set<string>; slices: Set<string>; written: Map<string, Set<string>> };
 function specOf(bundles: LoadedBundle[]): Spec {
   const written = new Map<string, Set<string>>();
   for (const b of bundles) for (const [name, collections] of Object.entries(b.graphSlices ?? {}))
@@ -71,6 +73,7 @@ function specOf(bundles: LoadedBundle[]): Spec {
   return {
     upserted: new Set(bundles.flatMap(b => (b.entities ?? []).map(e => e.id))),
     retired: new Set(bundles.flatMap(b => b.retireEntities ?? [])),
+    moved: new Set(),
     touched: new Set(bundles.flatMap(b => [...Object.keys(b.paperResults ?? {}), ...Object.keys(b.paperResultUpdates ?? {})])),
     slices: new Set(bundles.flatMap(b => Object.keys(b.graphSlices ?? {}))),
     written,
@@ -82,15 +85,7 @@ function specOf(bundles: LoadedBundle[]): Spec {
  * pinned edition (`pinned`) they are the rows the plan supersedes, as the pinned edition had them: a key the edition does not
  * have is skipped, and a result is read from the edition, not from the bundle.
  */
-function buildRows(
-  ed: Edition,
-  bundles: LoadedBundle[],
-  spec: Spec,
-  pinned: boolean,
-  baseOrdinals: Map<string, number>,
-  baseEntityCount: number,
-  updatedResults: Map<string, number[]>,
-) {
+function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boolean, updatedResults: Map<string, number[]>) {
   const problems: string[] = [];
   const rows: PromoteRow[] = [];
   const seen = new Set<string>();
@@ -109,22 +104,20 @@ function buildRows(
     rows.push({ kind, key, op: "retire" });
   };
 
-  // Entities: those the bundles write, papers whose attached results they change, and (when pinned) retired entities.
-  // Existing entities keep their pinned ordinal so retiring one entity never shifts later entities onto taken slots.
+  // Entities: those the bundles write, papers whose attached results they change, those a retirement moved into the
+  // freed ordinal, and (when pinned) the retired entities themselves.
   const papers = new Set<string>();
-  let nextEntityOrdinal = baseEntityCount;
-  ed.entities.forEach((e) => {
-    const ordinal = baseOrdinals.get(e.id) ?? nextEntityOrdinal++;
+  ed.entities.forEach((e, i) => {
     const pmid = e.kind === "paper" ? paperPmid(e) : undefined;
     if (pmid) papers.add(pmid);
-    if (!spec.upserted.has(e.id) && !(pmid && spec.touched.has(pmid)) && !(pinned && spec.retired.has(e.id))) return;
+    if (!spec.upserted.has(e.id) && !(pmid && spec.touched.has(pmid)) && !spec.moved.has(e.id) && !(pinned && spec.retired.has(e.id))) return;
     const body: Record<string, unknown> = { ...e };
     let attached: unknown = [];
     if (e.kind === "paper") {
       attached = (pmid && ed.paperResults[pmid]) || [];
       delete body.reportedResults;
     }
-    add("entity", e.id, ordinal, { ...body, _editionOrder: fieldOrder([body, attached]) }, e.kind, e.id);
+    add("entity", e.id, i, { ...body, _editionOrder: fieldOrder([body, attached]) }, e.kind, e.id);
   });
   if (!pinned) {
     for (const id of spec.retired) retire("entity", id);
@@ -196,12 +189,26 @@ function membersOf(ed: Edition, kind: string, group: string) {
   return at;
 }
 
+/** Every place the edition as it would be still names a retired entity: a whole string value equal to its id. */
+function danglingReferences(ed: Edition, retired: Set<string>): string[] {
+  if (!retired.size) return [];
+  const found = new Set<string>();
+  const walk = (value: unknown, where: string) => {
+    if (typeof value === "string") { if (retired.has(value)) found.add(`Retired entity ${value} is still named by ${where}`); return; }
+    if (value && typeof value === "object") for (const v of Object.values(value)) walk(v, where);
+  };
+  for (const e of ed.entities) walk(e, `entity ${e.id}`);
+  for (const [pmid, results] of Object.entries(ed.paperResults)) walk(results, `results of PMID ${pmid}`);
+  for (const [name, slice] of ed.graph.slices) walk(slice, `slice ${name}`);
+  walk(ed.graph.cohortProtocols, "cohort protocols");
+  return [...found];
+}
+
 /** The changeset rows and site-table payloads a set of bundles adds to an edition. Pure: no network, no disk. */
 export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion {
   const spec = specOf(bundles);
   const preProblems: string[] = [];
   const baseById = new Map(base.entities.map(e => [e.id, e] as const));
-  const baseOrdinals = new Map(base.entities.map((e, i) => [e.id, i] as const));
 
   for (const id of spec.retired) {
     if (spec.upserted.has(id)) preProblems.push(`Entity ${id} is both upserted and retired across bundles`);
@@ -248,7 +255,12 @@ export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion
   }
 
   const merged = applyPoolBundles(base, bundles);
-  const { rows, problems } = buildRows(merged, bundles, spec, false, baseOrdinals, base.entities.length, updatedResults);
+  if (spec.retired.size) {
+    const at = new Map(merged.entities.map((e, i) => [e.id, i] as const));
+    base.entities.forEach((e, i) => { if (at.has(e.id) && at.get(e.id) !== i) spec.moved.add(e.id); });
+  }
+  const { rows, problems } = buildRows(merged, bundles, spec, false, updatedResults);
+  problems.push(...danglingReferences(merged, spec.retired));
 
   // A result id is global: two papers cannot both name one (the graph reader throws), so reserve each name across the plan.
   const owner = new Map<string, string>();
@@ -260,8 +272,8 @@ export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion
 
   // What the placement assumed: the pinned edition's version of every row the plan writes (position, revision, group, graph id),
   // and its whole membership of every scope the plan writes into. A rewritten slice's order covers all of its collections.
-  const was = buildRows(base, bundles, spec, true, baseOrdinals, base.entities.length, updatedResults).rows;
-  const assumed: Assumed = { rows: {}, scopes: [] };
+  const was = buildRows(base, bundles, spec, true, updatedResults).rows;
+  const assumed: Assumed = { rows: {}, scopes: [], ...(spec.retired.size > 0 && { entities: base.entities.length }) };
   for (const r of was) if (r.op === "put") assumed.rows[r.kind + "\t" + r.key] = { ordinal: r.ordinal, rev: sha256(r.json), group: r.group, graphId: r.graphId };
   const scopes = new Set<string>();
   const scope = (kind: string, group: string) => {
@@ -331,6 +343,11 @@ export function placementRefusal(plan: Pick<Promotion, "rows" | "assumed">, live
         return `${what} moved since the pinned edition (${key} ${head ? "was changed or moved" : "is not live"}; the edition had it at ${was.ordinal})`;
     }
   }
+  if (assumed.entities !== undefined && (live.get("entity")?.size ?? 0) !== assumed.entities)
+    return `entities moved since the pinned edition (${live.get("entity")?.size ?? 0} live, the edition had ${assumed.entities}), so a retirement would leave an ordinal gap`;
+  // A position is free when this plan retires its holder or moves it elsewhere; the holder's own head is checked below.
+  const vacating = new Set(rows.filter(r => r.op === "retire" || (assumed.rows[r.kind + "\t" + r.key]?.ordinal ?? r.ordinal) !== r.ordinal)
+    .map(r => r.kind + "\t" + r.key));
   const taken = new Map<string, Map<number, string>>();
   for (const kind of ["entity", "slice"]) {
     const byOrdinal = new Map<number, string>();
@@ -355,7 +372,7 @@ export function placementRefusal(plan: Pick<Promotion, "rows" | "assumed">, live
     if (was && (!head || head.ordinal !== was.ordinal || head.rev !== was.rev || (head.group ?? undefined) !== (was.group ?? undefined) || (head.graphId ?? undefined) !== (was.graphId ?? undefined)))
       return `${what} moved since the pinned edition (${row.key} ${head ? "was changed or moved" : "is no longer live"})`;
     const holder = taken.get(row.kind)?.get(row.ordinal);
-    if (holder !== undefined && holder !== row.key) return `${what} moved since the pinned edition (${holder} holds position ${row.ordinal}, which the plan takes)`;
+    if (holder !== undefined && holder !== row.key && !vacating.has(row.kind + "\t" + holder)) return `${what} moved since the pinned edition (${holder} holds position ${row.ordinal}, which the plan takes)`;
     if (row.kind === "paper-result" && row.graphId !== undefined) {
       const used = named.get(row.graphId) ?? planned.get(row.graphId);
       if (used !== undefined && used !== row.key) return `result id ${row.graphId} is already used by ${used}; the plan writes it at ${row.key}, and a result id names one result in the whole graph`;

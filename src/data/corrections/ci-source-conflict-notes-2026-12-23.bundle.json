@@ -1,0 +1,311 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "ci-source-conflict-notes-2026-12-23",
+  "wave": "correction",
+  "paperResultUpdates": {
+    "29456616": [
+      {
+        "matchSha256": "256d55fb6115e577827f6a7730bd93e0322275f0f67655c77f502bcc8169c825",
+        "result": {
+          "kind": "correlation",
+          "variables": [
+            "Mortality-incidence ratio complement (1 - MIR)",
+            "Five-year observed cancer survival"
+          ],
+          "population": "Ten most common cancers in the Metropolitan Lima Cancer Registry (2004 to 2005)",
+          "coefficient": "pearson",
+          "value": 0.9839,
+          "direction": "positive",
+          "source": {
+            "section": "full-text",
+            "location": "Results",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813917/",
+            "text": "A value of r = 0.9839 was determined to show the correlation between [1 – MIR] (X) and observed survival (Y)."
+          },
+          "sourceConflict": {
+            "text": "Pearson’s r coefficient for the correlation between [MIR – 1] and observed survival was = 0.9839.",
+            "location": "Abstract, Results",
+            "note": "The abstract writes [MIR − 1] instead of [1 − MIR]; the Results text and Figure 2 regression confirm X = [1 − MIR]."
+          }
+        }
+      }
+    ],
+    "32245369": [
+      {
+        "matchSha256": "25342c752b0cd0ad533f2f019abd6d9ae6633a42de9a7e000639535c0a5722a2",
+        "result": {
+          "kind": "diagnostic-accuracy",
+          "test": "Conventional cervical cytology (Pap smear)",
+          "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+          "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer; paper prints PPV as 30% (exact 8/26 = 30.8%); biopsy was taken only when colposcopy was grade I or higher, so normal colposcopy was treated as reference negative.",
+          "population": "Screening group: women aged 25 to 64 years attending Hospital Cochabamba cervical pathology clinic, Bolivia (January 2016 to April 2018) with no prior screening results and available cytology (283 of 362; 79 lost samples)",
+          "threshold": "ASCUS or more severe lesion",
+          "counts": {
+            "truePositive": 8,
+            "falsePositive": 18,
+            "falseNegative": 10,
+            "trueNegative": 247
+          },
+          "measures": [
+            {
+              "measure": "sensitivity",
+              "percent": 44,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 21,
+                "upper": 67
+              }
+            },
+            {
+              "measure": "specificity",
+              "percent": 93,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 90,
+                "upper": 96
+              }
+            },
+            {
+              "measure": "positive-predictive-value",
+              "percent": 30,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 13,
+                "upper": 48
+              }
+            },
+            {
+              "measure": "negative-predictive-value",
+              "percent": 96,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 93,
+                "upper": 98
+              }
+            }
+          ],
+          "source": {
+            "section": "full-text",
+            "location": "Table 2, Screening group (CIN 2+ or worse), Cytology",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+            "text": "Cytologya N Negative reference test Positive reference test PPV % NPV % 95% IC Positive 26 18 8 30 13–48 Negative 257 247 10 96 93–98 Total 283 Sensitivity 44% 21–67 Specificity 93% 90–96"
+          },
+          "context": {
+            "location": "Table 2 footnote a",
+            "text": "acytology lost samples = 79"
+          },
+          "sourceConflict": {
+            "text": "The cytology in the screened group showed a low sensitivity (21–67%) and a specificity of 92%, to detect CIN2 + lesion or worse, giving the lowest performance amongst the evaluated tests.",
+            "location": "Discussion",
+            "note": "Discussion reports specificity as 92% and cites the 95% confidence interval (21 to 67%) for sensitivity, whereas Table 2 and Results report sensitivity 44% (95% CI 21 to 67%) and specificity 93% (95% CI 90 to 96%; 247/265 = 93.2%)."
+          }
+        }
+      }
+    ],
+    "33389409": [
+      {
+        "matchSha256": "16c6ffd1c9d29378255a2024d57d0f76e03c4390030a75774f81b95fca462798",
+        "result": {
+          "kind": "model-discrimination",
+          "model": "Final recurrence-free survival model",
+          "predictionTask": "Recurrence-free survival",
+          "evaluationPopulation": "British Columbia Breast Cancer Outcomes Unit external validation cohort of 478 women with triple-negative invasive breast cancer diagnosed 1986 to 1992",
+          "evaluationUnit": "patients",
+          "metric": "c-index",
+          "auroc": 0.59,
+          "validation": "external",
+          "development": {
+            "modelsCompared": 6
+          },
+          "source": {
+            "section": "full-text",
+            "location": "Results, External validation on the BCOU cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925385/",
+            "text": "In terms of model discrimination, neither the final RFS model nor the final OS model appeared to discriminate better than their base-model counterparts (C-index for final vs. base RFS model: 0.59 vs. 0.60; C-index for final vs. base OS model: 0.61 vs. 0.61)."
+          },
+          "context": {
+            "location": "Methods, Model construction and internal validation",
+            "text": "For each outcome variable, six statistical models were constructed (see Supplement eMethods for detailed descriptions) and their performances were compared to arrive at a final model."
+          },
+          "sourceConflict": {
+            "text": "Patients with stage I or II invasive primary BC diagnosed in British Columbia, Canada, between 1986 and 1992 were identified from BCOU database, which contains detailed clinical and biomarker information, as previously described [30–34].",
+            "location": "Methods, The BC Cancer Breast Cancer Outcome Unit (BCOU) TNBC cohort",
+            "note": "The abstract describes the same cohort as 478 patients diagnosed with stage II/III invasive TNBC during 1986 to 1992, while the Methods say stage I or II. The Methods also list 603 eligible patients less 1, 141, 9 and 1 excluded, which leaves 451, not the 478 analysed."
+          }
+        }
+      },
+      {
+        "matchSha256": "4f303c3e0bd520e99167b6b336344071ee40beaf4f78af66977b0f27889fc9f2",
+        "result": {
+          "kind": "model-discrimination",
+          "model": "Base recurrence-free survival model (tumour size and nodal status)",
+          "predictionTask": "Recurrence-free survival",
+          "evaluationPopulation": "British Columbia Breast Cancer Outcomes Unit external validation cohort of 478 women with triple-negative invasive breast cancer diagnosed 1986 to 1992",
+          "evaluationUnit": "patients",
+          "metric": "c-index",
+          "auroc": 0.6,
+          "validation": "external",
+          "development": {
+            "selection": "prespecified",
+            "predictors": [
+              "tumour size",
+              "nodal status"
+            ]
+          },
+          "source": {
+            "section": "full-text",
+            "location": "Results, External validation on the BCOU cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925385/",
+            "text": "In terms of model discrimination, neither the final RFS model nor the final OS model appeared to discriminate better than their base-model counterparts (C-index for final vs. base RFS model: 0.59 vs. 0.60; C-index for final vs. base OS model: 0.61 vs. 0.61)."
+          },
+          "context": {
+            "location": "Methods, External validation on the BCOU dataset",
+            "text": "No data from the BCOU cohort were used for any model building exercises."
+          },
+          "sourceConflict": {
+            "text": "Patients with stage I or II invasive primary BC diagnosed in British Columbia, Canada, between 1986 and 1992 were identified from BCOU database, which contains detailed clinical and biomarker information, as previously described [30–34].",
+            "location": "Methods, The BC Cancer Breast Cancer Outcome Unit (BCOU) TNBC cohort",
+            "note": "The abstract describes the same cohort as 478 patients diagnosed with stage II/III invasive TNBC during 1986 to 1992, while the Methods say stage I or II. The Methods also list 603 eligible patients less 1, 141, 9 and 1 excluded, which leaves 451, not the 478 analysed."
+          }
+        }
+      },
+      {
+        "matchSha256": "bf3aa932ee36d71c88cadac4db550c0e91d966caac90f2af1259288e1ee50ecd",
+        "result": {
+          "kind": "model-discrimination",
+          "model": "Final overall survival model",
+          "predictionTask": "Overall survival",
+          "evaluationPopulation": "British Columbia Breast Cancer Outcomes Unit external validation cohort of 478 women with triple-negative invasive breast cancer diagnosed 1986 to 1992",
+          "evaluationUnit": "patients",
+          "metric": "c-index",
+          "auroc": 0.61,
+          "validation": "external",
+          "development": {
+            "modelsCompared": 6
+          },
+          "source": {
+            "section": "full-text",
+            "location": "Results, External validation on the BCOU cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925385/",
+            "text": "In terms of model discrimination, neither the final RFS model nor the final OS model appeared to discriminate better than their base-model counterparts (C-index for final vs. base RFS model: 0.59 vs. 0.60; C-index for final vs. base OS model: 0.61 vs. 0.61)."
+          },
+          "context": {
+            "location": "Methods, Model construction and internal validation",
+            "text": "For each outcome variable, six statistical models were constructed (see Supplement eMethods for detailed descriptions) and their performances were compared to arrive at a final model."
+          },
+          "sourceConflict": {
+            "text": "Patients with stage I or II invasive primary BC diagnosed in British Columbia, Canada, between 1986 and 1992 were identified from BCOU database, which contains detailed clinical and biomarker information, as previously described [30–34].",
+            "location": "Methods, The BC Cancer Breast Cancer Outcome Unit (BCOU) TNBC cohort",
+            "note": "The abstract describes the same cohort as 478 patients diagnosed with stage II/III invasive TNBC during 1986 to 1992, while the Methods say stage I or II. The Methods also list 603 eligible patients less 1, 141, 9 and 1 excluded, which leaves 451, not the 478 analysed."
+          }
+        }
+      },
+      {
+        "matchSha256": "19be664c0d80c8873da73705fec773ae5d153050477bfce8db3113241ab9c47a",
+        "result": {
+          "kind": "model-discrimination",
+          "model": "Base overall survival model (tumour size and nodal status)",
+          "predictionTask": "Overall survival",
+          "evaluationPopulation": "British Columbia Breast Cancer Outcomes Unit external validation cohort of 478 women with triple-negative invasive breast cancer diagnosed 1986 to 1992",
+          "evaluationUnit": "patients",
+          "metric": "c-index",
+          "auroc": 0.61,
+          "validation": "external",
+          "development": {
+            "selection": "prespecified",
+            "predictors": [
+              "tumour size",
+              "nodal status"
+            ]
+          },
+          "source": {
+            "section": "full-text",
+            "location": "Results, External validation on the BCOU cohort",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7925385/",
+            "text": "In terms of model discrimination, neither the final RFS model nor the final OS model appeared to discriminate better than their base-model counterparts (C-index for final vs. base RFS model: 0.59 vs. 0.60; C-index for final vs. base OS model: 0.61 vs. 0.61)."
+          },
+          "context": {
+            "location": "Methods, External validation on the BCOU dataset",
+            "text": "No data from the BCOU cohort were used for any model building exercises."
+          },
+          "sourceConflict": {
+            "text": "Patients with stage I or II invasive primary BC diagnosed in British Columbia, Canada, between 1986 and 1992 were identified from BCOU database, which contains detailed clinical and biomarker information, as previously described [30–34].",
+            "location": "Methods, The BC Cancer Breast Cancer Outcome Unit (BCOU) TNBC cohort",
+            "note": "The abstract describes the same cohort as 478 patients diagnosed with stage II/III invasive TNBC during 1986 to 1992, while the Methods say stage I or II. The Methods also list 603 eligible patients less 1, 141, 9 and 1 excluded, which leaves 451, not the 478 analysed."
+          }
+        }
+      }
+    ],
+    "36647745": [
+      {
+        "matchSha256": "393342894d384b3bc4e5291c16ff1d08eb8260f05a53252a282052da5525bad9",
+        "result": {
+          "kind": "diagnostic-accuracy",
+          "test": "Serum thymidine kinase activity (DiviTum TKa IVD) ≥ 250 DuA",
+          "referenceStandard": "Disease progression within 60 days following blood draw (RECIST 1.0, assessed every 3 months)",
+          "endpointDefinition": "Overall on-treatment clinical accuracy across 1,164 serum samples (117 progressions within 60 days, prevalence 10.1%; sensitivity + specificity 130.6% in Table 6 [95% CI 122.2–138.8] vs 130.7 in Table 5; LR+ 2.70, LR- 0.63)",
+          "population": "SWOG S0226 HR-positive metastatic breast cancer on-treatment serum samples (unit of analysis: samples, not unique patients)",
+          "analysisUnit": "specimens",
+          "threshold": "≥ 250 DuA",
+          "validation": "apparent",
+          "measures": [
+            {
+              "measure": "sensitivity",
+              "percent": 48.7,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 40.5,
+                "upper": 57.1
+              }
+            },
+            {
+              "measure": "specificity",
+              "percent": 81.9,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 79.3,
+                "upper": 84.6
+              }
+            },
+            {
+              "measure": "positive-predictive-value",
+              "percent": 23.2
+            },
+            {
+              "measure": "negative-predictive-value",
+              "percent": 93.5
+            },
+            {
+              "measure": "accuracy",
+              "percent": 78.6,
+              "confidenceInterval": {
+                "levelPercent": 95,
+                "lower": 74,
+                "upper": 81.1
+              }
+            }
+          ],
+          "source": {
+            "section": "full-text",
+            "location": "Table 5, Progression within 60 days, Total",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681159/",
+            "text": "Total | 1164 | 117 | 48.7 | 81.9 | 23.2 | 93.5 | 130.7 | 78.6 | 10.1"
+          },
+          "contextHeader": {
+            "location": "Table 5",
+            "text": "Time Interval | n | Cases | Sensitivity | Specificity | PPV | NPV | Sens + Spec | Concordance | Prevalence"
+          },
+          "context": {
+            "location": "Methods › Statistical analysis; Table 6; Table 6; Table 6",
+            "text": "Some of the statistical analyses were based on the number of samples and some analyses on the number of patients. … Sensitivity | 52.4 % | 42.6–61.9 | 48.7% | 40.5–57.1 … Specificity | 80.7% | 78.1–83.1 | 81.9% | 79.3–84.6 … Concordance | 79.1% | 76.6–81.8 | 78.6% | 74.0–81.1"
+          },
+          "sourceConflict": {
+            "text": "Sensitivity + Specificity | 133.0% | 123.4–142.7 | 130.6% | 122.2–138.8",
+            "location": "Table 6, Sensitivity + Specificity",
+            "note": "Table 5 prints total 60-day Sens + Spec as 130.7 whereas Table 6 and Results text print 130.6% (48.7% + 81.9% = 130.6%). Also Table 6 header states 21 to 154 days though n = 1,164 includes the > 154 day interval."
+          }
+        }
+      }
+    ]
+  }
+}

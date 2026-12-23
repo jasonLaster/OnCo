@@ -464,6 +464,35 @@ function formatPatientGap(gap: string): string | null {
  * its verbatim quote and source link, verbatim registry passages for withheld classes,
  * and what is missing.
  */
+/**
+ * Suppress the raw registry `section` chip (`inclusion` / `exclusion`) when the
+ * structured value already carries an explicit polarity that contradicts the
+ * chunker's section label (e.g. a multi-cohort inclusion biomarker mis-tagged
+ * as `exclusion` by the registry text splitter).
+ */
+export function shouldShowSectionChip(item: Pick<TrialSpecValue, "path" | "value" | "section">): boolean {
+  if (!item.section) return false;
+  if (item.value && typeof item.value === "object" && !Array.isArray(item.value)) {
+    const rec = item.value as Record<string, Json>;
+    if (item.path.startsWith("biomarkerGates[")) {
+      const req = rec.requirement;
+      if (
+        item.section === "exclusion" &&
+        (req === "required-positive" || req === "required-negative" || req === "testing-required")
+      ) {
+        return false;
+      }
+    }
+    if (item.path.startsWith("therapyRules[")) {
+      const rule = rec.rule;
+      if ((item.section === "exclusion" && rule === "required") || (item.section === "inclusion" && rule === "excluded")) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | null }) {
   if (!trialSpec) return null;
 
@@ -503,7 +532,7 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                     Audited
                   </span>{" "}
                   <Chip chip={fillMethodChip(item.fillMethod)} />
-                  {item.section && <span className="v3-chip is-plain">{item.section}</span>}{" "}
+                  {shouldShowSectionChip(item) && <span className="v3-chip is-plain">{item.section}</span>}{" "}
                   <a
                     href={buildTrialSpecFeedbackUrl({
                       trialId: trialSpec.trialId,

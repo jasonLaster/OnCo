@@ -525,4 +525,55 @@ describe("audited trial spec display", () => {
     expect(renderToStaticMarkup(<TrialSpecSection trialSpec={null} />)).toBe("");
     expect(renderToStaticMarkup(<TrialSpecSection trialSpec={undefined} />)).toBe("");
   });
+
+  it("suppresses contradictory section chips on required biomarker gates and therapy rules (render-audit-3 fix)", () => {
+    const html = renderToStaticMarkup(
+      <TrialSpecSection
+        trialSpec={{
+          specId: "trial:brf113928",
+          trialId: "brf113928",
+          studyLabel: "BRF113928",
+          nctId: "NCT01336634",
+          authorityKind: "single-arm-protocol",
+          gateStrength: "trial-eligibility",
+          wave: "wave05",
+          codeValueCount: 0,
+          modelValueCount: 2,
+          heldValueCount: 0,
+          rejectedValueCount: 0,
+          hasGate: false,
+          sha256: "abc",
+          spec: {},
+          values: [
+            {
+              path: "biomarkerGates[0]",
+              value: { marker: "BRAF V600E", requirement: "required-positive", specimen: "tumour-tissue" },
+              fillMethod: "registry-model",
+              grade: "OK",
+              section: "exclusion",
+              quote: "Presence of a BRAF V600E mutation in lung cancer tissue.",
+              sourceLabel: "ClinicalTrials.gov NCT01336634",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01336634",
+            },
+            {
+              path: "therapyRules[0]",
+              value: { agentOrClass: "anti-PD-1", phase: "prior", rule: "excluded" },
+              fillMethod: "registry-model",
+              grade: "OK",
+              section: "inclusion",
+              quote: "No prior anti-PD-1 therapy.",
+              sourceLabel: "ClinicalTrials.gov NCT01336634",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01336634",
+            },
+          ],
+          passages: [],
+          gaps: [],
+        }}
+      />,
+    );
+    expect(html).toContain("BRAF V600E (required positive)");
+    expect(html).toContain("Excluded: anti-PD-1 (prior)");
+    expect(html).not.toContain('<span class="v3-chip is-plain">exclusion</span>');
+    expect(html).not.toContain('<span class="v3-chip is-plain">inclusion</span>');
+  });
 });

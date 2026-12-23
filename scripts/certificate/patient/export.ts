@@ -1,12 +1,14 @@
 /** Emit one postfix expression per case. The TS oracle travels separately from its inputs. */
-import { readFileSync, writeSync } from "node:fs";
-import { argumentGraph, decisionModels } from "../../../src/data/reasoning";
+import { readFileSync, writeFileSync, writeSync } from "node:fs";
+import { argumentData, argumentGraph, citableResults, decisionModels } from "../../../src/data/reasoning";
 import { eligibilityOf, optionSituations } from "../../../src/lib/reasoning/decision";
 import { excludesSubtype } from "../../../src/lib/reasoning/subtype-exclusions";
 import { DIMENSIONS, DIMENSION_META, normalizeSituation, situationDimensions, cancerRelation,
   CANCER_PARENTS, SituationSchema, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
-import { evaluateRule, factKey, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
+import { evaluateRule, factKey, loadRules, RuleSchema, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
 import { registryRules, tps } from "../../../src/lib/reasoning/criterion.fixtures";
+import { evaluateDoubtAppliesWhen, evaluateTrialRules, projectChartToPatient, scaleBoundsToIntegers,
+  type ChartRecord } from "../../../src/lib/reasoning/trial-eligibility";
 
 const parents = argumentGraph().cancerParents;
 const cancers = Object.keys(CANCER_PARENTS);
@@ -72,14 +74,16 @@ function trial(r:Rule,p:Patient,c:Criterion): Tokens {
   l.input.permitted = r.statedAs === "permitted";
   if (r.lost.length || (r.reach.kind !== "all" && p.reach?.[r.reach.kind] !== r.reach.text)) return [l];
   if (!f || c.atom === "text") return [l];
-  if ("values" in f) {
+  if ("values" in c || (c.atom === "treatment" && !c.count)) {
+    if (!("values" in f) || !f.values.length) return [l];
     l.possible = f.values;
     if ("values" in c) l.allowed = c.values;
   } else {
-    const b = c.atom === "treatment" ? c.count : "values" in c ? undefined : c;
-    if (!b || f.min === undefined || f.max === undefined ||
-      ![f.min,f.max,b.min,b.max].every(v=>v===undefined || Number.isSafeInteger(v))) throw Error("unsupported range "+key);
-    l.bounds = { lo:f.min,hi:f.max,lower:b.min??null,upper:b.max??null,
+    if ("values" in f) return [l];
+    const b = c.atom === "treatment" ? c.count : c;
+    if (!b || f.min === undefined || f.max === undefined) return [l];
+    const scaled = scaleBoundsToIntegers(f.min, f.max, b.min, b.max);
+    l.bounds = { ...scaled,
       strictLo:c.atom==="number" && !!c.minExclusive,strictHi:c.atom==="number" && !!c.maxExclusive };
   }
   return [l];
@@ -155,7 +159,243 @@ function charts(path:string) {
   }
   console.error(JSON.stringify({ charts:patients.length,originals,removals,changes,unions,options }));
 }
+type P1EvalBundle = {
+  charts: ChartRecord[];
+  rules: unknown[];
+  chartTrials?: Record<string, { trials?: string[] }>;
+  p6TrialLinks?: { result: string; trialId?: string | null }[];
+  p5Doubts?: { id: string; targetClaim: string; axis: string; threatens: string; appliesWhen?: unknown }[];
+};
+
+function p1Eval(bundlePath: string, outPath?: string) {
+  const bundle = JSON.parse(readFileSync(bundlePath, "utf8")) as P1EvalBundle;
+  const allRules = bundle.rules.map(r => RuleSchema.parse(r));
+  const loadedRules = loadRules(allRules);
+  const rulesByTrial = new Map<string, Rule[]>();
+  for (const r of allRules) {
+    const arr = rulesByTrial.get(r.subject.id) ?? [];
+    arr.push(r);
+    rulesByTrial.set(r.subject.id, arr);
+  }
+
+  const resultsById = citableResults();
+  const cohortsById = new Map(argumentData.cohorts.map(c => [c.id, c]));
+  const claimsById = new Map(argumentData.claims.map(c => [c.id, c]));
+  const p6ByResult = new Map<string, string>();
+  for (const row of bundle.p6TrialLinks ?? []) {
+    if (row.trialId) p6ByResult.set(row.result, row.trialId);
+  }
+
+  function rootTrials(cohortId: string | undefined, seen = new Set<string>()): string[] {
+    if (!cohortId || seen.has(cohortId)) return [];
+    const c = cohortsById.get(cohortId);
+    if (!c) return [];
+    if (c.trial) return [c.trial];
+    seen.add(cohortId);
+    const parentIds = typeof c.containedIn === "string" ? [c.containedIn] : (c.containedIn ?? []);
+    return parentIds.flatMap(pid => rootTrials(pid, seen));
+  }
+  function claimClosure(ids: string[]): Set<string> {
+    const out = new Set<string>();
+    const stack = [...ids];
+    while (stack.length) {
+      const id = stack.pop()!;
+      if (out.has(id)) continue;
+      const cl = claimsById.get(id);
+      if (!cl) continue;
+      out.add(id);
+      for (const p of cl.premises ?? []) stack.push(p);
+    }
+    return out;
+  }
+
+  const optionTrials = new Map<string, { base: string[]; p6Added: string[]; all: string[]; claims: string[] }>();
+  for (const model of decisionModels) {
+    for (const option of model.options) {
+      const cf = claimClosure((option.argumentsFor ?? []).map(a => a.claim));
+      const baseSet = new Set<string>();
+      const p6Added = new Set<string>();
+      for (const cid of cf) {
+        const cl = claimsById.get(cid);
+        if (!cl || !("evidence" in cl) || !Array.isArray(cl.evidence)) continue;
+        for (const ev of cl.evidence) {
+          if (ev.direction !== "supports" || !ev.result) continue;
+          const cited = resultsById.get(ev.result);
+          const cohort = cited?.result && "cohort" in cited.result ? (cited.result as { cohort?: string }).cohort : undefined;
+          for (const t of rootTrials(cohort)) baseSet.add(t);
+          const linked = p6ByResult.get(ev.result);
+          if (linked && !baseSet.has(linked)) p6Added.add(linked);
+        }
+      }
+      const all = [...new Set([...baseSet, ...p6Added])].sort();
+      optionTrials.set(`${model.id}/${option.id}`, {
+        base: [...baseSet].sort(),
+        p6Added: [...p6Added].sort(),
+        all,
+        claims: [...cf].sort(),
+      });
+    }
+  }
+
+  const p5AppliesWhen = (bundle.p5Doubts ?? [])
+    .filter(d => d.appliesWhen !== undefined && d.appliesWhen !== null)
+    .map(d => ({ ...d, rule: RuleSchema.parse(d.appliesWhen) }));
+
+  const emittedLean = new Set<string>();
+  let leanTrialChecks = 0;
+  let leanDoubtChecks = 0;
+  let totalOptionTrialRuleChecks = 0;
+  const chartReports: unknown[] = [];
+
+  for (const chart of bundle.charts) {
+    if (chart.evaluable === false) {
+      chartReports.push({
+        chartId: chart.id,
+        evaluable: false,
+        notEvaluableReason: chart.notEvaluableReason ?? "marked unevaluable",
+        options: [],
+        referencedTrials: [],
+        doubtScope: [],
+      });
+      continue;
+    }
+
+    const patient = projectChartToPatient(chart, parents);
+    const trialEvalCache = new Map<string, ReturnType<typeof evaluateTrialRules>>();
+    const evalTrialOnce = (trialId: string) => {
+      let cached = trialEvalCache.get(trialId);
+      if (!cached) {
+        const trialRules = rulesByTrial.get(trialId) ?? [];
+        cached = evaluateTrialRules(trialId, trialRules, patient);
+        trialEvalCache.set(trialId, cached);
+        for (const r of loadRules(trialRules)) {
+          const key = `p1/${chart.id}/${trialId}/${r.id}`;
+          if (!emittedLean.has(key)) {
+            emittedLean.add(key);
+            const res = evaluateRule(r, patient);
+            emit(key, res.verdict, trial(r, patient, r.criterion));
+            leanTrialChecks++;
+          }
+        }
+      }
+      return cached;
+    };
+
+    const optionReports: unknown[] = [];
+    let appliesCount = 0;
+    let undeterminedCount = 0;
+    for (const model of decisionModels) {
+      for (const option of model.options) {
+        const elig = eligibilityOf(chart.situation, optionSituations(option), parents);
+        if (elig.eligibility === "ineligible") continue;
+        if (elig.eligibility === "applies") appliesCount++;
+        else undeterminedCount++;
+        const linkInfo = optionTrials.get(`${model.id}/${option.id}`) ?? { base: [], p6Added: [], all: [], claims: [] };
+        const trialResults = linkInfo.all.map(tid => {
+          const ev = evalTrialOnce(tid);
+          totalOptionTrialRuleChecks += ev.loadedRules;
+          return {
+            trialId: tid,
+            viaP6: linkInfo.p6Added.includes(tid),
+            hasP1Rules: (rulesByTrial.get(tid)?.length ?? 0) > 0,
+            verdict: ev.verdict,
+            totalRules: ev.totalRules,
+            loadedRules: ev.loadedRules,
+            rejectedRules: ev.rejectedRules,
+            checkedRules: ev.checkedRules,
+            metCount: ev.metCount,
+            notMetCount: ev.notMetCount,
+            unknownCount: ev.unknownCount,
+            caveats: ev.caveats,
+            witnessRuleIds: ev.witnessRuleIds,
+            missingFacts: ev.missingFacts,
+          };
+        });
+        optionReports.push({
+          modelId: model.id,
+          optionId: option.id,
+          optionLabel: option.label,
+          eligibility: elig.eligibility,
+          missingDimensions: elig.missingDimensions,
+          linkedTrials: trialResults,
+          caveatCount: trialResults.reduce((n, t) => n + t.caveats.length, 0),
+        });
+      }
+    }
+
+    const refTrialIds = [...new Set(bundle.chartTrials?.[chart.id]?.trials ?? [])].sort();
+    const referencedTrials = refTrialIds.map(tid => {
+      const ev = evalTrialOnce(tid);
+      return {
+        trialId: tid,
+        hasP1Rules: (rulesByTrial.get(tid)?.length ?? 0) > 0,
+        verdict: ev.verdict,
+        totalRules: ev.totalRules,
+        loadedRules: ev.loadedRules,
+        rejectedRules: ev.rejectedRules,
+        checkedRules: ev.checkedRules,
+        metCount: ev.metCount,
+        notMetCount: ev.notMetCount,
+        unknownCount: ev.unknownCount,
+        caveats: ev.caveats,
+        witnessRuleIds: ev.witnessRuleIds,
+        missingFacts: ev.missingFacts,
+      };
+    });
+
+    const doubtScope = p5AppliesWhen.map(d => {
+      const ev = evaluateDoubtAppliesWhen(d.id, d.rule, patient);
+      const key = `p5/${chart.id}/${d.id}/${d.rule.id}`;
+      if (!emittedLean.has(key)) {
+        emittedLean.add(key);
+        emit(key, ev.verdict, trial(d.rule, patient, d.rule.criterion));
+        leanDoubtChecks++;
+      }
+      return {
+        ...ev,
+        targetClaim: d.targetClaim,
+        axis: d.axis,
+        threatens: d.threatens,
+      };
+    });
+
+    chartReports.push({
+      chartId: chart.id,
+      evaluable: true,
+      cancer: chart.situation.cancer,
+      optionCount: optionReports.length,
+      appliesCount,
+      undeterminedCount,
+      options: optionReports,
+      referencedTrials,
+      doubtScope,
+    });
+  }
+
+  const summary = {
+    totalCharts: bundle.charts.length,
+    evaluableCharts: bundle.charts.filter(c => c.evaluable !== false).length,
+    excludedCharts: bundle.charts.filter(c => c.evaluable === false).map(c => ({ id: c.id, reason: c.notEvaluableReason })),
+    totalP1Rules: allRules.length,
+    loadedP1Rules: loadedRules.length,
+    rejectedP1Rules: allRules.length - loadedRules.length,
+    checkedP1Rules: allRules.filter(r => r.trust === "checked").length,
+    leanTrialChecks,
+    leanDoubtChecks,
+    leanTotalChecks: leanTrialChecks + leanDoubtChecks,
+    totalOptionTrialRuleChecks,
+  };
+  if (outPath) {
+    writeFileSync(outPath, JSON.stringify({ summary, charts: chartReports }, null, 2));
+  }
+  console.error(JSON.stringify(summary));
+}
+
 if (process.argv[2] === "--charts") charts(process.argv[3]);
+else if (process.argv[2] === "--p1-eval") {
+  const outIdx = process.argv.indexOf("--out");
+  p1Eval(process.argv[3], outIdx !== -1 ? process.argv[outIdx + 1] : undefined);
+}
 else if (process.argv.includes("--faults")) faults();
 else {
   fixtures();

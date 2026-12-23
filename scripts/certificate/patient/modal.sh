@@ -30,3 +30,8 @@ if [[ -n "${CHARTS:-}" ]]; then
   /tmp/check < /tmp/chart-inputs > /tmp/chart-results
   wc -l /tmp/chart-inputs /tmp/chart-results
 fi
+if [[ -n "${P1_EVAL:-}" ]]; then
+  node_modules/.bin/tsx "$dir/export.ts" --p1-eval "$P1_EVAL" ${P1_OUT:+--out "$P1_OUT"} > /tmp/p1-inputs
+  /tmp/check < /tmp/p1-inputs > /tmp/p1-results
+  wc -l /tmp/p1-inputs /tmp/p1-results
+fi

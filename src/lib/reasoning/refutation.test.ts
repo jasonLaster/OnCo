@@ -84,6 +84,11 @@ describe("what a claim asserts", () => {
     expect(challengeOf(g, "claim")).toBeUndefined();
   });
 
+  it("still reads no difference from a two-sided test not below 0.05 when no interval is printed", () => {
+    const g = corpus({ claim: { hr: 0.95, p: 0.2 }, stated: { hr: 0.95, p: 0.05, test: { relation: "greater-than", sidedness: "two-sided" } } });
+    for (const id of ["claim", "stated"]) expect(assertionOf(g, g.claims.get(id)!)).toMatchObject({ asserts: "no-difference", side: 0 });
+  });
+
   it("needs every witness to show it before reading no difference", () => {
     const g = corpus({ claim: { hr: 0.95, ci: [0.8, 1.13] }, bare: { hr: 0.7 }, shown: benefit },
       { edit: c => { c.claim.evidence.push({ ...c.bare.evidence[0] }); c.shown.evidence.push({ ...c.bare.evidence[0] }); } });
@@ -97,7 +102,8 @@ describe("what a claim asserts", () => {
   it.each(["aml-ratify-os", "aml-ratify-efs", "iml-triangle-ai-a", "cll-sequoia-pfs", "mhrpos-palbociclib-pfs"])("does not read %s as no difference", id => {
     const g = argumentGraph();
     const read = assertionOf(g, g.claims.get(id)!);
-    expect("unassertable" in read ? read.unassertable : read.asserts).toMatch(/^(direction-unknown|difference)$/);
+    // All five favour the intervention, so a side that is asserted must lie below 1.
+    expect("unassertable" in read ? read.unassertable : `${read.asserts} ${read.side}`).toMatch(/^(direction-unknown|difference -1)$/);
   });
 
   it("reads a result with the arms swapped the other way round", () => {

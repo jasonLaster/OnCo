@@ -246,7 +246,7 @@ describe("trial-specs export release rules", () => {
 
     const { specFile, values, grades } = fixture();
     // Replace otherCriteria[0] with a negated exclusion like bwel's
-    const negatedCrit = { criterion: "6.2 No diabetes mellitus currently treated with insulin.", requirement: "excluded" as const };
+    const negatedCrit = { criterion: "Patients must have no uncontrolled infection.", requirement: "excluded" as const };
     specFile.spec!.diseaseGates!.otherCriteria![0] = negatedCrit;
     specFile.spec!.sources[4].text = negatedCrit.criterion;
     values[4] = { ...values[4], value: negatedCrit, quote: negatedCrit.criterion };

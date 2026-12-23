@@ -336,7 +336,7 @@ describe("audited trial spec display", () => {
           note: "adjuvant allowed",
         },
       ),
-    ).toBe("Excluded: platinum chemotherapy (prior) · last dose at least 4 weeks before trial entry · adjuvant allowed");
+    ).toBe("Excluded: platinum chemotherapy (prior) · unless last dose was at least 4 weeks before trial entry · adjuvant allowed");
 
     expect(
       formatSpecValue(
@@ -456,7 +456,7 @@ describe("audited trial spec display", () => {
     expect(html).toContain("&gt; 60 mL/min");
     expect(html).toContain("Minimum age: 18 Years");
     expect(html).toContain("https://clinicaltrials.gov/study/NCT01234567");
-    expect(html).toContain("Minimum heart function (LVEF) was not listed in the registry.");
+    expect(html).toContain("Minimum heart function (LVEF) was not captured here; check the registry entry.");
     expect(html).toContain("ECOG performance status");
     // Internal terms must not appear on the patient-facing page.
     expect(html).not.toContain("wave01");

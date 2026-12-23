@@ -175,7 +175,7 @@ const SPEC_FIELD_LABELS: Record<string, string> = {
 };
 
 const LEADING_NEGATED_EXCLUSION =
-  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:patients?|subjects?|participants?)\s+(?:must not|may not|should not|shall not|cannot|can not|with no|without)\b)/i;
+  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:(?:patients?|subjects?|participants?)\s+|there\s+)(?:(?:must|may|should|shall|will|can)\s+)?(?:not\b|cannot\b|(?:have|has|be)\s+(?:no|not|never)\b|with no\b|without\b))|\b(?:patients?|subjects?|participants?)\s+(?:must|should|shall|may)\s+(?:have\s+)?(?:no|not)\b/i;
 
 const BIOMARKER_REQ_LABELS: Record<string, string> = {
   "required-positive": "required positive",
@@ -333,7 +333,11 @@ export function formatSpecValue(path: string, value: Json, spec?: Fields): strin
     if (obj.timeWindow !== undefined) {
       const tw = formatTimeWindow(obj.timeWindow);
       if (!tw) return null;
-      parts.push(tw);
+      // On an excluded therapy a minimum is the washout that lets a patient in, not the period that bars them.
+      const w = obj.timeWindow as Record<string, Json>;
+      const washout = rule === "excluded" && typeof w.min === "number";
+      if (washout && typeof w.max === "number") return null;
+      parts.push(washout ? `unless ${tw.replace(" at least ", " was at least ")}` : tw);
     }
     if (typeof obj.note === "string" && obj.note.trim()) parts.push(obj.note.trim());
     return parts.join(" · ");
@@ -428,10 +432,10 @@ function formatPatientGap(gap: string): string | null {
   if (/^No claim rests on this trial's results alone/i.test(gap)) return null;
   if (/^No typed pivotal criterion/i.test(gap)) return null;
   if (/^An observational study imposes no gate/i.test(gap)) return null;
-  if (/^ecogMax:/i.test(gap)) return "ECOG performance status was not listed in the registry.";
-  if (/^renal:/i.test(gap)) return "Minimum kidney function (CrCl) was not listed in the registry.";
-  if (/^cardiac:/i.test(gap)) return "Minimum heart function (LVEF) was not listed in the registry.";
-  if (/^stage:/i.test(gap)) return "Cancer stage at entry was not listed in a structured field.";
+  if (/^ecogMax:/i.test(gap)) return "ECOG performance status was not captured here; check the registry entry.";
+  if (/^renal:/i.test(gap)) return "Minimum kidney function (CrCl) was not captured here; check the registry entry.";
+  if (/^cardiac:/i.test(gap)) return "Minimum heart function (LVEF) was not captured here; check the registry entry.";
+  if (/^stage:/i.test(gap)) return "Cancer stage at entry was not captured here; check the registry entry.";
   if (/paper-quoted model value/i.test(gap)) {
     return "Details reported only in linked papers are not shown yet because they have not passed our accuracy check.";
   }

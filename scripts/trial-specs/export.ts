@@ -93,7 +93,7 @@ const REGISTRY_URL_PREFIX = "https://clinicaltrials.gov/";
  * when rendered under an "Excluded" label. Omit these rather than flip their sense.
  */
 const LEADING_NEGATED_EXCLUSION =
-  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:patients?|subjects?|participants?)\s+(?:must not|may not|should not|shall not|cannot|can not|with no|without)\b)/i;
+  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:(?:patients?|subjects?|participants?)\s+|there\s+)(?:(?:must|may|should|shall|will|can)\s+)?(?:not\b|cannot\b|(?:have|has|be)\s+(?:no|not|never)\b|with no\b|without\b))|\b(?:patients?|subjects?|participants?)\s+(?:must|should|shall|may)\s+(?:have\s+)?(?:no|not)\b/i;
 
 export const valueKey = (v: Pick<Value, "trialId" | "path" | "value" | "quote">) =>
   JSON.stringify([v.trialId, v.path, v.value, v.quote]);

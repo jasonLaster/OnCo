@@ -119,6 +119,30 @@ describe("claim projection kernel", () => {
     expect(modelOpenQuestions(g, m)).toBe(q);
     expect(q.map(t => t.id)).toEqual(g.whatIfResolved(m, m.situation).map(t => t.id));
   }, SLOW_MS);
+
+  it("refreshes whatIfResolved standings and defeater index when a defeater is added", () => {
+    const m = decisionModels[0];
+    const claimId = m.options.flatMap(o => o.argumentsFor.map(a => a.claim)).find(id => g.claims.has(id))!;
+    const copy = new ArgumentGraph(
+      { ...argumentData, defeaters: [...argumentData.defeaters] },
+      g.results,
+      { cancerParents: g.cancerParents },
+    );
+    const before = copy.whatIfResolved(m, m.situation);
+    const added: Defeater = {
+      id: "test-added-defeater-for-cache-invalidation",
+      kind: "undercutting",
+      target: { claim: claimId },
+      basis: { quote: { label: "Test source", url: "https://example.org", text: "Synthetic defeater", checkedOn: "2026-12-23" } },
+      statement: "Synthetic defeater to verify cache invalidation",
+      status: "open",
+    };
+    copy.defeaters.push(added);
+    const after = copy.whatIfResolved(m, m.situation);
+    expect(before.some(t => t.id === added.id)).toBe(false);
+    expect(after.some(t => t.id === added.id)).toBe(true);
+    expect(modelOpenQuestions(copy, m).some(t => t.id === added.id)).toBe(true);
+  }, SLOW_MS);
 });
 
 describe("every surface prints the kernel's projection", () => {

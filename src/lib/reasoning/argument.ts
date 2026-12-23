@@ -437,9 +437,10 @@ export class ArgumentGraph {
     doubts: WeakMap<Claim, Doubt[]>;
     cohorts: WeakMap<Claim, number>;
     standing: Map<string, ClaimStanding>;
+    resolutionStandings?: ReturnType<typeof reasoner.resolutionStandings>;
   };
 
-  private derivedStore() {
+  private derivedStore(): NonNullable<ArgumentGraph["derived"]> {
     const d = this.derived;
     if (d && d.defeaters === this.defeaters.length && d.parents === this.cancerParents) return d;
     return (this.derived = { defeaters: this.defeaters.length, parents: this.cancerParents, doubts: new WeakMap(), cohorts: new WeakMap(), standing: new Map() });
@@ -1059,7 +1060,9 @@ export class ArgumentGraph {
    * `assumptions`, also the contested typed assumptions under the options' claims.
    */
   whatIfResolved(model: DecisionModel, patient: Situation, opts: { assumptions?: boolean } = {}) {
-    return reasoner.whatIfResolved(this, model, patient, opts);
+    const store = this.derivedStore();
+    const standings = (store.resolutionStandings ??= reasoner.resolutionStandings(this));
+    return reasoner.whatIfResolved(this, model, patient, opts, standings);
   }
 
   /** Trials whose arms received different subsequent therapy, and the overall-survival claims that carry it. */

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { modelOpenQuestions } from "@/lib/reasoning/projection";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { graph } from "@/lib/graph";
@@ -68,7 +69,7 @@ function ClinicalQuestions() {
   const g = argumentGraph();
   // A search can name several trials for the same gap. Count its options once.
   const questions = decisionModels.flatMap(model => {
-    const targets = g.whatIfResolved(model, model.situation).filter(t => t.kind === "ongoing-trial");
+    const targets = modelOpenQuestions(g, model).filter(t => t.kind === "ongoing-trial");
     return [...new Set(model.options.flatMap(o => o.uncertainties))].flatMap(id => {
       const claim = g.claims.get(id);
       if (claim?.kind !== "absence") return [];

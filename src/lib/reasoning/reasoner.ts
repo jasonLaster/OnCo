@@ -1252,6 +1252,46 @@ export function resolutionStandings(g: ArgumentGraph) {
   return g.inputs.map(i => ({ input: i, s: g.inputStanding(i) }));
 }
 
+type ResolutionIndex = {
+  dependents: Map<string, string[]>;
+  claimsByResult: Map<string, string[]>;
+  defeatersLen: number;
+  defeatersById: Map<string, ArgumentGraph["defeaters"][number]>;
+};
+const resolutionIndexCache = new WeakMap<ArgumentGraph, ResolutionIndex>();
+
+function resolutionIndex(g: ArgumentGraph): ResolutionIndex {
+  let idx = resolutionIndexCache.get(g);
+  if (!idx) {
+    const dependents = new Map<string, string[]>();
+    const claimsByResult = new Map<string, string[]>();
+    for (const c of g.claims.values()) {
+      for (const p of c.premises) {
+        const list = dependents.get(p);
+        if (list) list.push(c.id);
+        else dependents.set(p, [c.id]);
+      }
+      const seenResults = new Set<string>();
+      for (const l of c.evidence) {
+        if (!l.result || seenResults.has(l.result)) continue;
+        seenResults.add(l.result);
+        const list = claimsByResult.get(l.result);
+        if (list) list.push(c.id);
+        else claimsByResult.set(l.result, [c.id]);
+      }
+    }
+    idx = { dependents, claimsByResult, defeatersLen: -1, defeatersById: new Map() };
+    resolutionIndexCache.set(g, idx);
+  }
+  if (idx.defeatersLen !== g.defeaters.length) {
+    const byId = new Map<string, ArgumentGraph["defeaters"][number]>();
+    for (const d of g.defeaters) byId.set(d.id, d);
+    idx.defeatersById = byId;
+    idx.defeatersLen = g.defeaters.length;
+  }
+  return idx;
+}
+
 /**
  * Which open question is worth answering first, for this patient: every open defeater on an option's claims or their
  * premises, and every ongoing trial an option's unanswered questions name, ranked by what an answer would move. The
@@ -1261,8 +1301,7 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
   const evaluated = evaluateDecision(g, model, patient);
   const relevant = evaluated.filter(o => o.applies);
   const options = relevant.length ? relevant : evaluated;
-  const dependents = new Map<string, string[]>();
-  for (const c of g.claims.values()) for (const p of c.premises) dependents.set(p, [...(dependents.get(p) ?? []), c.id]);
+  const { dependents, claimsByResult, defeatersById } = resolutionIndex(g);
   const withDependents = (ids: Iterable<string>) => {
     const out = new Set(ids);
     const stack = [...out];
@@ -1275,8 +1314,12 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
 
   const defeaterIds = new Set(options.flatMap(o => o.openDefeaters));
   for (const id of defeaterIds) {
-    const d = g.defeaters.find(x => x.id === id)!;
-    const onClaims = [...g.claims.keys()].filter(c => g.defeatersOn(c).some(x => x.id === id));
+    const d = defeatersById.get(id)!;
+    const onClaims = "claim" in d.target
+      ? (g.claims.has(d.target.claim) ? [d.target.claim] : [])
+      : "result" in d.target
+        ? (claimsByResult.get((d.target as { result: string }).result) ?? [])
+        : [];
     const claims = new Set(withDependents(onClaims));
     const mention = `defeater ${id}`;
     const inputs = new Set([...inputsOnClaims(claims), ...standings.filter(x => x.s.open.some(o => o.endsWith(mention))).map(x => x.input.id)]);

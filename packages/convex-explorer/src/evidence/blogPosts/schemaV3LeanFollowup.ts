@@ -64,21 +64,21 @@ We also enforce a strict visibility boundary in the [per-paper sidecars](https:/
 
 Across 3,479 papers (0 conversion failures), comparing prod before the backfill (21 December) against prod after, the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus 11,441 of 11,441 quoted baseline rows across 1,086 papers.
 
-| Field | Denominator | Before | Visible in prod | Quoted sidecar | Rule fill | Inferred only (not shown) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| Analysis set | 87,374 analyses | 32.2% | 33.5% | 1,153 | 0 | 7,627 |
-| Follow-up | 87,374 analyses | 8.9% | 11.0% | 1,790 | 0 | 2,124 |
-| Maturity | 87,374 analyses | 2.8% | 4.7% | 1,639 | 0 | 2,843 |
-| Time origin | 87,374 analyses | 28.9% | 31.2% | 1,794 | 198 | 3,452 |
-| Data cutoff | 87,374 analyses | 0.0% | 3.4% | 2,960 | 0 | 12,439 |
-| Subgroup timing | 24,539 families | 0.0% | 29.1% | 2,494 | 4,635 | 6,109 |
-| Formed before/after randomisation | 24,539 families | 28.1% | 30.0% | 171 | 293 | 3,672 |
-| Prespecified | 24,539 families | 20.4% | 22.5% | 519 | 0 | 1,229 |
-| Multiplicity | 24,539 families | 0.0% | 4.5% | 1,093 | 0 | 498 |
-| Stratification factor | 24,539 families | 0.0% | 0.0% | 0 | 0 | 3,220 |
-| Papers with baseline rows | 3,479 papers | 0.0% (1) | 8.7% (301) | 300 | 0 | - |
-| Subgroup parent resolved | 24,527 results | 39.3% | 42.6% | 0 | 809 | - |
-| Group linked to arm or drugs | 25,246 groups | 13.9% | 14.6% | 0 | 179 | - |
+| Field | What it captures | Denominator | Before | Visible in prod | Quoted sidecar | Rule fill | Inferred only (not shown) |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| Analysis set | Which patients were counted (e.g. intention-to-treat, safety, per-protocol) | 87,374 analyses | 32.2% | 33.5% | 1,153 | 0 | 7,627 |
+| Follow-up | Median or stated follow-up duration for that readout | 87,374 analyses | 8.9% | 11.0% | 1,790 | 0 | 2,124 |
+| Maturity | Event count or fraction of planned events reached (interim vs. final) | 87,374 analyses | 2.8% | 4.7% | 1,639 | 0 | 2,843 |
+| Time origin | When the time-to-event clock started (e.g. randomisation, surgery, treatment start) | 87,374 analyses | 28.9% | 31.2% | 1,794 | 198 | 3,452 |
+| Data cutoff | Exact calendar date the trial database was locked for that analysis | 87,374 analyses | 0.0% | 3.4% | 2,960 | 0 | 12,439 |
+| Subgroup timing | Whether a subgroup was defined from baseline or post-baseline features | 24,539 families | 0.0% | 29.1% | 2,494 | 4,635 | 6,109 |
+| Formed before/after randomisation | Whether subgroup membership was fixed before treatment assignment | 24,539 families | 28.1% | 30.0% | 171 | 293 | 3,672 |
+| Prespecified | Whether the subgroup analysis was planned in the protocol or post hoc | 24,539 families | 20.4% | 22.5% | 519 | 0 | 1,229 |
+| Multiplicity | Whether subgroup p-values or intervals were adjusted for multiple testing | 24,539 families | 0.0% | 4.5% | 1,093 | 0 | 498 |
+| Stratification factor | Whether randomisation was stratified on this subgroup variable | 24,539 families | 0.0% | 0.0% | 0 | 0 | 3,220 |
+| Papers with baseline rows | Structured Table 1 patient characteristics extracted per treatment arm | 3,479 papers | 0.0% (1) | 8.7% (301) | 300 | 0 | - |
+| Subgroup parent resolved | Link from a subgroup result back to the parent cohort it sits inside | 24,527 results | 39.3% | 42.6% | 0 | 809 | - |
+| Group linked to arm or drugs | Link from a reported group label to its canonical trial arm or drugs | 25,246 groups | 13.9% | 14.6% | 0 | 179 | - |
 
 Two honest observations stand out from this census:
 

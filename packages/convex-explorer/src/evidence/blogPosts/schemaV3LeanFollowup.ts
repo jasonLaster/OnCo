@@ -18,15 +18,15 @@ This follow-up reports what we shipped, what stayed experimental, and what did n
 
 The goal of Schema v3 was to stop maintaining separate ad hoc representations of paper results, trial eligibility, and decision-relevant gates across the codebase. On \`fork/main\`, three typed shapes now sit at the centre:
 
-- **Paper results (\`src/lib/paper-results-v3.ts\`):** merges stored results, reviewed interactions, rule-derived timing fields, and audited backfill sidecars into one canonical document per paper.
-- **Protocol specifications (\`src/lib/reasoning/protocol-spec.ts\`):** typed eligibility criteria, biomarker positivity rules, directional therapy washouts, and organ-function bounds.
-- **Decision gates (\`src/lib/reasoning/decision-gate.ts\`):** pivotal protocol or situation conditions attached to claims that can flip a decision branch.
+- **[Paper results](https://github.com/jasonLaster/OnCo/blob/main/src/lib/paper-results-v3.ts):** merges stored results, reviewed interactions, rule-derived timing fields, and audited backfill sidecars into one canonical document per paper.
+- **[Protocol specifications](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/protocol-spec.ts):** typed eligibility criteria, biomarker positivity rules, directional therapy washouts, and organ-function bounds.
+- **[Decision gates](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/decision-gate.ts):** pivotal protocol or situation conditions attached to claims that can flip a decision branch.
 
-Those shapes are now read by three consumers: corpus consistency evaluations (\`scripts/reasoning/eval-corpus-consistency.ts\`), production Ask (\`src/lib/ask-result-registries.ts\`), and the Explorer (\`packages/convex-mirror/src/explorer-sync.ts\`). During the hosted sync on Edition 43, 11,742 ordinal result keys were migrated to content IDs with zero conflicts, bringing six-kind index parity from 71 legacy slice differences to 0 across 178,215 rows, and publishing 61,644 stored facet signatures across 2,925 PMIDs plus 749 protocol summaries across 711 trials.
+Those shapes are now read by three consumers: [corpus consistency evaluations](https://github.com/jasonLaster/OnCo/blob/main/scripts/reasoning/eval-corpus-consistency.ts), [production Ask](https://github.com/jasonLaster/OnCo/blob/main/src/lib/ask-result-registries.ts), and the [Explorer](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-mirror/src/explorer-sync.ts). During the hosted sync to prod, 11,742 ordinal result keys were migrated to content IDs with zero conflicts, bringing six-kind index parity from 71 legacy slice differences to 0 across 178,215 rows, and publishing 61,644 stored facet signatures across 2,925 PMIDs plus 749 protocol summaries across 711 trials.
 
 ### Where the paired evaluation failed
 
-Before calling Schema v3 done, we ran a paired agent-ablation evaluation comparing before (\`8564606c0\`, Edition 38) against after (\`287759c1f\`, Edition 40) across 100 runs spanning \`core\`, \`complex\`, and \`briefs\` suites on both \`entities\` and \`full-graph\` arms. Dropping five pre-existing quirk cases from both sides gave a 90-row headline comparison with a pre-declared pass rule: pooled change $\\Delta \\ge -5$ and no individual cell below $-2$.
+Before calling Schema v3 done, we ran a paired agent-ablation evaluation comparing before (\`8564606c0\`) against after (\`287759c1f\`) across 100 runs spanning \`core\`, \`complex\`, and \`briefs\` suites on both \`entities\` and \`full-graph\` arms. Dropping five pre-existing quirk cases from both sides gave a 90-row headline comparison with a pre-declared pass rule: pooled change $\\Delta \\ge -5$ and no individual cell below $-2$.
 
 **The run failed both floors.**
 
@@ -44,8 +44,8 @@ Across the full 100 rows (as-run and re-scored under the constant tip grader), p
 
 Diagnosing all 10 pass-to-fail flips showed two different lessons:
 
-1. **Six flips were grading artefacts, and four were real answer defects without an identified schema regression.** Two were label-distance regex failures where a markdown table separated a ratio from its header by more than 50 characters (\`scot\`, \`oak\`); three were citation allowlist rejections on real PMIDs or NCTs visible in search results (\`anthracycline\`, \`drivers\`, \`protocol\`); one matched a negated phrase ("rather than as independent confirmation" on \`rcb\`). The remaining four (\`brief-review\`, \`colon-duration\`, \`ovarian-maintenance\`, \`rcc-relapse\`) were real omissions or wrong source selections, though none traced to a Schema v3 data change between Editions 38 and 40.
-2. **Schema validation did not guarantee retrieval wiring.** Inspecting the tool paths at \`287759c1f\` showed that neither eval arm could actually reach the new flagship \`ProtocolSpec\` records, and Edition 40's local \`graph.json\` had zero claims with non-empty \`decisionGates\`. Exporting typed gates alongside claims was not enough; they were never attached to the claims returned by the tools.
+1. **Six flips were grading artefacts, and four were real answer defects without an identified schema regression.** Two were label-distance regex failures where a markdown table separated a ratio from its header by more than 50 characters (\`scot\`, \`oak\`); three were citation allowlist rejections on real PMIDs or NCTs visible in search results (\`anthracycline\`, \`drivers\`, \`protocol\`); one matched a negated phrase ("rather than as independent confirmation" on \`rcb\`). The remaining four (\`brief-review\`, \`colon-duration\`, \`ovarian-maintenance\`, \`rcc-relapse\`) were real omissions or wrong source selections, though none traced to a Schema v3 data change between the before and after snapshots.
+2. **Schema validation did not guarantee retrieval wiring.** Inspecting the tool paths at \`287759c1f\` showed that neither eval arm could actually reach the new flagship \`ProtocolSpec\` records, and the after snapshot's \`graph.json\` had zero claims with non-empty \`decisionGates\`. Exporting typed gates alongside claims was not enough; they were never attached to the claims returned by the tools.
 
 The recorded FAIL stands. We tightened the strict offline grader rule afterwards (an off-list ID counts only when the model explicitly requested that study, lifting \`core\` after-pass from 14/48 to 19/48 in offline regrading), but the larger lesson was operational: a schema migration is only real once the retrieval tools return the new fields and an end-to-end eval proves readers use them.
 
@@ -53,18 +53,18 @@ The recorded FAIL stands. We tightened the strict offline grader rule afterwards
 
 ## 2. Backfilling Schema v3 Fields: Small Visible Gains and Many Inferred Values
 
-Schema v3 defines rich metadata on every paper result, but most of the 3,479 papers already in OnCo were extracted before those fields existed. To fill them without trusting a single model pass, we built a repeatable backfill pipeline (\`scripts/v3-backfill/\`, documented under [Ingestion and backfill](/docs/ingestion)):
+Schema v3 defines rich metadata on every paper result, but most of the 3,479 papers already in OnCo were extracted before those fields existed. To fill them without trusting a single model pass, we built a [repeatable backfill pipeline](https://github.com/jasonLaster/OnCo/tree/main/scripts/v3-backfill) (documented under [Ingestion and backfill](/docs/ingestion)):
 
 1. **Prepare:** render clean text from PubMed Central JATS XML and list empty v3 fields for each paper.
 2. **Read:** one pass per paper with Mistral 5 Flash at low reasoning effort, returning verbatim quotes and candidate values.
 3. **Check:** deterministic XML verification drops any value whose quote or table header does not literally appear in the source.
 4. **Audit:** Claude Sonnet 5.6 at medium effort independently grades every accepted value against the paper. Any value graded as a serious error, or left ungraded by a failed batch request, is excluded.
 
-We also enforce a strict visibility boundary in the per-paper sidecars (\`src/data/v3-backfill/<pmid>.json\`): **only \`quoted\` values are applied and shown to readers. Values marked \`inferred\` stay stored in the sidecar file and are not applied.**
+We also enforce a strict visibility boundary in the [per-paper sidecars](https://github.com/jasonLaster/OnCo/tree/main/src/data/v3-backfill): **only \`quoted\` values are applied and shown to readers. Values marked \`inferred\` stay stored in the sidecar file and are not applied.**
 
-Across 3,479 papers (0 conversion failures), comparing Edition 48 (21 December) against Edition 62 (\`f3bde90bf\`), the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus 11,441 of 11,441 quoted baseline rows across 1,086 papers.
+Across 3,479 papers (0 conversion failures), comparing prod before the backfill (21 December) against prod after (\`f3bde90bf\`), the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus 11,441 of 11,441 quoted baseline rows across 1,086 papers.
 
-| Field | Denominator | Before (e48) | Visible now (e62) | Quoted sidecar | Rule fill | Inferred only (not shown) |
+| Field | Denominator | Before | Visible in prod | Quoted sidecar | Rule fill | Inferred only (not shown) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | Analysis set | 87,374 analyses | 32.2% | 33.5% | 1,153 | 0 | 7,627 |
 | Follow-up | 87,374 analyses | 8.9% | 11.0% | 1,790 | 0 | 2,124 |
@@ -89,7 +89,7 @@ Two honest observations stand out from this census:
 
 ## 3. Trial Protocol Specs: Partial, Gated, and Not Served Yet
 
-To populate \`ProtocolSpec\` and \`DecisionGate\` beyond hand-authored flagships, we built a separate scripted pipeline in \`scripts/trial-specs/\`. Deterministic code (\`limits.ts\`) copies whole eligibility criteria from ClinicalTrials.gov records when a trial's criteria apply uniformly across arms; a model reader (\`extract.ts\`) extracts typed organ, biomarker, stage, and washout bounds from the registry record and one linked paper; narrowing gates (\`narrows.ts\`) drop values that omit exceptions or reverse polarity; and Claude Sonnet 5.6 (\`grade.ts\`) audits every model-read value plus a sample of code-copied values against a **2% serious-error (P1) stop rule**.
+To populate \`ProtocolSpec\` and \`DecisionGate\` beyond hand-authored flagships, we built a separate [scripted pipeline](https://github.com/jasonLaster/OnCo/tree/main/scripts/trial-specs). [Deterministic code](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/limits.ts) copies whole eligibility criteria from ClinicalTrials.gov records when a trial's criteria apply uniformly across arms; [a model reader](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/extract.ts) extracts typed organ, biomarker, stage, and washout bounds from the registry record and one linked paper; [narrowing gates](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/narrows.ts) drop values that omit exceptions or reverse polarity; and [Claude Sonnet 5.6](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/grade.ts) audits every model-read value plus a sample of code-copied values against a **2% serious-error (P1) stop rule**.
 
 Across three waves so far, the pipeline has processed **1,130 trials** (Wave 1: 250, Wave 2: 500, Wave 3: partial 380 of 1,000 before pausing partway through):
 
@@ -105,7 +105,7 @@ What did not work yet:
 
 - **Paper-quoted model values remain above the 2% bar** (7/306, or 2.29% in Wave 3), so they are held out of landable outputs across all waves until gated and re-measured.
 - **Single-pass audits understate errors.** Re-running the medium-effort auditor on 50 Wave 1 trials with known P1s re-found only 46 of 63 (73%), and the union of three audit runs reached 68.
-- **None of these scripted specs are in the live edition or served to readers.** They remain staged outside the repository while Wave 3 finishes and paper-quoted values are brought under the stop rule.
+- **None of these scripted specs are in prod or served to readers.** They remain staged outside the repository while Wave 3 finishes and paper-quoted values are brought under the stop rule.
 
 ---
 
@@ -116,14 +116,14 @@ In our previous post, we sketched a two-layer Lean roadmap. Before writing code,
 - **Schema v3 (refutation track)** owns *what a refutation is*: typed assertions, search records, and the rubric rules in the kernel.
 - **Schema v4 (Lean track)** owns *whether conclusions follow from records*: the formal contract, the Lean package and soundness proofs, an independent second checker, and CI receipts.
 
-The contract (\`scripts/certificate/CONTRACT-v1.md\` and \`CONTRACT-v2.md\`) is the interface between them. If someone changes a kernel rule without updating the contract and Lean checker, the certificate fails as an intended tripwire.
+The contract ([v1](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/CONTRACT-v1.md) and [v2](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/CONTRACT-v2.md)) is the interface between them. If someone changes a kernel rule without updating the contract and Lean checker, the certificate fails as an intended tripwire.
 
 \`\`\`diagram:lean-cert-pipeline
 \`\`\`
 
 ### v1: One-slice proof to CI (\`f186c7ff3\`)
 
-First, we built a self-contained Lean 4.37.1 package (\`scripts/certificate/lean/OncoCert/Core.lean\`, 277 lines, zero Mathlib) with a formal soundness theorem (\`check_sound\`), no \`sorry\`, and no \`native_decide\`. Alongside it, a separate worker wrote an independent Python checker (\`scripts/certificate/checker2/check.py\`, 1,234 lines) from the one-page contract alone.
+First, we built a [self-contained Lean 4.37.1 package](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/lean/OncoCert/Core.lean) (277 lines, zero Mathlib) with a formal soundness theorem (\`check_sound\`), no \`sorry\`, and no \`native_decide\`. Alongside it, a separate worker wrote an [independent Python checker](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/checker2/check.py) (1,234 lines) from the one-page contract alone.
 
 Rules **R1 to R6** verify:
 
@@ -132,13 +132,13 @@ Rules **R1 to R6** verify:
 - **R5 (supported-option veto):** no option marked \`supported\` on any \`appliesTo\` branch argues from a contradicted claim, directly or through transitive premises.
 - **R6 (weakest graded premise):** no graded claim outranks a direct graded premise (an \`untested\` premise places no constraint).
 
-On Edition 47, we ran all three checkers (Lean, TypeScript, and the independent Python checker) across all **77 decision models** (1,379 claims, 77 premise edges, 1,091 defeaters, 837 options, and 1,010 \`appliesTo\` branches) plus **16 mutation files** (10 edits to a live graph copy where the kernel reran, and 6 tampered exports where the kernel's output was altered afterwards).
+On the live decision graph, we ran all three checkers (Lean, TypeScript, and the independent Python checker) across all **77 decision models** (1,379 claims, 77 premise edges, 1,091 defeaters, 837 options, and 1,010 \`appliesTo\` branches) plus **16 mutation files** (10 edits to a live graph copy where the kernel reran, and 6 tampered exports where the kernel's output was altered afterwards).
 
 All three checkers agreed on every single model (77/77) and every single mutation (16/16), certifying all 77 models in **81 seconds** (about 1 second per model). The kernel moved correctly on every graph edit, and the certificate caught every tampered export that the live \`refutation-audit.ts --check\` gate cannot see: forcing a contradicted option back to \`supported\` (M2), faking an answered refuter (M3), hiding a veto through a premise (M9), grading a claim above four graded premises (M10), and stripping a refuter's gap (M12).
 
 ### v2: Ledger arithmetic, full support, dominance, and acyclicity (\`cc29f44c0\`)
 
-Commit \`cc29f44c0\` extended the contract to \`onco-cert-input-v2\` and added \`OncoCert/Derivation.lean\` (82 lines), covering rules **R7 to R11**:
+Commit \`cc29f44c0\` extended the contract to \`onco-cert-input-v2\` and added [\`OncoCert/Derivation.lean\`](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/lean/OncoCert/Derivation.lean) (82 lines), covering rules **R7 to R11**:
 
 $$
 \\mathrm{Derived}(m, d) \\;\\equiv\\; \\mathrm{checkLedgers}(m, d) \\;\\wedge\\; \\mathrm{checkSearch}(m, d) \\;\\wedge\\; \\mathrm{checkSupport}(m, d) \\;\\wedge\\; \\mathrm{checkDominance}(m, d) \\;\\wedge\\; \\forall i,\\; \\neg \\mathrm{CutPath}(d, i, i)
@@ -154,10 +154,10 @@ $$
 
 Being precise about what Lean actually proves here matters as much as the proof itself:
 
-- **It is advisory, not a release gate.** \`.github/workflows/argument-certificate.yml\` runs with read-only access on changes to the edition lock, reasoning code, or certificate scripts. There is no automatic promotion to a blocking gate.
+- **It is advisory, not a release gate.** [The argument-certificate workflow](https://github.com/jasonLaster/OnCo/blob/main/.github/workflows/argument-certificate.yml) runs with read-only access on changes to the edition lock, reasoning code, or certificate scripts. There is no automatic promotion to a blocking gate.
 - **It proves derivation consistency, not clinical truth.** The certificate shows that grades and verdicts follow from the exported records under rules R1 to R11. It cannot prove that the underlying paper extraction is accurate, that a literature search was complete, or that a trial applies to a real patient.
 - **Trust remains in the exporter and toolchain.** Lean receives the gap list, harder-endpoint flag, eligibility result, and open-defeater count from the TypeScript exporter rather than recomputing gaps from raw populations, endpoints, and clocks. SHA-256 hashing happens outside Lean, and the receipt writer permits three standard axioms (\`propext\`, \`Classical.choice\`, \`Quot.sound\`) rather than zero axioms.
-- **Real data barely exercises the veto yet.** Across the 77 decision-model exports on Edition 47, there was only **1 direct refuter** (and it was already answered), alongside 56 scoped and 1 indirect refuter. Until search waves ingest new conflicting trials, the mutation suite carries the test of the veto.
+- **Real data barely exercises the veto yet.** Across the 77 decision-model exports in prod, there was only **1 direct refuter** (and it was already answered), alongside 56 scoped and 1 indirect refuter. Until search waves ingest new conflicting trials, the mutation suite carries the test of the veto.
 
 ---
 
@@ -173,20 +173,20 @@ Lean 4.37.1 checked three theorems without \`sorry\` (using \`propext\` and \`Qu
 - **\`possible\`:** one branch that overlaps every restricted dimension prevents rejection (a missing fact alone cannot exclude someone).
 - **\`stable\`:** replacing each admitted set with any nonempty subset preserves both \`applies\` and \`ineligible\`, while \`undetermined\` may resolve in either direction.
 
-To check alignment with the real TypeScript kernel, \`Grid.lean\` and \`compare.ts\` enumerated all combinations of \`receptorStatus\` and \`residualNodes\` (32 patient situations $\\times$ 528 single-branch and two-branch rules = **16,896 checks**) and compared Lean's answers against \`eligibilityOf\` in \`src/lib/reasoning/decision.ts\`. The result: **6,667 \`applies\`, 8,243 \`undetermined\`, and 1,986 \`ineligible\`, with zero mismatches.**
+To check alignment with the real TypeScript kernel, \`Grid.lean\` and \`compare.ts\` enumerated all combinations of \`receptorStatus\` and \`residualNodes\` (32 patient situations $\\times$ 528 single-branch and two-branch rules = **16,896 checks**) and compared Lean's answers against [\`eligibilityOf\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/decision.ts). The result: **6,667 \`applies\`, 8,243 \`undetermined\`, and 1,986 \`ineligible\`, with zero mismatches.**
 
 ### What broke the naive theorem
 
 The probe also surfaced an important negative result: **monotonicity under raw field addition is false for the live kernel.**
 
-In \`src/lib/reasoning/decision.ts\`, a low-risk gestational trophoblastic neoplasia (GTN) rule intentionally skips the stage restriction when \`clinicalStage\` is omitted. Testing a schema-parsed untreated low-risk GTN situation against stages I to III produced:
+In [the decision kernel](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/decision.ts), a low-risk gestational trophoblastic neoplasia (GTN) rule intentionally skips the stage restriction when \`clinicalStage\` is omitted. Testing a schema-parsed untreated low-risk GTN situation against stages I to III produced:
 
 - \`clinicalStage\` omitted $\\to$ \`applies\`
 - \`clinicalStage = I\` $\\to$ \`applies\`
 - \`clinicalStage = IV\` $\\to$ \`ineligible\`
 - \`clinicalStage = I or IV\` $\\to$ \`undetermined\`
 
-Adding a raw field (\`IV\`) flipped \`applies\` to \`ineligible\`, because stage IV conflicts with what the omitted-stage rule had accepted implicitly. That matches the intended clinical test in \`src/data/reasoning/gtn-treatment/decision.test.ts\`, so it is not a bug in the kernel. It does mean that any future Layer 2 proof must either keep the theorem at the normalised admitted-set boundary or make implicit defaults explicit before checking refinement.
+Adding a raw field (\`IV\`) flipped \`applies\` to \`ineligible\`, because stage IV conflicts with what the omitted-stage rule had accepted implicitly. That matches [the GTN decision test](https://github.com/jasonLaster/OnCo/blob/main/src/data/reasoning/gtn-treatment/decision.test.ts), so it is not a bug in the kernel. It does mean that any future Layer 2 proof must either keep the theorem at the normalised admitted-set boundary or make implicit defaults explicit before checking refinement.
 
 ---
 
@@ -226,7 +226,7 @@ To keep parallel work legible, we split the project into **10 public workstreams
 
 - **Explicit problem, goals, and non-goals:** Every workstream carries a short problem statement, concrete measures for each goal, and explicit exclusions. That is how Schema v3 kept corpus-wide backfill out of its initial finish line, and how Schema v4 was rescoped cleanly to formal argument modelling in Lean once the paper-read fields moved to the backfill and refutation tracks.
 - **Honest milestone accounting:** Active workstreams track milestone counts and remaining work estimates (measured in active wall-clock hours, with missing estimates left explicitly unknown rather than turned into a guessed completion date). Failures stay visible in the record: the Schema v3 goal measure records the paired ablation miss verbatim rather than burying it.
-- **A reviewed public surface at [/ops/workstreams](/ops/workstreams):** A local generator (\`scripts/ops/publish_workstreams.py\`) reads the local portfolio state (\`portfolio.db\`, goal definitions, and milestone files) and compiles a static TypeScript snapshot (\`packages/convex-explorer/src/ops/workstreams.generated.ts\`) into the Explorer build with no extra runtime query or API. It never copies raw operational records wholesale: an automated privacy check blocks internal notes, and any change to public wording requires a local \`--reviewed\` digest before it can be written.
+- **A reviewed public surface at [/ops/workstreams](/ops/workstreams):** [A local generator](https://github.com/jasonLaster/OnCo/blob/main/scripts/ops/publish_workstreams.py) reads the local portfolio state (\`portfolio.db\`, goal definitions, and milestone files) and compiles a [static TypeScript snapshot](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-explorer/src/ops/workstreams.generated.ts) into the Explorer build with no extra runtime query or API. It never copies raw operational records wholesale: an automated privacy check blocks internal notes, and any change to public wording requires a local \`--reviewed\` digest before it can be written.
 
 The setup has clear limits today. Detailed milestone files are only wired for three workstreams (\`schema\`, \`translation\`, and \`ingestion\`); newer tracks like \`schema4\` still appear without milestone counts, and the public snapshot only updates when the portfolio manager publishes a refresh. Even so, forcing each parallel track to state its finish line, its exclusions, and its unresolved misses in one place has made it much harder to confuse activity with progress.
 

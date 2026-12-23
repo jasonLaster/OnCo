@@ -111,6 +111,8 @@ export function isNegatedExclusionCriterion(path: string, value: unknown): boole
   return LEADING_NEGATED_EXCLUSION.test(obj.criterion);
 }
 
+const PATIENT_GAP = /^(?:ecogMax|renal|cardiac|stage):|^No criterion is copied by code:|eligibility items were not copied:/i;
+
 /**
  * Classes the schema cannot state faithfully (render audit, 23 Dec: 5 serious in 150). A schedule loses its cap, phase and
  * arm; a CNS policy loses its stability and steroid conditions; "operable" is also read from completed resections; and
@@ -326,7 +328,8 @@ export function buildTrialSpecRow(
     };
   }
 
-  const gaps = [...(specFile.gaps ?? [])];
+  // Only gap sentences a patient can be shown: the rest are build notes, and the age-ceiling one was found false.
+  const gaps = (specFile.gaps ?? []).filter(g => PATIENT_GAP.test(g));
   if (heldPaperModel > 0) {
     gaps.push(
       `${heldPaperModel} paper-quoted model value${heldPaperModel === 1 ? "" : "s"} held (not exported pending audit threshold).`,

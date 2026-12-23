@@ -1,0 +1,854 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "ci-data-2026-12-23",
+  "wave": "correction",
+  "entities": [
+    {
+      "id": "paper-gupta-apobec3-mutagenesis-breast-cancer-resistance-nature-genetics-2025",
+      "kind": "paper",
+      "name": "APOBEC3 mutagenesis drives therapy resistance in breast cancer",
+      "aka": [],
+      "tldr": "In a clinically annotated MSK-IMPACT cohort of 3,880 breast cancer samples from 3,117 patients, APOBEC3-dominant mutational signatures were enriched in metastatic HR+/HER2− breast cancer and were independently associated with shorter progression-free survival on first-line CDK4/6 inhibitor plus endocrine therapy (n = 549; HR 1.5, 95% CI 1.2 to 1.8, P = 2.4 × 10^−4). On first-line endocrine monotherapy (n = 111), median PFS was 8.6 versus 15.6 months (HR 1.4, 95% CI 0.9 to 2.2, P = 0.12).",
+      "summary": "Gupta and colleagues analyzed 3,880 high-purity breast cancer tumor samples from 3,117 patients profiled with paired tumor-normal MSK-IMPACT sequencing (January 2014 to December 2021, data freeze June 2022), alongside whole-genome sequencing of paired primary-metastatic tumors and preclinical breast cancer cell line models. Using SigMA mutational signature deconvolution, APOBEC3 was the most prevalent dominant mutational process, enriched in metastatic versus primary HR+/HER2− (28.7% vs 15.7%), HR+/HER2+ (33.1% vs 18.5%), and TNBC (16.9% vs 8.4%) tumors. Among HR+/HER2− metastatic breast cancer patients with biopsies taken within ±30 days before treatment start, APOBEC3-dominant and HRD-dominant signatures were independently associated with shorter progression-free survival on first-line CDK4/6 inhibitor plus endocrine therapy (n = 549; APOBEC3 vs Others HR 1.5, 95% CI 1.2 to 1.8, P = 2.4 × 10^−4; HRD vs Others HR 1.8, 95% CI 1.4 to 2.2, P = 6.4 × 10^−7), while first-line endocrine monotherapy (n = 111) showed numerically shorter median PFS (8.6 vs 15.6 months; HR 1.4, 95% CI 0.9 to 2.2, P = 0.12). In smaller exploratory cohorts, no statistically significant PFS difference by APOBEC3 status was observed in TMB-high HR+/HER2− MBC treated with anti-PD-1 immunotherapy (n = 39; 1st/2nd line 5.1 vs 3.9 months; >2nd line 1.7 vs 1.7 months), and 5 of 8 APOBEC3-dominant patients receiving PI3Kα-selective inhibitors in fewer than four lines were treated for over 6 months.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40379787/"
+        },
+        {
+          "label": "Nature Genetics 2025",
+          "url": "https://doi.org/10.1038/s41588-025-02187-1"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Genetics",
+      "year": 2025,
+      "doi": "10.1038/s41588-025-02187-1",
+      "pmid": "40379787",
+      "authors": "Gupta A, Gazzo A, Selenica P, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12165862",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165862/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In HR+/HER2− metastatic breast cancer treated with first-line CDK4/6 inhibitor plus endocrine therapy (n = 549), APOBEC3-dominant (HR 1.5, 95% CI 1.2–1.8, P = 2.4 × 10^−4) and HRD-dominant (HR 1.8, 95% CI 1.4–2.2, P = 6.4 × 10^−7) mutational signatures were independently associated with shorter progression-free survival versus other dominant signatures.",
+        "In HR+/HER2− metastatic breast cancer treated with first-line endocrine monotherapy (n = 111), APOBEC3-dominant tumors had numerically shorter median PFS than other dominant signatures (8.6 vs 15.6 months; HR 1.4, 95% CI 0.9–2.2, P = 0.12).",
+        "In 39 TMB-high HR+/HER2− metastatic breast cancer patients treated with anti-PD-1 immunotherapy, median PFS did not differ significantly between APOBEC3-dominant and non-APOBEC3-dominant tumors (1st/2nd line: 5.1 vs 3.9 months, n = 14; >2nd line: 1.7 vs 1.7 months).",
+        "Among HR+/HER2− metastatic breast cancer patients treated with PI3Kα-selective inhibitors in fewer than four lines (n = 21), 5 of 8 APOBEC3-dominant cases were treated for over 6 months."
+      ],
+      "whatItMeans": "APOBEC3 mutational signatures detected on clinical targeted panel sequencing (MSK-IMPACT) identify a subset of HR+/HER2− metastatic breast cancers with shorter progression-free survival on standard first-line CDK4/6 inhibitor plus endocrine therapy. Because these observations are retrospective and exploratory, APOBEC3 signature testing is not yet established for routine treatment selection, though enrichment for PIK3CA mutations and high TMB suggests candidate hypotheses for PI3Kα-inhibitor and anti-PD-1 trials.",
+      "caveats": [
+        "Mutational signatures in the clinical cohort were inferred from targeted MSK-IMPACT panel sequencing via SigMA rather than whole-genome or whole-exome sequencing, and samples with <20% estimated tumor purity were excluded.",
+        "Clinical treatment outcome analyses are retrospective single-center (MSKCC) observational analyses without randomized biomarker stratification; per-group sample sizes, event counts, and median follow-up are not printed in the main text or figure captions.",
+        "Median PFS values for first-line CDK4/6 inhibitor plus endocrine therapy (n = 549) are not printed numerically in the main text or Fig. 3b caption (only HRs, 95% CIs, and P values are stated), and the anti-PD-1 (n = 39) and PI3Kα-inhibitor (n = 21) subsets are small and exploratory.",
+        "Mechanistic causality experiments (A3A/A3B overexpression and knockout under fulvestrant, abemaciclib, palbociclib, lapatinib, neratinib, MK2206, and T-DXd) were performed in breast cancer cell lines and are excluded from clinical outcome extraction."
+      ],
+      "participants": 3117
+    },
+    {
+      "id": "paper-clemmensen-tattoo-ink-lymphoma-skin-cancer-twins-bmc-public-health-2025",
+      "kind": "paper",
+      "name": "Tattoo ink exposure is associated with lymphoma and skin cancers – a Danish study of twins",
+      "aka": [],
+      "tldr": "In Danish twin studies, tattooed individuals had higher hazards of skin cancer (case-cotwin HR 1.62; cohort HR 3.91) but no overall association with lymphoma (HR 1.35, 0.68 to 2.71); a secondary large-tattoo split gave lymphoma HR 2.73 on 7 exposed cases, and the case-cotwin matched analysis for skin cancer was imprecise (HR 1.33, 95% CI 0.46 to 3.84).",
+      "summary": "The Danish Twin Tattoo Cohort used a 2021 survey of tattoo exposure linked to the Danish Cancer Registry in two designs: a case-cotwin study of 316 responding twins born 1960 to 1996 and a cohort study of 2,367 randomly selected twins. Cox regression with age as timescale, stratified by sex and with tattoo exposure as a time-dependent covariate, gave a skin cancer hazard ratio of 1.62 (95% CI 1.08 to 2.41) in the case-cotwin individual-level analysis and 3.91 (95% CI 1.42 to 10.78) in the cohort study. In the case-cotwin study the overall lymphoma hazard ratio was 1.35 (0.68 to 2.71, P = 0.39) and 0.63 (0.13 to 2.94) for small tattoos; in a secondary size split, large tattoos (bigger than the palm of a hand) gave a lymphoma HR of 2.73 (1.33 to 5.60, 7 exposed cases) and a skin cancer HR of 2.37 (1.11 to 5.06). Tattoos without red ink gave a skin cancer HR of 1.74 (1.02 to 2.96) against 1.44 (0.85 to 2.45) with red ink.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39819495/"
+        },
+        {
+          "label": "BMC Public Health 2025",
+          "url": "https://doi.org/10.1186/s12889-025-21413-3"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "skin-cancer",
+        "basal-cell-carcinoma",
+        "non-hodgkin-lymphoma",
+        "hodgkin-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "risk-factor"
+      ],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "BMC Public Health",
+      "year": 2025,
+      "doi": "10.1186/s12889-025-21413-3",
+      "pmid": "39819495",
+      "authors": "Clemmensen SB, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11736920",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In the case-cotwin study, the individual-level hazard ratio of skin cancer for tattoo exposure was 1.62 (95% CI 1.08–2.41); for large tattoos it was 2.37 (95% CI 1.11–5.06), and the matched analysis of 14 discordant twin pairs gave 1.33 (95% CI 0.46–3.84).",
+        "In the case-cotwin study, large tattoo exposure compared with no tattoo gave a lymphoma hazard ratio of 2.73 (95% CI 1.33–5.60) in a secondary size split (7 large-tattoo cases), whereas the overall lymphoma hazard ratio was 1.35 (0.68–2.71, P = 0.39) and for small tattoos 0.63 (0.13–2.94).",
+        "In the twin cohort study, the hazard ratio of skin cancer for tattoo exposure was 3.91 (95% CI 1.42–10.78) and of basal cell carcinoma 2.83 (95% CI 1.30–6.16)."
+      ],
+      "whatItMeans": "These registry-linked twin analyses suggest an association between tattoos and skin cancer and lymphoma, but they rest on few cases and cannot show that tattoo ink caused the cancers.",
+      "caveats": [
+        "Very few cases underlie the estimates: the cohort study counted 6 lymphoma, 16 skin cancer and 29 basal cell carcinoma cases among 2,367 twins, and lymphoma could not be estimated in the cohort or matched analyses.",
+        "Tattoo exposure was self-reported in a 2021 survey with response rates of 56% (case-cotwin) and 52% (cohort), and the matched analysis of skin cancer, which controls for shared genetic and family factors, was imprecise (HR 1.33, 95% CI 0.46–3.84, 14 pairs).",
+        "The authors note that the matched design is sensitive to non-shared confounding.",
+        "The size, ink-colour, combined-outcome and smoking-adjusted analyses are secondary and unadjusted for multiplicity; the large-tattoo lymphoma estimate rests on 7 large-tattoo cases and 7 large-tattoo controls, and the red-ink comparison is against no tattoo with several colours present in most tattoos."
+      ]
+    },
+    {
+      "id": "paper-elliott-tumor-agnostic-mmrd-gmrd-ctdna-ebc-2025",
+      "kind": "paper",
+      "name": "Comprehensive tumor-agnostic evaluation of genomic and epigenomic-based approaches for the identification of circulating tumor DNA in early-stage breast cancer",
+      "aka": [
+        "LIBERATE early-stage breast cancer mMRD vs gMRD study"
+      ],
+      "tldr": "In 95 participants with early-stage ER-positive/HER2-negative or triple-negative breast cancer undergoing neoadjuvant chemotherapy (290 plasma samples, LIBERATE cohort), post-operative and follow-up methylation-based ctDNA (mMRD, Guardant Reveal) was strongly associated with worse event-free survival (HR 17, 95% CI 6.0 to 48.0, P < 0.0001; 62.5% sensitivity among recurrent participants with an adjuvant sample, six of the 22 recurrences having none, 100% specificity, 100% PPV, 90% NPV in a cohort enriched for recurrence; median lead time 152 days) and was numerically better than tumor-agnostic genomic MRD even after gene-panel, VAF, baseline-informed, and CHIP filtering, a comparison on definitions tuned in the same cohort.",
+      "summary": "Elliott and colleagues evaluated 290 longitudinally banked plasma samples from 95 participants with early-stage ER-positive/HER2-negative (51/95, 53.7%) or triple-negative breast cancer (44/95, 46.3%) receiving standard-of-care neoadjuvant chemotherapy at Princess Margaret Cancer Centre (LIBERATE cohort, NCT03702309) using the tissue-agnostic Guardant Reveal methylation-based MRD (mMRD) assay and author-derived genomic MRD (gMRD) from the 753-gene Guardant Infinity panel. At a median follow-up of 2.9 years after surgery, 22 participants (23.3%) had clinical recurrence. Baseline mMRD was detected in 67/93 evaluable participants (ER-positive 33/49 [67%], TNBC 34/44 [77%]; P = 0.36) and associated with higher event risk (unadjusted HR 9.4, 95% CI 1.3 to 69.9, P = 0.0075; subtype-adjusted HR 9.4, 95% CI 1.3 to 70.3, P = 0.03; multivariable HR 4.6, 95% CI 1.50 to 14.1, P = 0.008 adjusting for RCB). Post-operative and follow-up mMRD predicted worse EFS (unadjusted HR 17, 95% CI 6.0 to 48.0, P < 0.0001; multivariable HR 12.6, 95% CI 3.6 to 43.8, P < 0.0001 adjusting for RCB and TP53) with 100% specificity and 100% PPV overall, though sensitivity was 100% in ER-positive disease versus 25% (2/8) in TNBC. Unfiltered gMRD had an 80% post-operative positivity rate due to clonal hematopoiesis; even optimal baseline-informed BC24 + VAF + CHIP-filtered gMRD remained numerically inferior to mMRD alone (an exploratory comparison with no formal test), and combining mMRD with gMRD did not outperform mMRD alone.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1016/j.esmoop.2025.105286"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40472659/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "ESMO Open",
+      "year": 2025,
+      "doi": "10.1016/j.esmoop.2025.105286",
+      "pmid": "40472659",
+      "authors": "Elliott MJ, Kim J, Dou A, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12172975",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12172975/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Methylation-based ctDNA (mMRD, Guardant Reveal)",
+          "method": "Analytically validated, tissue-agnostic Guardant Reveal methylation-only MRD assay on the Guardant Infinity targeted NGS platform (Guardant Health; LoD95 0.02% at minimal cfDNA input), with vendor-provided ctDNA detection and tumor fraction quantification",
+          "specimen": "Double-spun plasma cfDNA from 3x Streck tubes stored at -80C"
+        },
+        {
+          "name": "Genomic-based ctDNA (gMRD, Guardant Infinity 753-gene panel)",
+          "method": "Author-derived plasma-only genomic MRD from the 753-gene Guardant Infinity NGS panel, refined with baseline-informed variants restricted to a 24-gene breast cancer driver panel (BC24), minimum VAF cut-off of 0.82%, and CHIP hotspot sequence motif filters (conservative P < 0.05 or liberal P < 0.10)",
+          "specimen": "Double-spun plasma cfDNA from 3x Streck tubes stored at -80C"
+        }
+      ],
+      "findings": [
+        "Baseline (pre-chemotherapy) methylation-based ctDNA (mMRD) was detected in 67 of 93 evaluable participants (ER-positive: 33/49 [67%]; TNBC: 34/44 [77%]; Fisher's exact P = 0.36; note abstract prints 66/91 [72.5%], ER-positive 33/48 [69%], TNBC 33/43 [77%]) and was associated with worse event-free survival (unadjusted HR 9.4, 95% CI 1.3–69.9, P = 0.0075; receptor-subtype-adjusted HR 9.4, 95% CI 1.3–70.3, P = 0.03; multivariable HR 4.6, 95% CI 1.50–14.1, P = 0.008 adjusting for RCB status).",
+        "Post-operative and follow-up mMRD detection was strongly associated with worse event-free survival (unadjusted HR 17, 95% CI 6.0–48.0, P < 0.0001) and remained the strongest predictor of disease recurrence in multivariable Cox regression adjusting for RCB status and TP53 mutation status (HR 12.6, 95% CI 3.6–43.8, P < 0.0001).",
+        "Post-operative and follow-up mMRD achieved 62.5% sensitivity, 100% specificity, 100% PPV, and 90% NPV for clinical recurrence overall (median lead time 152 days, range 15–748 days among recurrent participants with adjuvant samples; 16 of the 22 recurrences had adjuvant samples and the number contributing a lead time is not printed in the text), with 100% sensitivity and 100% specificity in ER-positive disease versus 25% sensitivity (2/8) and 100% specificity in TNBC.",
+        "Tumor-agnostic gMRD was heavily confounded by clonal hematopoiesis (80% unfiltered post-operative positivity); optimal baseline-informed BC24 + VAF + CHIP-filtered gMRD identified high-risk patients, with a definition tuned in the same cohort and exploratory (conservative CHIP filter HR 6.4, 95% CI 2.4–17.0, P < 0.0001; liberal CHIP filter HR 9.4, 95% CI 3.3–27, P < 0.0001) but remained inferior to mMRD alone, and combining mMRD with gMRD did not outperform mMRD alone."
+      ],
+      "whatItMeans": "In early-stage ER-positive/HER2-negative and triple-negative breast cancer treated with neoadjuvant chemotherapy, tumor-agnostic methylation-based ctDNA detection in the post-operative and follow-up setting showed high specificity and positive predictive value for clinical recurrence and outperformed plasma-only genomic mutation panels confounded by clonal hematopoiesis. However, low post-operative sensitivity in TNBC (25%), retrospective case-enriched sampling, and non-interventional design mean clinical utility requires prospective trials.",
+      "caveats": [
+        "Retrospective case-enriched sample selection from the LIBERATE cohort: participants who had already experienced clinical recurrence with longitudinal samples available were automatically included, so cohort recurrence prevalence (23.3%) and predictive values (PPV/NPV) do not reflect an unselected prospective population.",
+        "At the time of enrolment (2015–2021), neoadjuvant chemo-immunotherapy for TNBC and adjuvant CDK4/6 inhibitors for ER-positive breast cancer were not approved, so treatment backgrounds differ from current standard of care; four participants were reclassified as HER2-positive on surgical pathology.",
+        "Post-operative mMRD sensitivity was low in TNBC (25%, 2 of 8 recurrences; 33.3% [2 of 6] for distant recurrences), and baseline mMRD was not significantly associated with events within TNBC alone (P = 0.25).",
+        "Minor reporting discrepancy between abstract and Results text for baseline mMRD denominators (66/91 [72.5%] in abstract vs 67/93 [printed as 72.5%, arithmetic 72.0%] in Results), and research-use-only ctDNA results were not disclosed to patients or clinicians.",
+        "Sensitivity (62.5%) is over the recurrent participants with an adjuvant sample; six of the 22 recurrences had no adjuvant collection, so sensitivity over all recurrences cannot be read from the text. The \"optimal\" gMRD definitions were tuned in the same cohort and the multivariable covariate list of the baseline model is in Supplementary Table S5, which was not available."
+      ],
+      "participants": 95
+    },
+    {
+      "id": "paper-liebs-liquid-biopsy-tissue-concordance-oncogene-2021",
+      "kind": "paper",
+      "name": "Applicability of liquid biopsies to represent the mutational profile of tumor tissue from different cancer entities",
+      "aka": [],
+      "tldr": "In a pilot cohort of 18 patients with metastatic colorectal cancer, head and neck squamous cell carcinoma, or melanoma sequenced with a 327-gene panel, cfDNA detected tissue mutations in 11 of 16 evaluable patients (69%), with tissue-to-cfDNA mutation concordance heavily dependent on cfDNA input (21/27, 78% at 30 to 100 ng vs 4/65, 6% at <30 ng) and, by cancer type, 63% in CRC (12 of 19 tissue mutations, by calculation), 55% in melanoma and 11% in HNSCC (62 mutations), a difference confounded by cfDNA input (HNSCC samples had far lower cfDNA concentrations), whereas CTC sequencing was limited by WGA DNA integrity (7/16 samples, 44%) and low tissue concordance (18/206 CTC variants, 9%).",
+      "summary": "Liebs and colleagues enrolled 18 patients with metastatic colorectal cancer (CRC, n = 6), head and neck squamous cell carcinoma (HNSCC, n = 6), or melanoma (MEL, n = 6) at Charité University Hospital to compare targeted 327-gene panel sequencing of archival primary/metastatic tumor tissue (n = 30), plasma cfDNA (n = 18), and circulating tumor cells (CTCs; 7 sequenced samples from 4 patients). Across 92 somatic tissue mutations, tissue mutations were detected in 11 of 16 (69%) evaluable cfDNA samples, with concordance of 63% in CRC (19 mutations), 55% in melanoma (11) and 11% in HNSCC (62), confounded by cfDNA input. Concordance depended strongly on cfDNA library input: 21 of 27 (78%) tissue mutations were retrieved in high-input cfDNA samples (30 to 100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input samples (<30 ng). Manual re-analysis confirmed 15 of 43 (35%) plasma-only mutations at subthreshold allele frequencies in tissue. Although CTCs were detected in 13 of 18 patients (72%), only 7 of 16 CTC samples (44%) passed post-WGA quality control for NGS, and only 18 of 206 (9%) CTC-derived variants matched tumor tissue.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34230613/"
+        },
+        {
+          "label": "Oncogene 2021",
+          "url": "https://doi.org/10.1038/s41388-021-01928-w"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal",
+        "head-and-neck",
+        "melanoma"
+      ],
+      "sections": [],
+      "technologies": [
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Oncogene",
+      "year": 2021,
+      "doi": "10.1038/s41388-021-01928-w",
+      "pmid": "34230613",
+      "authors": "Liebs S, Eder T, Klauschen F, Schütte M, Yaspo ML, Keilholz U, Tinhofer I, Kidess-Sigal E, Braunholz D",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC8376638",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8376638/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Targeted 327-gene cfDNA and CTC liquid biopsy sequencing",
+          "method": "Targeted next-generation sequencing panel of 327 cancer-related genes applied to plasma cfDNA, whole-genome-amplified CTCs, and archival FFPE primary or metastatic tumor tissue",
+          "specimen": "Plasma cfDNA, peripheral blood CTCs, and archival FFPE tumor tissue"
+        }
+      ],
+      "findings": [
+        "Across 18 patients with metastatic CRC, HNSCC, or melanoma (6 each), tissue somatic mutations were detected in 11 of 16 (69%) evaluable cfDNA samples (2 patients had no tissue mutations in the 327-gene panel).",
+        "Tissue-to-cfDNA mutation concordance was 63% in CRC (19 tissue mutations), 55% in melanoma (11) and 11% in HNSCC (62), per-variant fractions confounded by cfDNA input (HNSCC median cfDNA 4.7 ng/ml against 139.7 ng/ml in CRC); concordance was strongly driven by cfDNA input, with 21 of 27 (78%) tissue mutations retrieved in high-input cfDNA (30–100 ng; CRC 92%, HNSCC 50%, MEL 100%) versus 4 of 65 (6%) in low-input cfDNA (<30 ng).",
+        "Manual re-analysis confirmed 15 of 43 (35%) plasma-derived mutations not initially called in tissue at subthreshold allele frequencies in tumor tissue.",
+        "CTCs were detected in 13 of 18 patients (72%), but only 7 of 16 collected CTC samples (44%, from 4 patients) had sufficient DNA integrity after WGA for NGS, and only 18 of 206 (9%) CTC-derived variants were detected in corresponding tumor tissue."
+      ],
+      "whatItMeans": "In this small multi-tumor pilot study, cfDNA outperformed CTCs for recovering tissue somatic mutations, provided sufficient cfDNA mass (≥30 ng) was available for library preparation. Low cfDNA yields (<30 ng) sharply reduced sensitivity (6%), and high WGA attrition limited routine CTC sequencing.",
+      "caveats": [
+        "Small single-center pilot cohort (n = 18 total, 6 per cancer type), with CTC NGS data available from only 7 samples across 4 patients (3 with identifiable tissue mutations).",
+        "Exploratory observations linking cfDNA concentration or ≥3 CTCs per 7.5 ml blood to shorter overall survival (≤5 months) were reported without hazard ratios, confidence intervals, or p-values in the main text (patient-level survival data reside in Supplementary Table 1).",
+        "The abstract describes the low-input cfDNA group as N = 10 (all 10 low-input patients), whereas the Results text states n = 8 (excluding the two patients with no identifiable tissue mutations in the 327-gene panel)."
+      ],
+      "participants": 18
+    },
+    {
+      "id": "paper-lozachmeur-hla-loh-tempus-xt-nsclc-basecamp1-2024",
+      "kind": "paper",
+      "name": "Detecting HLA loss of heterozygosity within a standard diagnostic sequencing workflow for prognostic and therapeutic opportunities",
+      "aka": [],
+      "tldr": "An HLA loss of heterozygosity (LOH) assay integrated into the Tempus xT CDx panel detected clonal HLA-A LOH in 16.1% (1,771/10,982) of pan-cancer patients (ranging from 3.3% in prostate cancer to 31.5% in lung squamous cell carcinoma). In 256 ICB-treated stage IV NSCLC patients, clonal HLA-A LOH was associated with longer real-world overall survival in lung adenocarcinoma (HR 0.60, 95% CI 0.37 to 0.96, p = 0.032) but trended toward shorter survival in squamous NSCLC (HR 1.64, 95% CI 0.79 to 3.41, p = 0.183), and prospective Tempus AWARE screening of 1,720 patients identified 26 with HLA-A*02 LOH for BASECAMP-1.",
+      "summary": "Lozac'hmeur and colleagues analytically and clinically evaluated a tumor-normal HLA loss of heterozygosity (LOH) assay embedded in the FDA-approved Tempus xT CDx diagnostic sequencing workflow. In 10,982 patients from the Tempus Database across 10 major solid tumor types, clonal HLA-A LOH prevalence was 16.1% (1,771/10,982), highest in lung squamous cell carcinoma (31.5%), head and neck squamous cell carcinoma (25.4%), and lung adenocarcinoma (21.8%), and lowest in prostate cancer (3.3%). In a real-world cohort of 256 EGFR/ALK-wildtype stage IV NSCLC patients treated with immune checkpoint blockade (177 LUAD, 79 LUSC), clonal HLA-A LOH was associated with significantly longer real-world overall survival (rwOS) in LUAD (median 533 vs 378 days; stratified HR 0.60, 95% CI 0.37 to 0.96, p = 0.032) alongside higher TMB (p = 0.024), whereas LUSC patients with HLA-A LOH showed a non-significant trend toward shorter rwOS (median 267 vs 481 days; stratified HR 1.64, 95% CI 0.79 to 3.41, p = 0.183). In prospective screening across 8 BASECAMP-1 sites via Tempus AWARE (1,720 patients over 20 months), 602 (35.0%) were germline HLA-A*02 heterozygous, 26 (4.32% of heterozygotes) had tumor HLA-A*02 LOH, and 14 (54%) consented to BASECAMP-1.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39103508/"
+        },
+        {
+          "label": "NPJ Precision Oncology 2024",
+          "url": "https://doi.org/10.1038/s41698-024-00665-z"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "nsclc",
+        "lung-adenocarcinoma",
+        "colorectal",
+        "breast-cancer",
+        "pancreatic",
+        "prostate",
+        "ovarian",
+        "head-and-neck",
+        "mesothelioma",
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "NPJ Precision Oncology",
+      "year": 2024,
+      "doi": "10.1038/s41698-024-00665-z",
+      "pmid": "39103508",
+      "authors": "Lozac'hmeur A, Danek T, Yang Q, Rosasco MG, Welch JS, Go WY, Ng EW, Mardiros A, Maloney DG, Garon EB, Kirtane K, Simeone DM, Molina JR, Salahudeen AA, Stein MM, Hecht JR",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11300791",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300791/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "biomarkerDefinitions": [
+        {
+          "name": "Clonal HLA-A loss of heterozygosity (Tempus xT CDx)",
+          "method": "Targeted paired tumor-normal NGS assay integrated into Tempus xT CDx calling clonal LOH versus stable HLA-A locus at tumor purity ≥40%",
+          "specimen": "Tumor tissue and matched normal sample"
+        },
+        {
+          "name": "Tumor-associated HLA-A*02 LOH (Tempus AWARE / BASECAMP-1)",
+          "method": "Germline HLA-A*02 heterozygosity and tumor HLA-A*02 LOH detection via Tempus xT routine clinical diagnostic sequencing",
+          "specimen": "Tumor tissue and matched germline sample"
+        }
+      ],
+      "findings": [
+        "In 10,982 patients in the Tempus Database across 10 major solid tumor types, clonal HLA-A LOH was detected in 16.1% (1,771/10,982), ranging from 3.3% in prostate cancer (n = 1,479) to 31.5% in lung squamous cell carcinoma (n = 660; combined NSCLC 24.6%, n = 2,249).",
+        "Among 177 stage IV lung adenocarcinoma patients treated with ICB, clonal HLA-A LOH was associated with longer real-world overall survival (median 533 vs 378 days; stratified Cox HR 0.60, 95% CI 0.37–0.96, p = 0.032) and significantly higher tumor mutational burden (p = 0.024, Wilcoxon).",
+        "Among 79 stage IV lung squamous cell carcinoma patients treated with ICB, clonal HLA-A LOH showed a non-significant trend toward shorter real-world overall survival (median 267 vs 481 days; stratified Cox HR 1.64, 95% CI 0.79–3.41, p = 0.183).",
+        "In 20 months of prospective BASECAMP-1 screening via Tempus AWARE across 8 sites (1,720 patients), 602 (35.0%) were germline HLA-A*02 heterozygous, 26 of 602 (4.32%) had tumor HLA-A*02 LOH, and 14 of 26 (54%) consented to BASECAMP-1."
+      ],
+      "whatItMeans": "HLA-A LOH can be detected within routine clinical tumor-normal panel sequencing when tumor purity is ≥40%, enabling prospective screening for HLA-LOH-targeted logic-gated CAR T trials such as EVEREST-1. Its prognostic relationship with checkpoint-inhibitor survival differed by NSCLC histology (favorable in LUAD, possibly confounded by higher TMB, versus a non-significant adverse trend in LUSC), so HLA-A LOH should not be used alone to select patients for ICB.",
+      "caveats": [
+        "Analytical accuracy (97% PPA, 100% NPA) and LOD (40% tumor purity) were established on contrived cell-line admixtures rather than clinical specimens with an orthogonal CLIA-validated reference assay; sensitivity declined below 40% tumor purity.",
+        "The NSCLC survival analysis (n = 256; 177 LUAD, 79 LUSC) is a retrospective real-world cohort restricted to samples with ≥40% tumor purity and clonal LOH or stable calls; stratified Cox models adjusted for regimen class and line of therapy but not TMB, which was significantly higher in HLA-A LOH LUAD tumors.",
+        "Minor reporting discrepancies exist in the publication: for LUSC rwOS HR, the Abstract prints 95% CI [0.80, 3.41] whereas Figure 3c legend prints [0.79, 3.41]; in BASECAMP-1 screening, the 26 HLA-A*02 LOH patients are broken down as 14 consented (54%), 1 declined (4%), and 12 in screening (46%), which sum to 27."
+      ],
+      "participants": 10982
+    },
+    {
+      "id": "paper-kiani-psma-pet-biomarkers-lu177-psma-mcrpc-meta-jnm-2026",
+      "kind": "paper",
+      "name": "Quantitative PSMA PET Biomarkers for Predicting Response to 177Lu-PSMA Therapy in Prostate Cancer: A Systematic Review and Meta-analysis",
+      "aka": [],
+      "tldr": "In a systematic review and random-effects meta-analysis of 23 studies (2,403 patients with metastatic castration-resistant prostate cancer receiving 177Lu-PSMA therapy), higher baseline PSMA PET SUVmean was associated with better overall survival (HR 0.93, 95% CI 0.90 to 0.96), progression-free survival (HR 0.88, 95% CI 0.85 to 0.92), and PSA response (OR 1.40, 95% CI 1.14 to 1.71), whereas higher tumor volume (OS HR 1.37, 95% CI 1.27 to 1.48) and total lesion PSMA (OS HR 1.04, 95% CI 1.03 to 1.05) predicted worse overall survival.",
+      "summary": "Kiani and colleagues conducted a PRISMA-compliant systematic review and random-effects DerSimonian-Laird meta-analysis (PROSPERO CRD42025637610) of 23 studies comprising 2,403 patients with metastatic castration-resistant prostate cancer (mCRPC) treated with 177Lu-PSMA radiopharmaceutical therapy to evaluate the prognostic value of baseline quantitative PSMA PET/CT biomarkers (SUVmean, tumor volume [TV], total lesion PSMA [TL], SUVmax, and SUVpeak). Across 7 studies reporting overall survival (OS), higher SUVmean predicted improved OS (HR 0.93, 95% CI 0.90 to 0.96; I2 = 93.4%), while higher TV (HR 1.37, 95% CI 1.27 to 1.48; I2 = 17.1%) and TL (HR 1.04, 95% CI 1.03 to 1.05; I2 = 32.8%) predicted worse OS; SUVmax showed minimal prognostic effect (HR 0.99, 95% CI 0.99 to 1.00; I2 = 49.3%). Across 4 studies reporting progression-free survival (PFS), SUVmean (HR 0.88, 95% CI 0.85 to 0.92) and SUVmax (HR 0.98, 95% CI 0.97 to 0.99) were associated with longer PFS, while TL was modestly associated with shorter PFS (HR 1.02, 95% CI 1.01 to 1.04) and TV was not statistically significant (HR 1.02, 95% CI 0.96 to 1.09). Across 6 studies reporting PSA response, higher SUVmean predicted greater odds of PSA response (OR 1.40, 95% CI 1.14 to 1.71), whereas SUVpeak (OR 1.02, 95% CI 1.00 to 1.04) and SUVmax (OR 1.01, 95% CI 0.99 to 1.02) had limited predictive value. In region-based analyses, liver PSMA PET burden was associated with worse OS (HR 1.82, 95% CI 1.24 to 2.67) and PFS (HR 1.44, 95% CI 1.00 to 2.08).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13224880/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41748296/"
+        },
+        {
+          "label": "Journal of Nuclear Medicine 2026",
+          "url": "https://doi.org/10.2967/jnumed.125.270872"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "prostate",
+        "prostate-mcrpc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [
+        "psma"
+      ],
+      "drugs": [
+        "pluvicto"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Journal of Nuclear Medicine",
+      "year": 2026,
+      "doi": "10.2967/jnumed.125.270872",
+      "pmid": "41748296",
+      "authors": "Kiani I, Siri MA, Babaei M, Aliasghari MM, Mohammadzadeh S, Mohammadi S, Salavati A",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC13224880",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13224880/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "meta-analysis",
+      "studyRole": "pooled-analysis",
+      "cohorts": [
+        {
+          "name": "Kiani et al. 177Lu-PSMA mCRPC PSMA PET Meta-analysis (23 studies)",
+          "role": "study-cohort",
+          "description": "Pooled cohort of 23 mostly single-center retrospective studies (sample sizes 20 to 414 patients) evaluating baseline quantitative PSMA PET/CT biomarkers in mCRPC patients treated with 177Lu-PSMA therapy.",
+          "n": 2403,
+          "unit": "patients"
+        }
+      ],
+      "findings": [
+        "Overall survival (7 studies): higher baseline PSMA PET SUVmean was associated with better OS (HR 0.93, 95% CI 0.90–0.96; I2 = 93.4%), whereas higher tumor volume (HR 1.37, 95% CI 1.27–1.48; I2 = 17.1%) and total lesion PSMA (HR 1.04, 95% CI 1.03–1.05; I2 = 32.8%) were associated with worse OS; SUVmax had minimal effect (HR 0.99, 95% CI 0.99–1.00; I2 = 49.3%).",
+        "Progression-free survival (4 studies): higher baseline PSMA PET SUVmean (HR 0.88, 95% CI 0.85–0.92) and SUVmax (HR 0.98, 95% CI 0.97–0.99) were associated with better PFS, higher total lesion PSMA was associated with worse PFS (HR 1.02, 95% CI 1.01–1.04), and tumor volume was not statistically significant (HR 1.02, 95% CI 0.96–1.09).",
+        "PSA response (6 studies): higher baseline PSMA PET SUVmean predicted higher odds of PSA response (OR 1.40, 95% CI 1.14–1.71), whereas SUVpeak (OR 1.02, 95% CI 1.00–1.04) and SUVmax (OR 1.01, 95% CI 0.99–1.02) showed limited predictive value.",
+        "Region-based PET/CT analyses showed liver involvement had a pooled OS HR of 1.82 (95% CI 1.24–2.67) and PFS HR of 1.44 (95% CI 1.00–2.08), compared with whole-body PET/CT OS HR of 0.99 (95% CI 0.96–1.02)."
+      ],
+      "whatItMeans": "Baseline PSMA PET SUVmean, tumor volume, and total lesion PSMA provide complementary prognostic information for mCRPC patients receiving 177Lu-PSMA therapy: higher target avidity (SUVmean) is associated with better PSA response, PFS, and OS, while higher overall tumor burden (TV, TL) and liver involvement predict worse survival. However, because included studies are predominantly single-center retrospective cohorts treated with 177Lu-PSMA without a non-177Lu-PSMA control arm, these pooled estimates reflect single-regimen prognostic association rather than proven treatment-selection prediction.",
+      "caveats": [
+        "Most of the 23 included studies were single-center retrospective cohorts with heterogeneous prior treatments, PSMA PET imaging protocols, radiotracers, and segmentation methods; several studies relied solely on univariate analysis.",
+        "Between-study heterogeneity was very high for SUVmean in OS (I2 = 93.4%), and pooled HRs/ORs combine studies without a single standardized biomarker scale or threshold.",
+        "Minor numerical discrepancies exist between the abstract and the Results text for OS (TV 95% CI 1.27–1.47 and I2 = 4.7% in the abstract vs 1.27–1.48 and I2 = 17.1% in Results; SUVmean I2 = 92.8% vs 93.4%; TL I2 = 16.1% vs 32.8%); structured results follow the Results text and record the abstract discrepancy in sourceConflict.",
+        "Because all patients received 177Lu-PSMA therapy without a control arm interaction test, these biomarker associations are prognostic within 177Lu-PSMA-treated cohorts rather than validated predictive markers of differential treatment benefit."
+      ],
+      "participants": 2403
+    },
+    {
+      "id": "paper-zhang-ctdna-early-stage-tnbc-meta-bcr-2025",
+      "kind": "paper",
+      "name": "Role of circulating tumor DNA in early-stage triple-negative breast cancer: a systematic review and meta-analysis",
+      "aka": [],
+      "tldr": "In a systematic review and meta-analysis of 20 studies (1,202 patients with early-stage triple-negative breast cancer treated with curative intent), post-neoadjuvant ctDNA positivity was strongly associated with disease recurrence (time-to-event HR 4.12, 95% CI 2.81 to 6.04, p < 0.00001; patient-level OR 6.72, 95% CI 3.61 to 12.54, p < 0.00001) and worse overall survival (HR 3.26, 95% CI 1.88 to 5.63, p < 0.0001), while during-neoadjuvant ctDNA positivity predicted lower odds of pathologic complete response (OR 0.16, 95% CI 0.06 to 0.41, p = 0.0001).",
+      "summary": "Zhang and colleagues performed a systematic review and meta-analysis (PROSPERO CRD42023492529) of 20 publications (n = 1,202 patients; 10 prospective observational studies, 9 clinical trials, and 1 prospective case-control study) evaluating circulating tumor DNA (ctDNA) as a prognostic biomarker in early-stage, non-metastatic triple-negative breast cancer (TNBC) treated with curative intent. Across 9 studies (n = 752) reporting time-to-event recurrence outcomes (STEEP criteria combined), post-neoadjuvant ctDNA positivity (before or after surgery) was associated with a markedly higher risk of recurrence (random-effects HR 4.12, 95% CI 2.81 to 6.04, p < 0.00001; I2 = 34%), with consistent effects in tumor-informed assays (HR 4.2, 95% CI 2.93 to 6.03; I2 = 0%) and tumor-agnostic assays (HR 4.52, 95% CI 1.41 to 14.47; I2 = 71%). Across 9 smaller studies (n = 315) with patient-level recurrence data, post-neoadjuvant ctDNA positivity yielded an OR of 6.72 (95% CI 3.61 to 12.54, p < 0.00001; I2 = 0%). During or after adjuvant therapy, ctDNA positivity was associated with recurrence across 4 studies (n = 338; HR 7.51, 95% CI 4.80 to 11.74, p < 0.00001; I2 = 0%). For overall survival, ctDNA positivity predicted worse OS both post-neoadjuvant (3 studies, n = 358; HR 3.26, 95% CI 1.88 to 5.63, p < 0.0001; I2 = 0%) and during/post-adjuvant therapy (2 studies, n = 266; HR 7.96, 95% CI 1.59 to 39.78, p = 0.01; I2 = 83%). For pathologic complete response (pCR), ctDNA positivity during neoadjuvant therapy reduced the odds of pCR (3 studies, n = 132; OR 0.16, 95% CI 0.06 to 0.41, p = 0.0001; I2 = 7%), whereas post-neoadjuvant ctDNA positivity showed a borderline association across 7 studies (n = 211; OR 0.22, 95% CI 0.04 to 1.05, p = 0.06; I2 = 59%; sensitivity analysis excluding Ortolan et al.: OR 0.12, 95% CI 0.04 to 0.36, I2 = 0%). Across 7 studies (n = 553) reporting lead time, median lead times from ctDNA detection to clinical recurrence were all under 12 months (1.6 to 8 months).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11905660/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40075528/"
+        },
+        {
+          "label": "Breast Cancer Research 2025",
+          "url": "https://doi.org/10.1186/s13058-025-01986-y"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc",
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [
+        "liquid-biopsy"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Breast Cancer Research",
+      "year": 2025,
+      "doi": "10.1186/s13058-025-01986-y",
+      "pmid": "40075528",
+      "authors": "Zhang D, Jahanfar S, Rabinowitz JB, Dower J, Song F, Wu CH, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11905660",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11905660/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "meta-analysis",
+      "studyRole": "pooled-analysis",
+      "cohorts": [
+        {
+          "name": "Zhang et al. Early-Stage TNBC ctDNA Meta-analysis (20 studies)",
+          "role": "study-cohort",
+          "description": "Pooled cohort of 20 studies (10 prospective observational studies, 9 clinical trials, 1 prospective case-control study) evaluating ctDNA in patients with early-stage non-metastatic TNBC treated with curative intent.",
+          "n": 1202,
+          "unit": "patients"
+        }
+      ],
+      "findings": [
+        "Post-neoadjuvant ctDNA positivity (before or after surgery) was associated with a higher risk of time-to-event recurrence across 9 studies (n = 752; HR 4.12, 95% CI 2.81–6.04, p < 0.00001; I2 = 34%), including both tumor-informed assays (HR 4.2, 95% CI 2.93–6.03; I2 = 0%) and tumor-agnostic assays (HR 4.52, 95% CI 1.41–14.47; I2 = 71%).",
+        "In 9 studies reporting patient-level recurrence events (n = 315), post-neoadjuvant ctDNA positivity was associated with higher odds of recurrence (OR 6.72, 95% CI 3.61–12.54, p < 0.00001; I2 = 0%).",
+        "During or after adjuvant therapy, ctDNA positivity was strongly associated with recurrence across 4 studies (n = 338; HR 7.51, 95% CI 4.80–11.74, p < 0.00001; I2 = 0%).",
+        "ctDNA positivity predicted worse overall survival both post-neoadjuvant (3 studies, n = 358; HR 3.26, 95% CI 1.88–5.63, p < 0.0001; I2 = 0%) and during/post-adjuvant therapy (2 studies, n = 266; HR 7.96, 95% CI 1.59–39.78, p = 0.01; I2 = 83%).",
+        "ctDNA positivity during neoadjuvant therapy was associated with lower odds of achieving pCR (3 studies, n = 132; OR 0.16, 95% CI 0.06–0.41, p = 0.0001; I2 = 7%); post-neoadjuvant ctDNA positivity showed OR 0.22 (95% CI 0.04–1.05, p = 0.06; 7 studies, n = 211; I2 = 59%), strengthening to OR 0.12 (95% CI 0.04–0.36; I2 = 0%) in sensitivity analysis excluding Ortolan et al.",
+        "Across 7 studies (n = 553) reporting lead time, median lead times from first ctDNA detection in the adjuvant or post-treatment setting to clinical/radiographic recurrence were short (1.6 to 8 months, all under 12 months)."
+      ],
+      "whatItMeans": "Detectable ctDNA after neoadjuvant therapy or during/after adjuvant therapy is a strong negative prognostic biomarker for recurrence and death in early-stage TNBC, and persistence of ctDNA during neoadjuvant therapy predicts lower odds of pCR. However, the meta-analysis establishes prognostic risk stratification only; it does not establish whether changing therapy based on ctDNA positivity improves clinical outcomes, and short adjuvant lead times (<12 months) may limit the window for late intervention.",
+      "caveats": [
+        "Most included studies were retrospectively analyzed for ctDNA and predominantly enrolled patients treated before routine neoadjuvant chemo-immunotherapy (KEYNOTE-522).",
+        "Time-to-event recurrence analyses combined heterogeneous STEEP endpoints (DFS, DDFS, IDFS, RFS, DRFS, EFS, RFI) and pooled pre-surgical and post-surgical post-neoadjuvant sampling timepoints.",
+        "Several pooled analyses had small study counts (2–4 studies for OS and during-neoadjuvant pCR), high heterogeneity (I2 = 83% for adjuvant OS; I2 = 59% for post-neoadjuvant pCR), or wide confidence intervals.",
+        "Data extraction was performed by a single investigator, and the authors note that clinical utility of ctDNA-guided therapeutic intervention remains unproven."
+      ],
+      "participants": 1202
+    },
+    {
+      "id": "paper-rodon-alpelisib-hyperglycemia-risk-2024",
+      "kind": "paper",
+      "name": "A risk analysis of alpelisib-induced hyperglycemia in patients with advanced solid tumors and breast cancer",
+      "aka": [
+        "SOLAR-1 / X2101 / BYLieve alpelisib hyperglycemia risk model"
+      ],
+      "tldr": "Using pooled data from X2101 (n = 221) and SOLAR-1 (n = 284) with external validation in BYLieve (n = 340), a 5-variable baseline random forest model (fasting plasma glucose, BMI, HbA1c, monocytes, age) separated SOLAR-1 patients on alpelisib plus fulvestrant into high-risk (90.6% grade 3/4 hyperglycemia, 16.7% of discontinuing patients discontinued because of hyperglycemia, 15 of 90, equal to 15 of 106 patients, 14.2%) versus low-risk (6.7% grade 3/4; 2.6% of discontinuing patients, 4 of 154, equal to 4 of 178 patients, 2.2%) groups, these SOLAR-1 figures being in-sample because all 284 SOLAR-1 patients were in the pooled training and test data, with external validation in BYLieve (time to grade 3/4 hyperglycemia HR 0.367, 95% CI 0.241 to 0.558, P < 0.0001), while median PFS in PIK3CA-mutant SOLAR-1 patients was similar between risk groups (11.0 vs 10.9 months; HR 1.097, 95% CI 0.733 to 1.641).",
+      "summary": "Rodón and colleagues developed and externally validated a machine learning risk model for alpelisib-induced grade 3/4 hyperglycemia using pooled data from 505 patients treated with alpelisib with or without fulvestrant in the phase 1 X2101 trial (n = 221 advanced solid tumors, NCT01219699) and the randomized phase 3 SOLAR-1 trial (n = 284 HR+/HER2- advanced breast cancer on alpelisib plus fulvestrant, NCT02437318), with external validation in 340 patients from the phase 2 BYLieve trial (NCT03056755). In SOLAR-1 overall, all-grade and grade 3/4 hyperglycemia occurred in 187/284 (65.8%) and 108/284 (38.0%) patients, with a median time to grade >= 3 onset of 15 days and discontinuations due to hyperglycemia in 19/284 (6.7%). A simplified 5-variable random forest model (model 7: fasting plasma glucose, BMI, HbA1c, monocytes, and age) achieved 2-month AUCs of 0.991 in the training set (n = 405) and 0.767 in the test set (n = 100). Applied to SOLAR-1 (106 high-risk, 178 low-risk), high-risk patients had markedly higher all-grade hyperglycemia (95.3% vs 48.3%), grade 3/4 hyperglycemia (90.6% vs 6.7%), antihyperglycemic medication use (88.7% vs 39.3%), dose reductions (80.2% vs 46.6%), dose interruptions (84.0% vs 65.2%), and discontinuations due to hyperglycemia among discontinuing patients (16.7% [15/90] vs 2.6% [4/154]). In BYLieve external validation (103 high-risk, 237 low-risk), low-risk patients had significantly longer time to grade 3/4 hyperglycemia (HR 0.367, 95% CI 0.241 to 0.558, P < 0.0001). In SOLAR-1 PIK3CA-mutated patients, median PFS was similar between high-risk (11.0 months) and low-risk (10.9 months) groups (HR 1.097, 95% CI 0.733 to 1.641).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10913434/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1186/s13058-024-01773-1"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38439079/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "breast-hr-positive"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "alpelisib",
+        "fulvestrant"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Breast Cancer Research : BCR",
+      "year": 2024,
+      "doi": "10.1186/s13058-024-01773-1",
+      "pmid": "38439079",
+      "authors": "Rodón J, Demanse D, Rugo HS, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10913434",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10913434/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "pooled-analysis",
+      "biomarkerDefinitions": [
+        {
+          "name": "5-variable alpelisib hyperglycemia risk score (model 7)",
+          "method": "Simplified random forest model trained on pooled X2101 and SOLAR-1 data using 5 baseline variables (fasting plasma glucose, BMI, HbA1c, monocytes, age) to classify patients as high-risk or low-risk for grade 3/4 hyperglycemia",
+          "specimen": "Baseline clinical measurements and fasting blood laboratory parameters"
+        }
+      ],
+      "findings": [
+        "In the SOLAR-1 alpelisib plus fulvestrant arm (n = 284), all-grade hyperglycemia occurred in 187/284 (65.8%), grade 3/4 hyperglycemia in 108/284 (38.0%; median onset 15 days), and discontinuations due to hyperglycemia in 19/284 (6.7%).",
+        "Applying the 5-variable random forest model (model 7) to SOLAR-1 separated high-risk (n = 106) vs low-risk (n = 178) patients for all-grade hyperglycemia (95.3% vs 48.3%), grade 3/4 hyperglycemia (90.6% vs 6.7%), antihyperglycemic use (88.7% vs 39.3%), dose reductions (80.2% vs 46.6%), dose interruptions (84.0% vs 65.2%), and discontinuations due to hyperglycemia among discontinuing patients (16.7% [15/90] vs 2.6% [4/154]).",
+        "In external validation across all BYLieve cohorts (n = 340: 103 high-risk, 237 low-risk), low-risk patients had significantly lower hazard of grade 3/4 hyperglycemia over time (HR 0.367, 95% CI 0.241–0.558, P < 0.0001).",
+        "Among SOLAR-1 PIK3CA-mutated patients treated with alpelisib plus fulvestrant, median progression-free survival was similar in high-risk (11.0 months) and low-risk (10.9 months) patients (HR 1.097, 95% CI 0.733–1.641)."
+      ],
+      "whatItMeans": "Five routine baseline clinical and laboratory variables (fasting plasma glucose, BMI, HbA1c, monocytes, and age) identify patients at markedly higher risk of severe alpelisib-induced hyperglycemia and treatment modification with no clear difference in progression-free survival (post hoc, HR 1.097, 95% CI 0.733–1.641, so a hazard up to 64% higher is not excluded) in PIK3CA-mutated HR+/HER2- advanced breast cancer, supporting closer monitoring and early antihyperglycemic intervention in high-risk patients.",
+      "caveats": [
+        "Post hoc modeling analysis; SOLAR-1 patients were part of the pooled training/test dataset (80%/20% split with X2101), so SOLAR-1 classification metrics are in-sample/partially in-sample whereas BYLieve provides the external validation.",
+        "Patients with baseline diabetes (FPG > 140 mg/dL or HbA1c > 6.4%) were excluded from SOLAR-1 and BYLieve, limiting generalization to diabetic populations.",
+        "Prospective clinical utility of risk-stratified prophylactic antihyperglycemic management was not tested in this analysis."
+      ],
+      "participants": 845
+    },
+    {
+      "id": "paper-andersson-color-ii-rectal-hrqol-model-2024",
+      "kind": "paper",
+      "name": "Developing a multivariable prediction model of global health-related quality of life in patients treated for rectal cancer: a prospective study in five countries",
+      "aka": [
+        "COLOR II rectal cancer HRQoL prediction sub-study"
+      ],
+      "tldr": "In 385 rectal cancer patients across 12 hospitals in five countries participating in the COLOR II randomized trial HRQoL sub-study, postoperative complications occurred in 34% (132/385) within 1 month and 30% (114/385) at 1 year, with 1-year recurrence in 13% (51/385) and locoregional recurrence in 3% (10/385); patient and clinical factors explained 4 to 10% of global HRQoL variation whereas EORTC QLQ-C30 domains explained 55 to 65%, with fatigue and pain predicting global HRQoL at baseline, 1 month, and 12 months.",
+      "summary": "Andersson and colleagues conducted an exploratory multivariable prediction analysis of global health-related quality of life (HRQoL) in 385 patients with curable T1 to T3 rectal cancer from 12 hospitals across five countries (Canada, Denmark, Germany, the Netherlands, and Sweden) participating in the optional HRQoL sub-study of the international phase 3 COLOR II randomized trial of laparoscopic versus open surgery (NCT00297791). EORTC QLQ-C30 and QLQ-CR38 questionnaires were collected preoperatively and at 1 and 12 months postoperatively (response rates 91% at baseline to 79% at 12 months). Within 1 month after surgery, 132/385 patients (34%) had any complication, 17/385 (4%) had anastomotic leakage, 49/385 (13%) required re-intervention, and 36/385 (9%) were readmitted. At the 1-year follow-up, 114/385 (30%) had any complication, 83/385 (22%) had re-intervention, 151/385 (40%) had readmission, 51/385 (13%) had recurrence, and 10/385 (3%) had locoregional recurrence. Patient characteristics and clinical/complication factors explained 4 to 10% of global HRQoL variance (rising to 30% at 12 months after adjusting for baseline global QoL), whereas EORTC QLQ-C30 functioning and symptom domains explained 55 to 65% (final trimmed model R2 = 0.55 preoperatively, 0.64 at 1 month, 0.56 at 12 months). Fatigue (coefficients −0.19, −0.23, −0.27; all p < 0.001) and pain (coefficients −0.13 p = 0.005, −0.14 p < 0.001, −0.18 p = 0.001) were the only predictors significantly associated with global HRQoL at all three time points, while postoperative ileus was associated at 1 month (coef −10.1, p = 0.026) and age (−0.21, p = 0.008) and recurrence (−5.8, p = 0.012) at 12 months.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10914847/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1007/s00384-024-04605-y"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38441657/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal",
+        "rectal-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "International Journal of Colorectal Disease",
+      "year": 2024,
+      "doi": "10.1007/s00384-024-04605-y",
+      "pmid": "38441657",
+      "authors": "Andersson J, Angenete E, Gellerstedt M, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10914847",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10914847/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "rct",
+      "studyRole": "secondary-analysis",
+      "findings": [
+        "Among 385 rectal cancer patients in the COLOR II HRQoL sub-study, postoperative complications within 1 month included any complication in 132/385 (34%), anastomotic leakage in 17/385 (4%), re-intervention in 49/385 (13%), and readmission in 36/385 (9%).",
+        "At 1-year follow-up, any complication occurred in 114/385 (30%), re-intervention in 83/385 (22%), readmission in 151/385 (40%), recurrence in 51/385 (13%), and locoregional recurrence in 10/385 (3%).",
+        "Patient characteristics and clinical factors explained 4–10% of global HRQoL variance (30% at 12 months when adjusted for baseline global QoL), whereas EORTC QLQ-C30 domains explained 55–65% (final trimmed model R2 = 0.55 preoperatively, 0.64 at 1 month, 0.56 at 12 months).",
+        "Fatigue and pain were the only factors significantly associated with global HRQoL at all three time points (preoperatively, 1 month, and 12 months), alongside postoperative ileus at 1 month and age and recurrence at 12 months."
+      ],
+      "whatItMeans": "In patients undergoing curative-intent rectal cancer surgery, baseline and ongoing patient-reported symptoms—particularly fatigue and pain—account for far more variation in 12-month global quality of life than surgical or demographic variables alone, pointing to symptom-targeted prehabilitation and supportive interventions for future prospective testing.",
+      "caveats": [
+        "Exploratory analysis without external or internal validation of the multivariable prediction model, and complete-case analysis without imputation for missing questionnaires (up to 20.8% missing at 12 months).",
+        "Participation in the HRQoL sub-study was optional for hospitals (12 of 30 COLOR II sites) and patients, introducing selection bias toward somewhat healthier participants (lower ASA class) and fewer respondents with anastomotic leak at 1 month.",
+        "Low anterior resection syndrome (LARS) scores were not collected because the LARS instrument was introduced near the end of COLOR II accrual."
+      ],
+      "participants": 385
+    },
+    {
+      "id": "paper-keynote-063-pembrolizumab-paclitaxel-gastric-cancer-2022",
+      "kind": "paper",
+      "name": "Pembrolizumab versus paclitaxel for previously treated advanced gastric or gastroesophageal junction cancer (KEYNOTE-063): A randomized, open-label, phase 3 trial in Asian patients",
+      "aka": [
+        "KEYNOTE-063",
+        "NCT03019588 primary report"
+      ],
+      "tldr": "In 94 Asian patients with PD-L1-positive (CPS 1 or higher) advanced gastric or gastro-oesophageal junction cancer after early halt following KEYNOTE-061, second-line pembrolizumab and paclitaxel gave identical 8-month median overall survival (hazard ratio 0.99, 95% CI 0.63 to 1.54), with fewer grade 3 to 5 treatment-related adverse events on pembrolizumab (11% versus 64%).",
+      "summary": "KEYNOTE-063 (NCT03019588) was a randomised, open-label, phase 3 trial at 36 centres in China, Malaysia, South Korea and Taiwan comparing pembrolizumab (200 mg every 3 weeks) against weekly paclitaxel (80 mg/m2) as second-line therapy for Asian adults with locally advanced unresectable or metastatic PD-L1-positive (CPS 1 or higher) gastric or gastro-oesophageal junction adenocarcinoma. Intended enrolment was 360 patients, but screening and enrolment were stopped on 12 March 2018 after 94 patients (47 per arm) were randomised, following negative overall survival results from the global KEYNOTE-061 trial.\n\nAt a median follow-up of 24 months (range 19 to 31), 83 patients had died (41 of 47 on pembrolizumab and 42 of 47 on paclitaxel). Median overall survival was 8 months (95% CI 4 to 10) with pembrolizumab and 8 months (95% CI 5 to 11) with paclitaxel (hazard ratio 0.99, 95% CI 0.63 to 1.54). Median progression-free survival was 2 months (95% CI 1 to 3) with pembrolizumab versus 4 months (95% CI 3 to 6) with paclitaxel (hazard ratio 1.62, 95% CI 1.04 to 2.52). Blinded independent central review confirmed objective responses in 6 of 47 patients (13%) on pembrolizumab and 9 of 47 (19%) on paclitaxel.\n\nIn the as-treated safety cohort (47 pembrolizumab, 44 paclitaxel), any-grade treatment-related adverse events occurred in 28 (60%) versus 42 (96%) patients, grade 3 to 5 events in 5 (11%) versus 28 (64%), treatment-related discontinuations in 1 (2%) versus 6 (14%), and treatment-related deaths in 0 versus 2 (5%, both pneumonia).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Cancer 2022",
+          "url": "https://doi.org/10.1002/cncr.34019"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34878659/"
+        },
+        {
+          "label": "PMC PMC9299889",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299889/"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT03019588",
+          "url": "https://clinicaltrials.gov/study/NCT03019588"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "pembrolizumab",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [
+        "cancer-wiley"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cancer",
+      "year": 2022,
+      "doi": "10.1002/cncr.34019",
+      "pmid": "34878659",
+      "authors": "Chung HC, Kang YK, Chen Z, et al.",
+      "paperType": "rct",
+      "studyRole": "primary-report",
+      "findings": [
+        "Median overall survival was 8 months (95% CI 4 to 10) with pembrolizumab versus 8 months (95% CI 5 to 11) with paclitaxel (hazard ratio 0.99, 95% CI 0.63 to 1.54; 83 deaths among 94 patients).",
+        "Median progression-free survival was 2 months (95% CI 1 to 3) with pembrolizumab versus 4 months (95% CI 3 to 6) with paclitaxel (hazard ratio 1.62, 95% CI 1.04 to 2.52).",
+        "Confirmed objective response rate was 6 of 47 (13%) with pembrolizumab versus 9 of 47 (19%) with paclitaxel.",
+        "Grade 3 to 5 treatment-related adverse events occurred in 5 of 47 patients (11%) on pembrolizumab versus 28 of 44 (64%) on paclitaxel; treatment-related discontinuations were 1 of 47 (2%) versus 6 of 44 (14%)."
+      ],
+      "whatItMeans": "Because KEYNOTE-063 stopped early at 94 of 360 planned patients, it is underpowered for definitive efficacy conclusions, but its survival and toxicity patterns align with KEYNOTE-061: single-agent pembrolizumab did not improve survival over paclitaxel in second-line PD-L1-positive gastric cancer while causing fewer severe toxicities.",
+      "caveats": [
+        "Enrolment was halted early at 94 of 360 planned patients after KEYNOTE-061 was negative, leaving the efficacy comparison underpowered.",
+        "Open-label design with paclitaxel monotherapy as comparator rather than paclitaxel plus ramucirumab; microsatellite instability status was not tested.",
+        "The abstract prints enrolment start as February 16, 2017, whereas the Results text prints February 6, 2017."
+      ],
+      "participants": 94
+    }
+  ],
+  "graphSlices": {
+    "pleural-mesothelioma": {
+      "defeaters": [
+        {
+          "id": "meso-vog-ttp-fitness",
+          "kind": "undercutting",
+          "status": "residual",
+          "target": {
+            "claim": "meso-vog-ttp"
+          },
+          "statement": "The trial required a Karnofsky score of at least 70. An ECOG score of 2 alone cannot confirm that someone met this threshold.",
+          "basis": {
+            "quote": {
+              "label": "ALIMTA prescribing information, Study JMCH",
+              "checkedOn": "2026-12-12",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5a860f3-37ec-429c-ae04-9c88d7c55c08",
+              "text": "Study JMCH excluded patients with Karnofsky Performance Scale (KPS) of less than 70"
+            }
+          }
+        },
+        {
+          "id": "meso-vog-ttp-vitamins",
+          "kind": "undercutting",
+          "status": "residual",
+          "target": {
+            "claim": "meso-vog-ttp"
+          },
+          "statement": "Supplementation changed during the study and reduced toxicity. The control was cisplatin alone.",
+          "basis": {
+            "quote": {
+              "label": "Vogelzang trial abstract",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/12860938/",
+              "text": "After 117 patients had enrolled, folic acid and vitamin B12 were added to reduce toxicity",
+              "checkedOn": "2026-12-11"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

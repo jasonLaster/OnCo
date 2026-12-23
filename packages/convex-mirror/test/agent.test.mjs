@@ -6,12 +6,12 @@ import { build } from "esbuild";
 
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * as tools from "./lib/agentTools.js"; export * as agent from "./agent.js";`,
+    contents: `export * as tools from "./lib/agentTools.js"; export * as agent from "./agent.js"; export * as explorer from "./explorer.js";`,
     resolveDir: fileURLToPath(new URL("../convex", import.meta.url)),
   },
   bundle: true, format: "esm", platform: "neutral", mainFields: ["module", "main"], target: "es2022", write: false,
 });
-const { tools, agent } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+const { tools, agent, explorer } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
 
 // A Convex stand-in: explorer queries return canned rows; agent functions run their real handlers on an in-memory table.
 function fakeCtx({ claims = ["mst-close", "mst-nipple-margin"] } = {}) {
@@ -49,6 +49,26 @@ function fakeCtx({ claims = ["mst-close", "mst-nipple-margin"] } = {}) {
         claimId: "mst-close", claimKind: "result", cancer: "breast-cancer", statement: "Close margins.", pmid: "36228963",
         premises: [{ id: "mst-distance-nipple" }], openDefeatersCount: 1, decisions: [{ id: "mastectomy-type-decision" }], body: { long: "x".repeat(20_000) },
       }] });
+      if (n.includes("getEntity") && args.entityId === "demo-trial") {
+        return Promise.resolve({
+          entity: { entityId: "demo-trial", kind: "trial", name: "DEMO-1", nctId: "NCT01234567" },
+          payload: {},
+          edgesByKind: {},
+          totalEdgesLoaded: 0,
+          linkedPmids: [],
+          paperResults: [],
+          trialSpec: {
+            trialId: "demo-trial",
+            wave: "wave01",
+            codeValueCount: 1,
+            modelValueCount: 0,
+            heldValueCount: 0,
+            rejectedValueCount: 0,
+            values: [{ path: "fitness.ageMin", value: 18, fillMethod: "code-copied", quote: "Minimum age: 18 Years", sourceUrl: "https://clinicaltrials.gov/study/NCT01234567", grade: "OK" }],
+            gaps: ["ecogMax: no value read from the sources."],
+          },
+        });
+      }
       return Promise.resolve(null);
     },
   };
@@ -115,6 +135,12 @@ test("reads go through the Explorer queries and page long records", async () => 
   const missing = await call(ctx, "get_entity", { id: "nothing" });
   assert.equal(missing.error, true);
   assert.match(missing.text, /No record/);
+  const trial = await call(ctx, "get_entity", { id: "demo-trial" });
+  assert.equal(trial.error, false);
+  const trialJson = JSON.parse(trial.text);
+  assert.equal(trialJson.trialSpec.wave, "wave01");
+  assert.equal(trialJson.trialSpec.values[0].fillMethod, "code-copied");
+  assert.equal(trialJson.trialSpec.gaps[0], "ecogMax: no value read from the sources.");
 });
 
 test("drafts start a session, cite only known claims and read back", async () => {
@@ -145,4 +171,99 @@ test("drafts start a session, cite only known claims and read back", async () =>
   const listed = JSON.parse((await call(ctx, "get_session", { session })).text);
   assert.deepEqual(listed.drafts.map(d => d.id), ["draft-a", "draft-d1"]);
   assert.equal((await call(ctx, "get_claim", { id: "draft-a" })).error, true);
+});
+
+test("explorer trialSpecs handlers upsert, hydrate sourceIndex, attach on getEntity, and prune", async () => {
+  const tables = {
+    trialSpecs: [],
+    explorerEntities: [{
+      _id: "ent-1", entityId: "demo-trial", kind: "trial", name: "DEMO-1", tldr: "Demo",
+      nctId: "NCT01234567", hasFullText: false, resultCount: 0, conflictCount: 0, edgeCount: 0,
+      tags: [], sha256: "e1", payload: JSON.stringify({ id: "demo-trial", kind: "trial", name: "DEMO-1" }),
+    }],
+    explorerEdges: [],
+  };
+  let nextId = 1;
+  const db = {
+    query(table) {
+      let rows = [...(tables[table] ?? [])];
+      const chain = {
+        withIndex(_name, build) {
+          const eqs = [];
+          const q = { eq(field, value) { eqs.push([field, value]); return q; } };
+          build(q);
+          rows = rows.filter(r => eqs.every(([f, v]) => r[f] === v));
+          return chain;
+        },
+        take: n => Promise.resolve(rows.slice(0, n)),
+        first: () => Promise.resolve(rows[0] ?? null),
+        unique: () => Promise.resolve(rows[0] ?? null),
+        paginate: ({ numItems }) => Promise.resolve({ page: rows.slice(0, numItems), isDone: true, continueCursor: "" }),
+      };
+      return chain;
+    },
+    insert(table, doc) {
+      const id = `${table}-${nextId++}`;
+      (tables[table] ??= []).push({ _id: id, ...doc });
+      return Promise.resolve(id);
+    },
+    replace(id, doc) {
+      for (const list of Object.values(tables)) {
+        const idx = list.findIndex(r => r._id === id);
+        if (idx >= 0) { list[idx] = { _id: id, ...doc }; return Promise.resolve(); }
+      }
+      return Promise.resolve();
+    },
+    delete(id) {
+      for (const list of Object.values(tables)) {
+        const idx = list.findIndex(r => r._id === id);
+        if (idx >= 0) { list.splice(idx, 1); return Promise.resolve(); }
+      }
+      return Promise.resolve();
+    },
+  };
+  const h = fn => fn._handler ?? fn.handler ?? fn;
+  const payload = {
+    specId: "trial:demo-trial",
+    trialId: "demo-trial",
+    nctId: "NCT01234567",
+    studyLabel: "DEMO-1",
+    authorityKind: "randomized-protocol",
+    gateStrength: "trial-eligibility",
+    wave: "wave01",
+    spec: {
+      specId: "trial:demo-trial",
+      sources: [{ label: "ClinicalTrials.gov NCT01234567", url: "https://clinicaltrials.gov/study/NCT01234567", text: "Minimum age: 18 Years", section: "inclusion", checkedOn: "2026-12-22" }],
+    },
+    values: [{ path: "fitness.ageMin", value: 18, fillMethod: "code-copied", sourceIndex: 0, grade: "OK" }],
+    gaps: ["ecogMax: no value read from the sources."],
+  };
+  const entry = {
+    trialId: "demo-trial", nctId: "NCT01234567", studyLabel: "DEMO-1",
+    authorityKind: "randomized-protocol", gateStrength: "trial-eligibility", wave: "wave01",
+    codeValueCount: 1, modelValueCount: 0, heldValueCount: 2, rejectedValueCount: 1, hasGate: false,
+    sha256: "sha-1", payloadJson: JSON.stringify(payload),
+  };
+
+  const r1 = await h(explorer.upsertTrialSpecs)({ db }, { entries: [entry] });
+  assert.deepEqual(r1, { inserted: 1, updated: 0, unchanged: 0 });
+  const r2 = await h(explorer.upsertTrialSpecs)({ db }, { entries: [entry] });
+  assert.deepEqual(r2, { inserted: 0, updated: 0, unchanged: 1 });
+
+  const hashes = await h(explorer.trialSpecHashes)({ db }, {});
+  assert.deepEqual(hashes.rows, [{ trialId: "demo-trial", sha256: "sha-1" }]);
+
+  const spec = await h(explorer.getTrialSpec)({ db }, { nctId: "nct01234567" });
+  assert.equal(spec.values[0].quote, "Minimum age: 18 Years");
+  assert.equal(spec.values[0].sourceUrl, "https://clinicaltrials.gov/study/NCT01234567");
+  assert.equal(spec.values[0].section, "inclusion");
+
+  const ent = await h(explorer.getEntity)({ db }, { entityId: "demo-trial" });
+  assert.equal(ent.trialSpec.trialId, "demo-trial");
+  assert.equal(ent.trialSpec.values[0].fillMethod, "code-copied");
+  assert.equal(ent.trialSpec.gaps[0], "ecogMax: no value read from the sources.");
+
+  const pruned = await h(explorer.pruneTrialSpecs)({ db }, { trialIds: ["demo-trial"] });
+  assert.deepEqual(pruned, { deleted: 1 });
+  assert.equal(await h(explorer.getTrialSpec)({ db }, { trialId: "demo-trial" }), null);
 });

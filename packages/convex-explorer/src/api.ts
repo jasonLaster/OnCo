@@ -325,6 +325,53 @@ export type Evidence = Row & {
   resultKind: string | null;
   entityId: string | null;
 };
+export type TrialSpecValue = {
+  path: string;
+  value: Json;
+  fillMethod: "code-copied" | "registry-model";
+  quote: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  section?: "inclusion" | "exclusion";
+  checkedOn?: string;
+  grade: "OK" | "P2";
+};
+export type TrialSpecGate = {
+  id: string;
+  authorityKind: string;
+  gateStrength: string;
+  claimIds: string[];
+  resultIds: string[];
+  specIds: string[];
+  branches: { met: string; unmet: string };
+  reversalTriggers: { factKind: string; condition: { kind: string; specId: string; path: string } }[];
+};
+export type TrialSpecRecord = {
+  specId: string;
+  trialId: string;
+  nctId?: string | null;
+  studyLabel: string;
+  authorityKind: string;
+  gateStrength: string;
+  wave: string;
+  codeValueCount: number;
+  modelValueCount: number;
+  heldValueCount: number;
+  rejectedValueCount: number;
+  hasGate: boolean;
+  sha256: string;
+  spec: Fields;
+  values: TrialSpecValue[];
+  gaps: string[];
+  gate?: TrialSpecGate;
+  summary?: {
+    codeCopied: number;
+    registryModel: number;
+    heldPaperModel: number;
+    rejectedOrUngraded: number;
+    gateDropped: number;
+  };
+};
 export type EntityDetail = {
   entity: Entity;
   payload: Fields;
@@ -332,6 +379,7 @@ export type EntityDetail = {
   totalEdgesLoaded: number;
   linkedPmids: string[];
   paperResults: HeadRow[];
+  trialSpec?: TrialSpecRecord | null;
 };
 export type HistoryData = Identity & {
   head: {

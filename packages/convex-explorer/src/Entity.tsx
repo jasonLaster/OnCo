@@ -7,6 +7,7 @@ import { buildHash } from "./router";
 import { Empty, FieldList, Raw, SearchBox, Skeleton } from "./ui";
 import { Metadata, Totals } from "./Catalog";
 import { EvidenceCard } from "./Evidence";
+import { TrialSpecSection } from "./evidence/V3Facets";
 
 function Results({ data }: { data: EntityDetail }) {
   const [q, setQ] = useState("");
@@ -178,6 +179,11 @@ export function EntityPage({ id }: { id: string }) {
             <FieldList fields={p} priority={priority} omit={["id", "kind", "name", "summary", "tldr"]} />
             <Raw value={p} />
           </section>
+          {e.kind === "trial" && (
+            <section className="panel pad">
+              <TrialSpecSection trialSpec={data.trialSpec} />
+            </section>
+          )}
           {(e.kind === "paper" || e.kind === "trial") && <Results data={data} />}
         </div>
         <Connections data={data} />

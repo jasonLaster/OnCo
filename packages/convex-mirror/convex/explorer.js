@@ -5,7 +5,7 @@ import {
 } from "convex/server";
 import { v } from "convex/values";
 import { sequence } from "./changesets.js";
-import { RESULT_FACET_NAMES, claimFacetFields, conflictFields, resultFacetFields } from "./explorerSchema.js";
+import { RESULT_FACET_NAMES, claimFacetFields, conflictFields, resultFacetFields, trialSpecFields } from "./explorerSchema.js";
 import { pick } from "./lib/canonical.js";
 import { candidateWindow, describesLiveHead, joinFacets } from "./lib/facets.js";
 
@@ -20,6 +20,44 @@ function summaryArray(json) {
   } catch {
     return [];
   }
+}
+
+function trialSpecView(doc) {
+  const payload = JSON.parse(doc.payloadJson);
+  const sources = Array.isArray(payload?.spec?.sources) ? payload.spec.sources : [];
+  const values = Array.isArray(payload?.values)
+    ? payload.values.map(entry => {
+        if (typeof entry.sourceIndex === "number") {
+          const src = sources[entry.sourceIndex];
+          const { sourceIndex: _idx, ...rest } = entry;
+          return {
+            ...rest,
+            quote: entry.quote ?? src?.text ?? "",
+            sourceLabel: entry.sourceLabel ?? src?.label ?? "",
+            sourceUrl: entry.sourceUrl ?? src?.url ?? "",
+            ...(src?.section ? { section: src.section } : {}),
+            ...(src?.checkedOn ? { checkedOn: src.checkedOn } : {}),
+          };
+        }
+        return entry;
+      })
+    : [];
+  return {
+    trialId: doc.trialId,
+    nctId: doc.nctId ?? null,
+    studyLabel: doc.studyLabel,
+    authorityKind: doc.authorityKind,
+    gateStrength: doc.gateStrength,
+    wave: doc.wave,
+    codeValueCount: doc.codeValueCount,
+    modelValueCount: doc.modelValueCount,
+    heldValueCount: doc.heldValueCount,
+    rejectedValueCount: doc.rejectedValueCount,
+    hasGate: doc.hasGate,
+    sha256: doc.sha256,
+    ...payload,
+    values,
+  };
 }
 
 const entityFields = {
@@ -588,6 +626,21 @@ export const getEntity = query({
       }
     }
 
+    let trialSpec = null;
+    if (doc.kind === "trial") {
+      let specDoc = await ctx.db
+        .query("trialSpecs")
+        .withIndex("by_trial_id", q => q.eq("trialId", doc.entityId))
+        .unique();
+      if (!specDoc && doc.nctId) {
+        specDoc = await ctx.db
+          .query("trialSpecs")
+          .withIndex("by_nct_id", q => q.eq("nctId", doc.nctId))
+          .first();
+      }
+      if (specDoc) trialSpec = trialSpecView(specDoc);
+    }
+
     return {
       entity: summaryOf(doc),
       payload: JSON.parse(doc.payload),
@@ -595,7 +648,31 @@ export const getEntity = query({
       totalEdgesLoaded: edges.length,
       linkedPmids,
       paperResults,
+      ...(trialSpec ? { trialSpec } : {}),
     };
+  },
+});
+
+export const getTrialSpec = query({
+  args: {
+    trialId: v.optional(v.string()),
+    nctId: v.optional(v.string()),
+  },
+  handler: async (ctx, { trialId, nctId }) => {
+    let doc = null;
+    if (trialId) {
+      doc = await ctx.db
+        .query("trialSpecs")
+        .withIndex("by_trial_id", q => q.eq("trialId", trialId))
+        .unique();
+    }
+    if (!doc && nctId) {
+      doc = await ctx.db
+        .query("trialSpecs")
+        .withIndex("by_nct_id", q => q.eq("nctId", nctId.toUpperCase()))
+        .first();
+    }
+    return doc ? trialSpecView(doc) : null;
   },
 });
 
@@ -2465,6 +2542,61 @@ export const pruneDecisionCards = internalMutation({
       const existing = await ctx.db
         .query("explorerDecisionCards")
         .withIndex("by_card_key", q => q.eq("cardKey", cardKey))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+    }
+    return { deleted };
+  },
+});
+
+export const trialSpecHashes = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("trialSpecs")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 1000, 2000) });
+    return {
+      rows: page.page.map(d => ({ trialId: d.trialId, sha256: d.sha256 })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertTrialSpecs = internalMutation({
+  args: { entries: v.array(v.object(trialSpecFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("trialSpecs")
+        .withIndex("by_trial_id", q => q.eq("trialId", entry.trialId))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("trialSpecs", entry);
+        inserted++;
+      } else if (existing.sha256 !== entry.sha256) {
+        await ctx.db.replace(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneTrialSpecs = internalMutation({
+  args: { trialIds: v.array(v.string()) },
+  handler: async (ctx, { trialIds }) => {
+    let deleted = 0;
+    for (const trialId of trialIds) {
+      const existing = await ctx.db
+        .query("trialSpecs")
+        .withIndex("by_trial_id", q => q.eq("trialId", trialId))
         .unique();
       if (existing) {
         await ctx.db.delete(existing._id);

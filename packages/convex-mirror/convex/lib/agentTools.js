@@ -55,7 +55,8 @@ export const TOOLS = [
   },
   {
     name: "get_entity",
-    description: "Read one record and its linked records by the exact id from search_entities. A PMID or NCT id also works." + PAGED,
+    description: "Read one record and its linked records by the exact id from search_entities. A PMID or NCT id also works. " +
+      "For trials with an audited protocol spec, includes trialSpec with releasable values, fill method (code-copied or registry-model), verbatim registry quotes, sources and missing-field gaps." + PAGED,
     paged: true,
     inputSchema: { type: "object", additionalProperties: false, required: ["id"], properties: { id: str("Entity id, PMID or NCT id."), ...page } },
   },

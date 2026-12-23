@@ -5,7 +5,7 @@ import { ConvexProvider, ConvexReactClient } from "convex/react";
 import type { EntityDetail, ResultFacets } from "../api";
 import { EntityDossierContent } from "./EntityDossier";
 import { endpointFacet, interactionGapChip, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet } from "./model";
-import { ProtocolSummarySection, ResultFacetStrip } from "./V3Facets";
+import { ProtocolSummarySection, ResultFacetStrip, TrialSpecSection } from "./V3Facets";
 
 const noop = () => {};
 
@@ -320,5 +320,82 @@ describe("dossier tabs", () => {
     const rule = (selector: string) => css.split("}").some(block => (block.split("{")[0] ?? "").includes(selector));
     expect(rule('.switch button[role="tab"][aria-selected="true"]')).toBe(true);
     expect(rule('.switch button[role="tab"][aria-selected="true"] .tab-badge')).toBe(true);
+  });
+});
+
+describe("audited trial spec display", () => {
+  it("renders releasable values with fill method, verbatim registry quote, source link, and missing-field gaps", () => {
+    const html = renderToStaticMarkup(
+      <TrialSpecSection
+        trialSpec={{
+          specId: "trial:demo-trial",
+          trialId: "demo-trial",
+          nctId: "NCT01234567",
+          studyLabel: "DEMO-1",
+          authorityKind: "randomized-protocol",
+          gateStrength: "trial-eligibility",
+          wave: "wave01",
+          codeValueCount: 1,
+          modelValueCount: 1,
+          heldValueCount: 2,
+          rejectedValueCount: 1,
+          hasGate: true,
+          sha256: "abc",
+          spec: {},
+          values: [
+            {
+              path: "fitness.ageMin",
+              value: 18,
+              fillMethod: "code-copied",
+              quote: "Minimum age: 18 Years",
+              sourceLabel: "ClinicalTrials.gov NCT01234567",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01234567",
+              grade: "OK",
+            },
+            {
+              path: "fitness.ecogMax",
+              value: 1,
+              fillMethod: "registry-model",
+              quote: "ECOG performance status 0 or 1",
+              sourceLabel: "ClinicalTrials.gov NCT01234567",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01234567",
+              section: "inclusion",
+              grade: "OK",
+            },
+          ],
+          gaps: [
+            "cardiac: no value read from the sources.",
+            "2 paper-quoted model values held (not exported pending audit threshold).",
+          ],
+          gate: {
+            id: "trial-gate-demo-trial",
+            authorityKind: "randomized-protocol",
+            gateStrength: "trial-eligibility",
+            claimIds: ["c1"],
+            resultIds: ["r1"],
+            specIds: ["trial:demo-trial"],
+            branches: { met: "Met", unmet: "Unmet" },
+            reversalTriggers: [{ factKind: "organ-fitness", condition: { kind: "protocol", specId: "trial:demo-trial", path: "fitness.ecogMax" } }],
+          },
+        }}
+      />,
+    );
+    expect(html).toContain("Audited protocol spec");
+    expect(html).toContain("Randomized protocol");
+    expect(html).toContain("1 code-copied · 1 model-read (registry) · 2 paper-quoted held · 1 audit-omitted");
+    expect(html).toContain("Code-copied");
+    expect(html).toContain("Model-read (registry)");
+    expect(html).toContain("Minimum age: 18 Years");
+    expect(html).toContain("https://clinicaltrials.gov/study/NCT01234567");
+    expect(html).toContain("Missing or not recorded (2)");
+    expect(html).toContain("cardiac: no value read from the sources.");
+    expect(html).toContain("2 paper-quoted model values held");
+    expect(html).toContain("Decision gate");
+  });
+
+  it("states plainly when no audited spec is available yet", () => {
+    const html = renderToStaticMarkup(<TrialSpecSection trialSpec={null} />);
+    expect(html).toContain("data-testid=\"trial-spec-empty\"");
+    expect(html).toContain("No audited protocol spec is available for this trial yet.");
   });
 });

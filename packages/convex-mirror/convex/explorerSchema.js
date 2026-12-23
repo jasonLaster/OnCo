@@ -66,6 +66,22 @@ export const claimFacetFields = {
   compositionsJson: v.optional(v.string()),
 };
 
+export const trialSpecFields = {
+  trialId: v.string(),
+  nctId: v.optional(v.string()),
+  studyLabel: v.string(),
+  authorityKind: v.string(),
+  gateStrength: v.string(),
+  wave: v.string(),
+  codeValueCount: v.number(),
+  modelValueCount: v.number(),
+  heldValueCount: v.number(),
+  rejectedValueCount: v.number(),
+  hasGate: v.boolean(),
+  sha256: v.string(),
+  payloadJson: v.string(),
+};
+
 export const explorerTables = {
   explorerArticles: defineTable({
     key: v.string(),
@@ -308,4 +324,11 @@ export const explorerTables = {
       searchField: "searchText",
       filterFields: ["decisionId", "sliceId", "tierDisplay"],
     }),
+
+  // Audited trial protocol specs (Schema v3, TS-SERVE). Holds only releasable values (code-copied and
+  // registry-quoted model values audited OK/P2). Paper-quoted model values and rejected/ungraded values are excluded.
+  trialSpecs: defineTable(trialSpecFields)
+    .index("by_trial_id", ["trialId"])
+    .index("by_nct_id", ["nctId"])
+    .index("by_wave", ["wave"]),
 };

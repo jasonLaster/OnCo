@@ -57,6 +57,9 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "explorerDecisionCardHashes") return Response.json(await ctx.runQuery(anyApi.explorer.decisionCardHashes, args));
   if (op === "explorerUpsertDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.upsertDecisionCards, args));
   if (op === "explorerPruneDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.pruneDecisionCards, args));
+  if (op === "explorerTrialSpecHashes") return Response.json(await ctx.runQuery(anyApi.explorer.trialSpecHashes, args));
+  if (op === "explorerUpsertTrialSpecs") return Response.json(await ctx.runMutation(anyApi.explorer.upsertTrialSpecs, args));
+  if (op === "explorerPruneTrialSpecs") return Response.json(await ctx.runMutation(anyApi.explorer.pruneTrialSpecs, args));
   if (op === "explorerSetStats") return Response.json(await ctx.runMutation(anyApi.explorer.setStats, args));
   if (op === "siteHashes") return Response.json(await ctx.runQuery(anyApi.site.siteHashes, args));
   if (op === "siteUpsertBatch") return Response.json(await ctx.runMutation(anyApi.site.siteUpsertBatch, args));

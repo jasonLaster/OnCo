@@ -20,7 +20,7 @@ import {
 } from "./entityModel";
 import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
-import { ProtocolSummarySection } from "./V3Facets";
+import { ProtocolSummarySection, TrialSpecSection } from "./V3Facets";
 
 const EDGE_KIND_ORDER = [
   "trial",
@@ -582,6 +582,7 @@ function TrialOverview({ data }: { data: EntityDetail }) {
       )}
 
       <ProtocolSummarySection payload={p} />
+      <TrialSpecSection trialSpec={data.trialSpec} />
 
       {participation && (
         <section className="section-block">

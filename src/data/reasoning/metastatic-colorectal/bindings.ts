@@ -35,7 +35,7 @@ function bind(key: Comparison, endpoint: Endpoint, ...results: string[]): Result
     comparatorKind: arms.comparator.length ? "active" : key === "fresco" ? "placebo" : "none" }));
 }
 export const bindings: ResultBindingInput[] = [
-  ...bind("kn", pfs, "kn-pfs", "kn-pfs-mean"),
+  ...bind("kn", pfs, "kn-pfs", "kn-pfs-median-interim", "kn-pfs-mean"),
   ...bind("kn", os, "kn-os", "kn-five-year", "kn-os-final", "kn-rmst"),
   ...bind("kn", ae, "kn-safety"), ...bind("kn", "treatment-discontinuation", "kn-stop"),
   ...bind("switch", "treatment-received", "kn-switch"),

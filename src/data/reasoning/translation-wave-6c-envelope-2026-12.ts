@@ -510,7 +510,7 @@ const aews0031Cns: Bound = {
 const euroEwing2012Age: Bound = {
   criterion: "age",
   quote: {
-    label: "Euro Ewing 2012, Table 1, randomisation 1",
+    label: "Euro Ewing 2012",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969439/",
     text: "Age of more than 2 years and less than 50 years",
     checkedOn: "2026-12-12",

@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { reviewResultNumbers } from "./paper-result";
+
+const conflicts = (over: Record<string, unknown>) => reviewResultNumbers({
+  kind: "observed-proportion", id: "x", cohort: "c", endpoint: "Response", endpointType: "clinical", population: "p",
+  groupBasis: "assigned-treatment", analysis: "primary",
+  source: { section: "full-text", url: "https://example.org", location: "Results", text: "Response was recorded." },
+  groups: [{ group: "A", numerator: 5, denominator: 10 }, { group: "B", numerator: 9, denominator: 10 }],
+  ...over,
+} as never).conflicts;
+const table = (text: string) => conflicts({ source: { section: "full-text", url: "https://example.org", location: "Table 1", text } });
+
+describe("paper result conflict rules", () => {
+  it("reads an aligned row by column, and still flags exchanged arms", () => {
+    expect(table("Outcome | Total | A | B\nRate | 14 | 5 | 9")).toEqual([]);
+    expect(table("Outcome | Total | A | B\nRate | 14 | 9 | 5")).toContain("groups: values under different arm headings");
+  });
+
+  it("does not treat a slash inside one heading cell as a two-level heading", () => {
+    expect(table("Grade 3 / 4 | A | B\nRate | 9 | 5")).toContain("groups: values under different arm headings");
+  });
+
+  it("holds a single-grade row to that grade when the higher grades are negated", () => {
+    const row = (minimum: number, maximum: number) => conflicts({ endpointType: "safety",
+      endpoint: "Grade 3 adverse events (no grade 4 or 5 events)", adverseEventGrade: { minimum, maximum },
+      source: { section: "full-text", url: "https://example.org", location: "Results", text: "No grade 4/5 events occurred." } });
+    expect(row(3, 3)).toEqual([]);
+    expect(row(4, 5)).toContain("adverseEventGrade: expected grade 3");
+  });
+});

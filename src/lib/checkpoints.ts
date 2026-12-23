@@ -55,7 +55,7 @@ export function classifyDrug(d: Drug): DrugClass {
   if (/car-t|car t|cell therapy|autoleucel|tcr-t|nk cell/.test(m)) return "cell-therapy";
   if (/vaccine|peptide antigen/.test(m)) return "vaccine";
   if (/antisense|oligonucleotide/.test(m)) return "antisense";
-  if (/fusion|\btrap\b|anticalin|fc fusion/.test(m)) return "fusion-protein";
+  if (/\b(?:fusion\b|trap\b|anticalin|fc fusion)/.test(m)) return "fusion-protein";
   if (/\b(?:super)?agonist/.test(m)) return "agonist";
   if (/antibody|\bmab\b|monoclonal/.test(m)) return "antibody";
   if (/small.molecule|inhibitor|oral|kinase|degrader|antagonist/.test(m)) return "small-molecule";

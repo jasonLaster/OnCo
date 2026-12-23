@@ -137,8 +137,8 @@ const PAYLOAD_WORDS: Array<[RegExp, { id: string; name: string } | undefined, { 
   [/rezetecan|SHR9265/i, { id: "rezetecan", name: "Rezetecan" }, TOP1],
   [/exatecan/i, { id: "exatecan", name: "Exatecan" }, TOP1],
   [/AZ14170133|samrotecan/i, { id: "az14170133", name: "AZ14170133" }, TOP1],
-  [/camptothecin|topoisomerase[- ]?I\b|TOP1|topoisomerase I inhibitor|-tecan\b/i, undefined, TOP1],
-  [/\bMMAE\b|vedotin|monomethyl auristatin E/i, { id: "mmae", name: "MMAE" }, TUB],
+  [/\b(?:(?:hydroxy)?camptothecin|topoisomerase[- ]?I\b|TOP1\b|topoisomerase I inhibitor)|-tecan\b/i, undefined, TOP1],
+  [/\b(?:MMAE\b|(?:pe)?vedotin|monomethyl auristatin E)/i, { id: "mmae", name: "MMAE" }, TUB],
   [/\bMMAF\b|mafodotin|monomethyl auristatin F/i, { id: "mmaf", name: "MMAF" }, TUB],
   [/\bDM1\b|emtansine|mertansine/i, { id: "dm1", name: "DM1" }, TUB],
   [/\bDM4\b|ravtansine|soravtansine/i, { id: "dm4", name: "DM4" }, TUB],
@@ -146,7 +146,7 @@ const PAYLOAD_WORDS: Array<[RegExp, { id: string; name: string } | undefined, { 
   [/AS269/i, { id: "as269", name: "AS269" }, TUB],
   [/duostatin/i, { id: "duostatin", name: "Duostatin" }, TUB],
   [/zovodotin/i, { id: "zovodotin", name: "Zovodotin (auristatin)" }, TUB],
-  [/auristatin|maytansin|tubulin|microtubule|-dotin\b|zovodotin|rilsodotin|pevedotin|dolaflexin|eribulin|ecteribulin/i, undefined, TUB],
+  [/\b(?:(?:monomethyl)?auristatin|maytansin|tubulin|microtubule|zovodotin|rilsodotin|pevedotin|dolaflexin|(?:ect)?eribulin)|-dotin\b/i, undefined, TUB],
   [/\bPBD\b|pyrrolobenzodiazepine|tesirine|talirine|SG3199|SC-DR002/i, { id: "pbd-sg3199", name: "PBD dimer" }, PBD],
   [/calicheamicin|ozogamicin|enediyne/i, { id: "calicheamicin", name: "Calicheamicin" }, CLEAVER],
   [/duocarmycin|duocarmazine|seco-DUBA|\bDUBA\b/i, { id: "duocarmycin", name: "Duocarmycin (seco-DUBA)" }, ALK],
@@ -181,17 +181,17 @@ const ISOTOPES: Iso[] = [
   { id: "lu-177", name: "Lutetium-177", emission: "beta", re: /177\s?Lu|Lu-?177|lutetium/i },
   { id: "ac-225", name: "Actinium-225", emission: "alpha", re: /225\s?Ac|Ac-?225|actinium/i },
   { id: "pb-212", name: "Lead-212", emission: "alpha", re: /212\s?Pb|Pb-?212|lead-212/i },
-  { id: "ra-223", name: "Radium-223", emission: "alpha", re: /223\s?Ra|Ra-?223|radium-?223|radium/i },
+  { id: "ra-223", name: "Radium-223", emission: "alpha", re: /\b(?:223\s?Ra\b|Ra-?223\b|radium-?223|radium\b)/i },
   { id: "th-227", name: "Thorium-227", emission: "alpha", re: /227\s?Th|Th-?227|thorium-227/i },
   { id: "at-211", name: "Astatine-211", emission: "alpha", re: /211\s?At|At-?211|astatine/i },
   { id: "bi-213", name: "Bismuth-213", emission: "alpha", re: /213\s?Bi|Bi-?213/i },
-  { id: "i-131", name: "Iodine-131", emission: "beta", re: /131\s?I\b|I-?131|iodine-?131|radioiodine|radioactive iodine|iobenguane I-131/i },
-  { id: "y-90", name: "Yttrium-90", emission: "beta", re: /\b90\s?Y\b|Y-?90|yttrium/i },
+  { id: "i-131", name: "Iodine-131", emission: "beta", re: /\b(?:131\s?I\b|I-?131\b|iodine-?131|radioiodine|radioactive iodine|iobenguane I-131)/i },
+  { id: "y-90", name: "Yttrium-90", emission: "beta", re: /\b(?:90\s?Y\b|Y-?90\b|yttrium)/i },
   { id: "sm-153", name: "Samarium-153", emission: "beta", re: /153\s?Sm|Sm-?153|samarium/i },
   { id: "sr-89", name: "Strontium-89", emission: "beta", re: /\b89\s?Sr|Sr-?89|strontium/i },
-  { id: "p-32", name: "Phosphorus-32", emission: "beta", re: /\b32\s?P\b|P-?32|phosphorus-32|radiophosphorus/i },
+  { id: "p-32", name: "Phosphorus-32", emission: "beta", re: /\b(?:32\s?P\b|P-?32\b|phosphorus-32|radiophosphorus)/i },
   { id: "cu-67", name: "Copper-67", emission: "beta", re: /\b67\s?Cu|Cu-?67/i },
-  { id: "tb-161", name: "Terbium-161", emission: "beta", re: /161\s?Tb|Tb-?161|terbium/i },
+  { id: "tb-161", name: "Terbium-161", emission: "beta", re: /\b(?:161\s?Tb\b|Tb-?161\b|terbium)/i },
   { id: "ho-166", name: "Holmium-166", emission: "beta", re: /166\s?Ho|Ho-?166|holmium/i },
 ];
 const EMISSION_NAME: Record<string, string> = { beta: "Beta emitter", alpha: "Alpha emitter" };
@@ -211,7 +211,7 @@ export function classify(d: Drug): Classified {
   if (/radioligand|radiopharm|alpha therapy|radioimmunotherapy|theranostic|beta emitter|radionuclide|iodine-131|\b131I|177Lu|225Ac|212Pb|223Ra|153Sm|\b90Y\b|yttrium-90|lutetium|actinium|radium/i.test(mn)) return { format: "radioligand" };
   if (/\bADC\b|antibody[- ]drug|drug conjugate|toxin conjugate|immunotoxin|exotoxin|cytotoxin \(fusion|nanocell/i.test(m) || tech.has("adc") || tech.has("bispecific-adc")) return { format: "adc" };
   if (/\bCAR[- ]?T\b|CAR T|CAR-?NK|chimeric antigen receptor/i.test(m) || /cabtagene/i.test(n)) return { format: "car-t" };
-  if (/bispecific|bifunctional|trispecific|multispecific|engager|immtac|biparatopic|\bDART\b|\bBiTE\b|trifunctional/i.test(m) && !/mixture|combination/i.test(m)) return { format: "bispecific" };
+  if (/\b(?:bispecific|bifunctional|trispecific|multispecific|engager|immtac|biparatopic|DART\b|BiTE\b|trifunctional)/i.test(m) && !/\b(?:mixture|combination)/i.test(m)) return { format: "bispecific" };
   if (/TCR-?T|T-cell receptor|\bTAC\b/i.test(m) || /resgene/i.test(n) || tech.has("tcr-t")) return { format: "tcr-t" };
   if (/degrader|PROTAC|molecular glue|CELMoD|\bIMiD\b|cereblon/i.test(m) || tech.has("protac-degrader") || tech.has("celmods")) return { format: "degrader" };
   if (/vaccine|neoantigen|virus-like particle/i.test(m) || tech.has("neoantigen-mrna-vaccine") || tech.has("shared-antigen-vaccine") || tech.has("hpv-vaccine")) return { format: "vaccine" };
@@ -428,8 +428,8 @@ class Decomposer {
     }
     // A prose total for several cargoes supplies no per-component loading observation.
     if (multiCargo) return out;
-    const dar = (d.payload ?? "").match(/DAR\s*~?\s*(\d+(?:\.\d+)?)/i) ?? d.mechanism.match(/DAR\s*~?\s*(\d+(?:\.\d+)?)/i) ?? d.mechanism.match(/drug-to-antibody ratio[^0-9]{0,20}(\d+(?:\.\d+)?)/i);
-    if (dar) out.dar = this.named("dar", { id: String(Math.round(Number(dar[1]))), name: `DAR ~${Math.round(Number(dar[1]))}` }, "high", [d.payload && /DAR/i.test(d.payload) ? "payload" : "mechanism"], ["dar"], `recorded as ${dar[1]}`);
+    const dar = (d.payload ?? "").match(/\bDAR\s*~?\s*(\d+(?:\.\d+)?)/i) ?? d.mechanism.match(/\bDAR\s*~?\s*(\d+(?:\.\d+)?)/i) ?? d.mechanism.match(/drug-to-antibody ratio[^0-9]{0,20}(\d+(?:\.\d+)?)/i);
+    if (dar) out.dar = this.named("dar", { id: String(Math.round(Number(dar[1]))), name: `DAR ~${Math.round(Number(dar[1]))}` }, "high", [d.payload && /\bDAR\b/i.test(d.payload) ? "payload" : "mechanism"], ["dar"], `recorded as ${dar[1]}`);
     return out;
   }
 
@@ -453,8 +453,8 @@ class Decomposer {
       [/nanocell|minicell/i, NAMED("bacterial-minicell", "Bacterial minicell")],
       [/immunotoxin|exotoxin|fusion protein|cytotoxin/i, NAMED("protein-fusion", "Antibody fragment or cytokine fusion")],
     ], t) ?? NAMED("monoclonal-antibody", "Monoclonal antibody");
-    const detail = (t.match(/Ig[GAM][1-4]?/)?.[0]) ?? undefined;
-    return this.named("carrier", hit, /antibody|ADC|conjugate/i.test(d.modality) ? "high" : "medium", ["modality", "mechanism"], [hit.id === "bispecific-antibody" ? "bispecific-adc" : hit.id === "peptide" || hit.id === "bicyclic-peptide" ? "peptide-drug-conjugate" : "monoclonal-antibody"], detail);
+    const detail = (t.match(/\bIg[GAM][1-4]?\b/)?.[0]) ?? undefined;
+    return this.named("carrier", hit, /\b(?:antibody|(?:dual)?ADC|conjugate)/i.test(d.modality) ? "high" : "medium", ["modality", "mechanism"], [hit.id === "bispecific-antibody" ? "bispecific-adc" : hit.id === "peptide" || hit.id === "bicyclic-peptide" ? "peptide-drug-conjugate" : "monoclonal-antibody"], detail);
   }
 
   decompose(d: Drug, format: FormatId): Partial<Record<ComponentKey, Resolved>> {
@@ -485,9 +485,9 @@ class Decomposer {
           set({ key: "isotope", id: iso.id, name: iso.name, href: this.isotopeIds.has(iso.id) ? `/isotopes/#${iso.id}` : undefined, confidence: "high", from: [iso.re.test(d.name) ? "name" : /177|225|212|223|131|153/.test(d.modality) ? "modality" : "mechanism"] });
           set({ key: "emission", id: iso.emission, name: EMISSION_NAME[iso.emission], href: this.entityHref(iso.emission === "alpha" ? "targeted-alpha-therapy" : "radioligand-therapy"), confidence: "high", from: ["isotope (physics table)"] });
         }
-        const chel = rx([[/DOTAGA/i, NAMED("dotaga", "DOTAGA")], [/DOTA|tetraxetan|DOTATATE|DOTATOC|DOTAMTATE|dotatate/i, NAMED("dota", "DOTA")], [/EDTMP|lexidronam/i, NAMED("edtmp", "EDTMP")], [/macropa/i, NAMED("macropa", "Macropa")], [/HBED/i, NAMED("hbed", "HBED-CC")]], text);
+        const chel = rx([[/DOTAGA/i, NAMED("dotaga", "DOTAGA")], [/\b(?:DOTA|tetraxetan|DOTATATE|DOTATOC|DOTAMTATE)/i, NAMED("dota", "DOTA")], [/EDTMP|lexidronam/i, NAMED("edtmp", "EDTMP")], [/macropa/i, NAMED("macropa", "Macropa")], [/HBED/i, NAMED("hbed", "HBED-CC")]], text);
         if (chel) set(this.named("chelator", chel, "high", ["name", "mechanism"]));
-        const lig = rx([[/antibody/i, NAMED("antibody", "Antibody")], [/peptide|DOTATATE|DOTATOC|edotreotide|octreot|somatostatin analogue|DOTAMTATE|agonist/i, NAMED("peptide", "Peptide")], [/small-molecule|urea|PSMA-617|PSMA-I&T|vipivotide|ligand/i, NAMED("small-molecule", "Small-molecule ligand")], [/calcium mimetic|phosphonate|EDTMP|bone/i, NAMED("bone-seeker", "Bone-seeking mimetic")], [/iodide|MIBG|benzylguanidine|phosphate/i, NAMED("substrate", "Transporter substrate")]], `${d.modality} ${d.mechanism}`);
+        const lig = rx([[/\bantibody/i, NAMED("antibody", "Antibody")], [/\b(?:peptide|DOTATATE|DOTATOC|edotreotide|octreot|somatostatin analogue|DOTAMTATE|(?:super)?agonist)/i, NAMED("peptide", "Peptide")], [/\b(?:small-molecule|urea|PSMA-617|PSMA-I&T|vipivotide|(?:radio)?ligand)/i, NAMED("small-molecule", "Small-molecule ligand")], [/\b(?:calcium mimetic|(?:bis)?phosphonate|EDTMP|bone)/i, NAMED("bone-seeker", "Bone-seeking mimetic")], [/\b(?:iodide|MIBG|benzylguanidine|phosphate)/i, NAMED("substrate", "Transporter substrate")]], `${d.modality} ${d.mechanism}`);
         if (lig) set(this.named("ligand", lig, "medium", ["modality", "mechanism"], [lig.id === "antibody" ? "radioimmunotherapy" : lig.id === "peptide" ? "prrt" : ""]));
         break;
       }
@@ -497,13 +497,13 @@ class Decomposer {
         const m = d.mechanism + " " + d.modality;
         const costim = rx([[/4-1BB|41BB|CD137/i, NAMED("4-1bb", "4-1BB")], [/CD28/i, NAMED("cd28", "CD28")]], m);
         if (costim) set(this.named("costim", costim, "high", ["mechanism", "modality"], [costim.id === "4-1bb" ? "cd137" : "cd28"]));
-        const binder = rx([[/VHH|nanobod|single-domain/i, NAMED("vhh", "VHH (single domain)")], [/D-domain/i, NAMED("d-domain", "D-domain")], [/scFv/i, NAMED("scfv", "scFv")], [/TAC\b|antigen coupler/i, NAMED("tac", "T-cell antigen coupler")]], m);
+        const binder = rx([[/VHH|nanobod|single-domain/i, NAMED("vhh", "VHH (single domain)")], [/D-domain/i, NAMED("d-domain", "D-domain")], [/scFv/i, NAMED("scfv", "scFv")], [/\b(?:TAC\b|antigen coupler)/i, NAMED("tac", "T-cell antigen coupler")]], m);
         if (binder) set(this.named("binder", binder, "high", ["mechanism"], [], m.match(/fully human|humanised|humanized|murine/i)?.[0]));
         const src = rx([[/autologous|patient's own|patient-derived|manufactured from the patient/i, NAMED("autologous", "Autologous")], [/allogeneic|donor|off-the-shelf/i, NAMED("allogeneic", "Allogeneic")]], m);
         if (src) set(this.named("cellSource", src, "high", ["mechanism", "modality"], [src.id === "allogeneic" ? "allogeneic-cell-therapy" : "car-t-manufacturing-process"]));
-        const cell = rx([[/CAR-?NK|NK cell|haNK/i, NAMED("nk", "NK cell")], [/gamma-delta|γδ/i, NAMED("gamma-delta-t", "Gamma-delta T cell")], [/macrophage/i, NAMED("macrophage", "Macrophage")]], m) ?? NAMED("t", "T cell");
+        const cell = rx([[/\b(?:CAR-?NK|NK cell|haNK\b)/i, NAMED("nk", "NK cell")], [/gamma-delta|γδ/i, NAMED("gamma-delta-t", "Gamma-delta T cell")], [/macrophage/i, NAMED("macrophage", "Macrophage")]], m) ?? NAMED("t", "T cell");
         set(this.named("cellType", cell, cell.id === "t" ? "medium" : "high", ["modality", "mechanism"], [cell.id === "nk" ? "car-nk-macrophage" : cell.id === "gamma-delta-t" ? "gamma-delta-t-cell-therapy" : "car-t"]));
-        const vec = rx([[/lentivir/i, NAMED("lentiviral", "Lentiviral")], [/retrovir/i, NAMED("retroviral", "Retroviral")], [/CRISPR|gene-edit|base edit/i, NAMED("gene-edited", "Gene-edited")], [/transposon|piggyBac|sleeping beauty/i, NAMED("transposon", "Transposon")]], m);
+        const vec = rx([[/lentivir/i, NAMED("lentiviral", "Lentiviral")], [/\bretrovir/i, NAMED("retroviral", "Retroviral")], [/CRISPR|gene-edit|base edit/i, NAMED("gene-edited", "Gene-edited")], [/transposon|piggyBac|sleeping beauty/i, NAMED("transposon", "Transposon")]], m);
         if (vec) set(this.named("vector", vec, "high", ["mechanism"], ["viral-vector-manufacturing"]));
         break;
       }
@@ -539,9 +539,9 @@ class Decomposer {
         } else if (ids.length === 1) set(this.targetComponent(effector ? "targetB" : "target", ids[0], conf, from));
         else { const anti = [...d.mechanism.matchAll(/anti-([A-Z][A-Za-z0-9.-]{1,12})/g)].map((m) => m[1]); if (anti[0]) set(this.joinTargets("target", [], [anti[0]], "low", ["mechanism"])); if (anti[1]) set({ ...this.joinTargets("targetB", [], [anti[1]], "low", ["mechanism"])!, key: "targetB" }); }
         const a = c.target?.id, b = c.targetB?.id;
-        const pair = b === "cd3" || /engager|BiTE|ImmTAC/i.test(d.modality) ? NAMED("t-cell-engager", "T-cell engager") : b && ["cd28", "cd137"].includes(b) ? NAMED("costimulatory", "Costimulatory") : a && b && CHECKPOINTS.has(a) && CHECKPOINTS.has(b) ? NAMED("dual-checkpoint", "Dual checkpoint") : a && b && (CHECKPOINTS.has(a) || CHECKPOINTS.has(b)) ? NAMED("checkpoint-plus", "Checkpoint plus a second axis") : a && b ? NAMED("dual-tumour-target", "Dual tumour target") : undefined;
+        const pair = b === "cd3" || /\b(?:engager|BiTE\b|ImmTAC)/i.test(d.modality) ? NAMED("t-cell-engager", "T-cell engager") : b && ["cd28", "cd137"].includes(b) ? NAMED("costimulatory", "Costimulatory") : a && b && CHECKPOINTS.has(a) && CHECKPOINTS.has(b) ? NAMED("dual-checkpoint", "Dual checkpoint") : a && b && (CHECKPOINTS.has(a) || CHECKPOINTS.has(b)) ? NAMED("checkpoint-plus", "Checkpoint plus a second axis") : a && b ? NAMED("dual-tumour-target", "Dual tumour target") : undefined;
         if (pair) set(this.named("pairClass", pair, b ? "high" : "medium", ["targets", "modality"], [pair.id === "t-cell-engager" ? "t-cell-engager" : "bispecific-antibody"]));
-        const f = rx([[/ImmTAC|TCR/i, NAMED("immtac", "ImmTAC (TCR x CD3)")], [/\bBiTE\b|tandem scFv/i, NAMED("bite", "BiTE (tandem scFv)")], [/DuoBody/i, NAMED("duobody", "DuoBody IgG1")], [/2:1|2\+1/i, NAMED("two-to-one", "2:1 IgG")], [/\bDART\b/i, NAMED("dart", "DART")], [/trifunctional|rat-mouse/i, NAMED("triomab", "Trifunctional (Triomab)")], [/trispecific/i, NAMED("trispecific", "Trispecific")], [/fusion|trap/i, NAMED("antibody-trap", "Antibody-trap fusion")], [/Ig[GAM][1-4]?/, NAMED("igg-like", "IgG-like")]], `${d.modality} ${d.mechanism}`);
+        const f = rx([[/\b(?:ImmTAC|TCR\b)/i, NAMED("immtac", "ImmTAC (TCR x CD3)")], [/\bBiTE\b|tandem scFv/i, NAMED("bite", "BiTE (tandem scFv)")], [/DuoBody/i, NAMED("duobody", "DuoBody IgG1")], [/2:1|2\+1/i, NAMED("two-to-one", "2:1 IgG")], [/\bDART\b/i, NAMED("dart", "DART")], [/trifunctional|rat-mouse/i, NAMED("triomab", "Trifunctional (Triomab)")], [/trispecific/i, NAMED("trispecific", "Trispecific")], [/\b(?:fusion\b|trap\b)/i, NAMED("antibody-trap", "Antibody-trap fusion")], [/\bIg[GAM][1-4]?\b/, NAMED("igg-like", "IgG-like")]], `${d.modality} ${d.mechanism}`);
         if (f) set(this.named("format", f, "high", ["modality", "mechanism"], [f.id === "trispecific" ? "trispecific-antibodies" : f.id === "immtac" ? "t-cell-engager" : "bispecific-antibody"]));
         break;
       }
@@ -552,7 +552,7 @@ class Decomposer {
         const m = `${d.modality} ${d.mechanism}`;
         const lig = rx([[/cereblon|CRBN|CELMoD|\bIMiDs?\b|molecular glue|immunomodulatory/i, NAMED("cereblon", "Cereblon (CRBN)")], [/\bVHL\b|von Hippel/i, NAMED("vhl", "VHL")], [/\bIAP\b|cIAP/i, NAMED("iap", "IAP")], [/DCAF/i, NAMED("dcaf", "DCAF")], [/\bMDM2\b.*ligase/i, NAMED("mdm2", "MDM2")]], m);
         if (lig) set(this.named("ligase", lig, "high", ["modality", "mechanism"], [lig.id === "cereblon" ? "cereblon" : lig.id]));
-        const type = rx([[/molecular glue|CELMoD|\bIMiDs?\b|cereblon modulator|immunomodulatory drug/i, NAMED("molecular-glue", "Molecular glue")], [/PROTAC|heterobifunctional|recruit.*E3 ligase/i, NAMED("protac", "PROTAC (heterobifunctional)")], [/SERD|receptor degrader|ligand-directed degrader/i, NAMED("receptor-degrader", "Receptor-directed degrader")], [/degrader/i, NAMED("degrader-unspecified", "Degrader (mechanism not stated)")]], m);
+        const type = rx([[/molecular glue|CELMoD|\bIMiDs?\b|cereblon modulator|immunomodulatory drug/i, NAMED("molecular-glue", "Molecular glue")], [/PROTAC|heterobifunctional|recruit.*E3 ligase/i, NAMED("protac", "PROTAC (heterobifunctional)")], [/\b(?:SERD|receptor degrader|ligand-directed degrader)/i, NAMED("receptor-degrader", "Receptor-directed degrader")], [/degrader/i, NAMED("degrader-unspecified", "Degrader (mechanism not stated)")]], m);
         if (type) set(this.named("degraderType", type, "high", ["modality", "mechanism"], [type.id === "molecular-glue" ? "celmods" : "protac-degrader"]));
         break;
       }
@@ -567,14 +567,14 @@ class Decomposer {
         const fromTech = TECH_CLASS.find(([t]) => tech.includes(t));
         const m = `${d.modality} ${d.mechanism}`;
         const cls = fromTech?.[1] ?? rx([
-          [/PARP/i, NAMED("parp-inhibitor", "PARP inhibitor")], [/\bCDK/i, NAMED("cdk-inhibitor", "CDK inhibitor")], [/KRAS|\bRAS\b|SOS1|SHP2/i, NAMED("ras-inhibitor", "RAS inhibitor")], [/BCL-?2|MCL-?1|BH3/i, NAMED("bcl2-inhibitor", "BCL-2 inhibitor")], [/\bIDH/i, NAMED("idh-inhibitor", "IDH inhibitor")], [/\bmenin\b/i, NAMED("menin-inhibitor", "Menin inhibitor")],
-          [/SERD|SERM|aromatase|antiandrogen|androgen receptor|oestrogen|estrogen|CYP17|CYP11B|androgen synthesis|hormon/i, NAMED("endocrine", "Endocrine therapy")], [/PI3K|\bAKT\b|mTOR/i, NAMED("pi3k-akt-mtor-inhibitor", "PI3K, AKT or mTOR inhibitor")], [/hedgehog|smoothened|\bSMO\b/i, NAMED("hedgehog-inhibitor", "Hedgehog inhibitor")], [/\bATR\b|CHK1|WEE1|PKMYT1|POL[θQ]|ATM\b/i, NAMED("ddr-inhibitor", "DNA damage response inhibitor")], [/MDM2|p53/i, NAMED("mdm2-inhibitor", "MDM2 inhibitor")],
-          [/HDAC|EZH2|DNMT|LSD1|KAT6|BET\b|BRD4|bromodomain|methyltransferase|deacetylase|epigenetic|PRMT5|DOT1L/i, NAMED("epigenetic", "Epigenetic inhibitor")], [/proteasome/i, NAMED("proteasome-inhibitor", "Proteasome inhibitor")], [/XPO1|exportin|nuclear export/i, NAMED("xpo1-inhibitor", "XPO1 inhibitor")], [/gamma-secretase/i, NAMED("gamma-secretase-inhibitor", "Gamma-secretase inhibitor")], [/\bc?IAPs?\b|SMAC/i, NAMED("iap-antagonist", "IAP antagonist")], [/\bHIF/i, NAMED("hif-inhibitor", "HIF inhibitor")], [/NEDD8|NAE\b/i, NAMED("nae-inhibitor", "NAE inhibitor")],
-          [/kinase|\b(?:TKI|BTK|MEK|EGFR|ALK|ROS1|RET|MET|FGFR|VEGFR|JAK|FLT3|KIT|BRAF|NTRK|AXL|FAK|PDGFR|HER2|CSF1R|Aurora|PLK|SYK|ERK|ITK)s?(?![a-z])/i, NAMED("kinase-inhibitor", "Kinase inhibitor")],
-          [/\b(?:super)?agonist/i, NAMED("receptor-agonist", "Receptor agonist")], [/antagonist/i, NAMED("receptor-antagonist", "Receptor antagonist")], [/\bmetabolic|\bmetabolism|glutaminase|\bIDO\d?\b|arginase|dehydrogenase|oxidase/i, NAMED("metabolic-inhibitor", "Metabolic enzyme inhibitor")], [/inhibitor/i, NAMED("other-inhibitor", "Inhibitor (class not stated)")],
+          [/\bPARP/i, NAMED("parp-inhibitor", "PARP inhibitor")], [/\bCDK/i, NAMED("cdk-inhibitor", "CDK inhibitor")], [/\b(?:m?KRAS|RAS\b|SOS1|SHP2)/i, NAMED("ras-inhibitor", "RAS inhibitor")], [/\b(?:BCL-?2|MCL-?1|BH3)/i, NAMED("bcl2-inhibitor", "BCL-2 inhibitor")], [/\bIDH/i, NAMED("idh-inhibitor", "IDH inhibitor")], [/\bmenin\b/i, NAMED("menin-inhibitor", "Menin inhibitor")],
+          [/\b(?:SERD|SERM|aromatase|antiandrogen|androgen receptor|oestrogen|estrogen|CYP17|CYP11B|androgen synthesis|(?:chemo)?hormon)/i, NAMED("endocrine", "Endocrine therapy")], [/PI3K|\bAKT\b|mTOR/i, NAMED("pi3k-akt-mtor-inhibitor", "PI3K, AKT or mTOR inhibitor")], [/hedgehog|smoothened|\bSMO\b/i, NAMED("hedgehog-inhibitor", "Hedgehog inhibitor")], [/\bATR\b|CHK1|WEE1|PKMYT1|POL[θQ]|ATM\b/i, NAMED("ddr-inhibitor", "DNA damage response inhibitor")], [/\b(?:MDM2|t?p53)/i, NAMED("mdm2-inhibitor", "MDM2 inhibitor")],
+          [/\b(?:HDAC|EZH2|DNMT|LSD1|KAT6|BET\b|BRD4|bromodomain|methyltransferase|deacetylase|epigenetic|PRMT5|DOT1L)/i, NAMED("epigenetic", "Epigenetic inhibitor")], [/proteasome/i, NAMED("proteasome-inhibitor", "Proteasome inhibitor")], [/XPO1|exportin|nuclear export/i, NAMED("xpo1-inhibitor", "XPO1 inhibitor")], [/gamma-secretase/i, NAMED("gamma-secretase-inhibitor", "Gamma-secretase inhibitor")], [/\b(?:c?IAPs?\b|SMAC\b)/i, NAMED("iap-antagonist", "IAP antagonist")], [/\bHIF/i, NAMED("hif-inhibitor", "HIF inhibitor")], [/\b(?:NEDD8|NAE\b)/i, NAMED("nae-inhibitor", "NAE inhibitor")],
+          [/\b(?:(?:multi|angio)?kinase|(?:TKI|BTK|MEK|EGFR|ALK|ROS1|RET|MET|FGFR|VEGFR|JAK|FLT3|KIT|BRAF|NTRK|AXL|FAK|PDGFR|HER2|CSF1R|Aurora|PLK|SYK|ERK|ITK)s?(?![a-z]))/i, NAMED("kinase-inhibitor", "Kinase inhibitor")],
+          [/\b(?:super)?agonist/i, NAMED("receptor-agonist", "Receptor agonist")], [/antagonist/i, NAMED("receptor-antagonist", "Receptor antagonist")], [/\b(?:metabolic|metabolism|glutaminase|IDO\d?\b|arginase|dehydrogenase|oxidase)/i, NAMED("metabolic-inhibitor", "Metabolic enzyme inhibitor")], [/inhibitor/i, NAMED("other-inhibitor", "Inhibitor (class not stated)")],
         ], m);
         if (cls) set(this.named("mechanismClass", cls, fromTech ? "high" : "medium", fromTech ? ["technologies"] : ["modality", "mechanism"], [fromTech?.[0] ?? (cls.id === "kinase-inhibitor" ? "kinase-inhibitors" : cls.id === "parp-inhibitor" ? "parp-inhibitor" : cls.id === "endocrine" ? "endocrine-therapy" : cls.id === "ras-inhibitor" ? "kras-inhibitors" : cls.id === "cdk-inhibitor" ? "cdk46-inhibitor" : cls.id === "bcl2-inhibitor" ? "bcl2-inhibitors" : cls.id === "idh-inhibitor" ? "idh-inhibitors" : cls.id === "menin-inhibitor" ? "menin-inhibitors" : cls.id === "pi3k-akt-mtor-inhibitor" ? "pi3k-akt-mtor-inhibitors" : cls.id === "hedgehog-inhibitor" ? "hedgehog-inhibitors" : cls.id === "mdm2-inhibitor" ? "mdm2-inhibitors" : cls.id === "epigenetic" ? "epigenetic-drugs" : "")]));
-        const bind = rx([[/covalent|irreversible/i, NAMED("covalent", "Covalent")], [/allosteric/i, NAMED("allosteric", "Allosteric")], [/ATP-competitive|reversible/i, NAMED("atp-competitive", "ATP-competitive or reversible")], [/selective/i, NAMED("selective", "Selective (mode not stated)")]], m);
+        const bind = rx([[/covalent|irreversible/i, NAMED("covalent", "Covalent")], [/allosteric/i, NAMED("allosteric", "Allosteric")], [/\b(?:ATP-competitive|reversible)/i, NAMED("atp-competitive", "ATP-competitive or reversible")], [/selective/i, NAMED("selective", "Selective (mode not stated)")]], m);
         if (bind) set(this.named("binding", bind, "high", ["modality", "mechanism"]));
         break;
       }
@@ -582,15 +582,15 @@ class Decomposer {
         const a = this.antigens(d);
         set(this.joinTargets("target", a.ids, a.names, a.confidence, a.from));
         const m = `${d.modality} ${d.mechanism}`;
-        const f = rx([[/biosimilar/i, NAMED("biosimilar", "Biosimilar")], [/mixture|combination|co-?formulated/i, NAMED("fixed-combination", "Fixed-dose antibody combination")], [/Fc-engineered|afucosylated|glycoengineered|ADCC-enhanced|Fc-enhanced|defucosylated|low-fucose/i, NAMED("fc-engineered", "Fc-engineered (effector enhanced)")], [/Fc-silent|Fc null|Fc-engineered null|IgG4|IgG2/i, NAMED("fc-silent", "Fc-silent or IgG4")], [/fusion|\btrap\b|Fc fusion/i, NAMED("fc-fusion", "Fc fusion or ligand trap")], [/IgG1|ADCC-competent|ADCC/i, NAMED("igg1", "IgG1 (Fc-competent)")], [/chimeric/i, NAMED("chimeric", "Chimeric")]], m);
-        if (f) set(this.named("antibodyFormat", f, "high", ["modality", "mechanism"], [f.id === "biosimilar" ? "biosimilar-manufacturing" : "monoclonal-antibody"], m.match(/fully human|humanised|humanized|murine|chimeric/i)?.[0]));
+        const f = rx([[/biosimilar/i, NAMED("biosimilar", "Biosimilar")], [/\b(?:mixture|combination|co-?formulated)/i, NAMED("fixed-combination", "Fixed-dose antibody combination")], [/Fc-engineered|afucosylated|glycoengineered|ADCC-enhanced|Fc-enhanced|defucosylated|low-fucose/i, NAMED("fc-engineered", "Fc-engineered (effector enhanced)")], [/Fc-silent|Fc null|Fc-engineered null|IgG4|IgG2/i, NAMED("fc-silent", "Fc-silent or IgG4")], [/\b(?:fusion\b|trap\b|Fc fusion)/i, NAMED("fc-fusion", "Fc fusion or ligand trap")], [/IgG1|ADCC-competent|ADCC/i, NAMED("igg1", "IgG1 (Fc-competent)")], [/\bchimeric/i, NAMED("chimeric", "Chimeric")]], m);
+        if (f) set(this.named("antibodyFormat", f, "high", ["modality", "mechanism"], [f.id === "biosimilar" ? "biosimilar-manufacturing" : "monoclonal-antibody"], m.match(/\b(?:fully human|humanised|humanized|murine|chimeric)/i)?.[0]));
         break;
       }
       case "cytokine": {
         const m = `${d.name} ${d.modality} ${d.mechanism}`;
-        const cy = rx([[/IL-?2\b|interleukin-2|aldesleukin/i, NAMED("il-2", "Interleukin-2")], [/\bIL-?15|interleukin-15/i, NAMED("il-15", "Interleukin-15")], [/IL-?12|interleukin-12/i, NAMED("il-12", "Interleukin-12")], [/IL-?10/i, NAMED("il-10", "Interleukin-10")], [/IL-?7\b/i, NAMED("il-7", "Interleukin-7")], [/IL-?18/i, NAMED("il-18", "Interleukin-18")], [/IL-?21/i, NAMED("il-21", "Interleukin-21")], [/interferon alfa|interferon-alpha|IFN-?α|IFN-?alpha|interferon/i, NAMED("ifn-alpha", "Interferon alfa")], [/TNF/i, NAMED("tnf-alpha", "Tumour necrosis factor alfa")], [/GM-CSF/i, NAMED("gm-csf", "GM-CSF")]], m);
+        const cy = rx([[/\b(?:IL-?2\b|interleukin-2|(?:bempeg)?aldesleukin)/i, NAMED("il-2", "Interleukin-2")], [/\bIL-?15|interleukin-15/i, NAMED("il-15", "Interleukin-15")], [/IL-?12|interleukin-12/i, NAMED("il-12", "Interleukin-12")], [/IL-?10/i, NAMED("il-10", "Interleukin-10")], [/IL-?7\b/i, NAMED("il-7", "Interleukin-7")], [/IL-?18/i, NAMED("il-18", "Interleukin-18")], [/IL-?21/i, NAMED("il-21", "Interleukin-21")], [/\b(?:interferon alfa|interferon-alpha|IFN-?α|IFN-?alpha|(?:ropeg|peg)?interferon)/i, NAMED("ifn-alpha", "Interferon alfa")], [/\b(?:TNF|rTNF|hTNF|L19TNF)/i, NAMED("tnf-alpha", "Tumour necrosis factor alfa")], [/GM-CSF/i, NAMED("gm-csf", "GM-CSF")]], m);
         if (cy) set(this.named("cytokine", cy, "high", ["name", "modality", "mechanism"], ["cytokine-therapy"]));
-        const eng = rx([[/PEG/i, NAMED("pegylated", "PEGylated")], [/superagonist/i, NAMED("superagonist", "Superagonist complex")], [/immunocytokine|antibody-cytokine|fused to an antibody|antibody/i, NAMED("immunocytokine", "Immunocytokine (antibody-aimed)")], [/Fc fusion|fused to.*Fc|Fc fragment/i, NAMED("fc-fusion", "Fc fusion")], [/mutein|biased|not-alpha|CD122/i, NAMED("receptor-biased", "Receptor-biased mutein")], [/isolated limb|intratumou?ral|intralesional|intravesical/i, NAMED("local-delivery", "Local delivery")], [/recombinant/i, NAMED("recombinant", "Recombinant wild-type")]], m);
+        const eng = rx([[/PEG/i, NAMED("pegylated", "PEGylated")], [/superagonist/i, NAMED("superagonist", "Superagonist complex")], [/\b(?:immunocytokine|antibody-cytokine|fused to an antibody|antibody)/i, NAMED("immunocytokine", "Immunocytokine (antibody-aimed)")], [/Fc fusion|fused to.*Fc|Fc fragment/i, NAMED("fc-fusion", "Fc fusion")], [/mutein|biased|not-alpha|CD122/i, NAMED("receptor-biased", "Receptor-biased mutein")], [/isolated limb|intratumou?ral|intralesional|intravesical/i, NAMED("local-delivery", "Local delivery")], [/recombinant/i, NAMED("recombinant", "Recombinant wild-type")]], m);
         if (eng) set(this.named("engineering", eng, "high", ["modality", "mechanism"], [eng.id === "immunocytokine" ? "immunocytokines" : "cytokine-therapy"]));
         const a = this.antigens(d, { allowProse: false });
         set(this.joinTargets("target", a.ids, [], a.confidence, a.from));
@@ -601,7 +601,7 @@ class Decomposer {
         const ids = d.targets.filter((t) => !NOT_ANTIGEN.has(t));
         let antigen: Resolved | undefined;
         if (/neoantigen|personalised|personalized|patient-specific|neoepitope/i.test(m)) antigen = { key: "antigen", id: "personalised-neoantigens", name: "Personalised neoantigens", href: this.entityHref("neoantigen-mrna-vaccine"), confidence: "high", from: ["modality", "mechanism"] };
-        else if (/HPV/i.test(m)) antigen = { key: "antigen", id: "hpv", name: "HPV antigens (L1, E6, E7)", href: this.entityHref("hpv-vaccine"), confidence: "high", from: ["modality", "mechanism"] };
+        else if (/\b(?:ct|q)?HPV/i.test(m)) antigen = { key: "antigen", id: "hpv", name: "HPV antigens (L1, E6, E7)", href: this.entityHref("hpv-vaccine"), confidence: "high", from: ["modality", "mechanism"] };
         else if (ids.length) antigen = this.joinTargets("antigen", ids, [], "high", ["targets"]);
         else if (/tumou?r lysate/i.test(m)) antigen = { key: "antigen", id: "tumour-lysate", name: "Autologous tumour lysate", confidence: "high", from: ["mechanism"] };
         else if (/Globo H|glycan|carbohydrate/i.test(m)) antigen = { key: "antigen", id: "glycan", name: "Tumour glycan (Globo H)", confidence: "high", from: ["mechanism"] };
@@ -611,7 +611,7 @@ class Decomposer {
         else { const prose = findTargets(d.mechanism, this.aliases).filter((t) => !NOT_ANTIGEN.has(t)); if (prose.length) antigen = this.joinTargets("antigen", prose, [], "medium", ["mechanism"]); }
         set(antigen);
         if (ids.length) set(this.joinTargets("target", ids, [], "high", ["targets"]));
-        const plat = rx([[/mRNA|lipoplex|\bLNP\b|lipid nanoparticle/i, NAMED("mrna", "mRNA")], [/DNA plasmid|plasmid/i, NAMED("dna-plasmid", "DNA plasmid")], [/arenavirus|adenovir|viral vector|vector/i, NAMED("viral-vector", "Viral vector")], [/dendritic|antigen-presenting cell|APC/i, NAMED("dendritic-cell", "Dendritic or antigen-presenting cell")], [/whole-cell|cell lines|irradiated .*cell/i, NAMED("whole-cell", "Whole cell")], [/virus-like particle|\bVLP\b|capsid/i, NAMED("vlp", "Virus-like particle")], [/yeast/i, NAMED("yeast", "Recombinant yeast")], [/glycan|carbohydrate|conjugated to a carrier/i, NAMED("glycoconjugate", "Glycoconjugate")], [/long-peptide|peptide/i, NAMED("peptide", "Peptide")]], m);
+        const plat = rx([[/mRNA|lipoplex|\bLNP\b|lipid nanoparticle/i, NAMED("mrna", "mRNA")], [/DNA plasmid|plasmid/i, NAMED("dna-plasmid", "DNA plasmid")], [/arenavirus|adenovir|viral vector|vector/i, NAMED("viral-vector", "Viral vector")], [/\b(?:dendritic|antigen-presenting cell|APC\b)/i, NAMED("dendritic-cell", "Dendritic or antigen-presenting cell")], [/whole-cell|cell lines|irradiated .*cell/i, NAMED("whole-cell", "Whole cell")], [/virus-like particle|\bVLP\b|capsid/i, NAMED("vlp", "Virus-like particle")], [/yeast/i, NAMED("yeast", "Recombinant yeast")], [/glycan|carbohydrate|conjugated to a carrier/i, NAMED("glycoconjugate", "Glycoconjugate")], [/long-peptide|peptide/i, NAMED("peptide", "Peptide")]], m);
         if (plat) set(this.named("platform", plat, "high", ["modality", "mechanism"], [plat.id === "mrna" ? "neoantigen-mrna-vaccine" : plat.id === "dendritic-cell" ? "dendritic-cell-vaccines" : plat.id === "vlp" ? "hpv-vaccine" : "shared-antigen-vaccine"]));
         break;
       }
@@ -619,14 +619,14 @@ class Decomposer {
         const m = `${d.name} ${d.modality} ${d.mechanism}`;
         const v = rx([[/HSV-?1|herpes/i, NAMED("hsv-1", "Herpes simplex virus 1")], [/adenovir/i, NAMED("adenovirus", "Adenovirus")], [/vaccinia/i, NAMED("vaccinia", "Vaccinia")], [/reovirus/i, NAMED("reovirus", "Reovirus")], [/measles/i, NAMED("measles", "Measles")], [/coxsackie/i, NAMED("coxsackievirus", "Coxsackievirus")], [/Newcastle/i, NAMED("ndv", "Newcastle disease virus")], [/vesicular stomatitis|VSV/i, NAMED("vsv", "Vesicular stomatitis virus")], [/Maraba/i, NAMED("maraba", "Maraba virus")], [/polio/i, NAMED("poliovirus", "Poliovirus")]], m);
         if (v) set(this.named("virus", v, "high", ["modality", "mechanism", "name"], ["oncolytic-virus"]));
-        const tg = rx([[/GM-CSF/i, NAMED("gm-csf", "GM-CSF")], [/IL-?12/i, NAMED("il-12", "IL-12")], [/CD40L/i, NAMED("cd40l", "CD40 ligand")], [/anti-CTLA-4|CTLA-4/i, NAMED("anti-ctla4", "Anti-CTLA-4")], [/anti-PD-1|PD-1/i, NAMED("anti-pd1", "Anti-PD-1")], [/IL-?2\b/i, NAMED("il-2", "IL-2")], [/TNF/i, NAMED("tnf", "TNF")]], d.mechanism);
+        const tg = rx([[/GM-CSF/i, NAMED("gm-csf", "GM-CSF")], [/IL-?12/i, NAMED("il-12", "IL-12")], [/CD40L/i, NAMED("cd40l", "CD40 ligand")], [/anti-CTLA-4|CTLA-4/i, NAMED("anti-ctla4", "Anti-CTLA-4")], [/anti-PD-1|PD-1/i, NAMED("anti-pd1", "Anti-PD-1")], [/IL-?2\b/i, NAMED("il-2", "IL-2")], [/\b(?:TNF|rTNF|hTNF|L19TNF)/i, NAMED("tnf", "TNF")]], d.mechanism);
         if (tg) set(this.named("transgene", tg, "high", ["mechanism"]));
-        else if (/deleted|E1B|ICP34\.5|replicates only|conditionally replicating/i.test(d.mechanism) && !/express|secrete|carr/i.test(d.mechanism)) set({ key: "transgene", id: "none-stated", name: "No transgene stated (deletion-based selectivity)", confidence: "medium", from: ["mechanism"] });
+        else if (/\b(?:deleted|E1B|ICP34\.5|replicates only|conditionally replicating)/i.test(d.mechanism) && !/\b(?:(?:over)?express|secrete|carr)/i.test(d.mechanism)) set({ key: "transgene", id: "none-stated", name: "No transgene stated (deletion-based selectivity)", confidence: "medium", from: ["mechanism"] });
         break;
       }
       case "cell-therapy": {
         const m = `${d.name} ${d.modality} ${d.mechanism}`;
-        const cell = rx([[/\bTIL\b|tumou?r-infiltrating/i, NAMED("til", "Tumour-infiltrating lymphocytes")], [/NK cell|haNK|natural killer/i, NAMED("nk", "NK cell")], [/cord blood|CD34/i, NAMED("cord-blood-hsc", "Cord blood stem cells")], [/virus-specific|EBV|Epstein/i, NAMED("virus-specific-t", "Virus-specific T cells")], [/mesenchymal|stromal/i, NAMED("msc", "Mesenchymal stromal cells")], [/regulatory T|\bTregs?\b/i, NAMED("treg", "Regulatory T cells")], [/dendritic|antigen-presenting/i, NAMED("apc", "Antigen-presenting cells")], [/\bT cells?\b/i, NAMED("t", "T cells (unspecified)")]], m);
+        const cell = rx([[/\bTIL\b|tumou?r-infiltrating/i, NAMED("til", "Tumour-infiltrating lymphocytes")], [/\b(?:NK cell|haNK\b|natural killer)/i, NAMED("nk", "NK cell")], [/\b(?:cord blood|CD34)/i, NAMED("cord-blood-hsc", "Cord blood stem cells")], [/virus-specific|EBV|Epstein/i, NAMED("virus-specific-t", "Virus-specific T cells")], [/\b(?:(?:quasi)?mesenchymal|stromal)/i, NAMED("msc", "Mesenchymal stromal cells")], [/regulatory T|\bTregs?\b/i, NAMED("treg", "Regulatory T cells")], [/dendritic|antigen-presenting/i, NAMED("apc", "Antigen-presenting cells")], [/\bT cells?\b/i, NAMED("t", "T cells (unspecified)")]], m);
         if (cell) set(this.named("cellType", cell, "high", ["modality", "mechanism"], [cell.id === "til" ? "til-therapy" : cell.id === "nk" ? "nk-cell-therapy" : cell.id === "cord-blood-hsc" ? "allogeneic-hsct" : cell.id === "virus-specific-t" ? "virus-specific-t-cells" : ""]));
         const src = rx([[/autologous|patient's own/i, NAMED("autologous", "Autologous")], [/allogeneic|donor|off-the-shelf|cord blood/i, NAMED("allogeneic", "Allogeneic")]], m);
         if (src) set(this.named("cellSource", src, "high", ["modality", "mechanism"], [src.id === "allogeneic" ? "allogeneic-cell-therapy" : ""]));

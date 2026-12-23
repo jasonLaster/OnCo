@@ -157,19 +157,19 @@ export const THERAPY_PATTERNS: Array<[string, RegExp]> = [
   ["datopotamab deruxtecan", /datopotamab/i],
   ["enfortumab vedotin", /enfortumab/i],
   ["antibody-drug conjugate", /antibody[- ]drug conjugate|\bADCs?\b/i],
-  ["PD-1 / PD-L1 inhibitor", /anti-?PD-?(?:1|L1)|PD-?(?:1|L1) (?:inhibitor|antibod|blockade)|checkpoint inhibitor|immune checkpoint|immunotherapy|pembrolizumab|nivolumab|atezolizumab|durvalumab|cemiplimab|avelumab|dostarlimab|tislelizumab|toripalimab|Keytruda|Opdivo|Tecentriq|Imfinzi/i],
+  ["PD-1 / PD-L1 inhibitor", /\b(?:anti-?PD-?(?:1|L1)|PD-?(?:1|L1) (?:inhibitor|antibod|blockade)|checkpoint inhibitor|immune checkpoint|(?:chemo|photo)?immunotherapy|pembrolizumab|nivolumab|atezolizumab|durvalumab|cemiplimab|avelumab|dostarlimab|tislelizumab|toripalimab|Keytruda|Opdivo|Tecentriq|Imfinzi)/i],
   ["CTLA-4 inhibitor", /anti-?CTLA-?4|ipilimumab|tremelimumab/i],
   ["CDK4/6 inhibitor", /CDK ?4\/?6|palbociclib|ribociclib|abemaciclib/i],
-  ["endocrine therapy", /endocrine therapy|hormonal therapy|hormone therapy|aromatase inhibitor|letrozole|anastrozole|exemestane|tamoxifen|fulvestrant|\bSERD\b/i],
+  ["endocrine therapy", /\b(?:endocrine therapy|(?:chemo)?hormonal therapy|hormone therapy|aromatase inhibitor|letrozole|anastrozole|exemestane|tamoxifen|fulvestrant|SERD\b)/i],
   ["PARP inhibitor", /PARP inhibitor|\bPARPi\b|olaparib|niraparib|rucaparib|talazoparib/i],
   ["EGFR TKI", /EGFR[- ]?TKI|osimertinib|erlotinib|gefitinib|afatinib|lazertinib|amivantamab/i],
-  ["ALK TKI", /ALK[- ]?(?:TKI|inhibitor)|alectinib|lorlatinib|brigatinib|crizotinib/i],
+  ["ALK TKI", /\b(?:ALK[- ]?(?:TKI|inhibitor)|alectinib|(?:deu)?lorlatinib|brigatinib|crizotinib)/i],
   ["KRAS G12C inhibitor", /sotorasib|adagrasib|KRAS ?G12C inhibitor/i],
   ["BRAF/MEK inhibitor", /BRAF (?:and\/or )?(?:MEK )?inhibitor|dabrafenib|trametinib|encorafenib|binimetinib|vemurafenib|cobimetinib/i],
-  ["taxane", /\btaxanes?\b|paclitaxel|docetaxel|nab-paclitaxel/i],
+  ["taxane", /\b(?:taxanes?\b|(?:nab-?)?paclitaxel|docetaxel)/i],
   ["platinum", /\bplatinum\b|cisplatin|carboplatin|oxaliplatin/i],
-  ["anthracycline", /anthracycline|doxorubicin|epirubicin/i],
-  ["fluoropyrimidine", /fluoropyrimidine|5-?FU|fluorouracil|capecitabine|FOLFOX|FOLFIRI|FOLFIRINOX|CAPOX|XELOX/i],
+  ["anthracycline", /\b(?:anthracycline|(?:al)?doxorubicin|epirubicin)/i],
+  ["fluoropyrimidine", /\b(?:fluoropyrimidine|5-?FU|fluorouracil|capecitabine|m?FOLFOX|m?FOLFIRI|m?FOLFIRINOX|CAPOX|XELOX)/i],
   ["gemcitabine", /gemcitabine/i],
   ["irinotecan", /irinotecan/i],
   ["temozolomide", /temozolomide/i],
@@ -187,17 +187,17 @@ export const THERAPY_PATTERNS: Array<[string, RegExp]> = [
   ["BTK inhibitor", /BTK inhibitor|ibrutinib|acalabrutinib|zanubrutinib|pirtobrutinib/i],
   ["venetoclax", /venetoclax|BCL-?2 inhibitor/i],
   ["anti-CD20 antibody", /anti-?CD20|rituximab|obinutuzumab/i],
-  ["CAR-T", /CAR[- ]?T|chimeric antigen receptor|axicabtagene|tisagenlecleucel|lisocabtagene/i],
+  ["CAR-T", /\b(?:(?:u|go)?CAR[- ]?T\b|chimeric antigen receptor|axicabtagene|tisagenlecleucel|lisocabtagene)/i],
   ["bispecific antibody", /bispecific|T-cell engager|\bBiTE\b|glofitamab|epcoritamab|mosunetuzumab|tarlatamab|blinatumomab/i],
-  ["hypomethylating agent", /hypomethylating|azacitidine|decitabine/i],
+  ["hypomethylating agent", /\b(?:hypomethylating|azacitidine|(?:gua)?decitabine)/i],
   ["FLT3 inhibitor", /FLT3 inhibitor|gilteritinib|midostaurin|quizartinib/i],
   ["stem cell transplant", /stem[- ]cell transplant|\bHSCT\b|\bASCT\b|\ballo-?SCT\b|autologous transplant|allogeneic transplant/i],
-  ["radiotherapy", /radiotherapy|radiation therapy|\bXRT\b|\bRT\b/],
-  ["chemotherapy", /chemotherapy|cytotoxic/i],
+  ["radiotherapy", /\b(?:(?:chemo)?radiotherapy|radiation therapy|XRT\b|RT\b)/],
+  ["chemotherapy", /\b(?:(?:poly|immuno)?chemotherapy|cytotoxic)/i],
 ];
 
 const NEGATIVE_BM = /(negative|wild[- ]?type|\bWT\b|without|lacking|absence of|no (?:known )?(?:[A-Za-z0-9-]+\s){0,3}(?:mutation|alteration|amplification|expression|rearrangement|fusion))/i;
-const REQUIRED_CUE = /(positive|\+\b|mutat|alteration|amplif|overexpress|express|rearrang|fusion|documented|confirmed|known|deficien|high|≥|>=|status)/i;
+const REQUIRED_CUE = /(\b(?:positive|mutat|alteration|amplif|(?:over)?express|rearrang|fusion|documented|confirmed|known|deficien|high|status)|\+\b|≥|>=)/i;
 const NEGATED_MARKER_PREFIX = /\b(?:(?:no|without)(?:\s+(?:any|known|detectable|documented|confirmed|clear))*(?:\s+evidence\s+of)?|(?:absence|lack)\s+of|lacking|negative\s+for|not)\s*$/i;
 type MarkerPolarity = "positive" | "negative" | "unclear";
 
@@ -306,11 +306,11 @@ export function tagCriterion(text: string, kind: CriterionKind): CriterionTags {
   const s = text.replace(/\s+/g, " ");
 
   // Performance status.
-  const ps = s.match(/(?:ECOG|Eastern Cooperative Oncology Group|performance status|\bPS\b)[^0-9]{0,60}?(\d)\s*(?:-|–|to|or|,)\s*(\d)/i) ?? s.match(/(?:ECOG|performance status|\bPS\b)[^0-9]{0,60}?(?:of |= ?|≤ ?|<= ?|less than or equal to )?(\d)\b/i);
-  if (ps && /ECOG|performance status|\bPS\b/i.test(s)) {
+  const ps = s.match(/(?:\bECOG|\bEastern Cooperative Oncology Group|\bperformance status|\bPS\b)[^0-9]{0,60}?(\d)\s*(?:-|–|to|or|,)\s*(\d)/i) ?? s.match(/(?:\bECOG|\bperformance status|\bPS\b)[^0-9]{0,60}?(?:of |= ?|≤ ?|<= ?|less than or equal to )?(\d)\b/i);
+  if (ps && /\b(?:ECOG|performance status|PS\b)/i.test(s)) {
     const a = parseInt(ps[1], 10), b = ps[2] !== undefined ? parseInt(ps[2], 10) : a;
-    const hi = /≤|<=|less than or equal|or (?:less|lower|better)/i.test(s) && ps[2] === undefined ? a : Math.max(a, b);
-    const lo = ps[2] === undefined && hi === a && /≤|<=|less than or equal|or (?:less|lower|better)|of 0/i.test(s) ? 0 : Math.min(a, b);
+    const hi = /≤|<=|\bless than or equal|\bor (?:less|lower|better)/i.test(s) && ps[2] === undefined ? a : Math.max(a, b);
+    const lo = ps[2] === undefined && hi === a && /≤|<=|\bless than or equal|\bor (?:less|lower|better)|\bof 0/i.test(s) ? 0 : Math.min(a, b);
     if (hi <= 4) t.ecog = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
   }
 
@@ -325,13 +325,13 @@ export function tagCriterion(text: string, kind: CriterionKind): CriterionTags {
   else if (moreThan && kind === "exclusion") t.priorLinesMax = num(moreThan[1]);
   else if (moreThan && kind === "inclusion") t.priorLinesMin = num(moreThan[1]) + 1;
   if (minM && t.priorLinesMin === undefined) t.priorLinesMin = num(minM[1]);
-  if (kind === "inclusion" && /\b(?:treatment|therapy|chemotherapy)[- ]na[iï]ve\b|\bfirst[- ]line\b|no prior systemic (?:therapy|treatment|anticancer)|not (?:have )?received (?:any )?prior systemic/i.test(s) && t.priorLinesMax === undefined && !/second|third|later|subsequent|after/i.test(s)) t.priorLinesMax = 0;
+  if (kind === "inclusion" && /\b(?:treatment|therapy|chemotherapy)[- ]na[iï]ve\b|\bfirst[- ]line\b|no prior systemic (?:therapy|treatment|anticancer)|not (?:have )?received (?:any )?prior systemic/i.test(s) && t.priorLinesMax === undefined && !/\b(?:second|third|later|subsequent|after)\b/i.test(s)) t.priorLinesMax = 0;
 
   // Brain metastases.
   if (/brain metastas|CNS metastas|central nervous system metastas|leptomening|intracranial/i.test(s)) {
-    const qualified = /untreated|symptomatic|active|unstable|progressing|requiring (?:steroids|corticosteroids)|uncontrolled|leptomening/i.test(s);
+    const qualified = /\b(?:untreated|symptomatic|active|unstable|progressing|requiring (?:steroids|corticosteroids)|uncontrolled|leptomening)/i.test(s);
     if (kind === "exclusion") t.brainMets = qualified ? "allowed-if-treated" : "excluded";
-    else if (/allowed|permitted|eligible|may be|are eligible|stable|treated|asymptomatic/i.test(s)) t.brainMets = "allowed-if-treated";
+    else if (/\b(?:allowed|permitted|eligible|may be|are eligible|stable|treated|asymptomatic)/i.test(s)) t.brainMets = "allowed-if-treated";
     else if (/no (?:known )?brain|without brain|absence of brain/i.test(s)) t.brainMets = "excluded";
   }
 
@@ -353,7 +353,7 @@ export function tagCriterion(text: string, kind: CriterionKind): CriterionTags {
     for (const [name, pattern] of found) {
       const polarity = markerPolarity(s, name, pattern);
       if (!polarity && kind === "inclusion" && !required && !negative) continue;
-      const absent = polarity === "negative" || (!polarity && kind === "inclusion" && negative && !/positive/i.test(s));
+      const absent = polarity === "negative" || (!polarity && kind === "inclusion" && negative && !/\bpositive/i.test(s));
       const field = absent === (kind === "inclusion") ? "biomarkersExcluded" : "biomarkers";
       (t[field] ??= []).push(name === "HR-negative" ? "HR-positive" : name);
     }
@@ -376,10 +376,10 @@ export function tagCriterion(text: string, kind: CriterionKind): CriterionTags {
   for (const [name, re] of THERAPY_PATTERNS) if (re.test(s)) therapies.push(name);
   if (therapies.length) {
     const noPrior = /\bno prior\b|\bnaive\b|\bnaïve\b|not (?:have )?(?:previously )?(?:received|been treated)|without prior|has not received|never (?:received|been treated)|must not have|no previous/i.test(s);
-    const priorCue = /\bprior\b|\bprevious(?:ly)?\b|progress(?:ed|ion) (?:on|during|after|following)|refractory|relapsed|after|following|must have received|pretreated|pre-treated|exposure|history of|treated with|received/i.test(s);
+    const priorCue = /\b(?:prior\b|previous(?:ly)?\b|progress(?:ed|ion) (?:on|during|after|following)|(?:chemo)?refractory|relapsed|after|following|must have received|pre-?treated|exposure|history of|treated with|received)/i.test(s);
     if (kind === "inclusion" && noPrior) t.priorTherapyExcluded = therapies;
     else if (kind === "inclusion" && priorCue) t.priorTherapyRequired = therapies;
-    else if (kind === "exclusion" && (priorCue || /treatment with|therapy with|use of|within \d+ (?:days|weeks)/i.test(s))) t.priorTherapyExcluded = therapies;
+    else if (kind === "exclusion" && (priorCue || /\b(?:treatment with|therapy with|use of|within \d+ (?:days|weeks))/i.test(s))) t.priorTherapyExcluded = therapies;
   }
 
   return t;
@@ -398,7 +398,7 @@ export function profileBiomarkers(ids: string[], labels: Record<string, string>)
       const polarity = markerPolarity(label, name, re);
       if (polarity === "unclear") continue;
       const canonical = name === "HR-negative" ? "HR-positive" : name;
-      if (polarity === "negative" || (!polarity && /negative|wild[- ]?type|\bWT\b|loss|not detected/i.test(label) && !/positive/i.test(label))) absent.add(canonical);
+      if (polarity === "negative" || (!polarity && /\b(?:negative|wild[- ]?type|WT\b|loss|not detected)/i.test(label) && !/\bpositive/i.test(label))) absent.add(canonical);
       else present.add(canonical);
     }
   }

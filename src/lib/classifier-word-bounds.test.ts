@@ -3,11 +3,12 @@ import { graph } from "./graph";
 import type { Drug } from "./schema";
 import { classifyDrug } from "./checkpoints";
 import { modalityGroup } from "./modality-group";
-import { modalityClass as sideEffectClass } from "./side-effects";
+import { modalityClass as sideEffectClass, symptomGroup } from "./side-effects";
 import { modalityClass as companyClass } from "./company-score";
 import { buildBrowser } from "./kind-browser";
 import { engine } from "./modular";
 import { subgroupOf } from "./sequencing";
+import { tagCriterion } from "./eligibility";
 
 /**
  * Fragments that fired from the middle of a word and put a wrong label on a record (found by
@@ -77,5 +78,48 @@ describe("classifier patterns are word-bounded", () => {
     expect(subgroupOf("Advanced, endocrine-sensitive")).toBe("HR-positive");
     expect(subgroupOf("Metastatic, EGFR-mutant")).toBe("EGFR");
     expect(subgroupOf("Relapsed, menin inhibitor")).toBe("KMT2A");
+  });
+
+  it("checkpoints and side-effects reject mid-word fragments while keeping compounds", () => {
+    expect(classifyDrug({ ...drug("enzalutamide"), modality: "Intravenous infusion therapy", mechanism: "" })).not.toBe("fusion-protein");
+    expect(classifyDrug({ ...drug("enzalutamide"), modality: "Fc fusion protein", mechanism: "" })).toBe("fusion-protein");
+
+    expect(symptomGroup("Backbone chemotherapy")).not.toBe("Bone loss or fractures");
+    expect(symptomGroup("Bone pain")).toBe("Bone loss or fractures");
+    expect(symptomGroup("Noradrenaline reuptake inhibition")).not.toBe("Adrenal insufficiency");
+    expect(symptomGroup("Adrenal insufficiency")).toBe("Adrenal insufficiency");
+    expect(symptomGroup("Wheelchair use")).not.toBe("Hair loss");
+    expect(symptomGroup("Hair thinning")).toBe("Hair loss");
+    expect(symptomGroup("Metallic aftertaste")).toBe("Taste changes");
+    expect(sideEffectClass("TOPARP-A study regimen")).not.toBe("PARP inhibitor");
+    expect(sideEffectClass("Oral PARP inhibitor")).toBe("PARP inhibitor");
+  });
+
+  it("eligibility parser rejects mid-word fragments and keeps intended compounds", () => {
+    expect(tagCriterion("Untreated brain metastases", "inclusion").brainMets).toBeUndefined();
+    expect(tagCriterion("Treated and stable brain metastases", "inclusion").brainMets).toBe("allowed-if-treated");
+    expect(tagCriterion("Inactive brain metastases", "exclusion").brainMets).toBe("excluded");
+    expect(tagCriterion("Active brain metastases", "exclusion").brainMets).toBe("allowed-if-treated");
+    expect(tagCriterion("PrECOG 0102 study", "inclusion").ecog).toBeUndefined();
+    expect(tagCriterion("ECOG performance status 0 or 1", "inclusion").ecog).toEqual([0, 1]);
+    expect(tagCriterion("Prior treatment with mFOLFIRINOX", "inclusion").priorTherapyRequired).toContain("fluoropyrimidine");
+    expect(tagCriterion("Prior chemoradiotherapy", "inclusion").priorTherapyRequired).toContain("radiotherapy");
+    expect(tagCriterion("Prior chemoimmunotherapy", "inclusion").priorTherapyRequired).toContain("PD-1 / PD-L1 inhibitor");
+    expect(tagCriterion("Prior polychemotherapy", "inclusion").priorTherapyRequired).toContain("chemotherapy");
+    expect(tagCriterion("Prior chemohormonal therapy", "inclusion").priorTherapyRequired).toContain("endocrine therapy");
+    expect(tagCriterion("Prior aldoxorubicin", "inclusion").priorTherapyRequired).toContain("anthracycline");
+    expect(tagCriterion("Prior deulorlatinib", "inclusion").priorTherapyRequired).toContain("ALK TKI");
+    expect(tagCriterion("Prior guadecitabine", "inclusion").priorTherapyRequired).toContain("hypomethylating agent");
+    expect(tagCriterion("Prior nabpaclitaxel", "inclusion").priorTherapyRequired).toContain("taxane");
+    expect(tagCriterion("Chemorefractory disease after chemotherapy", "inclusion").priorTherapyRequired).toContain("chemotherapy");
+    expect(tagCriterion("No prior Yescarta or Piccart regimen", "exclusion").priorTherapyExcluded).toBeUndefined();
+    expect(tagCriterion("Prior CAR-T therapy", "exclusion").priorTherapyExcluded).toContain("CAR-T");
+  });
+
+  it("modular engine does not read irreversible as reversible or mid-word fragments as components", () => {
+    const byId = new Map(engine().formats.flatMap((f) => f.drugs).map((d) => [d.id, d]));
+    expect(byId.get("osimertinib")?.components.binding?.id).toBe("covalent");
+    expect(byId.get("bempegaldesleukin")?.components.cytokine?.id).toBe("il-2");
+    expect(byId.get("ropeginterferon-alfa-2b")?.components.cytokine?.id).toBe("ifn-alpha");
   });
 });

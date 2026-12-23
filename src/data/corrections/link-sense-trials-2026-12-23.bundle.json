@@ -1,0 +1,4232 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "link-sense-trials-2026-12-23",
+  "wave": "correction",
+  "entities": [
+    {
+      "id": "abx-ct-301",
+      "kind": "trial",
+      "name": "ABX-CT-301",
+      "aka": [],
+      "tldr": "In a crossover imaging study where every man had both PET/CT scans in randomised order, 18F-PSMA-1007 detected more sites of biochemical prostate cancer recurrence than 18F-fluorocholine against a 6-month expert-panel reference standard; clinical outcomes such as survival were not tested.",
+      "summary": "ABX-CT-301 was a prospective, open-label, multicentre crossover imaging trial conducted at 6 French centres. Every participant underwent both 18F-PSMA-1007 PET/CT and 18F-fluorocholine PET/CT within 24 to 240 hours, with only the order of the two scans randomised; there were no independent treatment arms. Three independent masked readers scored scans, and an independent three-specialist panel masked to PET/CT results established a composite standard of truth from clinical, imaging, biopsy, and PSA data over approximately 6 months (median follow-up 8.3 months).",
+      "status": "completed",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT04102553",
+          "url": "https://clinicaltrials.gov/study/NCT04102553"
+        },
+        {
+          "label": "PubMed Central PMC10071780",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10071780/"
+        },
+        {
+          "label": "JNM 2023",
+          "url": "https://doi.org/10.2967/jnumed.122.264743"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "prostate"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "psma-1007-f18"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-olivier-abx-ct-301-jnm-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov records 200 participants enrolled; the published report states 200 men consented across 6 French centres, 195 were randomised to scan order, 190 formed the intention-to-treat population (102 imaged with 18F-PSMA-1007 first and 88 with 18F-fluorocholine first), and 189 completed all follow-up (1 died 3.5 months after PET imaging and remained in the ITT set).",
+        "ClinicalTrials.gov (NCT04102553) evaluates F-18-PSMA-1007 (PSMA-1007 F-18)."
+      ],
+      "nct": "NCT04102553",
+      "phase": "3",
+      "setting": "Men in France with biochemical recurrence of prostate cancer after prior definitive therapy (prostatectomy, radiotherapy, or cryotherapy)",
+      "sponsor": "ABX advanced biochemical compounds GmbH",
+      "result": "Patient-level correct detection rates across masked readers were 0.82 (95% CI 0.78 to 0.86) for 18F-PSMA-1007 versus 0.65 (95% CI 0.60 to 0.71) for 18F-fluorocholine when undetermined findings were counted as positive (odds ratio 2.40, 95% CI 1.79 to 3.21; P < 0.0001), and 0.77 (95% CI 0.72 to 0.82) versus 0.57 (95% CI 0.51 to 0.62) when undetermined findings were counted as negative (odds ratio 2.61, 95% CI 1.97 to 3.46; P < 0.0001). No serious adverse events or drug-related adverse events occurred.",
+      "yearReported": 2023,
+      "enrolled": 200,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "masking": "open-label",
+        "stratifiedBy": [
+          "Study centre"
+        ]
+      },
+      "arms": [
+        {
+          "name": "18F-PSMA-1007 PET/CT first, then 18F-fluorocholine PET/CT within 24 to 240 hours",
+          "role": "experimental",
+          "n": 102,
+          "regimen": [
+            {
+              "agent": "18F-PSMA-1007",
+              "drugId": "psma-1007-f18"
+            }
+          ]
+        },
+        {
+          "name": "18F-fluorocholine PET/CT first, then 18F-PSMA-1007 PET/CT within 24 to 240 hours",
+          "role": "active-comparator",
+          "n": 88,
+          "regimen": [
+            {
+              "agent": "18F-fluorocholine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alliance-a091404",
+      "kind": "trial",
+      "name": "Alliance A091404",
+      "aka": [],
+      "tldr": "Alliance A091404 studied androgen receptor-positive salivary cancer.",
+      "summary": "This single-arm study of enzalutamide is closed to recruitment.",
+      "status": "active",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02749903"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "salivary-gland"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "enzalutamide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-ho-a091404-2022"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02749903) lists conditions including Salivary gland cancers."
+      ],
+      "nct": "NCT02749903",
+      "phase": "2",
+      "setting": "androgen receptor-positive salivary cancer",
+      "sponsor": "Alliance for Clinical Trials in Oncology",
+      "enrolled": 46,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "alliance-a221602",
+      "kind": "trial",
+      "name": "Alliance A221602",
+      "aka": [],
+      "tldr": "Alliance A221602 tested whether omitting an NK-1 receptor antagonist from a four-drug olanzapine-based antiemetic regimen preserved nausea control during highly emetogenic chemotherapy and did not meet non-inferiority.",
+      "summary": "Alliance A221602 was a double-blind, placebo-controlled phase 3 non-inferiority trial that randomly assigned 690 patients receiving highly emetogenic chemotherapy (predominantly women with breast cancer receiving adjuvant doxorubicin plus cyclophosphamide, plus patients receiving cisplatin) to a four-drug antiemetic regimen (5-HT3 antagonist, dexamethasone, olanzapine and intravenous fosaprepitant or aprepitant) or the same three-drug olanzapine regimen with placebo. Among 646 evaluable patients, omitting the NK-1 receptor antagonist resulted in a 7.4 percentage point lower rate of complete freedom from nausea over days 0 to 5 (one-sided 95% confidence upper limit 13.5%, exceeding the 10% non-inferiority margin).",
+      "status": "negative",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03578081",
+          "url": "https://clinicaltrials.gov/study/NCT03578081"
+        },
+        {
+          "label": "PubMed 37284847",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37284847/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "aprepitant",
+        "dexamethasone",
+        "ondansetron",
+        "palonosetron"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-navari-alliance-a221602-cinv-oncologist-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03578081) lists interventions including Palonosetron."
+      ],
+      "nct": "NCT03578081",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "Patients with malignant disease receiving intravenous highly emetogenic chemotherapy (single-day cisplatin or doxorubicin plus cyclophosphamide)",
+      "sponsor": "Alliance for Clinical Trials in Oncology / NCI",
+      "result": "Overall 0 to 120 hour freedom from nausea was 30% (97 of 320) without an NK-1 receptor antagonist versus 38% (123 of 326) with fosaprepitant or aprepitant (difference 7.4 percentage points, one-sided 95% CI upper limit 13.5 percentage points; non-inferiority P = 0.2443).",
+      "yearReported": 2023,
+      "enrolled": 690,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "double-blind",
+        "stratifiedBy": [
+          "Sex",
+          "Highly emetogenic chemotherapy regimen",
+          "5-HT3 receptor antagonist (ondansetron vs palonosetron)"
+        ],
+        "sites": 111
+      },
+      "arms": [
+        {
+          "name": "Olanzapine, 5-HT3 antagonist, dexamethasone plus placebo (3-drug regimen)",
+          "role": "experimental",
+          "n": 320
+        },
+        {
+          "name": "Olanzapine, 5-HT3 antagonist, dexamethasone plus fosaprepitant or aprepitant (4-drug regimen)",
+          "role": "active-comparator",
+          "n": 326
+        }
+      ]
+    },
+    {
+      "id": "amlsg-21-13",
+      "kind": "trial",
+      "name": "AMLSG 21-13",
+      "aka": [],
+      "tldr": "Researchers tested whether adding dasatinib to intensive chemotherapy could help keep leukaemia in remission.",
+      "summary": "Adults in Germany and Austria received induction and consolidation chemotherapy. The experimental group also received dasatinib during chemotherapy and as maintenance. The main outcome was event-free survival.",
+      "status": "completed",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02013648"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077477/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "aml"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "daunorubicin",
+        "cytarabine",
+        "dasatinib"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-amlsg-dasatinib-cbf"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02013648) lists interventions including Daunorubicin, Cytarabine."
+      ],
+      "nct": "NCT02013648",
+      "phase": "3",
+      "setting": "Newly diagnosed core-binding factor acute myeloid leukaemia",
+      "sponsor": "University of Ulm",
+      "result": "The trial found no clear improvement in event-free survival and more serious adverse events with dasatinib.",
+      "enrolled": 204,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "astral-2",
+      "kind": "trial",
+      "name": "ASTRAL-2",
+      "aka": [],
+      "tldr": "ASTRAL-2 compared guadecitabine against preselected physician treatment choice in relapsed or refractory acute myeloid leukaemia and did not improve overall survival.",
+      "summary": "ASTRAL-2 randomly assigned 302 patients with relapsed or refractory acute myeloid leukaemia after intensive chemotherapy to subcutaneous guadecitabine or a preselected treatment choice (77% low-intensity therapy, 21% high-intensity chemotherapy, 2% best supportive care). Enrolment stopped early on data monitoring committee recommendation for futility after 302 of the planned 404 participants entered.",
+      "status": "negative",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02920008",
+          "url": "https://clinicaltrials.gov/study/NCT02920008"
+        },
+        {
+          "label": "PubMed 38231126",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38231126/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "aml"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "cytarabine",
+        "azacitidine",
+        "decitabine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-roboz-astral-2-blood-adv-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02920008) lists interventions including Cytarabine, Azacitidine, Decitabine."
+      ],
+      "nct": "NCT02920008",
+      "phase": "3",
+      "setting": "Adults with relapsed or refractory acute myeloid leukaemia after prior intensive induction chemotherapy",
+      "sponsor": "Astex Pharmaceuticals",
+      "result": "Median overall survival was 6.4 months with guadecitabine versus 5.4 months with treatment choice (hazard ratio 0.88, 95% CI 0.67 to 1.14; log-rank P = 0.33).",
+      "yearReported": 2024,
+      "enrolled": 302,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label",
+        "stratifiedBy": [
+          "Preselected treatment choice intensity",
+          "ECOG performance status (0-1 vs 2)",
+          "Baseline cytogenetic risk",
+          "Geographic region"
+        ],
+        "sites": 98
+      },
+      "arms": [
+        {
+          "name": "Guadecitabine",
+          "role": "experimental",
+          "n": 148
+        },
+        {
+          "name": "Preselected physician treatment choice",
+          "role": "active-comparator",
+          "n": 154
+        }
+      ]
+    },
+    {
+      "id": "beat-aml-master-trial",
+      "kind": "trial",
+      "name": "Beat AML Master Trial",
+      "aka": [
+        "Beat AML",
+        "Beat AML Master Clinical Trial",
+        "LLS Beat AML"
+      ],
+      "tldr": "Most eligible older adults received a treatment assignment within a week of sample receipt. People chose whether to join the assigned study, so their longer survival cannot be attributed to genetic matching alone.",
+      "summary": "The Beat AML Master Trial opened in November 2016, sponsored by the Leukemia & Lymphoma Society through a dedicated company and led by John Byrd with Brian Druker's Beat AML research programme and Ross Levine among its scientific leaders. Patients aged 60 or older with suspected new acute myeloid leukaemia consent before diagnosis is confirmed; bone marrow is sent for cytogenetics and next-generation sequencing, and the aim is to return an assignment within seven days of sample receipt according to a hierarchy of mutations (FLT3, IDH1, IDH2, TP53, core-binding factor, NPM1 and others), each with its own phase 1b or 2 sub-study of a targeted drug such as gilteritinib, ivosidenib or enasidenib, often combined with azacitidine or later venetoclax.\n\nThe feasibility and early efficacy report in Nature Medicine in 2020 covered 487 people who consented to screening. Of 395 eligible patients, 374 received an assignment within seven days of sample receipt and 224 received treatment on the assigned study. From consent to screening, those treated on Beat AML arms had a median overall survival of 12.8 months compared with 3.9 months among patients who chose standard care, with the caveat that the comparison was not randomised. Sub-studies have since reported individually, including combinations for TP53-mutant and complex-karyotype disease, and the trial has expanded to include younger patients and new drug classes such as menin inhibitors.\n\nSome people who needed urgent treatment were ineligible. Nine patients died before assignment and 32 started treatment before assignment. The study cannot establish that waiting for genetic results is safe for everyone. Whether the individual sub-study drugs improve survival against modern standards such as azacitidine with venetoclax is being answered arm by arm.",
+      "status": "recruiting",
+      "asOf": "2026-12-13",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03013998",
+          "url": "https://clinicaltrials.gov/study/NCT03013998"
+        },
+        {
+          "label": "Burd et al., Nature Medicine 2020: precision medicine treatment in acute myeloid leukemia using prospective genomic profiling, feasibility and preliminary efficacy of the Beat AML Master Trial",
+          "url": "https://doi.org/10.1038/s41591-020-1089-8"
+        }
+      ],
+      "tags": [],
+      "related": [
+        "leukemia-lymphoma-society"
+      ],
+      "cancers": [
+        "aml"
+      ],
+      "sections": [],
+      "technologies": [
+        "cgp",
+        "idh-inhibitors",
+        "bcl2-inhibitors",
+        "kinase-inhibitors",
+        "menin-inhibitors"
+      ],
+      "targets": [],
+      "drugs": [
+        "azacitidine",
+        "venetoclax",
+        "gilteritinib",
+        "enasidenib",
+        "ivosidenib",
+        "pevonedistat"
+      ],
+      "companies": [],
+      "institutions": [
+        "osu-james",
+        "ohsu-knight",
+        "mskcc"
+      ],
+      "pathways": [],
+      "terms": [
+        "master-protocol",
+        "basket-umbrella-platform"
+      ],
+      "trials": [
+        "myelomatch"
+      ],
+      "people": [
+        "john-byrd",
+        "brian-druker",
+        "ross-levine"
+      ],
+      "bottlenecks": [
+        "b-trial-design"
+      ],
+      "keyPapers": [
+        "paper-burd-nat-med"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03013998) lists interventions including Pevonedistat."
+      ],
+      "nct": "NCT03013998",
+      "phase": "platform",
+      "setting": "Newly diagnosed acute myeloid leukaemia in patients aged 60 and over: cytogenetic and genomic results returned within seven days assign each patient to a mutation-defined sub-study of targeted therapy, alone or with azacitidine or venetoclax",
+      "sponsor": "Leukemia & Lymphoma Society (Beat AML, LLC)",
+      "participation": [
+        {
+          "nct": "NCT03013998",
+          "source": "https://clinicaltrials.gov/study/NCT03013998",
+          "fetchedAt": "2026-10-07T16:52:55.108Z",
+          "studySha256": "8b3f97d91b2cebe0f6a46254afba7e40bdab60409e18c3df49e4df5be67031b9",
+          "overallStatus": "RECRUITING",
+          "lastUpdatePosted": "2026-09-03",
+          "leadSponsor": "Beat AML, LLC",
+          "collaboratorCount": 3,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 3000,
+          "enrolmentType": "ESTIMATED",
+          "siteCount": 31,
+          "recruitingSiteCount": 13,
+          "countries": [
+            "United States"
+          ]
+        }
+      ],
+      "result": "Genomic assignment within seven days was feasible; patients treated on Beat AML sub-studies had median overall survival of 12.8 months against 3.9 months for those choosing standard care (non-randomised comparison).",
+      "started": "2016-11",
+      "yearReported": 2020,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Overall survival (non-randomised comparison)",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Beat AML sub-study treatment",
+              "value": 12.8
+            },
+            {
+              "name": "Standard of care by patient choice",
+              "value": 3.9
+            }
+          ],
+          "source": "https://doi.org/10.1038/s41591-020-1089-8"
+        }
+      ]
+    },
+    {
+      "id": "brex",
+      "kind": "trial",
+      "name": "BREX",
+      "aka": [],
+      "tldr": "A one-year supervised exercise programme did not change five-to-ten-year bone mineral density, while stopping an aromatase inhibitor at five years was linked with partial spinal bone recovery.",
+      "summary": "BREX randomly assigned 573 premenopausal and postmenopausal women with newly diagnosed early breast cancer to a one-year progressive supervised and home exercise programme or usual activity, with serial dual-energy X-ray absorptiometry bone scans out to ten years.",
+      "status": "mixed",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT00639210",
+          "url": "https://clinicaltrials.gov/study/NCT00639210"
+        },
+        {
+          "label": "PubMed 38561578",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38561578/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-blomqvist-brex-bmd-2024",
+        "paper-brex-quality-of-life-network-2022"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT00639210",
+      "phase": "3",
+      "setting": "Women aged 35 to 68 with early invasive breast cancer completing adjuvant chemotherapy or radiotherapy in Finland",
+      "sponsor": "Finnish Breast Cancer Group",
+      "result": "Among 372 women with ten-year bone scans, five-to-ten-year femoral neck and lumbar spine density changes did not differ between exercise and control arms; stopping an aromatase inhibitor at five years was associated with less femoral neck loss and a mean lumbar spine increase of 2.6%.",
+      "enrolled": 573,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label",
+        "stratifiedBy": [
+          "Study centre",
+          "Menopausal status",
+          "Postmenopausal endocrine treatment",
+          "Premenopausal age"
+        ],
+        "sites": 3
+      },
+      "arms": [
+        {
+          "name": "One-year supervised and home exercise programme",
+          "role": "experimental"
+        },
+        {
+          "name": "Habitual physical activity control",
+          "role": "active-comparator"
+        }
+      ]
+    },
+    {
+      "id": "ca209-6kp",
+      "kind": "trial",
+      "name": "CA209-6KP",
+      "aka": [],
+      "tldr": "The trial tested whether nivolumab added to chemotherapy before surgery could clear all living cancer cells from the tumour and nearby lymph nodes.",
+      "summary": "The phase 2 report describes randomisation to nivolumab or placebo with cisplatin and paclitaxel. Both groups could receive nivolumab after surgery for residual disease. The registry lists phases 2 and 3.",
+      "status": "negative",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Full text and appendices",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1186/s12943-025-02332-8"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT05213312",
+          "url": "https://clinicaltrials.gov/study/NCT05213312"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "esophageal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "cisplatin",
+        "paclitaxel",
+        "nivolumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-jiao-oesophageal-nivolumab-2025"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT05213312) lists conditions including Oesophageal cancer."
+      ],
+      "nct": "NCT05213312",
+      "phase": "2",
+      "setting": "Resectable, locally advanced squamous cell cancer of the oesophagus",
+      "result": "Complete pathological response occurred in 9 of 60 people assigned nivolumab and 4 of 30 assigned placebo.",
+      "yearReported": 2025,
+      "enrolled": 90,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "cecolin-ghana-bangladesh",
+      "kind": "trial",
+      "name": "Cecolin vaccine schedules in Ghana and Bangladesh",
+      "aka": [],
+      "tldr": "Girls who received two doses of Cecolin met the study’s antibody target with all three gaps between doses.",
+      "summary": "The trial compared three schedules of the bivalent vaccine against two doses of a quadrivalent vaccine six months apart. A fifth group received one dose of each vaccine. The trial measured antibodies and side effects.",
+      "status": "positive",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT04508309"
+        },
+        {
+          "label": "Lancet Infectious Diseases",
+          "url": "https://doi.org/10.1016/S1473-3099(25)00031-3"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "cervical"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "cecolin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "cecolin-antibody-response"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT04508309) lists conditions including Cervical cancer."
+      ],
+      "nct": "NCT04508309",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "Human papillomavirus vaccination in healthy girls aged 9 to 14 years",
+      "sponsor": "PATH",
+      "yearReported": 2025,
+      "enrolled": 1025,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "checkmate-7fl",
+      "kind": "trial",
+      "name": "CheckMate 7FL",
+      "aka": [],
+      "tldr": "Adding nivolumab to chemotherapy increased the chance of clearing invasive breast cancer before surgery.",
+      "summary": "The trial compared nivolumab and placebo alongside chemotherapy before surgery. The investigators stopped enrolment early and made pathological complete response the sole primary outcome. They assessed response in 510 of 521 randomised people. The trial had too few events to establish an effect on event-free survival. Two deaths in the nivolumab group were attributed to study drug toxicity.",
+      "status": "positive",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835735/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1038/s41591-024-03414-8"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT04109066",
+          "url": "https://clinicaltrials.gov/study/NCT04109066"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "nivolumab",
+        "paclitaxel",
+        "cyclophosphamide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "loi-checkmate-7fl"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT04109066) lists interventions including Paclitaxel / nab-paclitaxel, Cyclophosphamide."
+      ],
+      "nct": "NCT04109066",
+      "phase": "3",
+      "setting": "Before surgery for high-risk, early oestrogen receptor-positive, HER2-negative breast cancer",
+      "sponsor": "Bristol-Myers Squibb",
+      "result": "At surgery, 24.5% with nivolumab and 13.8% with placebo had no invasive cancer left in the breast or lymph nodes.",
+      "yearReported": 2025,
+      "enrolled": 521,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Pathological complete response",
+          "primary": true,
+          "unit": "percent",
+          "analysis": {
+            "n": 510,
+            "label": "Modified intention to treat"
+          },
+          "arms": [
+            {
+              "name": "Nivolumab plus neoadjuvant chemotherapy",
+              "n": 257,
+              "value": 24.5
+            },
+            {
+              "name": "Placebo plus neoadjuvant chemotherapy",
+              "n": 253,
+              "value": 13.8
+            }
+          ],
+          "p": "0.0021",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835735/"
+        }
+      ],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "double-blind",
+        "sites": 221
+      },
+      "arms": [
+        {
+          "name": "Nivolumab plus neoadjuvant chemotherapy",
+          "role": "experimental",
+          "n": 263
+        },
+        {
+          "name": "Placebo plus neoadjuvant chemotherapy",
+          "role": "placebo-comparator",
+          "n": 258
+        }
+      ]
+    },
+    {
+      "id": "chemoid-rgbm",
+      "kind": "trial",
+      "name": "ChemoID recurrent glioblastoma trial (CSCRGBM)",
+      "aka": [],
+      "tldr": "This trial tested whether choosing chemotherapy for recurrent glioblastoma with a laboratory test of cancer stem cells improved survival over physician-selected chemotherapy.",
+      "summary": "All enrolled patients underwent surgery or biopsy for recurrent glioblastoma and had tumour samples tested with the ChemoID assay. Patients were randomly assigned to chemotherapy guided by the assay or standard chemotherapy chosen by their physician from the same list of agents.",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03632135",
+          "url": "https://clinicaltrials.gov/study/NCT03632135"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213810/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "glioblastoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "temozolomide",
+        "lomustine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-chemoid-rgbm-crm-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03632135) lists interventions including Temozolomide, Lomustine (CCNU)."
+      ],
+      "nct": "NCT03632135",
+      "phase": "3",
+      "setting": "Recurrent glioblastoma after surgical resection or biopsy",
+      "result": "Enrolment stopped at the first interim analysis for efficacy. Overall survival and progression-free survival were longer in the assay-guided group in both the interim per-protocol analysis and the 78-patient intention-to-treat analysis.",
+      "enrolled": 78,
+      "enrolledBasis": "randomised",
+      "enrolledNote": "123 patients were screened across 13 US sites; 78 were randomised and analysed in the intention-to-treat population, and 50 were analysed in the prespecified interim per-protocol analysis after which enrolment stopped for efficacy.",
+      "outcomes": []
+    },
+    {
+      "id": "destiny-breast04",
+      "kind": "trial",
+      "name": "DESTINY-Breast04",
+      "aka": [],
+      "tldr": "DESTINY-Breast04 compared trastuzumab deruxtecan with chemotherapy in previously treated HER2-low metastatic breast cancer. Its results concern the enrolled score categories and clinical setting.",
+      "summary": "DESTINY-Breast04 (NCT03734029) randomised 557 patients with HER2-low metastatic breast cancer after one or two prior lines of chemotherapy: 494 were hormone receptor-positive and 63 hormone receptor-negative at randomisation. HER2-low meant IHC 1+ or IHC 2+/ISH-negative. The primary endpoint was progression-free survival in the hormone receptor-positive cohort; key secondary endpoints included overall-population progression-free survival and overall survival. The 2022 report showed longer progression-free and overall survival with trastuzumab deruxtecan.\n\nThe study did not randomize IHC 0 tumours and does not establish a universal HER2-expression floor, biological category or eligibility for everyone with HER2-negative disease. Exploratory hormone receptor-negative analyses use their specified efficacy populations, distinct from the randomised stratification count. The later Nature Medicine report and current drug label are separate dated sources, not interchangeable versions of the original result.",
+      "status": "positive",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03734029",
+          "url": "https://clinicaltrials.gov/study/NCT03734029"
+        },
+        {
+          "label": "DESTINY-Breast04 long-term survival (Nature Medicine 2025)",
+          "url": "https://doi.org/10.1038/s41591-025-03981-4"
+        },
+        {
+          "label": "NICE TA1197 (7 October 2026): recommended",
+          "url": "https://www.nice.org.uk/guidance/ta1197"
+        },
+        {
+          "label": "NICE TA992 (29 July 2024): not recommended, replaced by TA1197",
+          "url": "https://www.nice.org.uk/guidance/ta992"
+        },
+        {
+          "label": "Original 2022 report: methods, Table 2 and analysis-population footnotes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10561652/"
+        },
+        {
+          "label": "Original publication identity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35665782/"
+        },
+        {
+          "label": "Later 32-month-follow-up report",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41062831/"
+        },
+        {
+          "label": "Current U.S. ENHERTU indication and study context",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"
+        },
+        {
+          "label": "HER2-Ultralow: Prevalence, Characteristics, and Treatment Choices Among Advanced Breast Cancer Patients With Tumors Initially Scored as IHC 0.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42340017/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-hr-positive",
+        "tnbc",
+        "her2-low-metastatic-breast-cancer",
+        "tnbc-metastatic"
+      ],
+      "sections": [],
+      "technologies": [
+        "adc",
+        "topoisomerase-inhibitors"
+      ],
+      "targets": [],
+      "drugs": [
+        "trastuzumab-deruxtecan"
+      ],
+      "companies": [
+        "daiichi-sankyo",
+        "astrazeneca"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "her2-low"
+      ],
+      "trials": [],
+      "people": [
+        "shanu-modi"
+      ],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-destiny-breast04-pro-2025",
+        "paper-destiny-breast04-asian-subgroup-yamashita-2024",
+        "paper-schettini-her2-low-features-npj-breast-cancer-2021",
+        "paper-destiny-breast04-nejm-2022",
+        "paper-destiny-breast04-nat-med-2025-update"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "The original paper’s hormone receptor-negative efficacy table uses 40 versus 18 patients, while 63 were classified hormone receptor-negative at randomisation. For primary and key secondary intention-to-treat analyses, status came from the interactive response system at randomisation, including mis-stratified patients; other analyses used electronic data corrected for mis-stratification. Preserve the endpoint-specific denominator.",
+        "The original 2022 report gives overall-population progression-free survival of 9.9 versus 5.1 months, hazard ratio 0.50, and overall survival of 23.4 versus 16.8 months, hazard ratio 0.64. The primary endpoint was progression-free survival in the hormone receptor-positive cohort; the hormone receptor-negative analyses were exploratory, not a separately powered trial. Keep these original overall-population results distinct from subgroup estimates and later follow-up. They do not answer a postoperative question or compare T-DXd directly with another ADC.",
+        "At randomisation, 63 of 557 patients were hormone receptor-negative. The original exploratory efficacy table uses 40 versus 18 such patients: progression-free survival 8.5 versus 2.9 months, hazard ratio 0.46. The paper distinguishes receptor-status data at randomisation from corrected data used in other analyses. Separately, the 2025 report with median follow-up 32.0 months gives overall-population survival of 22.9 versus 16.8 months, hazard ratio 0.69; this is not a hormone receptor-negative subgroup estimate. The original 2022 study reported drug-related interstitial lung disease or pneumonitis in 12.1 percent, with 0.8 percent grade 5 events. UK sites (registry, 7): Royal Cornwall Truro, Queen Mary University of London, University College London Hospitals, Royal Free, Western General Edinburgh, Nottingham City, Royal Surrey Guildford. England: NICE TA992 (29 July 2024) did not recommend the drug for HER2-low disease; TA1197 (7 October 2026), which updates and replaces it, recommends it.",
+        "ClinicalTrials.gov (NCT03734029) lists interventions including Eribulin."
+      ],
+      "nct": "NCT03734029",
+      "phase": "3",
+      "setting": "HER2-low metastatic breast cancer after chemotherapy: T-DXd vs chemotherapy",
+      "sponsor": "Daiichi Sankyo / AstraZeneca",
+      "participation": [
+        {
+          "nct": "NCT03734029",
+          "source": "https://clinicaltrials.gov/study/NCT03734029",
+          "fetchedAt": "2026-10-07T16:53:07.935Z",
+          "studySha256": "336253125c5537640ff7b627e23053ae19d6318270c8c01f9b7a889853d0a067",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2026-09-28",
+          "leadSponsor": "Daiichi Sankyo",
+          "collaboratorCount": 2,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 557,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 208,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Austria",
+            "Belgium",
+            "Canada",
+            "China",
+            "France",
+            "Germany",
+            "Greece",
+            "Hungary",
+            "Israel",
+            "Italy",
+            "Japan",
+            "Portugal",
+            "Russia",
+            "South Korea",
+            "Spain",
+            "Sweden",
+            "Switzerland",
+            "Taiwan",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "result": "At 32 months of median follow-up, overall survival was 22.9 versus 16.8 months across all patients (hazard ratio 0.69, 95% CI 0.55 to 0.86).",
+      "started": "2018-12-27",
+      "startedType": "actual",
+      "yearReported": 2022,
+      "enrolled": 557,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Progression-free survival, HR+ cohort (BICR)",
+          "primary": true,
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Trastuzumab deruxtecan",
+              "n": 331,
+              "value": 10.1
+            },
+            {
+              "name": "Chemotherapy (TPC)",
+              "n": 163,
+              "value": 5.4
+            }
+          ],
+          "hr": 0.51,
+          "ci": [
+            0.4,
+            0.64
+          ],
+          "p": "<0.001",
+          "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2203690"
+        },
+        {
+          "endpoint": "Overall survival, all patients at 32 months of median follow-up",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Trastuzumab deruxtecan",
+              "n": 373,
+              "value": 22.9
+            },
+            {
+              "name": "Chemotherapy (TPC)",
+              "n": 184,
+              "value": 16.8
+            }
+          ],
+          "hr": 0.69,
+          "ci": [
+            0.55,
+            0.86
+          ],
+          "source": "https://doi.org/10.1038/s41591-025-03981-4"
+        },
+        {
+          "endpoint": "Progression-free survival, HR-negative (TNBC) cohort",
+          "unit": "months",
+          "arms": [
+            {
+              "name": "Trastuzumab deruxtecan",
+              "n": 40,
+              "value": 8.5,
+              "note": "Exploratory cohort"
+            },
+            {
+              "name": "Chemotherapy (TPC)",
+              "n": 18,
+              "value": 2.9
+            }
+          ],
+          "hr": 0.46,
+          "ci": [
+            0.24,
+            0.89
+          ],
+          "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa2203690"
+        }
+      ],
+      "replication": "Confirmed and extended by DESTINY-Breast06 (HER2-low and ultralow, chemotherapy-naive) with a near-identical PFS hazard ratio."
+    },
+    {
+      "id": "eortc-1206",
+      "kind": "trial",
+      "name": "EORTC 1206",
+      "aka": [],
+      "tldr": "EORTC 1206 studied androgen receptor-positive salivary cancer.",
+      "summary": "Only the group without previous chemotherapy was randomised between chemotherapy and triptorelin with bicalutamide. The registry and conference report differ on enrolment.",
+      "status": "completed",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01969578"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "salivary-gland"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "triptorelin",
+        "bicalutamide",
+        "cisplatin",
+        "doxorubicin",
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-licitra-eortc-1206-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01969578) lists conditions including Salivary gland cancers and interventions including Cisplatin, Doxorubicin, Carboplatin, Paclitaxel / nab-paclitaxel."
+      ],
+      "nct": "NCT01969578",
+      "phase": "2",
+      "setting": "androgen receptor-positive salivary cancer",
+      "sponsor": "European Organisation for Research and Treatment of Cancer",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "eortc-30962",
+      "kind": "trial",
+      "name": "EORTC 30962",
+      "aka": [],
+      "tldr": "EORTC 30962 studied BCG dose and duration for intermediate-risk and high-risk papillary bladder cancer.",
+      "summary": "The study compared full and reduced doses and shorter and longer maintenance. The recurrence benefit of longer maintenance appeared in high-risk disease at full dose.",
+      "status": "completed",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00002990"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "non-muscle-invasive-bladder-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "bcg-intravesical"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-eortc-30962-maintenance-2013"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00002990) lists interventions including Intravesical BCG."
+      ],
+      "nct": "NCT00002990",
+      "phase": "3",
+      "setting": "BCG dose and duration for intermediate-risk and high-risk papillary bladder cancer",
+      "sponsor": "European Organisation for Research and Treatment of Cancer",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "g-pcnsl-sg-1",
+      "kind": "trial",
+      "name": "G-PCNSL-SG-1",
+      "aka": [],
+      "tldr": "The trial could not establish that leaving out radiation preserved survival.",
+      "summary": "The publications describe a phase 3 trial, while the registry labels it phase 4. The trial tested whether omitting radiation preserved overall survival. It did not establish non-inferiority.",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00153530"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20970380/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25716362/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "primary-cns-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "methotrexate",
+        "cytarabine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-pcnsl-g-pcnsl-sg-1",
+        "paper-pcnsl-g-pcnsl-sg-1-follow-up"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00153530) describes salvage therapy with AraC (cytarabine)."
+      ],
+      "nct": "NCT00153530",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "Whole-brain radiotherapy after methotrexate-based treatment",
+      "result": "In the final analysis of 320 people treated according to plan, median survival was 35.6 months with radiation and 37.1 months without it.",
+      "yearReported": 2010,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "gastripec-i",
+      "kind": "trial",
+      "name": "GASTRIPEC-I",
+      "aka": [
+        "GASTRIPEC",
+        "EudraCT 2006-006088-22"
+      ],
+      "tldr": "Adding heated chemotherapy inside the abdomen during surgery did not lengthen overall survival, though progression-free survival and distant metastasis-free survival were longer.",
+      "summary": "GASTRIPEC-I was an open-label German phase 3 trial comparing perioperative chemotherapy plus cytoreductive surgery with or without hyperthermic intraperitoneal mitomycin C and cisplatin. Recruitment closed early at 105 of 180 planned patients because of slow accrual, and 55 patients stopped study treatment before surgery, mostly because the cancer progressed.",
+      "status": "negative",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02158988",
+          "url": "https://clinicaltrials.gov/study/NCT02158988"
+        },
+        {
+          "label": "Full text at PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "mitomycin",
+        "cisplatin",
+        "epirubicin",
+        "oxaliplatin",
+        "capecitabine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-gastripec-i-hipec-gastric-jco-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02158988) lists interventions including Epirubicin, Oxaliplatin, Capecitabine."
+      ],
+      "nct": "NCT02158988",
+      "phase": "3",
+      "setting": "Perioperative chemotherapy and cytoreductive surgery with or without hyperthermic intraperitoneal chemotherapy for gastric or gastro-oesophageal junction cancer with synchronous peritoneal metastases",
+      "sponsor": "Charite University, Berlin, Germany",
+      "result": "Median overall survival was 14.9 months in both arms (Fleming-Harrington P = 0.1647; adjusted hazard ratio 0.72, 95% confidence interval 0.39 to 1.32). Median progression-free survival was 7.1 versus 3.5 months (P = 0.0472) and other distant metastasis-free survival was 10.2 versus 9.2 months (P = 0.0286).",
+      "yearReported": 2024,
+      "enrolled": 105,
+      "enrolledBasis": "randomised",
+      "enrolledNote": "ClinicalTrials.gov lists 105 participants (actual) under NCT02158988, read on 22 December 2026; the published report gives 105.",
+      "outcomes": []
+    },
+    {
+      "id": "geicam-2003-02",
+      "kind": "trial",
+      "name": "GEICAM/2003-02",
+      "aka": [],
+      "tldr": "This trial compared two chemotherapy schedules after breast cancer surgery. One included weekly paclitaxel.",
+      "summary": "The trial measured disease-free survival. A separate analysis examined how symptoms and daily functioning changed together among women who completed questionnaires before and after chemotherapy.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00129389"
+        },
+        {
+          "label": "Full report",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653878/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "fluorouracil",
+        "doxorubicin",
+        "cyclophosphamide",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-geicam-2003-02-symptom-patterns"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00129389) lists interventions including Fluorouracil (5-FU), Doxorubicin, Cyclophosphamide."
+      ],
+      "nct": "NCT00129389",
+      "phase": "3",
+      "setting": "Chemotherapy after surgery for high-risk, node-negative early breast cancer",
+      "enrolled": 1925,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "masking": "open-label"
+      },
+      "arms": [
+        {
+          "name": "FAC",
+          "role": "active-comparator",
+          "description": "Six cycles of fluorouracil, doxorubicin and cyclophosphamide.",
+          "n": 974
+        },
+        {
+          "name": "FAC followed by weekly paclitaxel",
+          "role": "experimental",
+          "description": "Four cycles of fluorouracil, doxorubicin and cyclophosphamide followed by eight weeks of paclitaxel.",
+          "n": 951
+        }
+      ]
+    },
+    {
+      "id": "greccar-2",
+      "kind": "trial",
+      "name": "GRECCAR 2",
+      "aka": [],
+      "tldr": "GRECCAR 2 compared local excision with total mesorectal excision in good clinical responders after chemoradiotherapy for low rectal cancer; the primary trial found no superiority on its two-year composite endpoint, while a post-hoc as-treated analysis reported lower surgical morbidity after local excision alone.",
+      "summary": "GRECCAR 2 enrolled 186 patients with clinical T2 or T3 low rectal cancer at 15 French centres and randomly assigned 148 good clinical responders after neoadjuvant chemoradiotherapy to local excision or total mesorectal excision (145 analysed by intention to treat). Patients in the local excision arm with ypT2 to ypT3 or R1 pathology underwent completion total mesorectal excision. The primary report showed no superiority of local excision on the two-year composite endpoint, while the 2021 post-hoc analysis compared early and late morbidity by surgery received.",
+      "status": "completed",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full report (morbidity analysis)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183183/"
+        },
+        {
+          "label": "NCT00427375",
+          "url": "https://clinicaltrials.gov/study/NCT00427375"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-greccar-2-morbidity-bjs-open-2021"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT00427375",
+      "phase": "3",
+      "setting": "Downstaged T2 to T3 low rectal cancer after neoadjuvant chemoradiotherapy",
+      "sponsor": "University Hospital, Bordeaux",
+      "result": "The primary GRECCAR 2 trial showed no superiority of local excision over total mesorectal excision on its two-year composite outcome (56% vs 48%, P = 0.43); a post-hoc as-treated analysis reported lower early and late surgical morbidity after local excision alone than after primary or completion total mesorectal excision.",
+      "enrolled": 148,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "hamilton-mini-mtx",
+      "kind": "trial",
+      "name": "Hamilton’s transplant trial",
+      "aka": [],
+      "tldr": "Fewer people developed severe mouth sores with reduced-dose methotrexate plus mycophenolate. Severe acute graft-versus-host disease was numerically more frequent, with substantial uncertainty.",
+      "summary": "Both groups received tacrolimus. Severe mouth sores occurred in 27 of 47 people on reduced-dose methotrexate plus mycophenolate and 40 of 49 on full-dose methotrexate. Severe acute graft-versus-host disease occurred in an estimated 13% versus 4%. The abstract describes 96 as randomised. Results report 101 randomised and 96 analysed.",
+      "status": "mixed",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "NCT01951885",
+          "url": "https://clinicaltrials.gov/study/NCT01951885"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440463/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37352262/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "aml",
+        "non-hodgkin-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "methotrexate"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-hamilton-mini-mtx-hamilton-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01951885) lists conditions including Non-Hodgkin lymphoma (all types)."
+      ],
+      "nct": "NCT01951885",
+      "phase": "3",
+      "setting": "blood cancers treated with a matched donor transplant",
+      "sponsor": "Case Comprehensive Cancer Center",
+      "result": "Fewer people developed severe mouth sores with reduced-dose methotrexate plus mycophenolate. Severe acute graft-versus-host disease was numerically more frequent, with substantial uncertainty.",
+      "started": "2014-07",
+      "enrolled": 101,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "haplo-cord-aml",
+      "kind": "trial",
+      "name": "Haplo-cord HCT versus haplo-HCT in adult AML",
+      "aka": [],
+      "tldr": "A Chinese multicentre phase 3 trial showing that coinfusing an unrelated cord blood unit with a haploidentical stem cell graft improved 3-year overall survival and reduced relapse in adult acute myeloid leukaemia.",
+      "summary": "Between June 2017 and June 2021, 268 adults aged 18 to 60 years with acute myeloid leukaemia preparing for myeloablative busulfan-cyclophosphamide plus anti-thymocyte globulin haploidentical haematopoietic cell transplantation were randomly assigned to receive an unrelated cord blood unit 8 hours before the haploidentical graft (haplo-cord HCT, n = 134) or haploidentical transplantation alone (haplo-HCT, n = 134). The primary endpoint was 3-year overall survival.",
+      "status": "positive",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03719534",
+          "url": "https://clinicaltrials.gov/study/NCT03719534"
+        },
+        {
+          "label": "PubMed 38705885",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38705885/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "aml"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "busulfan",
+        "cyclophosphamide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-haplo-cord-aml-sttt-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT03719534",
+      "phase": "3",
+      "setting": "Adults aged 18 to 60 years with acute myeloid leukaemia (excluding acute promyelocytic leukaemia) undergoing myeloablative haploidentical stem cell transplantation across five centres in China",
+      "sponsor": "The First Affiliated Hospital of Soochow University",
+      "result": "At a median follow-up of 36.5 months, 3-year overall survival was 80.5% with haplo-cord HCT versus 67.8% with haplo-HCT (hazard ratio 0.54, 95% CI 0.33 to 0.89; P = 0.013), 3-year progression-free survival was 70.3% versus 57.6% (hazard ratio 0.59, 95% CI 0.39 to 0.89), and 3-year cumulative incidence of relapse was 12.1% versus 30.3%.",
+      "yearReported": 2024,
+      "enrolled": 268,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label"
+      },
+      "arms": [
+        {
+          "name": "Haploidentical HCT plus unrelated cord blood coinfusion (haplo-cord HCT)",
+          "role": "experimental",
+          "n": 134
+        },
+        {
+          "name": "Haploidentical HCT alone (haplo-HCT)",
+          "role": "active-comparator",
+          "n": 134
+        }
+      ]
+    },
+    {
+      "id": "ht-pab",
+      "kind": "trial",
+      "name": "HT-PAB",
+      "aka": [
+        "OOTR-N016/KBCRN-B-003/HT-PAB"
+      ],
+      "tldr": "Adding palbociclib to hormone treatment before surgery did not improve the first risk score the researchers tested.",
+      "summary": "The researchers compared risk categories in tissue collected at surgery. They found no clear shift in the preoperative endocrine prognostic index. Under the study plan that meant they could only describe the second score, EPclin.",
+      "status": "negative",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT03969121"
+        },
+        {
+          "label": "Published report",
+          "url": "https://doi.org/10.1530/ERC-24-0353"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "palbociclib",
+        "letrozole",
+        "tamoxifen"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "ueno-neoadjuvant-palbociclib"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03969121) lists interventions including Tamoxifen."
+      ],
+      "nct": "NCT03969121",
+      "phase": "3",
+      "setting": "Palbociclib or placebo with endocrine therapy before surgery for operable hormone receptor-positive, HER2-negative breast cancer",
+      "sponsor": "Kyoto Breast Cancer Research Network",
+      "result": "Among 126 patients with evaluable samples, the one-sided P value for the distribution of the first score was 0.563.",
+      "yearReported": 2025,
+      "enrolled": 141,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "ibsr-brca-israel",
+      "kind": "trial",
+      "name": "Inquiry-Based Stress Reduction for Women With BRCA Variants (NCT03162276)",
+      "aka": [],
+      "tldr": "A 12-week inquiry-based stress reduction programme improved psychological well-being and sleep quality compared with standard surveillance alone in cancer-free Israeli women carrying BRCA1 or BRCA2 variants.",
+      "summary": "Single-centre randomised clinical trial at Sheba Medical Center in Israel enrolling 100 women aged 25 to 70 years with pathogenic BRCA1 or BRCA2 germline variants and no personal history of cancer. Participants were randomised 1:1 to a 12-week group inquiry-based stress reduction programme plus standard surveillance or standard surveillance alone, with 91 completing all assessments through 12 weeks post-intervention. All six Ryff psychological well-being subscales and Pittsburgh Sleep Quality Inventory scores improved more in the intervention arm.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Primary report (JAMA Network Open 2021)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8715352/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT03162276"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "ovarian"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-landau-ibsr-brca-jno-2021"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03162276) lists conditions including Ovarian cancer."
+      ],
+      "nct": "NCT03162276",
+      "phase": "not-applicable",
+      "setting": "Cancer-free women aged 25 to 70 years carrying pathogenic BRCA1 or BRCA2 germline variants undergoing routine surveillance at Meirav Breast Center, Sheba Medical Center, Israel",
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label"
+      },
+      "arms": [
+        {
+          "name": "Inquiry-based stress reduction plus standard surveillance",
+          "role": "experimental",
+          "n": 50
+        },
+        {
+          "name": "Standard surveillance control",
+          "role": "active-comparator",
+          "n": 50
+        }
+      ]
+    },
+    {
+      "id": "kaart",
+      "kind": "trial",
+      "name": "KAART",
+      "aka": [],
+      "tldr": "Chemotherapy added to HIV treatment shrank more sarcomas; survival was the same at one year.",
+      "summary": "Open-label randomised trial of antiretroviral therapy with or without chemotherapy.",
+      "status": "positive",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT00380770",
+          "url": "https://clinicaltrials.gov/study/NCT00380770"
+        },
+        {
+          "label": "J Acquir Immune Defic Syndr 2012",
+          "url": "https://doi.org/10.1097/QAI.0b013e318251aedd"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "kaposi-sarcoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "doxorubicin",
+        "bleomycin",
+        "vincristine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-kaart-haart-chemotherapy-kaposi-jaids-2012"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00380770) lists interventions including Doxorubicin, Bleomycin, Vincristine."
+      ],
+      "nct": "NCT00380770",
+      "phase": "4",
+      "setting": "HIV-associated Kaposi sarcoma not needing urgent chemotherapy, no previous antiretroviral therapy, South Africa",
+      "sponsor": "University of KwaZulu",
+      "result": "12-month response 39% with antiretroviral therapy and 66% with chemotherapy added (P = 0.005); no survival difference (P = 0.49).",
+      "started": "2003-01",
+      "yearReported": 2012,
+      "enrolled": 112,
+      "enrolledBasis": "registry",
+      "outcomes": [
+        {
+          "endpoint": "Response at 12 months",
+          "primary": true,
+          "unit": "%",
+          "arms": [
+            {
+              "name": "Antiretroviral therapy",
+              "n": 59,
+              "value": 39
+            },
+            {
+              "name": "Antiretroviral therapy and chemotherapy",
+              "n": 53,
+              "value": 66
+            }
+          ],
+          "p": "0.005",
+          "source": "https://doi.org/10.1097/QAI.0b013e318251aedd"
+        }
+      ]
+    },
+    {
+      "id": "kcsg-co09-07",
+      "kind": "trial",
+      "name": "KCSG CO09-07",
+      "aka": [],
+      "tldr": "People who took oxaliplatin for less time reported less nerve damage. Both groups continued the other chemotherapy for six months.",
+      "summary": "The shorter course met the trial’s overall limit for an acceptable loss in disease-free survival. The investigators counted time from surgery. They could not establish this result separately for either stage III risk group or for high-risk stage II disease.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671755/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1200/JCO.21.02962"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35772045/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01092481"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "oxaliplatin",
+        "capecitabine",
+        "fluorouracil"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "kcsg-co09-07-duration"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01092481) tests modified FOLFOX-6 or CAPOX (capecitabine and oxaliplatin)."
+      ],
+      "nct": "NCT01092481",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "After surgery for high-risk stage II or stage III colon cancer",
+      "yearReported": 2022,
+      "enrolled": 1788,
+      "enrolledBasis": "randomised",
+      "enrolledNote": "ClinicalTrials.gov lists 1,580 participants (actual) under NCT01092481, read on 22 December 2026; the published report gives 1,788.",
+      "outcomes": [],
+      "arms": [
+        {
+          "name": "Oxaliplatin for 6 months",
+          "role": "active-comparator",
+          "n": 895
+        },
+        {
+          "name": "Oxaliplatin for 3 months",
+          "role": "experimental",
+          "n": 893
+        }
+      ]
+    },
+    {
+      "id": "mecca",
+      "kind": "trial",
+      "name": "MECCA",
+      "aka": [],
+      "tldr": "Researchers tested whether adding daily low-dose capecitabine to hormone therapy could delay breast cancer progression.",
+      "summary": "The open-label trial in China compared continuous capecitabine plus an aromatase inhibitor with an aromatase inhibitor alone. Investigators assessed progression.",
+      "status": "completed",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02767661",
+          "url": "https://clinicaltrials.gov/study/NCT02767661"
+        },
+        {
+          "label": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11974638/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "capecitabine",
+        "anastrozole",
+        "letrozole",
+        "exemestane"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-mecca-capecitabine"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02767661) lists interventions including Anastrozole, Letrozole (and other aromatase inhibitors), Exemestane."
+      ],
+      "nct": "NCT02767661",
+      "phase": "3",
+      "setting": "First-line treatment for hormone receptor-positive, HER2-negative metastatic breast cancer",
+      "sponsor": "Sun Yat-sen University",
+      "result": "In the 254 women analysed, median progression-free survival was 20.9 months with the combination and 11.9 months with an aromatase inhibitor alone.",
+      "enrolled": 263,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "meqapag",
+      "kind": "trial",
+      "name": "MEQAPAG",
+      "aka": [],
+      "tldr": "The trial found no clear improvement in quality of life with melatonin. Few participants completed both questionnaires.",
+      "summary": "Researchers compared daily melatonin with placebo alongside cancer treatment. They stopped the trial early because the planned review suggested little chance of detecting a meaningful difference.",
+      "status": "negative",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Ginzac and colleagues, 2025",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12836914/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02454855"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-meqapag-melatonin-quality-of-life"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT02454855",
+      "phase": "3",
+      "setting": "Adults aged 70 or older starting a new course of systemic therapy for advanced or metastatic solid tumours",
+      "result": "Of 123 people enrolled, 97 were randomised and 55 completed both questionnaires in the analysis of change over three months.",
+      "yearReported": 2025,
+      "enrolled": 123,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "double-blind",
+        "stratifiedBy": [
+          "Performance status",
+          "Cancer type",
+          "Centre"
+        ],
+        "designType": "parallel"
+      },
+      "arms": [
+        {
+          "name": "Melatonin",
+          "role": "experimental",
+          "n": 51,
+          "regimen": [
+            {
+              "agent": "Sustained-release melatonin",
+              "dose": "2 mg",
+              "route": "oral",
+              "schedule": "Once daily before bedtime",
+              "duration": "90 days"
+            }
+          ]
+        },
+        {
+          "name": "Placebo",
+          "role": "placebo-comparator",
+          "n": 46,
+          "regimen": [
+            {
+              "agent": "Placebo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myeloma-xi",
+      "kind": "trial",
+      "name": "Myeloma XI",
+      "aka": [
+        "MyXI"
+      ],
+      "tldr": "Myeloma XI compared treatments for people newly diagnosed with myeloma, including treatments to keep the disease under control after the first course.",
+      "summary": "The trial included several randomised comparisons of initial and maintenance treatments. A later study looked at early relapse among people who had a stem cell transplant and were assigned to lenalidomide maintenance. That study compared risk groups within one treatment group.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01554852"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824701/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1182/blood.2025029987"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40834881/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "multiple-myeloma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "lenalidomide",
+        "thalidomide",
+        "carfilzomib",
+        "bortezomib"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-beer-myeloma-xi-early-relapse"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01554852) lists interventions including Carfilzomib, Bortezomib."
+      ],
+      "nct": "NCT01554852",
+      "phase": "3",
+      "setting": "Initial and maintenance treatment for newly diagnosed multiple myeloma",
+      "sponsor": "University of Leeds",
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT01554852",
+          "url": "https://clinicaltrials.gov/study/NCT01554852"
+        }
+      ]
+    },
+    {
+      "id": "nct00036569",
+      "kind": "trial",
+      "name": "Pegylated interferon alfa-2b after radiotherapy for diffuse intrinsic pontine glioma (National Cancer Institute phase 2)",
+      "aka": [
+        "02-C-0193",
+        "PEG-Intron in diffuse pontine glioma"
+      ],
+      "tldr": "Weekly low-dose interferon injections after radiotherapy were tested in 32 children with diffuse intrinsic pontine glioma. Two-year survival was 14 per cent, not better than radiotherapy alone, although the time before the tumour grew again was longer than in other trials of the period.",
+      "summary": "A single-centre phase 2 study at the National Cancer Institute. Thirty-two children (median age 5.3 years) received a median of seven cycles of pegylated interferon alfa-2b at 0.3 micrograms per kilogram weekly. The primary aim was to compare two-year survival with a historical group given radiotherapy alone.\n\nTwo-year survival was 14 per cent, not significantly better than the historical group. Median time to progression was 7.8 months, which the authors set against about 5 months in recent trials in similar patients. The treatment was well tolerated and parent-reported quality-of-life scores did not fall in the patients tested.",
+      "status": "negative",
+      "asOf": "2026-11-30",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT00036569",
+          "url": "https://clinicaltrials.gov/study/NCT00036569"
+        }
+      ],
+      "tags": [
+        "dipg-evidence"
+      ],
+      "related": [
+        "dipg-roadmap"
+      ],
+      "cancers": [
+        "dipg-dmg"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "peginterferon-alfa-2b"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-warren-pegylated-interferon-alfa-2b-dipg-cancer-2012"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00036569) evaluates pegylated interferon alfa-2b (peginterferon alfa-2b)."
+      ],
+      "nct": "NCT00036569",
+      "phase": "2",
+      "setting": "Children with diffuse intrinsic pontine glioma, given weekly low-dose pegylated interferon alfa-2b under the skin starting 2 to 10 weeks after radiotherapy, until progression",
+      "sponsor": "National Cancer Institute (NCI)",
+      "result": "Two-year survival 14 per cent in 32 children, not significantly better than a historical radiotherapy-alone cohort; median time to progression 7.8 months.",
+      "started": "2002-05",
+      "yearReported": 2012,
+      "enrolled": 32,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct02284139",
+      "kind": "trial",
+      "name": "Epidermal growth factor ointment for EGFR inhibitor-related skin toxicities",
+      "aka": [],
+      "tldr": "In a double-blind pilot phase 3 trial, topical epidermal growth factor ointment produced higher skin toxicity response rates and larger Skindex-16 quality-of-life improvements than placebo.",
+      "summary": "Patients with grade 2 or higher skin adverse events during EGFR inhibitor therapy were randomly assigned 1:1:1 to placebo, 1 ppm EGF ointment, or 20 ppm EGF ointment applied twice daily. Eighty of 89 randomised patients were evaluable for response.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02284139"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "colorectal",
+        "nsclc",
+        "pancreatic"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-kim-egf-ointment-erse-2020"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT02284139",
+      "phase": "3",
+      "setting": "Locally advanced or metastatic colorectal, non-small-cell lung, or pancreatic cancer with grade 2 or higher EGFR inhibitor skin toxicities in South Korea",
+      "enrolled": 90,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "arms": [
+        {
+          "name": "Placebo ointment",
+          "role": "placebo-comparator",
+          "n": 27
+        },
+        {
+          "name": "EGF ointment 1 ppm",
+          "role": "experimental",
+          "n": 26
+        },
+        {
+          "name": "EGF ointment 20 ppm",
+          "role": "experimental",
+          "n": 27
+        }
+      ]
+    },
+    {
+      "id": "nct02354313",
+      "kind": "trial",
+      "name": "FIL MCL0208, lenalidomide after transplant for mantle cell lymphoma",
+      "aka": [],
+      "tldr": "This study asked whether taking lenalidomide after a stem cell transplant could keep mantle cell lymphoma under control longer.",
+      "summary": "Patients who responded and recovered blood counts after transplant could enter the randomised comparison of lenalidomide with observation. A separate study used stored samples to examine whether changes in blood cells tracked with later outcomes.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Full article",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008534/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02354313"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "mantle-cell-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "lenalidomide",
+        "rituximab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-ragaini-mcl0208-clones-2025",
+        "paper-ferrero-mcl0208-kmt2d-tp53-2020",
+        "paper-bomben-mcl0208-bcr-signature-haematologica-2018"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02354313) lists interventions including Rituximab."
+      ],
+      "nct": "NCT02354313",
+      "phase": "3",
+      "setting": "First treatment of advanced mantle cell lymphoma in adults fit for transplant",
+      "enrolled": 300,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "arms": [
+        {
+          "name": "Lenalidomide maintenance",
+          "role": "experimental"
+        },
+        {
+          "name": "Observation",
+          "role": "no-intervention"
+        }
+      ]
+    },
+    {
+      "id": "nct02568267",
+      "kind": "trial",
+      "name": "Basket Study of Entrectinib (RXDX-101) for the Treatment of Patients With Solid Tumors Harboring NTRK 1/2/3 (Trk A/B/C), ROS1, or ALK Gene Rearrangeme",
+      "aka": [
+        "STARTRK-2"
+      ],
+      "tldr": "A phase 2 trial of Entrectinib in colorectal cancer and melanoma, run by Hoffmann-La Roche, now completed.",
+      "summary": "Basket Study of Entrectinib (RXDX-101) for the Treatment of Patients With Solid Tumors Harboring NTRK 1/2/3 (Trk A/B/C), ROS1, or ALK Gene Rearrangements (Fusions) is a phase 2 interventional study registered as NCT02568267 by Hoffmann-La Roche, with 534 participants enrolled, started 2015-11-19 and reached its primary completion in 2026-10-29. Interventions recorded: Entrectinib. Conditions listed: Breast Cancer, Cholangiocarcinoma, Colorectal Cancer, Head and Neck Neoplasms. No results are recorded here; the registry entry is the source.",
+      "status": "completed",
+      "asOf": "2026-11-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT02568267",
+          "url": "https://clinicaltrials.gov/study/NCT02568267"
+        },
+        {
+          "label": "Entrectinib integrated analysis (Lancet Oncology 2020)",
+          "url": "https://doi.org/10.1016/S1470-2045(19)30691-6"
+        },
+        {
+          "label": "NICE TA643: entrectinib for treating ROS1-positive advanced non-small-cell lung cancer",
+          "url": "https://www.nice.org.uk/guidance/ta643"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "colorectal",
+        "melanoma",
+        "nsclc",
+        "sclc",
+        "ovarian",
+        "ros1-positive-nsclc",
+        "ntrk-fusion-nsclc",
+        "alk-positive-nsclc"
+      ],
+      "sections": [],
+      "technologies": [
+        "kinase-inhibitors"
+      ],
+      "targets": [],
+      "drugs": [
+        "entrectinib"
+      ],
+      "companies": [
+        "roche-genentech"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "profile-1001-ros1",
+        "nct03093116"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-drilon-entrectinib-ros1-lancet-oncol-2020"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "The integrated analysis of ALKA-372-001, STARTRK-1 and STARTRK-2 is the basis of the entrectinib approvals. It pooled patients aged 18 or over with metastatic or locally advanced NTRK1, NTRK2 or NTRK3 fusion-positive solid tumours who received at least 600 mg of entrectinib daily and had had no previous TRK inhibitor, with objective response and duration of response by blinded independent central review as the primary endpoints (Lancet Oncology 2020). Entrectinib crosses the blood-brain barrier, which is why it is preferred to crizotinib in ROS1-positive lung cancer with brain metastases. NICE TA643 (12 August 2020) recommends entrectinib for ROS1-positive advanced non-small-cell lung cancer.",
+        "ClinicalTrials.gov (NCT02568267) lists conditions including Ovarian cancer."
+      ],
+      "nct": "NCT02568267",
+      "phase": "2",
+      "setting": "An Open-Label, Multicenter, Global Phase 2 Basket Study of Entrectinib for the Treatment of Patients With Locally Advanced or Metastatic Solid Tumors That Harbor NTRK1/2/3, ROS1, or ALK Gene Rearrangements",
+      "sponsor": "Hoffmann-La Roche",
+      "participation": [
+        {
+          "nct": "NCT02568267",
+          "source": "https://clinicaltrials.gov/study/NCT02568267",
+          "fetchedAt": "2026-11-25T16:52:06.149Z",
+          "studySha256": "d088e73f22bcf407046224233eaaaf20d522f074f7ebc97acdd8305f73f9fc92",
+          "responseStudySha256": "d088e73f22bcf407046224233eaaaf20d522f074f7ebc97acdd8305f73f9fc92",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2026-11-17",
+          "leadSponsor": "Hoffmann-La Roche",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 534,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 115,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Australia",
+            "Belgium",
+            "China",
+            "France",
+            "Germany",
+            "Hong Kong",
+            "Italy",
+            "Japan",
+            "Netherlands",
+            "Poland",
+            "Singapore",
+            "South Korea",
+            "Spain",
+            "Taiwan",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2015-11-19",
+      "startedType": "actual",
+      "enrolled": 534,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct03709680",
+      "kind": "trial",
+      "name": "Study Of Palbociclib Combined With Chemotherapy In Pediatric Patients With Recurrent/Refractory Solid Tumors",
+      "aka": [],
+      "tldr": "A phase 2 trial of Palbociclib, Temozolomide, FOLFIRI in ewing sarcoma and rhabdomyosarcoma, run by Pfizer, now completed.",
+      "summary": "Study Of Palbociclib Combined With Chemotherapy In Pediatric Patients With Recurrent/Refractory Solid Tumors is a phase 2 interventional study registered as NCT03709680 by Pfizer, with 128 participants enrolled, started 2019-05-24 and reached its primary completion in 2024-08-26. Interventions recorded: Palbociclib, Temozolomide, Irinotecan, Topotecan, Cyclophosphamide. Conditions listed: Ewing Sarcoma, Solid Tumors, Rhabdoid Tumor, Rhabdomyosarcoma. No results are recorded here; the registry entry is the source.",
+      "status": "completed",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT03709680",
+          "url": "https://clinicaltrials.gov/study/NCT03709680"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "ewing-sarcoma",
+        "rhabdomyosarcoma",
+        "medulloblastoma",
+        "dipg-dmg"
+      ],
+      "sections": [],
+      "technologies": [
+        "cdk46-inhibitor",
+        "cytotoxic-chemotherapy",
+        "topoisomerase-inhibitors"
+      ],
+      "targets": [],
+      "drugs": [
+        "palbociclib",
+        "temozolomide",
+        "folfiri",
+        "topotecan",
+        "cyclophosphamide"
+      ],
+      "companies": [
+        "pfizer",
+        "childrens-oncology-group"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Completed (registry record last updated 7 October 2026; primary completion reached 26 August 2024).",
+        "ClinicalTrials.gov (NCT03709680) lists conditions including Medulloblastoma, Diffuse intrinsic pontine glioma (DIPG) and diffuse midline glioma, H3 K27-altered."
+      ],
+      "nct": "NCT03709680",
+      "phase": "2",
+      "setting": "PHASE 1/2 STUDY TO EVALUATE PALBOCICLIB (IBRANCE®) IN COMBINATION WITH IRINOTECAN AND TEMOZOLOMIDE OR IN COMBINATION WITH TOPOTECAN AND CYCLOPHOSPHAMIDE IN PEDIATRIC PATIENTS WITH RECURRENT OR REFRACTORY SOLID TUMORS",
+      "sponsor": "Pfizer",
+      "participation": [
+        {
+          "nct": "NCT03709680",
+          "source": "https://clinicaltrials.gov/study/NCT03709680",
+          "fetchedAt": "2026-10-07T16:53:07.266Z",
+          "studySha256": "61f4de1992bfd7a2cab386e847fc52a377f449812ed79d5a9e9d330c991ca08b",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2026-10-07",
+          "leadSponsor": "Pfizer",
+          "collaboratorCount": 1,
+          "minimumAge": "2 Years",
+          "maximumAge": "20 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 128,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 84,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Brazil",
+            "Canada",
+            "Czechia",
+            "Germany",
+            "India",
+            "Poland",
+            "Slovakia",
+            "South Korea",
+            "Spain",
+            "Sweden",
+            "Turkey (Türkiye)",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2019-05-24",
+      "startedType": "actual",
+      "enrolled": 128,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct04808245",
+      "kind": "trial",
+      "name": "A MultIceNTER Phase I Peptide VaCcine Trial for the Treatment of H3-Mutated Gliomas",
+      "aka": [
+        "INTERCEPT-H3"
+      ],
+      "tldr": "A phase 1 trial of Tecentriq 1200 MG in 20 ML Injection, H3K27M peptide vaccine and Imiquimod (5%) in diffuse midline glioma and other tumours, run by German Cancer Research Center, active and no longer recruiting.",
+      "summary": "A MultIceNTER Phase I Peptide VaCcine Trial for the Treatment of H3-Mutated Gliomas is a phase 1 interventional study registered as NCT04808245 by German Cancer Research Center, with a registry enrolment figure of 15 participants (planned), started 2023-02-15 and due to reach its primary completion in 2026-11. Interventions recorded: Tecentriq 1200 MG in 20 ML Injection, H3K27M peptide vaccine, Imiquimod (5%). Conditions listed: Newly Diagnosed H3-mutated Glioma. The registry entry names the tumour in its keywords as \"Diffuse midline glioma\". Sites: Germany. No results are posted on the registry entry. This record holds registry facts only.",
+      "status": "active",
+      "asOf": "2026-11-30",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT04808245",
+          "url": "https://clinicaltrials.gov/study/NCT04808245"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest",
+        "dipg-deep-dive"
+      ],
+      "related": [],
+      "cancers": [
+        "dipg-dmg"
+      ],
+      "sections": [],
+      "technologies": [
+        "shared-antigen-vaccine"
+      ],
+      "targets": [],
+      "drugs": [
+        "atezolizumab",
+        "h3k27m-peptide-vaccine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT04808245) lists interventions including Atezolizumab."
+      ],
+      "nct": "NCT04808245",
+      "phase": "1",
+      "setting": "A MultIceNTER Phase I Peptide VaCcine Trial to Exploit NeoePitope-Specific T Cells for the Treatment of H3-Mutated Gliomas - (INTERCEPT-H3)",
+      "sponsor": "German Cancer Research Center",
+      "enrolled": 15,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct05086692",
+      "kind": "trial",
+      "name": "A Beta-only IL-2 ImmunoTherapY Study",
+      "aka": [
+        "ABILITY-1"
+      ],
+      "tldr": "A phase 1/2 trial of Pembrolizumab in renal cell carcinoma and non-small-cell lung cancer, run by Medicenna Therapeutics, Inc., active and no longer recruiting.",
+      "summary": "A Beta-only IL-2 ImmunoTherapY Study is a phase 1/2 interventional study registered as NCT05086692 by Medicenna Therapeutics, Inc., with 160 participants planned, started 2021-08-27 and due to reach its primary completion in 2028-10-20. Interventions recorded: MDNA11, Pembrolizumab (KEYTRUDA®). Conditions listed: Advanced Solid Tumor, Unresectable Solid Tumor, Clear Cell Renal Cell Carcinoma, Triple Negative Breast Cancer. No results are recorded here; the registry entry is the source.",
+      "status": "active",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT05086692",
+          "url": "https://clinicaltrials.gov/study/NCT05086692"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "rcc",
+        "nsclc",
+        "sclc",
+        "colorectal",
+        "cervical"
+      ],
+      "sections": [],
+      "technologies": [
+        "checkpoint-inhibitor"
+      ],
+      "targets": [],
+      "drugs": [
+        "pembrolizumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Active, not recruiting (registry record last updated 30 October 2026; primary completion expected 20 October 2028).",
+        "ClinicalTrials.gov (NCT05086692) lists conditions including Colorectal cancer, Cervical cancer."
+      ],
+      "nct": "NCT05086692",
+      "phase": "1/2",
+      "setting": "A Phase 1/2 Open Label, Dose Escalation and Expansion Study of MDNA11, IL-2 Superkine, Administered Alone or in Combination With Immune Checkpoint Inhibitor in Patients With Advanced Solid Tumors",
+      "sponsor": "Medicenna Therapeutics, Inc.",
+      "participation": [
+        {
+          "nct": "NCT05086692",
+          "source": "https://clinicaltrials.gov/study/NCT05086692",
+          "fetchedAt": "2026-11-25T16:52:12.719Z",
+          "studySha256": "2866a28c34a3e8b722a142a032860c4c524631453dd4ed508c00120722a9d002",
+          "responseStudySha256": "2866a28c34a3e8b722a142a032860c4c524631453dd4ed508c00120722a9d002",
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "lastUpdatePosted": "2026-10-30",
+          "leadSponsor": "Medicenna Therapeutics, Inc.",
+          "collaboratorCount": 1,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 160,
+          "enrolmentType": "ESTIMATED",
+          "siteCount": 25,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Australia",
+            "Canada",
+            "Ireland",
+            "Portugal",
+            "South Korea",
+            "Spain",
+            "Switzerland",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2021-08-27",
+      "startedType": "actual",
+      "enrolled": 160,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct05307705",
+      "kind": "trial",
+      "name": "LOXO-783 in breast cancer and other solid tumors",
+      "aka": [
+        "A Study of LOXO-783 in Patients With Breast Cancer/Other Solid Tumors"
+      ],
+      "tldr": "This early study tests LOXO-783 alone and with other cancer treatments in tumors with selected PIK3CA gene changes. It looks at safety, dose and early treatment activity.",
+      "summary": "This early study tests LOXO-783 alone and with other cancer treatments in tumors with selected PIK3CA gene changes. It looks at safety, dose and early treatment activity.\n\nInterventional study registered as NCT05307705, sponsored by Eli Lilly and Company. Registry phase: 1. Registry enrollment is 260 participants (estimated). Registry status checked October 10, 2026: recruiting. UCSF lists this study as open to eligible people; local availability and overall registry status are separate. See the registry for full eligibility and current sites.",
+      "status": "active",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT05307705",
+          "url": "https://clinicaltrials.gov/study/NCT05307705"
+        },
+        {
+          "label": "UCSF study listing and local availability",
+          "url": "https://clinicaltrials.ucsf.edu/trial/NCT05307705"
+        }
+      ],
+      "tags": [
+        "ucsf-breast-coverage",
+        "interventional"
+      ],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "abemaciclib",
+        "fulvestrant",
+        "imlunestrant",
+        "paclitaxel"
+      ],
+      "companies": [
+        "eli-lilly"
+      ],
+      "institutions": [
+        "ucsf"
+      ],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Active, not recruiting (registry record last updated 14 October 2026; primary completion reached 2 April 2025).",
+        "ClinicalTrials.gov (NCT05307705) lists interventions including Abemaciclib, Fulvestrant, Imlunestrant, Paclitaxel / nab-paclitaxel."
+      ],
+      "nct": "NCT05307705",
+      "phase": "1",
+      "setting": "Breast cancer and other solid tumors with selected PIK3CA alterations",
+      "sponsor": "Eli Lilly and Company",
+      "participation": [
+        {
+          "nct": "NCT05307705",
+          "source": "https://clinicaltrials.gov/study/NCT05307705",
+          "fetchedAt": "2026-11-25T16:52:13.728Z",
+          "studySha256": "cf22e32d101f8b0c97924327f7fd89805c7949e6d645bc0d66ad87fe9939143a",
+          "responseStudySha256": "cf22e32d101f8b0c97924327f7fd89805c7949e6d645bc0d66ad87fe9939143a",
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "lastUpdatePosted": "2026-10-14",
+          "leadSponsor": "Eli Lilly and Company",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 260,
+          "enrolmentType": "ESTIMATED",
+          "siteCount": 50,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Australia",
+            "Belgium",
+            "Canada",
+            "China",
+            "France",
+            "Germany",
+            "Japan",
+            "Singapore",
+            "South Korea",
+            "Spain",
+            "United Kingdom",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2022-05-11",
+      "startedType": "actual",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct05348278",
+      "kind": "trial",
+      "name": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "aka": [],
+      "tldr": "The trial did not establish that adding urea cream prevented hand-foot syndrome.",
+      "summary": "The trial assigned 109 people to usual care and 107 to usual care with urea cream. The abstract reports hand-foot syndrome in 68 and 60 patients respectively. The Results text gives 66 and 58, while Table 2 gives 70 and 60.",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT05348278"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "capecitabine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-wongkraisri-urea-capecitabine"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT05348278",
+      "phase": "2/3",
+      "setting": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "yearReported": 2025,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct05358249",
+      "kind": "trial",
+      "name": "Platform Study of JDQ443 in Combinations in Patients With Advanced Solid Tumors Harboring the KRAS G12C Mutation",
+      "aka": [
+        "KontRASt-03"
+      ],
+      "tldr": "A phase 1/2 trial of JDQ443, Trametinib, Ribociclib in non-small-cell lung cancer, run by Novartis Pharmaceuticals, stopped early.",
+      "summary": "Platform Study of JDQ443 in Combinations in Patients With Advanced Solid Tumors Harboring the KRAS G12C Mutation is a phase 1/2 interventional study registered as NCT05358249 by Novartis Pharmaceuticals, with 74 participants enrolled, started 2022-10-24 and reached its primary completion in 2026-09-28. Interventions recorded: JDQ443, trametinib, Ribociclib, cetuximab. Conditions listed: KRAS G12C Mutant Solid Tumors, Carcinoma, Non-Small Cell Lung, Carcinoma, Non-Small-Cell Lung, Non-Small Cell Lung Cancer. No results are recorded here; the registry entry is the source.",
+      "status": "withdrawn",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT05358249",
+          "url": "https://clinicaltrials.gov/study/NCT05358249"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "nsclc",
+        "colorectal",
+        "kras-g12c-colorectal",
+        "kras-g12c-nsclc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "jdq443",
+        "trametinib",
+        "ribociclib",
+        "cetuximab"
+      ],
+      "companies": [
+        "novartis"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Terminated (registry record last updated 21 October 2026; primary completion reached 28 September 2026). Why stopped, in the sponsor's words: Business reasons and not based on any safety concerns.",
+        "ClinicalTrials.gov (NCT05358249) lists conditions including Colorectal cancer, KRAS G12C-mutant colorectal cancer."
+      ],
+      "nct": "NCT05358249",
+      "phase": "1/2",
+      "setting": "KontRASt-03: A Phase Ib/II, Multicenter, Open-label Platform Study of JDQ443 With Select Combinations in Patients With Advanced Solid Tumors Harboring the KRAS G12C Mutation",
+      "sponsor": "Novartis Pharmaceuticals",
+      "participation": [
+        {
+          "nct": "NCT05358249",
+          "source": "https://clinicaltrials.gov/study/NCT05358249",
+          "fetchedAt": "2026-11-25T16:52:13.728Z",
+          "studySha256": "e829c0d9d9a5403e90828ffa92d6c6663b89ef61ee93dc08fe05d60c72010f6c",
+          "responseStudySha256": "e829c0d9d9a5403e90828ffa92d6c6663b89ef61ee93dc08fe05d60c72010f6c",
+          "overallStatus": "TERMINATED",
+          "lastUpdatePosted": "2026-10-21",
+          "whyStopped": "Business reasons and not based on any safety concerns.",
+          "leadSponsor": "Novartis Pharmaceuticals",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "maximumAge": "100 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 74,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 13,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Belgium",
+            "France",
+            "Germany",
+            "Italy",
+            "Singapore",
+            "South Korea",
+            "Spain",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2022-10-24",
+      "startedType": "actual",
+      "enrolled": 74,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct05635708",
+      "kind": "trial",
+      "name": "A Study of Tislelizumab in Combination With Investigational Agents in Participants With Non-Small Cell Lung Cancer",
+      "aka": [],
+      "tldr": "A phase 2 trial of Tislelizumab, Carboplatin, Cisplatin in non-small-cell lung cancer, run by BeiGene, now completed.",
+      "summary": "A Study of Tislelizumab in Combination With Investigational Agents in Participants With Non-Small Cell Lung Cancer is a phase 2 interventional study registered as NCT05635708 by BeiGene, with 418 participants enrolled, started 2023-03-07 and reached its primary completion in 2025-12-19. Interventions recorded: Tislelizumab, BGB-A445, LBL-007, Carboplatin, Cisplatin. Conditions listed: Non-small Cell Lung Cancer, Metastatic Non-small Cell Lung Cancer. No results are recorded here; the registry entry is the source.",
+      "status": "completed",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT05635708",
+          "url": "https://clinicaltrials.gov/study/NCT05635708"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "nsclc"
+      ],
+      "sections": [],
+      "technologies": [
+        "checkpoint-inhibitor"
+      ],
+      "targets": [],
+      "drugs": [
+        "tislelizumab",
+        "carboplatin",
+        "cisplatin",
+        "pemetrexed",
+        "paclitaxel"
+      ],
+      "companies": [
+        "beone"
+      ],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Completed (registry record last updated 30 October 2026; primary completion reached 19 December 2025).",
+        "ClinicalTrials.gov (NCT05635708) lists interventions including Pemetrexed."
+      ],
+      "nct": "NCT05635708",
+      "phase": "2",
+      "setting": "Master Protocol: A Phase 2, Open-label, Multi-arm Study of Tislelizumab in Combination With Investigational Agents With or Without Chemotherapy in Patients With Previously Untreated, Locally Advanced, Unresectable, or Metastatic Non-Small Cell Lung Cancer",
+      "sponsor": "BeiGene",
+      "participation": [
+        {
+          "nct": "NCT05635708",
+          "source": "https://clinicaltrials.gov/study/NCT05635708",
+          "fetchedAt": "2026-11-25T16:52:15.090Z",
+          "studySha256": "a1e4c80b833bc5c80935a2affc584c654a3b04f793706a694b878689f67bc4df",
+          "responseStudySha256": "a1e4c80b833bc5c80935a2affc584c654a3b04f793706a694b878689f67bc4df",
+          "overallStatus": "COMPLETED",
+          "lastUpdatePosted": "2026-10-30",
+          "leadSponsor": "BeiGene",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 418,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 61,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "Australia",
+            "Brazil",
+            "Canada",
+            "China",
+            "France",
+            "Georgia",
+            "Italy",
+            "Malaysia",
+            "Moldova",
+            "Romania",
+            "Singapore",
+            "South Korea",
+            "Spain",
+            "Thailand",
+            "United States"
+          ]
+        }
+      ],
+      "started": "2023-03-07",
+      "startedType": "actual",
+      "enrolled": 418,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct06005558",
+      "kind": "trial",
+      "name": "Methylene blue for septic shock in people with cancer",
+      "aka": [],
+      "tldr": "People who received methylene blue came off blood pressure support sooner. The two starting doses gave similar results.",
+      "summary": "The team compared saline with a lower or higher starting dose of methylene blue followed by an infusion. They counted time off blood pressure support only when it lasted at least two days.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Full article",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11707904/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06005558"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-shaker-methylene-blue-shock-2025"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "nct": "NCT06005558",
+      "phase": "2/3",
+      "setting": "Septic shock treated with noradrenaline in an Egyptian cancer centre",
+      "enrolled": 90,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "arms": [
+        {
+          "name": "Saline placebo",
+          "role": "placebo-comparator",
+          "n": 30
+        },
+        {
+          "name": "Methylene blue bolus of 1 mg/kg followed by infusion",
+          "role": "experimental",
+          "n": 30
+        },
+        {
+          "name": "Methylene blue bolus of 4 mg/kg followed by infusion",
+          "role": "experimental",
+          "n": 30
+        }
+      ]
+    },
+    {
+      "id": "nct06305910",
+      "kind": "trial",
+      "name": "CD200AR-L and Allogeneic Tumor Lysate Vaccine Immunotherapy for Recurrent HGG and Newly Diagnosed DMG/DIPG in Children and Young Adults",
+      "aka": [],
+      "tldr": "A phase 1 trial of Treatment with CD200AR-L in diffuse intrinsic pontine glioma, run by OX2 Therapeutics, now recruiting.",
+      "summary": "CD200AR-L and Allogeneic Tumor Lysate Vaccine Immunotherapy for Recurrent HGG and Newly Diagnosed DMG/DIPG in Children and Young Adults is a phase 1 interventional study registered as NCT06305910 by OX2 Therapeutics, with a registry enrolment figure of 24 participants (planned), planned to start 2024-03-15 and due to reach its primary completion in 2025-09-15. Interventions recorded: Treatment with CD200AR-L. Conditions listed: Diffuse Midline Glioma, H3 K27M-Mutant, Recurrent High Grade Glioma. The registry entry names the tumour in its title as \"Diffuse Midline Glioma\". Sites: United States. No results are posted on the registry entry. This record holds registry facts only.",
+      "status": "recruiting",
+      "asOf": "2026-11-30",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT06305910",
+          "url": "https://clinicaltrials.gov/study/NCT06305910"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest",
+        "dipg-deep-dive"
+      ],
+      "related": [],
+      "cancers": [
+        "dipg-dmg",
+        "paediatric-high-grade-glioma"
+      ],
+      "sections": [],
+      "technologies": [
+        "shared-antigen-vaccine"
+      ],
+      "targets": [],
+      "drugs": [
+        "imiquimod"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT06305910) lists interventions including Imiquimod."
+      ],
+      "nct": "NCT06305910",
+      "phase": "1",
+      "setting": "Phase I Trial: CD200 Activation Receptor Ligand (CD200AR-L) and Allogeneic Tumor Lysate Vaccine Immunotherapy With Adjuvant Reirradiation for Recurrent High-Grade Glioma and Newly Diagnosed Diffuse Midline Glioma/Diffuse Intrinsic Pontine Glioma in Children and Young Adults",
+      "sponsor": "OX2 Therapeutics",
+      "enrolled": 24,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nct06362369",
+      "kind": "trial",
+      "name": "A Study of Oral 7HP349 (Alintegimod) in Combination With Ipilimumab Followed by Nivolumab Monotherapy",
+      "aka": [],
+      "tldr": "A phase 1/2 trial of Ipilimumab, Nivolumab in metastatic cancer and melanoma, run by 7 Hills Pharma, LLC, active and no longer recruiting.",
+      "summary": "A Study of Oral 7HP349 (Alintegimod) in Combination With Ipilimumab Followed by Nivolumab Monotherapy is a phase 1/2 interventional study registered as NCT06362369 by 7 Hills Pharma, LLC, with 24 participants enrolled, started 2024-08-23 and due to reach its primary completion in 2026-12-03. Interventions recorded: Alintegimod, Ipilimumab, Nivolumab. Conditions listed: Advanced Cancer, Advanced Solid Tumor, Melanoma, Metastasis. No results are recorded here; the registry entry is the source.",
+      "status": "active",
+      "asOf": "2026-12-08",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT06362369",
+          "url": "https://clinicaltrials.gov/study/NCT06362369"
+        }
+      ],
+      "tags": [
+        "ctgov-ingest"
+      ],
+      "related": [],
+      "cancers": [
+        "metastatic-cancer",
+        "melanoma",
+        "mesothelioma",
+        "rcc",
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [
+        "checkpoint-inhibitor"
+      ],
+      "targets": [],
+      "drugs": [
+        "ipilimumab",
+        "nivolumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Registry status on 8 December 2026: Active, not recruiting (registry record last updated 25 November 2026; primary completion expected 3 December 2026).",
+        "ClinicalTrials.gov (NCT06362369) lists conditions including Mesothelioma, Colorectal cancer."
+      ],
+      "nct": "NCT06362369",
+      "phase": "1/2",
+      "setting": "A Phase 1b/2a Multi-Center, Dose Escalation and Reference Regimen-Controlled, Multi-Cohort Study to Determine the Safety and Efficacy of Oral 7HP349 (Alintegimod) in Combination With Ipilimumab Followed by Nivolumab Monotherapy in Patients With Locally Advanced or Metastatic Cancers Following One or More Prior Therapies",
+      "sponsor": "7 Hills Pharma, LLC",
+      "participation": [
+        {
+          "nct": "NCT06362369",
+          "source": "https://clinicaltrials.gov/study/NCT06362369",
+          "fetchedAt": "2026-11-25T16:49:09.330Z",
+          "studySha256": "5be2e41ad55209c7f32528064996b2b41b05220108fc82d7067f7866006edd28",
+          "responseStudySha256": "5be2e41ad55209c7f32528064996b2b41b05220108fc82d7067f7866006edd28",
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "lastUpdatePosted": "2026-11-25",
+          "leadSponsor": "7 Hills Pharma, LLC",
+          "collaboratorCount": 0,
+          "minimumAge": "18 Years",
+          "sex": "ALL",
+          "healthyVolunteers": false,
+          "hasEligibility": true,
+          "enrolment": 24,
+          "enrolmentType": "ACTUAL",
+          "siteCount": 5,
+          "recruitingSiteCount": 0,
+          "countries": [
+            "United States"
+          ]
+        }
+      ],
+      "started": "2024-08-23",
+      "startedType": "actual",
+      "enrolled": 24,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "neo-aegis",
+      "kind": "trial",
+      "name": "Neo-AEGIS",
+      "aka": [],
+      "tldr": "Survival looked similar with the two approaches, but the study ended too early to show whether chemotherapy alone around surgery worked just as well.",
+      "summary": "Neo-AEGIS randomised 377 people. The survival analysis included 362 who received study drug. The chemotherapy regimen was usually modified MAGIC, with FLOT allowed from 2018. More tumours disappeared completely at surgery after chemoradiotherapy.",
+      "status": "mixed",
+      "asOf": "2026-12-11",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01726452"
+        },
+        {
+          "label": "Lancet Gastroenterology and Hepatology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37734399/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "esophageal",
+        "oesophageal-adenocarcinoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "flot",
+        "epirubicin",
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-neo-aegis-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01726452) lists interventions including Epirubicin, Carboplatin, Paclitaxel / nab-paclitaxel."
+      ],
+      "nct": "NCT01726452",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "Resectable oesophageal or junction adenocarcinoma, perioperative chemotherapy versus preoperative chemoradiation",
+      "sponsor": "Cancer Trials Ireland",
+      "result": "Three-year survival was 55% with perioperative chemotherapy and 57% with preoperative chemoradiotherapy. The trial did not establish non-inferiority.",
+      "yearReported": 2023,
+      "enrolled": 377,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "nilg-aml-02-06",
+      "kind": "trial",
+      "name": "NILG AML 02/06",
+      "aka": [],
+      "tldr": "Patients with changes in genes that regulate chromatin or RNA splicing had lower survival than the remaining patients with de novo acute myeloid leukaemia.",
+      "summary": "Adults with newly diagnosed acute myeloid leukaemia receiving intensive induction chemotherapy. Estimated survival at five years was 30% in the chromatin-spliceosome group, 17% with secondary disease and 61% in the remaining de novo group. Only patients with full genetic data entered this analysis. Neither genetic category nor transplant was randomly assigned. The report uses standard survival definitions without giving explicit start dates in the statistical methods.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full report",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485674/"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00495287"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "aml"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "cytarabine",
+        "idarubicin",
+        "etoposide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-nilg-aml-02-06-chromatin-spliceosome"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00495287) lists interventions including Cytarabine, Idarubicin, Etoposide."
+      ],
+      "nct": "NCT00495287",
+      "phase": "3",
+      "setting": "Adults with newly diagnosed acute myeloid leukaemia receiving intensive induction chemotherapy",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "petal",
+      "kind": "trial",
+      "name": "PETAL",
+      "aka": [],
+      "tldr": "An interim scan guided which treatments researchers compared for aggressive lymphoma.",
+      "summary": "After two cycles of chemotherapy, patients had a PET scan. For people with a negative scan and a lymphoma carrying CD20, the study tested two extra doses of rituximab. For those with a positive scan it tested a switch to more intensive chemotherapy.",
+      "status": "completed",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12141138/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1007/s00277-025-06402-1"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40397196/"
+        },
+        {
+          "label": "NCT00554164",
+          "url": "https://clinicaltrials.gov/study/NCT00554164"
+        },
+        {
+          "label": "10-year follow-up",
+          "url": "https://doi.org/10.1016/j.bneo.2024.100018"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "non-hodgkin-lymphoma",
+        "dlbcl"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone",
+        "methotrexate"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-petal-quality-of-life",
+        "paper-duhrsen-petal-10yr-blood-neoplasia-2024",
+        "paper-petal-glucose-genotypes"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00554164) lists interventions including Vincristine, Prednisone, Methotrexate."
+      ],
+      "nct": "NCT00554164",
+      "phase": "3",
+      "setting": "First treatment for aggressive non-Hodgkin lymphoma",
+      "sponsor": "University Hospital, Essen",
+      "result": "Patients reported no consistent quality of life differences between treatments within either scan group. Few people with a positive scan completed the later questionnaires.",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "pitvin",
+      "kind": "trial",
+      "name": "PITVIN",
+      "aka": [],
+      "tldr": "Researchers compared imiquimod cream with surgery for high-grade changes in the skin of the vulva.",
+      "summary": "PITVIN asked whether imiquimod could clear the visible lesions as often as surgery within a set margin. The trial assessed complete clinical response at six months. A separate study used pretreatment biopsies from the cream group to examine why some lesions cleared earlier than others.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01861535"
+        },
+        {
+          "label": "Full paper",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12542709/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "vulvar"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "imiquimod"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-pitvin-immune-response"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01861535) lists conditions including Vulvar cancer."
+      ],
+      "nct": "NCT01861535",
+      "phase": "3",
+      "design": "non-inferiority",
+      "setting": "High-grade precancerous lesions of the vulva",
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "masking": "open-label",
+        "designType": "parallel"
+      }
+    },
+    {
+      "id": "precis",
+      "kind": "trial",
+      "name": "PRECIS",
+      "aka": [],
+      "tldr": "Both treatments met the study goal for disease control. Thinking skills declined after radiation.",
+      "summary": "The study tested whole-brain radiotherapy at 40 Gy and intensive chemotherapy with rescue using the patient’s own stem cells. Each arm had its own disease control target.",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00863460"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30785830/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35834762/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "primary-cns-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "rituximab",
+        "methotrexate",
+        "etoposide",
+        "carmustine",
+        "prednisone",
+        "cytarabine",
+        "thiotepa",
+        "busulfan",
+        "cyclophosphamide"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-pcnsl-precis",
+        "paper-pcnsl-precis-follow-up"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00863460) lists interventions including Rituximab, Methotrexate, Etoposide, Carmustine, Prednisone, Thiotepa, Busulfan, Cyclophosphamide."
+      ],
+      "nct": "NCT00863460",
+      "phase": "2",
+      "setting": "Consolidation for adults aged 18 to 60 with primary CNS lymphoma",
+      "result": "After a median of eight years, cognitive decline was reported in 64% after whole-brain radiotherapy and 13% after transplant. Overall survival did not differ significantly.",
+      "yearReported": 2019,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "premed-f1",
+      "kind": "trial",
+      "name": "PREMED-F1: cetirizine versus diphenhydramine for paclitaxel infusion-related reaction premedication",
+      "aka": [],
+      "tldr": "In the single-centre PREMED-F1 double-blind feasibility trial, oral cetirizine caused less drowsiness than intravenous diphenhydramine before paclitaxel and recruitment met feasibility targets for a definitive non-inferiority trial.",
+      "summary": "PREMED-F1 was a prospective, single-centre, randomised, double-blind feasibility study that assigned 27 paclitaxel-naive adults with cancer (predominantly non-metastatic breast cancer) to intravenous diphenhydramine 50 mg plus oral placebo (n = 13) or oral cetirizine 10 mg plus intravenous placebo (n = 14) for their first two paclitaxel infusions. The study met its primary feasibility thresholds and found lower sedation with cetirizine, while infusion-related reactions were rare (1 grade 2 event in the cetirizine group).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT04237090"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8741567/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "nsclc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-beaucage-charron-premed-f1-cetirizine-paclitaxel-2022"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT04237090) lists conditions including Non-small-cell lung cancer."
+      ],
+      "nct": "NCT04237090",
+      "phase": "not-applicable",
+      "setting": "Paclitaxel-naive adults with cancer scheduled to start outpatient paclitaxel chemotherapy",
+      "result": "Twenty-seven of 37 eligible patients (73%) were recruited and randomised (4.8 participants per month for the first 24 patients), meeting primary feasibility targets. Drowsiness increase at one hour was lower with oral cetirizine than intravenous diphenhydramine (median change 0 versus 2 on the Stanford Sleepiness Scale, p < 0.01); one grade 2 infusion-related reaction occurred (cetirizine group).",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "r-megachoep",
+      "kind": "trial",
+      "name": "R-MegaCHOEP",
+      "aka": [],
+      "tldr": "High-dose chemotherapy with stem cell transplantation did not beat conventional R-CHOEP, and this long-term follow-up examined planned consolidative radiotherapy.",
+      "summary": "R-MegaCHOEP randomly assigned younger adults with untreated high-risk aggressive B-cell lymphoma to eight cycles of R-CHOEP or sequential high-dose R-MegaCHOEP with autologous stem cell support. The protocol also scheduled 36 Gy involved-field radiotherapy after immunochemotherapy for initial bulky disease of 7.5 cm or larger or extranodal sites, without randomising radiotherapy itself.",
+      "status": "negative",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT00129090",
+          "url": "https://clinicaltrials.gov/study/NCT00129090"
+        },
+        {
+          "label": "PubMed 38538861",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38538861/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "dlbcl"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "etoposide",
+        "prednisone"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-oertel-rmegachoep-rt-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00129090) lists interventions including Rituximab."
+      ],
+      "nct": "NCT00129090",
+      "phase": "3",
+      "setting": "Adults aged 18 to 60 with untreated high-risk aggressive B-cell lymphoma (age-adjusted IPI 2 to 3)",
+      "sponsor": "German High-Grade Non-Hodgkin's Lymphoma Study Group",
+      "result": "Across 261 analysed patients at a median follow-up of 9.3 years, ten-year event-free survival was 54%, progression-free survival 60%, and overall survival 69%; among patients with bulky disease, ten-year survival was higher in those who received radiotherapy (72% versus 59%), though radiotherapy was not randomised.",
+      "enrolled": 275,
+      "enrolledBasis": "randomised",
+      "enrolledNote": "ClinicalTrials.gov lists 450 participants under NCT00129090; the randomised R-MegaCHOEP phase 3 trial enrolled 275 younger high-risk patients and analysed 261 with radiotherapy information.",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label"
+      },
+      "arms": [
+        {
+          "name": "R-MegaCHOEP with autologous stem cell transplantation",
+          "role": "experimental"
+        },
+        {
+          "name": "Conventional R-CHOEP immunochemotherapy",
+          "role": "active-comparator"
+        }
+      ]
+    },
+    {
+      "id": "real3",
+      "kind": "trial",
+      "name": "REAL3",
+      "aka": [],
+      "tldr": "Adding panitumumab to EOX chemotherapy worsened overall survival in advanced oesophagogastric adenocarcinoma, and a subsequent EGFR copy-number substudy found no benefit even in EGFR-amplified tumours.",
+      "summary": "The phase 3 REAL3 trial randomly assigned 553 people with locally advanced or metastatic oesophagogastric cancer to first-line EOX chemotherapy alone or modified-dose EOX plus panitumumab.",
+      "status": "negative",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT00824785"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "gastric"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "epirubicin",
+        "oxaliplatin",
+        "capecitabine",
+        "panitumumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-smyth-real3-egfr-cn-gut-2021"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT00824785) lists conditions including Gastric & gastro-oesophageal junction cancer."
+      ],
+      "nct": "NCT00824785",
+      "phase": "3",
+      "design": "superiority",
+      "setting": "Previously untreated locally advanced or metastatic oesophagogastric adenocarcinoma: first-line epirubicin, oxaliplatin and capecitabine (EOX) with or without panitumumab",
+      "sponsor": "Royal Marsden NHS Foundation Trust",
+      "result": "In the parent trial, EOX plus panitumumab was associated with inferior overall survival compared with EOX alone (hazard ratio 1.37, 95% confidence interval 1.07 to 1.76; p = 0.013).",
+      "yearReported": 2013,
+      "enrolled": 553,
+      "enrolledBasis": "randomised",
+      "enrolledNote": "ClinicalTrials.gov lists 574 participants (actual) under NCT00824785, read on 22 December 2026. The primary report (PMID 23594787) says 553 eligible patients were enrolled and randomly allocated.",
+      "outcomes": []
+    },
+    {
+      "id": "remodl-b",
+      "kind": "trial",
+      "name": "REMoDL-B",
+      "aka": [],
+      "tldr": "At 5-year follow-up of REMoDL-B, adding bortezomib to R-CHOP did not improve progression-free or overall survival across all classified DLBCL patients, though unadjusted subgroup analyses showed higher 5-year progression-free survival in ABC and MHG subtypes and higher 5-year overall survival in ABC.",
+      "summary": "REMoDL-B registered 1,129 adults with untreated diffuse large B-cell lymphoma in the United Kingdom and Switzerland; after one cycle of R-CHOP, participants were randomly assigned to R-CHOP or R-CHOP plus bortezomib (RB-CHOP) for cycles 2 to 6, stratified by IPI and real-time cell of origin.\n\nIn the 5-year update (median follow-up 64 months for survivors) covering 801 retrospectively classified patients (407 R-CHOP, 394 RB-CHOP), there was no overall benefit in progression-free survival (HR 0.81, P = 0.085) or overall survival (HR 0.86, P = 0.32). In molecular subgroups without multiple-testing adjustment, RB-CHOP was associated with higher 60-month PFS (69.4% vs 54.4%, HR 0.65) and OS (80.4% vs 67.4%, HR 0.58) in ABC lymphoma (n = 249), and higher 60-month PFS in MHG lymphoma (54.9% vs 29.3%, HR 0.46; n = 83), with no clear difference in GCB lymphoma.",
+      "status": "negative",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov NCT01324596",
+          "url": "https://clinicaltrials.gov/study/NCT01324596"
+        },
+        {
+          "label": "PubMed 36972491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36972491/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "dlbcl"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "bortezomib",
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-davies-remodl-b-5y-2023",
+        "paper-steen-ecotyper-dlbcl-2021",
+        "paper-davies-remodl-b-primary-bortezomib-dlbcl-lancet-oncol-2019"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01324596) lists interventions including Rituximab."
+      ],
+      "nct": "NCT01324596",
+      "phase": "3",
+      "setting": "Untreated diffuse large B-cell lymphoma stratified by gene expression profile: R-CHOP plus bortezomib versus R-CHOP",
+      "sponsor": "University Hospital Southampton NHS Foundation Trust",
+      "result": "At 64 months median follow-up, RB-CHOP did not improve overall PFS (HR 0.81, P = 0.085) or OS (HR 0.86, P = 0.32), while unadjusted subgroup analyses favoured RB-CHOP in ABC (PFS HR 0.65, OS HR 0.58) and MHG (PFS HR 0.46).",
+      "yearReported": 2023,
+      "enrolled": 1129,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "1:1",
+        "masking": "open-label"
+      },
+      "arms": [
+        {
+          "name": "R-CHOP plus bortezomib (RB-CHOP)",
+          "role": "experimental",
+          "n": 394
+        },
+        {
+          "name": "R-CHOP",
+          "role": "active-comparator",
+          "n": 407
+        }
+      ]
+    },
+    {
+      "id": "selene",
+      "kind": "trial",
+      "name": "SELENE",
+      "aka": [],
+      "tldr": "Adding ibrutinib to chemotherapy and rituximab did not clearly delay lymphoma progression or death.",
+      "summary": "SELENE compared ibrutinib with placebo alongside rituximab and chemotherapy for previously treated follicular or marginal zone lymphoma. Median time without progression was 40.5 months with ibrutinib and 23.8 months with placebo. The hazard ratio was 0.81 (95% confidence interval 0.63 to 1.04). The trial missed its primary endpoint.",
+      "status": "negative",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1182/bloodadvances.2023010298"
+        },
+        {
+          "label": "ClinicalTrials.gov NCT01974440",
+          "url": "https://clinicaltrials.gov/study/NCT01974440"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "follicular-lymphoma",
+        "marginal-zone-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "ibrutinib",
+        "bendamustine",
+        "rituximab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-selene-ibrutinib-2023"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01974440) lists interventions including Bendamustine."
+      ],
+      "nct": "NCT01974440",
+      "phase": "3",
+      "design": "superiority",
+      "setting": "Relapsed or refractory follicular or marginal zone lymphoma after chemoimmunotherapy",
+      "sponsor": "Janssen Research & Development, LLC",
+      "result": "The interval includes no effect. Severe or worse adverse events occurred in 85.6% with ibrutinib and 75.4% with placebo.",
+      "yearReported": 2023,
+      "enrolled": 403,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "sgc-dxd-ddi",
+      "kind": "trial",
+      "name": "DS-8201a interaction study",
+      "aka": [],
+      "tldr": "DS-8201a interaction study studied drug interactions in advanced solid tumours.",
+      "summary": "This study also contributed to the pooled salivary analysis.",
+      "status": "completed",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT03383692"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "salivary-gland"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "trastuzumab-deruxtecan"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-takahashi-salivary-deruxtecan-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03383692) evaluates DS-8201a (trastuzumab deruxtecan)."
+      ],
+      "nct": "NCT03383692",
+      "phase": "1",
+      "setting": "drug interactions in advanced solid tumours",
+      "sponsor": "Daiichi Sankyo",
+      "enrolled": 40,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "sgc-dxd-fih",
+      "kind": "trial",
+      "name": "First human study of DS-8201a",
+      "aka": [],
+      "tldr": "First human study of DS-8201a studied advanced solid tumours.",
+      "summary": "Some participants contributed to the pooled salivary analysis.",
+      "status": "completed",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02564900"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "salivary-gland"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "trastuzumab-deruxtecan"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-takahashi-salivary-deruxtecan-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02564900) lists interventions including Trastuzumab deruxtecan."
+      ],
+      "nct": "NCT02564900",
+      "phase": "1",
+      "setting": "advanced solid tumours",
+      "sponsor": "Daiichi Sankyo",
+      "enrolled": 292,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "sgc-tdm1-basket",
+      "kind": "trial",
+      "name": "Trastuzumab emtansine basket study",
+      "aka": [],
+      "tldr": "Trastuzumab emtansine basket study studied cancers with HER2 amplification or mutation.",
+      "summary": "The salivary report describes a small group with gene amplification.",
+      "status": "completed",
+      "asOf": "2026-12-12",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT02675829"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "salivary-gland"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "trastuzumab-emtansine"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-li-salivary-tdm1-2019"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02675829) lists conditions including Salivary gland cancers."
+      ],
+      "nct": "NCT02675829",
+      "phase": "2",
+      "setting": "cancers with HER2 amplification or mutation",
+      "sponsor": "Memorial Sloan Kettering Cancer Center",
+      "enrolled": 131,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "sichuan-escc",
+      "kind": "trial",
+      "name": "Sichuan trial of treatment before or after surgery for oesophageal squamous cell cancer",
+      "aka": [],
+      "tldr": "This trial compared chemoradiotherapy before surgery with surgery first and treatment afterwards.",
+      "summary": "The trial measured overall survival at one hospital in China. The registry enrolment figure matches the number screened in the paper. The paper distinguishes those who entered randomisation from those who had surgery.",
+      "status": "completed",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT06775652"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12771256/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "esophageal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "paclitaxel",
+        "carboplatin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-sichuan-escc-survival"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT06775652) lists interventions including Paclitaxel / nab-paclitaxel, Carboplatin."
+      ],
+      "nct": "NCT06775652",
+      "phase": "3",
+      "setting": "Resectable locally advanced thoracic oesophageal squamous cell carcinoma",
+      "sponsor": "Yongtao Han",
+      "result": "The researchers found no clear difference in overall survival among people who underwent surgery.",
+      "enrolled": 254,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "song-tcx-tac",
+      "kind": "trial",
+      "name": "TCX versus TAC after breast cancer surgery",
+      "aka": [],
+      "tldr": "The capecitabine group had higher overall survival. The difference in disease-free survival remained uncertain.",
+      "summary": "This trial tested replacing an anthracycline with capecitabine in six cycles of treatment after surgery. Slow recruitment meant the study closed well short of its target.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT01354522"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479128/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-hr-positive",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "capecitabine",
+        "docetaxel",
+        "cyclophosphamide",
+        "doxorubicin",
+        "epirubicin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-song-tcx-tac"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT01354522) lists interventions including Docetaxel."
+      ],
+      "nct": "NCT01354522",
+      "phase": "3",
+      "setting": "High-risk HER2-negative early breast cancer after surgery",
+      "sponsor": "Peking Union Medical College Hospital",
+      "result": "Ten-year overall survival was 91.0% with TCX and 77.2% with TAC.",
+      "yearReported": 2025,
+      "enrolled": 204,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "ratio": "2:1",
+        "masking": "open-label",
+        "stratifiedBy": [
+          "Tumour size",
+          "Lymph node status"
+        ],
+        "country": "China"
+      },
+      "arms": [
+        {
+          "name": "TAC",
+          "role": "active-comparator",
+          "description": "Docetaxel, doxorubicin or epirubicin, and cyclophosphamide",
+          "n": 136
+        },
+        {
+          "name": "TCX",
+          "role": "experimental",
+          "description": "Docetaxel, cyclophosphamide and capecitabine",
+          "n": 68
+        }
+      ],
+      "sampleSize": {
+        "target": 582,
+        "powerPercent": 80,
+        "alpha": 0.05,
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "taf-hbv",
+      "kind": "trial",
+      "name": "Tenofovir to prevent hepatitis B reactivation during lymphoma treatment",
+      "aka": [],
+      "tldr": "Researchers tested whether taking an antiviral could keep hepatitis B from becoming active again during lymphoma treatment.",
+      "summary": "Adults who tested negative for hepatitis B surface antigen and positive for core antibody received tenofovir alafenamide or placebo. The trial stopped early because recruitment was slow.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "Tabataba Vakili et al., hepatitis B prevention trial",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12674154/"
+        },
+        {
+          "label": "Trial registration",
+          "url": "https://clinicaltrials.gov/study/NCT02186574"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "non-hodgkin-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "tenofovir",
+        "rituximab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-vakili-taf-hbv-2025"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT02186574) lists interventions including Rituximab."
+      ],
+      "nct": "NCT02186574",
+      "phase": "3",
+      "setting": "Hepatitis B prevention during anti-CD20 treatment for non-Hodgkin lymphoma",
+      "enrolledBasis": "registry",
+      "outcomes": []
+    },
+    {
+      "id": "tang-pld-adjuvant",
+      "kind": "trial",
+      "name": "Adjuvant liposomal doxorubicin and heart safety in early breast cancer",
+      "aka": [],
+      "tldr": "The study found few heart problems with either form of doxorubicin.",
+      "summary": "Women received cyclophosphamide with either formulation of doxorubicin, then a taxane. The primary analysis assessed heart function and heart failure among those who started treatment.",
+      "asOf": "2026-12-18",
+      "links": [
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT03949634"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160816/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "pegylated-liposomal-doxorubicin",
+        "doxorubicin",
+        "cyclophosphamide",
+        "docetaxel",
+        "paclitaxel"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-tang-pld-adjuvant"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03949634) lists interventions including Pegylated liposomal doxorubicin."
+      ],
+      "nct": "NCT03949634",
+      "phase": "3",
+      "setting": "High-risk early breast cancer after surgery",
+      "sponsor": "Fudan University",
+      "result": "Table 2 reports three cases of heart toxicity, all on conventional doxorubicin. The discussion gives conflicting rates.",
+      "yearReported": 2025,
+      "enrolled": 272,
+      "enrolledBasis": "registry",
+      "outcomes": [],
+      "allocation": {
+        "method": "randomized",
+        "masking": "open-label",
+        "sites": 14,
+        "country": "China"
+      },
+      "arms": [
+        {
+          "name": "Pegylated liposomal doxorubicin",
+          "role": "experimental",
+          "n": 136
+        },
+        {
+          "name": "Doxorubicin",
+          "role": "active-comparator",
+          "n": 136
+        }
+      ]
+    },
+    {
+      "id": "trial-ip-ipi-nivo-gyn",
+      "kind": "trial",
+      "name": "Intraperitoneal nivolumab and ipilimumab in recurrent gynaecological cancers",
+      "aka": [],
+      "tldr": "A phase 1b single-arm dose-finding study testing intraperitoneal nivolumab alone and combined with intraperitoneal ipilimumab in recurrent gynaecological cancers.",
+      "summary": "Researchers at MD Anderson Cancer Center enrolled 23 patients with recurrent ovarian, uterine or cervical cancer involving the peritoneum. Seven patients received intraperitoneal nivolumab alone in a safety lead-in, and subsequent cohorts received intraperitoneal nivolumab every two weeks plus ipilimumab every six weeks. A planned ovarian cancer expansion cohort was not completed due to funding changes.",
+      "status": "completed",
+      "asOf": "2026-12-19",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11015975/"
+        },
+        {
+          "label": "Journal article",
+          "url": "https://doi.org/10.1016/j.medj.2024.02.003"
+        },
+        {
+          "label": "ClinicalTrials.gov",
+          "url": "https://clinicaltrials.gov/study/NCT03508570"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "ovarian",
+        "endometrial",
+        "cervical"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "nivolumab",
+        "ipilimumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [
+        "paper-knisely-ip-ipi-nivo-gyn-2024"
+      ],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "ClinicalTrials.gov (NCT03508570) lists conditions including Endometrial cancer."
+      ],
+      "nct": "NCT03508570",
+      "phase": "1",
+      "setting": "Recurrent gynaecological malignancies with peritoneal carcinomatosis",
+      "result": "No dose-limiting toxicities occurred in 23 treated patients; the recommended phase 2 dose was intraperitoneal nivolumab 3 mg/kg every two weeks plus ipilimumab 1 mg/kg every six weeks, with an objective response rate of 18.8% (3 of 16 efficacy-evaluable patients).",
+      "yearReported": 2024,
+      "enrolled": 23,
+      "enrolledBasis": "registry",
+      "outcomes": []
+    }
+  ]
+}

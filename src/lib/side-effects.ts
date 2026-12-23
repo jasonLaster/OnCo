@@ -52,7 +52,7 @@ const RULES: Array<[RegExp, string]> = [
   [/constipation/i, "Constipation"],
   [/stomatitis|mucositis/i, "Mouth soreness or ulcers (stomatitis)"],
   [/xerostomia|dry mouth|sialadenitis/i, "Dry mouth"],
-  [/dysgeusia|taste/i, "Taste changes"],
+  [/\b(?:dysgeusia|(?:after)?taste)/i, "Taste changes"],
   [/pancrea|lipase/i, "Pancreas inflammation or raised pancreatic enzymes"],
   [/dyspepsia|abdominal pain|cholelith/i, "Indigestion, gallstones or abdominal pain"],
   [/appetite|weight loss|weight decrease|anorexia/i, "Loss of appetite or weight loss"],
@@ -81,7 +81,7 @@ const RULES: Array<[RegExp, string]> = [
   [/hand-foot|palmar-plantar/i, "Hand-foot syndrome"],
   // Anchored: "hobnail haemangioma" is a vascular tumour, not a nail change.
   [/\bnail|fingernail|toenail|onycholysis/i, "Nail changes"],
-  [/alopecia|hair/i, "Hair loss"],
+  [/\b(?:alopecia|hair)/i, "Hair loss"],
   [/rash|cutaneous|dermatolog|skin|pruritus|photosens|desquamation|rccep/i, "Rash, itching or skin reactions"],
   [/wound/i, "Poor wound healing"],
 
@@ -102,10 +102,10 @@ const RULES: Array<[RegExp, string]> = [
 
   // Hormones and metabolism.
   [/thyroid/i, "Thyroid changes"],
-  [/adrenal/i, "Adrenal insufficiency"],
+  [/\badrenal/i, "Adrenal insufficiency"],
   [/hyperglyc|glucose/i, "High blood sugar"],
   [/hot flush|vaginal|sexual|ovarian/i, "Hot flushes, sexual or fertility effects"],
-  [/bone/i, "Bone loss or fractures"],
+  [/\bbone/i, "Bone loss or fractures"],
   [/cholesterol|triglycerid|phosphat|kalaemia|kalemia|magnes|natraemia|calcaemia|hypoalbumin/i, "Blood chemistry or blood count changes (other)"],
 ];
 
@@ -144,7 +144,7 @@ export function modalityClass(m: string): string {
   if (/car-t|\btil\b|tumou?r-infiltrating|tcr-t/i.test(m)) return "Cell therapy";
   if (/radioligand|alpha[- ](?:therapy|emitt|particle)|targeted alpha|theranostic|radiopharm|radioactive/i.test(m)) return "Radiopharmaceutical";
   if (/cdk4\/6|cdk4/i.test(m)) return "CDK4/6 inhibitor";
-  if (/parp/i.test(m)) return "PARP inhibitor";
+  if (/\bparp\b/i.test(m)) return "PARP inhibitor";
   if (/btk/i.test(m)) return "BTK inhibitor";
   if (/kras|ras\(on\)/i.test(m)) return "RAS inhibitor";
   if (/kinase|tki/i.test(m)) return "Kinase inhibitor";

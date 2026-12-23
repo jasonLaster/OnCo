@@ -6062,6 +6062,42 @@ input[type="search"]::-webkit-search-results-decoration {
   gap: 3px 8px;
 }
 
+/* Claims ledger inside the directory shell: filter buttons and selects in the sidebar and phone drawer */
+.ent-sidebar-list button.ent-kind-link {
+  width: 100%;
+  text-align: left;
+}
+
+.claims-facet {
+  display: block;
+}
+
+.claims-facet .ent-sidebar-group-label {
+  display: block;
+}
+
+.claims-facet .ent-select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.claims-facet .ent-select.is-active {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+
+.claims-main .ent-head-controls .search-wrap {
+  min-width: 0;
+}
+
+.claims-main .active-strip {
+  margin: 0 0 10px;
+}
+
+.claims-main .ledger {
+  border-top: 0;
+}
+
 /* Dark mode polish for Entities Directory */
 :root[data-theme="dark"] .ent-select,
 :root[data-theme="dark"] .ent-load-more-btn,

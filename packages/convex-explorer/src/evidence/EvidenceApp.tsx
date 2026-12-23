@@ -2,7 +2,6 @@ import { Component, useEffect, useState, type MouseEvent, type ReactNode } from 
 import { useQuery } from "convex/react";
 import { Check, Copy, Moon, Sun } from "lucide-react";
 import { api, type ClaimRow } from "../api";
-import { count } from "../format";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
 import { DocsPage } from "./DocsPage";
@@ -14,7 +13,7 @@ import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
 import { LandingPage } from "./LandingPage";
-import { FilterBar, LedgerList } from "./Ledger";
+import { ClaimsDirectory, FilterBar, LedgerList } from "./Ledger";
 import { SiteFooter } from "./SiteFooter";
 import {
   buildEvidenceUrl,
@@ -243,7 +242,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
   const wideBar =
-    showSplit ||
+    (isClaims && !showFullDossier) ||
     route.view === "decisions" ||
     route.view === "graph" ||
     (route.view === "entities" && !route.entityId);
@@ -414,7 +413,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
                   shownCount={items.length}
                   loading={!listData}
                   truncated={Boolean(listData?.truncated)}
-                  compact
                   onUpdate={changes => update(changes, true)}
                 />
                 <LedgerList
@@ -436,34 +434,16 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             </div>
           </div>
         ) : (
-          <div className="shell">
-            <section className="intro">
-              <div className="kicker">
-                Evidence ledger
-                {stats && (
-                  <>
-                    <span>/</span>
-                    {count(stats.totalClaims)} structured claims
-                  </>
-                )}
-              </div>
-              <h1>Claims and the evidence behind them</h1>
-              <p>
-                Select any claim to inspect its primary clinical estimate, verbatim source passage, and open
-                objections.
-              </p>
-            </section>
-
-            <FilterBar
-              facets={facets}
-              state={state}
-              totalMatched={listData?.totalMatched ?? items.length}
-              shownCount={items.length}
-              loading={!listData}
-              truncated={Boolean(listData?.truncated)}
-              onUpdate={changes => update(changes, true)}
-            />
-
+          <ClaimsDirectory
+            facets={facets}
+            totalClaims={stats?.totalClaims}
+            state={state}
+            totalMatched={listData?.totalMatched ?? items.length}
+            shownCount={items.length}
+            loading={!listData}
+            truncated={Boolean(listData?.truncated)}
+            onUpdate={changes => update(changes, true)}
+          >
             {(state.claim || state.claimId) && directData !== undefined && !selectedRow && (
               <div className="empty" role="status">
                 <p>
@@ -490,7 +470,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               selectedKey={selectedRow?.key}
               onUpdate={changes => update(changes)}
             />
-          </div>
+          </ClaimsDirectory>
         )}
       </main>
 

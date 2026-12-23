@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
 import {
@@ -33,6 +33,249 @@ export interface LedgerProps {
   onSelect: (row: ClaimRow) => void;
 }
 
+type Update = (changes: Record<string, string | undefined>) => void;
+
+const CLEARED_FILTERS: Record<string, undefined> = {
+  q: undefined,
+  cancer: undefined,
+  setting: undefined,
+  claimKind: undefined,
+  focus: undefined,
+  drug: undefined,
+  target: undefined,
+  endpoint: undefined,
+  subtype: undefined,
+  stage: undefined,
+  sliceId: undefined,
+  sort: undefined,
+  offset: undefined,
+  claimId: undefined,
+};
+
+function hasAnyFilter(state: EvidenceQueryState): boolean {
+  return (
+    Boolean(state.q.trim() || state.cancer || state.setting || state.claimKind || state.focus !== "all") ||
+    hasSecondaryFilters(state)
+  );
+}
+
+function countReadout(state: EvidenceQueryState, shownCount: number, totalMatched: number, loading: boolean, truncated: boolean) {
+  if (loading) return "Searching…";
+  if (!shownCount) return "0 claims";
+  return `${count(state.offset + 1)}–${count(state.offset + shownCount)} of ${count(totalMatched)}${truncated ? "+" : ""}`;
+}
+
+function ActiveChips({ facets, state, setFilter }: { facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+  const chips: { key: string; label: string }[] = [];
+  if (state.drug) chips.push({ key: "drug", label: `Drug · ${optionLabel(facets?.drugs, state.drug)}` });
+  if (state.target) chips.push({ key: "target", label: `Target · ${optionLabel(facets?.targets, state.target)}` });
+  if (state.endpoint) chips.push({ key: "endpoint", label: `Endpoint · ${optionLabel(facets?.endpoints, state.endpoint)}` });
+  if (state.subtype) chips.push({ key: "subtype", label: `Subtype · ${optionLabel(facets?.subtypes, state.subtype)}` });
+  if (state.stage) chips.push({ key: "stage", label: `Stage · ${state.stage}` });
+  if (state.sliceId) chips.push({ key: "sliceId", label: `Slice · ${state.sliceId}` });
+  if (!chips.length) return null;
+  return (
+    <div className="active-strip" aria-label="Active secondary filters">
+      {chips.map(c => (
+        <button key={c.key} type="button" className="chip" onClick={() => setFilter({ [c.key]: undefined })}>
+          {c.label}
+          <X size={12} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const SIDEBAR_FACETS = [
+  { key: "cancer", label: "Cancer", all: "All cancers", aria: "Filter by cancer", facet: "cancers" },
+  { key: "setting", label: "Setting", all: "All settings", aria: "Filter by setting", facet: "settings" },
+  { key: "claimKind", label: "Claim kind", all: "All kinds", aria: "Filter by claim kind", facet: "claimKinds" },
+  { key: "drug", label: "Drug", all: "All drugs", aria: "Filter by drug", facet: "drugs" },
+  { key: "target", label: "Target", all: "All targets", aria: "Filter by target", facet: "targets" },
+  { key: "endpoint", label: "Endpoint", all: "All endpoints", aria: "Filter by endpoint", facet: "endpoints" },
+  { key: "subtype", label: "Subtype", all: "All subtypes", aria: "Filter by subtype", facet: "subtypes" },
+] as const;
+
+function SidebarFacets({ facets, state, setFilter }: { facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+  return (
+    <>
+      {SIDEBAR_FACETS.map(f => (
+        <label key={f.key} className="ent-sidebar-group claims-facet">
+          <span className="ent-sidebar-group-label">{f.label}</span>
+          <select
+            aria-label={f.aria}
+            className={"ent-select" + (state[f.key] ? " is-active" : "")}
+            value={state[f.key]}
+            onChange={e => setFilter({ [f.key]: e.target.value || undefined })}
+          >
+            <option value="">{f.all}</option>
+            {(facets?.[f.facet] ?? []).map(o => (
+              <option key={o.value} value={o.value}>
+                {o.label} ({count(o.count)})
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </>
+  );
+}
+
+/** Claims list laid out like the entities directory: filters in the left sidebar, a drawer on phones. */
+export function ClaimsDirectory({
+  facets,
+  totalClaims,
+  state,
+  totalMatched,
+  shownCount,
+  loading,
+  truncated,
+  onUpdate,
+  children,
+}: {
+  facets?: ClaimFacets | null;
+  totalClaims?: number;
+  state: EvidenceQueryState;
+  totalMatched: number;
+  shownCount: number;
+  loading: boolean;
+  truncated: boolean;
+  onUpdate: Update;
+  children: ReactNode;
+}) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const setFilter: Update = changes => onUpdate({ ...changes, offset: undefined, claimId: undefined });
+  const setFocus = (id: FocusMode) => setFilter({ focus: id === "all" ? undefined : id });
+  const facetCount = SIDEBAR_FACETS.filter(f => state[f.key]).length;
+  const focusLabel = FOCUS_MODES.find(m => m.id === state.focus)?.label;
+
+  return (
+    <div className="workspace-wrap">
+      <div className="ent-shell">
+        <div className="ent-mobile-nav">
+          <div className="ent-mobile-bar">
+            <div className="ent-mobile-current">
+              <strong>{state.focus === "all" ? "All claims" : focusLabel}</strong>
+              {totalClaims != null && state.focus === "all" && (
+                <span className="ent-mobile-count">{count(totalClaims)}</span>
+              )}
+            </div>
+            <button
+              type="button"
+              className={"ent-mobile-toggle" + (mobileOpen ? " is-open" : "")}
+              aria-expanded={mobileOpen}
+              aria-controls="claims-mobile-filters"
+              onClick={() => setMobileOpen(o => !o)}
+            >
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              Filters{facetCount > 0 ? ` · ${facetCount}` : ""}
+              <ChevronDown size={14} className="ent-mobile-chev" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="ent-mobile-strip" role="group" aria-label="Evidence focus">
+            {FOCUS_MODES.map(m => (
+              <button
+                key={m.id}
+                type="button"
+                className={"ent-mobile-pill" + (state.focus === m.id ? " is-active" : "")}
+                aria-pressed={state.focus === m.id}
+                onClick={() => setFocus(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {mobileOpen && (
+            <div id="claims-mobile-filters" className="ent-mobile-drawer">
+              <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
+            </div>
+          )}
+        </div>
+
+        <aside className="ent-sidebar" aria-label="Claim filters">
+          <div className="ent-sidebar-head">
+            <div className="ent-sidebar-kicker">Evidence ledger</div>
+            {totalClaims != null && <div className="ent-sidebar-total">{count(totalClaims)} structured claims</div>}
+          </div>
+          <div className="ent-sidebar-group">
+            <div className="ent-sidebar-group-label">View</div>
+            <div className="ent-sidebar-list" role="group" aria-label="Evidence focus">
+              {FOCUS_MODES.map(m => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={"ent-kind-link" + (state.focus === m.id ? " is-active" : "")}
+                  aria-pressed={state.focus === m.id}
+                  onClick={() => setFocus(m.id)}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <SidebarFacets facets={facets} state={state} setFilter={setFilter} />
+        </aside>
+
+        <section className="ent-main claims-main" aria-label="Claims ledger">
+          <div className="ent-blurb-bar">
+            <p>
+              Claims and the evidence behind them. Select any claim to inspect its primary clinical estimate,
+              verbatim source passage, and open objections.
+            </p>
+          </div>
+          <section className="ent-sticky-head" aria-label="Filter claims">
+            <div className="ent-head-top">
+              <div className="ent-head-title-wrap">
+                <h1>Claims</h1>
+                <span className="ent-head-count" aria-live="polite">
+                  {countReadout(state, shownCount, totalMatched, loading, truncated)}
+                </span>
+              </div>
+              <div className="ent-head-right">
+                {hasAnyFilter(state) && (
+                  <button type="button" className="text-action" onClick={() => onUpdate(CLEARED_FILTERS)}>
+                    Clear
+                  </button>
+                )}
+                <select
+                  aria-label="Sort claims"
+                  className="ent-select"
+                  value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
+                  onChange={e => setFilter({ sort: e.target.value })}
+                >
+                  <option value="priority">Sort · Decision-cited first</option>
+                  <option value="newest">Sort · Newest study</option>
+                  <option value="relevance">Sort · Search relevance</option>
+                </select>
+              </div>
+            </div>
+            <div className="ent-head-controls">
+              <label className="search-wrap">
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="search"
+                  aria-label="Search claims, trials, drugs or biomarkers"
+                  placeholder="Search claims, trials, drugs or biomarkers…"
+                  value={state.q}
+                  onChange={e => setFilter({ q: e.target.value })}
+                />
+                {state.q && (
+                  <button type="button" className="icon-clear" aria-label="Clear search" onClick={() => setFilter({ q: undefined })}>
+                    <X size={14} />
+                  </button>
+                )}
+              </label>
+            </div>
+            <ActiveChips facets={facets} state={state} setFilter={setFilter} />
+          </section>
+          {children}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** Stacked controls for the narrow claims rail beside an open claim. */
 export function FilterBar({
   facets,
   state,
@@ -40,7 +283,6 @@ export function FilterBar({
   shownCount,
   loading,
   truncated,
-  compact = false,
   onUpdate,
 }: {
   facets?: ClaimFacets | null;
@@ -49,7 +291,6 @@ export function FilterBar({
   shownCount: number;
   loading: boolean;
   truncated: boolean;
-  compact?: boolean;
   onUpdate: (changes: Record<string, string | undefined>) => void;
 }) {
   const extraCount = activeExtraFilterCount(state);
@@ -58,71 +299,8 @@ export function FilterBar({
   const setFilter = (changes: Record<string, string | undefined>) =>
     onUpdate({ ...changes, offset: undefined, claimId: undefined });
 
-  const clearAll = () =>
-    onUpdate({
-      q: undefined,
-      cancer: undefined,
-      setting: undefined,
-      claimKind: undefined,
-      focus: undefined,
-      drug: undefined,
-      target: undefined,
-      endpoint: undefined,
-      subtype: undefined,
-      stage: undefined,
-      sliceId: undefined,
-      sort: undefined,
-      offset: undefined,
-      claimId: undefined,
-    });
-
-  const hasAny =
-    Boolean(state.q.trim() || state.cancer || state.setting || state.claimKind || state.focus !== "all") ||
-    hasSecondaryFilters(state);
-
-  const pageStart = shownCount > 0 ? state.offset + 1 : 0;
-  const pageEnd = state.offset + shownCount;
-
-  const activeChips: { key: string; label: string; clear: () => void }[] = [];
-  if (state.drug)
-    activeChips.push({
-      key: "drug",
-      label: `Drug · ${optionLabel(facets?.drugs, state.drug)}`,
-      clear: () => setFilter({ drug: undefined }),
-    });
-  if (state.target)
-    activeChips.push({
-      key: "target",
-      label: `Target · ${optionLabel(facets?.targets, state.target)}`,
-      clear: () => setFilter({ target: undefined }),
-    });
-  if (state.endpoint)
-    activeChips.push({
-      key: "endpoint",
-      label: `Endpoint · ${optionLabel(facets?.endpoints, state.endpoint)}`,
-      clear: () => setFilter({ endpoint: undefined }),
-    });
-  if (state.subtype)
-    activeChips.push({
-      key: "subtype",
-      label: `Subtype · ${optionLabel(facets?.subtypes, state.subtype)}`,
-      clear: () => setFilter({ subtype: undefined }),
-    });
-  if (state.stage)
-    activeChips.push({
-      key: "stage",
-      label: `Stage · ${state.stage}`,
-      clear: () => setFilter({ stage: undefined }),
-    });
-  if (state.sliceId)
-    activeChips.push({
-      key: "sliceId",
-      label: `Slice · ${state.sliceId}`,
-      clear: () => setFilter({ sliceId: undefined }),
-    });
-
   return (
-    <section className={"controls" + (compact ? " is-compact" : "")} aria-label="Filter claims">
+    <section className="controls is-compact" aria-label="Filter claims">
       <div className="filters">
         <label className="search-wrap">
           <Search size={16} aria-hidden="true" />
@@ -156,34 +334,6 @@ export function FilterBar({
             </option>
           ))}
         </select>
-        {!compact && (
-          <>
-            <select
-              aria-label="Filter by setting"
-              value={state.setting}
-              onChange={e => setFilter({ setting: e.target.value || undefined })}
-            >
-              <option value="">All settings</option>
-              {(facets?.settings ?? []).map(o => (
-                <option key={o.value} value={o.value}>
-                  {o.label} ({count(o.count)})
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Filter by claim kind"
-              value={state.claimKind}
-              onChange={e => setFilter({ claimKind: e.target.value || undefined })}
-            >
-              <option value="">All kinds</option>
-              {(facets?.claimKinds ?? []).map(o => (
-                <option key={o.value} value={o.value}>
-                  {o.label} ({count(o.count)})
-                </option>
-              ))}
-            </select>
-          </>
-        )}
       </div>
 
       <div className="tools">
@@ -209,25 +359,19 @@ export function FilterBar({
             <SlidersHorizontal size={14} />
             More{extraCount > 0 ? ` · ${extraCount}` : ""}
           </button>
-          {hasAny && (
-            <button type="button" className="text-action" onClick={clearAll}>
+          {hasAnyFilter(state) && (
+            <button type="button" className="text-action" onClick={() => onUpdate(CLEARED_FILTERS)}>
               Clear
             </button>
           )}
           <span className="count-readout">
-            {loading
-              ? "Searching…"
-              : shownCount > 0
-                ? `${count(pageStart)}–${count(pageEnd)} of ${count(totalMatched)}${truncated ? "+" : ""}`
-                : "0 claims"}
+            {countReadout(state, shownCount, totalMatched, loading, truncated)}
           </span>
         </div>
       </div>
 
       {moreOpen && (
         <div className="extra-filters">
-          {compact && (
-            <>
               <select
                 aria-label="Filter by setting"
                 value={state.setting}
@@ -252,8 +396,6 @@ export function FilterBar({
                   </option>
                 ))}
               </select>
-            </>
-          )}
           <select
             aria-label="Filter by drug"
             value={state.drug}
@@ -314,16 +456,7 @@ export function FilterBar({
         </div>
       )}
 
-      {activeChips.length > 0 && (
-        <div className="active-strip" aria-label="Active secondary filters">
-          {activeChips.map(c => (
-            <button key={c.key} type="button" className="chip" onClick={c.clear}>
-              {c.label}
-              <X size={12} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      )}
+      <ActiveChips facets={facets} state={state} setFilter={setFilter} />
     </section>
   );
 }

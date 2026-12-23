@@ -50,7 +50,8 @@ import {
   stepToAtlasNodeKey,
 } from "./evalTraceModel";
 import { ArgumentFlow } from "./GraphView";
-import { LedgerList } from "./Ledger";
+import { ClaimsDirectory, LedgerList } from "./Ledger";
+import { parseEvidenceParams as claimsState } from "./model";
 import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
 import { docsHref, entitiesHref, entityHref } from "./links";
@@ -2027,5 +2028,34 @@ describe("Schema constant catalogues", () => {
     );
     for (const [name, endpoints] of Object.entries(ENDPOINTS_BY_FAMILY))
       for (const endpoint of endpoints) expect(family.get(endpoint), endpoint).toBe(name);
+  });
+});
+
+describe("claims directory layout", () => {
+  it("puts every claim filter in the left sidebar, with search, sort and chips beside the list", () => {
+    const html = renderToStaticMarkup(
+      <ClaimsDirectory
+        state={claimsState(new URLSearchParams("focus=safety&drug=osimertinib&stage=III"))}
+        totalClaims={1200}
+        totalMatched={80}
+        shownCount={40}
+        loading={false}
+        truncated={false}
+        onUpdate={() => {}}
+      >
+        <p>rows</p>
+      </ClaimsDirectory>,
+    );
+    const sidebar = html.slice(html.indexOf("<aside"), html.indexOf("</aside>"));
+    for (const name of ["cancer", "setting", "claim kind", "drug", "target", "endpoint", "subtype"]) {
+      expect(sidebar).toContain(`aria-label="Filter by ${name}"`);
+    }
+    expect(sidebar).toContain('aria-pressed="true">Safety');
+    const main = html.slice(html.indexOf("</aside>"));
+    expect(main).toContain('type="search"');
+    expect(main).toContain('aria-label="Sort claims"');
+    expect(main).toContain("Stage · III");
+    expect(main).toContain("1–40 of 80");
+    expect(html).toContain('aria-controls="claims-mobile-filters"');
   });
 });

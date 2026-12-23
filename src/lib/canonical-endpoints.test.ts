@@ -297,6 +297,7 @@ describe("expanded group characteristics", () => {
       ["Luminal A breast cancer", ["subtype"]],
       ["Luminal B tumours", ["subtype"]],
       ["PD-L1-positive tumours", ["biomarker"]],
+      ["Combined positive score \u2265 10", ["biomarker"]],
       ["PD-L1 CPS \u2265 1 tumours", ["biomarker"]],
       ["Patients with PD-L1-positive gastric cancer", ["biomarker"]],
     ];
@@ -352,6 +353,7 @@ describe("expanded group characteristics", () => {
     expect(classifyGroupCharacteristic("Long-course chemoradiotherapy").matched).toEqual(["treatment-received"]);
     expect(classifyGroupCharacteristic("Native Hawaiian").matched).toEqual(["demographics-social"]);
     expect(classifyGroupCharacteristic("Saudi").matched).toEqual(["demographics-social"]);
+    expect(classifyGroupCharacteristic("Saudi Arabia").matched).toEqual(["geography-region"]);
     // Wrong-match guards: ambiguous or unrelated labels must NOT be misclassified.
     expect(classifyGroupCharacteristic("Follow-up time from the first returned guaiac faecal occult blood test kit").matched).toEqual([]);
     expect(classifyGroupCharacteristic("Japanese patients").matched).toEqual([]);

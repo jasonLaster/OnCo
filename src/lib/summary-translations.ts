@@ -60,8 +60,26 @@ export function parseSummaryTranslation(raw: string): SummaryTranslationFile | u
   } catch { return undefined; }
 }
 
+let defaultLangFiles: Map<SummaryLang, Set<string>> | undefined;
+
+function defaultFilesFor(lang: SummaryLang): Set<string> {
+  if (!defaultLangFiles) {
+    defaultLangFiles = new Map();
+    for (const l of SUMMARY_LANGS) {
+      const d = join(SUMMARY_TRANSLATIONS_DIR, l);
+      const set = new Set<string>();
+      if (existsSync(d)) {
+        for (const f of readdirSync(d)) if (f.endsWith(".json")) set.add(f.slice(0, -5));
+      }
+      defaultLangFiles.set(l, set);
+    }
+  }
+  return defaultLangFiles.get(lang)!;
+}
+
 /** The stored file for a record and language whatever its hash (for the batch script's skip check), or undefined. */
 export function readSummaryTranslation(lang: SummaryLang, recordId: string, dir = SUMMARY_TRANSLATIONS_DIR): SummaryTranslationFile | undefined {
+  if (dir === SUMMARY_TRANSLATIONS_DIR && !defaultFilesFor(lang).has(recordId)) return undefined;
   const file = summaryTranslationPath(lang, recordId, dir);
   return existsSync(file) ? parseSummaryTranslation(readFileSync(file, "utf8")) : undefined;
 }

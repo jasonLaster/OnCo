@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { KIND_META, type Kind } from "@/lib/kinds";
 import { StaticTable, type StaticColumn, type StaticRow } from "@/components/filters/StaticTable";
@@ -6,11 +6,18 @@ import { StaticTable, type StaticColumn, type StaticRow } from "@/components/fil
 export type PulseEntry = { kind: string; name: string; counts: Record<string, number>; last12: number; prior12: number; growth: number | null; total: number };
 export type PulseIndex = { fetched: string; source: string; entities: Record<string, PulseEntry> };
 
+let pulseCache: { path: string; mtimeMs: number; index: PulseIndex | null } | undefined;
+
 /** Server-side reader for the weekly snapshot at public/papers/index.json (written by scripts/fetch-papers.ts). */
 export function readPulse(): PulseIndex | null {
   const p = join(process.cwd(), "public", "papers", "index.json");
-  if (!existsSync(p)) return null;
-  try { return JSON.parse(readFileSync(p, "utf8")) as PulseIndex; } catch { return null; }
+  let mtimeMs: number;
+  try { mtimeMs = statSync(p).mtimeMs; } catch { pulseCache = undefined; return null; }
+  if (pulseCache && pulseCache.path === p && pulseCache.mtimeMs === mtimeMs) return pulseCache.index;
+  let index: PulseIndex | null = null;
+  try { index = JSON.parse(readFileSync(p, "utf8")) as PulseIndex; } catch { index = null; }
+  pulseCache = { path: p, mtimeMs, index };
+  return index;
 }
 
 export function readPulseEntry(id: string): PulseEntry | null {

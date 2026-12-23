@@ -132,6 +132,7 @@ type Index = {
   drugModels: Map<string, ModelRef[]>;
   freshness: Map<string, TrialFreshness[]>;
   closure: Map<string, ClosureGap[]>;
+  modelQuestions: Map<string, ResolutionTarget[]>;
 };
 
 let index: Index | undefined;
@@ -199,7 +200,7 @@ function build(): Index {
   const closure = new Map<string, ClosureGap[]>();
   for (const gap of g.citeClosure()) push(closure, gap.claim, gap);
 
-  return { g, claimViews, trialResults, trialClaims, drugClaims, cancerClaims, children, models, drugModels, freshness, closure };
+  return { g, claimViews, trialResults, trialClaims, drugClaims, cancerClaims, children, models, drugModels, freshness, closure, modelQuestions: new Map() };
 }
 
 const ix = (): Index => (index ??= build());
@@ -294,7 +295,11 @@ function ancestorsOf(i: Index, cancerId: string): string[] {
   return out;
 }
 
-const resolutionsFor = (i: Index, model: DecisionModel): ResolutionTarget[] => modelOpenQuestions(i.g, model);
+const resolutionsFor = (i: Index, model: DecisionModel): ResolutionTarget[] => {
+  let hit = i.modelQuestions.get(model.id);
+  if (!hit) i.modelQuestions.set(model.id, (hit = modelOpenQuestions(i.g, model)));
+  return hit;
+};
 
 /** The decision models, certainty profile and open questions of one cancer, counting its subtypes; null when the graph has none. */
 export function cancerReasoningView(cancerId: string): CancerReasoningView | null {

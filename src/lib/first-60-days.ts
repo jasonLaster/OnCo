@@ -5,7 +5,6 @@ import { routeFor } from "./kinds";
 import { type Cancer, type Entity, type Trial } from "./schema";
 import { questionsFor } from "./questions";
 import { guidelineCancerIds } from "./guidelines";
-import { sequencingIndex } from "./sequencing";
 import { stagingSystems } from "@/data/staging";
 import { JOURNEYS } from "@/data/journeys";
 import { FIRST_60_DAYS_CHECKLISTS, type ChecklistItem } from "@/data/first-60-days-checklists";
@@ -149,6 +148,9 @@ const groupQuestions = (qs: Question[]): Array<[string, Question[]]> => {
   return [...m.entries()];
 };
 
+let cachedGuidelineCancerIds: Set<string> | undefined;
+const guidelineCancerIdSet = () => (cachedGuidelineCancerIds ??= new Set(guidelineCancerIds()));
+
 export function buildGuide(c: Cancer, g: Graph = graph()): Guide {
   const route = routeFor(c);
   const guide: Guide = { cancer: { id: c.id, name: c.name, route, group: c.group, tldr: c.tldr }, free: { links: [] }, read: { pages: [], terms: [] }, sections: [] };
@@ -194,8 +196,8 @@ export function buildGuide(c: Cancer, g: Graph = graph()): Guide {
   const pages: GuideLink[] = [{ id: c.id, name: `${c.name}: the full page`, route, kind: "cancer", tldr: c.tldr }];
   pages.push({ id: "prep", name: "One-page appointment sheet", route: `/prep/${c.id}/`, tldr: "Your questions, the words you may hear, what to bring, and space for the answers. Print it." });
   for (const j of journeys) pages.push({ id: j.id, name: `Treatment journey: ${j.stage}`, route: `/journeys/${j.id}/`, tldr: j.tldr });
-  if (guidelineCancerIds().includes(c.id)) pages.push({ id: "guidelines", name: "Guidelines compared", route: `/guidelines/${c.id}/`, tldr: "NCCN, ESMO and NICE side by side for this cancer." });
-  if (sequencingIndex().some((s) => s.id === c.id)) pages.push({ id: "sequencing", name: "Treatment sequencing", route: `/sequencing/${c.id}/`, tldr: "Which treatment tends to follow which, line by line." });
+  if (guidelineCancerIdSet().has(c.id)) pages.push({ id: "guidelines", name: "Guidelines compared", route: `/guidelines/${c.id}/`, tldr: "NCCN, ESMO and NICE side by side for this cancer." });
+  if (c.standardOfCare.length > 0) pages.push({ id: "sequencing", name: "Treatment sequencing", route: `/sequencing/${c.id}/`, tldr: "Which treatment tends to follow which, line by line." });
   pages.push({ id: "navigator", name: "Navigator", route: "/navigator/", tldr: "Standard of care for your stage, what you have tried, and trials near you." });
   guide.read = { pages, terms: cancerTerms(c, g) };
   guide.sections.push("read");

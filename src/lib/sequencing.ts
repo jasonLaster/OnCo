@@ -1,4 +1,4 @@
-import { graph } from "./graph";
+import { graph, type Graph } from "./graph";
 import { routeFor } from "./kinds";
 import { type Cancer, type Entity, type Pairing } from "./schema";
 import { evidenceFor } from "./evidence";
@@ -80,11 +80,19 @@ export function sequencingFor(cancerId: string): SequencingTable | null {
   return { cancer: { id: c.id, name: c.name, route: routeFor(c), group: c.group }, rows, lines, subgroups, pairings };
 }
 
+type SequencingIndexRow = { id: string; name: string; group: string; route: string; rows: number; lines: number; subgroups: number; pairings: number };
+const sequencingIndexCache = new WeakMap<Graph, SequencingIndexRow[]>();
+
 /** Every cancer with at least one standard-of-care row, with counts for the index page. */
-export function sequencingIndex(): Array<{ id: string; name: string; group: string; route: string; rows: number; lines: number; subgroups: number; pairings: number }> {
+export function sequencingIndex(): SequencingIndexRow[] {
   const g = graph();
-  return g.kind("cancer").filter((c) => c.standardOfCare.length).map((c) => {
-    const t = sequencingFor(c.id)!;
-    return { id: c.id, name: c.name, group: c.group, route: routeFor(c), rows: t.rows.length, lines: t.lines.length, subgroups: t.subgroups.length, pairings: t.pairings.length };
-  });
+  let cached = sequencingIndexCache.get(g);
+  if (!cached) {
+    cached = g.kind("cancer").filter((c) => c.standardOfCare.length).map((c) => {
+      const t = sequencingFor(c.id)!;
+      return { id: c.id, name: c.name, group: c.group, route: routeFor(c), rows: t.rows.length, lines: t.lines.length, subgroups: t.subgroups.length, pairings: t.pairings.length };
+    });
+    sequencingIndexCache.set(g, cached);
+  }
+  return [...cached];
 }

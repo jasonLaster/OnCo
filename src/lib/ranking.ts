@@ -1,5 +1,5 @@
 import type { Institution } from "./schema";
-import { graph } from "./graph";
+import { graph, type Graph } from "./graph";
 
 /**
  * OnCo institution score. Deliberately simple and fully disclosed:
@@ -24,8 +24,13 @@ export type RankedInstitution = {
   rank: number;
 };
 
-export function rankInstitutions(): RankedInstitution[] {
+type InstitutionRankingCache = { rows: RankedInstitution[]; byId: Map<string, RankedInstitution> };
+const rankingCache = new WeakMap<Graph, InstitutionRankingCache>();
+
+function institutionRanking(): InstitutionRankingCache {
   const g = graph();
+  const hit = rankingCache.get(g);
+  if (hit) return hit;
   const rows = g.kind("institution").map((inst) => {
     const newsweekPoints = inst.newsweekOncology2026 ? Math.max(0, 60 - inst.newsweekOncology2026) : 0;
     const nciPoints = inst.nci === "comprehensive" ? 15 : inst.nci ? 8 : 0;
@@ -41,7 +46,17 @@ export function rankInstitutions(): RankedInstitution[] {
   });
   rows.sort((a, b) => b.score - a.score || a.institution.name.localeCompare(b.institution.name));
   rows.forEach((r, i) => (r.rank = i + 1));
-  return rows;
+  const entry: InstitutionRankingCache = { rows, byId: new Map(rows.map((r) => [r.institution.id, r])) };
+  rankingCache.set(g, entry);
+  return entry;
+}
+
+export function rankInstitutions(): RankedInstitution[] {
+  return [...institutionRanking().rows];
+}
+
+export function rankedInstitution(id: string): RankedInstitution | undefined {
+  return institutionRanking().byId.get(id);
 }
 
 /** Universities: group institutions by their `university` field (or themselves if type university). */

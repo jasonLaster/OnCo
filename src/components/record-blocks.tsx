@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Entity, Paper } from "@/lib/schema";
 import { routeFor } from "@/lib/kinds";
-import { graph } from "@/lib/graph";
+import { graph, type Graph } from "@/lib/graph";
 import { statusClass } from "@/lib/text";
 import { ChipList } from "./ui";
 import { LayerAware } from "./LayerAware";
@@ -94,18 +94,37 @@ export const Summary = ({ e }: { e: Entity }) => {
   );
 };
 
+type LinkedBulletIndex = { map: Map<string, Entity>; longEntries: Array<[string, Entity]> };
+const linkedBulletCache = new WeakMap<Graph, LinkedBulletIndex>();
+
+function linkedBulletIndex(g: Graph): LinkedBulletIndex {
+  const hit = linkedBulletCache.get(g);
+  if (hit) return hit;
+  const map = new Map<string, Entity>();
+  for (const k of ["target", "term", "technology", "drug", "cancer", "pathway"] as const) for (const x of g.kind(k)) { map.set(x.name.toLowerCase(), x); for (const a of x.aka) map.set(a.toLowerCase(), x); const bare = x.name.replace(/\s*\(.*?\)\s*$/, "").toLowerCase(); if (!map.has(bare)) map.set(bare, x); }
+  const longEntries: Array<[string, Entity]> = [];
+  for (const entry of map.entries()) if (entry[0].length > 3) longEntries.push(entry);
+  const out: LinkedBulletIndex = { map, longEntries };
+  linkedBulletCache.set(g, out);
+  return out;
+}
+
 /**
  * Bullet list where any object we have a page for becomes a link: the leading name (before a colon, dash or
  * bracket) is matched against target, term, technology, drug and cancer names and aliases; the rest of the
  * sentence gets glossary hovers.
  */
 export function LinkedBullets({ items, skipId }: { items: string[]; skipId?: string }) {
-  const g = graph();
-  const index = new Map<string, Entity>();
-  for (const k of ["target", "term", "technology", "drug", "cancer", "pathway"] as const) for (const x of g.kind(k)) { index.set(x.name.toLowerCase(), x); for (const a of x.aka) index.set(a.toLowerCase(), x); const bare = x.name.replace(/\s*\(.*?\)\s*$/, "").toLowerCase(); if (!index.has(bare)) index.set(bare, x); }
+  const { map: index, longEntries } = linkedBulletIndex(graph());
   const find = (label: string): Entity | undefined => {
     const l = label.trim().toLowerCase();
-    return index.get(l) ?? index.get(l.replace(/-positive$|-negative$|\+$|-$/g, "").trim()) ?? [...index.entries()].find(([k]) => k.length > 3 && (l === k || l.startsWith(k + " ") || l.endsWith(" " + k)))?.[1];
+    const direct = index.get(l) ?? index.get(l.replace(/-positive$|-negative$|\+$|-$/g, "").trim());
+    if (direct) return direct;
+    for (let i = 0; i < longEntries.length; i++) {
+      const [k, ent] = longEntries[i];
+      if (l === k || l.startsWith(k + " ") || l.endsWith(" " + k)) return ent;
+    }
+    return undefined;
   };
   return (
     <ul className="list-disc ps-5 space-y-1.5 text-[15px] leading-relaxed">

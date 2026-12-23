@@ -46,7 +46,7 @@ import { autoCountryCodes, autoCountryJson, countryIndexJson } from "../src/lib/
 const out = join(process.cwd(), "public", "api", "v1");
 // Clear the previous build, keeping rdf/: scripts/build-triples.ts rewrites only the Turtle files whose content changed
 // (about 11,000 small files) and removes stale ones itself, so incremental builds do not touch them all.
-if (existsSync(out)) for (const name of readdirSync(out)) if (name !== "rdf") rmSync(join(out, name), { recursive: true, force: true });
+if (!process.argv.includes("--no-clean") && existsSync(out)) for (const name of readdirSync(out)) if (name !== "rdf") rmSync(join(out, name), { recursive: true, force: true });
 mkdirSync(join(out, "entities"), { recursive: true });
 mkdirSync(join(out, "for-me"), { recursive: true });
 

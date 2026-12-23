@@ -1,5 +1,5 @@
 import type { Company, Drug } from "./schema";
-import { graph } from "./graph";
+import { graph, type Graph } from "./graph";
 import { regionalApprovals, approvedRegions } from "@/data/regional-approvals";
 import trialsIndex from "../../public/trials/index.json";
 import { registryDateLabel, registryDateRange } from "./registry-dates";
@@ -102,8 +102,15 @@ function daysAgo(asOf: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function scoreCompanies(asOf: string): CompanyScore[] {
+type CompanyScoreCache = { rows: CompanyScore[]; byId: Map<string, CompanyScore> };
+const scoreCache = new WeakMap<Graph, Map<string, CompanyScoreCache>>();
+
+function companyScoresFor(asOf: string): CompanyScoreCache {
   const g = graph();
+  let byDate = scoreCache.get(g);
+  if (!byDate) scoreCache.set(g, (byDate = new Map()));
+  const hit = byDate.get(asOf);
+  if (hit) return hit;
   const since = daysAgo(asOf, 730);
   const rows = g.kind("company").map((company) => {
     const products = (g.neighbours(company.id).get("drug") ?? []) as Drug[];
@@ -138,9 +145,15 @@ export function scoreCompanies(asOf: string): CompanyScore[] {
   });
   rows.sort((a, b) => b.score - a.score || b.approved - a.approved || a.company.name.localeCompare(b.company.name));
   rows.forEach((r, i) => (r.rank = i + 1));
-  return rows;
+  const entry: CompanyScoreCache = { rows, byId: new Map(rows.map((r) => [r.company.id, r])) };
+  byDate.set(asOf, entry);
+  return entry;
+}
+
+export function scoreCompanies(asOf: string): CompanyScore[] {
+  return [...companyScoresFor(asOf).rows];
 }
 
 export function scoreCompany(id: string, asOf: string): CompanyScore | undefined {
-  return scoreCompanies(asOf).find((r) => r.company.id === id);
+  return companyScoresFor(asOf).byId.get(id);
 }

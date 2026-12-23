@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from "react";
 import { EVIDENCE_TIER_LABEL, TARGET_ROLE_LABEL, type Entity, type Roadmap, type Term } from "@/lib/schema";
 import { KIND_META, KINDS, phaseLabel, routeFor, type Kind } from "@/lib/kinds";
 import { PRODUCT_CLASS_META } from "@/lib/product-class";
-import { graph } from "@/lib/graph";
+import { graph, type Graph } from "@/lib/graph";
 import { Bullets, ChipList, Container, PageHeader, StatusChip } from "./ui";
 import { Block, Field, KeyPapers, keyPapersFor, LatestLiterature, Refs, Summary, ToolsStrip } from "./record-blocks";
 import { PrevalenceTable } from "./PrevalenceTable";
@@ -18,7 +18,7 @@ import { cancerTabs } from "./CancerRecord";
 import { NEIGHBOUR_CAP, forwardedAnchors, planFor } from "@/lib/record-sections";
 import { Neighbours, productGroups } from "./Neighbours";
 import { PathwayDiagram } from "./PathwayDiagram";
-import { rankInstitutions } from "@/lib/ranking";
+import { rankedInstitution } from "@/lib/ranking";
 import { MoleculeViewer, type StructureEntry } from "./MoleculeViewer";
 import { Logo } from "./Logo";
 import { Portrait, PortraitCredit } from "./Portrait";
@@ -154,6 +154,20 @@ function paperProvenance(papers: ReadonlyArray<{ note?: string }>): string[] {
   return [...new Set(papers.map((p) => (p.note && PAPER_PROVENANCE[p.note]) || "").filter(Boolean))];
 }
 
+const journalMapCache = new WeakMap<Graph, Map<string, Extract<Entity, { kind: "journal" }>>>();
+function journalByName(g: Graph, name: string): Extract<Entity, { kind: "journal" }> | undefined {
+  let map = journalMapCache.get(g);
+  if (!map) {
+    map = new Map();
+    for (const j of g.kind("journal")) {
+      if (!map.has(j.name)) map.set(j.name, j);
+      for (const m of j.matchNames) if (!map.has(m)) map.set(m, j);
+    }
+    journalMapCache.set(g, map);
+  }
+  return map.get(name);
+}
+
 export function EntityDetail({ e }: { e: Entity }) {
   const g = graph();
   // Connected less what the page's own sections list (a readout's tests and treatments: src/lib/members.ts).
@@ -176,7 +190,7 @@ export function EntityDetail({ e }: { e: Entity }) {
     // the Similar strip) instead: the generic Connected tab repeated the same lists and doubled the markup of the page.
     ...(e.kind === "cancer" ? [] : [{ id: "connected", label: "Connected", count: nCon, content: <Neighbours groups={neighbours} similar={similarLinks(e.id)} max={NEIGHBOUR_CAP} /> }]),
   ]);
-  const aside = <RecordAside e={e} />;
+  const aside = <RecordAside e={e} neighbours={neighbours} />;
   const openMedical = (e.kind === "section" || e.kind === "technology") ? <OpenMedicalPanel id={e.id} kind={e.kind} limit={e.kind === "section" ? 12 : undefined} /> : null;
   const openSource = (e.kind === "technology" || e.kind === "collection" || e.kind === "institution" || e.kind === "company") ? <OpenSourcePanel id={e.id} name={e.name} kind={e.kind} /> : null;
   const software = (e.kind === "technology" || e.kind === "company" || e.kind === "institution" || e.kind === "cancer") ? <SoftwarePanel id={e.id} name={e.name} kind={e.kind} /> : null;
@@ -264,7 +278,7 @@ const PACK_KINDS: ReadonlySet<Kind> = new Set<Kind>(["cancer", "drug", "trial", 
  * Neither is what a reader opens a cancer page for, so it goes at the foot of the column, after the actions.
  * `src/app/record-top.test.ts` keeps it there.
  */
-export function RecordAside({ e }: { e: Entity }) {
+export function RecordAside({ e, neighbours }: { e: Entity; neighbours?: Map<Kind, Entity[]> }) {
   return (
           <StickyAside>
             {e.kind === "person" && <PortraitCredit id={e.id} />}
@@ -279,7 +293,7 @@ export function RecordAside({ e }: { e: Entity }) {
             </div>}
             {PACK_KINDS.has(e.kind) && <div className="card p-4 text-sm no-print"><PrintButton className="underline" asOf={e.asOf} title={e.name} /></div>}
             <SuggestEdit id={e.id} kind={e.kind} name={e.name} fields={Object.keys(e)} source={sourceLocation(e.id, e.kind)} route={routeFor(e)} asOf={e.asOf} />
-            {e.kind !== "cancer" && <QuickLinks e={e} />}
+            {e.kind !== "cancer" && <QuickLinks e={e} groups={neighbours} />}
             {/* Only when there is something to show: a model panel or a named reviewer. An unreviewed page
                 says so with a chip at the foot of the page instead (ReviewNote). */}
             {hasReviewCard(e.id) && <div data-review><ReviewBadge id={e.id} /></div>}
@@ -294,8 +308,8 @@ export function RecordAside({ e }: { e: Entity }) {
  * carried 19 KB of duplicate links. Counts and kind names keep the navigation without saying anything twice, and
  * the names come from the same KindName labels Connected uses (docs/INFORMATION-ARCHITECTURE.md, items 1 and 2).
  */
-function QuickLinks({ e }: { e: Entity }) {
-  const groups = connectedGroups(e);
+function QuickLinks({ e, groups: precomputed }: { e: Entity; groups?: Map<Kind, Entity[]> }) {
+  const groups = precomputed ?? connectedGroups(e);
   const order = KINDS.filter((k) => (groups.get(k)?.length ?? 0) > 0);
   if (!order.length) return null;
   // Plain anchors, as the tabs are: a router link to "#connected" made the router prefetch the page the reader is
@@ -477,7 +491,7 @@ function kindTabs(e: Entity): Tab[] {
       ];
     }
     case "institution": {
-      const row = rankInstitutions().find((r) => r.institution.id === e.id);
+      const row = rankedInstitution(e.id);
       return [
         overview(<>
           <div className="grid *:min-w-0 gap-6 sm:grid-cols-2 mt-8">
@@ -572,7 +586,7 @@ function kindTabs(e: Entity): Tab[] {
           </div>
           <div className="grid *:min-w-0 gap-6 sm:grid-cols-2">
             <Field label="Authors">{e.authors}</Field>
-            <Field label="Published">{(() => { const j = g.kind("journal").find((x) => x.kind === "journal" && (x.name === e.journal || x.matchNames.includes(e.journal))); return j ? <Link className="underline" href={routeFor(j)}>{e.journal}</Link> : e.journal; })()}, {e.year}</Field>
+            <Field label="Published">{(() => { const j = journalByName(g, e.journal); return j ? <Link className="underline" href={routeFor(j)}>{e.journal}</Link> : e.journal; })()}, {e.year}</Field>
             {(e.doi || e.pmid) && <Field label="Full text">{e.doi && <a className="underline mr-3" href={`https://doi.org/${e.doi}`} rel="noopener">doi:{e.doi}</a>}{e.pmid && <a className="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/`} rel="noopener">PubMed {e.pmid}</a>}</Field>}
           </div>
           {e.findings.length > 0 && <Field label="Findings"><ul className="list-disc ps-5 space-y-1">{e.findings.map((f, i) => <li key={i}>{withTermHovers(f)}</li>)}</ul></Field>}

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 
@@ -16,14 +16,18 @@ function load(): Record<string, Prov> {
 let historyIds: Set<string> | null = null;
 function hasHistory(id: string): boolean {
   if (!historyIds) {
-    const p = join(process.cwd(), "public", "history", "index.json");
+    const dir = join(process.cwd(), "public", "history");
+    const p = join(dir, "index.json");
     historyIds = new Set();
     if (existsSync(p)) {
       const idx = JSON.parse(readFileSync(p, "utf8")) as { changes?: Array<{ id: string; type: string }> };
       for (const c of idx.changes ?? []) if (c.type !== "added") historyIds.add(c.id);
     }
+    if (existsSync(dir)) {
+      for (const f of readdirSync(dir)) if (f.endsWith(".json") && f !== "index.json") historyIds.add(f.slice(0, -5));
+    }
   }
-  return historyIds.has(id) || existsSync(join(process.cwd(), "public", "history", `${id}.json`));
+  return historyIds.has(id);
 }
 
 const REPO = "https://github.com/judegomila/OnCo";

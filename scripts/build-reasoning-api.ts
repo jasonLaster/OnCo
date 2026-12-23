@@ -19,7 +19,8 @@ import { buildReasoningApi, reasoningApiFiles } from "../src/lib/reasoning/api-e
 import { crossCheckManifest, type ProofManifest } from "../src/lib/reasoning/proof";
 
 const out = join(process.cwd(), "public", "api", "v1", "reasoning");
-rmSync(out, { recursive: true, force: true });
+if (!process.argv.includes("--no-clean")) rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
 
 const api = buildReasoningApi();
 const sizes: Record<string, number> = {};

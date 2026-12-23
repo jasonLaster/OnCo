@@ -118,10 +118,23 @@ export function parseModelReviews(recordId: string, raw: string): ModelReview[] 
 }
 
 const cache = new Map<string, ModelReview[]>();
+const EMPTY_REVIEWS: ModelReview[] = [];
+let defaultFiles: Set<string> | undefined;
 let allCache: Map<string, ModelReview[]> | undefined;
+
+function defaultReviewFiles(): Set<string> {
+  if (!defaultFiles) {
+    defaultFiles = new Set();
+    if (existsSync(MODEL_REVIEWS_DIR)) {
+      for (const f of readdirSync(MODEL_REVIEWS_DIR)) if (f.endsWith(".json")) defaultFiles.add(f.slice(0, -5));
+    }
+  }
+  return defaultFiles;
+}
 
 /** Model reviews for one record, read from the filesystem at build time. Empty when the record has none. */
 export function loadModelReviews(recordId: string, dir = MODEL_REVIEWS_DIR): ModelReview[] {
+  if (dir === MODEL_REVIEWS_DIR && !defaultReviewFiles().has(recordId)) return EMPTY_REVIEWS;
   const key = `${dir}:${recordId}`;
   const hit = cache.get(key);
   if (hit) return hit;

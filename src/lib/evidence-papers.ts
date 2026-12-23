@@ -15,10 +15,10 @@ const IDS = new Set<string>(RETIRED_IDS);
 export const isEvidencePaper = (id: string): boolean => IDS.has(id);
 
 /**
- * True for both the 970 pre-cutover slice evidence papers in RETIRED_IDS and any post-cutover
- * Convex-ingested paper that carries structured `reportedResults`. Keeping both on the same 0.5
- * provenance weight prevents newly ingested result papers from crowding out primary cancer, drug
- * and trial records in Ask retrieval.
+ * True for the 970 pre-cutover slice evidence papers in RETIRED_IDS and for any other paper that carries
+ * structured `reportedResults`, which gives them the same 0.5 provenance weight. This includes primary trial
+ * publications and older records whose results were filled in later; an exact name still finds them.
+ * Measured 23 December 2026: limiting it to papers that list a trial gave extractive recall 0.4285, below the floor.
  */
 export const isEvidencePaperEntity = (e: { id: string; kind: string; reportedResults?: readonly unknown[] }): boolean =>
   IDS.has(e.id) || (e.kind === "paper" && (e.reportedResults?.length ?? 0) > 0);

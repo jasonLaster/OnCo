@@ -786,7 +786,8 @@ describe("Ask OnCo end to end", () => {
     const doc = docs.find((d) => d.id === "paper-pacific-31622733")!;
     expect(recordWeight(doc.kind, doc.tags)).toBe(0.5);
     const convexPaper = docs.find((d) => d.id === "paper-ascent-initial-subtype");
-    if (convexPaper) expect(recordWeight(convexPaper.kind, convexPaper.tags)).toBe(0.5);
+    expect(convexPaper).toBeDefined();
+    expect(recordWeight(convexPaper!.kind, convexPaper!.tags)).toBe(0.5);
   });
 
   it("only ever raises the extractive floor", () => {

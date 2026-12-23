@@ -27,6 +27,10 @@ and [architecture](docs/ARCHITECTURE.md).
 - Work in your own Git worktree. Leave other checkouts untouched. Use `cp -cR` on macOS APFS for
   `node_modules` if needed. A full copy fills the disk and Turbopack rejects external symlinks.
   See [merge procedures](docs/ops/AGENT-WORKFLOWS.md#merging) before resolving conflicts.
+- Remove your own worktrees. Once its commits are pushed, remove any checkout you made with
+  `git worktree add` (`git worktree remove`, without `--force`). Keep it if it holds uncommitted
+  work or data you still need, and say where it is. T3 removes the worktrees it made: settle a
+  finished thread, as archiving it alone does not.
 - Verify the branch, commit and remote tip before reporting them. When integrating on the fork,
   use `fork/main`. An upstream merge and a live deployment are separate results.
 

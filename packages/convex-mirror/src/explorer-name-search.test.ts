@@ -49,10 +49,13 @@ describe("catalogue search puts an exact record name first", () => {
     expect((await ids("chronic lymphocytic leukaemia", undefined, []))[0]).toBe("cll");
   });
 
-  test("a partial name is not an exact hit, and the extra reads are bounded", async () => {
+  test("a partial name is not an exact hit, by_name skips search_names on hit, and fallback reads are bounded", async () => {
     expect(await ids("Gallbladder")).toEqual([combination.entityId]);
-    const { ctx, reads } = fake();
-    await searchEntities._handler(ctx, { q: "nivolumab", limit: 100 });
-    expect(reads).toEqual([["by_name", 8], ["by_name", 8], ["search_names", 64], ["search_entities", 100]]);
+    const exact = fake();
+    await searchEntities._handler(exact.ctx, { q: "nivolumab", limit: 100 });
+    expect(exact.reads).toEqual([["by_name", 8], ["by_name", 8], ["search_entities", 100]]);
+    const fallback = fake();
+    await searchEntities._handler(fallback.ctx, { q: "NIVOLUMAB", limit: 100 });
+    expect(fallback.reads).toEqual([["by_name", 8], ["search_names", 64], ["search_entities", 100]]);
   });
 });

@@ -428,24 +428,29 @@ export const searchEntities = query({
 
       // Then records whose whole name is the query, ignoring case. The full-text ranking buries them under records
       // that repeat the words. The name index finds the name as typed or with a leading capital however many names
-      // share its words; the name search finds every other casing among its best candidates.
+      // share its words; only fall back to the broader name search when by_name finds no matching record, so exact-name
+      // lookups (including daily search-health sweeps) do not read 64 extra entity documents per query.
       const wanted = text.toLowerCase();
       const named = [];
       for (const spelling of new Set([text, text.charAt(0).toUpperCase() + text.slice(1)])) {
         named.push(...(await ctx.db.query("explorerEntities").withIndex("by_name", idx => idx.eq("name", spelling)).take(8)));
       }
-      named.push(
-        ...(await ctx.db
-          .query("explorerEntities")
-          .withSearchIndex("search_names", sq => {
-            const builder = sq.search("name", text);
-            return kind ? builder.eq("kind", kind) : builder;
-          })
-          .take(NAME_CANDIDATES)),
-      );
+      const isExactNameHit = hit =>
+        hit.name.trim().toLowerCase() === wanted && (!kind || hit.kind === kind) && matchesExtra(hit);
+      if (!named.some(isExactNameHit)) {
+        named.push(
+          ...(await ctx.db
+            .query("explorerEntities")
+            .withSearchIndex("search_names", sq => {
+              const builder = sq.search("name", text);
+              return kind ? builder.eq("kind", kind) : builder;
+            })
+            .take(NAME_CANDIDATES)),
+        );
+      }
       // Most connected record first when several share the name.
       for (const hit of named.sort((a, b) => b.edgeCount - a.edgeCount)) {
-        if (hit.name.trim().toLowerCase() !== wanted || (kind && hit.kind !== kind) || !matchesExtra(hit)) continue;
+        if (!isExactNameHit(hit)) continue;
         if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
       }
 

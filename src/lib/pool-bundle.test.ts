@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as paths from "./convex-root";
 import { convexEdition, convexEditionBase, encodeArtifact, resetEditionCache, type Edition } from "./convex-edition";
 import {
-  applyPoolBundles, applyReviewBundles, bundleProblems, loadPoolBundles, poolOverlayPaths, validatePoolBundle,
+  applyPoolBundles, applyReviewBundles, bundleProblems, loadPoolBundles, poolOverlayPaths, resultSha256, validatePoolBundle,
   type PoolBundle,
 } from "./pool-bundle";
 
@@ -38,6 +38,32 @@ describe("bundle validation", () => {
   it("refuses embedded results on an entity", () => {
     expect(bundleProblems(bundle({ entities: [asEntity({ id: "p", kind: "paper", reportedResults: [] })] })).join()).toContain("reportedResults");
   });
+
+  it("validates paperResultUpdates and retireEntities", () => {
+    const hash = "a".repeat(64);
+    expect(bundleProblems(bundle({
+      retireEntities: ["drug-x"],
+      paperResultUpdates: { "100": [{ matchSha256: hash, result: asResult({ kind: "correlation", value: 0.5 }) }] },
+    }))).toEqual([]);
+    const problems = bundleProblems(bundle({
+      entities: [asEntity({ id: "dup", kind: "trial" })],
+      retireEntities: ["dup", "dup", ""],
+      paperResultUpdates: {
+        bad: [{ matchSha256: "not-hex", result: asResult({ id: "named" }), extra: 1 } as never, { matchSha256: hash, result: asResult({ v: 1 }) }, { matchSha256: hash, result: asResult({ v: 2 }) }],
+      },
+    }));
+    const joined = problems.join("\n");
+    for (const part of [
+      "id dup is both upserted and retired",
+      "duplicate id dup",
+      "needs a non-empty string id",
+      "key is not a PMID",
+      "unknown field",
+      "64-char lowercase hex SHA-256",
+      "rows with an id belong in paperResults",
+      `duplicate matchSha256 ${hash}`,
+    ]) expect(joined).toContain(part);
+  });
 });
 
 describe("overlay merge", () => {
@@ -64,6 +90,42 @@ describe("overlay merge", () => {
     expect(one.inputs).toEqual([{ id: "m1" }]);
     expect(name).toBe("slice-new");
     expect(fresh.consumers).toHaveLength(1);
+  });
+
+  it("updates id-less results by content hash, fails on missing or ambiguous hash, and retires entities", () => {
+    const r1 = asResult({ kind: "model-discrimination", model: "A", auroc: 0.59, sourceConflict: { note: "1986–1992" } });
+    const r2 = asResult({ kind: "model-discrimination", model: "B", auroc: 0.61, sourceConflict: { note: "1986–1992" } });
+    const base: Edition = {
+      entities: [
+        asEntity({ id: "paper-a", kind: "paper", pmid: "100", title: "A", reportedResults: [r1, r2] }),
+        asEntity({ id: "trial-old", kind: "trial", name: "Old" }),
+        asEntity({ id: "trial-keep", kind: "trial", name: "Keep" }),
+      ],
+      paperResults: { "100": [r1, r2] },
+      graph: { slices: [], cohortProtocols: [] },
+    };
+    const r2Fixed = asResult({ kind: "model-discrimination", model: "B", auroc: 0.61, sourceConflict: { note: "1986 to 1992" } });
+    const merged = applyPoolBundles(base, [bundle({
+      retireEntities: ["trial-old"],
+      paperResultUpdates: { "100": [{ matchSha256: resultSha256(r2), result: r2Fixed }] },
+    })]);
+    expect(merged.entities.map(e => e.id)).toEqual(["paper-a", "trial-keep"]);
+    expect(merged.paperResults["100"]).toEqual([r1, r2Fixed]);
+    expect((merged.entities[0] as { reportedResults?: unknown[] }).reportedResults).toEqual([r1, r2Fixed]);
+
+    // Missing hash fails loudly.
+    expect(() => applyPoolBundles(base, [bundle({
+      paperResultUpdates: { "100": [{ matchSha256: "0".repeat(64), result: r2Fixed }] },
+    })])).toThrow("no row matches sha256");
+
+    // Ambiguous hash (two identical rows) fails loudly.
+    const dupBase: Edition = { ...base, paperResults: { "100": [r1, structuredClone(r1)] } };
+    expect(() => applyPoolBundles(dupBase, [bundle({
+      paperResultUpdates: { "100": [{ matchSha256: resultSha256(r1), result: r2Fixed }] },
+    })])).toThrow("ambiguous sha256");
+
+    // Retiring a missing entity fails loudly.
+    expect(() => applyPoolBundles(base, [bundle({ retireEntities: ["nope"] })])).toThrow("does not exist");
   });
 
   it("merges reviews by PMID and counts their decisions", () => {

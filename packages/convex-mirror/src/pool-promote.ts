@@ -17,7 +17,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { parseArgs } from "node:util";
 import { convexEditionBase, type Edition } from "../../../src/lib/convex-edition";
 import {
-  applyPoolBundles, BUNDLE_COLLECTIONS, countReviewDecisions, loadPoolBundles, memberKey, paperPmid, resultId,
+  applyPoolBundles, BUNDLE_COLLECTIONS, countReviewDecisions, loadPoolBundles, memberKey, paperPmid, resultId, resultSha256,
   type BundleCollection, type LoadedBundle,
 } from "../../../src/lib/pool-bundle";
 import { canonical } from "../convex/lib/canonical.js";
@@ -28,9 +28,9 @@ import { COLLECTIONS } from "../convex/lib/collections.js";
 import { fieldOrder, sliceEvidenceBody } from "./edition-cutover";
 import { assertRevisionRuntime, isEntryPoint } from "./revision-runtime";
 
-export type PromoteRow = {
-  kind: string; key: string; op: "put"; ordinal: number; group?: string; graphId?: string; json: string; expectedHeadRev?: string | null;
-};
+export type PromoteRow =
+  | { kind: string; key: string; op: "put"; ordinal: number; group?: string; graphId?: string; json: string; expectedHeadRev?: string | null }
+  | { kind: string; key: string; op: "retire"; expectedHeadRev?: string | null };
 export type ReviewUpsert = { pmid: string; decisionCount: number; sha256: string; payloadJson: string };
 /**
  * What the placement assumed about the store. For each key the plan writes that the pinned edition already has: its position,
@@ -42,6 +42,8 @@ export type ReviewUpsert = { pmid: string; decisionCount: number; sha256: string
 export type Seen = { ordinal: number; rev: string; group?: string; graphId?: string };
 export type Assumed = {
   rows: Record<string, Seen>;
+  /** Set when the plan retires entities: how many the edition held. Filling a freed ordinal is only right against that many. */
+  entities?: number;
   scopes: { kind: string; group: string; keys: Record<string, { ordinal: number; rev: string }> }[];
 };
 export type Promotion = {
@@ -58,7 +60,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 const MAX_BODY = 512 * 1024; // as edition-cutover
 const MAX_REVIEW = 750_000; // as the retired site-sync-reasoning
 
-type Spec = { upserted: Set<string>; touched: Set<string>; slices: Set<string>; written: Map<string, Set<string>> };
+type Spec = { upserted: Set<string>; retired: Set<string>; moved: Set<string>; touched: Set<string>; slices: Set<string>; written: Map<string, Set<string>> };
 function specOf(bundles: LoadedBundle[]): Spec {
   const written = new Map<string, Set<string>>();
   for (const b of bundles) for (const [name, collections] of Object.entries(b.graphSlices ?? {}))
@@ -70,7 +72,9 @@ function specOf(bundles: LoadedBundle[]): Spec {
       }
   return {
     upserted: new Set(bundles.flatMap(b => (b.entities ?? []).map(e => e.id))),
-    touched: new Set(bundles.flatMap(b => Object.keys(b.paperResults ?? {}))),
+    retired: new Set(bundles.flatMap(b => b.retireEntities ?? [])),
+    moved: new Set(),
+    touched: new Set(bundles.flatMap(b => [...Object.keys(b.paperResults ?? {}), ...Object.keys(b.paperResultUpdates ?? {})])),
     slices: new Set(bundles.flatMap(b => Object.keys(b.graphSlices ?? {}))),
     written,
   };
@@ -81,7 +85,7 @@ function specOf(bundles: LoadedBundle[]): Spec {
  * pinned edition (`pinned`) they are the rows the plan supersedes, as the pinned edition had them: a key the edition does not
  * have is skipped, and a result is read from the edition, not from the bundle.
  */
-function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boolean) {
+function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boolean, updatedResults: Map<string, number[]>) {
   const problems: string[] = [];
   const rows: PromoteRow[] = [];
   const seen = new Set<string>();
@@ -93,13 +97,20 @@ function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boo
     if (Buffer.byteLength(json) > MAX_BODY) return problems.push("Oversize body " + id);
     rows.push({ kind, key, op: "put", ordinal, ...(group !== undefined && { group }), ...(graphId !== undefined && { graphId }), json });
   };
+  const retire = (kind: string, key: string) => {
+    const id = kind + "\t" + key;
+    if (!key || /[\t\n]/.test(key) || seen.has(id)) return problems.push("Invalid or duplicate key " + id);
+    seen.add(id);
+    rows.push({ kind, key, op: "retire" });
+  };
 
-  // Entities: those the bundles write, and papers whose attached results they change.
+  // Entities: those the bundles write, papers whose attached results they change, those a retirement moved into the
+  // freed ordinal, and (when pinned) the retired entities themselves.
   const papers = new Set<string>();
   ed.entities.forEach((e, i) => {
     const pmid = e.kind === "paper" ? paperPmid(e) : undefined;
     if (pmid) papers.add(pmid);
-    if (!spec.upserted.has(e.id) && !(pmid && spec.touched.has(pmid))) return;
+    if (!spec.upserted.has(e.id) && !(pmid && spec.touched.has(pmid)) && !spec.moved.has(e.id) && !(pinned && spec.retired.has(e.id))) return;
     const body: Record<string, unknown> = { ...e };
     let attached: unknown = [];
     if (e.kind === "paper") {
@@ -108,9 +119,12 @@ function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boo
     }
     add("entity", e.id, i, { ...body, _editionOrder: fieldOrder([body, attached]) }, e.kind, e.id);
   });
-  if (!pinned) for (const pmid of spec.touched) if (!papers.has(pmid)) problems.push(`Results for PMID ${pmid} have no paper entity in the edition or the bundles`);
+  if (!pinned) {
+    for (const id of spec.retired) retire("entity", id);
+    for (const pmid of spec.touched) if (!papers.has(pmid)) problems.push(`Results for PMID ${pmid} have no paper entity in the edition or the bundles`);
+  }
 
-  // Results.
+  // Named results.
   for (const b of bundles) for (const [pmid, results] of Object.entries(b.paperResults ?? {})) {
     const all = ed.paperResults[pmid] ?? [];
     for (const r of results) {
@@ -118,6 +132,15 @@ function buildRows(ed: Edition, bundles: LoadedBundle[], spec: Spec, pinned: boo
       const at = all.findIndex(x => resultId(x) === id);
       if (pinned && at < 0) continue;
       add("paper-result", `${pmid}/${id}`, at, pinned ? all[at] : r, pmid, id);
+    }
+  }
+
+  // In-place updates to id-less results, keyed by their content-ID key.
+  for (const [pmid, indices] of updatedResults) {
+    const all = ed.paperResults[pmid] ?? [];
+    const keys = contentResultKeys(pmid, all as readonly Record<string, unknown>[]);
+    for (const at of indices) {
+      add("paper-result", keys[at], at, all[at], pmid, undefined);
     }
   }
 
@@ -166,15 +189,82 @@ function membersOf(ed: Edition, kind: string, group: string) {
   return at;
 }
 
+/** Every place the edition as it would be still names a retired entity: a whole string value equal to its id. */
+function danglingReferences(ed: Edition, retired: Set<string>): string[] {
+  if (!retired.size) return [];
+  const found = new Set<string>();
+  const walk = (value: unknown, where: string) => {
+    if (typeof value === "string") { if (retired.has(value)) found.add(`Retired entity ${value} is still named by ${where}`); return; }
+    if (value && typeof value === "object") for (const v of Object.values(value)) walk(v, where);
+  };
+  for (const e of ed.entities) walk(e, `entity ${e.id}`);
+  for (const [pmid, results] of Object.entries(ed.paperResults)) walk(results, `results of PMID ${pmid}`);
+  for (const [name, slice] of ed.graph.slices) walk(slice, `slice ${name}`);
+  walk(ed.graph.cohortProtocols, "cohort protocols");
+  return [...found];
+}
+
 /** The changeset rows and site-table payloads a set of bundles adds to an edition. Pure: no network, no disk. */
 export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion {
   const spec = specOf(bundles);
+  const preProblems: string[] = [];
+  const baseById = new Map(base.entities.map(e => [e.id, e] as const));
+
+  for (const id of spec.retired) {
+    if (spec.upserted.has(id)) preProblems.push(`Entity ${id} is both upserted and retired across bundles`);
+    const existing = baseById.get(id);
+    if (!existing) { preProblems.push(`Cannot retire missing entity ${id}`); continue; }
+    if (existing.kind === "paper") {
+      const pmid = paperPmid(existing);
+      if (pmid && (base.paperResults[pmid]?.length ?? 0) > 0) {
+        preProblems.push(`Cannot retire paper ${id} while it still has paperResults for PMID ${pmid}`);
+      }
+    }
+  }
+
+  // Resolve in-place id-less result updates against the pinned edition and verify each matches uniquely and keeps its content key.
+  const updatedResults = new Map<string, number[]>();
+  const workingResults = new Map<string, unknown[]>();
+  for (const b of bundles) for (const [pmid, updates] of Object.entries(b.paperResultUpdates ?? {})) {
+    let current = workingResults.get(pmid);
+    if (!current) { current = (base.paperResults[pmid] ?? []).slice(); workingResults.set(pmid, current); }
+    const indices = updatedResults.get(pmid) ?? [];
+    for (const { matchSha256, result } of updates) {
+      const matches: number[] = [];
+      for (let i = 0; i < current.length; i++) if (resultSha256(current[i]) === matchSha256) matches.push(i);
+      if (matches.length === 0) { preProblems.push(`paperResultUpdates.${pmid}: no row matches sha256 ${matchSha256}`); continue; }
+      if (matches.length > 1) { preProblems.push(`paperResultUpdates.${pmid}: ambiguous sha256 ${matchSha256} (matched rows ${matches.join(", ")})`); continue; }
+      const existingId = resultId(current[matches[0]]);
+      if (existingId) { preProblems.push(`paperResultUpdates.${pmid}: matched row at index ${matches[0]} has id ${existingId}; use paperResults instead`); continue; }
+      current[matches[0]] = result;
+      if (!indices.includes(matches[0])) indices.push(matches[0]);
+    }
+    if (indices.length) updatedResults.set(pmid, indices);
+  }
+  for (const [pmid, indices] of updatedResults) {
+    const baseKeys = contentResultKeys(pmid, (base.paperResults[pmid] ?? []) as readonly Record<string, unknown>[]);
+    const nextKeys = contentResultKeys(pmid, (workingResults.get(pmid) ?? []) as readonly Record<string, unknown>[]);
+    for (const at of indices) {
+      if (nextKeys[at] !== baseKeys[at]) {
+        preProblems.push(`paperResultUpdates.${pmid}[${at}]: update changed content key from ${baseKeys[at]} to ${nextKeys[at]}`);
+      }
+    }
+  }
+  if (preProblems.length) {
+    return { bundles: bundles.map(({ file, pool, wave }) => ({ file, pool, wave })), rows: [], reviews: [], counts: {}, problems: preProblems };
+  }
+
   const merged = applyPoolBundles(base, bundles);
-  const { rows, problems } = buildRows(merged, bundles, spec, false);
+  if (spec.retired.size) {
+    const at = new Map(merged.entities.map((e, i) => [e.id, i] as const));
+    base.entities.forEach((e, i) => { if (at.has(e.id) && at.get(e.id) !== i) spec.moved.add(e.id); });
+  }
+  const { rows, problems } = buildRows(merged, bundles, spec, false, updatedResults);
+  problems.push(...danglingReferences(merged, spec.retired));
 
   // A result id is global: two papers cannot both name one (the graph reader throws), so reserve each name across the plan.
   const owner = new Map<string, string>();
-  for (const r of rows) if (r.kind === "paper-result" && r.graphId !== undefined) {
+  for (const r of rows) if (r.op === "put" && r.kind === "paper-result" && r.graphId !== undefined) {
     const other = owner.get(r.graphId);
     if (other !== undefined && other !== r.key) problems.push(`Result id ${r.graphId} is written to two papers (${other} and ${r.key})`);
     owner.set(r.graphId, r.key);
@@ -182,21 +272,21 @@ export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion
 
   // What the placement assumed: the pinned edition's version of every row the plan writes (position, revision, group, graph id),
   // and its whole membership of every scope the plan writes into. A rewritten slice's order covers all of its collections.
-  const was = buildRows(base, bundles, spec, true).rows;
-  const assumed: Assumed = { rows: {}, scopes: [] };
-  for (const r of was) assumed.rows[r.kind + "\t" + r.key] = { ordinal: r.ordinal, rev: sha256(r.json), group: r.group, graphId: r.graphId };
+  const was = buildRows(base, bundles, spec, true, updatedResults).rows;
+  const assumed: Assumed = { rows: {}, scopes: [], ...(spec.retired.size > 0 && { entities: base.entities.length }) };
+  for (const r of was) if (r.op === "put") assumed.rows[r.kind + "\t" + r.key] = { ordinal: r.ordinal, rev: sha256(r.json), group: r.group, graphId: r.graphId };
   const scopes = new Set<string>();
   const scope = (kind: string, group: string) => {
     if (scopes.has(kind + "\t" + group)) return;
     scopes.add(kind + "\t" + group);
     assumed.scopes.push({ kind, group, keys: membersOf(base, kind, group) });
   };
-  for (const r of rows) if (r.kind === "paper-result" && r.group !== undefined) scope(r.kind, r.group);
+  for (const r of rows) if (r.op === "put" && r.kind === "paper-result" && r.group !== undefined) scope(r.kind, r.group);
   // A paper's entity row records the field order of every result attached to it, so rewriting it covers those results even when the
   // bundle writes none: an entity-only bundle compares them too.
   const pmidOf = new Map(merged.entities.map(e => [e.id, e.kind === "paper" ? paperPmid(e) : undefined] as const));
   for (const r of rows) {
-    const pmid = r.kind === "entity" ? pmidOf.get(r.key) : undefined;
+    const pmid = r.op === "put" && r.kind === "entity" ? pmidOf.get(r.key) : undefined;
     if (pmid && ((merged.paperResults[pmid]?.length ?? 0) > 0 || (base.paperResults[pmid]?.length ?? 0) > 0)) scope("paper-result", pmid);
   }
   for (const name of spec.slices) for (const kind of new Set(Object.values(COLLECTIONS))) scope(kind, name);
@@ -213,7 +303,10 @@ export function planPromotion(base: Edition, bundles: LoadedBundle[]): Promotion
   }
 
   const counts: Record<string, number> = {};
-  for (const r of rows) counts[r.kind] = (counts[r.kind] ?? 0) + 1;
+  for (const r of rows) {
+    const bucket = r.op === "retire" ? `${r.kind}:retire` : r.kind;
+    counts[bucket] = (counts[bucket] ?? 0) + 1;
+  }
   if (reviews.length) counts.paperResultReviews = reviews.length;
   return { bundles: bundles.map(({ file, pool, wave }) => ({ file, pool, wave })), rows, reviews, counts, problems, assumed };
 }
@@ -250,6 +343,11 @@ export function placementRefusal(plan: Pick<Promotion, "rows" | "assumed">, live
         return `${what} moved since the pinned edition (${key} ${head ? "was changed or moved" : "is not live"}; the edition had it at ${was.ordinal})`;
     }
   }
+  if (assumed.entities !== undefined && (live.get("entity")?.size ?? 0) !== assumed.entities)
+    return `entities moved since the pinned edition (${live.get("entity")?.size ?? 0} live, the edition had ${assumed.entities}), so a retirement would leave an ordinal gap`;
+  // A position is free when this plan retires its holder or moves it elsewhere; the holder's own head is checked below.
+  const vacating = new Set(rows.filter(r => r.op === "retire" || (assumed.rows[r.kind + "\t" + r.key]?.ordinal ?? r.ordinal) !== r.ordinal)
+    .map(r => r.kind + "\t" + r.key));
   const taken = new Map<string, Map<number, string>>();
   for (const kind of ["entity", "slice"]) {
     const byOrdinal = new Map<number, string>();
@@ -263,12 +361,18 @@ export function placementRefusal(plan: Pick<Promotion, "rows" | "assumed">, live
   for (const row of rows) {
     const head = live.get(row.kind)?.get(row.key);
     const was = assumed.rows[row.kind + "\t" + row.key];
-    const what = row.kind === "paper-result" ? `paper ${row.group}` : `${row.kind} ${row.key}`;
+    const what = row.op === "put" && row.kind === "paper-result" ? `paper ${row.group}` : `${row.kind} ${row.key}`;
+    if (row.op === "retire") {
+      if (!was) return `${what} cannot be retired without a pinned edition head`;
+      if (!head || head.ordinal !== was.ordinal || head.rev !== was.rev || (head.group ?? undefined) !== (was.group ?? undefined) || (head.graphId ?? undefined) !== (was.graphId ?? undefined))
+        return `${what} moved since the pinned edition (${row.key} ${head ? "was changed or moved" : "is no longer live"})`;
+      continue;
+    }
     if (!was && head) return `${what} moved since the pinned edition (${row.key} is now live, and the edition did not have it)`;
     if (was && (!head || head.ordinal !== was.ordinal || head.rev !== was.rev || (head.group ?? undefined) !== (was.group ?? undefined) || (head.graphId ?? undefined) !== (was.graphId ?? undefined)))
       return `${what} moved since the pinned edition (${row.key} ${head ? "was changed or moved" : "is no longer live"})`;
     const holder = taken.get(row.kind)?.get(row.ordinal);
-    if (holder !== undefined && holder !== row.key) return `${what} moved since the pinned edition (${holder} holds position ${row.ordinal}, which the plan takes)`;
+    if (holder !== undefined && holder !== row.key && !vacating.has(row.kind + "\t" + holder)) return `${what} moved since the pinned edition (${holder} holds position ${row.ordinal}, which the plan takes)`;
     if (row.kind === "paper-result" && row.graphId !== undefined) {
       const used = named.get(row.graphId) ?? planned.get(row.graphId);
       if (used !== undefined && used !== row.key) return `result id ${row.graphId} is already used by ${used}; the plan writes it at ${row.key}, and a result id names one result in the whole graph`;
@@ -314,6 +418,10 @@ export async function promoteRows(plan: Promotion, stager: RpcClient, promoter: 
     if (moved) throw Error(`Refusing to promote the bundle: ${moved}; re-materialize and replan. No evidence rows were applied and no changeset was opened.`);
     return plan.rows.flatMap(row => {
       const old = live.get(row.kind)!.get(row.key);
+      if (row.op === "retire") {
+        if (!old) return [];
+        return [{ kind: row.kind, key: row.key, op: "retire" as const, expectedHeadRev: old.rev }];
+      }
       if (old && old.rev === sha256(row.json) && old.group === row.group && old.ordinal === row.ordinal && old.graphId === row.graphId) return [];
       return [{ ...row, expectedHeadRev: old?.rev ?? null }];
     });
@@ -368,7 +476,7 @@ export function poolChangesetKey(pools: string[], now = Date.now(), id: string =
 
 export async function apply(plan: Promotion, opts: { config?: string; allowRemote?: boolean }) {
   // Entity and slice rows store `_editionOrder`, whose bytes depend on the runtime's zlib: refuse before any credential is read.
-  if (plan.rows.some(r => r.kind === "entity" || r.kind === "slice")) assertRevisionRuntime("pool-promote --apply");
+  if (plan.rows.some(r => r.op === "put" && (r.kind === "entity" || r.kind === "slice"))) assertRevisionRuntime("pool-promote --apply");
   const { config, evidenceClient, head } = await import("./evidence-cli");
   const { byteBatches, createRpcClient, loadConfig } = await import("./client");
   const result: Record<string, unknown> = {};

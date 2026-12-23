@@ -332,7 +332,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           </div>
           <div className="bar-actions">
             <a
-              href="https://github.com/judegomila/OnCo"
+              href="https://github.com/jasonLaster/OnCo"
               target="_blank"
               rel="noopener noreferrer"
               className="theme-btn"

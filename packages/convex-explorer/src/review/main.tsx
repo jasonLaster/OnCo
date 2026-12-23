@@ -629,7 +629,7 @@ function App() {
           </div>
           <div className="nav-actions">
             <a
-              href="https://github.com/judegomila/OnCo"
+              href="https://github.com/jasonLaster/OnCo"
               target="_blank"
               rel="noopener noreferrer"
               className="nav-icon-link"

@@ -145,4 +145,36 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
     expect(pmidBucket("12966422")).toBe("22");
     expect(pmidBucket("99990005")).toBe("05");
   });
+
+  it("renders a single Quoted from paper badge when baseline rows are not all audited", () => {
+    const rec: PaperBackfillRecord = {
+      pmid: "12966422",
+      quotes: ["Male sex | 23 (54.8%)"],
+      quoted: [
+        {
+          t: "b",
+          f: "baseline",
+          v: "23/42 (54.8%)",
+          q: 0,
+          arm: "Arm A",
+          var: "Male sex",
+        },
+      ],
+      inferred: [],
+    };
+    const html = renderToStaticMarkup(
+      <PaperBackfillSection pmid="12966422" initialRecord={rec} />,
+    );
+    const quotedMatches = html.match(new RegExp(PAPER_BACKFILL_QUOTED_TIER, "g")) ?? [];
+    expect(quotedMatches).toHaveLength(1);
+    expect(html).not.toContain(`>${PAPER_BACKFILL_AUDITED_TIER}<`);
+  });
+
+  it("mounts PaperBackfillSection only in PaperOverview and once in TrialOverview (never in Drug/Target/Institution)", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const src = fs.readFileSync(path.resolve(__dirname, "EntityDossier.tsx"), "utf8");
+    const mounts = src.match(/<PaperBackfillSection\b/g) ?? [];
+    expect(mounts).toHaveLength(2);
+  });
 });

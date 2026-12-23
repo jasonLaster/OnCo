@@ -629,12 +629,6 @@ function TrialOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
-
-      <PaperBackfillSection
-        pmid={data.entity.pmid}
-        paperTitle={data.entity.name}
-        entityId={data.entity.entityId}
-      />
     </>
   );
 }
@@ -994,12 +988,6 @@ function DrugOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
-
-      <PaperBackfillSection
-        pmid={data.entity.pmid}
-        paperTitle={data.entity.name}
-        entityId={data.entity.entityId}
-      />
     </>
   );
 }
@@ -1394,12 +1382,6 @@ function TargetOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
-
-      <PaperBackfillSection
-        pmid={data.entity.pmid}
-        paperTitle={data.entity.name}
-        entityId={data.entity.entityId}
-      />
     </>
   );
 }
@@ -1609,12 +1591,6 @@ function InstitutionOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
-
-      <PaperBackfillSection
-        pmid={data.entity.pmid}
-        paperTitle={data.entity.name}
-        entityId={data.entity.entityId}
-      />
     </>
   );
 }

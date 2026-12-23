@@ -194,10 +194,14 @@ export function PaperBackfillSection({
         <div className="p2-subsection" data-testid="paper-backfill-baseline">
           <div className="p2-subhead">
             <span>Baseline arm table ({baselineRows.length} quoted entries)</span>
-            <span className="v3-chip is-decided">
-              {baselineRows.every(r => r.a === 1) ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER}
+            {baselineRows.every(r => r.a === 1) && (
+              <span className="v3-chip is-decided" title="Passed independent full-text audit">
+                {PAPER_BACKFILL_AUDITED_TIER}
+              </span>
+            )}
+            <span className="v3-chip is-decided" title="Supported by verbatim quote from the paper">
+              {PAPER_BACKFILL_QUOTED_TIER}
             </span>
-            <span className="v3-chip is-decided">{PAPER_BACKFILL_QUOTED_TIER}</span>
           </div>
           <div className="safety-scroll">
             <table className="safety-table">

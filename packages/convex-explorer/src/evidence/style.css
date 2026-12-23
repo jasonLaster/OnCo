@@ -7672,6 +7672,12 @@ html.is-resizing-panes * {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+}
+
+.p2-subsection .safety-scroll {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .p2-subhead {
@@ -7688,7 +7694,7 @@ html.is-resizing-panes * {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
-  color: var(--ink-soft);
+  color: var(--prose);
   overflow-wrap: anywhere;
 }
 
@@ -7766,7 +7772,7 @@ html.is-resizing-panes * {
   border-radius: 5px;
   border: 1px solid var(--hair);
   background: var(--surface);
-  color: var(--ink-soft);
+  color: var(--dim);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -7775,4 +7781,12 @@ html.is-resizing-panes * {
 .p2-more-btn:hover {
   border-color: var(--blue);
   color: var(--blue);
+}
+
+@media (max-width: 640px) {
+  .p2-subsection .safety-table th,
+  .p2-subsection .safety-table td {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
 }

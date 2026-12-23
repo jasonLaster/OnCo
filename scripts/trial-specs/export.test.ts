@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { DecisionGate } from "../../src/lib/reasoning/argument-schema";
 import type { ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import type { Value } from "./assemble";
+import type { Input } from "./inputs";
 import {
   assertReleasablePayload,
   isWithheldClass, buildTrialSpecRow,
@@ -12,6 +13,7 @@ import {
   valueKey,
   type SpecFile,
 } from "./export";
+import { extractPassageForPointer, passageHeading } from "./passages";
 
 const REG_URL = "https://clinicaltrials.gov/study/NCT01234567";
 const PAPER_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999999/";
@@ -228,10 +230,220 @@ describe("trial-specs export release rules", () => {
     expect(isWithheldClass("arms[0].schedules[0]", { cycles: 6 })).toBe(true);
     expect(isWithheldClass("cns.policy", "asymptomatic-allowed")).toBe(true);
     expect(isWithheldClass("cns.policy", "excluded")).toBe(false);
-    expect(isWithheldClass("diseaseGates.operability", { requirement: "operable", text: "Completely resected" })).toBe(true);
-    expect(isWithheldClass("diseaseGates.operability", { requirement: "unresectable" })).toBe(false);
+    expect(isWithheldClass("diseaseGates.operability", "operable")).toBe(true);
+    expect(isWithheldClass("diseaseGates.operability", { requirement: "operable", text: "Resected" })).toBe(true);
+    expect(isWithheldClass("diseaseGates.operability", { requirement: "unresectable", text: "Unresectable" })).toBe(false);
     expect(isWithheldClass("biomarkerGates[0]", { requirement: "testing-required" })).toBe(true);
     expect(isWithheldClass("arms[0]", { label: "A" })).toBe(false);
+  });
+
+  it("emits verbatim code-copied passages for withheld classes while keeping typed values withheld", () => {
+    const { specFile, values, grades } = fixture();
+    const regInput: Input = {
+      trialId: "demo-trial",
+      name: "DEMO-1",
+      stratum: "breast",
+      checkedOn: "2026-12-22",
+      registry: {
+        nct: "NCT01234567",
+        protocolPosted: false,
+        arms: [
+          {
+            key: "arm1",
+            label: "Arm A (Drug X)",
+            type: "EXPERIMENTAL",
+            description: "Drug X 100 mg IV Q3W for up to 6 cycles in the induction phase, followed by maintenance until progression.",
+          },
+        ],
+        text: [
+          "## Arms",
+          "arm1 [EXPERIMENTAL] Arm A (Drug X): Drug X 100 mg IV Q3W for up to 6 cycles in the induction phase, followed by maintenance until progression.",
+          "## Eligibility criteria",
+          "Inclusion Criteria:",
+          "",
+          "Cohort A (Biomarker-selected):",
+          "",
+          "* Tumor tissue must be submitted for central PD-L1 testing prior to randomization.",
+          "* Patients must have undergone complete R0 surgical resection within 8 weeks.",
+          "",
+          "Exclusion Criteria:",
+          "",
+          "* Active or untreated brain metastases, except:",
+          "",
+          "  * Asymptomatic treated metastases stable for \\>= 4 weeks",
+          "  * Off systemic steroids for at least 14 days",
+        ].join("\n"),
+      },
+    };
+
+    specFile.spec!.arms = [
+      { key: "arm1", label: "Arm A (Drug X)", role: "experimental", schedules: [{ cycles: 6 }, { cycles: 6 }] },
+    ];
+    specFile.spec!.cns = { policy: "treated-stable-only" };
+    specFile.spec!.diseaseGates!.operability = {
+      requirement: "operable",
+      text: "Patients must have undergone complete R0 surgical resection within 8 weeks.",
+    };
+    specFile.spec!.biomarkerGates = [{ marker: "PD-L1", requirement: "testing-required" }];
+
+    const extraValues: Value[] = [
+      {
+        trialId: "demo-trial",
+        path: "arms[0].schedules[0]",
+        value: { cycles: 6 },
+        quote: "Drug X 100 mg IV Q3W for up to 6 cycles",
+        src: "registry",
+      },
+      // Duplicate schedule pointer on same arm should dedupe to a single passage
+      {
+        trialId: "demo-trial",
+        path: "arms[0].schedules[1]",
+        value: { cycles: 6 },
+        quote: "for up to 6 cycles in the induction phase",
+        src: "registry",
+      },
+      {
+        trialId: "demo-trial",
+        path: "cns.policy",
+        value: "treated-stable-only",
+        quote: "Asymptomatic treated metastases stable for >= 4 weeks",
+        src: "registry",
+      },
+      {
+        trialId: "demo-trial",
+        path: "diseaseGates.operability",
+        value: { requirement: "operable", text: "Patients must have undergone complete R0 surgical resection within 8 weeks." },
+        quote: "Patients must have undergone complete R0 surgical resection within 8 weeks.",
+        src: "registry",
+      },
+      {
+        trialId: "demo-trial",
+        path: "biomarkerGates[0]",
+        value: { marker: "PD-L1", requirement: "testing-required" },
+        quote: "Tumor tissue must be submitted for central PD-L1 testing prior to randomization.",
+        src: "registry",
+      },
+      // Paper-quoted withheld pointer must NEVER emit a passage
+      {
+        trialId: "demo-trial",
+        path: "biomarkerGates[1]",
+        value: { marker: "HER2", requirement: "testing-required" },
+        quote: "HER2 testing was performed centrally.",
+        src: "paper",
+      },
+    ];
+
+    for (const v of extraValues) {
+      values.push(v);
+      grades.set(valueKey(v), "OK");
+    }
+
+    const res = buildTrialSpecRow("demo-trial", "wave01", specFile, values, grades, { input: regInput });
+    expect(res.status).toBe("releasable");
+    if (res.status !== "releasable") return;
+
+    const { payload } = res;
+    // Typed values remain withheld from spec and values
+    expect(payload.spec.cns).toBeUndefined();
+    expect(payload.spec.diseaseGates?.operability).toBeUndefined();
+    expect(payload.spec.biomarkerGates).toBeUndefined();
+    expect(payload.spec.arms?.[0]?.schedules).toBeUndefined();
+    expect(payload.values.some(v => v.path.includes("schedules") || v.path === "cns.policy" || v.path === "diseaseGates.operability" || v.path.startsWith("biomarkerGates"))).toBe(false);
+
+    // Four deduplicated passages emitted (schedule, cns, surgery, testing)
+    expect(payload.passages).toHaveLength(4);
+
+    // 1. Schedule with cap: whole arm description, label + type in leadIns, never truncated
+    const sched = payload.passages.find(p => p.topic === "schedule")!;
+    expect(sched.heading).toBe("Registry description of arm Arm A (Drug X)");
+    expect(sched.section).toBeUndefined();
+    expect(sched.leadIns).toEqual(["Arm A (Drug X) (Experimental)"]);
+    expect(sched.text).toContain("for up to 6 cycles in the induction phase, followed by maintenance until progression.");
+
+    // 2. Exclusion item with sub-item exceptions: includes parent + all sub-items + unescaped markdown
+    const cns = payload.passages.find(p => p.topic === "cns")!;
+    expect(cns.heading).toBe("Registry text about brain or CNS metastases");
+    expect(cns.section).toBe("exclusion");
+    expect(cns.text).toContain("Active or untreated brain metastases, except:");
+    expect(cns.text).toContain("Asymptomatic treated metastases stable for >= 4 weeks");
+    expect(cns.text).toContain("Off systemic steroids for at least 14 days");
+    expect(cns.text).not.toContain("\\>=");
+
+    // 3. Cohort lead-in preserved for testing & surgery
+    const testing = payload.passages.find(p => p.topic === "testing")!;
+    expect(testing.heading).toBe("Registry text about biomarker testing");
+    expect(testing.section).toBe("inclusion");
+    expect(testing.leadIns).toEqual(["Cohort A (Biomarker-selected):"]);
+
+    const surgery = payload.passages.find(p => p.topic === "surgery")!;
+    expect(surgery.heading).toBe("Registry text about surgery");
+    expect(surgery.section).toBe("inclusion");
+    expect(surgery.leadIns).toEqual(["Cohort A (Biomarker-selected):"]);
+
+    // 4. Neutral headings never contain verdict words
+    const verdictWord = /\b(allowed|excluded|required|operable)\b/i;
+    for (const p of payload.passages) {
+      expect(p.heading).not.toMatch(verdictWord);
+    }
+    expect(passageHeading("cns")).not.toMatch(verdictWord);
+    expect(passageHeading("surgery")).not.toMatch(verdictWord);
+    expect(passageHeading("testing")).not.toMatch(verdictWord);
+  });
+
+  it("files a 'will be excluded' lead-in as exclusion", () => {
+    const quote = "Active or untreated brain metastases";
+    const text = `## Eligibility criteria\n\nKey Inclusion Criteria:\n\n* Adults\n\nKey Exclusion Criteria:\n\nA patient who meets any of the following criteria will be excluded from the study:\n\n* ${quote}\n`;
+    const res = extractPassageForPointer({ path: "cns.policy", value: "required", quote }, {} as ProtocolSpec,
+      { trialId: "t", checkedOn: "2026-12-22", registry: { nct: "NCT00000000", text, arms: [] } } as unknown as Input);
+    expect(res.ok && res.passage.section).toBe("exclusion");
+  });
+
+  it("omits a passage whose exclusion heading is fused to its first bullet", () => {
+    const quote = "Active or untreated brain metastases";
+    const text = `## Eligibility criteria\n\nInclusion Criteria:\n\n* Adults\n\nExclusion Criteria:• ${quote}\n`;
+    const res = extractPassageForPointer({ path: "cns.policy", value: "required", quote }, {} as ProtocolSpec,
+      { trialId: "t", checkedOn: "2026-12-22", registry: { nct: "NCT00000000", text, arms: [] } } as unknown as Input);
+    expect(res.ok).toBe(false);
+  });
+
+  it("omits a passage when section cannot be determined or quote appears more than once", () => {
+    const { specFile } = fixture();
+    const ambiguousInput: Input = {
+      trialId: "demo-trial",
+      name: "DEMO-1",
+      stratum: "breast",
+      checkedOn: "2026-12-22",
+      registry: {
+        nct: "NCT01234567",
+        protocolPosted: false,
+        arms: [],
+        text: [
+          "## Eligibility criteria",
+          "Inclusion Criteria:",
+          "* Complete resection within 6 weeks",
+          "Exclusion Criteria:",
+          "* Active infection",
+          "ELIGIBILITY CRITERIA FOR STEP 1:",
+          "* Must have central biomarker assay completed",
+          "Inclusion Criteria:",
+          "* Complete resection within 6 weeks",
+        ].join("\n"),
+      },
+    };
+    const dup = extractPassageForPointer(
+      { path: "diseaseGates.operability", value: { requirement: "operable" }, quote: "Complete resection within 6 weeks" },
+      specFile.spec!,
+      ambiguousInput,
+    );
+    expect(dup).toEqual({ ok: false, reason: "ambiguous-quote-location" });
+
+    // Step 1 resets section so Exclusion Criteria from Step 0 does NOT leak into Step 1
+    const noSec = extractPassageForPointer(
+      { path: "biomarkerGates[0]", value: { marker: "PAM50", requirement: "testing-required" }, quote: "Must have central biomarker assay completed" },
+      specFile.spec!,
+      ambiguousInput,
+    );
+    expect(noSec).toEqual({ ok: false, reason: "no-section-heading" });
   });
 
   it("omits excluded-type otherCriteria whose text is itself negated", () => {

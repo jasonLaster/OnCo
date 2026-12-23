@@ -1,4 +1,4 @@
-import type { Fields, Json, ResultFacets, TrialSpecRecord, TrialSpecValue } from "../api";
+import type { Fields, Json, ResultFacets, TrialSpecPassage, TrialSpecRecord, TrialSpecValue } from "../api";
 import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
@@ -451,11 +451,18 @@ function formatPatientGap(gap: string): string | null {
   return gap;
 }
 
+export function passageSectionLine(section?: TrialSpecPassage["section"]): string | null {
+  if (section === "inclusion") return "Listed under inclusion criteria";
+  if (section === "exclusion") return "Listed under exclusion criteria";
+  return null;
+}
+
 /**
  * Audited protocol spec for a trial (Schema v3, TS-SERVE).
  * Renders nothing when no audited spec is available for the trial.
  * Shows only releasable values from ClinicalTrials.gov, how each value was filled,
- * its verbatim quote and source link, and what is missing.
+ * its verbatim quote and source link, verbatim registry passages for withheld classes,
+ * and what is missing.
  */
 export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | null }) {
   if (!trialSpec) return null;
@@ -465,6 +472,7 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
   const renderedValues = (trialSpec.values ?? [])
     .map(item => ({ item, formatted: formatSpecValue(item.path, item.value, trialSpec.spec) }))
     .filter((entry): entry is { item: TrialSpecValue; formatted: string } => entry.formatted !== null);
+  const passages = (trialSpec.passages ?? []).filter(p => Boolean(p && p.text?.trim()));
   const gaps = [...new Set((trialSpec.gaps ?? []).map(formatPatientGap).filter((g): g is string => g !== null))];
 
   return (
@@ -509,8 +517,44 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
               </li>
             ))}
           </ul>
-        ) : (
+        ) : passages.length === 0 ? (
           <p className="u-card-meta">No protocol values are available to display.</p>
+        ) : null}
+
+        {passages.length > 0 && (
+          <div className="v3-passages" data-testid="trial-spec-passages">
+            {passages.map((p, idx) => {
+              const secLine = passageSectionLine(p.section);
+              return (
+                <div key={`${p.topic}-${idx}`} className="v3-passage" data-testid="trial-spec-passage">
+                  <div className="v3-passage-head">
+                    <strong>{p.heading}</strong>
+                    <span className="v3-chip is-decided" title="Copied directly from ClinicalTrials.gov registry text">
+                      Quoted from registry
+                    </span>
+                  </div>
+                  {secLine && <div className="v3-passage-meta">{secLine}</div>}
+                  {p.leadIns.length > 0 && (
+                    <div className="v3-passage-leadins">
+                      {p.leadIns.map((lead, lIdx) => (
+                        <div key={lIdx}>{lead}</div>
+                      ))}
+                    </div>
+                  )}
+                  <blockquote className="v3-passage-quote">{p.text}</blockquote>
+                  <div className="v3-passage-source">
+                    {p.sourceUrl ? (
+                      <a href={p.sourceUrl} target="_blank" rel="noreferrer" className="u-link">
+                        {p.sourceLabel || "ClinicalTrials.gov"}
+                      </a>
+                    ) : (
+                      <span>{p.sourceLabel}</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
 
         {trialSpec.gate && (

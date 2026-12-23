@@ -465,6 +465,62 @@ describe("audited trial spec display", () => {
     expect(html).not.toContain("fitness.ecogMax");
   });
 
+  it("renders quoted registry passages with neutral headings, section line, lead-ins, preserved line breaks, and source link", () => {
+    const html = renderToStaticMarkup(
+      <TrialSpecSection
+        trialSpec={{
+          specId: "trial:demo-trial",
+          trialId: "demo-trial",
+          nctId: "NCT01234567",
+          studyLabel: "DEMO-1",
+          authorityKind: "randomized-protocol",
+          gateStrength: "trial-eligibility",
+          wave: "wave01",
+          codeValueCount: 1,
+          modelValueCount: 0,
+          heldValueCount: 0,
+          rejectedValueCount: 0,
+          hasGate: false,
+          sha256: "abc",
+          spec: {},
+          values: [],
+          passages: [
+            {
+              topic: "cns",
+              heading: "Registry text about brain or CNS metastases",
+              section: "exclusion",
+              leadIns: ["Cohort A (Expansion):"],
+              text: "* Untreated brain metastases, except:\n  * Asymptomatic and stable >= 4 weeks\n  * Off steroids",
+              sourceLabel: "ClinicalTrials.gov NCT01234567",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01234567",
+              checkedOn: "2026-12-22",
+            },
+            {
+              topic: "schedule",
+              heading: "Registry description of arm Arm A",
+              leadIns: ["Arm A (Experimental)"],
+              text: "Drug X IV Q3W for up to 6 cycles.",
+              sourceLabel: "ClinicalTrials.gov NCT01234567",
+              sourceUrl: "https://clinicaltrials.gov/study/NCT01234567",
+              checkedOn: "2026-12-22",
+            },
+          ],
+          gaps: [],
+        }}
+      />,
+    );
+    expect(html).toContain('data-testid="trial-spec-passages"');
+    expect(html).toContain("Registry text about brain or CNS metastases");
+    expect(html).toContain("Listed under exclusion criteria");
+    expect(html).toContain("Cohort A (Expansion):");
+    expect(html).toContain("Untreated brain metastases, except:\n  * Asymptomatic and stable &gt;= 4 weeks\n  * Off steroids");
+    expect(html).toContain("Registry description of arm Arm A");
+    expect(html).toContain("Arm A (Experimental)");
+    expect(html).toContain("Drug X IV Q3W for up to 6 cycles.");
+    expect(html).toContain("https://clinicaltrials.gov/study/NCT01234567");
+    expect(html).not.toContain("No protocol values are available to display.");
+  });
+
   it("renders nothing when no audited spec is available", () => {
     expect(renderToStaticMarkup(<TrialSpecSection trialSpec={null} />)).toBe("");
     expect(renderToStaticMarkup(<TrialSpecSection trialSpec={undefined} />)).toBe("");

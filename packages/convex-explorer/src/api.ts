@@ -346,6 +346,16 @@ export type TrialSpecGate = {
   branches: { met: string; unmet: string };
   reversalTriggers: { factKind: string; condition: { kind: string; specId: string; path: string } }[];
 };
+export type TrialSpecPassage = {
+  topic: "schedule" | "cns" | "surgery" | "testing";
+  heading: string;
+  section?: "inclusion" | "exclusion";
+  leadIns: string[];
+  text: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  checkedOn: string;
+};
 export type TrialSpecRecord = {
   specId: string;
   trialId: string;
@@ -362,6 +372,7 @@ export type TrialSpecRecord = {
   sha256: string;
   spec: Fields;
   values: TrialSpecValue[];
+  passages?: TrialSpecPassage[];
   gaps: string[];
   gate?: TrialSpecGate;
   summary?: {

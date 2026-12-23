@@ -22,7 +22,17 @@ import type { DecisionGate } from "../../src/lib/reasoning/argument-schema";
 import { AuthoredProtocolSpecSchema, protocolSpecNumberGrounding, type ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import { assemble, type Reading, type Value } from "./assemble";
 import type { Input } from "./inputs";
+import {
+  extractPassageForPointer,
+  passageDedupKey,
+  withheldTopic,
+  type PassageOmissionReason,
+  type PassageTopic,
+  type TrialSpecPassage,
+} from "./passages";
 import { without } from "./wave";
+
+export type { PassageOmissionReason, PassageTopic, TrialSpecPassage };
 
 export type GradedValue = Value & { grade: string; cause?: string; why?: string };
 
@@ -51,6 +61,7 @@ export type TrialSpecPayload = {
   wave: string;
   spec: ProtocolSpec;
   values: StoredTrialSpecValue[];
+  passages: TrialSpecPassage[];
   gaps: string[];
   gate?: DecisionGate;
   summary: {
@@ -119,10 +130,7 @@ const PATIENT_GAP = /^(?:ecogMax|renal|cardiac|stage):|^No criterion is copied b
  * "testing required" is also read from exclusion lists. Withheld until the schema and renderer carry the qualifier.
  */
 export function isWithheldClass(path: string, value: unknown): boolean {
-  if (/^arms\[\d+\]\.schedules\[/.test(path)) return true;
-  if (path === "cns.policy") return value !== "excluded";
-  if (path === "diseaseGates.operability") return (value as { requirement?: unknown } | null)?.requirement === "operable";
-  return path.startsWith("biomarkerGates[") && (value as { requirement?: unknown } | null)?.requirement === "testing-required";
+  return Boolean(withheldTopic(path, value));
 }
 
 /** Recursively find every non-batch `audit*.json` file under a directory and collect all semantic keys graded P1. */
@@ -212,13 +220,31 @@ export function assertReleasablePayload(payload: TrialSpecPayload): void {
       throw new Error(`${payload.trialId}: missing or non-registry source on values[${v.path}]: ${src?.url ?? "missing"}`);
     }
   }
+  for (const p of payload.passages ?? []) {
+    if (!p.sourceUrl.startsWith(REGISTRY_URL_PREFIX)) {
+      throw new Error(`${payload.trialId}: non-registry source leaked into passages[${p.topic}]: ${p.sourceUrl}`);
+    }
+  }
 }
+
+export type PassageTraceEntry = {
+  trialId: string;
+  wave: string;
+  topic: PassageTopic;
+  pointerPath: string;
+  pointerValue: unknown;
+  pointerQuote: string;
+  status: "emitted" | "deduped" | "omitted";
+  omitReason?: PassageOmissionReason;
+  passage?: TrialSpecPassage;
+};
 
 export type BuildRowResult =
   | {
       status: "releasable";
       row: TrialSpecRow;
       payload: TrialSpecPayload;
+      passageTraces: PassageTraceEntry[];
     }
   | {
       status: "skipped";
@@ -239,6 +265,8 @@ export type BuildRowOptions = {
   currentHasPivotal?: boolean;
   /** Semantic keys rejected (P1) by ANY audit run across all waves/arms. */
   rejectedInAnyAudit?: Set<string>;
+  /** Saved registry input (`<wave>/in/<trialId>.json`) used to copy verbatim passages for withheld classes. */
+  input?: Input;
 };
 
 /** Build one releasable `trialSpecs` row for a single trial, excluding all held and rejected values. */
@@ -264,6 +292,7 @@ export function buildTrialSpecRow(
 
   const badPaths: string[] = [];
   const surviving: { v: Value; fillMethod: "code-copied" | "registry-model"; grade: "OK" | "P2" }[] = [];
+  const withheldPointers: { v: Value; topic: PassageTopic }[] = [];
 
   for (const v of trialValues) {
     const semKey = semanticValueKey(v);
@@ -286,9 +315,15 @@ export function buildTrialSpecRow(
     } else if (opts.currentEmittedKeys && !opts.currentEmittedKeys.has(semKey)) {
       rejectedOrUngraded++;
       badPaths.push(v.path);
-    } else if (isNegatedExclusionCriterion(v.path, v.value) || isWithheldClass(v.path, v.value)) {
+    } else if (isNegatedExclusionCriterion(v.path, v.value)) {
       rejectedOrUngraded++;
       badPaths.push(v.path);
+    } else if (withheldTopic(v.path, v.value)) {
+      rejectedOrUngraded++;
+      badPaths.push(v.path);
+      if (disposition === "code-copied" || disposition === "registry-model") {
+        withheldPointers.push({ v, topic: withheldTopic(v.path, v.value)! });
+      }
     } else if (disposition === "code-copied" || disposition === "registry-model") {
       surviving.push({ v, fillMethod: disposition, grade: grade as "OK" | "P2" });
     }
@@ -348,6 +383,52 @@ export function buildTrialSpecRow(
   const resolvedTrialId = kept.spec.trialId ?? trialId;
   const resolvedStudyLabel = kept.spec.studyLabel ?? resolvedTrialId;
 
+  const passages: TrialSpecPassage[] = [];
+  const passageTraces: PassageTraceEntry[] = [];
+  const seenPassages = new Set<string>();
+  for (const { v, topic } of withheldPointers) {
+    const extracted = extractPassageForPointer(v, specFile.spec, opts.input);
+    if (!extracted.ok) {
+      passageTraces.push({
+        trialId: resolvedTrialId,
+        wave,
+        topic,
+        pointerPath: v.path,
+        pointerValue: v.value,
+        pointerQuote: v.quote,
+        status: "omitted",
+        omitReason: extracted.reason,
+      });
+      continue;
+    }
+    const dedup = passageDedupKey(extracted.passage);
+    if (seenPassages.has(dedup)) {
+      passageTraces.push({
+        trialId: resolvedTrialId,
+        wave,
+        topic,
+        pointerPath: v.path,
+        pointerValue: v.value,
+        pointerQuote: v.quote,
+        status: "deduped",
+        passage: extracted.passage,
+      });
+      continue;
+    }
+    seenPassages.add(dedup);
+    passages.push(extracted.passage);
+    passageTraces.push({
+      trialId: resolvedTrialId,
+      wave,
+      topic,
+      pointerPath: v.path,
+      pointerValue: v.value,
+      pointerQuote: v.quote,
+      status: "emitted",
+      passage: extracted.passage,
+    });
+  }
+
   const payload: TrialSpecPayload = {
     specId: kept.spec.specId,
     trialId: resolvedTrialId,
@@ -358,6 +439,7 @@ export function buildTrialSpecRow(
     wave,
     spec: kept.spec,
     values,
+    passages,
     gaps: uniqueGaps,
     ...(kept.gate ? { gate: kept.gate } : {}),
     summary: {
@@ -389,7 +471,7 @@ export function buildTrialSpecRow(
     payloadJson,
   };
 
-  return { status: "releasable", row, payload };
+  return { status: "releasable", row, payload, passageTraces };
 }
 
 export type WaveStats = {
@@ -450,8 +532,9 @@ export const CONVEX_COST_PARAMS = {
 export function collectWaves(
   waveDirs: string[],
   opts: { auditRoots?: string[] } = {},
-): { rows: TrialSpecRow[]; report: DryRunReport } {
+): { rows: TrialSpecRow[]; report: DryRunReport; passageTraces: PassageTraceEntry[] } {
   const byTrial = new Map<string, TrialSpecRow>();
+  const tracesByTrial = new Map<string, PassageTraceEntry[]>();
   const waveStats: WaveStats[] = [];
   let maxPayloadBytes = 0;
   let maxRowBytes = 0;
@@ -507,6 +590,7 @@ export function collectWaves(
           currentHasSpec: Boolean(fresh.spec),
           currentHasPivotal: Boolean(fresh.pivotal),
           currentEmittedKeys: new Set(fresh.values.map(semanticValueKey)),
+          input,
         };
       }
       const res = buildTrialSpecRow(trialId, wave, specFile, byId.get(trialId) ?? [], grades, buildOpts);
@@ -534,11 +618,13 @@ export function collectWaves(
       st.payloadBytes += pBytes;
       st.rowBytes += rBytes;
       byTrial.set(trialId, res.row);
+      tracesByTrial.set(trialId, res.passageTraces);
     }
     waveStats.push(st);
   }
 
   const rows = [...byTrial.values()].sort((a, b) => a.trialId.localeCompare(b.trialId));
+  const passageTraces = rows.flatMap(r => tracesByTrial.get(r.trialId) ?? []);
   const totals = waveStats.reduce(
     (acc, w) => ({
       trialsInspected: acc.trialsInspected + w.trialsInspected,
@@ -591,6 +677,7 @@ export function collectWaves(
 
   return {
     rows,
+    passageTraces,
     report: {
       waves: waveStats,
       totals: {

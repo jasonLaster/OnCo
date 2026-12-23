@@ -137,8 +137,39 @@ describe("routeEndpointLabel", () => {
     ["Transfusion independence", { route: "canonical", code: "transfusion-independence" }],
     ["Time to first symptomatic skeletal event", { route: "canonical", code: "time-to-symptomatic-skeletal-event" }],
     ["First symptomatic skeletal event", { route: "canonical", code: "symptomatic-skeletal-event" }],
+    // Additional v3/argument endpoint rules (BF-LABELS).
+    ["Complete response or very good partial response", { route: "canonical", code: "vgpr-or-better" }],
+    ["Cumulative complete response or better rate at 18 months", { route: "canonical", code: "complete-response-or-better" }],
+    ["Complete remission or complete remission with incomplete hematologic recovery", { route: "canonical", code: "composite-complete-remission" }],
+    ["CR/CRi", { route: "canonical", code: "composite-complete-remission" }],
+    ["MRD-negative complete response rate", { route: "canonical", code: "mrd-negative-complete-response" }],
+    ["Clinical complete response managed with watch-and-wait", { route: "canonical", code: "clinical-complete-response" }],
+    ["3-year non-relapse mortality", { route: "canonical", code: "non-relapse-mortality" }],
+    ["Breast cancer-free interval", { route: "canonical", code: "breast-cancer-free-interval" }],
+    ["Invasive breast cancer recurrence-free interval", { route: "canonical", code: "invasive-breast-cancer-recurrence-free-interval" }],
+    ["Clinical progression", { route: "canonical", code: "clinical-progression" }],
+    ["Biochemical or clinical failure", { route: "canonical", code: "biochemical-or-clinical-failure" }],
+    ["Disease-related treatment failure", { route: "canonical", code: "disease-related-treatment-failure" }],
+    ["Local treatment failure", { route: "canonical", code: "local-treatment-failure" }],
+    ["Ipsilateral breast tumour recurrence", { route: "canonical", code: "ipsilateral-breast-tumour-recurrence" }],
+    ["New contralateral breast cancer", { route: "canonical", code: "contralateral-breast-cancer" }],
+    ["Any axillary recurrence", { route: "canonical", code: "axillary-recurrence" }],
+    ["Any cardiac event", { route: "canonical", code: "cardiac-event" }],
+    ["Premature ovarian insufficiency at 12 months", { route: "canonical", code: "premature-ovarian-insufficiency" }],
+    ["Menstrual resumption at 12 months", { route: "canonical", code: "menstrual-resumption" }],
+    ["At least one live birth", { route: "canonical", code: "live-birth" }],
+    ["Good or excellent cosmetic outcome at 3 years", { route: "canonical", code: "cosmetic-outcome" }],
+    ["Erectile function not firm enough for intercourse", { route: "canonical", code: "erectile-function" }],
+    ["No urinary incontinence", { route: "canonical", code: "urinary-incontinence" }],
+    ["Faecal leakage", { route: "canonical", code: "faecal-leakage" }],
+    ["hCG normalisation", { route: "canonical", code: "hcg-normalisation" }],
+    ["Global quality of life", { route: "canonical", code: "quality-of-life" }],
+    ["Health-related quality of life", { route: "canonical", code: "quality-of-life" }],
     // Table 1 rows go to baselines.
     ["Age", { route: "baseline", characteristic: "age" }],
+    ["Age group: 55 to 59 years", { route: "baseline", characteristic: "age" }],
+    ["Age stratum at consent: over 9 to 14 years", { route: "baseline", characteristic: "age" }],
+    ["Tobacco exposure: former smoker", { route: "baseline", characteristic: "demographics-social" }],
     ["Table 1: Baseline age (years)", { route: "baseline", characteristic: "age" }],
     ["Baseline sex", { route: "baseline", characteristic: "sex" }],
     ["Age at diagnosis", { route: "baseline", characteristic: "age" }],
@@ -185,6 +216,24 @@ describe("routeEndpointLabel", () => {
     ["Age-adjusted incidence", { route: "none" }],
     ["Age at diagnosis of attention deficit hyperactivity disorder", { route: "none" }],
     ["Stage IV at diagnosis", { route: "none" }],
+    // Wrong-match guards for BF-LABELS endpoint rules.
+    ["Time to complete response or better", { route: "none" }],
+    ["CR or CRi with undetectable MRD", { route: "none" }],
+    ["MRD-negative complete response or better", { route: "none" }],
+    ["Pathological complete response or sustained clinical complete response", { route: "none" }],
+    ["Freedom from biochemical or clinical failure", { route: "none" }],
+    ["Any recurrence or contralateral breast cancer", { route: "none" }],
+    ["New contralateral breast cancer as a share of invasive disease-free survival events", { route: "none" }],
+    ["Acute recovery from cardiac event", { route: "none" }],
+    ["Baseline EPIC-26 urinary incontinence score", { route: "none" }],
+    ["Baseline erectile function", { route: "none" }],
+    ["Time to deterioration of quality of life", { route: "none" }],
+    ["Definitive degradation of quality of life at 6 months", { route: "none" }],
+    ["Quality of life-adjusted survival", { route: "none" }],
+    ["QLQ-C30 global health status / quality of life", { route: "none" }],
+    ["Quality of life pain subscale", { route: "none" }],
+    ["Quality of life subscales through month twelve", { route: "none" }],
+    ["HRQoL dropout by month 36 (QL scale)", { route: "none" }],
     // A code version 2 already had is never proposed: the reviewer chose none with it in view.
     ["Overall survival", { route: "none" }],
     ["Objective response rate", { route: "none" }],
@@ -259,6 +308,59 @@ describe("expanded group characteristics", () => {
     expect(classifyGroupCharacteristic("Rectal, female, 2017").matched).toEqual(["cancer-type", "sex", "calendar-period"]);
     // Two specific readings still compete: neither is a qualifier of the other.
     expect(classifyGroupCharacteristic("HER2-positive luminal B breast cancer").matched).toEqual(["biomarker", "subtype"]);
+    // Disease words do not compete with stage, organ-site, histology, risk-score or prior-treatment.
+    expect(classifyGroupCharacteristic("Stage III colon cancer").matched).toEqual(["stage"]);
+    expect(classifyGroupCharacteristic("Bone metastases").matched).toEqual(["organ-site"]);
+    expect(classifyGroupCharacteristic("Tumour grade").matched).toEqual(["histology"]);
+    expect(classifyGroupCharacteristic("Significant family history of breast or ovarian cancer").matched).toEqual(["risk-score"]);
+    expect(classifyGroupCharacteristic("Prior endocrine therapy").matched).toEqual(["prior-treatment"]);
+    expect(classifyGroupCharacteristic("Without prior chemotherapy for advanced breast cancer").matched).toEqual(["prior-treatment"]);
+  });
+
+  it("avoids false multi-matches on shared words and keeps genuinely joint strata multi-matched", () => {
+    // Prior treatment and line of therapy do not double-match treatment-received unless a separate treatment is named.
+    expect(classifyGroupCharacteristic("Prior chemotherapy").matched).toEqual(["prior-treatment"]);
+    expect(classifyGroupCharacteristic("No prior radiotherapy").matched).toEqual(["prior-treatment"]);
+    expect(classifyGroupCharacteristic("Previous gastrectomy (total or partial)").matched).toEqual(["prior-treatment"]);
+    expect(classifyGroupCharacteristic("Prior chemotherapy, treated with pembrolizumab").matched).toEqual(["prior-treatment", "treatment-received"]);
+    expect(classifyGroupCharacteristic("Line of treatment").matched).toEqual(["line-of-therapy"]);
+    expect(classifyGroupCharacteristic("Number of previous lines of therapy").matched).toEqual(["line-of-therapy"]);
+    expect(classifyGroupCharacteristic("Received 2 prior lines of treatment").matched).toEqual(["line-of-therapy"]);
+    expect(classifyGroupCharacteristic("Third-line treatment").matched).toEqual(["line-of-therapy"]);
+    // Surgical margins, biomarker scores, Gleason score, study sites, marginal zone, genomic regions, vaginal sex, BCLC.
+    expect(classifyGroupCharacteristic("Negative surgical margins").matched).toEqual(["surgical-margin"]);
+    expect(classifyGroupCharacteristic("PD-L1 combined positive score of at least 10%").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("HRD score of 42 or more").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("High-risk HPV").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("Gleason score 8-10 at diagnosis").matched).toEqual(["histology"]);
+    expect(classifyGroupCharacteristic("Participants enrolled at sites in Japan").matched).toEqual(["geography-region"]);
+    expect(classifyGroupCharacteristic("Patients enrolled at study sites in China").matched).toEqual(["geography-region"]);
+    expect(classifyGroupCharacteristic("Marginal zone lymphoma").matched).toEqual(["cancer-type"]);
+    expect(classifyGroupCharacteristic("Unmutated immunoglobulin heavy-chain variable region genes").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("Reported ever having vaginal sex").matched).toEqual(["demographics-social"]);
+    expect(classifyGroupCharacteristic("Barcelona Clinic Liver Cancer stage B").matched).toEqual(["stage"]);
+    // New high-volume single-characteristic additions.
+    expect(classifyGroupCharacteristic("Hormone receptor-positive").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("ER-negative disease").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("Proficient mismatch repair").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("ATM alteration").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("1p/19q codeleted").matched).toEqual(["biomarker"]);
+    expect(classifyGroupCharacteristic("Central nervous system metastases at baseline").matched).toEqual(["organ-site"]);
+    expect(classifyGroupCharacteristic("Nonvisceral disease").matched).toEqual(["organ-site"]);
+    expect(classifyGroupCharacteristic("Leiomyosarcoma").matched).toEqual(["cancer-type"]);
+    expect(classifyGroupCharacteristic("DLBCL").matched).toEqual(["cancer-type"]);
+    expect(classifyGroupCharacteristic("Long-course chemoradiotherapy").matched).toEqual(["treatment-received"]);
+    expect(classifyGroupCharacteristic("Native Hawaiian").matched).toEqual(["demographics-social"]);
+    expect(classifyGroupCharacteristic("Saudi").matched).toEqual(["demographics-social"]);
+    // Wrong-match guards: ambiguous or unrelated labels must NOT be misclassified.
+    expect(classifyGroupCharacteristic("Follow-up time from the first returned guaiac faecal occult blood test kit").matched).toEqual([]);
+    expect(classifyGroupCharacteristic("Japanese patients").matched).toEqual([]);
+    expect(classifyGroupCharacteristic("Men aged 55 to 59 years").matched).toEqual(["age", "sex"]);
+    expect(classifyGroupCharacteristic("Women with 1 lifetime sexual partner").matched).toEqual(["demographics-social", "sex"]);
+    expect(classifyGroupCharacteristic("Rural region, men").matched).toEqual(["sex", "geography-region"]);
+    expect(classifyGroupCharacteristic("Ovarian cancer, Clinical stage IV").matched).toEqual(["stage", "cancer-type"]);
+    expect(classifyGroupCharacteristic("Uterus, stage III").matched).toEqual(["stage", "cancer-type"]);
+    expect(classifyGroupCharacteristic("Everolimus (Brain cancer; kidney cancer; pancreatic neuroendocrine tumor)").matched).toEqual(["histology", "cancer-type"]);
   });
 
   it("leaves labels that name no characteristic as other, and says why", () => {

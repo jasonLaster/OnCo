@@ -513,7 +513,7 @@ describe("audited trial spec display", () => {
     expect(html).toContain("Registry text about brain or CNS metastases");
     expect(html).toContain("Listed under exclusion criteria");
     expect(html).toContain("Cohort A (Expansion):");
-    expect(html).toContain("Untreated brain metastases, except:\n  * Asymptomatic and stable &gt;= 4 weeks\n  * Off steroids");
+    expect(html).toContain("• Untreated brain metastases, except:\n  • Asymptomatic and stable &gt;= 4 weeks\n  • Off steroids");
     expect(html).toContain("Registry description of arm Arm A");
     expect(html).toContain("Arm A (Experimental)");
     expect(html).toContain("Drug X IV Q3W for up to 6 cycles.");

@@ -541,7 +541,7 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                       ))}
                     </div>
                   )}
-                  <blockquote className="v3-passage-quote">{p.text}</blockquote>
+                  <blockquote className="v3-passage-quote">{p.text.replace(/^(\s*)\* /gm, "$1• ")}</blockquote>
                   <div className="v3-passage-source">
                     {p.sourceUrl ? (
                       <a href={p.sourceUrl} target="_blank" rel="noreferrer" className="u-link">

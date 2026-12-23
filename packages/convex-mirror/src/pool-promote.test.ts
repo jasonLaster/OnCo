@@ -2,8 +2,9 @@ import { createHash } from "node:crypto";
 const runner = process.versions.bun ? "bun:test" : "vitest";
 const { describe, expect, it }: typeof import("vitest") = await import(runner);
 import type { Edition } from "../../../src/lib/convex-edition";
-import type { LoadedBundle, PoolBundle } from "../../../src/lib/pool-bundle";
-import { planPromotion } from "./pool-promote";
+import { resultSha256, type LoadedBundle, type PoolBundle } from "../../../src/lib/pool-bundle";
+import { placementRefusal, planPromotion } from "./pool-promote";
+import { contentResultKeys } from "./result-key";
 
 const asEntity = (e: object) => e as unknown as Edition["entities"][number];
 const asResult = (r: object) => r as unknown as Edition["paperResults"][string][number];
@@ -41,7 +42,7 @@ describe("pool-promote dry run", () => {
     const models = plan.rows.filter(r => r.kind === "decision-model");
     expect(models).toHaveLength(1);
     expect(models[0]).toMatchObject({ key: "slice-one/d1", ordinal: 1, graphId: "d1" });
-    expect(JSON.parse(models[0].json)).toEqual({ id: "d1", title: "new" });
+    expect(models[0].op === "put" ? JSON.parse(models[0].json) : null).toEqual({ id: "d1", title: "new" });
     expect(plan.assumed!.rows["decision-model\tslice-one/d1"]).toBeDefined();
   });
 
@@ -56,10 +57,12 @@ describe("pool-promote dry run", () => {
     expect(plan.counts).toEqual({ entity: 2, "paper-result": 2, slice: 1, claim: 1, binding: 1, consumer: 1, paperResultReviews: 1 });
     const byKey = new Map(plan.rows.map(r => [r.kind + " " + r.key, r]));
     // paper-a is rewritten because its attached results changed; its results are not embedded in the body.
-    expect(JSON.parse(byKey.get("entity paper-a")!.json)).not.toHaveProperty("reportedResults");
+    const paperARow = byKey.get("entity paper-a")!;
+    expect(paperARow.op === "put" ? JSON.parse(paperARow.json) : null).not.toHaveProperty("reportedResults");
     expect(byKey.get("paper-result 100/100-new")).toMatchObject({ group: "100", ordinal: 1, graphId: "100-new" });
     expect(byKey.get("binding slice-one/200-a")).toMatchObject({ group: "slice-one", graphId: "200-a", ordinal: 1 });
-    expect(byKey.get("consumer slice-one/t#c")!.graphId).toBeUndefined();
+    const consumerRow = byKey.get("consumer slice-one/t#c")!;
+    expect(consumerRow.op === "put" ? consumerRow.graphId : "bad").toBeUndefined();
     expect(byKey.get("entity paper-b")).toMatchObject({ ordinal: 2, group: "paper", graphId: "paper-b" });
     expect(plan.reviews[0]).toMatchObject({ pmid: "200", decisionCount: 1 });
   });
@@ -73,7 +76,8 @@ describe("pool-promote dry run", () => {
     expect(plan.assumed!.rows["entity\tpaper-a"]).toEqual({ ordinal: 0, rev: expect.stringMatching(/^[a-f0-9]{64}$/), group: "paper", graphId: "paper-a" });
     expect(plan.assumed!.rows["paper-result\t100/100-new"]).toBeUndefined();
     // Re-writing the result the edition already has is the same row at the same revision.
-    expect(was.assumed!.rows["paper-result\t100/100-old"]).toEqual({ ordinal: 0, rev: createHash("sha256").update(was.rows.find(r => r.key === "100/100-old")!.json).digest("hex"), group: "100", graphId: "100-old" });
+    const oldRow = was.rows.find(r => r.key === "100/100-old")!;
+    expect(was.assumed!.rows["paper-result\t100/100-old"]).toEqual({ ordinal: 0, rev: createHash("sha256").update(oldRow.op === "put" ? oldRow.json : "").digest("hex"), group: "100", graphId: "100-old" });
     // The scope is the paper as the edition had it, before the append.
     expect(plan.assumed!.scopes).toEqual([{ kind: "paper-result", group: "100", keys: { "100/100-old": { ordinal: 0, rev: expect.stringMatching(/^[a-f0-9]{64}$/) } } }]);
     expect(row.get("paper-result\t100/100-new")).toMatchObject({ ordinal: 1 });
@@ -99,5 +103,87 @@ describe("pool-promote dry run", () => {
     const plan = planPromotion(base, [loaded(bundle({ paperResults: { "999": [asResult({ id: "999-a" })] } }))]);
     expect(plan.problems.join()).toContain("PMID 999 have no paper entity");
     expect(JSON.stringify(base)).toBe(before);
+  });
+
+  it("updates id-less results in place under their content keys and refuses missing, ambiguous or key-shifting updates", () => {
+    const r0 = asResult({ kind: "model-discrimination", model: "Final", auroc: 0.59, sourceConflict: { note: "1986–1992" } });
+    const r1 = asResult({ kind: "model-discrimination", model: "Base", auroc: 0.60, sourceConflict: { note: "1986–1992" } });
+    const base: Edition = {
+      entities: [asEntity({ id: "paper-a", kind: "paper", pmid: "100", title: "A", reportedResults: [r0, r1] })],
+      paperResults: { "100": [r0, r1] },
+      graph: { slices: [], cohortProtocols: [] },
+    };
+    const keys = contentResultKeys("100", [r0, r1] as unknown as Record<string, unknown>[]);
+    expect(keys[1]).toBe(`${keys[0]}.2`);
+
+    const r1Fixed = asResult({ kind: "model-discrimination", model: "Base", auroc: 0.60, sourceConflict: { note: "1986 to 1992" } });
+    const plan = planPromotion(base, [loaded(bundle({
+      paperResultUpdates: { "100": [{ matchSha256: resultSha256(r1), result: r1Fixed }] },
+    }))]);
+    expect(plan.problems).toEqual([]);
+    expect(plan.counts).toEqual({ entity: 1, "paper-result": 1 });
+    const resRow = plan.rows.find(r => r.kind === "paper-result")!;
+    expect(resRow).toMatchObject({ op: "put", key: keys[1], ordinal: 1, group: "100" });
+    expect(resRow.op === "put" ? resRow.graphId : "bad").toBeUndefined();
+    expect(plan.assumed!.rows[`paper-result\t${keys[1]}`]).toEqual({ ordinal: 1, rev: resultSha256(r1), group: "100", graphId: undefined });
+
+    // Refuses missing hash.
+    const missing = planPromotion(base, [loaded(bundle({
+      paperResultUpdates: { "100": [{ matchSha256: "0".repeat(64), result: r1Fixed }] },
+    }))]);
+    expect(missing.problems.join()).toContain("no row matches sha256");
+
+    // Refuses ambiguous hash.
+    const dupBase: Edition = { ...base, paperResults: { "100": [r0, structuredClone(r0)] } };
+    const ambig = planPromotion(dupBase, [loaded(bundle({
+      paperResultUpdates: { "100": [{ matchSha256: resultSha256(r0), result: r1Fixed }] },
+    }))]);
+    expect(ambig.problems.join()).toContain("ambiguous sha256");
+
+    // Refuses an update that changes an identity field (shifting the content key).
+    const shifted = planPromotion(base, [loaded(bundle({
+      paperResultUpdates: { "100": [{ matchSha256: resultSha256(r1), result: asResult({ kind: "correlation", value: 0.6 }) }] },
+    }))]);
+    expect(shifted.problems.join()).toContain("update changed content key");
+  });
+
+  it("retires an entity without shifting later entity ordinals and checks the retired head in placementRefusal", () => {
+    const base: Edition = {
+      entities: [
+        asEntity({ id: "trial-retire", kind: "trial", name: "Ingest" }),
+        asEntity({ id: "trial-keep", kind: "trial", name: "Curated" }),
+        asEntity({ id: "term-ref", kind: "term", name: "List", trials: ["trial-retire"] }),
+      ],
+      paperResults: {},
+      graph: { slices: [], cohortProtocols: [] },
+    };
+    const plan = planPromotion(base, [loaded(bundle({
+      entities: [
+        asEntity({ id: "trial-keep", kind: "trial", name: "Curated", nct: "NCT03168880" }),
+        asEntity({ id: "term-ref", kind: "term", name: "List", trials: ["trial-keep"] }),
+      ],
+      retireEntities: ["trial-retire"],
+    }))]);
+    expect(plan.problems).toEqual([]);
+    expect(plan.counts).toEqual({ entity: 2, "entity:retire": 1 });
+    const byKey = new Map(plan.rows.map(r => [r.key, r]));
+    // Surviving entities keep their pinned ordinals (1 and 2), never shifting onto ordinal 0.
+    expect(byKey.get("trial-keep")).toMatchObject({ op: "put", ordinal: 1, group: "trial", graphId: "trial-keep" });
+    expect(byKey.get("term-ref")).toMatchObject({ op: "put", ordinal: 2, group: "term", graphId: "term-ref" });
+    expect(byKey.get("trial-retire")).toEqual({ kind: "entity", key: "trial-retire", op: "retire" });
+    expect(plan.assumed!.rows["entity\ttrial-retire"]).toMatchObject({ ordinal: 0, group: "trial", graphId: "trial-retire" });
+
+    // placementRefusal passes when live heads match assumed, and refuses if the retired head moved or vanished.
+    const live = new Map([["entity", new Map([
+      ["trial-retire", { key: "trial-retire", ...plan.assumed!.rows["entity\ttrial-retire"] }],
+      ["trial-keep", { key: "trial-keep", ...plan.assumed!.rows["entity\ttrial-keep"] }],
+      ["term-ref", { key: "term-ref", ...plan.assumed!.rows["entity\tterm-ref"] }],
+    ])]]);
+    expect(placementRefusal(plan, live)).toBeUndefined();
+    live.get("entity")!.delete("trial-retire");
+    expect(placementRefusal(plan, live)).toContain("trial-retire is no longer live");
+
+    // Refuses retiring a missing entity.
+    expect(planPromotion(base, [loaded(bundle({ retireEntities: ["ghost"] }))]).problems.join()).toContain("Cannot retire missing entity ghost");
   });
 });

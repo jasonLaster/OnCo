@@ -233,6 +233,16 @@
   border-bottom: 0;
 }
 
+.blog-prose table:has(th:nth-child(7)) th:nth-child(2),
+.blog-prose table:has(th:nth-child(7)) td:nth-child(2) {
+  min-width: 280px;
+}
+
+.blog-prose table:has(th:nth-child(7)) th:nth-child(n + 4),
+.blog-prose table:has(th:nth-child(7)) td:nth-child(n + 4) {
+  white-space: nowrap;
+}
+
 /* KaTeX math display overflow and sizing */
 .blog-prose .katex {
   font-size: 1.02em;

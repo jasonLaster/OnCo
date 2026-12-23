@@ -64,7 +64,7 @@ We also enforce a strict visibility boundary in the [per-paper sidecars](https:/
 
 Across 3,479 papers (0 conversion failures), comparing prod before the backfill (21 December) against prod after, the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus all 11,441 quoted baseline rows across 1,086 papers.
 
-| Field | What it captures | Denominator | Before | Visible in prod | Quoted sidecar | Rule fill | Inferred only (not shown) |
+| Field | What it captures | Denominator | Before | Prod | Quoted | Rule fill | Inferred (hidden) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | Analysis set | Which patients were counted (e.g. intention-to-treat, safety, per-protocol) | 87,374 analyses | 32.2% | 33.5% | 1,153 | 0 | 7,627 |
 | Follow-up | Median or stated follow-up duration for that readout | 87,374 analyses | 8.9% | 11.0% | 1,790 | 0 | 2,124 |

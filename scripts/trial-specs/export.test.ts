@@ -354,14 +354,14 @@ describe("trial-specs export release rules", () => {
     expect(payload.passages).toHaveLength(4);
 
     // 1. Schedule with cap: whole arm description, label + type in leadIns, never truncated
-    const sched = payload.passages.find(p => p.topic === "schedule")!;
+    const sched = payload.passages!.find(p => p.topic === "schedule")!;
     expect(sched.heading).toBe("Registry description of arm Arm A (Drug X)");
     expect(sched.section).toBeUndefined();
     expect(sched.leadIns).toEqual(["Arm A (Drug X) (Experimental)"]);
     expect(sched.text).toContain("for up to 6 cycles in the induction phase, followed by maintenance until progression.");
 
     // 2. Exclusion item with sub-item exceptions: includes parent + all sub-items + unescaped markdown
-    const cns = payload.passages.find(p => p.topic === "cns")!;
+    const cns = payload.passages!.find(p => p.topic === "cns")!;
     expect(cns.heading).toBe("Registry text about brain or CNS metastases");
     expect(cns.section).toBe("exclusion");
     expect(cns.text).toContain("Active or untreated brain metastases, except:");
@@ -370,19 +370,19 @@ describe("trial-specs export release rules", () => {
     expect(cns.text).not.toContain("\\>=");
 
     // 3. Cohort lead-in preserved for testing & surgery
-    const testing = payload.passages.find(p => p.topic === "testing")!;
+    const testing = payload.passages!.find(p => p.topic === "testing")!;
     expect(testing.heading).toBe("Registry text about biomarker testing");
     expect(testing.section).toBe("inclusion");
     expect(testing.leadIns).toEqual(["Cohort A (Biomarker-selected):"]);
 
-    const surgery = payload.passages.find(p => p.topic === "surgery")!;
+    const surgery = payload.passages!.find(p => p.topic === "surgery")!;
     expect(surgery.heading).toBe("Registry text about surgery");
     expect(surgery.section).toBe("inclusion");
     expect(surgery.leadIns).toEqual(["Cohort A (Biomarker-selected):"]);
 
     // 4. Neutral headings never contain verdict words
     const verdictWord = /\b(allowed|excluded|required|operable)\b/i;
-    for (const p of payload.passages) {
+    for (const p of payload.passages!) {
       expect(p.heading).not.toMatch(verdictWord);
     }
     expect(passageHeading("cns")).not.toMatch(verdictWord);

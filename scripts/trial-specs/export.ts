@@ -61,7 +61,8 @@ export type TrialSpecPayload = {
   wave: string;
   spec: ProtocolSpec;
   values: StoredTrialSpecValue[];
-  passages: TrialSpecPassage[];
+  /** Absent when there are none, so rows without passages keep their bytes. */
+  passages?: TrialSpecPassage[];
   gaps: string[];
   gate?: DecisionGate;
   summary: {
@@ -439,7 +440,7 @@ export function buildTrialSpecRow(
     wave,
     spec: kept.spec,
     values,
-    passages,
+    ...(passages.length ? { passages } : {}),
     gaps: uniqueGaps,
     ...(kept.gate ? { gate: kept.gate } : {}),
     summary: {

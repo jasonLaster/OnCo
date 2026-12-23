@@ -157,6 +157,65 @@ function SchemaV3LoopDiagram() {
   );
 }
 
+function LeanCertPipelineDiagram() {
+  return (
+    <figure className="blog-diagram">
+      <svg
+        viewBox="0 0 760 220"
+        role="img"
+        aria-label="Advisory Lean 4 certificate pipeline showing how a pinned edition is exported deterministically into onco-cert-input-v2 JSON, checked independently by Lean 4 and Python against rules R1 to R11, and reconciled into signed receipts"
+      >
+        <defs>
+          <marker id="blog-arrow-3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+          </marker>
+        </defs>
+        <g className="bd-node">
+          <rect x="14" y="72" width="150" height="68" rx="8" />
+          <text x="89" y="96" className="bd-title">Pinned Edition</text>
+          <text x="89" y="114" className="bd-sub">77 decision models,</text>
+          <text x="89" y="128" className="bd-sub">SHA-256 manifest</text>
+        </g>
+        <g className="bd-node">
+          <rect x="200" y="72" width="156" height="68" rx="8" />
+          <text x="278" y="96" className="bd-title">Exporter (v2)</text>
+          <text x="278" y="114" className="bd-sub">Run twice, byte-equal</text>
+          <text x="278" y="128" className="bd-sub">onco-cert-input-v2</text>
+        </g>
+        <g className="bd-node bd-accent">
+          <rect x="396" y="20" width="176" height="72" rx="8" />
+          <text x="484" y="44" className="bd-title">Lean 4.37.1 Checker</text>
+          <text x="484" y="62" className="bd-sub">Core + Derivation.lean</text>
+          <text x="484" y="76" className="bd-sub">R1 to R11, no sorry</text>
+        </g>
+        <g className="bd-node">
+          <rect x="396" y="120" width="176" height="72" rx="8" />
+          <text x="484" y="144" className="bd-title">Python Checker</text>
+          <text x="484" y="162" className="bd-sub">Independent impl from</text>
+          <text x="484" y="176" className="bd-sub">CONTRACT-v2.md alone</text>
+        </g>
+        <g className="bd-node bd-accent">
+          <rect x="610" y="72" width="136" height="68" rx="8" />
+          <text x="678" y="96" className="bd-title">Receipts &amp; CI</text>
+          <text x="678" y="114" className="bd-sub">Reconciled summary,</text>
+          <text x="678" y="128" className="bd-sub">advisory artifact</text>
+        </g>
+
+        <g className="bd-edge">
+          <path d="M 164 106 L 196 106" markerEnd="url(#blog-arrow-3)" />
+          <path d="M 356 96 L 392 60" markerEnd="url(#blog-arrow-3)" />
+          <path d="M 356 116 L 392 152" markerEnd="url(#blog-arrow-3)" />
+          <path d="M 572 60 L 606 96" markerEnd="url(#blog-arrow-3)" />
+          <path d="M 572 152 L 606 116" markerEnd="url(#blog-arrow-3)" />
+        </g>
+      </svg>
+      <figcaption>
+        The advisory certificate workflow exports each decision model twice in separate processes, checks rules R1 to R11 independently in Lean 4 and Python, and reconciles counts, hashes, and axiom lists into a CI artifact.
+      </figcaption>
+    </figure>
+  );
+}
+
 function BlogArticle({ post }: { post: BlogPost }) {
   return (
     <div className="shell blog-article-page">
@@ -204,6 +263,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
                   const cls = (child as { props: { className: string } }).props.className;
                   if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
                   if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
+                  if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
                 }
                 return <pre>{children}</pre>;
               },

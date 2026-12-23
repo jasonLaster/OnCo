@@ -1,5 +1,6 @@
 import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
 import { NOVOGAIA_GAIA_ID_BODY } from "./blogPosts/novogaiaGaiaId";
+import { SCHEMA_V3_LEAN_FOLLOWUP_BODY } from "./blogPosts/schemaV3LeanFollowup";
 
 /**
  * Writing published alongside the Explorer. Entries with a `body` render natively at `/blog/<slug>`
@@ -24,6 +25,17 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "schema-v3-backfill-and-lean-certificates",
+    title: "From Refutation Audit to Advisory Lean 4 Certificates: Schema v3, Backfill, and What Did Not Work",
+    summary:
+      "A follow-up to our Claude Conjecture 01 post: unifying Schema v3 across evals, Ask and Explorer (and the paired eval that missed its floor), backfilling 1,718 papers, staging scripted trial specs, checking all 77 decision models with advisory Lean 4 certificates (R1 to R11), a scratch eligibility proof, first results on the 437-claim search queue, and how we track parallel workstreams in the portfolio app.",
+    source: "OnCo",
+    date: "2026-12-22",
+    href: "/blog/schema-v3-backfill-and-lean-certificates",
+    kind: "Engineering & reasoning",
+    body: SCHEMA_V3_LEAN_FOLLOWUP_BODY,
+  },
   {
     slug: "novogaia-gaia-id-benchmarking-calibration-lessons",
     title: "What Novogaia's Gaia-ID & CASMI 2026 Process Taught Us About Benchmarking, Retrieval, and Calibration in OnCo",

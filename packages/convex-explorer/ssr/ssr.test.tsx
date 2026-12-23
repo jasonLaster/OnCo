@@ -338,8 +338,10 @@ describe("SSR handler & renderer", () => {
     expect(blog.html).toContain("<title>Blog · OnCo</title>");
     expect(blog.html).toContain('rel="canonical" href="https://onco.jlast.io/blog"');
     expect(blog.html).toContain('href="/reports/targets"');
+    expect(blog.html).toContain('href="/blog/schema-v3-backfill-and-lean-certificates"');
     expect(blog.html).toContain('href="/blog/novogaia-gaia-id-benchmarking-calibration-lessons"');
     expect(blog.html).toContain('href="/blog/claude-conjecture-lean-refutation-audit"');
+    expect(blog.html).toContain("From Refutation Audit to Advisory Lean 4 Certificates");
     expect(blog.html).toContain("Does better ADC target design lead to better clinical outcomes?");
     expect(blog.html).toContain("What Novogaia&#x27;s Gaia-ID &amp; CASMI 2026 Process Taught Us");
     expect(blog.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us");
@@ -383,6 +385,25 @@ describe("SSR handler & renderer", () => {
     expect(novogaiaPost.html).toContain('class="katex-display"');
     expect(novogaiaPost.html).not.toContain("katex-error");
     expect(novogaiaPost.html).not.toContain("$$");
+
+    const followupPost = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/blog/schema-v3-backfill-and-lean-certificates",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(followupPost.status).toBe(200);
+    expect(followupPost.ssrHit).toBe(true);
+    expect(followupPost.html).toContain("From Refutation Audit to Advisory Lean 4 Certificates");
+    expect(followupPost.html).toContain(
+      'rel="canonical" href="https://onco.jlast.io/blog/schema-v3-backfill-and-lean-certificates"',
+    );
+    expect(followupPost.html).toContain('class="katex"');
+    expect(followupPost.html).toContain('class="katex-display"');
+    expect(followupPost.html).not.toContain("katex-error");
+    expect(followupPost.html).not.toContain("$$");
+    expect(followupPost.html).toContain('class="blog-diagram"');
+    expect(followupPost.html).not.toContain("language-diagram:");
 
     const blogMissing = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/blog/does-not-exist",

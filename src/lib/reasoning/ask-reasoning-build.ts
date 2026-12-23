@@ -2,6 +2,7 @@ import { armsOf } from "./argument-schema";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKind, type InterventionItem } from "./intervention";
+import { combinationMemo, combinationWarningsFor } from "./reasoner";
 import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
 import { effectTimeText } from "../effect-time";
@@ -387,6 +388,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   /* ---------------------------------------------------------------- comparisons */
   const comparisons: ReasoningComparison[] = [];
   const shownIds = new Set(claims.map((c) => c.id));
+  const memo = combinationMemo();
   for (const m of models) {
     const byId = new Map(m.options.map((o) => [o.id, o]));
     const { pairs } = g.compareOptions(m, m.situation);
@@ -420,9 +422,9 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       groups.set(key, g0);
     }
     for (const grp of [...groups.values()].sort((u, v) => `${sortedKey(u.drugsA)}|${sortedKey(u.drugsB)}|${u.cross}`.localeCompare(`${sortedKey(v.drugsA)}|${sortedKey(v.drugsB)}|${v.cross}`))) {
-      const plan = g.validatePlan(m, m.situation, [grp.a, grp.b]);
-      const untested = plan.combinationWarnings.filter((w) => w.kind === "untested-combination");
-      const safety = plan.combinationWarnings.filter((w) => w.kind === "combination-safety-evidence");
+      const warnings = combinationWarningsFor(g, m, [grp.a, grp.b], memo);
+      const untested = warnings.filter((w) => w.kind === "untested-combination");
+      const safety = warnings.filter((w) => w.kind === "combination-safety-evidence");
       // Two options from different phases are a sequence, not a choice: the pair is kept only when the graph has something
       // to say about it (a trial that compared them, or a claim about giving one after the other or both together).
       if (grp.cross && grp.relation !== "head-to-head" && !untested.length && !safety.length) continue;

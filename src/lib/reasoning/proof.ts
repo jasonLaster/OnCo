@@ -48,7 +48,15 @@ export function canonicalJson(value: unknown): string {
   if (typeof value === "number") return JSON.stringify(value);
   if (typeof value === "bigint") return JSON.stringify(value.toString());
   if (value === undefined || typeof value === "function" || typeof value === "symbol") return "null";
-  if (Array.isArray(value)) return `[${value.map(v => (v === undefined || typeof v === "function" ? "null" : canonicalJson(v))).join(",")}]`;
+  // Arrays and plain objects are built by concatenation: a graph hash serialises every record it holds.
+  if (Array.isArray(value)) {
+    let out = "[";
+    for (let i = 0; i < value.length; i++) {
+      if (i) out += ",";
+      if (i in value) out += canonicalJson(value[i]);
+    }
+    return out + "]";
+  }
   if (value instanceof Map) {
     const keys = [...value.keys()].map(String).sort(cmp);
     const byKey = new Map([...value.entries()].map(([k, v]) => [String(k), v]));
@@ -57,8 +65,13 @@ export function canonicalJson(value: unknown): string {
   if (value instanceof Set) return `[${[...value].map(canonicalJson).sort(cmp).join(",")}]`;
   if (value instanceof Date) return JSON.stringify(value.toISOString());
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).filter(k => keep(obj[k])).sort(cmp);
-  return `{${keys.map(k => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(",")}}`;
+  let out = "{";
+  // The default sort orders strings by UTF-16 code unit, as `cmp` does.
+  for (const k of Object.keys(obj).sort()) {
+    const v = obj[k];
+    if (keep(v)) out += `${out.length > 1 ? "," : ""}${JSON.stringify(k)}:${canonicalJson(v)}`;
+  }
+  return out + "}";
 }
 const keep = (v: unknown) => v !== undefined && typeof v !== "function" && typeof v !== "symbol";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);

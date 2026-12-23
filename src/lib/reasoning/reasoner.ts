@@ -807,9 +807,21 @@ function namesAsGiven(claim: Claim, drug: string, universe: Set<string>): boolea
   if (own.includes(drug)) return true;
   if (situationDimensions(claim.situation).some(d => (claim.situation[d] as readonly string[] | undefined)?.includes(drug))) return true;
   if ([...own, ...comparator].some(x => x.startsWith(`${drug}-`))) return false;
-  const longer = [...universe].filter(u => u.startsWith(`${drug}-`)).map(u => u.slice(drug.length + 1).split("-").map(escape).join("[\\s-]+"));
-  const tail = longer.length ? `(?![\\s-]+(?:${longer.join("|")})\\b)` : "";
-  return new RegExp(`\\b${drug.split("-").map(escape).join("[\\s-]+")}\\b${tail}`, "i").test(claim.statement);
+  return nameInProse(drug, universe).test(claim.statement);
+}
+
+// One pattern per drug and universe. `drugUniverse` returns a new set when the graph has grown.
+const namePatterns = new WeakMap<Set<string>, Map<string, RegExp>>();
+function nameInProse(drug: string, universe: Set<string>): RegExp {
+  let byDrug = namePatterns.get(universe);
+  if (!byDrug) namePatterns.set(universe, byDrug = new Map());
+  let pattern = byDrug.get(drug);
+  if (!pattern) {
+    const longer = [...universe].filter(u => u.startsWith(`${drug}-`)).map(u => u.slice(drug.length + 1).split("-").map(escape).join("[\\s-]+"));
+    const tail = longer.length ? `(?![\\s-]+(?:${longer.join("|")})\\b)` : "";
+    byDrug.set(drug, pattern = new RegExp(`\\b${drug.split("-").map(escape).join("[\\s-]+")}\\b${tail}`, "i"));
+  }
+  return pattern;
 }
 
 /**
@@ -858,6 +870,71 @@ export function drugComponents(drug: string): string[] {
  * prerequisite is met in substance but not as the trial defined it, and the plan says so.
  */
 export const carries = (given: string, required: string) => given !== required && drugComponents(given).includes(required);
+
+/** What one pass over a graph has already read. Keep it no longer than the graph is left unchanged. */
+export type CombinationMemo = { claims?: Claim[]; byCancer: Map<string, Claim[]>; named: Map<Claim, Map<string, boolean>>; given: Map<Claim, string[]> };
+export const combinationMemo = (): CombinationMemo => ({ byCancer: new Map(), named: new Map(), given: new Map() });
+
+/**
+ * The combination warnings of a plan's steps: what `validatePlan` says about the chosen options together. It depends on
+ * no patient, so a caller that reads only these need not evaluate every step.
+ */
+export function combinationWarningsFor(g: ArgumentGraph, model: DecisionModel, selectedOptionIds: readonly string[], memo: CombinationMemo = combinationMemo()): CombinationWarning[] {
+  const combinationWarnings: CombinationWarning[] = [];
+  const byId = new Map(model.options.map(o => [o.id, o]));
+  const conflict = (a: string, b: string) => Boolean(byId.get(a)?.conflictsWith.includes(b) || byId.get(b)?.conflictsWith.includes(a));
+  const chosen = selectedOptionIds.filter((x, i) => byId.has(x) && selectedOptionIds.indexOf(x) === i);
+  if (chosen.length >= 2) {
+    let claims: Claim[] | undefined;
+    for (let i = 0; i < chosen.length; i++) {
+      for (let j = i + 1; j < chosen.length; j++) {
+        const [a, b] = [chosen[i], chosen[j]];
+        if (conflict(a, b)) continue;
+        // Only undeclared pairs need this search. Many claims share a cancer, so
+        // resolve its relationship once without caching across graph edits.
+        claims ??= memo.byCancer.get(model.situation.cancer);
+        if (!claims) {
+          claims = [];
+          const related = new Map<string, boolean>();
+          memo.claims ??= [...g.claims.values()].filter(c => c.kind === "absence" || c.kind === "safety");
+          for (const c of memo.claims) {
+            const cancer = c.situation.cancer;
+            if (!related.has(cancer)) related.set(cancer, cancerRelation(model.situation.cancer, cancer, g.cancerParents) !== "differs");
+            if (related.get(cancer)) claims.push(c);
+          }
+          memo.byCancer.set(model.situation.cancer, claims);
+        }
+        const universe = drugUniverse(g);
+        // An absence claim is read for drugs, by name in its prose; a safety claim by what it gave, typed: a drug given
+        // with radiotherapy is measured together as surely as two drugs are.
+        const da = interventionDrugs(byId.get(a)!.intervention), db = interventionDrugs(byId.get(b)!.intervention);
+        const onlyA = da.filter(x => !db.includes(x)), onlyB = db.filter(x => !da.includes(x));
+        const ka = byId.get(a)!.intervention.map(givenKey), kb = byId.get(b)!.intervention.map(givenKey);
+        const onlyKeyA = ka.filter(x => !kb.includes(x)), onlyKeyB = kb.filter(x => !ka.includes(x));
+        const names = (c: Claim, drug: string) => {
+          let byDrug = memo.named.get(c);
+          if (!byDrug) memo.named.set(c, byDrug = new Map());
+          let hit = byDrug.get(drug);
+          if (hit === undefined) byDrug.set(drug, hit = namesAsGiven(c, drug, universe));
+          return hit;
+        };
+        const both = (c: Claim) => onlyA.some(x => names(c, x)) && onlyB.some(x => names(c, x));
+        const absent = onlyA.length && onlyB.length ? claims.filter(c => c.kind === "absence" && both(c)).map(c => c.id) : [];
+        const safety = onlyKeyA.length && onlyKeyB.length
+          ? claims.filter(c => {
+            if (c.kind !== "safety") return false;
+            let given = memo.given.get(c);
+            if (!given) memo.given.set(c, given = c.intervention.map(givenKey));
+            return given.some(x => onlyKeyA.includes(x)) && given.some(x => onlyKeyB.includes(x));
+          }).map(c => c.id)
+          : [];
+        if (absent.length) combinationWarnings.push({ kind: "untested-combination", options: [a, b], claims: absent, detail: `${a} with or after ${b}: ${absent.join(", ")} records that no trial has tested it` });
+        if (safety.length) combinationWarnings.push({ kind: "combination-safety-evidence", options: [a, b], claims: safety, detail: `${a} with ${b}: harms measured together in ${safety.join(", ")}` });
+      }
+    }
+  }
+  return combinationWarnings;
+}
 
 /**
  * Check a plan: the options chosen, in the order given, for a patient who has already had `priorDrugs`.
@@ -932,48 +1009,8 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
     interventionDrugs(opt.intervention).forEach(d => given.add(d));
   });
 
-  const combinationWarnings: CombinationWarning[] = [];
-  const chosen = selectedOptionIds.filter((x, i) => byId.has(x) && selectedOptionIds.indexOf(x) === i);
-  if (chosen.length >= 2) {
-    let claims: Claim[] | undefined;
-    for (let i = 0; i < chosen.length; i++) {
-      for (let j = i + 1; j < chosen.length; j++) {
-        const [a, b] = [chosen[i], chosen[j]];
-        if (conflict(a, b)) continue;
-        // Only undeclared pairs need this search. Many claims share a cancer, so
-        // resolve its relationship once per plan without caching across graph edits.
-        if (!claims) {
-          claims = [];
-          const related = new Map<string, boolean>();
-          for (const c of g.claims.values()) {
-            if (c.kind !== "absence" && c.kind !== "safety") continue;
-            const cancer = c.situation.cancer;
-            if (!related.has(cancer)) related.set(cancer, cancerRelation(model.situation.cancer, cancer, g.cancerParents) !== "differs");
-            if (related.get(cancer)) claims.push(c);
-          }
-        }
-        const universe = drugUniverse(g);
-        // An absence claim is read for drugs, by name in its prose; a safety claim by what it gave, typed: a drug given
-        // with radiotherapy is measured together as surely as two drugs are.
-        const da = interventionDrugs(byId.get(a)!.intervention), db = interventionDrugs(byId.get(b)!.intervention);
-        const onlyA = da.filter(x => !db.includes(x)), onlyB = db.filter(x => !da.includes(x));
-        const ka = byId.get(a)!.intervention.map(givenKey), kb = byId.get(b)!.intervention.map(givenKey);
-        const onlyKeyA = ka.filter(x => !kb.includes(x)), onlyKeyB = kb.filter(x => !ka.includes(x));
-        const both = (c: Claim) => onlyA.some(x => namesAsGiven(c, x, universe)) && onlyB.some(x => namesAsGiven(c, x, universe));
-        const absent = onlyA.length && onlyB.length ? claims.filter(c => c.kind === "absence" && both(c)).map(c => c.id) : [];
-        const safety = onlyKeyA.length && onlyKeyB.length
-          ? claims.filter(c => {
-            if (c.kind !== "safety") return false;
-            const given = c.intervention.map(givenKey);
-            return given.some(x => onlyKeyA.includes(x)) && given.some(x => onlyKeyB.includes(x));
-          }).map(c => c.id)
-          : [];
-        if (absent.length) combinationWarnings.push({ kind: "untested-combination", options: [a, b], claims: absent, detail: `${a} with or after ${b}: ${absent.join(", ")} records that no trial has tested it` });
-        if (safety.length) combinationWarnings.push({ kind: "combination-safety-evidence", options: [a, b], claims: safety, detail: `${a} with ${b}: harms measured together in ${safety.join(", ")}` });
-      }
-    }
-    for (const w of combinationWarnings) issues.push({ option: w.options[1], kind: w.kind, severity: "warning", detail: w.detail });
-  }
+  const combinationWarnings = combinationWarningsFor(g, model, selectedOptionIds);
+  for (const w of combinationWarnings) issues.push({ option: w.options[1], kind: w.kind, severity: "warning", detail: w.detail });
   issues.push(...crossResistance(g, model, selectedOptionIds, [...priorDrugs, ...(context.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]));
   return { valid: !issues.some(x => x.severity === "error"), issues, combinationWarnings };
 }

@@ -72,27 +72,46 @@ const clinical = (r: CitedResult | undefined): Clinical | undefined => r?.result
 
 export type ResultDating = { year?: number; earliest?: number; visible: boolean };
 
+/** A result's dating whatever the year asked: its own year or the one it inherits, and the first year it is visible. */
+type Dated = { own?: number; earliest?: number; from: number };
+
+// The corpus dating of a graph is the same for every year, so it is read once. A graph whose results are added to after
+// that is read afresh. A caller's own `yearOf` is never cached.
+const corpusDating = new WeakMap<ArgumentGraph, { results: number; dated: Map<string, Dated> }>();
+function dateResults(g: ArgumentGraph, yearOf?: (pmid: string) => number | undefined): Map<string, Dated> {
+  if (!yearOf) {
+    const hit = corpusDating.get(g);
+    if (hit && hit.results === g.results.size) return hit.dated;
+  }
+  const read = yearOf ?? corpusPaperYear;
+  const dated = new Map<string, Dated>();
+  const visit = (rid: string, stack?: Set<string>): Dated => {
+    const hit = dated.get(rid);
+    if (hit) return hit;
+    const cited = g.results.get(rid);
+    const own = cited ? read(cited.pmid) : undefined;
+    const earlier = clinical(cited)?.supersedes;
+    let prior: Dated | undefined;
+    // The stack is built only for a result that supersedes another: most do not.
+    if (earlier && earlier !== rid && !stack?.has(earlier) && g.results.has(earlier)) prior = visit(earlier, new Set(stack).add(rid));
+    const priorYear = prior ? prior.own ?? prior.earliest : undefined;
+    const d: Dated = { own, earliest: own ?? priorYear, from: Math.max(own ?? priorYear ?? -Infinity, prior ? prior.from : -Infinity) };
+    dated.set(rid, d);
+    return d;
+  };
+  for (const rid of g.results.keys()) visit(rid);
+  if (!yearOf) corpusDating.set(g, { results: g.results.size, dated });
+  return dated;
+}
+
 /** When each result of a graph was published, and whether it is visible by a year. */
 export function datingAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOptions = {}): Map<string, ResultDating> {
   const year = asOfYear(asOf);
-  const yearOf = opts.yearOf ?? corpusPaperYear;
   const out = new Map<string, ResultDating>();
-  const visit = (rid: string, stack: Set<string>): ResultDating => {
-    const hit = out.get(rid);
-    if (hit) return hit;
-    const cited = g.results.get(rid);
-    const own = cited ? yearOf(cited.pmid) : undefined;
-    const earlier = clinical(cited)?.supersedes;
-    let prior: ResultDating | undefined;
-    if (earlier && g.results.has(earlier) && !stack.has(earlier)) prior = visit(earlier, new Set([...stack, rid]));
-    const priorYear = prior ? prior.year ?? prior.earliest : undefined;
-    const earliest = own ?? priorYear;
-    const visible = (own !== undefined ? own <= year : priorYear === undefined || priorYear <= year) && (prior ? prior.visible : true);
-    const d: ResultDating = { ...(own !== undefined ? { year: own } : {}), ...(own === undefined && earliest !== undefined ? { earliest } : {}), visible };
-    out.set(rid, d);
-    return d;
-  };
-  for (const rid of g.results.keys()) visit(rid, new Set([rid]));
+  for (const [rid, { own, earliest, from }] of dateResults(g, opts.yearOf)) {
+    const visible = from <= year;
+    out.set(rid, own !== undefined ? { year: own, visible } : earliest !== undefined ? { earliest, visible } : { visible });
+  }
   return out;
 }
 
@@ -109,10 +128,11 @@ export type AsOfReport = {
   reopenedDefeaters: string[];
 };
 
-const reports = new WeakMap<ArgumentGraph, AsOfReport>();
+// Sorted only when a caller asks: most as-of graphs are only queried.
+const reports = new WeakMap<ArgumentGraph, () => AsOfReport>();
 /** What `argumentGraphAsOf` removed or could not date, for a graph it built. */
 export function asOfReportOf(g: ArgumentGraph): AsOfReport | undefined {
-  return reports.get(g);
+  return reports.get(g)?.();
 }
 
 const basisResult = (b: Defeater["basis"] | undefined): string | undefined => (b && "result" in b ? b.result : undefined);
@@ -123,9 +143,9 @@ const basisResult = (b: Defeater["basis"] | undefined): string | undefined => (b
  */
 export function argumentGraphAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOptions = {}): ArgumentGraph {
   const year = asOfYear(asOf);
-  const dating = datingAsOf(g, year, opts);
-  const visible = (rid: string) => dating.get(rid)?.visible ?? false;
-  const results = new Map<string, CitedResult>([...g.results].filter(([rid]) => visible(rid)));
+  const dating = dateResults(g, opts.yearOf);
+  const results = new Map<string, CitedResult>();
+  for (const [rid, cited] of g.results) if ((dating.get(rid)?.from ?? Infinity) <= year) results.set(rid, cited);
   const laterVisible = new Set<string>();
   for (const [, c] of results) {
     const earlier = clinical(c)?.supersedes;
@@ -169,10 +189,11 @@ export function argumentGraphAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOption
     consumers: g.consumers,
     inputs: g.inputs,
   }, results, { cancerParents: g.cancerParents });
-  reports.set(out, {
+  let report: AsOfReport | undefined;
+  reports.set(out, () => report ??= {
     asOfYear: year,
     hidden: [...g.results.keys()].filter(rid => !results.has(rid)).sort(),
-    undated: [...results.keys()].filter(rid => dating.get(rid)?.year === undefined).sort(),
+    undated: [...results.keys()].filter(rid => dating.get(rid)?.own === undefined).sort(),
     unborn: unborn.sort(),
     removedDefeaters: removedDefeaters.sort(),
     reopenedDefeaters: reopenedDefeaters.sort(),

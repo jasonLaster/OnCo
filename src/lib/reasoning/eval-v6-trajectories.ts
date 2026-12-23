@@ -398,7 +398,7 @@ function schemaKeys(g: ArgumentGraph): Set<string> {
 export function invariantChecks(t: V6Trajectory): V6Check[] {
   const cache = new WeakMap<ArgumentGraph, StepRender[]>();
   const rendered = (g: ArgumentGraph) => cache.get(g) ?? cache.set(g, renderSteps(g, t)).get(g)!;
-  const fid = (name: string, run: (g: ArgumentGraph) => V6Outcome): V6Check => ({ axis: "explanation-fidelity", name, run });
+  const fid = (name: string, run: V6Check["run"]): V6Check => ({ axis: "explanation-fidelity", name, run });
   const read = (name: string, run: (g: ArgumentGraph) => V6Outcome): V6Check => ({ axis: "readability", name, run });
   return [
     fid("open defeaters visible", g => {
@@ -444,8 +444,9 @@ export function invariantChecks(t: V6Trajectory): V6Check[] {
       const bad = records.filter(r => !r.authority || (!r.effectiveDate && !r.note)).map(r => r.id);
       return ok(!bad.length, bad.length ? `undated without a reason: ${bad.join(", ")}` : `${records.length} records, each with an authority and a date or a stated reason for none`);
     }),
-    fid("same words for the same answer", g => {
-      const today = argumentGraphAsOf(g, YEAR);
+    fid("same words for the same answer", (g, viewAt) => {
+      // Every trajectory asks for the same year: take the evaluation's one view of it.
+      const today = viewAt?.(YEAR) ?? argumentGraphAsOf(g, YEAR);
       const a = rendered(g).map(r => r.text), b = renderSteps(g, t).map(r => r.text), c = renderSteps(today, t).map(r => r.text);
       const unstable = a.findIndex((x, i) => x !== b[i]), drift = a.findIndex((x, i) => x !== c[i]);
       return ok(unstable < 0 && drift < 0, unstable >= 0 ? `step ${unstable} renders differently twice` : drift >= 0 ? `step ${drift} differs on the graph as of ${YEAR}` : `stable across renders and as of ${YEAR}`);

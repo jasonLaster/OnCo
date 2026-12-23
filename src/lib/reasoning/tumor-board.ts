@@ -1,6 +1,6 @@
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
-import type { ArgumentGraph } from "./argument";
+import type { ArgumentGraph, Claim } from "./argument";
 import { HER2_DIMENSIONS, evaluateDecision, resolveHer2Reflex, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
 import { attachWaveEnvelopes, buildWaveEnvelopeMap, ENVELOPE_CRITERIA, PRIOR_THERAPY_EXCLUSIONS, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
@@ -291,11 +291,26 @@ export type RechallengeWarning = {
 
 const PRIOR_EXPOSURE_DIM = /^(?:prior|neoadjuvant|adjuvant|firstLine|urothelialNac|urothelialFirstLine)/;
 
+// The claims whose situation names a treatment already had, read once per graph: a board asks this for every pair of a
+// prior drug and an option's drug. A graph whose claims are added to after it was built is read afresh.
+const priorExposureMemo = new WeakMap<ArgumentGraph, { claims: number; rows: { claim: Claim; had: Set<string> }[] }>();
+function priorExposureClaims(g: ArgumentGraph) {
+  const hit = priorExposureMemo.get(g);
+  if (hit && hit.claims === g.claims.size) return hit.rows;
+  const dims = DIMENSION_NAMES.filter(d => PRIOR_EXPOSURE_DIM.test(d));
+  const rows = [...g.claims.values()].flatMap(claim => {
+    if (claim.kind === "absence") return [];
+    const had = new Set(dims.flatMap(d => (claim.situation[d] as readonly string[] | undefined) ?? []));
+    return had.size ? [{ claim, had }] : [];
+  });
+  priorExposureMemo.set(g, { claims: g.claims.size, rows });
+  return rows;
+}
+
 /** Claims with results that give `later` to people whose prior-treatment situation dimension already names `earlier`. */
 function measuredAfter(g: ArgumentGraph, earlier: string, later: string): string[] {
-  return [...g.claims.values()].filter(c => c.kind !== "absence" && c.evidence.some(l => l.result)
-    && interventionDrugs(c.intervention).includes(later)
-    && DIMENSION_NAMES.some(d => PRIOR_EXPOSURE_DIM.test(d) && (c.situation[d] as readonly string[] | undefined)?.includes(earlier))).map(c => c.id);
+  return priorExposureClaims(g).filter(({ claim: c, had }) => had.has(earlier) && c.evidence.some(l => l.result)
+    && interventionDrugs(c.intervention).includes(later)).map(r => r.claim.id);
 }
 
 /**

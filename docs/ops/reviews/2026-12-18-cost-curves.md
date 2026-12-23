@@ -2439,3 +2439,19 @@ search fallbacks. The last completed CI runs on main failed.
 - CI product commits held for the owner are now on fork/main. The latest finished CI runs are red with 9 failing test names, and a run takes 42 to 48 minutes.
 - Search health failed: 1 record not in the first 100 results, 36 below the top three. Fix `ed63dbfe5` is not landed.
 - Live site: 200, build `5f2adeacb` (fork/main head), overview ok, AI search 0 of 5 fallbacks.
+
+## Delta, Wed 23 Dec 8:55 AM PT
+
+| Curve, last full hour (7 AM PT, idle) | Value | Median, previous 24 hours (14 active) |
+| --- | ---: | ---: |
+| Estimated Modal $ | 0 | 0.12 |
+| Failed jobs $ | 0 | 0.03 |
+| CPU used % | no jobs | 108 |
+| Jobs over memory request % | no jobs | 1.9 |
+| Mean job wall seconds | no jobs | 90 |
+| Full-suite runs | 0 | 0 |
+
+- Modal today is about $0.14, all in the 12 AM and 5 AM PT hours.
+- CI has no passing run. The continual improvement manager is auditing two fix branches.
+- Live site: 200, build `a4ca13159` (fork/main head), overview ok, AI search 0 of 5 fallbacks. Search health still failed on its last run.
+- Largest opportunity is Convex spend. The open feedback item from 22 Dec put the month on course for $1,311 against $70.

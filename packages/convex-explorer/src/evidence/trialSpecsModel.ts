@@ -707,7 +707,7 @@ export function buildTrialSpecFeedbackUrl(opts: {
     opts.nctId ? `NCT ID: ${opts.nctId}` : null,
     `Field / path: \`${opts.path}\``,
     `Trust tier: ${opts.tier}`,
-    opts.value ? `Displayed value: ${opts.value}` : null,
+    opts.value ? `Displayed value: ${opts.value.slice(0, 300)}` : null,
     opts.quote ? `Source quote: "${opts.quote.slice(0, 300)}"` : null,
     "",
     "What looks wrong or missing?",

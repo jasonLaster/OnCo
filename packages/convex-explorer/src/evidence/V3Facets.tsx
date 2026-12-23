@@ -174,6 +174,10 @@ const SPEC_FIELD_LABELS: Record<string, string> = {
   "diseaseGates.histologyRequired": "Required tumor histology",
   crossover: "Treatment crossover",
   authorityKind: "Trial design",
+  "enrolled.medianAge": "Enrolled median age",
+  "enrolled.ecog2Percent": "Enrolled ECOG ≥ 2 share",
+  "enrolled.cnsPercent": "Enrolled brain / CNS metastasis share",
+  "enrolled.age75PlusPercent": "Enrolled age ≥ 75 share",
 };
 
 const LEADING_NEGATED_EXCLUSION =

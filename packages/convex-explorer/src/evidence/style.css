@@ -2665,7 +2665,9 @@ details.fold[open] > summary svg {
 
   .nav-links {
     order: 3;
-    flex: 1 0 100%;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
     gap: 18px;
     border-top: 1px solid var(--hair-soft);
     margin-top: 8px;
@@ -6999,6 +7001,11 @@ html.is-resizing-panes * {
     background: var(--stone);
   }
 
+  .app-pane-mobile-nav:has(.ts-mobile-bar) {
+    padding: 0;
+    border-bottom: 0;
+  }
+
   .app-pane-mobile-nav .ent-mobile-nav {
     display: block;
   }
@@ -7006,8 +7013,13 @@ html.is-resizing-panes * {
 
 /* Phones: one pane at a time, scrolling with the page. */
 @media (max-width: 760px) {
+  .is-app-layout {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   .bar.is-app {
-    padding: 0 4%;
+    padding: 10px 4% 0;
   }
 
   .app-panes,
@@ -7015,6 +7027,8 @@ html.is-resizing-panes * {
     display: block;
     height: auto;
     overflow: visible;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   .app-pane {
@@ -7278,6 +7292,10 @@ html.is-resizing-panes * {
   border-bottom: 1px solid var(--amber-pill-hair);
 }
 
+.ts-advice-banner > div {
+  min-width: 0;
+}
+
 .ts-banner-ico {
   margin-top: 2px;
 }
@@ -7344,6 +7362,7 @@ html.is-resizing-panes * {
   font-weight: 600;
   font-size: 14px;
   color: var(--ink);
+  min-width: 0;
 }
 
 .ts-row-nct {
@@ -7351,6 +7370,7 @@ html.is-resizing-panes * {
   font-size: 11.5px;
   color: var(--muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ts-row-name {

@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { api } from "../api";
 import type { HeldPaperIndexPayload, TrialSpecIndexPayload } from "./trialSpecsModel";
 
 const mockUseQuery = vi.fn();
@@ -74,7 +75,11 @@ const FIXTURE_INDEX: TrialSpecIndexPayload = {
 };
 
 describe("TrialSpecsExplorer", () => {
-  it("renders the non-advice disclaimer, model-check disclosure, and withheld badge on narrowing filter", () => {
+  beforeEach(() => {
+    mockUseQuery.mockReset();
+  });
+
+  it("renders the non-advice disclaimer, model-check disclosure, withheld badge, and makes 0 Convex queries on list browse", () => {
     mockUseQuery.mockReturnValue(undefined);
     const html = renderToStaticMarkup(
       <TrialSpecsExplorer
@@ -83,6 +88,7 @@ describe("TrialSpecsExplorer", () => {
         initialIndex={FIXTURE_INDEX}
       />,
     );
+    expect(mockUseQuery).not.toHaveBeenCalled();
     expect(html).toContain("not eligibility advice");
     expect(html).toContain("Checked by a second model, not by a clinician.");
     expect(html).toContain("IMpower110");
@@ -148,15 +154,16 @@ describe("TrialSpecsExplorer", () => {
     expect(html).toContain("Audited");
     expect(html).toContain("Feedback");
     expect(html).toContain("Decision gate");
+    expect(html).toContain("Biomarker requirement");
     expect(html).toContain("Checked by a second model, not by a clinician.");
   });
 
-  it("renders held paper-quoted preview values with audit-bar disclaimer and feedback link", () => {
+  it("renders held paper-quoted preview values with human-readable labels, unverified null handling, disclaimer, and feedback link", () => {
     mockUseQuery.mockReturnValue(null);
     const heldPaper: HeldPaperIndexPayload = {
       version: 1,
       generatedAt: "2026-12-23",
-      totalValues: 1,
+      totalValues: 2,
       excludedP1Count: 0,
       excludedUngradedCount: 0,
       trialCount: 1,
@@ -166,6 +173,16 @@ describe("TrialSpecsExplorer", () => {
             path: "enrolled.medianAge",
             value: 64,
             quote: "The median age was 64 years",
+            pmid: "32997907",
+            sourceLabel: "PMID 32997907",
+            sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/32997907/",
+            grade: "OK",
+            tier: "held-paper-preview",
+          },
+          {
+            path: "unverified.hepatic",
+            value: null,
+            quote: "Adequate hepatic function required per protocol",
             pmid: "32997907",
             sourceLabel: "PMID 32997907",
             sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/32997907/",
@@ -185,12 +202,15 @@ describe("TrialSpecsExplorer", () => {
       />,
     );
     expect(html).toContain("Failed audit bar (2.87% P1) — research preview");
+    expect(html).toContain("Enrolled median age");
     expect(html).toContain("The median age was 64 years");
+    expect(html).toContain("Unverified hepatic limit");
+    expect(html).toContain("Limit stated in paper (see quote)");
     expect(html).toContain("PMID 32997907");
     expect(html).toContain("Feedback");
   });
 
-  it("renders No audited spec disclaimer and source links for trials without a spec", () => {
+  it("renders No audited spec disclaimer, source links, and skips Convex query for trials without a spec", () => {
     mockUseQuery.mockReturnValue(undefined);
     const html = renderToStaticMarkup(
       <TrialSpecsExplorer
@@ -200,6 +220,7 @@ describe("TrialSpecsExplorer", () => {
         initialIndex={FIXTURE_INDEX}
       />,
     );
+    expect(mockUseQuery).toHaveBeenCalledWith(api.getTrialSpec, "skip");
     expect(html).toContain("No audited spec available");
     expect(html).toContain("NCT08888888");
     expect(html).toContain("PMID 12345678");

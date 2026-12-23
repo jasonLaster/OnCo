@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { ArrowLeft, ExternalLink, Filter, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
-import { api } from "../api";
+import { api, type Json } from "../api";
 import { count } from "../format";
 import { AppPanes, PaneEmpty } from "./AppPanes";
 import { entityHref, trialsHref } from "./links";
-import { TrialSpecSection } from "./V3Facets";
+import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import {
   AUTHORITY_LABELS,
   DIMENSION_LABELS,
@@ -527,11 +527,14 @@ function HeldPaperPreviewSection({
       ) : items.length === 0 ? null : (
         <ul className="ts-held-list">
           {items.map((item, idx) => {
-            const formatted = formatHeldPaperValue(item.value);
+            const formatted =
+              item.value === null && item.path.startsWith("unverified.")
+                ? "Limit stated in paper (see quote)"
+                : (formatSpecValue(item.path, item.value as Json) ?? formatHeldPaperValue(item.value));
             return (
               <li key={`${item.path}-${idx}`} className="ts-held-item">
                 <div className="ts-held-item-top">
-                  <strong>{item.path}</strong>: <span>{formatted}</span>
+                  <strong>{specFieldLabel(item.path)}</strong>: <span>{formatted}</span>
                   <span className="ts-badge is-preview">Failed audit bar (2.87% P1) — research preview</span>
                   <a
                     href={buildTrialSpecFeedbackUrl({
@@ -621,9 +624,15 @@ function TrialSpecInspector({
 
       <header className="ts-inspector-head">
         <div className="ts-inspector-kicker">
-          {entry.ak && <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>}
-          {entry.phase && <span>· Phase {entry.phase}</span>}
-          {entry.status && <span>· {STATUS_LABELS[entry.status] ?? entry.status}</span>}
+          {[
+            entry.ak ? (AUTHORITY_LABELS[entry.ak] ?? entry.ak) : null,
+            entry.phase ? `Phase ${entry.phase}` : null,
+            entry.status ? (STATUS_LABELS[entry.status] ?? entry.status) : null,
+          ]
+            .filter((part): part is string => Boolean(part))
+            .map((part, idx) => (
+              <span key={part}>{idx > 0 ? `· ${part}` : part}</span>
+            ))}
           {isNoSpec && <span className="ts-badge is-nospec">No audited spec</span>}
         </div>
         <h1>{entry.name}</h1>
@@ -704,7 +713,7 @@ function TrialSpecInspector({
                 </span>
               </div>
               <div className="ts-gate-body">
-                Pivotal entry condition{entry.gatePath ? `: ${entry.gatePath}` : " recorded on this trial spec"}.
+                Pivotal entry condition{entry.gatePath ? `: ${specFieldLabel(entry.gatePath)}` : " recorded on this trial spec"}.
               </div>
             </section>
           )}
@@ -784,6 +793,23 @@ function TrialSpecInspector({
             </div>
           ) : spec === null ? (
             <section className="u-card ts-fallback-card" data-testid="trial-spec-not-synced">
+              <div className="ts-held-item-top">
+                <span className="v3-chip is-decided">Audited</span>
+                <a
+                  href={buildTrialSpecFeedbackUrl({
+                    trialId: entry.id,
+                    studyLabel: entry.label,
+                    nctId: entry.nct,
+                    path: "spec",
+                    tier: "Audited",
+                  })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ts-feedback-link"
+                >
+                  Feedback
+                </a>
+              </div>
               <p>
                 <strong>Full spec not yet synced</strong> to the live database for this trial. The summary above
                 reflects the audited registry index ({entry.cv} copied · {entry.mv} extracted). Checked by a second
@@ -799,17 +825,31 @@ function TrialSpecInspector({
                   <strong>Registry passages present:</strong> {entry.pt.map(t => PASSAGE_TOPIC_LABELS[t]).join(", ")}
                 </p>
               )}
-              {entry.nct && (
+              {(entry.nct || entry.pmid) && (
                 <p className="u-card-meta">
-                  <a
-                    href={`https://clinicaltrials.gov/study/${encodeURIComponent(entry.nct)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="u-link"
-                  >
-                    Read verbatim criteria on ClinicalTrials.gov ({entry.nct}){" "}
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
+                  {entry.nct && (
+                    <>
+                      <a
+                        href={`https://clinicaltrials.gov/study/${encodeURIComponent(entry.nct)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="u-link"
+                      >
+                        Read verbatim criteria on ClinicalTrials.gov ({entry.nct}){" "}
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>{" "}
+                    </>
+                  )}
+                  {entry.pmid && (
+                    <a
+                      href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(entry.pmid)}/`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="u-link"
+                    >
+                      Linked paper PMID {entry.pmid} <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  )}
                 </p>
               )}
             </section>
@@ -957,6 +997,12 @@ export function TrialSpecsExplorer({
                 ` · ${count(result.noSpecExcludedByFilterCount)} no audited spec excluded`}
               )
             </span>
+          ) : hasAnyTrialFilter(state) ? (
+            <span className="ts-count-breakdown">
+              {" "}
+              ({count(result.matchedCount)} audited specs
+              {result.noSpecShownCount > 0 && ` · ${count(result.noSpecShownCount)} no audited spec`})
+            </span>
           ) : (
             <span className="ts-count-breakdown">
               {" "}
@@ -1001,12 +1047,16 @@ export function TrialSpecsExplorer({
                   </div>
                   {entry.name !== entry.label && <div className="ts-row-name">{entry.name}</div>}
                   <div className="ts-row-meta">
-                    {entry.ak && <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>}
-                    {entry.phase && <span>· Phase {entry.phase}</span>}
-                    {entry.status && <span>· {STATUS_LABELS[entry.status] ?? entry.status}</span>}
-                    {entry.cancers.slice(0, 2).map(c => (
-                      <span key={c}>· {index.cancerLabels[c] ?? c}</span>
-                    ))}
+                    {[
+                      entry.ak ? (AUTHORITY_LABELS[entry.ak] ?? entry.ak) : null,
+                      entry.phase ? `Phase ${entry.phase}` : null,
+                      entry.status ? (STATUS_LABELS[entry.status] ?? entry.status) : null,
+                      ...entry.cancers.slice(0, 2).map(c => index.cancerLabels[c] ?? c),
+                    ]
+                      .filter((part): part is string => Boolean(part))
+                      .map((part, idx) => (
+                        <span key={`${part}-${idx}`}>{idx > 0 ? `· ${part}` : part}</span>
+                      ))}
                   </div>
                   {entry.ss ? (
                     <div className="ts-row-limits">

@@ -42,16 +42,30 @@ export const sha256Hex = (s: string): string => createHash("sha256").update(s, "
  * does), Maps written as objects of their entries in key order, Sets as sorted arrays of their canonical members.
  * Everything else is JSON.stringify's own output, so numbers and strings print exactly as they do there.
  */
+const PLAIN_KEY = /^[A-Za-z0-9_$-]+$/;
+const keyQuoteCache = new Map<string, string>();
+const quoteKey = (k: string): string => {
+  let hit = keyQuoteCache.get(k);
+  if (hit !== undefined) return hit;
+  hit = (PLAIN_KEY.test(k) ? `"${k}":` : `${JSON.stringify(k)}:`);
+  if (keyQuoteCache.size < 4096) keyQuoteCache.set(k, hit);
+  return hit;
+};
+
 export function canonicalJson(value: unknown): string {
   if (value === null) return "null";
-  if (typeof value === "string" || typeof value === "boolean") return JSON.stringify(value);
-  if (typeof value === "number") return JSON.stringify(value);
-  if (typeof value === "bigint") return JSON.stringify(value.toString());
-  if (value === undefined || typeof value === "function" || typeof value === "symbol") return "null";
+  const t = typeof value;
+  if (t === "string") return JSON.stringify(value);
+  if (t === "boolean") return value ? "true" : "false";
+  if (t === "number") return Number.isFinite(value as number) ? String(value) : "null";
+  if (t === "bigint") return JSON.stringify((value as bigint).toString());
+  if (value === undefined || t === "function" || t === "symbol") return "null";
   // Arrays and plain objects are built by concatenation: a graph hash serialises every record it holds.
   if (Array.isArray(value)) {
+    const len = value.length;
+    if (len === 0) return "[]";
     let out = "[";
-    for (let i = 0; i < value.length; i++) {
+    for (let i = 0; i < len; i++) {
       if (i) out += ",";
       if (i in value) out += canonicalJson(value[i]);
     }
@@ -60,16 +74,42 @@ export function canonicalJson(value: unknown): string {
   if (value instanceof Map) {
     const keys = [...value.keys()].map(String).sort(cmp);
     const byKey = new Map([...value.entries()].map(([k, v]) => [String(k), v]));
-    return `{${keys.filter(k => keep(byKey.get(k))).map(k => `${JSON.stringify(k)}:${canonicalJson(byKey.get(k))}`).join(",")}}`;
+    return `{${keys.filter(k => keep(byKey.get(k))).map(k => `${quoteKey(k)}${canonicalJson(byKey.get(k))}`).join(",")}}`;
   }
   if (value instanceof Set) return `[${[...value].map(canonicalJson).sort(cmp).join(",")}]`;
   if (value instanceof Date) return JSON.stringify(value.toISOString());
   const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj);
+  const len = keys.length;
+  if (len === 0) return "{}";
+  if (len > 1) {
+    let sorted = true;
+    for (let i = 1; i < len; i++) {
+      if (keys[i - 1] > keys[i]) { sorted = false; break; }
+    }
+    if (!sorted) {
+      if (len <= 12) {
+        for (let i = 1; i < len; i++) {
+          const cur = keys[i];
+          let j = i - 1;
+          while (j >= 0 && keys[j] > cur) { keys[j + 1] = keys[j]; j--; }
+          keys[j + 1] = cur;
+        }
+      } else {
+        keys.sort();
+      }
+    }
+  }
   let out = "{";
-  // The default sort orders strings by UTF-16 code unit, as `cmp` does.
-  for (const k of Object.keys(obj).sort()) {
+  let first = true;
+  for (let i = 0; i < len; i++) {
+    const k = keys[i];
     const v = obj[k];
-    if (keep(v)) out += `${out.length > 1 ? "," : ""}${JSON.stringify(k)}:${canonicalJson(v)}`;
+    if (v !== undefined && typeof v !== "function" && typeof v !== "symbol") {
+      if (first) first = false;
+      else out += ",";
+      out += quoteKey(k) + canonicalJson(v);
+    }
   }
   return out + "}";
 }
@@ -114,19 +154,48 @@ export function graphSectionHashes(g: ArgumentGraph): Record<string, string> {
 export function computeGraphSha256(g: ArgumentGraph): string {
   return graphHash(g).sha;
 }
+function hashJsonArray(items: readonly string[]): string {
+  const hash = createHash("sha256");
+  let buf = "[";
+  for (let i = 0; i < items.length; i++) {
+    if (i) buf += ",";
+    buf += items[i];
+    if (buf.length >= 65536) {
+      hash.update(buf, "utf8");
+      buf = "";
+    }
+  }
+  hash.update(buf + "]", "utf8");
+  return hash.digest("hex");
+}
+
+function hashMappedArray<T>(items: readonly T[], serialize: (item: T) => string): string {
+  const hash = createHash("sha256");
+  let buf = "[";
+  for (let i = 0; i < items.length; i++) {
+    if (i) buf += ",";
+    buf += serialize(items[i]);
+    if (buf.length >= 65536) {
+      hash.update(buf, "utf8");
+      buf = "";
+    }
+  }
+  hash.update(buf + "]", "utf8");
+  return hash.digest("hex");
+}
+
 function graphHash(g: ArgumentGraph) {
   const hit = graphHashCache.get(g);
   if (hit) return hit;
-  const section = (items: string[]) => sha256Hex(`[${items.join(",")}]`);
   const sections: Record<string, string> = {
-    claims: section(byId(g.claims.values()).map(canonicalJson)),
-    defeaters: section(byId(g.defeaters).map(canonicalJson)),
-    bindings: section([...g.bindings.values()].sort((a, b) => cmp(a.result, b.result)).map(canonicalJson)),
-    cohorts: section(byId(g.cohorts.values()).map(canonicalJson)),
-    consumers: section(byCanonical(g.consumers)),
-    inputs: section(byId(g.inputs).map(canonicalJson)),
-    results: section([...g.results.entries()].sort(([a], [b]) => cmp(a, b)).map(([id, r]) => canonicalJson({ id, pmid: r.pmid, result: r.result }))),
-    cancerParents: section([...g.cancerParents.entries()].sort(([a], [b]) => cmp(a, b)).map(e => canonicalJson(e))),
+    claims: hashMappedArray(byId(g.claims.values()), canonicalJson),
+    defeaters: hashMappedArray(byId(g.defeaters), canonicalJson),
+    bindings: hashMappedArray([...g.bindings.values()].sort((a, b) => cmp(a.result, b.result)), canonicalJson),
+    cohorts: hashMappedArray(byId(g.cohorts.values()), canonicalJson),
+    consumers: hashJsonArray(byCanonical(g.consumers)),
+    inputs: hashMappedArray(byId(g.inputs), canonicalJson),
+    results: hashMappedArray([...g.results.entries()].sort(([a], [b]) => cmp(a, b)), ([id, r]) => `{"id":${JSON.stringify(id)},"pmid":${JSON.stringify(r.pmid)},"result":${canonicalJson(r.result)}}`),
+    cancerParents: hashMappedArray([...g.cancerParents.entries()].sort(([a], [b]) => cmp(a, b)), canonicalJson),
   };
   const out = { sha: sha256Hex(canonicalJson({ version: 1, sections })), sections };
   graphHashCache.set(g, out);

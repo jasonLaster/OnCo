@@ -7,7 +7,7 @@ import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
 import { effectTimeText } from "../effect-time";
 import {
-  OTHER_CANCER, normalise, preparedTerms, scanTerms, tokensOf,
+  OTHER_CANCER, indexByFirstToken, normalise, preparedTerms, scanTermsIndexed, tokensOf,
   type ReasoningAskIndex, type ReasoningAskManifest, type ReasoningAskShard, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm, type ReasoningTrialOutcome,
 } from "../ask-reasoning";
 
@@ -106,27 +106,8 @@ export function topicTermRows(extra: ReadonlyArray<readonly [string, readonly st
  * can match. Restore the original longest-first order before resolving overlaps and shared names. */
 function statementScanner(rows: ReasoningTerm[]) {
   const terms = preparedTerms(rows);
-  const byFirst = new Map<string, number[]>();
-  const add = (word: string, i: number) => {
-    const list = byFirst.get(word);
-    if (list) list.push(i);
-    else byFirst.set(word, [i]);
-  };
-  terms.forEach(({ tokens }, i) => {
-    add(tokens[0], i);
-    // scanTerms accepts a plural only on the last token.
-    if (tokens.length === 1) add(tokens[0] + "s", i);
-  });
-  return (tokens: string[]) => {
-    const candidates = new Set<number>();
-    for (const word of tokens) {
-      const list = byFirst.get(word);
-      if (list) for (let k = 0; k < list.length; k++) candidates.add(list[k]);
-    }
-    if (!candidates.size) return [];
-    const ordered = candidates.size === 1 ? [terms[[...candidates][0]]] : [...candidates].sort((a, b) => a - b).map(i => terms[i]);
-    return scanTerms(tokens, ordered);
-  };
+  const byFirst = indexByFirstToken(terms);
+  return (tokens: string[]) => scanTermsIndexed(tokens, terms, byFirst);
 }
 
 /** Phrases a record is called by: its name, aliases, brand, code and the curated Ask aliases, each with a parenthetical abbreviation split out. */
@@ -315,11 +296,11 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
 
   // Topics: the table's, and every intervention that is not a drug and that the table does not cover, spelled out from its id.
   const nonDrug = (xs: readonly InterventionItem[]) => xs.filter((x) => interventionKind(x) !== "drug");
-  const seedPrepared = preparedTerms(topicTermRows());
+  const scanSeedTopics = statementScanner(topicTermRows());
   const ownTopics = new Map<string, [string, string[]]>();
   for (const c of claimsIn) for (const x of nonDrug([...c.intervention, ...c.comparator])) {
     const id = typeof x === "string" ? x : x.id;
-    if (NOT_A_TOPIC.test(id) || ownTopics.has(id) || scanTerms(tokensOf(spelled(id)), seedPrepared).length) continue;
+    if (NOT_A_TOPIC.test(id) || ownTopics.has(id) || scanSeedTopics(tokensOf(spelled(id))).length) continue;
     const phrase = normalise(spelled(id));
     if (phrase.split(" ").length >= 2) ownTopics.set(id, [id, [phrase]]);
   }
@@ -333,24 +314,36 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   const claims: ReasoningClaim[] = claimsIn.map((c) => {
     const grade = g.gradeClaim(c.id);
     const standing = g.standing(c.id);
-    const chain = [c.id, ...g.premisesOf(c.id)];
-    const defeaters = chain.flatMap((id) => g.defeatersOn(id)).filter((d) => d.status === "open");
+    const premises = g.premisesOf(c.id);
+    const openDefeaters: Array<{ id: string; statement: string }> = [];
+    const seenDef = new Set<string>();
+    const collectDef = (id: string) => {
+      for (const d of g.defeatersOn(id)) {
+        if (d.status === "open" && !seenDef.has(d.id)) {
+          seenDef.add(d.id);
+          openDefeaters.push({ id: d.id, statement: cap(d.statement, 260) });
+        }
+      }
+    };
+    collectDef(c.id);
+    for (let i = 0; i < premises.length; i++) collectDef(premises[i]);
     const lines = c.evidence.filter((l) => l.result && g.results.has(l.result));
     const heads = unique(lines.map((l) => headOf(g, l.result!)));
     const tokens = tokensOf(c.statement);
     const statementDrugs = scanDrugs(tokens).map((h) => h.id);
     const core = unique(interventionDrugs([...c.intervention, ...c.comparator]));
-    const drugs = unique([...core, ...statementDrugs]);
+    const drugs = statementDrugs.length ? unique([...core, ...statementDrugs]) : core;
     const direct = trialsOfLines(c);
-    const trials = unique(direct.length ? direct : g.premisesOf(c.id).flatMap((p) => trialsOfLines(g.claims.get(p)!)));
+    const trials = unique(direct.length ? direct : premises.flatMap((p) => trialsOfLines(g.claims.get(p)!)));
     const endpoints = unique([...(c.outcome ? [c.outcome.endpoint] : []), ...lines.map((l) => g.bindings.get(l.result!)?.endpoint).filter((e): e is NonNullable<typeof e> => !!e)]);
     const topics = topicsOf(c, tokens);
     const given = interventionDrugs(c.intervention);
-    const openQuestions = [...(optionUncertainties.get(c.id) ?? [])].filter((id) => {
+    const optUnc = optionUncertainties.get(c.id);
+    const openQuestions = optUnc ? [...optUnc].filter((id) => {
       const u = g.claims.get(id);
       return !!u && u.id !== c.id && u.kind === "absence" && u.situation.cancer === c.situation.cancer && interventionDrugs(u.intervention).some((d) => given.includes(d));
-    }).sort();
-    const uncertain = openQuestions.flatMap((id) => ongoingOf(g.claims.get(id)!));
+    }).sort() : [];
+    const uncertain = openQuestions.length ? openQuestions.flatMap((id) => ongoingOf(g.claims.get(id)!)) : [];
     const replacing = heads.filter((h) => supersessionFor(h));
     const stale = lines.filter((l) => {
       const head = headOf(g, l.result!);
@@ -366,19 +359,24 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       return `Cites ${cutPhrase(g, l.result!, name, paperYear)}, an earlier cut; the latest is ${cutPhrase(g, headOf(g, l.result!), undefined, paperYear)}.`;
     });
     // The strata of the situation, bar the fields the claim carries separately.
-    const strata = Object.fromEntries(Object.entries(c.situation as Record<string, unknown>)
-      .filter(([d, v]) => d !== "cancer" && d !== "phase" && d !== "receptorStatus" && Array.isArray(v) && v.length && v.every((x) => typeof x === "string"))
-      .map(([d, v]) => [d, [...(v as string[])]]));
+    let strata: Record<string, string[]> | undefined;
+    for (const d in c.situation) {
+      if (d === "cancer" || d === "phase" || d === "receptorStatus") continue;
+      const v = (c.situation as Record<string, unknown>)[d];
+      if (Array.isArray(v) && v.length && v.every((x) => typeof x === "string")) {
+        (strata ??= {})[d] = [...(v as string[])];
+      }
+    }
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
       ...(modelCited.has(c.id) ? { modelCited: true as const } : {}),
-      drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), ...(Object.keys(strata).length ? { strata } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
+      drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), ...(strata ? { strata } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
       downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({
         domain: e.domain, steps: e.steps,
         reason: cap(e.reason.replace(/^(undercutting|rebutting) defeater [a-z0-9-]+:\s*/i, "$1 defeater: "), 200),
         ...(e.status ? { status: e.status } : {}),
       })),
-      openDefeaters: unique(defeaters.map((d) => d.id)).map((id) => ({ id, statement: cap(defeaters.find((d) => d.id === id)!.statement, 260) })),
+      openDefeaters,
       openDoubts: standing.own.open + standing.inherited.open,
       cohorts: standing.independentCohorts,
       heads: replacing, headPmids: unique(heads.map((h) => g.results.get(h)?.pmid).filter((p): p is string => !!p)),

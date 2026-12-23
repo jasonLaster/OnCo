@@ -262,12 +262,22 @@ function notRivals(name: string, modelId: string, patient: Situation, a: string,
   };
 }
 
+const defeaterMapCache = new WeakMap<ArgumentGraph, Map<string, ArgumentGraph["defeaters"][number]>>();
+function defeaterById(g: ArgumentGraph, id: string) {
+  let map = defeaterMapCache.get(g);
+  if (!map) {
+    map = new Map(g.defeaters.map(d => [d.id, d]));
+    defeaterMapCache.set(g, map);
+  }
+  return map.get(id);
+}
+
 /** A residual or open doubt on a claim an option rests on is visible on the board option. */
 function doubtVisible(name: string, modelId: string, patient: Situation, option: string, defeater: string, opts: BoardOptions = {}): V6Check {
   return {
     axis: "class-exhaustion", name,
     run: g => {
-      const d = g.defeaters.find(x => x.id === defeater);
+      const d = defeaterById(g, defeater);
       if (!d) return ok(false, `no defeater ${defeater}`);
       const target = "claim" in d.target ? d.target.claim : undefined;
       const o = board(g, modelId, patient, opts).options.find(x => x.id === option);
@@ -327,7 +337,7 @@ export function explainBoard(g: ArgumentGraph, b: BoardComparison, m: DecisionMo
       }
     }
     for (const d of o.openDefeaters) {
-      const def = g.defeaters.find(x => x.id === d);
+      const def = defeaterById(g, d);
       if (def) lines.push(`Unanswered doubt: ${def.statement}`);
     }
     for (const a of b.safetyWarnings.filter(x => x.option === o.id)) lines.push(`Caution: ${a.basis}`);
@@ -405,7 +415,7 @@ export function invariantChecks(t: V6Trajectory): V6Check[] {
       const bad: string[] = [];
       for (const r of rendered(g)) for (const o of r.board.options.filter(x => r.board.strata.flat().includes(x.id))) {
         for (const d of o.openDefeaters) {
-          const def = g.defeaters.find(x => x.id === d);
+          const def = defeaterById(g, d);
           if (!def || !r.text.includes(def.statement)) bad.push(`${o.id}: ${d}`);
         }
       }

@@ -472,24 +472,26 @@ function newestCut(g: ArgumentGraph, id: string): string {
 
 export function matchesClaim(g: ArgumentGraph, c: Claim, p: ClaimProbe): boolean {
   if (c.kind !== p.kind || c.situation.cancer !== p.patient.cancer ||
-    !within(p.patient, c.situation, g.cancerParents) || p.drugs?.some(d => !drugsOf(c).includes(d)) ||
-    (p.topic && !p.topic.test(c.statement)) || (p.endpoint && c.outcome?.endpoint !== p.endpoint)) return false;
+    (p.endpoint && c.outcome?.endpoint !== p.endpoint) ||
+    (p.ongoing && (c.kind !== "absence" || !p.ongoing.every(n => ongoingOf(c).includes(n)))) ||
+    p.drugs?.some(d => !drugsOf(c).includes(d)) ||
+    (p.topic && !p.topic.test(c.statement)) ||
+    !within(p.patient, c.situation, g.cancerParents)) return false;
   if (p.stratum) {
     const claimed: readonly string[] | undefined = c.situation[p.stratum], asked: readonly string[] | undefined = p.patient[p.stratum];
     if (p.stratumWithin
       ? !claimed?.every(v => p.stratumWithin!.includes(v)) || !asked?.every(v => claimed.includes(v))
       : claimed?.join() !== asked?.join()) return false;
   }
+  if (p.cites?.some(id => !supports(g, c, id, p))) return false;
+  if (p.inference && !c.evidence.some(l => l.direction === "supports" && p.inference?.includes(l.inference))) return false;
   const tier = g.gradeClaim(c.id).tier;
   if (c.kind === "absence" && (!c.searches.length || tier !== "untested" || c.evidence.length)) return false;
-  if (p.ongoing && (c.kind !== "absence" || !p.ongoing.every(n => ongoingOf(c).includes(n)))) return false;
   if ((p.tierAtMost || p.tierAtLeast) && tier === "untested") return false;
   if (p.tierAtMost && tiers.indexOf(tier) < tiers.indexOf(p.tierAtMost)) return false;
   if (p.tierAtLeast && tiers.indexOf(tier) > tiers.indexOf(p.tierAtLeast)) return false;
   if (p.openDefeater !== undefined && g.defeatersOn(c.id).some(d => d.status === "open") !== p.openDefeater) return false;
-  if (p.cites?.some(id => !supports(g, c, id, p))) return false;
   if (p.premisesCite?.some(id => !g.premisesOf(c.id).some(key => supports(g, g.claims.get(key)!, id, p)))) return false;
-  if (p.inference && !c.evidence.some(l => l.direction === "supports" && p.inference?.includes(l.inference))) return false;
   // Wave 13C: a claim may keep its earlier readouts as history, but only beside the current one. A superseded
   // line whose newest cut the claim does not also carry, in the same direction, still fails.
   // Wave 15F: and the kept line has to say what it is, in an overlap note or a `superseded` applicability note.
@@ -614,6 +616,25 @@ export function runRealWorldEval() {
   const index = buildReasoningAskIndex(g, decisionModels, graph() as unknown as ReasoningCorpus);
   const context = corpusLineageContext(g);
   const candidates = [...g.claims.values()].filter(c => c.situation.cancer === "breast-cancer");
+  const candidatesByKind = new Map<Claim["kind"], Claim[]>();
+  const candidatesByPmid = new Map<string, Claim[]>();
+  for (const c of candidates) {
+    const list = candidatesByKind.get(c.kind);
+    if (list) list.push(c);
+    else candidatesByKind.set(c.kind, [c]);
+    const seenPmids = new Set<string>();
+    for (const l of c.evidence) {
+      if (l.direction !== "supports" || !l.result) continue;
+      const pmid = g.results.get(l.result)?.pmid;
+      if (pmid && !seenPmids.has(pmid)) {
+        seenPmids.add(pmid);
+        const plist = candidatesByPmid.get(pmid);
+        if (plist) plist.push(c);
+        else candidatesByPmid.set(pmid, [c]);
+      }
+    }
+  }
+  const absenceCandidates = candidatesByKind.get("absence") ?? [];
   const gaps = new Set(g.citeClosure().map(x => x.claim));
   const cache = new Map<string, LineageTrace>();
   function trace(c: Claim) {
@@ -622,7 +643,10 @@ export function runRealWorldEval() {
   }
 
   const results = realWorldCases.map(({ id, theme, question, decision, claims, lineage, ask }) => {
-    const matches = claims.map(p => candidates.filter(c => matchesClaim(g, c, p)));
+    const matches = claims.map(p => {
+      const pool = p.cites?.length ? (candidatesByPmid.get(p.cites[0]) ?? []) : (candidatesByKind.get(p.kind) ?? []);
+      return pool.filter(c => matchesClaim(g, c, p));
+    });
 
     const publications = lineage.pmids.map(pmid => {
       const passed = claims.some((p, i) => p.cites?.includes(pmid) && matches[i].some(c =>
@@ -631,7 +655,7 @@ export function runRealWorldEval() {
     });
     const trials = lineage.ncts.map(nct => {
       const scoped = claims.filter(p => p.ongoing?.includes(nct));
-      const passed = candidates.some(c => c.kind === "absence" && ongoingOf(c).includes(nct) &&
+      const passed = absenceCandidates.some(c => ongoingOf(c).includes(nct) &&
         (scoped.length ? scoped.some(p => matchesClaim(g, c, { ...p, ongoing: [nct] })) :
           claims.some(p => within(p.patient, c.situation, g.cancerParents))) &&
         !trace(c).summary.broken.length && trace(c).summary.registryTrials.includes(nct));

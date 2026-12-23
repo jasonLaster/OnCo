@@ -77,14 +77,16 @@ type Dated = { own?: number; earliest?: number; from: number };
 
 // The corpus dating of a graph is the same for every year, so it is read once. A graph whose results are added to after
 // that is read afresh. A caller's own `yearOf` is never cached.
-const corpusDating = new WeakMap<ArgumentGraph, { results: number; dated: Map<string, Dated> }>();
-function dateResults(g: ArgumentGraph, yearOf?: (pmid: string) => number | undefined): Map<string, Dated> {
+type DatedIndex = { dated: Map<string, Dated>; superseding: Array<{ rid: string; earlier: string; from: number }> };
+const corpusDating = new WeakMap<ArgumentGraph, { results: number; index: DatedIndex }>();
+function dateResultsIndex(g: ArgumentGraph, yearOf?: (pmid: string) => number | undefined): DatedIndex {
   if (!yearOf) {
     const hit = corpusDating.get(g);
-    if (hit && hit.results === g.results.size) return hit.dated;
+    if (hit && hit.results === g.results.size) return hit.index;
   }
   const read = yearOf ?? corpusPaperYear;
   const dated = new Map<string, Dated>();
+  const superseding: DatedIndex["superseding"] = [];
   const visit = (rid: string, stack?: Set<string>): Dated => {
     const hit = dated.get(rid);
     if (hit) return hit;
@@ -97,12 +99,15 @@ function dateResults(g: ArgumentGraph, yearOf?: (pmid: string) => number | undef
     const priorYear = prior ? prior.own ?? prior.earliest : undefined;
     const d: Dated = { own, earliest: own ?? priorYear, from: Math.max(own ?? priorYear ?? -Infinity, prior ? prior.from : -Infinity) };
     dated.set(rid, d);
+    if (earlier) superseding.push({ rid, earlier, from: d.from });
     return d;
   };
   for (const rid of g.results.keys()) visit(rid);
-  if (!yearOf) corpusDating.set(g, { results: g.results.size, dated });
-  return dated;
+  const index: DatedIndex = { dated, superseding };
+  if (!yearOf) corpusDating.set(g, { results: g.results.size, index });
+  return index;
 }
+const dateResults = (g: ArgumentGraph, yearOf?: (pmid: string) => number | undefined) => dateResultsIndex(g, yearOf).dated;
 
 /** When each result of a graph was published, and whether it is visible by a year. */
 export function datingAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOptions = {}): Map<string, ResultDating> {
@@ -143,52 +148,88 @@ const basisResult = (b: Defeater["basis"] | undefined): string | undefined => (b
  */
 export function argumentGraphAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOptions = {}): ArgumentGraph {
   const year = asOfYear(asOf);
-  const dating = dateResults(g, opts.yearOf);
+  const { dated: dating, superseding } = dateResultsIndex(g, opts.yearOf);
   const results = new Map<string, CitedResult>();
   for (const [rid, cited] of g.results) if ((dating.get(rid)?.from ?? Infinity) <= year) results.set(rid, cited);
   const laterVisible = new Set<string>();
-  for (const [, c] of results) {
-    const earlier = clinical(c)?.supersedes;
-    if (earlier) laterVisible.add(earlier);
+  for (let i = 0; i < superseding.length; i++) {
+    const s = superseding[i];
+    if (s.from <= year) laterVisible.add(s.earlier);
   }
 
   const unborn: string[] = [];
-  const claims: Claim[] = [...g.claims.values()].map(c => {
-    const kept = c.evidence.filter(l => !l.result || results.has(l.result) || !g.results.has(l.result));
-    if (c.evidence.some(l => l.result) && !kept.some(l => l.result) && !kept.some(l => l.quote)) unborn.push(c.id);
-    const evidence = kept.map(l => {
-      if (!l.result || laterVisible.has(l.result) || l.applicability.superseded === undefined) return l;
-      const { superseded: _dropped, ...applicability } = l.applicability;
-      void _dropped;
-      return { ...l, applicability };
-    });
-    return evidence.length === c.evidence.length && evidence.every((l, i) => l === c.evidence[i]) ? c : { ...c, evidence };
-  });
+  const claims: Claim[] = [];
+  const hasHidden = results.size < g.results.size;
+  for (const c of g.claims.values()) {
+    const ev = c.evidence;
+    let changed = false;
+    for (let i = 0; i < ev.length; i++) {
+      const l = ev[i];
+      if (!l.result) continue;
+      if ((hasHidden && !results.has(l.result) && g.results.has(l.result)) ||
+        (l.applicability.superseded !== undefined && !laterVisible.has(l.result))) {
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) {
+      claims.push(c);
+      continue;
+    }
+    const evidence: Claim["evidence"] = [];
+    let hadResult = false, keptResult = false, keptQuote = false;
+    for (let i = 0; i < ev.length; i++) {
+      const l = ev[i];
+      if (l.result) {
+        hadResult = true;
+        if (hasHidden && !results.has(l.result) && g.results.has(l.result)) continue;
+        keptResult = true;
+        if (l.applicability.superseded !== undefined && !laterVisible.has(l.result)) {
+          const { superseded: _dropped, ...applicability } = l.applicability;
+          void _dropped;
+          evidence.push({ ...l, applicability });
+        } else {
+          evidence.push(l);
+        }
+      } else {
+        if (l.quote) keptQuote = true;
+        evidence.push(l);
+      }
+    }
+    if (hadResult && !keptResult && !keptQuote) unborn.push(c.id);
+    claims.push({ ...c, evidence });
+  }
 
   const removedDefeaters: string[] = [];
   const reopenedDefeaters: string[] = [];
-  const hidden = (rid: string | undefined) => rid !== undefined && g.results.has(rid) && !results.has(rid);
-  const defeaters: Defeater[] = [];
-  for (const d of g.defeaters) {
-    const target = "result" in d.target ? d.target.result : undefined;
-    if (hidden(target) || hidden(basisResult(d.basis))) { removedDefeaters.push(d.id); continue; }
-    if (d.status === "resolved" && hidden(basisResult(d.resolution?.basis))) {
-      const { resolution: _r, ...rest } = d;
-      void _r;
-      defeaters.push({ ...rest, status: "open" });
-      reopenedDefeaters.push(d.id);
-      continue;
+  let defeaters: Defeater[];
+  if (!hasHidden) {
+    defeaters = g.defeaters;
+  } else {
+    const hidden = (rid: string | undefined) => rid !== undefined && g.results.has(rid) && !results.has(rid);
+    defeaters = [];
+    for (const d of g.defeaters) {
+      const target = "result" in d.target ? d.target.result : undefined;
+      if (hidden(target) || hidden(basisResult(d.basis))) { removedDefeaters.push(d.id); continue; }
+      if (d.status === "resolved" && hidden(basisResult(d.resolution?.basis))) {
+        const { resolution: _r, ...rest } = d;
+        void _r;
+        defeaters.push({ ...rest, status: "open" });
+        reopenedDefeaters.push(d.id);
+        continue;
+      }
+      defeaters.push(d);
     }
-    defeaters.push(d);
   }
 
+  const bindings = hasHidden ? [...g.bindings.values()].filter(b => results.has(b.result)) : [...g.bindings.values()];
   const out = new ArgumentGraph({
     claims, defeaters,
-    bindings: [...g.bindings.values()].filter(b => results.has(b.result)),
+    bindings,
     cohorts: [...g.cohorts.values()],
     consumers: g.consumers,
     inputs: g.inputs,
-  }, results, { cancerParents: g.cancerParents });
+  }, results, { cancerParents: g.cancerParents, wholeTrialAnalysisSets: g.wholeTrialAnalysisSets, paperResults: g.paperResults() });
   let report: AsOfReport | undefined;
   reports.set(out, () => report ??= {
     asOfYear: year,
@@ -238,9 +279,30 @@ export type ChainView = {
  * the interval excluded no difference, and the GRADE tier of every claim citing the chain, recomputed on the as-of
  * graph. The demonstration of belief revision: IMbrave050 recurrence-free survival as of 2023 and as of 2026.
  */
+const claimsByResultCache = new WeakMap<ArgumentGraph, Map<string, string[]>>();
+function claimsCitingResult(g: ArgumentGraph): Map<string, string[]> {
+  let map = claimsByResultCache.get(g);
+  if (!map) {
+    map = new Map();
+    for (const c of g.claims.values()) {
+      for (const l of c.evidence) {
+        if (!l.result) continue;
+        const list = map.get(l.result);
+        if (list) { if (list[list.length - 1] !== c.id) list.push(c.id); }
+        else map.set(l.result, [c.id]);
+      }
+    }
+    claimsByResultCache.set(g, map);
+  }
+  return map;
+}
+
 export function replayChain(g: ArgumentGraph, resultId: string, years: readonly AsOf[], opts: AsOfOptions = {}, viewAt?: (year: number) => ArgumentGraph): ChainView[] {
   const chain = chainOf(g, resultId);
-  const citing = [...g.claims.values()].filter(c => c.evidence.some(l => l.result && chain.includes(l.result))).map(c => c.id).sort();
+  const byResult = claimsCitingResult(g);
+  const citingSet = new Set<string>();
+  for (const rid of chain) for (const cid of byResult.get(rid) ?? []) citingSet.add(cid);
+  const citing = [...citingSet].sort();
   return years.map(y => {
     const year = asOfYear(y);
     const view = viewAt?.(year) ?? argumentGraphAsOf(g, year, opts);

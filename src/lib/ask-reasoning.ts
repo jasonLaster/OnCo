@@ -342,7 +342,9 @@ const CARD_SETTINGS = 2;
  * Both the question and every lookup term pass through here, so a hyphen, a slash or a capital never decides a match.
  */
 export function normalise(text: string): string {
-  return text.toLowerCase().replace(/(\w)\+/g, "$1 positive ").replace(/[^a-z0-9]+/g, " ").trim();
+  const lower = text.toLowerCase();
+  const expanded = lower.indexOf("+") !== -1 ? lower.replace(/(\w)\+/g, "$1 positive ") : lower;
+  return expanded.replace(/[^a-z0-9]+/g, " ").trim();
 }
 export const tokensOf = (text: string): string[] => { const n = normalise(text); return n ? n.split(" ") : []; };
 
@@ -387,7 +389,7 @@ type Prepared = {
 };
 const prepared = new WeakMap<ReasoningAskIndex, Prepared>();
 
-function indexByFirstToken(terms: ReadonlyArray<PreparedTerm>): Map<string, number[]> {
+export function indexByFirstToken(terms: ReadonlyArray<PreparedTerm>): Map<string, number[]> {
   const byFirst = new Map<string, number[]>();
   const add = (word: string, i: number) => {
     const list = byFirst.get(word);
@@ -402,15 +404,43 @@ function indexByFirstToken(terms: ReadonlyArray<PreparedTerm>): Map<string, numb
   return byFirst;
 }
 
-function scanTermsIndexed(tokens: readonly string[], terms: ReadonlyArray<PreparedTerm>, byFirst: ReadonlyMap<string, number[]>, used?: boolean[]): TermHit[] {
-  const candidates = new Set<number>();
-  for (const word of tokens) {
-    const list = byFirst.get(word);
-    if (list) for (let k = 0; k < list.length; k++) candidates.add(list[k]);
+export function scanTermsIndexed(tokens: readonly string[], terms: ReadonlyArray<PreparedTerm>, byFirst: ReadonlyMap<string, number[]>, used?: boolean[]): TermHit[] {
+  let matches: Array<{ idx: number; pos: number }> | undefined;
+  const tokLen = tokens.length;
+  for (let pos = 0; pos < tokLen; pos++) {
+    const list = byFirst.get(tokens[pos]);
+    if (!list) continue;
+    for (let k = 0; k < list.length; k++) {
+      const idx = list[k];
+      const t = terms[idx];
+      const n = t.tokens.length;
+      if (pos + n > tokLen) continue;
+      let ok = true;
+      for (let j = 1; j < n; j++) {
+        const q = tokens[pos + j], w = t.tokens[j];
+        if (q !== w && !(j === n - 1 && q === `${w}s`)) { ok = false; break; }
+      }
+      if (ok) (matches ??= []).push({ idx, pos });
+    }
   }
-  if (!candidates.size) return [];
-  const ordered = candidates.size === 1 ? [terms[[...candidates][0]]] : [...candidates].sort((a, b) => a - b).map((i) => terms[i]);
-  return scanTerms(tokens, ordered, used);
+  if (!matches) return [];
+  const usedArr = used ?? new Array<boolean>(tokLen).fill(false);
+  if (matches.length > 1) matches.sort((a, b) => a.idx - b.idx || a.pos - b.pos);
+  const hits: TermHit[] = [];
+  for (let m = 0; m < matches.length; m++) {
+    const { idx, pos } = matches[m];
+    const t = terms[idx];
+    const n = t.tokens.length;
+    const sameShared = t.weak === 3 && hits.some((h) => h.weak === 3 && h.at === pos && h.len === n);
+    let ok = true;
+    if (!sameShared) {
+      for (let j = 0; j < n; j++) if (usedArr[pos + j]) { ok = false; break; }
+    }
+    if (!ok) continue;
+    for (let j = 0; j < n; j++) usedArr[pos + j] = true;
+    hits.push({ kind: t.kind, id: t.id, at: pos, len: n, weak: t.weak, spelling: t.spelling });
+  }
+  return hits;
 }
 
 function prepare(index: ReasoningAskIndex): Prepared {
@@ -505,8 +535,10 @@ export function scanTerms(tokens: readonly string[], terms: ReadonlyArray<Prepar
 
 /** Terms prepared for `scanTerms` from the raw index rows (the builder uses this on claim statements). */
 export function preparedTerms(rows: readonly ReasoningTerm[]): PreparedTerm[] {
-  return rows.map(([phrase, kind, id, weak, spelling]): PreparedTerm => ({ tokens: phrase.split(" "), kind, id, weak: weak ?? 0, spelling }))
-    .sort((a, b) => b.tokens.length - a.tokens.length || b.tokens.join(" ").length - a.tokens.join(" ").length);
+  return rows
+    .map(([phrase, kind, id, weak, spelling]) => ({ tokens: phrase.split(" "), phraseLen: phrase.length, kind, id, weak: weak ?? 0, spelling }))
+    .sort((a, b) => b.tokens.length - a.tokens.length || b.phraseLen - a.phraseLen)
+    .map(({ tokens, kind, id, weak, spelling }): PreparedTerm => ({ tokens, kind, id, weak, spelling }));
 }
 
 /* ------------------------------------------------------------------ cues */
@@ -621,7 +653,8 @@ const camelWords = (dim: string) => dim.replace(/([a-z0-9])([A-Z])/g, "$1 $2").t
 export function stratumCuesOf(claims: readonly ReasoningClaim[]): StratumCue[] {
   const seen = new Map<string, StratumCue>();
   // A stratum whose value is a drug (concurrent capecitabine, adjuvant trastuzumab) is the question's intervention, not its population.
-  const drugNames = new Set(claims.flatMap((c) => c.drugs));
+  const drugNames = new Set<string>();
+  for (const c of claims) for (const d of c.drugs) drugNames.add(d);
   for (const c of claims) for (const [dim, values] of Object.entries(c.strata ?? {})) for (const value of values) {
     const key = `${dim}\u0000${value}`;
     if (seen.has(key) || drugNames.has(value)) continue;
@@ -645,6 +678,37 @@ export function stratumCuesOf(claims: readonly ReasoningClaim[]): StratumCue[] {
  * question that name a drug, a class or a procedure: "regional nodal irradiation" is what is asked about, not the
  * `regional-nodal` field of the people, so a stratum is never read inside one of them.
  */
+type IndexedCues = {
+  byFirst: Map<string, number[]>;
+  ageCues: Array<{ cue: StratumCue; older: boolean; younger: boolean }>;
+};
+const cueIndexCache = new WeakMap<readonly StratumCue[], IndexedCues>();
+function indexCues(cues: readonly StratumCue[]): IndexedCues {
+  let hit = cueIndexCache.get(cues);
+  if (hit) return hit;
+  const byFirst = new Map<string, number[]>();
+  const ageCues: IndexedCues["ageCues"] = [];
+  const add = (word: string, i: number) => {
+    const list = byFirst.get(word);
+    if (list) { if (list[list.length - 1] !== i) list.push(i); }
+    else byFirst.set(word, [i]);
+  };
+  for (let i = 0; i < cues.length; i++) {
+    const cue = cues[i];
+    const older = OLDER_VALUE.test(cue.value);
+    const younger = YOUNGER_VALUE.test(cue.value);
+    if (older || younger) ageCues.push({ cue, older, younger });
+    for (const phrase of cue.phrases) {
+      if (!phrase.length) continue;
+      add(phrase[0], i);
+      if (phrase.length > 1) add(phrase.join(""), i);
+    }
+  }
+  hit = { byFirst, ageCues };
+  cueIndexCache.set(cues, hit);
+  return hit;
+}
+
 export function namedStrata(question: string, cues: readonly StratumCue[], intervention: readonly string[] = []): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   if (!cues.length) return out;
@@ -654,11 +718,29 @@ export function namedStrata(question: string, cues: readonly StratumCue[], inter
     .replace(/\bat least (\d+)/gi, " $1 or more ").replace(/\b(?:less than|under|fewer than) (\d+)/gi, " below $1 ");
   const text = normalise(cueText);
   const tokens = text ? text.split(" ") : [];
+  const { byFirst, ageCues } = indexCues(cues);
+  const hasOlder = OLDER_WORDS.test(text);
+  const hasYounger = YOUNGER_WORDS.test(text);
+  const candidateIdx = new Set<number>();
+  for (let i = 0; i < tokens.length; i++) {
+    const list = byFirst.get(tokens[i]);
+    if (list) for (let k = 0; k < list.length; k++) candidateIdx.add(list[k]);
+  }
   // Every value the question's words reach, as a span of its tokens; within a dimension a longer span hides the shorter ones
   // inside it ("non-squamous" is not also "squamous").
   const found: Array<{ dim: string; value: string; at: number; len: number; weight: number }> = [];
-  for (const cue of cues) {
-    if ((OLDER_VALUE.test(cue.value) && OLDER_WORDS.test(text)) || (YOUNGER_VALUE.test(cue.value) && YOUNGER_WORDS.test(text))) { found.push({ dim: cue.dim, value: cue.value, at: -1, len: 0, weight: 1 }); continue; }
+  const ageMatched = new Set<StratumCue>();
+  if (hasOlder || hasYounger) {
+    for (const entry of ageCues) {
+      if ((entry.older && hasOlder) || (entry.younger && hasYounger)) {
+        found.push({ dim: entry.cue.dim, value: entry.cue.value, at: -1, len: 0, weight: 1 });
+        ageMatched.add(entry.cue);
+      }
+    }
+  }
+  for (const idx of candidateIdx) {
+    const cue = cues[idx];
+    if (ageMatched.has(cue)) continue;
     for (const phrase of cue.phrases) {
       const joined = phrase.length > 1 ? phrase.join("") : "";
       let at = -1, len = 0;
@@ -834,8 +916,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // Pathologic complete response, or the neoadjuvant backbone, is not the residual-disease question that follows it.
   const strataOk = (c: ReasoningClaim) => {
     if (residual) return true;
-    const aboutPcr = /complete response|\bpcr\b/i.test(c.statement);
-    if (pcr && !aboutPcr && (postNeoadjuvantOnly(c.phase) || /\bresidual\b/i.test(c.statement))) return false;
+    if (pcr && !/complete response|\bpcr\b/i.test(c.statement) && (postNeoadjuvantOnly(c.phase) || /\bresidual\b/i.test(c.statement))) return false;
     if (!adjuvant && backbone && postNeoadjuvantOnly(c.phase)) return false;
     return true;
   };
@@ -858,6 +939,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // that name, not the ones that carry only its sibling's.
   const namedLabels = trialHits.filter((h) => trials.has(h.id)).map((h) => ({ id: h.id, own: ` ${tokens.slice(h.at, h.at + h.len).join(" ")} ` }));
   const foreignLabel = (c: ReasoningClaim) => {
+    if (!namedLabels.some(({ id }) => c.trials.includes(id))) return false;
     const text = p.textOfClaim(c);
     return namedLabels.some(({ id, own }) => c.trials.includes(id) && !text.includes(own)
       && (p.trialLabels.get(id) ?? []).some((l) => {
@@ -949,33 +1031,38 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const asksQuality = /\b(?:quality|qol|life|patient reported|prom|proms)\b/.test(text);
   for (const c of inCancers) {
     if (!receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c) || !stratumOk(c) || (namedLabels.length > 0 && foreignLabel(c))) continue;
-    const drugHits = D.filter((d) => c.drugs.includes(d)).length;
-    const trialHit = T.some((t) => c.trials.includes(t));
+    let drugHits = 0;
+    for (let i = 0; i < D.length; i++) if (c.drugs.includes(D[i])) drugHits++;
+    const trialHit = T.length > 0 && T.some((t) => c.trials.includes(t));
     // Three or more drugs ("capecitabine or pembrolizumab or olaparib"): a claim about two of them speaks to the choice.
     const allDrugs = D.length >= 2 && (drugHits === D.length || (D.length === 3 && drugHits >= 2));
-    const ov = overlap(c) + (endpointMatch(c) ? 1 : 0);
     const claimTopics = topicAsked ? c.topics ?? [] : [];
     // An absence claim records a search for one part of what is asked ("is ctDNA-guided surveillance being tested"): when the
     // question asks whether anything has been tested, it need speak to only one of the topics; any other claim, to every one.
     const familyHit = (f: string) => claimTopics.some((t) => familyOf(t) === f);
     const topicOk = claimTopics.length > 0 && (wantAbsence && c.kind === "absence" ? requiredFamilies.some(familyHit) : requiredFamilies.every(familyHit));
+    const singleDrugCandidate = D.length === 1 && drugHits === 1 && (c.core ?? c.drugs).includes(D[0]);
+    const classCandidate = !trialHit && !allDrugs && !topicOk && classes.size > 0 && C.length > 0 && (wantAbsence || sequence) && c.kind === "absence";
+    if (!trialHit && !allDrugs && !topicOk && !singleDrugCandidate && !classCandidate) continue;
     let qualifies = false;
+    let ov = -1;
+    const getOv = () => (ov < 0 ? (ov = overlap(c) + (endpointMatch(c) ? 1 : 0)) : ov);
     if (trialHit) qualifies = true;
     else if (allDrugs) qualifies = true;
     else if (topicOk) qualifies = true;
-    else if (classes.size && C.length && (wantAbsence || sequence) && c.kind === "absence") qualifies = [...classes].some((k) => (index.classes[k] ?? []).filter((d) => c.drugs.includes(d)).length >= 2);
-    else if (D.length === 1 && drugHits === 1 && (c.core ?? c.drugs).includes(D[0])) {
+    else if (classCandidate) qualifies = [...classes].some((k) => (index.classes[k] ?? []).filter((d) => c.drugs.includes(d)).length >= 2);
+    else if (singleDrugCandidate) {
       // One drug the claim itself gives, in a named cancer: two further words the claim shares, or one together with a
       // word saying what is asked (an endpoint, survival, safety, a population), or a setting the claim is restricted to.
       // With no cancer named, only a question about safety reaches a claim about harms that shares its words
       // ("olaparib safe with radiotherapy").
-      if (C.length) qualifies = ov >= 2 || (intentCue && (ov >= 1 || endpointMatch(c))) || (settingCue && !!c.phase?.length);
+      if (C.length) qualifies = (settingCue && !!c.phase?.length) || getOv() >= 2 || (intentCue && (getOv() >= 1 || endpointMatch(c)));
       // With no cancer or trial, incidental words like "months" cannot place a personal
       // treatment question in the population of a particular safety study.
       else qualifies = !personal && safetyAsked && c.kind === "safety" && specificOverlap(c) >= 1;
     }
     if (!qualifies) continue;
-    let score = (trialHit ? 6 : 0) + drugHits * 2 + (C.length ? 1.5 : 0) + ov + (c.receptor && receptors.size ? 1 : 0);
+    let score = (trialHit ? 6 : 0) + drugHits * 2 + (C.length ? 1.5 : 0) + getOv() + (c.receptor && receptors.size ? 1 : 0);
     // A claim about the procedure or schedule asked about; one that is about several others too is about something else as well.
     if (topicOk) {
       // The topic itself over a topic of the same family, and a topic that places the question (mastectomy, conservation) over

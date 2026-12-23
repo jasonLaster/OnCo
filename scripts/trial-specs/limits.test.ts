@@ -102,3 +102,16 @@ describe("wave 2 gates", () => {
     expect(refused("biomarker", { requirement: "excluded" }, "Positive FIT result within the previous 6 months")).toBeTruthy();
   });
 });
+
+describe("third wave gates", () => {
+  const registry = (lines: string) => `## Eligibility criteria\nInclusion Criteria:\n\n${lines}`;
+  const copied = (lines: string) => codeCopy(registry(lines)).items.map(i => i.quote);
+  it("leaves what stands under an unindented lead-in, up to a blank line", () => {
+    expect(copied("* Patients with these conditions are allowed:\n* history of autoimmune disease\n* a permanent pacemaker\n\n* Measurable disease by RECIST 1.1"))
+      .toEqual(["Measurable disease by RECIST 1.1"]);
+    expect(copied("* Patients are not eligible with these:\n* active hepatitis B infection")).toContain("active hepatitis B infection");
+  });
+  it("leaves one row of a table by sex", () => {
+    expect(copied("* 2 to < 6 years male: 0.8 female: 0.8")).toEqual([]);
+  });
+});

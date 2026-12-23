@@ -1,8 +1,7 @@
 /** node_modules/.bin/tsx scripts/v3-backfill/read.ts --work DIR [--model mistral/mistral-5-flash] [--effort low] [--parallel 6]
- * With MISTRAL_API_KEY set and a Mistral model the papers go to Mistral's Batch API at half price (the Gateway has no
- * Mistral batches): the first run submits and records DIR/read-batch.json, later runs collect. A paper that fails there
- * is submitted again by the run after. Without that key,
- * one gateway call per prepared paper: writes DIR/out/<pmid>.json (paper map, fields, leads, extras) for check.ts, and
+ * A Mistral model goes to api.mistral.ai's Batch API (MISTRAL_API_KEY, half price), never through the Gateway: the first
+ * run submits and records DIR/read-batch.json, later runs collect, and a paper that fails is submitted again. Any other
+ * model is one gateway call per prepared paper. Either way it writes DIR/out/<pmid>.json (paper map, fields, leads, extras) for check.ts, and
  * DIR/read/<pmid>.json (time, tokens, cost). Papers already read are skipped, so a failed one is retried by running again.
  * The paper text is untrusted data: the model has no tools and its reply is only ever parsed as data. */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -58,7 +57,9 @@ async function main() {
     console.log(pmid, meta.secs ?? "batch", "$" + meta.usage.cost, meta.stop, out.fields.length, "fields");
   };
   const failed = (pmid: string, e: unknown) => console.log(pmid, "failed, left for a rerun:", String((e as Error).message ?? e).slice(0, 200));
-  if (process.env.MISTRAL_API_KEY && model.startsWith("mistral/")) return batch(work, model.slice("mistral/".length), effort, todo, requestOf, keep, failed);
+  // Mistral is only ever called at its own API, in batches: never through the Gateway (owner, 23 Dec).
+  if (model.startsWith("mistral/") && !process.env.MISTRAL_API_KEY) throw Error("Set MISTRAL_API_KEY");
+  if (model.startsWith("mistral/")) return batch(work, model.slice("mistral/".length), effort, todo, requestOf, keep, failed);
   const one = async (file: string) => {
     const started = Date.now();
     const reply = await (await gateway("/v1/chat/completions", { body: { model, reasoning: { effort }, ...requestOf(file) } })).json();

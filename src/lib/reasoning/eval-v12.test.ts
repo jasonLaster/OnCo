@@ -5,7 +5,7 @@ import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { reviewResultNumbers, type PaperResult } from "@/lib/paper-result";
 import {
-  loadEvalV12Audits, runEvalV12, scoreEvalV12, V12_TRACKS, type V12Audits, type V12Observation, type V12Report,
+  auditCountRoles, loadEvalV12Audits, runEvalV12, scoreEvalV12, V12_TRACKS, type V12Audits, type V12Observation, type V12Report,
 } from "./eval-v12-end-state";
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 600_000);
@@ -38,6 +38,24 @@ describe("Eval v12 end-state architecture and full-text rigor", () => {
       reviewResultNumbers(r).conflicts.map(detail => [pmid, index, detail])));
     expect(alarms).toEqual([]);
   }, SLOW_MS);
+
+  it("forgives a printed count only where the quote ties it to that percentage", () => {
+    const row = (id: string, text: string, cell: Record<string, unknown>, assessment = "At review") => [id, {
+      pmid: "0", result: { kind: "reported-percentage", assessment, groups: [{ group: "Alpha", ...cell }], source: { text } },
+    }] as never;
+    const flagged = (...rows: never[]) => auditCountRoles(rows).map(d => d.id);
+    // The percentage in the quote belongs to another arm.
+    expect(flagged(row("swapped", "24/100 (24%) with Alpha and 40% with Beta", { numerator: 24, denominator: 100, percent: 40 }))).toEqual(["swapped"]);
+    expect(flagged(row("printed", "28% (7/22 patients) with Alpha", { numerator: 7, denominator: 22, percent: 28 }))).toEqual([]);
+    // An arm size in the numerator field, beside the percentage of a ratio it is the denominator of.
+    const sizes = (assessment: string) => [
+      row("a", "Nausea | 75/177 (42.4)", { numerator: 177, percent: 42.4 }, assessment),
+      row("b", "Rash | 45/177 (25.4)", { numerator: 177, percent: 25.4 }, `${assessment} again`),
+    ];
+    expect(flagged(...sizes("At review"))).toEqual(["a", "b"]);
+    // Scheduled visits have their own denominators.
+    expect(flagged(row("v4", "", { numerator: 1, percent: 8.3 }, "Before cycle 4"), row("v5", "", { numerator: 1, percent: 10 }, "Before cycle 5"))).toEqual([]);
+  });
 
   it("reads headings independently of array order and abstains on ambiguous or absent headings", () => {
     const source = { section: "full-text" as const, location: "Table 1", text: "Response | 18 | 42" };

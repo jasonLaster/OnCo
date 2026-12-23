@@ -190,14 +190,7 @@ const ENDPOINT_FAMILIES: [string, RegExp][] = [
 ];
 const endpointKey = (r: R): string | undefined => ENDPOINT_FAMILIES.find(([, re]) => re.test(String(r.endpoint ?? "")))?.[0];
 
-// Include continuous, rate, discrimination, correlation and comparison-test kinds so papers whose primary outcome is
-// not a proportion or hazard ratio (e.g. continuous-summary, whose CI hasInterval already reads) are not scored 0.0
-// solely for lacking an explicit analysis: "primary" tag.
-const EFFICACY_KINDS = new Set([
-  "relative-effect", "landmark-rate", "median-time-to-event", "observed-proportion", "reported-percentage",
-  "restricted-mean-time", "model-estimated-proportion", "continuous-summary", "score-difference",
-  "incidence-rate", "model-discrimination", "comparison-test", "correlation",
-]);
+const EFFICACY_KINDS = new Set(["relative-effect", "landmark-rate", "median-time-to-event", "observed-proportion", "reported-percentage", "restricted-mean-time", "model-estimated-proportion"]);
 
 /** The most useful result for an item: prefers one already wired (id, bound, cited), then the one with most typed detail. */
 function best(candidates: R[], wired: (r: R) => number, detail: (r: R) => number): R[] {

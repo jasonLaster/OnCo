@@ -227,18 +227,28 @@ function numberPattern(n: number): string {
 /** True when the verbatim source quote prints `count` directly paired with `percent`, proving `count` is a numerator. */
 function pairedInSource(text: string, count: number, percent: number): boolean {
   if (!text) return false;
-  const c = numberPattern(count), p = numberPattern(percent);
-  return new RegExp(`(?<!\\d)${c}\\s*(?:\\(\\s*${p}\\s*%?|\\|\\s*${p}\\s*%?|\\s+${p}(?:\\s*%|$|\\s))`).test(text)
-    || new RegExp(`(?<!\\d)${p}\\s*%\\s*\\(\\s*${c}(?:\\s*\\/\\s*\\d+)?`).test(text);
+  const c = numberPattern(count), p = numberPattern(percent) + "(?![.,]?\\d)";
+  // Not after "/": in "75/177 (42.4)" the percentage belongs to the ratio, and 177 is the arm size.
+  const lead = "(?<![\\d.,/]|\\/\\s)";
+  return new RegExp(`${lead}${c}\\s*(?:\\(\\s*${p}|\\|\\s*${p}|\\s+${p}(?:\\s*%|$|\\s))`).test(text)
+    || new RegExp(`(?<![\\d.,])${p}\\s*%\\s*\\(\\s*${c}(?!\\d)`).test(text);
 }
 
-/** True when the verbatim source quote itself prints `count`, `denominator` and `percent` together (a source-paper rounding/denominator quirk, not an extraction error). */
+/**
+ * True when the source prints this ratio with this percentage beside it, so the disagreement is the paper's own.
+ * The two must be adjacent: a percentage elsewhere in the quote belongs to another arm.
+ */
 function verbatimRatioInSource(text: string, count: number, denominator: number, percent: number): boolean {
   if (!text) return false;
-  const c = numberPattern(count), d = numberPattern(denominator), p = numberPattern(percent);
-  return new RegExp(`(?<!\\d)${c}\\s*\\/\\s*${d}(?!\\d)`).test(text) && new RegExp(`(?<!\\d)${p}\\s*%`).test(text)
-    || new RegExp(`(?<!\\d)${c}\\s*\\([^)]*${p}\\s*%[^)]*\\)\\s+of\\s+${d}(?!\\d)`).test(text);
+  const c = numberPattern(count), d = numberPattern(denominator), p = numberPattern(percent) + "\\s*%";
+  const ratio = `(?<![\\d.,])${c}\\s*\\/\\s*${d}(?!\\d)`;
+  return new RegExp(`${ratio}(?:\\s+patients)?\\s*[(\\[,;]\\s*${p}`).test(text)
+    || new RegExp(`(?<![\\d.,])${p}\\s*[(\\[]\\s*${ratio}`).test(text)
+    || new RegExp(`(?<![\\d.,/])${c}\\s*\\(\\s*${p}[^)]*\\)\\s+of\\s+${d}(?!\\d)`).test(text);
 }
+
+/** An assessment that is only a scheduled timepoint: each visit has its own patients on treatment, so its own denominator. */
+const VISIT = /^(?:before|after) cycle \d+$|^\w+ (?:days|weeks|months) after \w+$/i;
 
 export function auditCountRoles(rows: Iterable<readonly [string, Stored]>): CountDefect[] {
   const defects: CountDefect[] = [];
@@ -246,8 +256,8 @@ export function auditCountRoles(rows: Iterable<readonly [string, Stored]>): Coun
   for (const [id, { pmid, result }] of rows) {
     if (result.kind !== "reported-percentage") continue;
     const text = String(sourceOf(result).text ?? "");
-    const pop = String(loose(result).population ?? "");
-    const assess = String(loose(result).assessment ?? "");
+    const assessment = String(loose(result).assessment ?? "");
+    const visit = VISIT.test(assessment) ? assessment : "";
     for (const cell of groupsOf(result)) {
       const count = num(cell.numerator), percent = num(cell.percent), denominator = num(cell.denominator);
       if (count === undefined || percent === undefined) continue;
@@ -258,10 +268,9 @@ export function auditCountRoles(rows: Iterable<readonly [string, Stored]>): Coun
         }
         continue;
       }
-      // Skip counts explicitly paired with their percentage in the verbatim source quote, or rows from
-      // different populations/assessment cycles (which legitimately have different denominators).
+      // A count the quote prints beside its percentage is a numerator. Visits are compared only with themselves.
       if (pairedInSource(text, count, percent)) continue;
-      const key = [loose(result).cohort ?? "pmid:" + pmid, pop, assess, group, count].join("\u0000");
+      const key = [loose(result).cohort ?? "pmid:" + pmid, visit, group, count].join("\u0000");
       shared.set(key, [...(shared.get(key) ?? []), { id, group, count, percent }]);
     }
   }

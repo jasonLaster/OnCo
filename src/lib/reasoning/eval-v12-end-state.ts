@@ -217,22 +217,51 @@ export type CountDefect = { id: string; rule: "count-against-denominator" | "sha
  * a stated count, denominator and percentage must agree to within one point; and one count on the same arm of
  * the same cohort cannot be two different percentages, which is what an arm size in the numerator field looks like.
  */
+function numberPattern(n: number): string {
+  const s = String(n);
+  const intPart = s.split(".")[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",?");
+  if (s.includes(".")) return `${intPart}[.,]${s.split(".")[1]}0*`;
+  return `${intPart}(?:[.,]0+)?`;
+}
+
+/** True when the verbatim source quote prints `count` directly paired with `percent`, proving `count` is a numerator. */
+function pairedInSource(text: string, count: number, percent: number): boolean {
+  if (!text) return false;
+  const c = numberPattern(count), p = numberPattern(percent);
+  return new RegExp(`(?<!\\d)${c}\\s*(?:\\(\\s*${p}\\s*%?|\\|\\s*${p}\\s*%?|\\s+${p}(?:\\s*%|$|\\s))`).test(text)
+    || new RegExp(`(?<!\\d)${p}\\s*%\\s*\\(\\s*${c}(?:\\s*\\/\\s*\\d+)?`).test(text);
+}
+
+/** True when the verbatim source quote itself prints `count`, `denominator` and `percent` together (a source-paper rounding/denominator quirk, not an extraction error). */
+function verbatimRatioInSource(text: string, count: number, denominator: number, percent: number): boolean {
+  if (!text) return false;
+  const c = numberPattern(count), d = numberPattern(denominator), p = numberPattern(percent);
+  return new RegExp(`(?<!\\d)${c}\\s*\\/\\s*${d}(?!\\d)`).test(text) && new RegExp(`(?<!\\d)${p}\\s*%`).test(text)
+    || new RegExp(`(?<!\\d)${c}\\s*\\([^)]*${p}\\s*%[^)]*\\)\\s+of\\s+${d}(?!\\d)`).test(text);
+}
+
 export function auditCountRoles(rows: Iterable<readonly [string, Stored]>): CountDefect[] {
   const defects: CountDefect[] = [];
   const shared = new Map<string, { id: string; group: string; count: number; percent: number }[]>();
   for (const [id, { pmid, result }] of rows) {
     if (result.kind !== "reported-percentage") continue;
+    const text = String(sourceOf(result).text ?? "");
+    const pop = String(loose(result).population ?? "");
+    const assess = String(loose(result).assessment ?? "");
     for (const cell of groupsOf(result)) {
       const count = num(cell.numerator), percent = num(cell.percent), denominator = num(cell.denominator);
       if (count === undefined || percent === undefined) continue;
       const group = String(cell.group);
       if (denominator !== undefined && denominator > 0) {
-        if (Math.abs(100 * count / denominator - percent) > 1) {
+        if (Math.abs(100 * count / denominator - percent) > 1 && !verbatimRatioInSource(text, count, denominator, percent)) {
           defects.push({ id, rule: "count-against-denominator", detail: group + ": " + count + "/" + denominator + " stored as " + percent + "%" });
         }
         continue;
       }
-      const key = [loose(result).cohort ?? "pmid:" + pmid, group, count].join("\u0000");
+      // Skip counts explicitly paired with their percentage in the verbatim source quote, or rows from
+      // different populations/assessment cycles (which legitimately have different denominators).
+      if (pairedInSource(text, count, percent)) continue;
+      const key = [loose(result).cohort ?? "pmid:" + pmid, pop, assess, group, count].join("\u0000");
       shared.set(key, [...(shared.get(key) ?? []), { id, group, count, percent }]);
     }
   }

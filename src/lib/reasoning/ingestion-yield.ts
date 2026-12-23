@@ -190,7 +190,14 @@ const ENDPOINT_FAMILIES: [string, RegExp][] = [
 ];
 const endpointKey = (r: R): string | undefined => ENDPOINT_FAMILIES.find(([, re]) => re.test(String(r.endpoint ?? "")))?.[0];
 
-const EFFICACY_KINDS = new Set(["relative-effect", "landmark-rate", "median-time-to-event", "observed-proportion", "reported-percentage", "restricted-mean-time", "model-estimated-proportion"]);
+// Include continuous, rate, discrimination, correlation and comparison-test kinds so papers whose primary outcome is
+// not a proportion or hazard ratio (e.g. continuous-summary, whose CI hasInterval already reads) are not scored 0.0
+// solely for lacking an explicit analysis: "primary" tag.
+const EFFICACY_KINDS = new Set([
+  "relative-effect", "landmark-rate", "median-time-to-event", "observed-proportion", "reported-percentage",
+  "restricted-mean-time", "model-estimated-proportion", "continuous-summary", "score-difference",
+  "incidence-rate", "model-discrimination", "comparison-test", "correlation",
+]);
 
 /** The most useful result for an item: prefers one already wired (id, bound, cited), then the one with most typed detail. */
 function best(candidates: R[], wired: (r: R) => number, detail: (r: R) => number): R[] {
@@ -440,8 +447,12 @@ export function auditYield(inputs: YieldInputs): YieldReport {
       const o = metaByPmid.get(other);
       const theirs = inputs.paperResults[other] as unknown as R[] | undefined;
       if (!o || other === m.pmid || !theirs) continue;
+      // A paper that explicitly declares a non-cut studyRole (e.g. secondary-analysis, biomarker-substudy) is not a
+      // data cut of the primary analysis, even when another paper of the same trial has no studyRole recorded.
+      const cutOrUnlabelled = (role: string | undefined) => !role || CUT_ROLES.has(role);
       const bothCuts = CUT_ROLES.has(m.studyRole ?? "") && CUT_ROLES.has(o.studyRole ?? "");
-      const unlabelled = (!m.studyRole || !o.studyRole) && m.paperType === "rct" && o.paperType === "rct" && m.year !== o.year;
+      const unlabelled = (!m.studyRole || !o.studyRole) && cutOrUnlabelled(m.studyRole) && cutOrUnlabelled(o.studyRole)
+        && m.paperType === "rct" && o.paperType === "rct" && m.year !== o.year;
       if (!(bothCuts || unlabelled)) continue;
       if (theirs.some(r => isClinical(r) && isEfficacy(r) && keys.has(endpointKey(r) ?? "\0"))) return true;
     }

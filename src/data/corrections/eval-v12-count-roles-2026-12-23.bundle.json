@@ -1,0 +1,237 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "eval-v12-count-roles-2026-12-23",
+  "wave": "correction",
+  "paperResults": {
+    "12966422": [
+      {
+        "kind": "reported-percentage",
+        "id": "12966422-orr",
+        "cohort": "p692-archer-evaluable",
+        "endpoint": "Overall clinical response rate (WHO criteria)",
+        "endpointType": "surrogate",
+        "population": "Archer and colleagues, patients with nonmetastatic primary breast cancer (>= 3 cm) receiving primary chemotherapy with paired core biopsies (n = 65 evaluable for response; 1 of 66 died early)",
+        "analysisUnit": "patients",
+        "groupBasis": "single-group",
+        "analysis": "primary",
+        "analysisSet": "evaluable",
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376965/",
+          "text": "Overall response rate | 57 (86%)"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "Response to primary chemotherapy | n=65"
+        },
+        "assessment": "Bidimensional tumour measurements before each chemotherapy cycle per WHO criteria",
+        "groups": [
+          {
+            "group": "Primary chemotherapy",
+            "percent": 86,
+            "numerator": 57
+          }
+        ],
+        "sourceConflict": {
+          "text": "Overall response rate | 57 (86%)",
+          "location": "Table 2",
+          "note": "57 of 65 is 87.7%. 86% is 57 of 66: Table 2 divides by 66 despite its n=65 heading, as it does for the complete response row (16 printed as 24%). The row keeps the printed 86% with the 57/65 counts."
+        }
+      }
+    ],
+    "35188552": [
+      {
+        "kind": "reported-percentage",
+        "id": "35188552-ae-neutropenia-g34",
+        "cohort": "p630-ai-escc-itt",
+        "endpoint": "Acute grade 3 or 4 neutropenia",
+        "endpointType": "safety",
+        "population": "Locally advanced oesophageal squamous cell carcinoma receiving definitive chemoradiotherapy (NCT02459457)",
+        "groupBasis": "assigned-treatment",
+        "analysis": "secondary",
+        "analysisSet": "intention-to-treat",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "sidedness": "two-sided",
+          "test": "Pearson chi-square or Fisher exact"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8861838/",
+          "text": "The cisplatin group showed higher incidence rates of acute grade 3 or 4 hematologic toxic effects, such as neutropenia (69 events [60.8%] vs 19 [17.8%] for fluorouracil and 37 [34.6%] carboplatin; P < .001), thrombocytopenia (14 events [13.1%] vs 4 [3.7%] for fluorouracil and 5 [4.7%] for carboplatin; P = .01), and gastrointestinal toxic effects, such as grade 2 or higher vomiting (17 events [15.9%] vs 3 [2.8%] for fluorouracil and 5 [4.7%] for carboplatin; P < .001), than the other 2 groups."
+        },
+        "context": {
+          "location": "Methods › Statistical Analysis",
+          "text": "a minimum sample size of 321 patients (107 patients per arm)"
+        },
+        "sourceConflict": {
+          "text": "Neutropenia | 15 (14.0) | 27 (25.2) | 11 (10.3) | 8 (7.5) | 0 | 7 (6.5) | 15 (14.0) | 19 (17.8) | 46 (43.0) | 0 | 18 (16.8) | 33 (30.8) | 21 (19.6) | 16 (15.0) | 0 | <.001",
+          "location": "Table 2",
+          "note": "Results text and abstract print 69 events (60.8%) for cisplatin grade 3 or 4 neutropenia, whereas Table 2 lists 19 (17.8%) grade 3 plus 46 (43.0%) grade 4, summing to 65 (60.7% of 107)."
+        },
+        "assessment": "Acute adverse events during treatment graded by CTCAE version 4.0",
+        "adverseEventGrade": {
+          "minimum": 3,
+          "maximum": 4
+        },
+        "groups": [
+          {
+            "group": "Paclitaxel plus fluorouracil",
+            "percent": 17.8,
+            "numerator": 19,
+            "denominator": 107
+          },
+          {
+            "group": "Paclitaxel plus cisplatin",
+            "percent": 60.8,
+            "numerator": 69
+          },
+          {
+            "group": "Paclitaxel plus carboplatin",
+            "percent": 34.6,
+            "numerator": 37,
+            "denominator": 107
+          }
+        ]
+      }
+    ],
+    "41284371": [
+      {
+        "kind": "reported-percentage",
+        "id": "p341-ge-identify-specialty",
+        "cohort": "p341-ge-all",
+        "endpoint": "System to identify the target population, by specialty",
+        "endpointType": "clinical",
+        "population": "Primary care family doctors and nurses in Georgia enrolled in a state-funded cancer screening course, surveyed November 2023, self-reported",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than",
+          "test": "Chi-square test"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2, System to identify the target population",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12646092/",
+          "text": "System in place for identifying target population (Yes) | 1737 | 58.2 | 1046 | 62.8 | 619 | 37.2 | <0.001"
+        },
+        "context": {
+          "location": "Column headings",
+          "text": "Variables/Provider Characteristics Total Family doctors Nurses (N = 2985) % (N = 1665) % (N = 1320) % p-value"
+        },
+        "sourceConflict": {
+          "text": "System in place for identifying target population (Yes) 1737 58.2 1046 62.8 619 37.2 <0.001",
+          "location": "Table 2 and its column headings",
+          "note": "As printed, the doctor and nurse counts (1046 and 619) do not add to the total (1737); the nurse percentage does not match its count over 1320."
+        },
+        "assessment": "Survey before the course",
+        "groups": [
+          {
+            "group": "Family doctors",
+            "percent": 62.8,
+            "numerator": 1046,
+            "denominator": 1665
+          },
+          {
+            "group": "Nurses",
+            "percent": 37.2,
+            "numerator": 619
+          }
+        ]
+      }
+    ],
+    "42060621": [
+      {
+        "kind": "reported-percentage",
+        "id": "p313-t1-nat-education-level-intermediate-school",
+        "cohort": "p313-sfhs",
+        "endpoint": "Education level: Intermediate school, by nationality",
+        "endpointType": "clinical",
+        "population": "Adults aged 18 years and above in the analytic sample of the 2018 Saudi Family Health Survey",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Table 1, Education level, Intermediate school",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13132213/",
+          "text": "Intermediate school | 1,008 | 12.2% | 651 | 10.3% | 407 | 18.5%"
+        },
+        "context": {
+          "location": "Table 1, column headings",
+          "text": "N (8,276) | % | N (6,351) | % | N (1,925) | % | "
+        },
+        "sourceConflict": {
+          "text": "Intermediate school 651 11.7 357 67.5 1,008 31.4",
+          "location": "Table 2, Intermediate school",
+          "note": "Table 2 gives a different non-Saudi count for intermediate school, which agrees with the percentage printed in Table 1."
+        },
+        "assessment": "At the 2018 household survey interview",
+        "groups": [
+          {
+            "group": "Saudi",
+            "percent": 10.3,
+            "numerator": 651,
+            "denominator": 6351
+          },
+          {
+            "group": "Non-Saudi",
+            "percent": 18.5,
+            "numerator": 407
+          }
+        ]
+      }
+    ],
+    "42920161": [
+      {
+        "kind": "reported-percentage",
+        "id": "p322-eg-cascade-confirmed",
+        "cohort": "p322-eg-encounters",
+        "endpoint": "Completed pathology assessments confirming breast cancer",
+        "endpointType": "clinical",
+        "population": "Completed pathology assessments (Egyptian breast cancer initiative)",
+        "groupBasis": "single-group",
+        "missingData": "Reasons for not completing pathology were not measured",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695269/",
+          "text": "Pathological confirmation of BC was obtained in 30,225 cases, equivalent to 68.5% of completed pathology assessments and 0.057% of recorded program encounters."
+        },
+        "assessment": "Screening cascade, July 2019 to September 2024",
+        "groups": [
+          {
+            "group": "Initiative",
+            "percent": 68.5,
+            "numerator": 30225
+          }
+        ]
+      },
+      {
+        "kind": "reported-percentage",
+        "id": "p322-eg-cascade-yield",
+        "cohort": "p322-eg-encounters",
+        "endpoint": "Recorded encounters that ended in confirmed breast cancer",
+        "endpointType": "clinical",
+        "population": "Recorded program encounters (Egyptian breast cancer initiative)",
+        "groupBasis": "single-group",
+        "missingData": "An encounter-based proportion, not a per-woman detection rate",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695269/",
+          "text": "Pathological confirmation of BC was obtained in 30,225 cases, equivalent to 68.5% of completed pathology assessments and 0.057% of recorded program encounters."
+        },
+        "assessment": "Screening cascade, July 2019 to September 2024",
+        "groups": [
+          {
+            "group": "Initiative",
+            "percent": 0.057,
+            "numerator": 30225
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -48,6 +48,7 @@ import { classifyConflict, diffTokens, type DiffToken } from "../conflict";
 import { count, estimateParts, label, object, text } from "../format";
 import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
+import { RefutationPreviewSection } from "./RefutationPreviewSection";
 import {
   claimHref,
   decisionHref,
@@ -1012,6 +1013,7 @@ export function Inspector({
             )}
 
             <DefeaterBlock defeaters={row.defeaters} />
+            <RefutationPreviewSection claimId={row.claimId} claimStatement={row.statement} />
           </>
         )}
 

@@ -20,6 +20,7 @@ import {
 } from "./entityModel";
 import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
+import { PaperBackfillSection } from "./PaperBackfillSection";
 import { ProtocolSummarySection, TrialSpecSection } from "./V3Facets";
 
 const EDGE_KIND_ORDER = [
@@ -483,6 +484,12 @@ function PaperOverview({ data, onJumpSource }: { data: EntityDetail; onJumpSourc
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
+
+      <PaperBackfillSection
+        pmid={data.entity.pmid}
+        paperTitle={data.entity.name}
+        entityId={data.entity.entityId}
+      />
     </>
   );
 }
@@ -583,6 +590,13 @@ function TrialOverview({ data }: { data: EntityDetail }) {
 
       <ProtocolSummarySection payload={p} />
       <TrialSpecSection trialSpec={data.trialSpec} />
+      {data.entity.pmid && (
+        <PaperBackfillSection
+          pmid={data.entity.pmid}
+          paperTitle={data.entity.name}
+          entityId={data.entity.entityId}
+        />
+      )}
 
       {participation && (
         <section className="section-block">
@@ -615,6 +629,12 @@ function TrialOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
+
+      <PaperBackfillSection
+        pmid={data.entity.pmid}
+        paperTitle={data.entity.name}
+        entityId={data.entity.entityId}
+      />
     </>
   );
 }
@@ -974,6 +994,12 @@ function DrugOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
+
+      <PaperBackfillSection
+        pmid={data.entity.pmid}
+        paperTitle={data.entity.name}
+        entityId={data.entity.entityId}
+      />
     </>
   );
 }
@@ -1368,6 +1394,12 @@ function TargetOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
+
+      <PaperBackfillSection
+        pmid={data.entity.pmid}
+        paperTitle={data.entity.name}
+        entityId={data.entity.entityId}
+      />
     </>
   );
 }
@@ -1577,6 +1609,12 @@ function InstitutionOverview({ data }: { data: EntityDetail }) {
           <SummaryProse value={text(p.summary)} />
         </section>
       )}
+
+      <PaperBackfillSection
+        pmid={data.entity.pmid}
+        paperTitle={data.entity.name}
+        entityId={data.entity.entityId}
+      />
     </>
   );
 }

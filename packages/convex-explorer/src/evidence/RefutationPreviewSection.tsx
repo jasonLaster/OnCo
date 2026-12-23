@@ -1,0 +1,114 @@
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import {
+  buildPrototypeFeedbackUrl,
+  loadRefutationPreview,
+  REFUTATION_PREVIEW_TIER,
+  type RefutationClaimPreview,
+  type RefutationTier,
+} from "./prototypeFeedback";
+
+const TIER_SCOPE_LABEL: Record<RefutationTier, string> = {
+  scoped: "Scoped mismatch",
+  insufficient: "Insufficient evidence",
+  indirect: "Indirect comparison",
+};
+
+/**
+ * Lazy-loaded research preview of refutation-search candidate rows for a single claim.
+ *
+ * Hard invariants:
+ *  - Zero extra Convex reads (loads `/data/refutation-preview.json` statically on demand).
+ *  - Display & feedback only: never modifies claim standing, grades, or filter counts.
+ *  - Audit-rejected P1 rows are strictly excluded at build time.
+ */
+export function RefutationPreviewSection({
+  claimId,
+  claimStatement,
+  initialPreview,
+}: {
+  claimId: string;
+  claimStatement?: string;
+  initialPreview?: RefutationClaimPreview | null;
+}) {
+  const [preview, setPreview] = useState<RefutationClaimPreview | null>(initialPreview ?? null);
+
+  useEffect(() => {
+    if (initialPreview !== undefined) {
+      setPreview(initialPreview);
+      return;
+    }
+    let cancelled = false;
+    setPreview(null);
+    loadRefutationPreview().then(payload => {
+      if (cancelled || !payload) return;
+      setPreview(payload.byClaim[claimId] ?? null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [claimId, initialPreview]);
+
+  if (!preview || preview.rows.length === 0) return null;
+
+  return (
+    <section className="section-block p2-section" data-testid="refutation-preview">
+      <div className="section-label is-rust">
+        Refutation search preview ({preview.rows.length})
+      </div>
+
+      <div className="ts-held-disclaimer" role="note">
+        <strong>Research preview — display &amp; feedback only:</strong> Candidate counter-evidence papers from
+        automated refutation search. This pipeline failed the 2% audit bar (8.3% serious errors in Audit 3; all
+        audit-rejected P1 rows are excluded here). These rows never alter claim standing, grades, or filter counts.
+      </div>
+
+      {preview.negation && (
+        <p className="p2-negation">
+          <strong>Negation tested:</strong> {preview.negation}
+        </p>
+      )}
+
+      <ul className="ts-held-list">
+        {preview.rows.map(row => {
+          const pubmedUrl = `https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`;
+          const feedbackUrl = buildPrototypeFeedbackUrl({
+            category: "Refutation preview",
+            subjectLabel: claimId,
+            subjectId: claimId,
+            path: `refutation:${row.tier}:pmid:${row.pmid}`,
+            tier: REFUTATION_PREVIEW_TIER,
+            pmid: row.pmid,
+            value: claimStatement ? `${TIER_SCOPE_LABEL[row.tier]} — ${claimStatement}` : TIER_SCOPE_LABEL[row.tier],
+            quote: row.gap,
+          });
+          return (
+            <li key={row.pmid} className="ts-held-item" data-testid="refutation-preview-row">
+              <div className="ts-held-item-top">
+                <a href={pubmedUrl} target="_blank" rel="noreferrer" className="u-link">
+                  PMID {row.pmid} <ArrowUpRight size={12} />
+                </a>
+                <span className="v3-chip is-plain">{TIER_SCOPE_LABEL[row.tier]}</span>
+                <span
+                  className="ts-badge is-preview p2-tier-badge"
+                  title="Automated refutation-search candidate; failed 2% audit bar (8.3% P1)"
+                >
+                  {REFUTATION_PREVIEW_TIER}
+                </span>
+                <a
+                  href={feedbackUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ts-feedback-link"
+                >
+                  Feedback
+                </a>
+              </div>
+              <p className="p2-gap-text">{row.gap}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

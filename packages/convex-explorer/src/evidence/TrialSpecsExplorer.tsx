@@ -4,6 +4,8 @@ import { ArrowLeft, ExternalLink, Filter, RotateCcw, Search, ShieldAlert, X } fr
 import { api, type Json } from "../api";
 import { count } from "../format";
 import { AppPanes, PaneEmpty } from "./AppPanes";
+import { EntityKindNav } from "./EntitiesDirectory";
+import { TrialViewSwitch } from "./TrialViewSwitch";
 import { entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import {
@@ -973,6 +975,9 @@ export function TrialSpecsExplorer({
 
   const listNode = (
     <div className="ts-list-wrap">
+      <div className="trial-view-bar">
+        <TrialViewSwitch view="specs" />
+      </div>
       <div className="ts-advice-banner" role="note" data-testid="trial-specs-disclaimer">
         <ShieldAlert size={15} aria-hidden="true" className="ts-banner-ico" />
         <div>
@@ -1144,7 +1149,10 @@ export function TrialSpecsExplorer({
       detailLabel="Selected trial spec"
       hasDetail={Boolean(trialId)}
       detailKey={trialId}
-      sidebar={sidebarNode}
+      sidebar={
+        // Without stats the kind list shows no counts, which keeps this page free of Convex browse reads.
+        <EntityKindNav stats={null} activeKind="trial" filters={sidebarNode} />
+      }
       mobileNav={mobileNavNode}
       list={listNode}
       detail={detailNode}

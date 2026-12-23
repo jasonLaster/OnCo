@@ -47,6 +47,7 @@ import {
 import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { AppPanes, PaneEmpty } from "./AppPanes";
+import { TrialViewSwitch } from "./TrialViewSwitch";
 import { InfiniteListFooter, useInfiniteList } from "./useInfiniteList";
 import { EntityDossier } from "./EntityDossier";
 
@@ -941,6 +942,11 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
     <PayloadsLensView stats={stats} payloadTerms={payloadData?.items ?? []} loading={payloadData === undefined} />
   ) : (
     <>
+      {effectiveKind === "trial" && (
+        <div className="trial-view-bar">
+          <TrialViewSwitch view="records" />
+        </div>
+      )}
       <div className="pane-list-head" role="search" aria-label="Filter and sort entities">
         <div className="pane-list-title">
           <KindIcon kind={effectiveKind || "trial"} size={16} className="ent-head-icon" />

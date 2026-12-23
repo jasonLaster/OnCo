@@ -7272,6 +7272,16 @@ html.is-resizing-panes * {
   margin-top: 6px;
 }
 
+.trial-view-bar {
+  display: flex;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hair-soft);
+}
+
+.trial-view-switch a {
+  text-decoration: none;
+}
+
 .ts-list-wrap {
   display: flex;
   flex-direction: column;

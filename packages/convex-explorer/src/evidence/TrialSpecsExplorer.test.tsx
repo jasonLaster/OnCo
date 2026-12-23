@@ -227,3 +227,16 @@ describe("TrialSpecsExplorer", () => {
     expect(html).toContain("Feedback");
   });
 });
+
+describe("Trials inside Entities", () => {
+  it("shows the specs as a view of the Trials entity kind, without a count query", () => {
+    mockUseQuery.mockReset();
+    const html = renderToStaticMarkup(
+      <TrialSpecsExplorer params={new URLSearchParams()} initialIndex={FIXTURE_INDEX} onNavigate={() => {}} />,
+    );
+    expect(html).toContain('aria-label="Browse by entity kind"');
+    expect(html).toContain('aria-label="Trial views"');
+    expect(html).toContain('href="/entities/trials"');
+    expect(mockUseQuery.mock.calls.filter(([ref]) => ref === api.overview)).toHaveLength(0);
+  });
+});

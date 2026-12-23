@@ -191,7 +191,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     } else if (route.view === "trials") {
       document.title = route.trialId
         ? `${route.trialId} · Trial Specs · OnCo`
-        : "Trial Protocol Specs · OnCo";
+        : "Trial Protocol Specs · OnCo Entities";
     } else if (route.view === "entities") {
       if (!route.entityId) {
         document.title = route.entityKind ? `${kindLabel(route.entityKind, true)} · OnCo Entities` : "Entities · OnCo";
@@ -344,11 +344,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             OnCo
           </a>
           <div className="nav-links">
-            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
+            <a href="/entities" aria-current={route.view === "entities" || route.view === "trials" ? "page" : undefined}>
               Entities
-            </a>
-            <a href="/trials" aria-current={route.view === "trials" ? "page" : undefined}>
-              Trials
             </a>
             <span className="nav-sep" aria-hidden="true">
               ·

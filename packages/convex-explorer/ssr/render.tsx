@@ -225,7 +225,7 @@ export async function renderEvidenceSsr(opts: {
           entity.linkedPmids,
           overview?.stats?.claimFacets,
         );
-        if (claimsSpec) {
+        if (claimsSpec && (entitiesState.tab === "claims" || claimsSpec.knownTotal === undefined)) {
           const claimsArgs = {
             ...claimsSpec.queryArgs,
             limit: entitiesState.tab === "claims" ? claimsSpec.queryArgs.limit ?? 40 : 1,

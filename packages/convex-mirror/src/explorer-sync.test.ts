@@ -1227,4 +1227,132 @@ describe("Explorer claim facets and read model", () => {
     expect(contestedPage.items.every((item: { hasContestedAssumptions?: boolean }) => item.hasContestedAssumptions)).toBe(true);
     expect(contestedPage.truncated).toBe(false);
   });
+
+  test("searchClaims bounds sliceId, inDecision, hasConflict, conduct, and selective multi-word reads", async () => {
+    const base = build({});
+    const rows = Array.from({ length: 120 }, (_, i) => ({
+      ...base,
+      claimKey: `tnbc-residual/c-${i}`,
+      claimId: `c-${i}`,
+      sliceId: "tnbc-residual",
+      cancer: "breast-cancer",
+      signal: i % 3 === 0 ? "conduct" : "efficacy",
+      inDecision: i < 80,
+      hasConflict: i < 50,
+      priorityScore: 10000 - i,
+      paperYearSort: 2026,
+      searchText: i === 7 ? "c-7 datopotamab residual survival" : `c-${i} residual survival`,
+    }));
+
+    const takeCounts: Array<{ index: string; n: number }> = [];
+    const searchedTerms: Array<{ term: string; sliceId?: string; signal?: string }> = [];
+    let collectCalled = false;
+
+    const db = {
+      query: (table: string) => ({
+        withIndex: (idx: string, fn?: (q: unknown) => void) => {
+          if (table === "explorerStats") {
+            return {
+              unique: async () => ({
+                key: "latest",
+                slicesJson: JSON.stringify([{ id: "tnbc-residual", claims: 120 }]),
+                claimCheckpointsJson: JSON.stringify({
+                  totals: {
+                    inDecision: { true: 80, false: 40 },
+                    hasConflict: { true: 50, false: 70 },
+                    signal: { conduct: 40, efficacy: 80, safety: 0 },
+                  },
+                }),
+              }),
+            };
+          }
+          if (table === "heads" || table === "bodies") return { unique: async () => null };
+          const filters: Record<string, unknown> = {};
+          const builder = {
+            eq: (k: string, val: unknown) => {
+              filters[k] = val;
+              return builder;
+            },
+          };
+          fn?.(builder);
+          const filtered = rows.filter(r =>
+            Object.entries(filters).every(([k, val]) => (r as Record<string, unknown>)[k] === val),
+          );
+          return {
+            order: () => ({
+              collect: async () => {
+                collectCalled = true;
+                throw new Error(`unbounded collect() must not be called on ${idx}`);
+              },
+              take: async (n: number) => {
+                takeCounts.push({ index: idx, n });
+                return filtered.slice(0, n);
+              },
+            }),
+          };
+        },
+        withSearchIndex: (_name: string, fn: (sq: unknown) => void) => {
+          let term = "";
+          const filters: Record<string, string> = {};
+          const sq = {
+            search: (_field: string, qStr: string) => {
+              term = qStr;
+              return sq;
+            },
+            eq: (k: string, val: string) => {
+              filters[k] = val;
+              return sq;
+            },
+          };
+          fn(sq);
+          searchedTerms.push({ term, sliceId: filters.sliceId, signal: filters.signal });
+          return {
+            take: async (n: number) =>
+              rows
+                .filter(
+                  r =>
+                    (!filters.sliceId || r.sliceId === filters.sliceId) &&
+                    (!filters.signal || r.signal === filters.signal) &&
+                    r.searchText.includes(term.toLowerCase()),
+                )
+                .slice(0, n),
+          };
+        },
+      }),
+    };
+
+    // 1. sliceId priority fast path uses bounded take(limit + 1), never collect()
+    const slicePage = await searchClaims._handler({ db }, { sliceId: "tnbc-residual", sort: "priority", limit: 20 });
+    expect(collectCalled).toBe(false);
+    expect(takeCounts.at(-1)).toEqual({ index: "by_slice_priority", n: 21 });
+    expect(slicePage.items).toHaveLength(20);
+    expect(slicePage.totalMatched).toBe(120);
+    expect(slicePage.hasMore).toBe(true);
+
+    // 2. sliceId + q uses slice-scoped search_claims instead of collect()
+    const sliceSearch = await searchClaims._handler({ db }, { sliceId: "tnbc-residual", q: "datopotamab", limit: 10 });
+    expect(collectCalled).toBe(false);
+    expect(searchedTerms.some(s => s.sliceId === "tnbc-residual" && s.term === "datopotamab")).toBe(true);
+    expect(sliceSearch.items.map((i: { claimId: string }) => i.claimId)).toEqual(["c-7"]);
+
+    // 3. inDecision / hasConflict / conduct fast paths use take(limit + 1), not take(2000)
+    const decPage = await searchClaims._handler({ db }, { inDecision: true, limit: 10 });
+    expect(takeCounts.at(-1)).toEqual({ index: "by_decision_priority", n: 11 });
+    expect(decPage.totalMatched).toBe(80);
+    expect(decPage.hasMore).toBe(true);
+
+    const confPage = await searchClaims._handler({ db }, { hasConflict: true, limit: 10 });
+    expect(takeCounts.at(-1)).toEqual({ index: "by_conflict_priority", n: 11 });
+    expect(confPage.totalMatched).toBe(50);
+
+    const condPage = await searchClaims._handler({ db }, { signal: "conduct", limit: 10 });
+    expect(takeCounts.at(-1)).toEqual({ index: "by_signal_priority", n: 11 });
+    expect(condPage.totalMatched).toBe(40);
+
+    // 4. Multi-word q probes the most specific word first and skips probing the second word when selective (<= 200)
+    searchedTerms.length = 0;
+    const multiWord = await searchClaims._handler({ db }, { q: "datopotamab residual", limit: 10 });
+    expect(multiWord.items.map((i: { claimId: string }) => i.claimId)).toEqual(["c-7"]);
+    expect(searchedTerms.map(s => s.term)).toEqual(["datopotamab", "datopotamab", "datopotamab"]);
+  });
 });

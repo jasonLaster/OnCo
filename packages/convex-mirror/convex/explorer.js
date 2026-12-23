@@ -1026,26 +1026,40 @@ export const searchClaims = query({
         maxScan = 2000,
         exactTotalCount = null,
         countAll = false,
+        noPostFilter = false,
       } = {},
     ) => {
       const collected = [];
       let matched = 0;
       let scanned = 0;
       let hitEnd = true;
-      const need = skip + limitCount + 1;
-      for await (const d of streamQuery) {
-        scanned++;
-        if (matchesFilters(d)) {
-          if (matched >= skip && collected.length < limitCount) collected.push(d);
-          matched++;
-          if (!countAll && matched >= need) {
+      const need = skip + limitCount + (exactTotalCount !== null ? 0 : 1);
+      if (noPostFilter && !countAll) {
+        const cap = Math.min(need, maxScan);
+        const rows = await streamQuery.take(cap);
+        scanned = rows.length;
+        for (const d of rows) {
+          if (matchesFilters(d)) {
+            if (matched >= skip && collected.length < limitCount) collected.push(d);
+            matched++;
+          }
+        }
+        hitEnd = rows.length < cap;
+      } else {
+        for await (const d of streamQuery) {
+          scanned++;
+          if (matchesFilters(d)) {
+            if (matched >= skip && collected.length < limitCount) collected.push(d);
+            matched++;
+            if (!countAll && matched >= need) {
+              hitEnd = false;
+              break;
+            }
+          }
+          if (scanned >= maxScan) {
             hitEnd = false;
             break;
           }
-        }
-        if (scanned >= maxScan) {
-          hitEnd = false;
-          break;
         }
       }
       const total = exactTotalCount !== null ? exactTotalCount : matched;
@@ -1055,6 +1069,22 @@ export const searchClaims = query({
           ? skip + collected.length < exactTotalCount
           : matched > skip + limitCount || (isTruncated && collected.length === limitCount);
       return { collected, total, isTruncated, more };
+    };
+
+    const getSliceTotal = async targetSliceId => {
+      await loadCheckpoints();
+      if (cachedStats && cachedStats.slicesJson) {
+        try {
+          const parsed = JSON.parse(cachedStats.slicesJson);
+          const hit = Array.isArray(parsed)
+            ? parsed.find(s => s && s.id === targetSliceId)
+            : null;
+          if (hit && typeof hit.claims === "number") return hit.claims;
+        } catch {
+          /* ignore */
+        }
+      }
+      return null;
     };
 
     const getCancerTotal = async cancerSlug => {
@@ -1085,8 +1115,9 @@ export const searchClaims = query({
         let hitEnd = true;
         // An exact checkpoint total already answers hasMore.
         const need = skipCount + take + (exactTotal === null ? 1 : 0);
+        const cpCoversAllFilters = !onlySetting && !hideZero && effSignal !== "clinical" && !transfer;
         outer: for (const seg of segments) {
-          const rows = exactTotal !== null && !onlySetting && singleFilterCount === 0
+          const rows = exactTotal !== null && cpCoversAllFilters
             ? await seg.take(Math.min(need - matched, maxScan - scanned))
             : seg;
           for await (const d of rows) {
@@ -1627,11 +1658,69 @@ export const searchClaims = query({
           }
         }
       } else if (sliceId) {
-        docs = await ctx.db
-          .query("explorerClaims")
-          .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
-          .order("desc")
-          .collect();
+        const hasSliceExtra = Boolean(
+          text ||
+            effectiveCancer ||
+            claimKind ||
+            endpoint ||
+            exactSignal ||
+            signal === "clinical" ||
+            hasConflict !== undefined ||
+            hideZero ||
+            inDecision !== undefined ||
+            Boolean(transfer) ||
+            hasArrayFacet,
+        );
+        if (!hasSliceExtra && activeSort === "priority") {
+          const batch = await ctx.db
+            .query("explorerClaims")
+            .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
+            .order("desc")
+            .take(start + take + 1);
+          const hasOverflow = batch.length > start + take;
+          page = batch.slice(start, start + take);
+          const knownSliceTotal = hasOverflow ? await getSliceTotal(sliceId) : batch.length;
+          totalMatched = knownSliceTotal ?? batch.length;
+          hasMore = knownSliceTotal !== null ? start + page.length < knownSliceTotal : hasOverflow;
+          truncated = hasOverflow && knownSliceTotal === null;
+          handledByStream = true;
+        } else if (text) {
+          // Use the sliceId-scoped search index (reads only matching claims instead of the entire slice).
+          usedSearchIndex = true;
+          const searchDocs = await ctx.db
+            .query("explorerClaims")
+            .withSearchIndex("search_claims", sq => {
+              let builder = sq.search("searchText", text).eq("sliceId", sliceId);
+              if (effectiveCancer) builder = builder.eq("cancer", effectiveCancer);
+              if (claimKind) builder = builder.eq("claimKind", claimKind);
+              if (endpoint) builder = builder.eq("endpoint", endpoint);
+              if (exactSignal) builder = builder.eq("signal", exactSignal);
+              if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
+              if (inDecision !== undefined) builder = builder.eq("inDecision", inDecision);
+              if (transfer) builder = builder.eq("hasTypedAssumptions", true);
+              return builder;
+            })
+            .take(1024);
+          if (searchDocs.length < 1024) {
+            docs = searchDocs;
+          } else {
+            docs = await ctx.db
+              .query("explorerClaims")
+              .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
+              .order("desc")
+              .take(1500);
+            truncated = docs.length >= 1500;
+            if (truncated) truncationReason = "scan";
+          }
+        } else {
+          docs = await ctx.db
+            .query("explorerClaims")
+            .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
+            .order("desc")
+            .take(1500);
+          truncated = docs.length >= 1500;
+          if (truncated) truncationReason = "scan";
+        }
       } else if (
         effectiveCancer &&
         !text &&
@@ -1683,6 +1772,16 @@ export const searchClaims = query({
         }
 
         let streamQuery;
+        let cancerIndexCoversAll = false;
+        const extraScalarCount =
+          (inDecision !== undefined ? 1 : 0) +
+          (hasConflict !== undefined ? 1 : 0) +
+          (exactSignal ? 1 : 0) +
+          (signal === "clinical" ? 1 : 0) +
+          (claimKind ? 1 : 0) +
+          (endpoint ? 1 : 0) +
+          (hideZero ? 1 : 0) +
+          (transfer ? 1 : 0);
         if (activeSort === "newest" && isLargeCancer) {
           streamQuery = ctx.db.query("explorerClaims").withIndex("by_newest").order("desc");
         } else if (inDecision === true) {
@@ -1690,26 +1789,31 @@ export const searchClaims = query({
             .query("explorerClaims")
             .withIndex("by_cancer_decision_priority", idx => idx.eq("cancer", effectiveCancer).eq("inDecision", true))
             .order("desc");
+          cancerIndexCoversAll = !hasArrayFacet && extraScalarCount === 1;
         } else if (hasConflict === true) {
           streamQuery = ctx.db
             .query("explorerClaims")
             .withIndex("by_cancer_conflict_priority", idx => idx.eq("cancer", effectiveCancer).eq("hasConflict", true))
             .order("desc");
+          cancerIndexCoversAll = !hasArrayFacet && extraScalarCount === 1;
         } else if (exactSignal) {
           streamQuery = ctx.db
             .query("explorerClaims")
             .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", effectiveCancer).eq("signal", exactSignal))
             .order("desc");
+          cancerIndexCoversAll = !hasArrayFacet && extraScalarCount === 1;
         } else if (claimKind) {
           streamQuery = ctx.db
             .query("explorerClaims")
             .withIndex("by_cancer_kind_priority", idx => idx.eq("cancer", effectiveCancer).eq("claimKind", claimKind))
             .order("desc");
+          cancerIndexCoversAll = !hasArrayFacet && extraScalarCount === 1;
         } else {
           streamQuery = ctx.db
             .query("explorerClaims")
             .withIndex("by_cancer_priority", idx => idx.eq("cancer", effectiveCancer))
             .order("desc");
+          cancerIndexCoversAll = !hasExtra;
         }
 
         if (activeSort === "priority" || isLargeCancer) {
@@ -1717,6 +1821,7 @@ export const searchClaims = query({
             maxScan: 1500,
             exactTotalCount: knownTotal,
             countAll: !isLargeCancer && knownTotal === null,
+            noPostFilter: cancerIndexCoversAll,
           });
           page = res.collected;
           totalMatched = res.total;
@@ -1728,25 +1833,114 @@ export const searchClaims = query({
           // Small cancer sorted by newest: safe bounded take for exact chronological re-sort.
           docs = await streamQuery.take(1500);
         }
-      } else if (effectiveCancer && !isLargeCancer) {
-        // Small cancer with free-text search: safe bounded take.
-        docs = await ctx.db
+      } else if (
+        inDecision === true &&
+        !effectiveCancer &&
+        !text &&
+        !hasArrayFacet &&
+        !claimKind &&
+        !endpoint &&
+        !exactSignal &&
+        signal !== "clinical" &&
+        hasConflict === undefined &&
+        !hideZero &&
+        !transfer &&
+        (activeSort === "priority" || activeSort === "newest")
+      ) {
+        const idxName = activeSort === "newest" ? "by_decision_newest" : "by_decision_priority";
+        const batch = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_priority", idx => idx.eq("cancer", effectiveCancer))
+          .withIndex(idxName, idx => idx.eq("inDecision", true))
           .order("desc")
-          .take(1500);
+          .take(start + take + 1);
+        const hasOverflow = batch.length > start + take;
+        page = batch.slice(start, start + take);
+        const cp = hasOverflow ? await loadCheckpoints() : null;
+        const known = hasOverflow ? (cp?.totals?.inDecision?.true ?? null) : batch.length;
+        totalMatched = known ?? batch.length;
+        hasMore = known !== null ? start + page.length < known : hasOverflow;
+        truncated = hasOverflow && known === null;
+        handledByStream = true;
       } else if (inDecision === true && !effectiveCancer) {
         docs = await ctx.db
           .query("explorerClaims")
           .withIndex("by_decision_priority", idx => idx.eq("inDecision", true))
           .order("desc")
           .take(2000);
+      } else if (
+        hasConflict === true &&
+        !effectiveCancer &&
+        !text &&
+        !hasArrayFacet &&
+        !claimKind &&
+        !endpoint &&
+        !exactSignal &&
+        signal !== "clinical" &&
+        inDecision === undefined &&
+        !hideZero &&
+        !transfer &&
+        (activeSort === "priority" || activeSort === "newest")
+      ) {
+        const idxName = activeSort === "newest" ? "by_conflict_newest" : "by_conflict_priority";
+        const batch = await ctx.db
+          .query("explorerClaims")
+          .withIndex(idxName, idx => idx.eq("hasConflict", true))
+          .order("desc")
+          .take(start + take + 1);
+        const hasOverflow = batch.length > start + take;
+        page = batch.slice(start, start + take);
+        const cp = hasOverflow ? await loadCheckpoints() : null;
+        const known = hasOverflow ? (cp?.totals?.hasConflict?.true ?? null) : batch.length;
+        totalMatched = known ?? batch.length;
+        hasMore = known !== null ? start + page.length < known : hasOverflow;
+        truncated = hasOverflow && known === null;
+        handledByStream = true;
       } else if (hasConflict === true && !effectiveCancer) {
         docs = await ctx.db
           .query("explorerClaims")
           .withIndex("by_conflict_priority", idx => idx.eq("hasConflict", true))
           .order("desc")
           .take(2000);
+      } else if (
+        exactSignal === "conduct" &&
+        !effectiveCancer &&
+        !text &&
+        !hasArrayFacet &&
+        !claimKind &&
+        !endpoint &&
+        hasConflict === undefined &&
+        !hideZero &&
+        !transfer &&
+        (activeSort === "priority" || activeSort === "newest")
+      ) {
+        const idxName =
+          inDecision !== undefined
+            ? activeSort === "newest"
+              ? "by_signal_decision_newest"
+              : "by_signal_decision_priority"
+            : activeSort === "newest"
+              ? "by_signal_newest"
+              : "by_signal_priority";
+        const batch = await ctx.db
+          .query("explorerClaims")
+          .withIndex(idxName, idx =>
+            inDecision !== undefined
+              ? idx.eq("signal", "conduct").eq("inDecision", inDecision)
+              : idx.eq("signal", "conduct"),
+          )
+          .order("desc")
+          .take(start + take + 1);
+        const hasOverflow = batch.length > start + take;
+        page = batch.slice(start, start + take);
+        const cp = hasOverflow && inDecision === undefined ? await loadCheckpoints() : null;
+        const known =
+          hasOverflow
+            ? (inDecision === undefined ? (cp?.totals?.signal?.conduct ?? null) : null)
+            : batch.length;
+        totalMatched = known ?? batch.length;
+        hasMore = known !== null ? start + page.length < known : hasOverflow;
+        truncated = hasOverflow && known === null;
+        handledByStream = true;
       } else if (exactSignal === "conduct" && inDecision !== undefined && !effectiveCancer) {
         docs = await ctx.db
           .query("explorerClaims")
@@ -1921,6 +2115,38 @@ export const searchClaims = query({
             "the",
             "in",
             "of",
+            "phase",
+            "randomized",
+            "randomised",
+            "double",
+            "blind",
+            "open",
+            "label",
+            "multicenter",
+            "advanced",
+            "metastatic",
+            "locally",
+            "stage",
+            "solid",
+            "carcinoma",
+            "chemotherapy",
+            "combination",
+            "versus",
+            "plus",
+            "alone",
+            "first",
+            "line",
+            "second",
+            "adjuvant",
+            "neoadjuvant",
+            "survival",
+            "response",
+            "efficacy",
+            "safety",
+            "outcomes",
+            "overall",
+            "progression",
+            "free",
           ]);
           const qWords = [...new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean))];
           if (qWords.length >= 2) {
@@ -1933,7 +2159,11 @@ export const searchClaims = query({
             );
             const probeWords = rankedWords.slice(0, 2);
             if (exactSignal) {
-              const wordBuckets = await Promise.all(probeWords.map(w => runSearch(w, null, exactSignal)));
+              const firstBucket = await runSearch(probeWords[0], null, exactSignal);
+              const wordBuckets =
+                probeWords.length > 1 && firstBucket.length > 200
+                  ? [firstBucket, await runSearch(probeWords[1], null, exactSignal)]
+                  : [firstBucket];
               const complete = wordBuckets.filter(b => b.length < 1024).sort((a, b) => a.length - b.length);
               if (complete.length > 0) {
                 docs = complete[0];
@@ -1952,9 +2182,13 @@ export const searchClaims = query({
                 truncationReason = "search";
               }
             } else {
-              // Probe "efficacy" for both specific words (<= 2,048 docs), pick the rarer word, then fetch only its
-              // remaining "safety" and "conduct" buckets (total <= ~3,900 docs, always well under 16 MiB).
-              const effBuckets = await Promise.all(probeWords.map(w => runSearch(w, null, "efficacy")));
+              // Probe "efficacy" for the most specific word first; only probe a second word when the first is broad (> 200 rows)
+              // so selective multi-word searches never read and discard a 1,024-doc bucket for a common companion word.
+              const firstEff = await runSearch(probeWords[0], null, "efficacy");
+              const effBuckets =
+                probeWords.length > 1 && firstEff.length > 200
+                  ? [firstEff, await runSearch(probeWords[1], null, "efficacy")]
+                  : [firstEff];
               const winIdx = effBuckets.length > 1 && effBuckets[1].length < effBuckets[0].length ? 1 : 0;
               const winWord = probeWords[winIdx];
               const [safBucket, conBucket] = await Promise.all([

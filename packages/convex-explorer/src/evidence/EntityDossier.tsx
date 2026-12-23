@@ -2213,9 +2213,11 @@ export function EntityDossier({
   const claimsSpec = data
     ? claimFilterForEntity(data.entity, data.payload, data.linkedPmids, stats?.claimFacets)
     : null;
-  const claimsArgs = claimsSpec
-    ? { ...claimsSpec.queryArgs, limit: tab === "claims" ? claimsSpec.queryArgs.limit ?? 40 : 1 }
-    : ("skip" as const);
+  const needsClaimsQuery = Boolean(claimsSpec && (tab === "claims" || claimsSpec.knownTotal === undefined));
+  const claimsArgs =
+    needsClaimsQuery && claimsSpec
+      ? { ...claimsSpec.queryArgs, limit: tab === "claims" ? claimsSpec.queryArgs.limit ?? 40 : 1 }
+      : ("skip" as const);
   const liveClaimsData = useQuery(api.searchClaims, claimsArgs);
   const claimsData = useSsrFallback(liveClaimsData, "searchClaims", claimsArgs);
 
@@ -2265,8 +2267,12 @@ export function EntityDossier({
       tab={tab}
       selectedPmid={selectedPmid}
       claims={claimsData?.items ?? []}
-      claimsTotal={claimsData?.totalMatched ?? 0}
-      claimsLoading={Boolean(claimsSpec && claimsData === undefined)}
+      claimsTotal={
+        needsClaimsQuery
+          ? (claimsData?.totalMatched ?? claimsSpec?.knownTotal ?? 0)
+          : (claimsSpec?.knownTotal ?? 0)
+      }
+      claimsLoading={Boolean(needsClaimsQuery && claimsData === undefined)}
       claimsSpec={claimsSpec}
       onTabChange={nextTab => updateParams({ tab: nextTab })}
       onSelectPmid={pmid => updateParams({ pmid })}

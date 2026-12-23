@@ -704,12 +704,25 @@ const CANCER_SUBTYPE_CLAIMS_MAP: Record<string, { cancer: string; subtype?: stri
   breast: { cancer: "breast-cancer" },
 };
 
+/** Facet option caps from explorer-sync.ts; a list shorter than its cap is exhaustive. */
+const FACET_CAPS = {
+  drugs: 500,
+  targets: 250,
+  payloads: 30,
+} as const;
+
 export function claimFilterForEntity(
   entity: Entity,
   payload: Fields,
   linkedPmids: string[],
   facets?: ClaimFacets | null,
-): { queryArgs: ClaimSearchArgs; ledgerParams: Record<string, string | undefined>; label: string } | null {
+): {
+  queryArgs: ClaimSearchArgs;
+  ledgerParams: Record<string, string | undefined>;
+  label: string;
+  /** Exact claim count already known from overview.stats.claimFacets (avoids SSR/overview searchClaims I/O). */
+  knownTotal?: number;
+} | null {
   if (entity.kind === "paper") {
     if (entity.pmid) {
       return {
@@ -732,13 +745,23 @@ export function claimFilterForEntity(
         label: "Claims from linked trial papers",
       };
     }
-    return {
-      queryArgs: { q: entity.name, limit: 25 },
-      ledgerParams: { q: entity.name },
-      label: "Claims mentioning this trial",
-    };
+    // Trials without linked papers have no indexed paper-backed claims; avoid full-corpus free-text scans on SSR.
+    return null;
   }
   if (entity.kind === "drug") {
+    const drugFacets = facets?.drugs;
+    if (drugFacets && drugFacets.length > 0) {
+      const hit = drugFacets.find(d => d.value === entity.entityId);
+      if (hit) {
+        return {
+          queryArgs: { drug: entity.entityId, limit: 40 },
+          ledgerParams: { drug: entity.entityId },
+          label: "Claims citing this drug",
+          knownTotal: hit.count,
+        };
+      }
+      if (drugFacets.length < FACET_CAPS.drugs) return null;
+    }
     return {
       queryArgs: { drug: entity.entityId, limit: 40 },
       ledgerParams: { drug: entity.entityId },
@@ -746,6 +769,19 @@ export function claimFilterForEntity(
     };
   }
   if (entity.kind === "target") {
+    const targetFacets = facets?.targets;
+    if (targetFacets && targetFacets.length > 0) {
+      const hit = targetFacets.find(t => t.value === entity.entityId);
+      if (hit) {
+        return {
+          queryArgs: { target: entity.entityId, limit: 40 },
+          ledgerParams: { target: entity.entityId },
+          label: "Claims for this target",
+          knownTotal: hit.count,
+        };
+      }
+      if (targetFacets.length < FACET_CAPS.targets) return null;
+    }
     return {
       queryArgs: { target: entity.entityId, limit: 40 },
       ledgerParams: { target: entity.entityId },
@@ -753,29 +789,34 @@ export function claimFilterForEntity(
     };
   }
   if (entity.kind === "cancer") {
-    const facetIds = new Set((facets?.cancers ?? []).map(c => c.value));
+    const cancerByVal = new Map((facets?.cancers ?? []).map(c => [c.value, c.count]));
     // Prefer an exact live facet match first (e.g. nsclc, prostate, colorectal, dlbcl, cll, multiple-myeloma).
-    if (facetIds.has(entity.entityId)) {
+    if (cancerByVal.has(entity.entityId)) {
       return {
         queryArgs: { cancer: entity.entityId, limit: 40 },
         ledgerParams: { cancer: entity.entityId },
         label: "Claims for this cancer",
+        knownTotal: cancerByVal.get(entity.entityId),
       };
     }
     const mapped = CANCER_SUBTYPE_CLAIMS_MAP[entity.entityId];
     if (mapped) {
+      // Subtype facets are global across cancers (e.g. her2-positive spans breast and gastric),
+      // so only use knownTotal when the alias maps to a pure cancer without a subtype filter.
+      const knownTotal = mapped.subtype ? undefined : cancerByVal.get(mapped.cancer);
       return {
         queryArgs: { cancer: mapped.cancer, subtype: mapped.subtype, limit: 40 },
         ledgerParams: { cancer: mapped.cancer, subtype: mapped.subtype },
         label: "Claims for this cancer",
+        ...(knownTotal !== undefined ? { knownTotal } : {}),
       };
     }
     const parent = text(payload.parent);
-    const candidate = facetIds.has(`${entity.entityId}-cancer`)
+    const candidate = cancerByVal.has(`${entity.entityId}-cancer`)
       ? `${entity.entityId}-cancer`
-      : parent && facetIds.has(parent)
+      : parent && cancerByVal.has(parent)
         ? parent
-        : parent && facetIds.has(`${parent}-cancer`)
+        : parent && cancerByVal.has(`${parent}-cancer`)
           ? `${parent}-cancer`
           : "";
     if (candidate) {
@@ -783,6 +824,7 @@ export function claimFilterForEntity(
         queryArgs: { cancer: candidate, limit: 40 },
         ledgerParams: { cancer: candidate },
         label: "Claims for this cancer",
+        knownTotal: cancerByVal.get(candidate),
       };
     }
     return null;
@@ -790,6 +832,19 @@ export function claimFilterForEntity(
   if (entity.kind === "term") {
     const pf = PAYLOAD_FAMILY_TERMS.find(p => p.termId === entity.entityId || p.familyId === entity.entityId);
     if (pf) {
+      const payloadFacets = facets?.payloads;
+      if (payloadFacets && payloadFacets.length > 0) {
+        const hit = payloadFacets.find(p => p.value === pf.familyId);
+        if (hit) {
+          return {
+            queryArgs: { payload: pf.familyId, limit: 40 },
+            ledgerParams: { payload: pf.familyId },
+            label: `Claims for ${pf.label} payload`,
+            knownTotal: hit.count,
+          };
+        }
+        if (payloadFacets.length < FACET_CAPS.payloads) return null;
+      }
       return {
         queryArgs: { payload: pf.familyId, limit: 40 },
         ledgerParams: { payload: pf.familyId },

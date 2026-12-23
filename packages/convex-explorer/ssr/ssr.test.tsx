@@ -524,6 +524,95 @@ describe("SSR handler & renderer", () => {
     expect(entityGraph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=entity%3Akeynote-522"');
   });
 
+  it("skips explorer:searchClaims on entity overview SSR when claimFacets provides knownTotal or entity has no linked papers", async () => {
+    let searchClaimsCalls = 0;
+    const drugEntity: EntityDetail = {
+      entity: {
+        entityId: "pembrolizumab",
+        kind: "drug",
+        name: "Pembrolizumab",
+        tldr: "PD-1 immune checkpoint inhibitor.",
+        status: "approved",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 120,
+        tags: [],
+      },
+      payload: { id: "pembrolizumab", kind: "drug", name: "Pembrolizumab" },
+      edgesByKind: {},
+      totalEdgesLoaded: 0,
+      linkedPmids: [],
+      paperResults: [],
+    };
+    const unclaimedDrug: EntityDetail = {
+      ...drugEntity,
+      entity: { ...drugEntity.entity, entityId: "obscure-investigational-drug", name: "Obscure Drug" },
+      payload: { id: "obscure-investigational-drug", kind: "drug", name: "Obscure Drug" },
+    };
+    const unlinkedTrial: EntityDetail = {
+      ...SAMPLE_TRIAL,
+      entity: { ...SAMPLE_TRIAL.entity, entityId: "nct-unlinked", name: "Phase 3 Study of Chemotherapy in Solid Tumors" },
+      linkedPmids: [],
+    };
+
+    const queryFn = async (path: string, args: Record<string, unknown>) => {
+      if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
+      if (path === "explorer:getEntity") {
+        if (args.entityId === "pembrolizumab") return drugEntity as never;
+        if (args.entityId === "obscure-investigational-drug") return unclaimedDrug as never;
+        if (args.entityId === "nct-unlinked") return unlinkedTrial as never;
+      }
+      if (path === "explorer:searchClaims") {
+        searchClaimsCalls++;
+        return { items: [SAMPLE_CLAIM], totalMatched: 602, offset: 0, hasMore: true, truncated: false } as never;
+      }
+      return undefined;
+    };
+
+    // 1. Drug with known facet count on Overview tab: 0 searchClaims calls, still renders exact badge count
+    const drugOverview = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/drugs/pembrolizumab",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(drugOverview.status).toBe(200);
+    expect(searchClaimsCalls).toBe(0);
+    expect(drugOverview.html).toContain("602 structured claims");
+
+    // 2. Drug absent from exhaustive claimFacets: 0 searchClaims calls
+    const unclaimedOverview = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/drugs/obscure-investigational-drug",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(unclaimedOverview.status).toBe(200);
+    expect(searchClaimsCalls).toBe(0);
+
+    // 3. Trial without linked papers: 0 searchClaims calls (no full-corpus free-text scan)
+    const trialOverview = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/trials/nct-unlinked",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(trialOverview.status).toBe(200);
+    expect(searchClaimsCalls).toBe(0);
+
+    // 4. Drug on explicit ?tab=claims DOES call searchClaims to render claim rows
+    const drugClaimsTab = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/entities/drugs/pembrolizumab?tab=claims",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(drugClaimsTab.status).toBe(200);
+    expect(searchClaimsCalls).toBe(1);
+    expect(drugClaimsTab.html).toContain("Pembrolizumab improves EFS in stage II");
+  });
+
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {
     const res = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",

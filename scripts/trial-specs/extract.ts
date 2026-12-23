@@ -1,4 +1,4 @@
-/** node_modules/.bin/tsx scripts/trial-specs/extract.ts --work DIR [--effort low]
+/** node_modules/.bin/tsx scripts/trial-specs/extract.ts --work DIR [--effort high]
  * One Mistral Batch API request per prepared trial (half price): the first run submits, later runs collect into
  * DIR/out/<trialId>.json and DIR/read/<trialId>.json (tokens, cost). A trial that failed is submitted again. */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -18,7 +18,7 @@ const copiedNote = (i: Input) => i.registry && codeCopy(i.registry.text).items.s
   ? '\nFor this trial give NO "criterion" items: code has copied the eligibility lists already.\n' : "";
 
 async function main() {
-  const work = resolve(arg("work")), model = arg("model", "mistral-5-flash"), effort = arg("effort", "low");
+  const work = resolve(arg("work")), model = arg("model", "mistral-5-flash"), effort = arg("effort", "high");
   const brief = readFileSync("scripts/trial-specs/BRIEF.md", "utf8");
   for (const dir of ["out", "read"]) mkdirSync(join(work, dir), { recursive: true });
   const inputOf = (id: string) => JSON.parse(readFileSync(join(work, "in", id + ".json"), "utf8")) as Input;

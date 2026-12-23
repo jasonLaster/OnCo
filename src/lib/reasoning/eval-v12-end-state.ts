@@ -213,6 +213,28 @@ function cellArmSwap({ g }: Run): V12Observation[] {
 export type CountDefect = { id: string; rule: "count-against-denominator" | "shared-count"; detail: string };
 
 /**
+ * Figures a paper prints that contradict each other, so the row keeps them as printed and its `sourceConflict` says why.
+ * Each entry is one arm of one row, read against the PMC full text on 2026-12-23, and excuses only that exact count,
+ * denominator and percentage: change any of them and the row is flagged again. Add one only after reading the paper.
+ * There is deliberately no general rule. A note plus two numbers found somewhere in the quote also excuses most typos.
+ */
+const PRINTED_COUNT_CONFLICTS = [
+  // Table 2 heads the column n=65 but prints 86%, which is 57 of 66.
+  { pmid: "12966422", id: "12966422-orr", group: "Primary chemotherapy", count: 57, denominator: 65, percent: 86 },
+  // Text prints 69 events [60.8%]; Table 2's grade 3 and 4 rows sum to 65 of 107.
+  { pmid: "35188552", id: "35188552-ae-neutropenia-g34", group: "Paclitaxel plus cisplatin", count: 69, denominator: 107, percent: 60.8 },
+  // Table 1 prints 407 (18.5%) of 1,925; Table 2 gives 357, which is 18.5%.
+  { pmid: "42060621", id: "p313-t1-nat-education-level-intermediate-school", group: "Non-Saudi", count: 407, denominator: 1925, percent: 18.5 },
+  // Table 2 prints 619 (37.2%) in a nurse column headed N = 1320.
+  { pmid: "41284371", id: "p341-ge-identify-specialty", group: "Nurses", count: 619, denominator: 1320, percent: 37.2 },
+] as const;
+
+function printedConflict(pmid: string, id: string, result: PaperResult, group: string, count: number, denominator: number, percent: number): boolean {
+  return Boolean(loose(loose(result).sourceConflict).note) && PRINTED_COUNT_CONFLICTS.some(c =>
+    c.pmid === pmid && c.id === id && c.group === group && c.count === count && c.denominator === denominator && c.percent === percent);
+}
+
+/**
  * A count stored beside a percentage has to be that arm's numerator. Two checks, both on the stored row alone:
  * a stated count, denominator and percentage must agree to within one point; and one count on the same arm of
  * the same cohort cannot be two different percentages, which is what an arm size in the numerator field looks like.
@@ -263,7 +285,8 @@ export function auditCountRoles(rows: Iterable<readonly [string, Stored]>): Coun
       if (count === undefined || percent === undefined) continue;
       const group = String(cell.group);
       if (denominator !== undefined && denominator > 0) {
-        if (Math.abs(100 * count / denominator - percent) > 1 && !verbatimRatioInSource(text, count, denominator, percent)) {
+        if (Math.abs(100 * count / denominator - percent) > 1 && !verbatimRatioInSource(text, count, denominator, percent)
+          && !printedConflict(pmid, id, result, group, count, denominator, percent)) {
           defects.push({ id, rule: "count-against-denominator", detail: group + ": " + count + "/" + denominator + " stored as " + percent + "%" });
         }
         continue;

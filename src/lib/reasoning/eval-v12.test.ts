@@ -55,6 +55,14 @@ describe("Eval v12 end-state architecture and full-text rigor", () => {
     expect(flagged(...sizes("At review"))).toEqual(["a", "b"]);
     // Scheduled visits have their own denominators.
     expect(flagged(row("v4", "", { numerator: 1, percent: 8.3 }, "Before cycle 4"), row("v5", "", { numerator: 1, percent: 10 }, "Before cycle 5"))).toEqual([]);
+    // A printed contradiction is excused only as the exact row, arm and figures that were read in the paper.
+    const orr = (cell: Record<string, unknown> = {}, { pmid = "12966422", id = "12966422-orr", note = "n=65 heading, 57 of 66" } = {}) => [id, {
+      pmid, result: { kind: "reported-percentage", assessment: "At review", source: { text: "57 (86%) n=65 58 66 87" },
+        sourceConflict: { note }, groups: [{ group: "Primary chemotherapy", numerator: 57, denominator: 65, percent: 86, ...cell }] },
+    }] as never;
+    expect(flagged(orr())).toEqual([]);
+    for (const other of [orr({ numerator: 58 }), orr({ numerator: 65 }), orr({ denominator: 58 }), orr({ percent: 58 }), orr({ group: "Alpha" }),
+      orr({}, { pmid: "1" }), orr({}, { id: "another-row" }), orr({}, { note: "" })]) expect(flagged(other)).toHaveLength(1);
   });
 
   it("reads headings independently of array order and abstains on ambiguous or absent headings", () => {

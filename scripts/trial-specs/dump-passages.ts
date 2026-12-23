@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { passageSectionLine } from "../../packages/convex-explorer/src/evidence/V3Facets";
+import { passageSectionLine } from "../../packages/convex-explorer/src/evidence/passageSection";
 import { collectWaves, discoverWaveDirs, type PassageTopic, type TrialSpecPayload } from "./export";
 
 function parseArgs(argv: string[]) {

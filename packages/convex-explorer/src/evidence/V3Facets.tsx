@@ -1,4 +1,5 @@
-import type { Fields, Json, ResultFacets, TrialSpecPassage, TrialSpecRecord, TrialSpecValue } from "../api";
+import type { Fields, Json, ResultFacets, TrialSpecRecord, TrialSpecValue } from "../api";
+import { passageSectionLine } from "./passageSection";
 import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
@@ -449,12 +450,6 @@ function formatPatientGap(gap: string): string | null {
     return "Some complex eligibility lines were not copied automatically; check the full registry entry for complete criteria.";
   }
   return gap;
-}
-
-export function passageSectionLine(section?: TrialSpecPassage["section"]): string | null {
-  if (section === "inclusion") return "Listed under inclusion criteria";
-  if (section === "exclusion") return "Listed under exclusion criteria";
-  return null;
 }
 
 /**

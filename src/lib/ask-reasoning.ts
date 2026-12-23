@@ -536,7 +536,7 @@ export function scanTerms(tokens: readonly string[], terms: ReadonlyArray<Prepar
 /** Terms prepared for `scanTerms` from the raw index rows (the builder uses this on claim statements). */
 export function preparedTerms(rows: readonly ReasoningTerm[]): PreparedTerm[] {
   return rows
-    .map(([phrase, kind, id, weak, spelling]) => ({ tokens: phrase.split(" "), phraseLen: phrase.length, kind, id, weak: weak ?? 0, spelling }))
+    .map(([phrase, kind, id, weak, spelling]) => ({ tokens: phrase.split(" "), phraseLen: phrase.length, kind, id, weak: (weak ?? 0) as PreparedTerm["weak"], spelling }))
     .sort((a, b) => b.tokens.length - a.tokens.length || b.phraseLen - a.phraseLen)
     .map(({ tokens, kind, id, weak, spelling }): PreparedTerm => ({ tokens, kind, id, weak, spelling }));
 }

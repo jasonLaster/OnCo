@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -282,30 +282,68 @@ function BlogArticle({ post }: { post: BlogPost }) {
   const body = post.body ?? "";
   const outline = extractOutline(body);
   const [activeId, setActiveId] = useState<string>(outline[0]?.id ?? "");
+  const clickLockUntil = useRef<number>(0);
 
   useEffect(() => {
-    setActiveId(outline[0]?.id ?? "");
-    if (typeof window === "undefined" || !("IntersectionObserver" in window) || outline.length === 0) return;
-    const elements = outline
-      .map(item => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
+    const initialHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    const initial = outline.some(item => item.id === initialHash) ? initialHash : (outline[0]?.id ?? "");
+    setActiveId(initial);
+    if (typeof window === "undefined" || outline.length === 0) return;
 
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
+    const ids = outline.map(item => item.id);
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      if (Date.now() < clickLockUntil.current) return;
+      const elements = ids
+        .map(id => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (elements.length === 0) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (atBottom) {
+        setActiveId(elements[elements.length - 1]!.id);
+        return;
+      }
+
+      const threshold = 110;
+      let current = elements[0]!.id;
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = el.id;
+        } else {
+          break;
         }
-        const firstVisible = outline.find(item => visible.has(item.id));
-        if (firstVisible) setActiveId(firstVisible.id);
-      },
-      { rootMargin: "-80px 0px -65% 0px", threshold: 0 },
-    );
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
+      }
+      setActiveId(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [post.slug]);
+
+  const handleOutlineClick = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    clickLockUntil.current = Date.now() + 700;
+    setActiveId(id);
+    window.history.replaceState(null, "", `#${id}`);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const headingCounts = new Map<string, number>();
   const headingId = (children: ReactNode) => nextUniqueSlug(slugifyHeading(nodeText(children)), headingCounts);
@@ -334,7 +372,9 @@ function BlogArticle({ post }: { post: BlogPost }) {
               <ol>
                 {outline.map(item => (
                   <li key={item.id} className={item.level === 3 ? "is-sub" : undefined}>
-                    <a href={`#${item.id}`}>{item.label}</a>
+                    <a href={`#${item.id}`} onClick={handleOutlineClick(item.id)}>
+                      {item.label}
+                    </a>
                   </li>
                 ))}
               </ol>
@@ -387,7 +427,11 @@ function BlogArticle({ post }: { post: BlogPost }) {
             <ol>
               {outline.map(item => (
                 <li key={item.id} className={item.level === 3 ? "is-sub" : undefined}>
-                  <a href={`#${item.id}`} aria-current={activeId === item.id ? "location" : undefined}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={activeId === item.id ? "location" : undefined}
+                    onClick={handleOutlineClick(item.id)}
+                  >
                     {item.label}
                   </a>
                 </li>

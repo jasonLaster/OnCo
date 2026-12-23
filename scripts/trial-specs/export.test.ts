@@ -4,7 +4,7 @@ import type { ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import type { Value } from "./assemble";
 import {
   assertReleasablePayload,
-  buildTrialSpecRow,
+  isWithheldClass, buildTrialSpecRow,
   classifyValue,
   isNegatedExclusionCriterion,
   semanticValueKey,
@@ -222,6 +222,15 @@ describe("trial-specs export release rules", () => {
     if (res.status !== "releasable") return;
     expect(res.payload.values.some(v => v.path.startsWith("diseaseGates.otherCriteria"))).toBe(false);
     expect(res.payload.spec.diseaseGates?.otherCriteria).toBeUndefined();
+  });
+
+  it("withholds the classes the schema cannot state faithfully", () => {
+    expect(isWithheldClass("arms[0].schedules[0]", { cycles: 6 })).toBe(true);
+    expect(isWithheldClass("cns.policy", "asymptomatic-allowed")).toBe(true);
+    expect(isWithheldClass("cns.policy", "excluded")).toBe(false);
+    expect(isWithheldClass("diseaseGates.operability", "operable")).toBe(true);
+    expect(isWithheldClass("biomarkerGates[0]", { requirement: "testing-required" })).toBe(true);
+    expect(isWithheldClass("arms[0]", { label: "A" })).toBe(false);
   });
 
   it("omits excluded-type otherCriteria whose text is itself negated", () => {

@@ -111,6 +111,18 @@ export function isNegatedExclusionCriterion(path: string, value: unknown): boole
   return LEADING_NEGATED_EXCLUSION.test(obj.criterion);
 }
 
+/**
+ * Classes the schema cannot state faithfully (render audit, 23 Dec: 5 serious in 150). A schedule loses its cap, phase and
+ * arm; a CNS policy loses its stability and steroid conditions; "operable" is also read from completed resections; and
+ * "testing required" is also read from exclusion lists. Withheld until the schema and renderer carry the qualifier.
+ */
+export function isWithheldClass(path: string, value: unknown): boolean {
+  if (/^arms\[\d+\]\.schedules\[/.test(path)) return true;
+  if (path === "cns.policy") return value !== "excluded";
+  if (path === "diseaseGates.operability") return value === "operable";
+  return path.startsWith("biomarkerGates[") && (value as { requirement?: unknown } | null)?.requirement === "testing-required";
+}
+
 /** Recursively find every non-batch `audit*.json` file under a directory and collect all semantic keys graded P1. */
 export function collectRejectedAcrossAudits(roots: string[]): Set<string> {
   const rejected = new Set<string>();
@@ -272,7 +284,7 @@ export function buildTrialSpecRow(
     } else if (opts.currentEmittedKeys && !opts.currentEmittedKeys.has(semKey)) {
       rejectedOrUngraded++;
       badPaths.push(v.path);
-    } else if (isNegatedExclusionCriterion(v.path, v.value)) {
+    } else if (isNegatedExclusionCriterion(v.path, v.value) || isWithheldClass(v.path, v.value)) {
       rejectedOrUngraded++;
       badPaths.push(v.path);
     } else if (disposition === "code-copied" || disposition === "registry-model") {

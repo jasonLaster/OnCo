@@ -7547,3 +7547,96 @@ html.is-resizing-panes * {
     white-space: normal;
   }
 }
+
+
+/* Phase 1 research-preview tier badges, decision gate card, held paper preview, and per-value feedback */
+.ts-badge.is-nospec {
+  color: var(--muted);
+  background: var(--stone);
+  border-color: var(--hair);
+}
+
+.ts-badge.is-preview {
+  color: var(--rust);
+  background: var(--rust-bg);
+  border-color: var(--rust-hair);
+}
+
+.ts-gate-card {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--purple-bg);
+  border: 1px solid var(--purple-hair);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--purple);
+}
+
+.ts-gate-body {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ts-held-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ts-held-disclaimer {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--rust);
+  background: var(--rust-bg);
+  border: 1px solid var(--rust-hair);
+}
+
+.ts-held-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ts-held-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rust-hair);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ts-held-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.ts-feedback-link {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ts-feedback-link:hover {
+  color: var(--blue);
+}

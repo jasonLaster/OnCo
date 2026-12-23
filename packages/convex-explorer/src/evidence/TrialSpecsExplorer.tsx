@@ -11,7 +11,9 @@ import {
   DIMENSION_LABELS,
   PASSAGE_TOPIC_LABELS,
   STATUS_LABELS,
+  buildTrialSpecFeedbackUrl,
   filterAndCountTrialSpecs,
+  formatHeldPaperValue,
   formatStatedAge,
   formatStatedCns,
   formatStatedCrCl,
@@ -21,6 +23,8 @@ import {
   hasAnyTrialFilter,
   parseTrialSpecsParams,
   type EvaluatedTrialEntry,
+  type HeldPaperIndexPayload,
+  type HeldPaperSpecValue,
   type TrialSpecIndexEntry,
   type TrialSpecIndexPayload,
   type TrialSpecsFilterResult,
@@ -28,10 +32,33 @@ import {
 } from "./trialSpecsModel";
 
 const INDEX_URL = "/data/trial-specs-index.json";
+const HELD_PAPER_URL = "/data/trial-specs-held-paper.json";
 const PAGE_STEP = 50;
 
 let cachedIndex: TrialSpecIndexPayload | null = null;
 let inflightIndex: Promise<TrialSpecIndexPayload> | null = null;
+let cachedHeldPaper: HeldPaperIndexPayload | null = null;
+let inflightHeldPaper: Promise<HeldPaperIndexPayload> | null = null;
+
+function loadHeldPaperIndex(): Promise<HeldPaperIndexPayload> {
+  if (cachedHeldPaper) return Promise.resolve(cachedHeldPaper);
+  if (!inflightHeldPaper) {
+    inflightHeldPaper = fetch(HELD_PAPER_URL)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<HeldPaperIndexPayload>;
+      })
+      .then(data => {
+        cachedHeldPaper = data;
+        return data;
+      })
+      .catch(err => {
+        inflightHeldPaper = null;
+        throw err;
+      });
+  }
+  return inflightHeldPaper;
+}
 
 function loadTrialSpecsIndex(): Promise<TrialSpecIndexPayload> {
   if (cachedIndex) return Promise.resolve(cachedIndex);
@@ -55,11 +82,13 @@ function loadTrialSpecsIndex(): Promise<TrialSpecIndexPayload> {
 
 function TrialFilters({
   state,
+  index,
   result,
   onUpdate,
   onReset,
 }: {
   state: TrialSpecsFilterState;
+  index: TrialSpecIndexPayload;
   result: TrialSpecsFilterResult;
   onUpdate: (changes: Record<string, string | undefined>) => void;
   onReset: () => void;
@@ -123,6 +152,22 @@ function TrialFilters({
               {c.label} ({count(c.count)})
             </option>
           ))}
+        </select>
+      </div>
+
+      <div className="ts-filter-group">
+        <label className="ts-label" htmlFor="ts-spec-status">
+          Spec availability
+        </label>
+        <select
+          id="ts-spec-status"
+          className="ts-select"
+          value={state.specStatus}
+          onChange={e => onUpdate({ spec: e.target.value || undefined })}
+        >
+          <option value="">All corpus trials ({count(index.totalTrialsInCorpus)})</option>
+          <option value="audited">Audited spec ({count(index.releasableCount)})</option>
+          <option value="no-spec">No audited spec ({count(index.noSpecCount + index.unlandableCount)})</option>
         </select>
       </div>
 
@@ -430,9 +475,99 @@ function TrialFilters({
           checked={state.hasGate}
           onChange={e => onUpdate({ gate: e.target.checked ? "1" : undefined })}
         />
-        <span>Has key eligibility condition ({count(facets.gateCount)})</span>
+        <span>Has decision gate ({count(facets.gateCount)})</span>
       </label>
     </div>
+  );
+}
+
+function HeldPaperPreviewSection({
+  entry,
+  initialHeldPaper,
+}: {
+  entry: TrialSpecIndexEntry;
+  initialHeldPaper?: HeldPaperIndexPayload | null;
+}) {
+  const [heldPayload, setHeldPayload] = useState<HeldPaperIndexPayload | null>(initialHeldPaper ?? cachedHeldPaper);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    if (initialHeldPaper) {
+      setHeldPayload(initialHeldPaper);
+      return;
+    }
+    if (!entry.hv || heldPayload) return;
+    let cancelled = false;
+    loadHeldPaperIndex()
+      .then(data => {
+        if (!cancelled) setHeldPayload(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.hv, heldPayload, initialHeldPaper]);
+
+  if (!entry.hv) return null;
+  const items: HeldPaperSpecValue[] = heldPayload?.byTrial[entry.id] ?? [];
+
+  return (
+    <section className="section-block ts-held-section" data-testid="held-paper-preview">
+      <div className="section-label">Held paper-quoted values (research preview · {entry.hv})</div>
+      <div className="ts-held-disclaimer" role="note">
+        <strong>Failed audit bar (2.87% P1) — research preview.</strong> Shown for reader feedback only; audit-rejected
+        P1 items are excluded. These values do <strong>not</strong> drive eligibility filters or verdicts.
+      </div>
+      {loadFailed ? (
+        <p className="u-card-meta">Could not load held paper-quoted preview values.</p>
+      ) : !heldPayload ? (
+        <p className="u-card-meta">Loading held paper-quoted preview…</p>
+      ) : items.length === 0 ? null : (
+        <ul className="ts-held-list">
+          {items.map((item, idx) => {
+            const formatted = formatHeldPaperValue(item.value);
+            return (
+              <li key={`${item.path}-${idx}`} className="ts-held-item">
+                <div className="ts-held-item-top">
+                  <strong>{item.path}</strong>: <span>{formatted}</span>
+                  <span className="ts-badge is-preview">Failed audit bar (2.87% P1) — research preview</span>
+                  <a
+                    href={buildTrialSpecFeedbackUrl({
+                      trialId: entry.id,
+                      studyLabel: entry.label,
+                      nctId: entry.nct,
+                      path: item.path,
+                      tier: "Failed audit bar (2.87% P1) — research preview",
+                      value: formatted,
+                      quote: item.quote,
+                    })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ts-feedback-link"
+                  >
+                    Feedback
+                  </a>
+                </div>
+                {item.quote && (
+                  <div className="v3-family">
+                    “{item.quote}”{" "}
+                    {item.sourceUrl ? (
+                      <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="u-link">
+                        {item.sourceLabel}
+                      </a>
+                    ) : (
+                      <span>{item.sourceLabel}</span>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -440,12 +575,15 @@ function TrialSpecInspector({
   entry,
   cancerLabels,
   backHref,
+  initialHeldPaper,
 }: {
   entry: TrialSpecIndexEntry;
   cancerLabels: Record<string, string>;
   backHref: string;
+  initialHeldPaper?: HeldPaperIndexPayload | null;
 }) {
-  const spec = useQuery(api.getTrialSpec, { trialId: entry.id });
+  const isNoSpec = Boolean(entry.ss);
+  const spec = useQuery(api.getTrialSpec, isNoSpec ? "skip" : { trialId: entry.id });
 
   return (
     <div className="ts-inspector" data-testid="trial-spec-inspector">
@@ -468,14 +606,25 @@ function TrialSpecInspector({
               {entry.nct} <ExternalLink size={12} aria-hidden="true" />
             </a>
           )}
+          {entry.pmid && (
+            <a
+              href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(entry.pmid)}/`}
+              target="_blank"
+              rel="noreferrer"
+              className="u-link"
+            >
+              PMID {entry.pmid} <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
 
       <header className="ts-inspector-head">
         <div className="ts-inspector-kicker">
-          <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>
+          {entry.ak && <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>}
           {entry.phase && <span>· Phase {entry.phase}</span>}
           {entry.status && <span>· {STATUS_LABELS[entry.status] ?? entry.status}</span>}
+          {isNoSpec && <span className="ts-badge is-nospec">No audited spec</span>}
         </div>
         <h1>{entry.name}</h1>
         {entry.name !== entry.label && <div className="ts-inspector-sub">{entry.label}</div>}
@@ -490,108 +639,187 @@ function TrialSpecInspector({
         )}
       </header>
 
-      <section className="ts-summary-grid" aria-label="Stated limits overview">
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Age</span>
-          <span className={"ts-cell-v" + (entry.amin === undefined && entry.amax === undefined ? " is-unstated" : "")}>
-            {formatStatedAge(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">ECOG max</span>
-          <span className={"ts-cell-v" + (entry.ecog === undefined ? " is-unstated" : "")}>
-            {formatStatedEcog(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Kidney (CrCl)</span>
-          <span className={"ts-cell-v" + (entry.crcl === undefined ? " is-unstated" : "")}>
-            {formatStatedCrCl(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Heart (LVEF)</span>
-          <span className={"ts-cell-v" + (entry.lvef === undefined ? " is-unstated" : "")}>
-            {formatStatedLvef(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Brain / CNS</span>
-          <span className={"ts-cell-v" + (!entry.cns && !entry.lepto && !entry.pt?.includes("cns") ? " is-unstated" : "")}>
-            {formatStatedCns(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Operability</span>
-          <span className={"ts-cell-v" + (!entry.op && !entry.pt?.includes("surgery") ? " is-unstated" : "")}>
-            {formatStatedOperability(entry)}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Liver (Child-Pugh)</span>
-          <span className={"ts-cell-v" + (!entry.cp ? " is-unstated" : "")}>
-            {entry.cp ? `Child-Pugh ${entry.cp}` : "Not stated"}
-          </span>
-        </div>
-        <div className="ts-summary-cell">
-          <span className="ts-cell-k">Lung (prior ILD)</span>
-          <span className={"ts-cell-v" + (!entry.ild ? " is-unstated" : "")}>
-            {entry.ild === "excluded"
-              ? "Excluded"
-              : entry.ild === "excluded-if-active"
-                ? "Active excluded"
-                : entry.ild === "permitted"
-                  ? "Permitted"
-                  : "Not stated"}
-          </span>
-        </div>
-      </section>
-
-      {entry.wh && entry.wh.length > 0 && (
-        <div className="ts-withheld-note" role="note">
-          <strong>Withheld fields on this trial:</strong>{" "}
-          {entry.wh.map(d => DIMENSION_LABELS[d]).join(", ")}. Some values were withheld pending audit or shown only as
-          verbatim registry passages below; check the registry record directly.
-        </div>
-      )}
-
-      {spec === undefined ? (
-        <div className="loading" role="status">
-          Loading quoted protocol spec…
-        </div>
-      ) : spec === null ? (
-        <section className="u-card ts-fallback-card" data-testid="trial-spec-not-synced">
+      {isNoSpec ? (
+        <section className="u-card ts-fallback-card" data-testid="trial-spec-no-spec">
+          <div className="ts-held-item-top">
+            <span className="ts-badge is-nospec">No audited spec</span>
+            <a
+              href={buildTrialSpecFeedbackUrl({
+                trialId: entry.id,
+                studyLabel: entry.label,
+                nctId: entry.nct,
+                path: "spec",
+                tier: "No audited spec",
+                value: entry.ss,
+              })}
+              target="_blank"
+              rel="noreferrer"
+              className="ts-feedback-link"
+            >
+              Feedback
+            </a>
+          </div>
           <p>
-            <strong>Full spec not yet synced</strong> to the live database for this trial. The summary above reflects
-            the audited registry index ({entry.cv} copied · {entry.mv} extracted). Checked by a second model, not by a
-            clinician.
+            <strong>No audited spec available</strong> for this trial (
+            {entry.ss === "unlandable"
+              ? "no extracted values passed the audit release rules"
+              : "no ClinicalTrials.gov registry record was available to copy"}
+            ). This trial is excluded from stated-limit filter matches.
           </p>
-          {entry.bm && entry.bm.length > 0 && (
-            <p className="u-card-meta">
-              <strong>Stated biomarkers:</strong> {entry.bm.map(([m, r]) => `${m} (${r})`).join(", ")}
-            </p>
-          )}
-          {entry.pt && entry.pt.length > 0 && (
-            <p className="u-card-meta">
-              <strong>Registry passages present:</strong> {entry.pt.map(t => PASSAGE_TOPIC_LABELS[t]).join(", ")}
-            </p>
-          )}
-          {entry.nct && (
-            <p className="u-card-meta">
+          <p className="u-card-meta">
+            {entry.nct && (
+              <>
+                <a
+                  href={`https://clinicaltrials.gov/study/${encodeURIComponent(entry.nct)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="u-link"
+                >
+                  Check ClinicalTrials.gov ({entry.nct}) <ExternalLink size={12} aria-hidden="true" />
+                </a>{" "}
+              </>
+            )}
+            {entry.pmid && (
               <a
-                href={`https://clinicaltrials.gov/study/${encodeURIComponent(entry.nct)}`}
+                href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(entry.pmid)}/`}
                 target="_blank"
                 rel="noreferrer"
                 className="u-link"
               >
-                Read verbatim criteria on ClinicalTrials.gov ({entry.nct}) <ExternalLink size={12} aria-hidden="true" />
+                Linked paper PMID {entry.pmid} <ExternalLink size={12} aria-hidden="true" />
               </a>
-            </p>
-          )}
+            )}
+          </p>
         </section>
       ) : (
-        <TrialSpecSection trialSpec={spec} />
+        <>
+          {entry.hg === 1 && (
+            <section className="ts-gate-card" data-testid="trial-spec-gate-summary">
+              <div className="ts-gate-head">
+                <strong>Decision gate</strong>
+                <span className="ts-badge is-gate">
+                  {entry.gateClaims
+                    ? `Links ${entry.gateClaims} finding${entry.gateClaims === 1 ? "" : "s"}`
+                    : "Key eligibility rule"}
+                </span>
+              </div>
+              <div className="ts-gate-body">
+                Pivotal entry condition{entry.gatePath ? `: ${entry.gatePath}` : " recorded on this trial spec"}.
+              </div>
+            </section>
+          )}
+
+          <section className="ts-summary-grid" aria-label="Stated limits overview">
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Age</span>
+              <span
+                className={"ts-cell-v" + (entry.amin === undefined && entry.amax === undefined ? " is-unstated" : "")}
+              >
+                {formatStatedAge(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">ECOG max</span>
+              <span className={"ts-cell-v" + (entry.ecog === undefined ? " is-unstated" : "")}>
+                {formatStatedEcog(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Kidney (CrCl)</span>
+              <span className={"ts-cell-v" + (entry.crcl === undefined ? " is-unstated" : "")}>
+                {formatStatedCrCl(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Heart (LVEF)</span>
+              <span className={"ts-cell-v" + (entry.lvef === undefined ? " is-unstated" : "")}>
+                {formatStatedLvef(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Brain / CNS</span>
+              <span
+                className={"ts-cell-v" + (!entry.cns && !entry.lepto && !entry.pt?.includes("cns") ? " is-unstated" : "")}
+              >
+                {formatStatedCns(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Operability</span>
+              <span className={"ts-cell-v" + (!entry.op && !entry.pt?.includes("surgery") ? " is-unstated" : "")}>
+                {formatStatedOperability(entry)}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Liver (Child-Pugh)</span>
+              <span className={"ts-cell-v" + (!entry.cp ? " is-unstated" : "")}>
+                {entry.cp ? `Child-Pugh ${entry.cp}` : "Not stated"}
+              </span>
+            </div>
+            <div className="ts-summary-cell">
+              <span className="ts-cell-k">Lung (prior ILD)</span>
+              <span className={"ts-cell-v" + (!entry.ild ? " is-unstated" : "")}>
+                {entry.ild === "excluded"
+                  ? "Excluded"
+                  : entry.ild === "excluded-if-active"
+                    ? "Active excluded"
+                    : entry.ild === "permitted"
+                      ? "Permitted"
+                      : "Not stated"}
+              </span>
+            </div>
+          </section>
+
+          {entry.wh && entry.wh.length > 0 && (
+            <div className="ts-withheld-note" role="note">
+              <strong>Withheld fields on this trial:</strong>{" "}
+              {entry.wh.map(d => DIMENSION_LABELS[d]).join(", ")}. Some values were withheld pending audit or shown only
+              as verbatim registry passages below; check the registry record directly.
+            </div>
+          )}
+
+          {spec === undefined ? (
+            <div className="loading" role="status">
+              Loading quoted protocol spec…
+            </div>
+          ) : spec === null ? (
+            <section className="u-card ts-fallback-card" data-testid="trial-spec-not-synced">
+              <p>
+                <strong>Full spec not yet synced</strong> to the live database for this trial. The summary above
+                reflects the audited registry index ({entry.cv} copied · {entry.mv} extracted). Checked by a second
+                model, not by a clinician.
+              </p>
+              {entry.bm && entry.bm.length > 0 && (
+                <p className="u-card-meta">
+                  <strong>Stated biomarkers:</strong> {entry.bm.map(([m, r]) => `${m} (${r})`).join(", ")}
+                </p>
+              )}
+              {entry.pt && entry.pt.length > 0 && (
+                <p className="u-card-meta">
+                  <strong>Registry passages present:</strong> {entry.pt.map(t => PASSAGE_TOPIC_LABELS[t]).join(", ")}
+                </p>
+              )}
+              {entry.nct && (
+                <p className="u-card-meta">
+                  <a
+                    href={`https://clinicaltrials.gov/study/${encodeURIComponent(entry.nct)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="u-link"
+                  >
+                    Read verbatim criteria on ClinicalTrials.gov ({entry.nct}){" "}
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </p>
+              )}
+            </section>
+          ) : (
+            <TrialSpecSection trialSpec={spec} />
+          )}
+        </>
       )}
+
+      <HeldPaperPreviewSection entry={entry} initialHeldPaper={initialHeldPaper} />
     </div>
   );
 }
@@ -601,11 +829,13 @@ export function TrialSpecsExplorer({
   params,
   onNavigate,
   initialIndex,
+  initialHeldPaper,
 }: {
   trialId?: string;
   params: URLSearchParams;
   onNavigate: (dest: string, replace?: boolean) => void;
   initialIndex?: TrialSpecIndexPayload | null;
+  initialHeldPaper?: HeldPaperIndexPayload | null;
 }) {
   const [index, setIndex] = useState<TrialSpecIndexPayload | null>(initialIndex ?? cachedIndex);
   const [error, setError] = useState<string | null>(null);
@@ -681,7 +911,7 @@ export function TrialSpecsExplorer({
   const hasMore = visibleItems.length < result.items.length;
 
   const sidebarNode = (
-    <TrialFilters state={state} result={result} onUpdate={updateFilters} onReset={resetFilters} />
+    <TrialFilters state={state} index={index} result={result} onUpdate={updateFilters} onReset={resetFilters} />
   );
 
   const mobileNavNode = (
@@ -714,32 +944,35 @@ export function TrialSpecsExplorer({
 
       <div className="ts-list-head">
         <div className="ts-list-counts" data-testid="trial-specs-counts">
-          <strong>{count(result.items.length)}</strong> of {count(index.releasableCount)} audited trial specs
-          {result.hasNarrowingFilter && (
+          <strong>{count(result.items.length)}</strong> of {count(index.totalTrialsInCorpus)} corpus trials
+          {result.hasNarrowingFilter ? (
             <span className="ts-count-breakdown">
               {" "}
               ({count(result.matchedCount)} match stated limits
               {result.withheldCount > 0 && ` · ${count(result.withheldCount)} kept — value withheld`}
-              {state.includeNotStated && result.notStatedShownCount > 0 && ` · ${count(result.notStatedShownCount)} not stated`})
+              {state.includeNotStated &&
+                result.notStatedShownCount > 0 &&
+                ` · ${count(result.notStatedShownCount)} not stated`}
+              {result.noSpecExcludedByFilterCount > 0 &&
+                ` · ${count(result.noSpecExcludedByFilterCount)} no audited spec excluded`}
+              )
+            </span>
+          ) : (
+            <span className="ts-count-breakdown">
+              {" "}
+              ({count(index.releasableCount)} audited specs · {count(index.noSpecCount + index.unlandableCount)} no
+              audited spec)
             </span>
           )}
         </div>
         {result.hasNarrowingFilter && !state.includeNotStated && result.notStatedHiddenCount > 0 && (
           <div className="ts-unstated-note">
             {count(result.notStatedHiddenCount)} trials do not state a limit for an active filter (“Not stated”).{" "}
-            <button
-              type="button"
-              className="text-action"
-              onClick={() => updateFilters({ unstated: "1" })}
-            >
+            <button type="button" className="text-action" onClick={() => updateFilters({ unstated: "1" })}>
               Show them as “Not stated”
             </button>
           </div>
         )}
-        <div className="ts-corpus-note">
-          {count(index.noSpecCount + index.unlandableCount)} of {count(index.totalTrialsInCorpus)} corpus trials have no
-          audited spec ({count(index.noSpecCount)} no source/spec · {count(index.unlandableCount)} unlandable).
-        </div>
       </div>
 
       {visibleItems.length === 0 ? (
@@ -768,21 +1001,36 @@ export function TrialSpecsExplorer({
                   </div>
                   {entry.name !== entry.label && <div className="ts-row-name">{entry.name}</div>}
                   <div className="ts-row-meta">
-                    <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>
+                    {entry.ak && <span>{AUTHORITY_LABELS[entry.ak] ?? entry.ak}</span>}
                     {entry.phase && <span>· Phase {entry.phase}</span>}
                     {entry.status && <span>· {STATUS_LABELS[entry.status] ?? entry.status}</span>}
                     {entry.cancers.slice(0, 2).map(c => (
                       <span key={c}>· {index.cancerLabels[c] ?? c}</span>
                     ))}
                   </div>
-                  <div className="ts-row-limits">
-                    <span>Age: {formatStatedAge(entry)}</span>
-                    <span>ECOG: {formatStatedEcog(entry)}</span>
-                    <span>CrCl: {formatStatedCrCl(entry)}</span>
-                    {entry.lvef !== undefined && <span>LVEF: {formatStatedLvef(entry)}</span>}
-                  </div>
-                  {(matchKind === "withheld" || matchKind === "not-stated" || entry.hg) && (
+                  {entry.ss ? (
+                    <div className="ts-row-limits">
+                      <span>No audited spec available</span>
+                    </div>
+                  ) : (
+                    <div className="ts-row-limits">
+                      <span>Age: {formatStatedAge(entry)}</span>
+                      <span>ECOG: {formatStatedEcog(entry)}</span>
+                      <span>CrCl: {formatStatedCrCl(entry)}</span>
+                      {entry.lvef !== undefined && <span>LVEF: {formatStatedLvef(entry)}</span>}
+                    </div>
+                  )}
+                  {(matchKind === "withheld" ||
+                    matchKind === "not-stated" ||
+                    matchKind === "no-spec" ||
+                    entry.hg ||
+                    entry.hv) && (
                     <div className="ts-row-badges">
+                      {matchKind === "no-spec" && (
+                        <span className="ts-badge is-nospec" data-testid="no-spec-badge">
+                          No audited spec
+                        </span>
+                      )}
                       {matchKind === "withheld" && (
                         <span className="ts-badge is-withheld" data-testid="withheld-badge">
                           Withheld ({withheldDims.map(d => DIMENSION_LABELS[d]).join(", ")}) — check registry
@@ -793,7 +1041,10 @@ export function TrialSpecsExplorer({
                           Not stated ({notStatedDims.map(d => DIMENSION_LABELS[d]).join(", ")})
                         </span>
                       )}
-                      {entry.hg && <span className="ts-badge is-gate">Key eligibility gate</span>}
+                      {entry.hg && <span className="ts-badge is-gate">Decision gate</span>}
+                      {entry.hv ? (
+                        <span className="ts-badge is-preview">+{entry.hv} held paper preview</span>
+                      ) : null}
                     </div>
                   )}
                 </a>
@@ -818,7 +1069,12 @@ export function TrialSpecsExplorer({
   );
 
   const detailNode = selectedEntry ? (
-    <TrialSpecInspector entry={selectedEntry} cancerLabels={index.cancerLabels} backHref={backHref} />
+    <TrialSpecInspector
+      entry={selectedEntry}
+      cancerLabels={index.cancerLabels}
+      backHref={backHref}
+      initialHeldPaper={initialHeldPaper}
+    />
   ) : trialId ? (
     <PaneEmpty title="Trial spec not found">
       <code>{trialId}</code> does not have an audited protocol spec in this index.{" "}

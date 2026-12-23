@@ -26,9 +26,40 @@ export type TrialSpecIndexDimension =
 
 export type PassageTopic = "schedule" | "cns" | "surgery" | "testing";
 
+export type TrialSpecStatus = "no-spec" | "unlandable";
+
+export type TrialSpecTier =
+  | "Audited"
+  | "Verbatim passage"
+  | "Failed audit bar (2.87% P1) — research preview"
+  | "No audited spec";
+
+export type HeldPaperSpecValue = {
+  path: string;
+  value: unknown;
+  quote: string;
+  pmid?: string;
+  pmcid?: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  grade: "OK" | "P2";
+  tier: "held-paper-preview";
+};
+
+export type HeldPaperIndexPayload = {
+  version: 1;
+  generatedAt: string;
+  totalValues: number;
+  excludedP1Count: number;
+  excludedUngradedCount: number;
+  trialCount: number;
+  byTrial: Record<string, HeldPaperSpecValue[]>;
+};
+
 export type TrialSpecIndexEntry = {
   id: string;
   nct?: string;
+  pmid?: string;
   label: string;
   name: string;
   cancers: string[];
@@ -37,6 +68,7 @@ export type TrialSpecIndexEntry = {
   ak: string;
   gs: string;
   w: string;
+  ss?: TrialSpecStatus;
   amin?: number;
   amax?: number;
   ecog?: number;
@@ -58,6 +90,8 @@ export type TrialSpecIndexEntry = {
   mv: number;
   hv?: number;
   hg?: 1;
+  gatePath?: string;
+  gateClaims?: number;
 };
 
 export type TrialSpecIndexPayload = {
@@ -67,6 +101,8 @@ export type TrialSpecIndexPayload = {
   releasableCount: number;
   noSpecCount: number;
   unlandableCount: number;
+  heldPaperValueCount?: number;
+  heldPaperTrialCount?: number;
   cancerLabels: Record<string, string>;
   entries: TrialSpecIndexEntry[];
 };
@@ -76,9 +112,12 @@ export type OperabilityFilter = "" | "unresectable" | "operable-or-unresectable"
 export type HepaticFilter = "" | "A" | "B";
 export type PulmonaryFilter = "" | "excluded" | "excluded-if-active";
 
+export type SpecStatusFilter = "" | "audited" | "no-spec";
+
 export type TrialSpecsFilterState = {
   q: string;
   cancer: string;
+  specStatus: SpecStatusFilter;
   age?: number;
   ecog?: number;
   crcl?: number;
@@ -96,7 +135,7 @@ export type TrialSpecsFilterState = {
   includeNotStated: boolean;
 };
 
-export type TrialMatchKind = "matched" | "withheld" | "not-stated";
+export type TrialMatchKind = "matched" | "withheld" | "not-stated" | "no-spec";
 
 export type EvaluatedTrialEntry = {
   entry: TrialSpecIndexEntry;
@@ -113,6 +152,8 @@ export type TrialSpecsFilterResult = {
   withheldCount: number;
   notStatedShownCount: number;
   notStatedHiddenCount: number;
+  noSpecShownCount: number;
+  noSpecExcludedByFilterCount: number;
   hasNarrowingFilter: boolean;
   facets: {
     cancers: FacetBucket[];
@@ -200,9 +241,13 @@ export function parseTrialSpecsParams(params: URLSearchParams): TrialSpecsFilter
       ? passageRaw
       : "";
 
+  const specRaw = params.get("spec") ?? "";
+  const specStatus: SpecStatusFilter = specRaw === "audited" || specRaw === "no-spec" ? specRaw : "";
+
   return {
     q: params.get("q") ?? "",
     cancer: params.get("cancer") ?? "",
+    specStatus,
     age: parseOptionalNumber(params.get("age"), 0, 120),
     ecog: parseOptionalNumber(params.get("ecog"), 0, 4),
     crcl: parseOptionalNumber(params.get("crcl"), 1, 300),
@@ -240,6 +285,7 @@ export function hasAnyTrialFilter(state: TrialSpecsFilterState): boolean {
     hasActiveNarrowingFilter(state) ||
     state.q.trim() !== "" ||
     state.cancer !== "" ||
+    state.specStatus !== "" ||
     state.cns === "has-passage" ||
     state.operability === "has-passage" ||
     state.authority !== "" ||
@@ -347,6 +393,8 @@ function checkBiomarker(entry: TrialSpecIndexEntry, biomarker: string): DimCheck
 }
 
 function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterState, cancerLabels: Record<string, string>): boolean {
+  if (state.specStatus === "audited" && entry.ss) return false;
+  if (state.specStatus === "no-spec" && !entry.ss) return false;
   if (state.cancer && !entry.cancers.includes(state.cancer)) return false;
   if (state.authority && entry.ak !== state.authority) return false;
   if (state.phase && entry.phase !== state.phase) return false;
@@ -383,9 +431,21 @@ export function evaluateTrialSpecEntry(
   entry: TrialSpecIndexEntry,
   state: TrialSpecsFilterState,
   cancerLabels: Record<string, string>,
-): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean } {
+): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean; excludedNoSpec: boolean } {
   if (!matchesMetadata(entry, state, cancerLabels)) {
-    return { evaluated: null, hiddenNotStated: false };
+    return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false };
+  }
+
+  // Trials without an audited spec NEVER match stated-limit narrowing filters (safety invariant).
+  if (entry.ss) {
+    if (hasActiveNarrowingFilter(state)) {
+      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: true };
+    }
+    return {
+      evaluated: { entry, matchKind: "no-spec", withheldDims: [], notStatedDims: [] },
+      hiddenNotStated: false,
+      excludedNoSpec: false,
+    };
   }
 
   const checks: [TrialSpecIndexDimension, DimCheck][] = [];
@@ -404,7 +464,7 @@ export function evaluateTrialSpecEntry(
 
   for (const [dim, outcome] of checks) {
     if (outcome === "fail") {
-      return { evaluated: null, hiddenNotStated: false };
+      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false };
     }
     if (outcome === "withheld") withheldDims.push(dim);
     else if (outcome === "not-stated") notStatedDims.push(dim);
@@ -412,13 +472,14 @@ export function evaluateTrialSpecEntry(
 
   // If any active narrowing filter was not stated (and not withheld), only include when user opted in.
   if (notStatedDims.length > 0 && withheldDims.length === 0 && !state.includeNotStated) {
-    return { evaluated: null, hiddenNotStated: true };
+    return { evaluated: null, hiddenNotStated: true, excludedNoSpec: false };
   }
   if (notStatedDims.length > 0 && withheldDims.length > 0 && !state.includeNotStated) {
     // Still retain because at least one narrowing dimension was withheld — never hide a trial due to a withheld value.
     return {
       evaluated: { entry, matchKind: "withheld", withheldDims, notStatedDims },
       hiddenNotStated: false,
+      excludedNoSpec: false,
     };
   }
 
@@ -428,6 +489,7 @@ export function evaluateTrialSpecEntry(
   return {
     evaluated: { entry, matchKind, withheldDims, notStatedDims },
     hiddenNotStated: false,
+    excludedNoSpec: false,
   };
 }
 
@@ -439,7 +501,9 @@ export function filterAndCountTrialSpecs(
   const matched: EvaluatedTrialEntry[] = [];
   const withheld: EvaluatedTrialEntry[] = [];
   const notStated: EvaluatedTrialEntry[] = [];
+  const noSpec: EvaluatedTrialEntry[] = [];
   let notStatedHiddenCount = 0;
+  let noSpecExcludedByFilterCount = 0;
 
   // Compute facets across the metadata-filtered base (or full corpus when no metadata filters) so counts are intuitive.
   const cancerCounts = new Map<string, number>();
@@ -467,7 +531,11 @@ export function filterAndCountTrialSpecs(
   let gateCount = 0;
 
   for (const entry of entries) {
-    const { evaluated, hiddenNotStated } = evaluateTrialSpecEntry(entry, state, cancerLabels);
+    const { evaluated, hiddenNotStated, excludedNoSpec } = evaluateTrialSpecEntry(entry, state, cancerLabels);
+    if (excludedNoSpec) {
+      noSpecExcludedByFilterCount++;
+      continue;
+    }
     if (hiddenNotStated) {
       notStatedHiddenCount++;
       continue;
@@ -476,6 +544,7 @@ export function filterAndCountTrialSpecs(
 
     if (evaluated.matchKind === "matched") matched.push(evaluated);
     else if (evaluated.matchKind === "withheld") withheld.push(evaluated);
+    else if (evaluated.matchKind === "no-spec") noSpec.push(evaluated);
     else notStated.push(evaluated);
 
     // Accumulate facet counts from surviving rows
@@ -513,7 +582,7 @@ export function filterAndCountTrialSpecs(
         }
       }
     }
-    authorityCounts.set(entry.ak, (authorityCounts.get(entry.ak) ?? 0) + 1);
+    if (entry.ak) authorityCounts.set(entry.ak, (authorityCounts.get(entry.ak) ?? 0) + 1);
     if (entry.phase) phaseCounts.set(entry.phase, (phaseCounts.get(entry.phase) ?? 0) + 1);
     if (entry.status) statusCounts.set(entry.status, (statusCounts.get(entry.status) ?? 0) + 1);
     if (entry.pt) {
@@ -529,11 +598,13 @@ export function filterAndCountTrialSpecs(
       .map(([value, count]) => ({ value, label: labelFn(value), count }));
 
   return {
-    items: [...matched, ...withheld, ...notStated],
+    items: [...matched, ...withheld, ...notStated, ...noSpec],
     matchedCount: matched.length,
     withheldCount: withheld.length,
     notStatedShownCount: notStated.length,
     notStatedHiddenCount,
+    noSpecShownCount: noSpec.length,
+    noSpecExcludedByFilterCount,
     hasNarrowingFilter: hasActiveNarrowingFilter(state),
     facets: {
       cancers: sortBuckets(cancerCounts, k => cancerLabels[k] ?? k, 120),
@@ -617,4 +688,53 @@ export function formatStatedOperability(entry: TrialSpecIndexEntry): string {
   if (entry.pt?.includes("surgery")) return "See surgery registry passage";
   if (entry.wh?.includes("operability")) return "Withheld — check registry";
   return "Not stated";
+}
+
+
+/** Pre-filled public feedback link for a single trial-spec value, passage, or missing spec. */
+export function buildTrialSpecFeedbackUrl(opts: {
+  trialId: string;
+  studyLabel?: string;
+  nctId?: string | null;
+  path: string;
+  tier: TrialSpecTier;
+  value?: string;
+  quote?: string;
+}): string {
+  const title = `[Trial spec feedback] ${opts.studyLabel || opts.trialId} · ${opts.path}`;
+  const lines = [
+    `Trial ID: \`${opts.trialId}\``,
+    opts.nctId ? `NCT ID: ${opts.nctId}` : null,
+    `Field / path: \`${opts.path}\``,
+    `Trust tier: ${opts.tier}`,
+    opts.value ? `Displayed value: ${opts.value}` : null,
+    opts.quote ? `Source quote: "${opts.quote.slice(0, 300)}"` : null,
+    "",
+    "What looks wrong or missing?",
+    "- ",
+  ].filter((l): l is string => l !== null);
+  const qs = new URLSearchParams({
+    title,
+    body: lines.join("\n"),
+    labels: "trial-spec-feedback",
+  });
+  return `https://github.com/jasonLaster/OnCo/issues/new?${qs.toString()}`;
+}
+
+/** Compact readable formatter for held paper-quoted preview values (display only). */
+export function formatHeldPaperValue(value: unknown): string {
+  if (value === null || value === undefined) return "Not stated";
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map(v => formatHeldPaperValue(v)).join(", ");
+  }
+  if (typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v !== undefined && v !== null)
+      .map(([k, v]) => `${k}: ${formatHeldPaperValue(v)}`)
+      .join(" · ");
+  }
+  return String(value);
 }

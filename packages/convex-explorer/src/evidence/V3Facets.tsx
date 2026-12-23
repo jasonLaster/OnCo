@@ -1,5 +1,6 @@
 import type { Fields, Json, ResultFacets, TrialSpecRecord, TrialSpecValue } from "../api";
 import { passageSectionLine } from "./passageSection";
+import { buildTrialSpecFeedbackUrl } from "./trialSpecsModel";
 import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
@@ -494,8 +495,27 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
               <li key={`${item.path}-${idx}`}>
                 <div>
                   <strong>{specFieldLabel(item.path)}</strong>: {formatted}{" "}
+                  <span className="v3-chip is-decided" title="Passed 2% audit bar">
+                    Audited
+                  </span>{" "}
                   <Chip chip={fillMethodChip(item.fillMethod)} />
-                  {item.section && <span className="v3-chip is-plain">{item.section}</span>}
+                  {item.section && <span className="v3-chip is-plain">{item.section}</span>}{" "}
+                  <a
+                    href={buildTrialSpecFeedbackUrl({
+                      trialId: trialSpec.trialId,
+                      studyLabel: trialSpec.studyLabel,
+                      nctId: trialSpec.nctId,
+                      path: item.path,
+                      tier: "Audited",
+                      value: formatted,
+                      quote: item.quote,
+                    })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ts-feedback-link"
+                  >
+                    Feedback
+                  </a>
                 </div>
                 {item.quote && (
                   <div className="v3-family">
@@ -525,8 +545,23 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                   <div className="v3-passage-head">
                     <strong>{p.heading}</strong>
                     <span className="v3-chip is-decided" title="Copied directly from ClinicalTrials.gov registry text">
-                      Quoted from registry
+                      Verbatim passage
                     </span>
+                    <a
+                      href={buildTrialSpecFeedbackUrl({
+                        trialId: trialSpec.trialId,
+                        studyLabel: trialSpec.studyLabel,
+                        nctId: trialSpec.nctId,
+                        path: `passage:${p.topic}`,
+                        tier: "Verbatim passage",
+                        quote: p.text,
+                      })}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ts-feedback-link"
+                    >
+                      Feedback
+                    </a>
                   </div>
                   {secLine && <div className="v3-passage-meta">{secLine}</div>}
                   {p.leadIns.length > 0 && (

@@ -143,6 +143,7 @@ describe("trial-specs build-index", () => {
         { trialId: "trial-alpha", path: "fitness.ageMin", value: 18, quote: "Age >= 18 years", src: "registry", code: true },
         { trialId: "trial-alpha", path: "fitness.ecogMax", value: 1, quote: "ECOG 0-1", src: "registry", code: false },
         { trialId: "trial-alpha", path: "renal.minCrCl", value: 45, quote: "CrCl >= 45 mL/min", src: "paper", code: false },
+        { trialId: "trial-alpha", path: "enrolled.medianAge", value: 99, quote: "Bad P1 quote", src: "paper", code: false },
         {
           trialId: "trial-alpha",
           path: "cns.policy",
@@ -155,20 +156,29 @@ describe("trial-specs build-index", () => {
       writeFileSync(join(waveDir, "items.json"), JSON.stringify(items));
       writeFileSync(
         join(waveDir, "audit.json"),
-        JSON.stringify({ items: items.map(i => ({ ...i, grade: "OK" })) }),
+        JSON.stringify({
+          items: items.map(i => ({ ...i, grade: i.path === "enrolled.medianAge" ? "P1" : "OK" })),
+        }),
+      );
+      // Add a second trial with no spec to verify all corpus trials are indexed
+      writeFileSync(
+        join(waveDir, "in", "trial-nospec.json"),
+        JSON.stringify({ trialId: "trial-nospec", name: "No Spec Trial", stratum: "no-registry", checkedOn: "2026-12-23" }),
       );
 
-      const index = buildTrialSpecsIndex({
+      const { index, heldPaper } = buildTrialSpecsIndex({
         wavesDir: join(root, "waves"),
         auditRoots: [root],
         editionDir,
         generatedAt: "2026-12-23",
       });
 
+      expect(index.totalTrialsInCorpus).toBe(2);
       expect(index.releasableCount).toBe(1);
+      expect(index.noSpecCount).toBe(1);
+      expect(index.entries).toHaveLength(2);
       expect(index.cancerLabels).toEqual({ nsclc: "Non-small-cell lung cancer" });
-      const row = index.entries[0]!;
-      expect(row.id).toBe("trial-alpha");
+      const row = index.entries.find(e => e.id === "trial-alpha")!;
       expect(row.amin).toBe(18);
       expect(row.ecog).toBe(1);
       // Held paper-quoted renal value MUST NOT leak into crcl, and MUST be recorded in wh
@@ -176,7 +186,14 @@ describe("trial-specs build-index", () => {
       // Withheld conditional CNS policy MUST NOT leak into cns, and MUST be recorded in wh
       expect(row.cns).toBeUndefined();
       expect(row.wh).toEqual(["cns", "renal"]);
+      // Only the OK paper-quoted value survives into heldPaper preview; the P1-rejected one is strictly excluded
       expect(row.hv).toBe(1);
+      expect(heldPaper.totalValues).toBe(1);
+      expect(heldPaper.excludedP1Count).toBe(1);
+      expect(heldPaper.byTrial["trial-alpha"]?.map(v => v.path)).toEqual(["renal.minCrCl"]);
+      // No-spec trial is present with explicit ss: "no-spec"
+      const noSpec = index.entries.find(e => e.id === "trial-nospec")!;
+      expect(noSpec.ss).toBe("no-spec");
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

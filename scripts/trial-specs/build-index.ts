@@ -1,16 +1,15 @@
 /**
- * Build a compact, static derived index of audited, releasable trial protocol specs for the OnCo Explorer (`/trials`).
- *
- * Uses the exact same release rules as `scripts/trial-specs/export.ts` (`buildTrialSpecRow`):
- *   - Never leaks held paper-quoted model values, P1-rejected values, or withheld class verdicts.
- *   - Records which filterable dimensions were withheld per trial (either a held paper-quoted model value
- *     or a withheld/omitted registry passage) so narrowing filters in the Explorer never silently hide a trial
- *     whose value was withheld.
+ * Build compact, static derived indexes of trial protocol specs for the OnCo Explorer (`/trials`):
+ *   1. `trial-specs-index.json` — all 7,287 corpus trials (7,113 releasable audited specs + 174 no-spec/unlandable
+ *      trials with explicit `ss: "no-spec" | "unlandable"` status), using the exact `buildTrialSpecRow` release rules.
+ *   2. `trial-specs-held-paper.json` — held paper-quoted model values from waves 1–3, strictly EXCLUDING any item
+ *      judged P1 wrong by any audit, for research-preview display & feedback only (never drives eligibility filtering).
  *
  * Usage:
  *   node_modules/.bin/tsx scripts/trial-specs/build-index.ts \
  *     --waves ~/onco-evals/trial-specs/waves \
  *     --out packages/convex-explorer/public/data/trial-specs-index.json \
+ *     --held-out packages/convex-explorer/public/data/trial-specs-held-paper.json \
  *     [--edition-dir PATH]
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -23,6 +22,7 @@ import {
   buildTrialSpecRow,
   classifyValue,
   collectRejectedAcrossAudits,
+  semanticValueKey,
   valueKey,
   type GradedValue,
   type SpecFile,
@@ -45,9 +45,12 @@ export type TrialSpecIndexDimension =
   | "stage"
   | "schedule";
 
+export type TrialSpecStatus = "no-spec" | "unlandable";
+
 export type TrialSpecIndexEntry = {
   id: string;
   nct?: string;
+  pmid?: string;
   label: string;
   name: string;
   cancers: string[];
@@ -56,6 +59,8 @@ export type TrialSpecIndexEntry = {
   ak: string;
   gs: string;
   w: string;
+  /** Absent when releasable/audited; set for the 174 trials without a usable audited spec. */
+  ss?: TrialSpecStatus;
   amin?: number;
   amax?: number;
   ecog?: number;
@@ -75,8 +80,11 @@ export type TrialSpecIndexEntry = {
   wh?: TrialSpecIndexDimension[];
   cv: number;
   mv: number;
+  /** Count of surviving held paper-quoted preview values (audit P1 excluded). */
   hv?: number;
   hg?: 1;
+  gatePath?: string;
+  gateClaims?: number;
 };
 
 export type TrialSpecIndexPayload = {
@@ -86,13 +94,38 @@ export type TrialSpecIndexPayload = {
   releasableCount: number;
   noSpecCount: number;
   unlandableCount: number;
+  heldPaperValueCount: number;
+  heldPaperTrialCount: number;
   cancerLabels: Record<string, string>;
   entries: TrialSpecIndexEntry[];
+};
+
+export type HeldPaperSpecValue = {
+  path: string;
+  value: unknown;
+  quote: string;
+  pmid?: string;
+  pmcid?: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  grade: "OK" | "P2";
+  tier: "held-paper-preview";
+};
+
+export type HeldPaperIndexPayload = {
+  version: 1;
+  generatedAt: string;
+  totalValues: number;
+  excludedP1Count: number;
+  excludedUngradedCount: number;
+  trialCount: number;
+  byTrial: Record<string, HeldPaperSpecValue[]>;
 };
 
 export type TrialEntityMeta = {
   id: string;
   name?: string;
+  nct?: string;
   cancers?: string[];
   phase?: string;
   status?: string;
@@ -147,11 +180,66 @@ export function collectWithheldDimensions(
   return [...dims].sort();
 }
 
+/** Collect held paper-quoted values for research preview, strictly excluding any P1 audit-rejected or ungraded items. */
+export function collectHeldPaperPreviewValues(
+  trialValues: Value[],
+  grades: Map<string, string>,
+  rejectedInAnyAudit: Set<string>,
+  specFile: SpecFile | undefined,
+  input: Input | undefined,
+): { items: HeldPaperSpecValue[]; excludedP1: number; excludedUngraded: number } {
+  const items: HeldPaperSpecValue[] = [];
+  let excludedP1 = 0;
+  let excludedUngraded = 0;
+  const seen = new Set<string>();
+  const sources = specFile?.spec?.sources ?? [];
+
+  for (const v of trialValues) {
+    if (v.src !== "paper") continue;
+    const grade = grades.get(valueKey(v));
+    const semKey = semanticValueKey(v);
+    if (grade === "P1" || rejectedInAnyAudit.has(semKey)) {
+      excludedP1++;
+      continue;
+    }
+    if (grade !== "OK" && grade !== "P2") {
+      excludedUngraded++;
+      continue;
+    }
+    if (seen.has(semKey)) continue;
+    seen.add(semKey);
+
+    const matchedSrc = sources.find(s => s.text === v.quote && !s.url.startsWith("https://clinicaltrials.gov/"));
+    const pmid = input?.paper?.pmid;
+    const pmcid = input?.paper?.pmcid;
+    const sourceUrl =
+      matchedSrc?.url ||
+      (pmid ? `https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pmid)}/` : "");
+    const sourceLabel =
+      matchedSrc?.label ||
+      (pmid ? `PMID ${pmid}` : input?.paper?.title || "Linked paper");
+
+    items.push({
+      path: v.path,
+      value: v.value,
+      quote: v.quote,
+      ...(pmid ? { pmid } : {}),
+      ...(pmcid ? { pmcid } : {}),
+      sourceLabel,
+      sourceUrl,
+      grade,
+      tier: "held-paper-preview",
+    });
+  }
+
+  return { items, excludedP1, excludedUngraded };
+}
+
 function loadEntityMeta(editionDir?: string): {
   trialsById: Map<string, TrialEntityMeta>;
   cancerLabels: Map<string, string>;
 } {
-  let entities: { id: string; kind: string; name?: string; cancers?: string[]; phase?: string; status?: string }[] = [];
+  let entities: { id: string; kind: string; name?: string; nct?: string; cancers?: string[]; phase?: string; status?: string }[] = [];
   if (editionDir) {
     const entitiesFile = join(editionDir, "entities.json");
     if (existsSync(entitiesFile)) {
@@ -170,6 +258,7 @@ function loadEntityMeta(editionDir?: string): {
       trialsById.set(e.id, {
         id: e.id,
         name: e.name,
+        nct: e.nct,
         cancers: Array.isArray(e.cancers) ? e.cancers : [],
         phase: e.phase,
         status: e.status,
@@ -186,7 +275,7 @@ export function buildTrialSpecsIndex(opts: {
   auditRoots?: string[];
   editionDir?: string;
   generatedAt?: string;
-}): TrialSpecIndexPayload {
+}): { index: TrialSpecIndexPayload; heldPaper: HeldPaperIndexPayload } {
   const waveNames = readdirSync(opts.wavesDir)
     .filter(d => /^wave\d+$/.test(d))
     .sort();
@@ -194,9 +283,14 @@ export function buildTrialSpecsIndex(opts: {
   const { trialsById, cancerLabels: allCancerLabels } = loadEntityMeta(opts.editionDir);
 
   let totalTrialsInCorpus = 0;
+  let releasableCount = 0;
   let noSpecCount = 0;
   let unlandableCount = 0;
+  let totalHeldValues = 0;
+  let totalExcludedP1 = 0;
+  let totalExcludedUngraded = 0;
   const entries: TrialSpecIndexEntry[] = [];
+  const heldByTrial: Record<string, HeldPaperSpecValue[]> = {};
   const usedCancers = new Set<string>();
 
   for (const wave of waveNames) {
@@ -234,12 +328,46 @@ export function buildTrialSpecsIndex(opts: {
       const inPath = join(inDir, `${trialId}.json`);
       const specPath = join(specDir, `${trialId}.json`);
       const input = existsSync(inPath) ? (JSON.parse(readFileSync(inPath, "utf8")) as Input) : undefined;
-      if (!existsSync(specPath)) {
+      const specFile = existsSync(specPath) ? (JSON.parse(readFileSync(specPath, "utf8")) as SpecFile) : undefined;
+      const trialValues = itemsByTrial.get(trialId) ?? [];
+
+      const held = collectHeldPaperPreviewValues(trialValues, grades, rejectedInAnyAudit, specFile, input);
+      totalExcludedP1 += held.excludedP1;
+      totalExcludedUngraded += held.excludedUngraded;
+      if (held.items.length > 0) {
+        heldByTrial[trialId] = held.items;
+        totalHeldValues += held.items.length;
+      }
+
+      const meta = trialsById.get(trialId);
+      const cancers = meta?.cancers ?? [];
+      for (const c of cancers) usedCancers.add(c);
+      const pmid = input?.paper?.pmid;
+
+      if (!specFile) {
         noSpecCount++;
+        const nct = input?.registry?.nct || meta?.nct;
+        const label = input?.name || meta?.name || trialId;
+        entries.push({
+          id: trialId,
+          ...(nct ? { nct } : {}),
+          ...(pmid ? { pmid } : {}),
+          label,
+          name: meta?.name || label,
+          cancers,
+          ...(meta?.phase ? { phase: meta.phase } : {}),
+          ...(meta?.status ? { status: meta.status } : {}),
+          ak: "",
+          gs: "",
+          w: wave,
+          ss: "no-spec",
+          cv: 0,
+          mv: 0,
+          ...(held.items.length > 0 ? { hv: held.items.length } : {}),
+        });
         continue;
       }
-      const specFile = JSON.parse(readFileSync(specPath, "utf8")) as SpecFile;
-      const trialValues = itemsByTrial.get(trialId) ?? [];
+
       const res = buildTrialSpecRow(trialId, wave, specFile, trialValues, grades, {
         rejectedInAnyAudit,
         input,
@@ -248,15 +376,31 @@ export function buildTrialSpecsIndex(opts: {
       if (res.status === "skipped") {
         if (res.reason === "no-spec") noSpecCount++;
         else unlandableCount++;
+        const nct = specFile.spec?.nctId || input?.registry?.nct || meta?.nct;
+        const label = specFile.spec?.studyLabel || input?.name || meta?.name || trialId;
+        entries.push({
+          id: trialId,
+          ...(nct ? { nct } : {}),
+          ...(pmid ? { pmid } : {}),
+          label,
+          name: meta?.name || label,
+          cancers,
+          ...(meta?.phase ? { phase: meta.phase } : {}),
+          ...(meta?.status ? { status: meta.status } : {}),
+          ak: specFile.spec?.authorityKind ?? "",
+          gs: specFile.spec?.gateStrength ?? "",
+          w: wave,
+          ss: res.reason,
+          cv: 0,
+          mv: 0,
+          ...(held.items.length > 0 ? { hv: held.items.length } : {}),
+        });
         continue;
       }
 
+      releasableCount++;
       const { payload } = res;
       const s = payload.spec;
-      const meta = trialsById.get(payload.trialId);
-      const cancers = meta?.cancers ?? [];
-      for (const c of cancers) usedCancers.add(c);
-
       const passageTopics = payload.passages?.length
         ? ([...new Set(payload.passages.map(p => p.topic))].sort() as PassageTopic[])
         : undefined;
@@ -270,10 +414,13 @@ export function buildTrialSpecsIndex(opts: {
         s.diseaseGates?.operability?.requirement === "operable-or-unresectable"
           ? s.diseaseGates.operability.requirement
           : undefined;
+      const gatePath = payload.gate?.reversalTriggers?.[0]?.condition?.path;
+      const gateClaims = payload.gate?.claimIds?.length;
 
-      const entry: TrialSpecIndexEntry = {
+      entries.push({
         id: payload.trialId,
         ...(payload.nctId ? { nct: payload.nctId } : {}),
+        ...(pmid ? { pmid } : {}),
         label: payload.studyLabel,
         name: meta?.name || payload.studyLabel,
         cancers,
@@ -301,10 +448,11 @@ export function buildTrialSpecsIndex(opts: {
         ...(withheldDims.length ? { wh: withheldDims } : {}),
         cv: payload.summary.codeCopied,
         mv: payload.summary.registryModel,
-        ...(payload.summary.heldPaperModel > 0 ? { hv: payload.summary.heldPaperModel } : {}),
+        ...(held.items.length > 0 ? { hv: held.items.length } : {}),
         ...(payload.gate ? { hg: 1 as const } : {}),
-      };
-      entries.push(entry);
+        ...(gatePath ? { gatePath } : {}),
+        ...(gateClaims ? { gateClaims } : {}),
+      });
     }
   }
 
@@ -315,41 +463,68 @@ export function buildTrialSpecsIndex(opts: {
     cancerLabels[c] = allCancerLabels.get(c) ?? c;
   }
 
+  const generatedAt = opts.generatedAt ?? new Date().toISOString().slice(0, 10);
+  const heldPaperTrialCount = Object.keys(heldByTrial).length;
+
   return {
-    version: 1,
-    generatedAt: opts.generatedAt ?? new Date().toISOString().slice(0, 10),
-    totalTrialsInCorpus,
-    releasableCount: entries.length,
-    noSpecCount,
-    unlandableCount,
-    cancerLabels,
-    entries,
+    index: {
+      version: 1,
+      generatedAt,
+      totalTrialsInCorpus,
+      releasableCount,
+      noSpecCount,
+      unlandableCount,
+      heldPaperValueCount: totalHeldValues,
+      heldPaperTrialCount,
+      cancerLabels,
+      entries,
+    },
+    heldPaper: {
+      version: 1,
+      generatedAt,
+      totalValues: totalHeldValues,
+      excludedP1Count: totalExcludedP1,
+      excludedUngradedCount: totalExcludedUngraded,
+      trialCount: heldPaperTrialCount,
+      byTrial: heldByTrial,
+    },
   };
 }
 
 function main() {
   const wavesDir = resolve(arg("waves", join(homedir(), "onco-evals/trial-specs/waves")));
   const outPath = resolve(arg("out", "packages/convex-explorer/public/data/trial-specs-index.json"));
+  const heldOutPath = resolve(arg("held-out", "packages/convex-explorer/public/data/trial-specs-held-paper.json"));
   const editionDirArg = arg("edition-dir", "");
-  const index = buildTrialSpecsIndex({
+  const { index, heldPaper } = buildTrialSpecsIndex({
     wavesDir,
     editionDir: editionDirArg ? resolve(editionDirArg) : undefined,
   });
-  const json = JSON.stringify(index);
+
+  const indexJson = JSON.stringify(index);
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, json);
-  const gzBytes = gzipSync(json).length;
+  writeFileSync(outPath, indexJson);
+
+  const heldJson = JSON.stringify(heldPaper);
+  mkdirSync(dirname(heldOutPath), { recursive: true });
+  writeFileSync(heldOutPath, heldJson);
+
   console.log({
     outPath,
     totalTrialsInCorpus: index.totalTrialsInCorpus,
+    entriesCount: index.entries.length,
     releasableCount: index.releasableCount,
     noSpecCount: index.noSpecCount,
     unlandableCount: index.unlandableCount,
-    cancers: Object.keys(index.cancerLabels).length,
-    rawBytes: json.length,
-    rawMB: (json.length / 1024 / 1024).toFixed(2),
-    gzipBytes: gzBytes,
-    gzipKB: (gzBytes / 1024).toFixed(1),
+    indexRawMB: (indexJson.length / 1024 / 1024).toFixed(2),
+    indexGzipKB: (gzipSync(indexJson).length / 1024).toFixed(1),
+    heldOutPath,
+    heldValues: heldPaper.totalValues,
+    heldTrials: heldPaper.trialCount,
+    heldExcludedP1: heldPaper.excludedP1Count,
+    heldExcludedUngraded: heldPaper.excludedUngradedCount,
+    heldRawKB: (heldJson.length / 1024).toFixed(1),
+    heldGzipKB: (gzipSync(heldJson).length / 1024).toFixed(1),
   });
 }
 

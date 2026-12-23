@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildTrialSpecFeedbackUrl,
   evaluateTrialSpecEntry,
   filterAndCountTrialSpecs,
   formatStatedAge,
@@ -159,5 +160,43 @@ describe("trialSpecsModel clinical safety and filtering", () => {
       ["cns", 1],
       ["surgery", 1],
     ]);
+  });
+
+  it("includes no-spec trials unfiltered, excludes them from narrowing filters, and builds pre-filled feedback URLs", () => {
+    const noSpecEntry: TrialSpecIndexEntry = {
+      id: "t-nospec",
+      nct: "NCT00000099",
+      label: "NOSPEC-99",
+      name: "Trial without audited spec",
+      cancers: ["nsclc"],
+      ak: "",
+      gs: "",
+      w: "wave05",
+      ss: "no-spec",
+      cv: 0,
+      mv: 0,
+    };
+    const all = [...sampleEntries, noSpecEntry];
+
+    const unfiltered = filterAndCountTrialSpecs(all, parseTrialSpecsParams(new URLSearchParams()), CANCER_LABELS);
+    expect(unfiltered.noSpecShownCount).toBe(1);
+    expect(unfiltered.items.some(i => i.entry.id === "t-nospec" && i.matchKind === "no-spec")).toBe(true);
+
+    const narrowed = filterAndCountTrialSpecs(all, parseTrialSpecsParams(new URLSearchParams("ecog=1&unstated=1")), CANCER_LABELS);
+    expect(narrowed.noSpecExcludedByFilterCount).toBe(1);
+    expect(narrowed.items.some(i => i.entry.id === "t-nospec")).toBe(false);
+
+    const fb = buildTrialSpecFeedbackUrl({
+      trialId: "impower110",
+      studyLabel: "IMpower110",
+      nctId: "NCT02409342",
+      path: "enrolled.medianAge",
+      tier: "Failed audit bar (2.87% P1) — research preview",
+      value: "64",
+    });
+    expect(fb).toContain("https://github.com/jasonLaster/OnCo/issues/new?");
+    expect(fb).toContain("impower110");
+    expect(fb).toContain("enrolled.medianAge");
+    expect(fb).toContain("2.87%25+P1");
   });
 });

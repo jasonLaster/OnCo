@@ -50,6 +50,7 @@ import {
   stepToAtlasNodeKey,
 } from "./evalTraceModel";
 import { ArgumentFlow } from "./GraphView";
+import { Combobox, matchOptions } from "./Combobox";
 import { ClaimsDirectory, LedgerList } from "./Ledger";
 import { parseEvidenceParams as claimsState } from "./model";
 import { Inspector } from "./Inspector";
@@ -2057,5 +2058,28 @@ describe("claims directory layout", () => {
     expect(main).toContain("Stage · III");
     expect(main).toContain("1–40 of 80");
     expect(html).toContain('aria-controls="claims-mobile-filters"');
+  });
+});
+
+describe("claims filter typeahead", () => {
+  const cancers = [
+    { value: "nsclc", label: "Non-small-cell lung cancer", count: 3 },
+    { value: "sclc", label: "Small-cell lung cancer", count: 2 },
+    { value: "waldenstrom", label: "Waldenström macroglobulinaemia", count: 1 },
+  ];
+  it("matches words in the label or slug, ignores accents and puts prefix hits first", () => {
+    const values = (q: string) => matchOptions(cancers, q).map(o => o.value);
+    expect(values("")).toEqual(["nsclc", "sclc", "waldenstrom"]);
+    expect(values("small-cell lung")).toEqual(["sclc", "nsclc"]);
+    expect(values("nsclc")).toEqual(["nsclc"]);
+    expect(values("waldenstrom")).toEqual(["waldenstrom"]);
+    expect(values("melanoma")).toEqual([]);
+  });
+  it("shows the chosen option on the closed trigger", () => {
+    const html = renderToStaticMarkup(
+      <Combobox ariaLabel="Filter by cancer" allLabel="All cancers" value="sclc" options={cancers} onChange={() => {}} />,
+    );
+    expect(html).toContain('role="combobox"');
+    expect(html).toContain("Small-cell lung cancer (2)");
   });
 });

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
+import { Combobox } from "./Combobox";
 import {
   EVIDENCE_PAGE_SIZE,
   FOCUS_MODES,
@@ -86,7 +87,7 @@ function ActiveChips({ facets, state, setFilter }: { facets?: ClaimFacets | null
   );
 }
 
-const SIDEBAR_FACETS = [
+const FACETS = [
   { key: "cancer", label: "Cancer", all: "All cancers", aria: "Filter by cancer", facet: "cancers" },
   { key: "setting", label: "Setting", all: "All settings", aria: "Filter by setting", facet: "settings" },
   { key: "claimKind", label: "Claim kind", all: "All kinds", aria: "Filter by claim kind", facet: "claimKinds" },
@@ -96,28 +97,49 @@ const SIDEBAR_FACETS = [
   { key: "subtype", label: "Subtype", all: "All subtypes", aria: "Filter by subtype", facet: "subtypes" },
 ] as const;
 
-function SidebarFacets({ facets, state, setFilter }: { facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+type Facet = (typeof FACETS)[number];
+
+function FacetCombobox({ facet: f, facets, state, setFilter }: { facet: Facet; facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
+  return (
+    <Combobox
+      ariaLabel={f.aria}
+      allLabel={f.all}
+      className={state[f.key] ? "is-active" : ""}
+      value={state[f.key]}
+      options={facets?.[f.facet] ?? []}
+      onChange={value => setFilter({ [f.key]: value || undefined })}
+    />
+  );
+}
+
+function SidebarFacets(props: { facets?: ClaimFacets | null; state: EvidenceQueryState; setFilter: Update }) {
   return (
     <>
-      {SIDEBAR_FACETS.map(f => (
-        <label key={f.key} className="ent-sidebar-group claims-facet">
-          <span className="ent-sidebar-group-label">{f.label}</span>
-          <select
-            aria-label={f.aria}
-            className={"ent-select" + (state[f.key] ? " is-active" : "")}
-            value={state[f.key]}
-            onChange={e => setFilter({ [f.key]: e.target.value || undefined })}
-          >
-            <option value="">{f.all}</option>
-            {(facets?.[f.facet] ?? []).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label} ({count(o.count)})
-              </option>
-            ))}
-          </select>
-        </label>
+      {FACETS.map(f => (
+        <div key={f.key} className="ent-sidebar-group claims-facet">
+          <div className="ent-sidebar-group-label">{f.label}</div>
+          <FacetCombobox facet={f} {...props} />
+        </div>
       ))}
     </>
+  );
+}
+
+const SORT_OPTIONS = [
+  { value: "priority", label: "Sort · Decision-cited first" },
+  { value: "newest", label: "Sort · Newest study" },
+  { value: "relevance", label: "Sort · Search relevance" },
+];
+
+function SortCombobox({ state, setFilter }: { state: EvidenceQueryState; setFilter: Update }) {
+  return (
+    <Combobox
+      ariaLabel="Sort claims"
+      searchable={false}
+      value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
+      options={SORT_OPTIONS}
+      onChange={sort => setFilter({ sort })}
+    />
   );
 }
 
@@ -146,7 +168,7 @@ export function ClaimsDirectory({
   const [mobileOpen, setMobileOpen] = useState(false);
   const setFilter: Update = changes => onUpdate({ ...changes, offset: undefined, claimId: undefined });
   const setFocus = (id: FocusMode) => setFilter({ focus: id === "all" ? undefined : id });
-  const facetCount = SIDEBAR_FACETS.filter(f => state[f.key]).length;
+  const facetCount = FACETS.filter(f => state[f.key]).length;
   const focusLabel = FOCUS_MODES.find(m => m.id === state.focus)?.label;
 
   return (
@@ -237,16 +259,7 @@ export function ClaimsDirectory({
                     Clear
                   </button>
                 )}
-                <select
-                  aria-label="Sort claims"
-                  className="ent-select"
-                  value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
-                  onChange={e => setFilter({ sort: e.target.value })}
-                >
-                  <option value="priority">Sort · Decision-cited first</option>
-                  <option value="newest">Sort · Newest study</option>
-                  <option value="relevance">Sort · Search relevance</option>
-                </select>
+                <SortCombobox state={state} setFilter={setFilter} />
               </div>
             </div>
             <div className="ent-head-controls">
@@ -322,18 +335,7 @@ export function FilterBar({
             </button>
           )}
         </label>
-        <select
-          aria-label="Filter by cancer"
-          value={state.cancer}
-          onChange={e => setFilter({ cancer: e.target.value || undefined })}
-        >
-          <option value="">All cancers</option>
-          {(facets?.cancers ?? []).map(o => (
-            <option key={o.value} value={o.value}>
-              {o.label} ({count(o.count)})
-            </option>
-          ))}
-        </select>
+        <FacetCombobox facet={FACETS[0]} facets={facets} state={state} setFilter={setFilter} />
       </div>
 
       <div className="tools">
@@ -372,87 +374,10 @@ export function FilterBar({
 
       {moreOpen && (
         <div className="extra-filters">
-              <select
-                aria-label="Filter by setting"
-                value={state.setting}
-                onChange={e => setFilter({ setting: e.target.value || undefined })}
-              >
-                <option value="">All settings</option>
-                {(facets?.settings ?? []).map(o => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-              <select
-                aria-label="Filter by claim kind"
-                value={state.claimKind}
-                onChange={e => setFilter({ claimKind: e.target.value || undefined })}
-              >
-                <option value="">All kinds</option>
-                {(facets?.claimKinds ?? []).map(o => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-          <select
-            aria-label="Filter by drug"
-            value={state.drug}
-            onChange={e => setFilter({ drug: e.target.value || undefined })}
-          >
-            <option value="">All drugs</option>
-            {(facets?.drugs ?? []).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label} ({count(o.count)})
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Filter by target"
-            value={state.target}
-            onChange={e => setFilter({ target: e.target.value || undefined })}
-          >
-            <option value="">All targets</option>
-            {(facets?.targets ?? []).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label} ({count(o.count)})
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Filter by endpoint"
-            value={state.endpoint}
-            onChange={e => setFilter({ endpoint: e.target.value || undefined })}
-          >
-            <option value="">All endpoints</option>
-            {(facets?.endpoints ?? []).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label} ({count(o.count)})
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Filter by subtype"
-            value={state.subtype}
-            onChange={e => setFilter({ subtype: e.target.value || undefined })}
-          >
-            <option value="">All subtypes</option>
-            {(facets?.subtypes ?? []).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label} ({count(o.count)})
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Sort claims"
-            value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
-            onChange={e => setFilter({ sort: e.target.value })}
-          >
-            <option value="priority">Sort · Decision-cited first</option>
-            <option value="newest">Sort · Newest study</option>
-            <option value="relevance">Sort · Search relevance</option>
-          </select>
+          {FACETS.slice(1).map(f => (
+            <FacetCombobox key={f.key} facet={f} facets={facets} state={state} setFilter={setFilter} />
+          ))}
+          <SortCombobox state={state} setFilter={setFilter} />
         </div>
       )}
 

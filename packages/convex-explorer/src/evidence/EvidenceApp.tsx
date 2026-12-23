@@ -177,6 +177,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
+          // An open filter menu keeps its own keys, Escape included.
+          Boolean(target.closest?.(".combo-content")) ||
           target.isContentEditable);
       if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const search = document.querySelector<HTMLInputElement>(

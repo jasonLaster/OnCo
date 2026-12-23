@@ -310,7 +310,8 @@ const yearsOf = (v: number): Span => ({ lo: Math.floor(v), hi: Math.floor(v) });
 function ageBound(e: ReadEnvelope): string {
   const hard = e.ageMin === undefined && e.ageMax === undefined ? ""
     : e.ageMax === undefined ? `aged ${e.ageMin} or older` : e.ageMin === undefined ? `aged ${e.ageMax} or younger` : `aged ${e.ageMin} to ${e.ageMax}`;
-  if (!e.ageConditional) return hard;
+  // A subgroup may inherit a condition on ages its own bounds leave out: it says nothing about this cohort.
+  if (!e.ageConditional || !meetsCondition(e, { lo: 0, hi: Infinity })) return hard;
   const words = ageConditionalWords(e.ageConditional);
   return hard ? `${hard} (${words.charAt(0).toLowerCase()}${words.slice(1)})` : words;
 }

@@ -68,6 +68,8 @@ describe("conditional age rules", () => {
       cohort("b", { envelope: plain }),
       cohort("child", { containedIn: "a" }),
     ]);
+    const older = graph([cohort("a", { envelope: { ...plain, ageConditional: RULE } }), cohort("older", { containedIn: "a", envelope: { ageMin: 75, sources: [source] } })]);
+    expect(evaluateEnrolmentEnvelope(older, "older", {}, { ageYears: 80 }).findings.find(f => f.criterion === "age")).toMatchObject({ fit: "inside", bound: "aged 75 or older" });
     expect(resolveCohortEnvelope(pooled, "child").envelope?.ageConditional).toEqual(RULE);
     const merged = resolveCohortEnvelope(pooled, "pooled").envelope!;
     expect(merged.ecogMax).toBe(1);
@@ -105,6 +107,31 @@ describe("conditional-age correction files", () => {
       const envelope = Wave16EnvelopeSchema.parse(payload);
       grounded(envelope.ageConditional!, envelope.sources.filter(s => s.supports?.includes("ageConditional")).map(s => s.text));
       expect(envelopeNumberGrounding(waveEnvelopeToReadEnvelope(envelope)).filter(n => n.field.startsWith("age"))).toEqual([]);
+    }
+  });
+
+  it("reads unknown up to the edge of each condition, inside past it and outside the hard limits", () => {
+    const envelopes = [
+      ...(read("site-rows").rows as { payloadJson: string }[]).map(r => {
+        const { kind: _kind, sourceFile: _file, ...payload } = JSON.parse(r.payloadJson);
+        const e = Wave16EnvelopeSchema.parse(payload);
+        return [e.cohortId, waveEnvelopeToReadEnvelope(e)] as const;
+      }),
+      ...read("bundle").graphSlices["breast-radiotherapy"].cohorts.map((c: Cohort) => [c.id, c.envelope!] as const),
+    ];
+    // cohort: [outside, unknown, unknown, inside, and outside above where there is an upper limit]
+    const edges: Record<string, [number, number, number, number, number?]> = {
+      "aml-viale-a": [17, 18, 74, 75], "aml-viale-c": [17, 18, 74, 75], "aml-agile": [17, 18, 74, 75],
+      "cll-glow": [17, 18, 64, 65], "mm-maia": [17, 18, 64, 65], "mm-imroz": [17, 18, 64, 80, 81], "cll-sequoia-all": [17, 18, 64, 65],
+      "p15-heme-resonate2-itt": [64, 65, 70, 71], "idhg-e22033-itt": [17, 18, 39, 40], "aml-paradigm": [17, 18, 59, 60],
+      "brt-import": [17, 50, 90, 49], "brt-rtog": [17, 50, 90, 49],
+    };
+    expect(envelopes.map(([id]) => id).sort()).toEqual(Object.keys(edges).sort());
+    for (const [id, envelope] of envelopes) {
+      const eg = graph([cohort(id, { envelope })]);
+      const fit = (ageYears: number) => evaluateEnrolmentEnvelope(eg, id, {}, { ageYears }).findings.find(f => f.criterion === "age")!.fit;
+      const [low, from, to, inside, high] = edges[id];
+      expect([fit(low), fit(from), fit(to), fit(inside), high === undefined ? "outside" : fit(high)], id).toEqual(["outside", "unknown", "unknown", "inside", "outside"]);
     }
   });
 

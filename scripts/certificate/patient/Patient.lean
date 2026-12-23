@@ -8,11 +8,12 @@ structure Input where
   trust : String
   factTrust : String
   replaced : Bool
+  permitted : Bool
   deriving FromJson
 
 def valid (s : String) : Bool := s == "checked" || s == "authored-judgement"
 def usable (i : Input) : Bool :=
-  !i.name.isEmpty && !i.source.isEmpty && valid i.trust && valid i.factTrust && !i.replaced
+  !i.name.isEmpty && (!i.source.isEmpty && !i.permitted) && valid i.trust && valid i.factTrust && !i.replaced
 
 structure Evidence where
   input : Input

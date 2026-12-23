@@ -16,7 +16,7 @@ const stats = { aids: decisionModels.length, options: 0, branches: 0, own: 0, re
 const unknown = ["yes","no"];
 function leaf(name: string, possible: readonly string[], allowed: readonly string[], source = "edition-64",
   trust = "authored-judgement") {
-  return { input: { name, source, trust, factTrust: "checked", replaced: false }, possible, allowed,
+  return { input: { name, source, trust, factTrust: "checked", replaced: false, permitted: false }, possible, allowed,
     gtnOmitted: false, bounds: null as null | { lo:number; hi:number; lower:number|null; upper:number|null;
       strictLo:boolean; strictHi:boolean } };
 }
@@ -69,6 +69,7 @@ function trial(r:Rule,p:Patient,c:Criterion): Tokens {
   const key = factKey(c), f = p.facts[key];
   const l = leaf(r.id+"/"+key,unknown,["yes"],"quote" in r.source ? r.source.quoteSha256 : r.source.note,
     r.trust === "checked" && r.source.kind === "authored-judgement" ? "authored-judgement" : r.trust);
+  l.input.permitted = r.statedAs === "permitted";
   if (r.lost.length || (r.reach.kind !== "all" && p.reach?.[r.reach.kind] !== r.reach.text)) return [l];
   if (!f || c.atom === "text") return [l];
   if ("values" in f) {
@@ -100,6 +101,11 @@ function fixtures() {
       for (const rule of [r,{ ...r,trust:"checked",source:{kind:"authored-judgement",note:"synthetic test"} } as Rule]) {
         emit(rule.id+"/"+rule.trust+"/"+x,evaluateRule(rule,p).verdict,trial(rule,p,rule.criterion));
         stats.fixtures++;
+        if (rule.trust === "checked") {
+          const permission = { ...rule, statedAs: "permitted" as const };
+          emit(rule.id+"/permitted/"+x,evaluateRule(permission,p).verdict,trial(permission,p,permission.criterion));
+          stats.fixtures++;
+        }
       }
     }
   }

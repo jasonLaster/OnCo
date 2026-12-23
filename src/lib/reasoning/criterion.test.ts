@@ -52,3 +52,9 @@ test("consistent refinements preserve settled answers", () => {
   }
   expect(settled).toBeGreaterThan(100);
 });
+test("a permission neither requires nor excludes", () => {
+  for (const min of [1,3]) {
+    const r = evaluateRule({ ...base, statedAs: "permitted", criterion: { ...n, min } },point);
+    expect(r).toEqual({ verdict:"unknown", missing:["permitted-not-a-constraint"], witness:{ ruleIds:[], atoms:[] } });
+  }
+});

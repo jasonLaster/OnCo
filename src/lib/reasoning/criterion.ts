@@ -91,6 +91,7 @@ function compare(a: Atom, f?: Fact): Verdict {
 
 export function evaluateRule(rule: Rule, patient: Patient): Result {
   const unknown = (...missing: string[]): Result => ({ verdict: "unknown", witness: { ruleIds: [], atoms: [] }, missing });
+  if (rule.statedAs === "permitted") return unknown("permitted-not-a-constraint");
   if (!trusted(rule)) return unknown("trust:" + rule.id);
   const reach = rule.reach;
   if (reach.kind !== "all" && patient.reach?.[reach.kind] !== reach.text) return unknown("reach:" + reach.kind);

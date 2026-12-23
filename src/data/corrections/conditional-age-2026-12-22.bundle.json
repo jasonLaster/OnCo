@@ -1,0 +1,103 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "conditional-age",
+  "wave": "correction",
+  "graphSlices": {
+    "breast-radiotherapy": {
+      "cohorts": [
+        {
+          "id": "brt-import",
+          "envelope": {
+            "ageMin": 18,
+            "ageConditional": {
+              "min": 49,
+              "minExclusive": true,
+              "condition": "with another reason for a boost: tumour over 2.0 cm, primary medical therapy, grade III, margin under 5 mm, lymphovascular invasion or positive axillary nodes"
+            },
+            "cns": "excluded",
+            "sources": [
+              {
+                "label": "ClinicalTrials.gov NCT00818051, minimum age field",
+                "url": "https://clinicaltrials.gov/study/NCT00818051",
+                "text": "18 Years",
+                "checkedOn": "2026-12-17"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT00818051, inclusion criteria",
+                "url": "https://clinicaltrials.gov/study/NCT00818051",
+                "text": "T1-3, N0-1, M0 disease",
+                "checkedOn": "2026-12-17"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT00818051, eligibility criteria",
+                "url": "https://clinicaltrials.gov/study/NCT00818051",
+                "text": "Requires a tumor bed boost plus whole breast radiotherapy as indicated by ≥ 1 of the following:\n\nAge 18-49 years\nTumor size > 2.0 cm after primary surgery (maximum microscopic diameter of invasive component)\nTumor of any size treated by primary medical therapy\nGrade III disease\nMinimum microscopic margin of noncancerous tissue < 5 mm (excluding deep margin if at deep fascia)\nLymphovascular invasion\nAxillary node positive",
+                "checkedOn": "2026-12-22"
+              }
+            ]
+          },
+          "description": "IMPORT HIGH after breast conservation for invasive pT1–3 pN0–3a M0 disease.",
+          "n": 2617
+        },
+        {
+          "id": "brt-rtog",
+          "envelope": {
+            "ecogMax": 2,
+            "ageMin": 18,
+            "ageConditional": {
+              "min": 50,
+              "condition": "with invasive disease and another higher-risk feature (such as positive nodes, vessel invasion, close or positive margins, hormone receptor negative, grade III or recurrence score over 25), or after neoadjuvant therapy; DCIS alone was not admitted"
+            },
+            "cns": "excluded",
+            "sources": [
+              {
+                "label": "ClinicalTrials.gov NCT01349322, minimum age field",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "18 Years",
+                "checkedOn": "2026-12-17"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, inclusion criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "Appropriate stage for protocol entry, including no clinical evidence for distant metastases",
+                "checkedOn": "2026-12-17"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, inclusion criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "documentation of weight and Zubrod Performance Status of 0-2 within 28 days prior to study entry",
+                "checkedOn": "2026-12-17"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, eligibility criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "A. Pathological stage I, II Breast Cancer AND at least one of the following:\n\nAge < 50 years or",
+                "checkedOn": "2026-12-22"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, eligibility criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "Positive axillary nodes or\nLymphovascular space invasion or\n2 or more close resection margins (> 0 mm to ≤ 2 mm) or\n1 close resection margin and extensive intraductal component (EIC) [Per College of American Pathologist (CAP) Recommendation] or\nFocally positive resection margins or\nNon-hormone sensitive breast cancer (estrogen receptor (ER)- and progesterone receptor(PR)-negative) or\nGrade III histology or\nOncotype recurrence score > 25 or",
+                "checkedOn": "2026-12-22"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, eligibility criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "C. Post-neoadjuvant pathological 0, I, II breast cancer resected by lumpectomy after neoadjuvant systemic therapy",
+                "checkedOn": "2026-12-22"
+              },
+              {
+                "label": "ClinicalTrials.gov NCT01349322, eligibility criteria",
+                "url": "https://clinicaltrials.gov/study/NCT01349322",
+                "text": "DCIS only (without an invasive component) and age ≥ 50 years",
+                "checkedOn": "2026-12-22"
+              }
+            ]
+          },
+          "description": "RTOG 1005 eligible analysis after lumpectomy and axillary surgery for disease at higher risk of breast recurrence.",
+          "n": 2255
+        }
+      ]
+    }
+  }
+}

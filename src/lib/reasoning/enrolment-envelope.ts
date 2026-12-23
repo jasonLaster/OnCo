@@ -1,4 +1,5 @@
 import { cohortParents, type Cohort, type CnsEnvelope, type EnrolmentEnvelope } from "./argument";
+import { ageConditionalSpan, ageConditionalWords, type AgeConditional } from "./age-conditional";
 import type { DecisionOption } from "./decision";
 import { numericBands, situationBranches, type AtomicValues, type Dimension, type Situation, type SituationOrUnion } from "./situation";
 import { priorTherapyExclusionsWave23 } from "@/data/reasoning/envelopes-wave23-breast-gynae";
@@ -33,6 +34,10 @@ import { priorTherapyExclusionsWave23 } from "@/data/reasoning/envelopes-wave23-
  * UNRECORDED IS NOT INSIDE. A criterion the patient states (ECOG 3, say) that no recorded bound covers is `not-stated`
  * for that criterion, and a cohort with such a finding is at best `unknown` overall, never `inside`: nobody recorded
  * whether the protocol admitted that patient. Stating such a fact can move inside to unknown, never to outside.
+ *
+ * CONDITIONAL AGES. Where admission in part of the age range also turned on a condition (`ageConditional`: younger only
+ * with a comorbidity, say), an age in that part is `unknown`, never `inside`, and counts even when the option's own
+ * `appliesTo` restricts age. An age outside the hard bounds is still outside.
  *
  * Bounds are inclusive and ages are completed years: `ageMax: 75` admits a patient of 75 years and 11 months. Where an
  * envelope carries the wider fields of the Wave 15 and 16 datasets (`EnvelopeExtensions`), an exclusive floor
@@ -103,7 +108,7 @@ export type ResolvedEnvelope =
  * never read with its parent's `lvefMinExclusive`, nor a child's clearance floor with its parent's floor for women.
  */
 const FIELD_GROUPS: readonly (readonly (keyof ReadEnvelope)[])[] = [
-  ["ecogMax"], ["ageMin"], ["ageMax"], ["cns"], ["leptomeningeal"],
+  ["ecogMax"], ["ageMin"], ["ageMax"], ["ageConditional"], ["cns"], ["leptomeningeal"],
   ["renalMinCrCl", "renalMinCrClExclusive", "renalMinCrClFemale", "renalSerumCreatinineAlternative"],
   ["lvefMin", "lvefMinExclusive"], ["kpsMin"],
 ];
@@ -136,6 +141,13 @@ function agreedParentEnvelope(parents: readonly ReadEnvelope[]): ReadEnvelope | 
     if (new Set(parents.map(e => JSON.stringify(group.map(f => e[f] ?? null)))).size !== 1) continue;
     for (const f of group) if (parents[0][f] !== undefined) out[f] = parents[0][f];
     agreed = true;
+  }
+  // A condition one parent records and another does not cannot be pooled, and the age bounds without it would admit
+  // people the condition left undecided. Inherit no age bound then: the pooled age rule reads as not recorded.
+  if (out.ageConditional === undefined && parents.some(e => e.ageConditional !== undefined)) {
+    delete out.ageMin;
+    delete out.ageMax;
+    agreed = Object.keys(out).length > 0;
   }
   if (!agreed) return undefined;
   const sources = parents.flatMap(e => e.sources);
@@ -261,6 +273,8 @@ type CriterionSpec = {
   encodedBy: readonly Dimension[];
   atom?: string;
   stated: (e: ReadEnvelope) => boolean;
+  /** Whether what the patient states reaches a range where admission also turned on a condition. */
+  conditional?: (e: ReadEnvelope, p: { atom?: number; values?: readonly string[] }) => boolean;
   bound: (e: ReadEnvelope) => string;
   /** A measured value against the bound; undefined when the value cannot be read (not a valid score, say). */
   atomFit?: (e: ReadEnvelope, v: number) => "inside" | "outside" | "unknown" | undefined;
@@ -275,6 +289,31 @@ type CriterionSpec = {
 };
 
 const ageSpan = (e: ReadEnvelope): Span => ({ lo: e.ageMin ?? 0, hi: e.ageMax ?? Infinity });
+
+/** Whether a patient's span of ages reaches the admitted part of the conditional range. */
+function meetsCondition(e: ReadEnvelope, patient: Span): boolean {
+  if (!e.ageConditional) return false;
+  const c = ageConditionalSpan(e.ageConditional);
+  const a = ageSpan(e);
+  return Math.max(patient.lo, c.lo, a.lo) <= Math.min(patient.hi, c.hi, a.hi);
+}
+
+/** The fit of a span of ages: the hard bounds first, then unknown wherever the condition would have to be met. */
+function ageFit(e: ReadEnvelope, patient: Span): "inside" | "outside" | "unknown" {
+  const fit = spanFit(patient, ageSpan(e));
+  return fit === "inside" && meetsCondition(e, patient) ? "unknown" : fit;
+}
+
+const yearsOf = (v: number): Span => ({ lo: Math.floor(v), hi: Math.floor(v) });
+
+/** The age bounds in words, with any condition: a bound printed without it would read as the whole rule. */
+function ageBound(e: ReadEnvelope): string {
+  const hard = e.ageMin === undefined && e.ageMax === undefined ? ""
+    : e.ageMax === undefined ? `aged ${e.ageMin} or older` : e.ageMin === undefined ? `aged ${e.ageMax} or younger` : `aged ${e.ageMin} to ${e.ageMax}`;
+  if (!e.ageConditional) return hard;
+  const words = ageConditionalWords(e.ageConditional);
+  return hard ? `${hard} (${words.charAt(0).toLowerCase()}${words.slice(1)})` : words;
+}
 
 /** The ejection fraction below which the board reads a measured LVEF as reduced (patient-safety.ts, `cardiac-lvef-measured`). */
 const LVEF_REDUCED_BELOW = 50;
@@ -312,12 +351,19 @@ const CRITERIA: readonly CriterionSpec[] = [
   },
   {
     id: "age", dimension: "ageBand", encodedBy: ["ageBand", "myelomaAge", "chlAge", "allAge", "gbmAgeGroup"], atom: "ageYears",
-    stated: e => e.ageMin !== undefined || e.ageMax !== undefined,
-    bound: e => e.ageMax === undefined ? `aged ${e.ageMin} or older` : e.ageMin === undefined ? `aged ${e.ageMax} or younger` : `aged ${e.ageMin} to ${e.ageMax}`,
-    atomFit: (e, v) => (Number.isFinite(v) && v >= 0 ? (spanFit({ lo: Math.floor(v), hi: Math.floor(v) }, ageSpan(e)) as "inside" | "outside") : undefined),
+    stated: e => e.ageMin !== undefined || e.ageMax !== undefined || e.ageConditional !== undefined,
+    bound: ageBound,
+    conditional: (e, p) => {
+      if (p.atom !== undefined) return meetsCondition(e, yearsOf(p.atom));
+      return !!p.values?.some(v => {
+        const s = ageBandSpan(v, e.ageMin);
+        return !!s && meetsCondition(e, s);
+      });
+    },
+    atomFit: (e, v) => (Number.isFinite(v) && v >= 0 ? ageFit(e, yearsOf(v)) : undefined),
     bandFit: (e, value) => {
       const s = ageBandSpan(value, e.ageMin);
-      return s ? spanFit(s, ageSpan(e)) : "unknown";
+      return s ? ageFit(e, s) : "unknown";
     },
     inBand: (value, v) => {
       const s = ageBandSpan(value);
@@ -392,8 +438,13 @@ export type EnvelopeFinding = {
   conflict?: true;
   /** How many people like this patient were enrolled, when the cohort reports it: admitted is not represented. */
   enrolled?: { percent: number; of: string };
-  /** The option's own `appliesTo` restricts this dimension, so eligibility already decides it; not counted. */
+  /**
+   * The option's own `appliesTo` restricts this dimension, so eligibility already decides it; not counted, unless a
+   * condition applies here (`conditional`), which no restriction of the dimension states.
+   */
   encodedByOption?: true;
+  /** The patient's age falls where admission also turned on a condition (`bound` says which). Never `inside`. */
+  conditional?: true;
 };
 
 const atomValue = (atoms: AtomicValues | undefined, key: string | undefined): number | undefined => {
@@ -429,11 +480,14 @@ function findingFor(spec: CriterionSpec, e: ReadEnvelope | undefined, patient: P
   }
   const bound = spec.bound(e);
   const atomFit = measured !== undefined ? spec.atomFit?.(e, measured) : undefined;
+  const flag = (fit: EnvelopeFit, p: { atom?: number; values?: readonly string[] }) =>
+    (fit === "unknown" && spec.conditional?.(e, p) ? { conditional: true as const } : {});
   if (atomFit && measured !== undefined) {
-    return { ...base, fit: atomFit, bound, via: "atom", patient: measured, ...extras(spec.enrolled?.(e, { atom: measured, values })) };
+    return { ...base, fit: atomFit, bound, via: "atom", patient: measured, ...flag(atomFit, { atom: measured }), ...extras(spec.enrolled?.(e, { atom: measured, values })) };
   }
   if (!values?.length) return { ...base, fit: "unknown", bound, via: "none" };
-  return { ...base, fit: combine(values.map(v => spec.bandFit(e, v))), bound, via: "band", patient: values, ...extras(spec.enrolled?.(e, { values })) };
+  const fit = combine(values.map(v => spec.bandFit(e, v)));
+  return { ...base, fit, bound, via: "band", patient: values, ...flag(fit, { values }), ...extras(spec.enrolled?.(e, { values })) };
 }
 
 /** A criterion the patient states that no recorded bound reads, and that the option does not itself decide. */
@@ -444,7 +498,7 @@ const unrecordedButStated = (f: EnvelopeFinding) => f.fit === "not-stated" && f.
  * criterion the patient states goes unrecorded; not-stated if no criterion is recorded.
  */
 export function envelopeVerdict(findings: readonly EnvelopeFinding[]): EnvelopeFit {
-  const counted = findings.filter(f => f.fit !== "not-stated" && !f.encodedByOption);
+  const counted = findings.filter(f => f.fit !== "not-stated" && (!f.encodedByOption || f.conditional));
   if (!counted.length) return "not-stated";
   if (counted.some(f => f.fit === "outside")) return "outside";
   return counted.every(f => f.fit === "inside") && !findings.some(unrecordedButStated) ? "inside" : "unknown";
@@ -647,6 +701,10 @@ export function envelopeNumbers(e: ReadEnvelope): EnvelopeNumber[] {
     const v = e[field];
     if (v !== undefined) out.push({ field, value: v });
   }
+  for (const field of ["min", "max"] as const) {
+    const v = e.ageConditional?.[field];
+    if (v !== undefined) out.push({ field: `ageConditional.${field}`, value: v });
+  }
   for (const [field, v] of Object.entries(e.enrolled ?? {})) if (typeof v === "number") out.push({ field: `enrolled.${field}`, value: v });
   return out;
 }
@@ -715,6 +773,7 @@ export type WaveEnvelopeSource = {
   readonly ecogMax?: number;
   readonly ageMin?: number;
   readonly ageMax?: number;
+  readonly ageConditional?: AgeConditional;
   readonly cns?: CnsEnvelope;
   readonly kpsMin?: number;
   readonly renalMinCrCl?: number;
@@ -743,6 +802,7 @@ export function waveEnvelopeToReadEnvelope(r: WaveEnvelopeSource): ReadEnvelope 
     ...(r.ecogMax !== undefined ? { ecogMax: r.ecogMax } : {}),
     ...(r.ageMin !== undefined ? { ageMin: r.ageMin } : {}),
     ...(r.ageMax !== undefined ? { ageMax: r.ageMax } : {}),
+    ...(r.ageConditional ? { ageConditional: { ...r.ageConditional } } : {}),
     ...(r.cns !== undefined ? { cns: r.cns } : {}),
     ...(r.kpsMin !== undefined ? { kpsMin: r.kpsMin } : {}),
     ...(r.renalMinCrCl !== undefined ? { renalMinCrCl: r.renalMinCrCl } : {}),

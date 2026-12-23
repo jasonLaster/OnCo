@@ -4,6 +4,7 @@
  */
 import { siteEnrolmentEnvelopes } from "@/lib/convex-site";
 import { z } from "zod";
+import { AgeConditionalSchema } from "@/lib/reasoning/age-conditional";
 
 export const CNS_POLICIES = ["excluded", "treated-stable-only", "asymptomatic-allowed", "active-allowed", "required"] as const;
 
@@ -35,6 +36,7 @@ export const EnrolmentEnvelopeSchema = z.strictObject({
   ecogMax: z.number().int().min(0).max(4).optional(),
   ageMin: z.number().int().positive(),
   ageMax: z.number().int().positive().optional(),
+  ageConditional: AgeConditionalSchema.optional(),
   cns: z.enum(CNS_POLICIES),
   /** Creatinine clearance floor in mL/min; `renalMinCrClFemale` where the protocol sets a lower one for women. */
   renalMinCrCl: z.number().positive().optional(),

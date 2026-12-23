@@ -162,9 +162,14 @@ const SAMPLE_DECISION_ROW: Row = {
 
 describe("SSR handler & renderer", () => {
   it("answers a paused crawler without rendering or reading Convex", async () => {
-    const res = { statusCode: 0, setHeader: () => {}, end: () => {} };
-    await handler({ url: "/api/ssr?__ssr_path=/claims", headers: { "user-agent": "compatible; GPTBot/1.4" } } as never, res as never);
-    expect(res.statusCode).toBe(429);
+    for (const ua of [
+      "compatible; GPTBot/1.4",
+      "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+    ]) {
+      const res = { statusCode: 0, setHeader: () => {}, end: () => {} };
+      await handler({ url: "/api/ssr?__ssr_path=/claims", headers: { "user-agent": ua } } as never, res as never);
+      expect(res.statusCode).toBe(429);
+    }
   });
 
   it("reconstructs original URLs from Vercel rewrite query parameters", () => {

@@ -93,6 +93,8 @@ suite for the first time) and public `explorer:searchClaims`.
 
 The Explorer renders entity pages on the server, so each crawled page reads Convex. On 22 December at about 3:00 PM PT,
 GPTBot made 1,970 of the last 2,000 requests to onco.jlast.io (about 115 a minute), and `explorer:getEntity` and
-`explorer:searchClaims` read about 98 MB of database I/O in under 8 minutes (about 0.8 GB an hour). The server render
-now answers GPTBot with 429 before reading Convex, and `robots.txt` disallows it. To check who is crawling:
+`explorer:searchClaims` read about 98 MB of database I/O in under 8 minutes (about 0.8 GB an hour). On 23 December at
+about 1:05 PM PT, ExaSearchBot made 1,689 of 1,809 requests in 60 minutes, driving 408.6 MB of `explorer:searchClaims`
+and 16.8 MB of `explorer:getEntity` in 22 minutes (about 1.16 GB an hour). The server render now answers GPTBot and
+ExaSearchBot with 429 before reading Convex, and `robots.txt` disallows both. To check who is crawling:
 `vercel --scope jlasters-projects logs requests --project onco-explorer --since 20m --limit 2000 --json`.

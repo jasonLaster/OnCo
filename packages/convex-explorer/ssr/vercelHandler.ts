@@ -16,10 +16,11 @@ export function reconstructOriginalPath(rawUrl: string): string {
 }
 
 /**
- * Crawlers answered before any Convex read. GPTBot walking the entity pages at about 115 a minute put database
- * I/O past the spending limit's pace on 22 December 2026 (docs/ops/CONVEX-SPEND.md). Also in public/robots.txt.
+ * Crawlers answered before any Convex read. GPTBot (22 Dec, ~115/min) and ExaSearchBot (23 Dec, ~1,689/hr)
+ * walking entity pages put database I/O past the spending limit's pace (docs/ops/CONVEX-SPEND.md).
+ * Also in public/robots.txt.
  */
-const PAUSED_CRAWLERS = /GPTBot/i;
+const PAUSED_CRAWLERS = /GPTBot|ExaSearchBot/i;
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (PAUSED_CRAWLERS.test(String(req.headers["user-agent"] ?? ""))) {

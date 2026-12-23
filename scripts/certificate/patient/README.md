@@ -45,3 +45,17 @@ entire answer unchanged. No proof verifies clinical correctness or source suppor
 The six negative controls must each disagree with their deliberately faulty
 counterpart. The run fails if any of those disagreements disappears, if an
 ordinary comparison differs, or if the edition counts change.
+
+## Optional synthetic charts
+
+Run `python3 scripts/certificate/patient/project.py /path/to/charts.json` outside
+the sandbox and save stdout outside the checkout. This checks the final status,
+omits charts flagged unevaluable, and verifies each exported dimension against
+active alternatives. Only the anonymous situation array goes into the sandbox.
+Set `CHARTS` there to the array's path before running the command above. The
+current grid requires 21 evaluable situations from 22 charts. It checks each
+whole option and each branch, then deletes and changes each stated non-cancer
+dimension at fixed cancer on every branch. The chart comparison uses the
+situation only. It does not run the separate registry fixtures against the
+charts, infer values from notes, or consume treatment sequences, windows,
+free text or raw measurements outside the situation.

@@ -1,10 +1,10 @@
 /** Emit one postfix expression per case. The TS oracle travels separately from its inputs. */
-import { writeSync } from "node:fs";
+import { readFileSync, writeSync } from "node:fs";
 import { argumentGraph, decisionModels } from "../../../src/data/reasoning";
 import { eligibilityOf, optionSituations } from "../../../src/lib/reasoning/decision";
 import { excludesSubtype } from "../../../src/lib/reasoning/subtype-exclusions";
 import { DIMENSIONS, DIMENSION_META, normalizeSituation, situationDimensions, cancerRelation,
-  CANCER_PARENTS, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
+  CANCER_PARENTS, SituationSchema, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
 import { evaluateRule, factKey, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
 import { registryRules, tps } from "../../../src/lib/reasoning/criterion.fixtures";
 
@@ -124,7 +124,39 @@ function faults() {
   ];
   for (const row of cases) { emit(...row); stats.faults++; }
 }
-if (process.argv.includes("--faults")) faults();
+function charts(path:string) {
+  const patients = SituationSchema.array().length(21).parse(JSON.parse(readFileSync(path,"utf8")));
+  const options = { applies:0,undetermined:0,ineligible:0 };
+  let originals = 0, removals = 0, changes = 0, unions = 0;
+  for (const [index,p] of patients.entries()) {
+    for (const model of decisionModels) for (const option of model.options) {
+      const branches = optionSituations(option);
+      const prefix = "chart-"+index+"/"+model.id+"/"+option.id;
+      const expected = eligibilityOf(p,branches,parents).eligibility;
+      options[expected]++;
+      emit(prefix,translate[expected],
+        join("any",branches.map((b,i)=>branch(prefix+"/"+i,b,p))));
+      unions++;
+      for (const [i,b] of branches.entries()) {
+        const id = prefix+"/"+i;
+        compare(id,b,p); originals++;
+        for (const d of situationDimensions(p)) {
+          if (!p[d]) continue;
+          const q = { ...p };
+          delete q[d];
+          compare(id+"/remove/"+d,b,q); removals++;
+          for (const v of DIMENSIONS[d]) {
+            if (p[d]?.length===1 && p[d]?.[0]===v) continue;
+            compare(id+"/set/"+d+"/"+v,b,{ ...q,[d]:[v] }); changes++;
+          }
+        }
+      }
+    }
+  }
+  console.error(JSON.stringify({ charts:patients.length,originals,removals,changes,unions,options }));
+}
+if (process.argv[2] === "--charts") charts(process.argv[3]);
+else if (process.argv.includes("--faults")) faults();
 else {
   fixtures();
   for (const model of decisionModels) for (const o of model.options) {

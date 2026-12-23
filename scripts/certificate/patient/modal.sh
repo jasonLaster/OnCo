@@ -25,3 +25,8 @@ grep -qx '6 mismatches of 6' /tmp/failures
 node_modules/.bin/tsx "$dir/export.ts" > /tmp/inputs
 /tmp/check < /tmp/inputs > /tmp/results
 wc -l /tmp/inputs /tmp/results
+if [[ -n "${CHARTS:-}" ]]; then
+  node_modules/.bin/tsx "$dir/export.ts" --charts "$CHARTS" > /tmp/chart-inputs
+  /tmp/check < /tmp/chart-inputs > /tmp/chart-results
+  wc -l /tmp/chart-inputs /tmp/chart-results
+fi

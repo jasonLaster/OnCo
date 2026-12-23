@@ -7,6 +7,8 @@ export type Copied = { field: string; value: unknown; quote: string; src: "regis
 
 const SCOPE = /\b(cohort|arm|part|step|phase|group|module|sub-?study|stratum|regimen)s?\s*#?\s*([A-H]\b|[0-9]{1,2}[a-z]?\b|[IV]{1,4}\b)|\bcohorts?\b|\bphase\s*[0-9IV]{1,3}[ab]?\b|\b(dose[- ](escalation|expansion|optimi[sz]ation)|safety (run|lead)[- ]?in|(cohort|arm)s? only|sub-?study|substudy)\b/i;
 const HEADING = /^[\s#*_]*(key |main |general |major )?(inclusion|exclusion)( criteria)?\s*:?[\s*_]*$/i;
+/** A line at the head of a block that names an arm or cohort and nothing else ("Treatment Naïve Arm"). */
+export const ARM_HEAD = /^(?![*•\d-])[^.;:,]{3,60}\s(arm|cohort|group)s?\s*:?$/i;
 const BULLET = /^(\s*)([*•-]|\d{1,2}[.)]|[a-z][.)])\s+/;
 
 /** A line that only says every item applies to everyone. */
@@ -21,6 +23,7 @@ export function units(registry: string): { units: Unit[]; skipped?: number; why?
   const lines = registry.slice(at).split("\n").slice(1);
   // NFKC so that a phase written with a single Roman-numeral character is still read as one.
   if (lines.some(l => SCOPE.test(l.normalize("NFKC")))) return { units: [], why: "criteria differ by cohort, arm, part or phase" };
+  if (lines.some(l => ARM_HEAD.test(l.trim()))) return { units: [], why: "criteria differ by cohort, arm, part or phase" };
   const out: Unit[] = [];
   let list: Unit["list"] | undefined, open: { depth: number; lead: boolean } | undefined;
   let under = false, skipped = 0;
@@ -73,7 +76,7 @@ export function alternatives(all: Unit[]) {
   return out;
 }
 
-const PERMITS = /\b(may|allowed|permitted|eligible|can be|can participate|not excluded|optional|waived|encouraged|acceptable|recommended)\b/i;
+const PERMITS = /\b(authori[sz]ed|may|allowed|permitted|eligible|can be|can participate|not excluded|optional|waived|encouraged|acceptable|recommended)\b/i;
 const EXCEPTS = /\b(except|excepting|exception|unless|other than)\b/i;
 const BOILERPLATE = /informed consent|willing(ness)? (and able )?to|able to (understand|comply)|comply with/i;
 const DEMOGRAPHIC = /^(age\b|aged?\b|(male|female)s? (or|and|\/)|men and women|.{0,20}\byears (of age )?(or|and) (older|above)).{0,40}$/i;
@@ -164,9 +167,9 @@ export function codeCopy(registry: string) {
     if (BOILERPLATE.test(quote) || DEMOGRAPHIC.test(quote)) continue;
     const permits = PERMITS.test(quote) && (list === "inclusion" || !EXCEPTS.test(quote));
     // A demand or a negation under "exclusion" reads backwards as an excluded criterion.
-    const reversed = list === "exclusion" && /\b(must|should not)\b|^(no|not)\b/i.test(quote);
+    const reversed = list === "exclusion" && /\b(must|should not)\b|^(no|not|adequate)\b/i.test(quote);
     // A criterion that binds only on a condition, or is no criterion at all, is not required of everyone.
-    const conditional = /\bif\b|\bwill be\b|as much as possible|at high risk|no (additional |specific )?(exclusion|inclusion) criteria/i.test(quote);
+    const conditional = /\bif\b|\bwill be\b|as much as possible|at high risk|no (additional |specific )?(exclusion|inclusion) criteria|^exceptions?\b|does not apply|high[- ]risk countr|at the investigator'?s'? discretion|\bonly:|\b(for [A-Z]\w+|stratum|portion|collection) only\b|\bportion of the study\b|cross(ed|ing)?[- ]?over|open[- ]label|\d+ for \(|\w[%)]?\*$/i.test(quote);
     if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || INSTRUCTION.test(quote) || excepted(unit) || quote.endsWith(":")
       || bindsSubgroup(quote) || LABEL.test(quote) || routes.has(unit)) { left++; continue; }
     items.push({ field: "criterion", value: list === "inclusion" ? "required" : "excluded", quote, src: "registry" });

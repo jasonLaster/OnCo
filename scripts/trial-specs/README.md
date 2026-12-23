@@ -7,12 +7,13 @@ keys come from `. ~/.onco-modal/backfill.env`.
 ```
 node_modules/.bin/tsx scripts/trial-specs/census.ts   --work DIR   # strata of all trials, and the pilot draw
 node_modules/.bin/tsx scripts/trial-specs/inputs.ts   --work DIR   # fetch registry records and open full text
-node_modules/.bin/tsx scripts/trial-specs/extract.ts  --work DIR   # Mistral batch read; run again to collect
+node_modules/.bin/tsx scripts/trial-specs/extract.ts  --work DIR --effort high   # Mistral batch read; run again to collect
 node_modules/.bin/tsx scripts/trial-specs/assemble.ts --work DIR   # code copy and gates, specs, DIR/items.json
 node_modules/.bin/tsx scripts/trial-specs/grade.ts    --work DIR   # Sonnet 5.6 batch audit; run again to collect
 ```
 
-`wave.ts` orders the full run, slices a wave and writes its landable specs (`clean/`). `scope.ts` is an experiment
+`wave.ts` orders the full run, slices a wave and writes its landable specs (`clean/`; `--held model` leaves out the
+model-read values while that class is over the stop rule). `scope.ts` is an experiment
 that asks a second model whether each copied criterion binds every patient.
 
 `census.ts` draws a fixed number of trials per stratum in the order of a hash of the trial id. `BRIEF.md` is the

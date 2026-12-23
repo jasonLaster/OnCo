@@ -1,8 +1,10 @@
 /** The full run, in waves. No model is called here.
  *   wave.ts order --census DIR/census.json --aids aids.json --out order.json
  *   wave.ts slice --order order.json --from 0 --n 250 --work DIR   # DIR/pilot.json, which inputs.ts reads
- *   wave.ts clean --work DIR   # DIR/clean/<trialId>.json: the specs less every P1 and every ungraded value; DIR/p2.json */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+ *   wave.ts clean --work DIR [--held model]
+ *                                                        # DIR/clean/<trialId>.json: the specs less every P1 and every ungraded value; DIR/p2.json.
+ *                                                        # With --held model, the model-read values are left out of clean/ too: their class is held. */
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { AuthoredProtocolSpecSchema, protocolSpecNumberGrounding, type ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import type { DecisionGate } from "../../src/lib/reasoning/argument-schema";
@@ -87,13 +89,15 @@ function clean(work: string) {
   const values = JSON.parse(readFileSync(join(work, "items.json"), "utf8")) as Value[];
   const id = (v: Value) => JSON.stringify([v.trialId, v.path, v.value, v.quote]);
   const grades = new Map(items.map(i => [id(i), i.grade]));
+  const held = arg("held", "") === "model";
+  rmSync(join(work, "clean"), { recursive: true, force: true });
   mkdirSync(join(work, "clean"), { recursive: true });
   const count = { trials: 0, unlandable: 0, landed: 0, removed: 0 };
   for (const f of readdirSync(join(work, "spec"))) {
     const { spec, gate } = JSON.parse(readFileSync(join(work, "spec", f), "utf8")) as { spec?: ProtocolSpec; gate?: DecisionGate };
     if (!spec) continue;
     const mine = values.filter(v => v.trialId === f.slice(0, -5));
-    const bad = mine.filter(v => !["OK", "P2"].includes(grades.get(id(v)) ?? "missing")).map(v => v.path);
+    const bad = mine.filter(v => (held && !v.code) || !["OK", "P2"].includes(grades.get(id(v)) ?? "missing")).map(v => v.path);
     const kept = without(spec, gate, bad);
     count.trials++;
     if (!kept) { count.unlandable++; continue; }

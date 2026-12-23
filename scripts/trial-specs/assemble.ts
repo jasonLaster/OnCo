@@ -140,7 +140,7 @@ export function assemble(input: Input, reading: Reading, name: string) {
     const arms = input.registry.arms;
     // With no arm labelled experimental, a "comparator" label says nothing about which arm is the control.
     const tested = arms.some(a => a.type === "EXPERIMENTAL");
-    const role = (a: Arm) => /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? (tested || arms.length === 1 ? "control" : undefined) : arms.length === 1 ? "single-arm"
+    const role = (a: Arm) => /^(oral )?placebo$/i.test(a.label) && a.type === "EXPERIMENTAL" ? undefined : /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? (tested || arms.length === 1 ? "control" : undefined) : arms.length === 1 ? "single-arm"
       : a.type === "EXPERIMENTAL" ? "experimental" : undefined;
     for (const a of arms) {
       const r = role(a);

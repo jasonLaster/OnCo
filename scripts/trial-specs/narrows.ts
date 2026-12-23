@@ -59,6 +59,21 @@ export function contradicts(field: string, value: unknown, quote: string, source
   if (field === "cardiac.lvefMin" && /\bnormal\b/i.test(q)) return "one of several routes to a limit";
   if (field === "pulmonary.priorIldPneumonitis" && value === "excluded" && /\b(symptomatic|extensive|uncontrolled|prior to)\b/i.test(q)) return "a lung exclusion that binds only some";
   if (field === "cns.policy" && value === "excluded" && /\bnot (been )?treated\b/i.test(q)) return "a brain-metastasis exclusion that binds only some";
+  // Causes the wave 2 audit found in the reader's values.
+  if (field === "cns.policy" && value === "treated-stable-only" && !/\buntreated\s*(,|or\b|and\/or)|(\bor|and\/or)\s+untreated/i.test(q)
+    && /\b(clinical(ly)? (symptoms|active|inactive)|symptomatic)\b/i.test(q)) return "a brain-metastasis exclusion that binds only some";
+  if (field === "cns.leptomeningeal" && value === "excluded" && /\b(extensive|symptomatic) (leptomening|primary CNS)/i.test(q)) return "a leptomeningeal exclusion that binds only some";
+  if (/^fitness\./.test(field) && /\badolescent|\(age less|\byears\b.*\byears\b|\(with ECOG[^)]*\)\s*or\b/i.test(q)) return "a performance limit that depends on age";
+  if (field === "schedule" && /\b(anticipated|average expected|expected (average|duration|time|exposure))\b/i.test(q)) return "an expected length read as the schedule";
+  if (field === "therapy" && /(?<!\bno )\bmore than\b[^.]{0,30}(\blines?\b|\bregimens?\b|mg)/i.test(q)) return "a therapy rule that drops its threshold";
+  if (field === "biomarker" && v.requirement === "excluded" && /\bwithin\b|[>≥]\s*\d/i.test(q)) return "a biomarker rule that drops its window or threshold";
+  if (field === "biomarker" && v.requirement === "testing-required" && /\b(was|were) (\w+ )?assessed\b/i.test(q)) return "an assessment read as a required test";
+  if (field === "criterion" && value === "permitted" && !/\b(allow\w*|permit\w*|eligible|may|authori[sz]ed|can)\b/i.test(q)) return "a permission the quote does not give";
+  if (field === "criterion" && value === "excluded" && /^\W*(\d+\W+)?(non[- ]pregnant|adequate\b)/i.test(q)) return "a requirement read as an exclusion";
+  if (field === "pulmonary.priorIldPneumonitis" && value === "excluded" && /\bwithin\b/i.test(q)) return "a lung exclusion that binds only some";
+  if (field === "histology" && /\bor known\b/i.test(q)) return "a histology list with another route";
+  if (field === "crossover" && typeof v.actualControlRatePercent === "number" && /post[- ]hoc|subgroup|japanese|asian|chinese/i.test(source.paper.slice(0, 300) + " " + q))
+    return "a crossover rate of part of the trial";
   if (field === "operability" && /recurren|relapsed|metasta/i.test(q)) return "operability given as one of several routes";
   if (field === "schedule" && /\bbreak\b|consolidation|maintenance|induction|blinatumomab group/i.test(q)) return "the length of one part of a treatment";
   if (ENTRY.test(field) && source.src === "registry") {

@@ -82,3 +82,23 @@ describe("contradicts, from the wave 1 audit", () => {
     expect(contradicts("histology", ["lymphoma"], "Histologically confirmed lymphoma * No nodular subtype", source)).toBeDefined();
   });
 });
+
+describe("wave 2 gates", () => {
+  const source = { registry: "## Eligibility criteria\n", paper: "", inInclusion: false, src: "registry" as const };
+  const refused = (field: string, value: unknown, quote: string) =>
+    contradicts(field, value, quote, { ...source, registry: source.registry + quote });
+  it("copies nothing where a line heads an arm, and no note or exception as a criterion", () => {
+    expect(codeCopy("## Eligibility criteria\nTreatment Naïve Arm\n\nInclusion Criteria:\n\n* Measurable disease").items).toEqual([]);
+    expect(criteria(record("* Measurable disease\n* Palliative radiotherapy is authorized\n* Performance status 50-100%*", "* Adequate lung function\n* Known allergy does not apply"))).toEqual([["required", "Measurable disease"]]);
+  });
+  it("refuses a brain-metastasis policy that binds only the symptomatic", () => {
+    expect(refused("cns.policy", "treated-stable-only", "Clinically active brain metastases that are not stable after treatment")).toBeTruthy();
+    expect(refused("cns.policy", "treated-stable-only", "Symptomatic or untreated brain metastases; treated ones must be stable")).toBeUndefined();
+  });
+  it("refuses a performance floor that depends on age, and a rule that drops its threshold", () => {
+    expect(refused("fitness.ecogMax", 3, "Age 18-65 years (with ECOG Performance Status 0-3) or 66-70 (with ECOG Performance Status 0-2)")).toBeTruthy();
+    expect(refused("therapy", { rule: "excluded" }, "More than one line of treatment")).toBeTruthy();
+    expect(refused("therapy", { rule: "permitted" }, "No more than one line of chemotherapy")).toBeUndefined();
+    expect(refused("biomarker", { requirement: "excluded" }, "Positive FIT result within the previous 6 months")).toBeTruthy();
+  });
+});

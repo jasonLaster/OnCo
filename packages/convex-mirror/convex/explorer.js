@@ -6,6 +6,7 @@ import {
 import { v } from "convex/values";
 import { sequence } from "./changesets.js";
 import { RESULT_FACET_NAMES, claimFacetFields, conflictFields, resultFacetFields, trialSpecFields } from "./explorerSchema.js";
+import { activeSurfacedTargets, buildBackfillProvenance, MAX_PROVENANCE_ROWS } from "./lib/backfillProvenance.js";
 import { pick } from "./lib/canonical.js";
 import { candidateWindow, describesLiveHead, joinFacets } from "./lib/facets.js";
 
@@ -681,8 +682,9 @@ export const getPaperResults = query({
     pmid: v.string(),
     onlyConflicts: v.optional(v.boolean()),
     limit: v.optional(v.number()),
+    includeProvenance: v.optional(v.boolean()),
   },
-  handler: async (ctx, { pmid, onlyConflicts, limit }) => {
+  handler: async (ctx, { pmid, onlyConflicts, limit, includeProvenance }) => {
     const take = Math.min(Math.max(limit ?? 150, 1), 300);
     const heads = await ctx.db
       .query("heads")
@@ -693,10 +695,62 @@ export const getPaperResults = query({
       rows = rows.filter(r => r.body && typeof r.body === "object" && r.body.sourceConflict);
     }
     const paper = await ctx.db.query("explorerEntities").withIndex("by_pmid", q => q.eq("pmid", pmid)).first();
+    if (!includeProvenance) {
+      return {
+        pmid,
+        paper: paper ? summaryOf(paper) : null,
+        rows,
+      };
+    }
+
+    const active = activeSurfacedTargets(rows);
+    let sidecarRow = null;
+    const provenanceRows = [];
+    let provenanceRowsTruncated = false;
+
+    if (active.any) {
+      sidecarRow = await ctx.db
+        .query("backfillSidecars")
+        .withIndex("by_pmid", q => q.eq("pmid", pmid))
+        .unique();
+
+      let remaining = MAX_PROVENANCE_ROWS;
+      const targets = [
+        ...(active.analysis ? ["analysis"] : []),
+        ...(active.subgroupFamily ? ["subgroupFamily"] : []),
+      ];
+      for (const target of targets) {
+        if (remaining <= 0) {
+          provenanceRowsTruncated = true;
+          break;
+        }
+        const prefix = `${pmid}:${target}:`;
+        const upper = `${pmid}:${target};`;
+        const batch = await ctx.db
+          .query("backfillProvenance")
+          .withIndex("by_pmid", q => q.eq("pmid", pmid).gte("key", prefix).lt("key", upper))
+          .take(remaining + 1);
+        if (batch.length > remaining) {
+          provenanceRowsTruncated = true;
+          provenanceRows.push(...batch.slice(0, remaining));
+          remaining = 0;
+        } else {
+          provenanceRows.push(...batch);
+          remaining -= batch.length;
+        }
+      }
+    }
+
     return {
       pmid,
       paper: paper ? summaryOf(paper) : null,
       rows,
+      backfillProvenance: buildBackfillProvenance({
+        rows,
+        sidecarRow,
+        provenanceRows,
+        provenanceRowsTruncated,
+      }),
     };
   },
 });

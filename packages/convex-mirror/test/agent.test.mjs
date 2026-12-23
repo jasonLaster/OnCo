@@ -6,12 +6,12 @@ import { build } from "esbuild";
 
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * as tools from "./lib/agentTools.js"; export * as agent from "./agent.js"; export * as explorer from "./explorer.js";`,
+    contents: `export * as tools from "./lib/agentTools.js"; export * as agent from "./agent.js"; export * as explorer from "./explorer.js"; export * as provenance from "./lib/backfillProvenance.js";`,
     resolveDir: fileURLToPath(new URL("../convex", import.meta.url)),
   },
   bundle: true, format: "esm", platform: "neutral", mainFields: ["module", "main"], target: "es2022", write: false,
 });
-const { tools, agent, explorer } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+const { tools, agent, explorer, provenance } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
 
 // A Convex stand-in: explorer queries return canned rows; agent functions run their real handlers on an in-memory table.
 function fakeCtx({ claims = ["mst-close", "mst-nipple-margin"] } = {}) {
@@ -97,6 +97,9 @@ test("arguments are strict and bounded", () => {
   assert.throws(() => tools.checkArgs("search_claims", { query: "x", sql: "1" }), /Unknown argument: sql/);
   assert.throws(() => tools.checkArgs("search_claims", { query: "x", limit: 99 }), /limit/);
   assert.throws(() => tools.checkArgs("get_paper_results", { pmid: "PMID123" }), /PubMed id digits/);
+  assert.throws(() => tools.checkArgs("get_paper_results", { pmid: "19269519", include_provenance: "yes" }), /true or false/);
+  assert.equal(tools.checkArgs("get_paper_results", { pmid: "19269519" }).include_provenance, undefined);
+  assert.equal(tools.checkArgs("get_paper_results", { pmid: "19269519", include_provenance: true }).include_provenance, true);
   assert.throws(() => tools.checkArgs("get_session", {}), /Missing argument: session/);
   assert.throws(() => tools.checkArgs("get_session", { session: "abc" }), /session must be/);
   assert.throws(() => tools.checkArgs("create_claim", { id: "my-claim", statement: "s", premises: ["a"], limitation: "l" }), /draft- prefixed/);
@@ -279,4 +282,206 @@ test("explorer trialSpecs handlers upsert, hydrate sourceIndex, attach on getEnt
   const pruned = await h(explorer.pruneTrialSpecs)({ db }, { trialIds: ["demo-trial"] });
   assert.deepEqual(pruned, { deleted: 1 });
   assert.equal(await h(explorer.getTrialSpec)({ db }, { trialId: "demo-trial" }), null);
+});
+
+test("getPaperResults backfill provenance is opt-in, excludes inferred entries, handles missing sidecars, and caps output", async () => {
+  const pmid = "19269519";
+  const pmidNoSidecar = "20525992";
+  const pmidNoBackfillFacets = "30000001";
+  const tables = {
+    heads: [
+      { kind: "paper-result", key: `${pmid}/r1`, group: pmid, ordinal: 0, rev: "rev-1", seq: 1, status: "live" },
+      { kind: "paper-result", key: `${pmidNoSidecar}/r1`, group: pmidNoSidecar, ordinal: 0, rev: "rev-2", seq: 1, status: "live" },
+      { kind: "paper-result", key: `${pmidNoBackfillFacets}/r1`, group: pmidNoBackfillFacets, ordinal: 0, rev: "rev-3", seq: 1, status: "live" },
+    ],
+    bodies: [
+      { rev: "rev-1", json: JSON.stringify({ id: "r1", endpoint: "OS", estimate: 0.91 }) },
+      { rev: "rev-2", json: JSON.stringify({ id: "r1", endpoint: "PFS", estimate: 0.72 }) },
+      { rev: "rev-3", json: JSON.stringify({ id: "r1", endpoint: "ORR", estimate: 0.45 }) },
+    ],
+    explorerEvidenceIndex: [
+      {
+        kind: "paper-result", key: `${pmid}/r1`, group: pmid, rev: "rev-1",
+        timeOrigin: "randomization", timeOriginInferred: true,
+        hasSubgroup: true, subgroupFamily: "Age",
+        subgroupTimingAt: "baseline-clinical", subgroupTimingInferred: true,
+        subgroupFormedAt: "before-randomization", subgroupFormedAtInferred: true,
+        subgroupPrespecified: true,
+      },
+      {
+        kind: "paper-result", key: `${pmidNoSidecar}/r1`, group: pmidNoSidecar, rev: "rev-2",
+        timeOrigin: "randomization", timeOriginInferred: true,
+      },
+      {
+        kind: "paper-result", key: `${pmidNoBackfillFacets}/r1`, group: pmidNoBackfillFacets, rev: "rev-3",
+        endpointCode: "orr", endpointCodeFrom: "review",
+      },
+    ],
+    explorerEntities: [
+      { entityId: "paper-19269519", kind: "paper", name: "Trial A", tldr: "T", pmid, hasFullText: true, resultCount: 1, conflictCount: 0, edgeCount: 0, tags: [] },
+    ],
+    backfillSidecars: [
+      {
+        pmid, pmcid: "PMC2668947", model: "claude-sonnet-5-6", effort: "low",
+        entryCount: 6, quotedCount: 4, sha256: "s1",
+        payloadJson: JSON.stringify({
+          pmid, pmcid: "PMC2668947", model: "claude-sonnet-5-6", effort: "low",
+          entries: [
+            // Quoted surfaced analysis.timeOrigin with matching full audit in backfillProvenance
+            { target: "analysis", id: "analysis-quoted-1", field: "timeOrigin", value: "randomization", basis: "quoted", quote: "OS was defined as time from randomisation to death." },
+            // Inferred analysis.timeOrigin -> MUST be excluded
+            { target: "analysis", id: "analysis-inferred-1", field: "timeOrigin", value: "surgery", basis: "inferred", quote: "30-day postoperative mortality was 2%." },
+            // Quoted non-surfaced field (analysisSet) -> MUST be excluded (not returned by getPaperResults)
+            { target: "analysis", id: "analysis-quoted-1", field: "analysisSet", value: "intention-to-treat", basis: "quoted", quote: "All analyses were by intention to treat." },
+            // Quoted surfaced subgroupFamily.prespecified with NO backfillProvenance row -> audit must be "unknown"
+            { target: "subgroupFamily", id: "family-unlinked-1", field: "prespecified", value: true, basis: "quoted", quote: "Subgroup analyses by age were prespecified." },
+            // Quoted baseline -> MUST be excluded
+            { target: "baseline", variable: "Age", level: "<65", arm: "Arm A", n: 50, armN: 100, table: "Table 1", basis: "quoted", quote: "<65: 50" },
+            // Quoted subgroupFamily.timing.at already filled by rule -> rule takes precedence
+            { target: "subgroupFamily", id: "family-rule-1", field: "timing.at", value: "baseline-clinical", basis: "quoted", quote: "Age at randomisation." },
+          ],
+        }),
+      },
+    ],
+    backfillProvenance: [
+      {
+        key: `${pmid}:analysis:analysis-quoted-1:claude-sonnet-5-6:aaa111`,
+        pmid, target: "analysis", entryId: "analysis-quoted-1", model: "claude-sonnet-5-6",
+        effort: "low", audit: "full", auditModel: "claude-sonnet-5-6", date: "2026-12-21",
+        sha256: "p1",
+        payloadJson: JSON.stringify({ pmid, target: "analysis", id: "analysis-quoted-1", fields: ["timeOrigin", "analysisSet"], model: "claude-sonnet-5-6", effort: "low", audit: "full", auditModel: "claude-sonnet-5-6", date: "2026-12-21" }),
+      },
+      {
+        key: `${pmid}:baseline:Table 1|Age:claude-sonnet-5-6:bbb222`,
+        pmid, target: "baseline", entryId: "Table 1|Age", model: "claude-sonnet-5-6",
+        effort: "low", audit: "full", auditModel: "claude-sonnet-5-6", date: "2026-12-21",
+        sha256: "p2",
+        payloadJson: JSON.stringify({ pmid, target: "baseline", id: "Table 1|Age", fields: ["baseline"], model: "claude-sonnet-5-6", effort: "low", audit: "full", auditModel: "claude-sonnet-5-6", date: "2026-12-21" }),
+      },
+      {
+        key: `${pmid}:subgroupFamily:family-rule-1:script:v3-rules-1:ccc333`,
+        pmid, target: "subgroupFamily", entryId: "family-rule-1", model: "script:v3-rules-1",
+        effort: "low", audit: "script", date: "2026-12-21",
+        sha256: "p3",
+        payloadJson: JSON.stringify({ pmid, target: "subgroupFamily", id: "family-rule-1", fields: ["timing.at", "timing.formedAt"], model: "script:v3-rules-1", effort: "low", audit: "script", auditModel: null, date: "2026-12-21" }),
+      },
+    ],
+  };
+
+  const queriedTables = [];
+  const db = {
+    query(table) {
+      queriedTables.push(table);
+      let rows = [...(tables[table] ?? [])];
+      const chain = {
+        withIndex(_name, build) {
+          const ops = [];
+          const q = {
+            eq(field, value) { ops.push(["eq", field, value]); return q; },
+            gte(field, value) { ops.push(["gte", field, value]); return q; },
+            lt(field, value) { ops.push(["lt", field, value]); return q; },
+          };
+          build(q);
+          rows = rows.filter(r => ops.every(([op, f, v]) => {
+            if (op === "eq") return r[f] === v;
+            if (op === "gte") return r[f] >= v;
+            if (op === "lt") return r[f] < v;
+            return true;
+          }));
+          return chain;
+        },
+        take: n => Promise.resolve(rows.slice(0, n)),
+        first: () => Promise.resolve(rows[0] ?? null),
+        unique: () => Promise.resolve(rows[0] ?? null),
+      };
+      return chain;
+    },
+  };
+  const h = fn => fn._handler ?? fn.handler ?? fn;
+
+  // 1. Default call (includeProvenance omitted / false): zero reads on backfillSidecars or backfillProvenance.
+  queriedTables.length = 0;
+  const defRes = await h(explorer.getPaperResults)({ db }, { pmid });
+  assert.equal(defRes.rows.length, 1);
+  assert.equal(defRes.backfillProvenance, undefined);
+  assert.equal(queriedTables.includes("backfillSidecars"), false);
+  assert.equal(queriedTables.includes("backfillProvenance"), false);
+
+  // 2. Opted-in call via MCP tool passes includeProvenance: true only when requested.
+  const mcpCalls = [];
+  const mcpCtx = {
+    runQuery: (ref, args) => {
+      mcpCalls.push(args);
+      return h(explorer.getPaperResults)({ db }, args);
+    },
+  };
+  const mcpDefault = JSON.parse((await call(mcpCtx, "get_paper_results", { pmid })).text);
+  assert.equal(mcpDefault.backfillProvenance, undefined);
+  assert.equal(mcpCalls[0].includeProvenance, undefined);
+
+  const mcpOptIn = JSON.parse((await call(mcpCtx, "get_paper_results", { pmid, include_provenance: true })).text);
+  assert.equal(mcpCalls[1].includeProvenance, true);
+  const bp = mcpOptIn.backfillProvenance;
+  assert.equal(bp.pmcid, "PMC2668947");
+  assert.equal(bp.truncated, false);
+  assert.equal(bp.omittedCount, 0);
+
+  // Rule fills included with exact stored audit ("script") and no fabricated quote
+  const ruleAt = bp.entries.find(e => e.id === "family-rule-1" && e.field === "timing.at");
+  assert.deepEqual(ruleAt, {
+    target: "subgroupFamily", id: "family-rule-1", field: "timing.at", facetField: "subgroupTimingAt",
+    fillMethod: "rule", model: "script:v3-rules-1", audit: "script", date: "2026-12-21",
+  });
+  const ruleFormed = bp.entries.find(e => e.id === "family-rule-1" && e.field === "timing.formedAt");
+  assert.equal(ruleFormed.fillMethod, "rule");
+  assert.equal(ruleFormed.facetField, "subgroupFormedAt");
+
+  // Quoted sidecar entry with provenance record gets verbatim quote + exact audit + auditModel
+  const quotedOrigin = bp.entries.find(e => e.id === "analysis-quoted-1" && e.field === "timeOrigin");
+  assert.deepEqual(quotedOrigin, {
+    target: "analysis", id: "analysis-quoted-1", field: "timeOrigin", facetField: "timeOrigin",
+    value: "randomization", fillMethod: "model-quoted",
+    quote: "OS was defined as time from randomisation to death.",
+    model: "claude-sonnet-5-6", audit: "full", auditModel: "claude-sonnet-5-6", date: "2026-12-21",
+  });
+
+  // Quoted sidecar entry with NO provenance record reports audit: "unknown" (never guessed)
+  const unlinked = bp.entries.find(e => e.id === "family-unlinked-1" && e.field === "prespecified");
+  assert.equal(unlinked.fillMethod, "model-quoted");
+  assert.equal(unlinked.audit, "unknown");
+  assert.equal(unlinked.auditModel, undefined);
+
+  // Inferred entries, non-surfaced fields (analysisSet), and baseline entries are excluded
+  assert.equal(bp.entries.some(e => e.id === "analysis-inferred-1"), false);
+  assert.equal(bp.entries.some(e => e.field === "analysisSet"), false);
+  assert.equal(bp.entries.some(e => e.target === "baseline"), false);
+  assert.equal(bp.entries.length, 4);
+
+  // 3. Paper with no sidecar and no provenance rows reports empty entries + unknown note
+  const noSidecarRes = await h(explorer.getPaperResults)({ db }, { pmid: pmidNoSidecar, includeProvenance: true });
+  assert.deepEqual(noSidecarRes.backfillProvenance.entries, []);
+  assert.equal(noSidecarRes.backfillProvenance.truncated, false);
+  assert.match(noSidecarRes.backfillProvenance.note, /unknown backfill provenance/);
+
+  // 4. Paper whose returned rows carry no backfilled/inferred facets skips backfill tables entirely (0 extra reads)
+  queriedTables.length = 0;
+  const noFacetsRes = await h(explorer.getPaperResults)({ db }, { pmid: pmidNoBackfillFacets, includeProvenance: true });
+  assert.deepEqual(noFacetsRes.backfillProvenance.entries, []);
+  assert.equal(queriedTables.includes("backfillSidecars"), false);
+  assert.equal(queriedTables.includes("backfillProvenance"), false);
+
+  // 5. Response size cap truncates large provenance sets cleanly
+  const manyEntries = Array.from({ length: 150 }, (_, i) => ({
+    target: "analysis", id: `analysis-${i}`, field: "timeOrigin", value: "randomization",
+    basis: "quoted", quote: "Q".repeat(250) + ` #${i}`,
+  }));
+  const capped = provenance.buildBackfillProvenance({
+    rows: [{ facets: { timeOrigin: "randomization", timeOriginInferred: true } }],
+    sidecarRow: { pmid: "99999999", pmcid: "PMC1", model: "claude-sonnet-5-6", quotedCount: 150, payloadJson: JSON.stringify({ pmid: "99999999", pmcid: "PMC1", model: "claude-sonnet-5-6", effort: "low", entries: manyEntries }) },
+    provenanceRows: [],
+  });
+  assert.equal(capped.truncated, true);
+  assert.ok(capped.omittedCount > 0);
+  assert.ok(capped.entries.length <= provenance.MAX_PROVENANCE_ENTRIES);
+  assert.ok(JSON.stringify(capped.entries).length <= provenance.MAX_PROVENANCE_BYTES + 500);
 });

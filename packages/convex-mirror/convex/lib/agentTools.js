@@ -63,10 +63,14 @@ export const TOOLS = [
   {
     name: "get_paper_results",
     description: "Read a paper's extracted numeric results by PMID digits: estimates, intervals, groups, endpoints and the source passage for each. " +
-      "onlyConflicts returns rows where the source prints a different value." + PAGED,
+      "onlyConflicts returns rows where the source prints a different value. " +
+      "Set include_provenance=true (default false) to include backfillProvenance for backfilled Schema v3 facet values (timeOrigin, subgroupTimingAt, subgroupFormedAt, subgroupPrespecified): fill method (model-quoted or rule), verbatim quote when stored, reader model and stored audit status; inferred sidecar entries are not applied and are excluded." + PAGED,
     paged: true,
     inputSchema: { type: "object", additionalProperties: false, required: ["pmid"], properties: {
-      pmid: str("PubMed id digits."), onlyConflicts: { type: "boolean" }, ...page,
+      pmid: str("PubMed id digits."),
+      onlyConflicts: { type: "boolean" },
+      include_provenance: { type: "boolean", description: "Include Schema v3 backfill provenance for surfaced facet values (default false)." },
+      ...page,
     } },
   },
   {
@@ -175,7 +179,12 @@ export function checkArgs(name, raw) {
     case "get_claim": return { id: text(args.id, "id", 180), session: sessionId(args.session, false), ...paging };
     case "search_entities": return { query: text(args.query, "query", 200), kind: optText(args.kind, "kind"), limit: int(args.limit, "limit", 1, 30, 10) };
     case "get_entity": return { id: text(args.id, "id", 180), ...paging };
-    case "get_paper_results": return { pmid: pattern(args.pmid, "pmid", PMID, "PubMed id digits"), onlyConflicts: bool(args.onlyConflicts, "onlyConflicts"), ...paging };
+    case "get_paper_results": return {
+      pmid: pattern(args.pmid, "pmid", PMID, "PubMed id digits"),
+      onlyConflicts: bool(args.onlyConflicts, "onlyConflicts"),
+      include_provenance: bool(args.include_provenance, "include_provenance"),
+      ...paging,
+    };
     case "search_decisions": return { query: text(args.query, "query", 200), limit: int(args.limit, "limit", 1, 20, 6) };
     case "get_decision": return { id: text(args.id, "id", 180), ...paging };
     case "create_claim": return {

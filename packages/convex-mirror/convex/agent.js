@@ -96,7 +96,11 @@ export async function callTool(ctx, name, args) {
       return res;
     }
     case "get_paper_results": {
-      const res = await q("getPaperResults", { pmid: args.pmid, onlyConflicts: args.onlyConflicts });
+      const res = await q("getPaperResults", {
+        pmid: args.pmid,
+        onlyConflicts: args.onlyConflicts,
+        ...(args.include_provenance ? { includeProvenance: true } : {}),
+      });
       if (!res?.rows?.length) throw new ToolError("No extracted results for PMID " + args.pmid + ".");
       return res;
     }

@@ -76,6 +76,10 @@ export function contradicts(field: string, value: unknown, quote: string, source
     return "a crossover rate of part of the trial";
   if (field === "operability" && /recurren|relapsed|metasta/i.test(q)) return "operability given as one of several routes";
   if (field === "schedule" && /\bbreak\b|consolidation|maintenance|induction|blinatumomab group/i.test(q)) return "the length of one part of a treatment";
+  // Causes the wave 3 audit found.
+  if (/^fitness\./.test(field) && /\bonly (if|for|in)\b|\brestricted to\b/i.test(q)) return "a performance limit that binds only some";
+  if (field === "operability" && value === "unresectable" && /\binoperab|not (suitable|fit|a candidate) for surgery/i.test(q)
+    && !/unresect|not (be )?resect|non-?resect/i.test(q)) return "medically inoperable read as unresectable";
   if (ENTRY.test(field) && source.src === "registry") {
     const registry = flat(source.registry), at = registry.indexOf("## Eligibility criteria");
     if (registry.indexOf(q) < at) return "an entry rule read from outside the eligibility criteria";

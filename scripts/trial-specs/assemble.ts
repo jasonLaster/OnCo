@@ -85,7 +85,10 @@ export const excusesOrganLimit = (paper: string) => paper.split(/\n|(?<=[.;])\s+
 /** An age limit the registry types that the criteria say binds only some of the patients. */
 export const ageBindsSome = (eligibility: string, side: "ageMin" | "ageMax") => (side === "ageMax"
   ? /ceiling age[^.\n]*\b(phase|part|cohort)\b/i : /\(\d{2}\+?( years)? (for|in) [^)\n]*\)/i).test(eligibility) || (side === "ageMax"
-  ? /\d+ years?( of age| old)? (and|or) (above|older|over)/i.test(eligibility) : /\d+ years?( of age| old)? (and|or) (below|younger|under)/i.test(eligibility));
+  ? /\d+ years?( of age| old)? (and|or) (above|older|over)/i.test(eligibility) : /\d+ years?( of age| old)? (and|or) (below|younger|under)/i.test(eligibility))
+  // A second age for one country or site, or for patients of one kind. Third wave audit.
+  || ((side === "ageMin" ? /\byears( old)? in Japan\b|\bat non-US sites\b|except where local|patients under this age are eligible/i
+    : /\ban age from \d+ to \d+ years\b/i).test(eligibility));
 
 export function assemble(input: Input, reading: Reading, name: string) {
   const gaps: string[] = [], dropped: { field: string; why: string; quote?: string }[] = [], values: Value[] = [];
@@ -140,7 +143,8 @@ export function assemble(input: Input, reading: Reading, name: string) {
     const arms = input.registry.arms;
     // With no arm labelled experimental, a "comparator" label says nothing about which arm is the control.
     const tested = arms.some(a => a.type === "EXPERIMENTAL");
-    const role = (a: Arm) => /^(oral )?placebo$/i.test(a.label) && a.type === "EXPERIMENTAL" ? undefined : /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? (tested || arms.length === 1 ? "control" : undefined) : arms.length === 1 ? "single-arm"
+    // A label that says placebo first, or control, is not the arm under test, whatever type the registry gives it.
+    const role = (a: Arm) => /^(oral )?placebo( \+|$)|\bcontrol (arm|group)\b/i.test(a.label) && a.type === "EXPERIMENTAL" ? undefined : /COMPARATOR|NO_INTERVENTION/.test(a.type ?? "") ? (tested || arms.length === 1 ? "control" : undefined) : arms.length === 1 ? "single-arm"
       : a.type === "EXPERIMENTAL" ? "experimental" : undefined;
     for (const a of arms) {
       const r = role(a);

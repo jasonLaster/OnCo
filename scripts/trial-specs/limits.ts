@@ -14,7 +14,7 @@ const BULLET = /^(\s*)([*•-]|\d{1,2}[.)]|[a-z][.)])\s+/;
 /** A line that only says every item applies to everyone. */
 const PREAMBLE = /^(?:to be (?:eligible|included|excluded)[^,:]{0,80},\s*)?(?:each |all |eligible )?(?:patients?|subjects?|participants?|an individual)\s+(?:must|will|should|are|is)\s+(?:be )?(?:meet|satisfy|fulfil+|eligible|excluded|included|not eligible)[^:]{0,60}\b(?:all|any)(?: one)?(?: of)?(?: the)? (?:following|criteria)\b[^:]{0,60}:?$/i;
 
-export type Unit = { list: "inclusion" | "exclusion"; text: string };
+export type Unit = { list: "inclusion" | "exclusion"; text: string; blankBefore?: boolean };
 
 /** The top-level items of the two lists, each with its sub-items and any paragraph that follows it. */
 export function units(registry: string): { units: Unit[]; skipped?: number; why?: string } {
@@ -30,6 +30,7 @@ export function units(registry: string): { units: Unit[]; skipped?: number; why?
   for (const [n, line] of lines.entries()) {
     const t = line.trim();
     if (!t) continue;
+    const blankBefore = !lines[n - 1]?.trim();
     const heading = HEADING.exec(t);
     if (heading) { list = heading[2].toLowerCase() as Unit["list"]; open = undefined; under = false; continue; }
     const bullet = BULLET.exec(line), depth = bullet ? bullet[1].length : -1;
@@ -42,7 +43,7 @@ export function units(registry: string): { units: Unit[]; skipped?: number; why?
     // A sub-item, a paragraph under an item, or a bullet under a lead-in ending in a colon, stays with it.
     if (open && (!bullet || /^(or|and)\b/i.test(line.replace(BULLET, "").trim()) || depth > open.depth || (open.lead && depth >= open.depth))) out[out.length - 1].text += "\n" + line;
     else {
-      out.push({ list, text: line.replace(BULLET, "") });
+      out.push({ list, text: line.replace(BULLET, ""), blankBefore });
       open = { depth, lead: !bullet && t.endsWith(":") };
     }
   }
@@ -73,6 +74,23 @@ export function alternatives(all: Unit[]) {
     if (open) out.add(unit);
     if (ONE_OF.test(text) && !unit.text.includes("\n")) open = unit.list;
   });
+  return out;
+}
+
+/** A lead-in that lets patients in, excepts some, or speaks to a subgroup ("... are allowed:", "except for:"). */
+const LEAD_IN = /\b(allowed|permitted|(?<!not (be )?)eligible|except|unless|male (subjects|patients))\b[^:]*:$/i;
+
+/** The items under such a lead-in that the record does not indent: all up to the next blank line. Third wave audit. */
+export function underLeadIn(all: Unit[]) {
+  const out = new Set<Unit>();
+  let open: Unit["list"] | undefined;
+  for (const unit of all) {
+    if (open && (open !== unit.list || unit.blankBefore)) open = undefined;
+    if (open) out.add(unit);
+    const lead = flat(unit.text);
+    // "to be eligible, patients must meet all of the following:" scopes nothing.
+    if (LEAD_IN.test(lead) && !unit.text.includes("\n") && !PREAMBLE.test(lead) && !/\ball\b[^:]*\bfollowing\b/i.test(lead)) open = unit.list;
+  }
   return out;
 }
 
@@ -161,7 +179,7 @@ export function codeCopy(registry: string) {
     const mine = pairs(unit.text);
     return all.some(o => o !== unit && LETS_IN.test(o.text) && [...pairs(o.text)].filter(x => mine.has(x)).length >= 2);
   };
-  const routes = alternatives(all);
+  const routes = alternatives(all), led = underLeadIn(all);
   for (const unit of mixed ? [] : all) {
     const quote = flat(unit.text), list = unit.list;
     if (BOILERPLATE.test(quote) || DEMOGRAPHIC.test(quote)) continue;
@@ -171,7 +189,9 @@ export function codeCopy(registry: string) {
     // A criterion that binds only on a condition, or is no criterion at all, is not required of everyone.
     const conditional = /\bif\b|\bwill be\b|as much as possible|at high risk|no (additional |specific )?(exclusion|inclusion) criteria|^exceptions?\b|does not apply|high[- ]risk countr|at the investigator'?s'? discretion|\bonly:|\b(for [A-Z]\w+|stratum|portion|collection) only\b|\bportion of the study\b|cross(ed|ing)?[- ]?over|open[- ]label|\d+ for \(|\w[%)]?\*$/i.test(quote);
     if (quote.length < 8 || quote.length > 700 || permits || reversed || conditional || INSTRUCTION.test(quote) || excepted(unit) || quote.endsWith(":")
-      || bindsSubgroup(quote) || LABEL.test(quote) || routes.has(unit)) { left++; continue; }
+      || bindsSubgroup(quote) || LABEL.test(quote) || routes.has(unit) || led.has(unit)
+      // One row of a table by age and sex.
+      || /\bmale:\s*[\d.]+\s*female:/i.test(quote)) { left++; continue; }
     items.push({ field: "criterion", value: list === "inclusion" ? "required" : "excluded", quote, src: "registry" });
   }
   const text = flat(registry);

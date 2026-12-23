@@ -1,7 +1,7 @@
 import { useT } from "@/lib/i18n/ui";
 import baked from "@/lib/github-stars.json";
 
-const REPO = "judegomila/OnCo";
+const REPO = "jasonLaster/OnCo";
 
 /**
  * GitHub star count for the header. The number is baked in at build time by scripts/github-stars.ts (every ship

@@ -237,6 +237,34 @@ describe("Trials inside Entities", () => {
     expect(html).toContain('aria-label="Browse by entity kind"');
     expect(html).toContain('aria-label="Trial views"');
     expect(html).toContain('href="/entities/trials"');
+    expect(html).toContain('role="tablist"');
+    expect(html).toContain('id="ent-tab-filters"');
+    expect(html).toContain('id="ent-tab-types"');
     expect(mockUseQuery.mock.calls.filter(([ref]) => ref === api.overview)).toHaveLength(0);
+  });
+
+  it("supports URL-backed sidebar=types and active filter count badge without Convex queries", () => {
+    mockUseQuery.mockReset();
+    const filtersHtml = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        params={new URLSearchParams("ecog=1&cancer=nsclc")}
+        initialIndex={FIXTURE_INDEX}
+        onNavigate={() => {}}
+      />,
+    );
+    expect(filtersHtml).toContain('id="ent-tab-filters" type="button" role="tab" aria-selected="true"');
+    expect(filtersHtml).toContain('aria-label="2 active">2</span>');
+    expect(filtersHtml).toContain('id="ent-panel-types" role="tabpanel" aria-labelledby="ent-tab-types" class="ent-sidebar-panel" hidden=""');
+
+    const typesHtml = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        params={new URLSearchParams("ecog=1&sidebar=types")}
+        initialIndex={FIXTURE_INDEX}
+        onNavigate={() => {}}
+      />,
+    );
+    expect(typesHtml).toContain('id="ent-tab-types" type="button" role="tab" aria-selected="true"');
+    expect(typesHtml).toContain('id="ent-panel-filters" role="tabpanel" aria-labelledby="ent-tab-filters" class="ent-sidebar-panel" hidden=""');
+    expect(mockUseQuery).not.toHaveBeenCalled();
   });
 });

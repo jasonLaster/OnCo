@@ -137,6 +137,7 @@ export const STATUS_OPTIONS_BY_KIND: Record<string, readonly { value: string; la
   ],
   drug: [
     { value: "approved", label: "Approved" },
+    { value: "standard-of-care", label: "Standard of care" },
     { value: "established", label: "Established" },
     { value: "phase-3", label: "Phase 3" },
     { value: "phase-2", label: "Phase 2" },
@@ -203,10 +204,11 @@ const YEAR_SORTS: readonly { value: Sort; label: string }[] = [
 
 const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string }[]> = {
   drug: [
-    { value: "pipeline", label: "Pipeline" },
     { value: "generic", label: "Generic" },
-    { value: "supportive", label: "Supportive" },
+    { value: "who-essential", label: "WHO Essential" },
     { value: "nci-list", label: "NCI list" },
+    { value: "pipeline", label: "Pipeline" },
+    { value: "supportive", label: "Supportive" },
     { value: "frontier", label: "Frontier" },
   ],
   cancer: [
@@ -216,6 +218,7 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "breast", label: "Breast" },
     { value: "lung", label: "Lung" },
     { value: "gastrointestinal", label: "Gastrointestinal" },
+    { value: "cns", label: "CNS & brain" },
     { value: "subtype-page", label: "Subtypes" },
   ],
   target: [
@@ -226,6 +229,8 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "checkpoint-map", label: "Checkpoints" },
     { value: "kinase", label: "Kinases" },
     { value: "driver", label: "Drivers" },
+    { value: "epigenetic", label: "Epigenetic" },
+    { value: "pet-target", label: "PET targets" },
   ],
   biomarker: [
     { value: "surface-antigen", label: "Surface antigens" },
@@ -236,8 +241,10 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "pd-l1", label: "PD-L1" },
     { value: "lymphoma", label: "Lymphoma" },
     { value: "no-threshold", label: "No threshold" },
+    { value: "no-approval", label: "No approval" },
   ],
   technology: [
+    { value: "precision", label: "Precision" },
     { value: "supportive-care", label: "Supportive care" },
     { value: "complementary", label: "Complementary" },
     { value: "survivorship", label: "Survivorship" },
@@ -273,6 +280,7 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "immunotherapy", label: "Immunotherapy" },
     { value: "radiotherapy", label: "Radiotherapy" },
     { value: "breast", label: "Breast" },
+    { value: "pioneer", label: "Pioneers" },
     { value: "patient", label: "Patient voices" },
   ],
   protocol: [
@@ -291,11 +299,13 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "data", label: "Open data" },
     { value: "source", label: "Primary sources" },
     { value: "patient-org", label: "Patient orgs" },
+    { value: "patient-programme", label: "Patient programmes" },
     { value: "helpline", label: "Helplines" },
     { value: "congress", label: "Congresses" },
     { value: "news", label: "News" },
   ],
   term: [
+    { value: "precision", label: "Precision" },
     { value: "rare-disease", label: "Rare disease" },
     { value: "screening-programme", label: "Screening" },
     { value: "cansim-terms", label: "CanSim AI" },
@@ -319,6 +329,21 @@ const TAG_SLICES_BY_KIND: Record<string, readonly { value: string; label: string
     { value: "survivorship", label: "Survivorship" },
     { value: "rejuvenation", label: "Rejuvenation" },
   ],
+};
+
+const SLICE_LABELS_BY_KIND: Record<string, string> = {
+  cancer: "Category",
+  target: "Target class",
+  biomarker: "Focus",
+  institution: "Designation",
+  company: "Role",
+  person: "Specialty",
+  protocol: "Clinical domain",
+  collection: "Resource type",
+  term: "Topic",
+  pathway: "Atlas",
+  idea: "Maturity & evidence",
+  bottleneck: "Theme",
 };
 
 const SEARCH_PLACEHOLDERS: Record<string, string> = {
@@ -384,7 +409,7 @@ export function kindDirectoryConfig(kind: string): KindDirectoryConfig {
       columns,
       showResultToggles: true,
       sliceLabel: "Phase",
-      quickSlices: PHASE_OPTIONS.filter(p => p.value !== "4").map(p => ({
+      quickSlices: PHASE_OPTIONS.map(p => ({
         facet: "phase",
         value: p.value,
         label: p.shortLabel ?? p.label,
@@ -402,7 +427,7 @@ export function kindDirectoryConfig(kind: string): KindDirectoryConfig {
       columns,
       showResultToggles: true,
       sliceLabel: "Study type",
-      quickSlices: PAPER_TYPE_OPTIONS.filter(p => p.value !== "case-report").map(p => ({
+      quickSlices: PAPER_TYPE_OPTIONS.map(p => ({
         facet: "paperType",
         value: p.value,
         label: p.shortLabel ?? p.label,
@@ -419,8 +444,8 @@ export function kindDirectoryConfig(kind: string): KindDirectoryConfig {
       searchPlaceholder,
       columns,
       showResultToggles: false,
-      sliceLabel: "Status",
-      quickSlices: statusOptions.slice(0, 7).map(s => ({
+      sliceLabel: kind === "drug" ? "Regulatory status" : "Maturity",
+      quickSlices: statusOptions.map(s => ({
         facet: "status",
         value: s.value,
         label: s.label,
@@ -467,7 +492,7 @@ export function kindDirectoryConfig(kind: string): KindDirectoryConfig {
     searchPlaceholder,
     columns,
     showResultToggles: false,
-    sliceLabel: tagOptions.length ? "Focus" : undefined,
+    sliceLabel: tagOptions.length ? (SLICE_LABELS_BY_KIND[kind] ?? "Focus") : undefined,
     quickSlices: tagOptions.map(t => ({
       facet: "tag",
       value: t.value,
@@ -518,6 +543,10 @@ const TAG_LABELS: Record<string, string> = {
   "no-threshold": "No threshold",
   "no-approval": "No approval",
   "nci-list": "NCI list",
+  "who-essential": "WHO Essential",
+  epigenetic: "Epigenetic",
+  precision: "Precision",
+  pioneer: "Pioneer",
   "oeci-comprehensive-cancer-centre": "OECI Comprehensive",
   "oeci-accredited": "OECI Accredited",
   "oeci-cancer-centre": "OECI Centre",
@@ -619,6 +648,23 @@ export function paperTypeDisplay(paperType?: string): string {
   return PAPER_TYPE_OPTIONS.find(p => p.value === paperType)?.label ?? label(paperType);
 }
 
+export type SidebarTab = "filters" | "types";
+
+export function parseSidebarTab(raw: string | null): SidebarTab | undefined {
+  if (raw === "filters" || raw === "types") return raw;
+  return undefined;
+}
+
+export function resolveEntitiesSidebarTab(
+  explicit: SidebarTab | undefined,
+  opts: { hasFiltersPanel: boolean; activeFilterCount: number; explicitKind: boolean },
+): SidebarTab {
+  if (explicit) return explicit;
+  if (opts.activeFilterCount > 0) return "filters";
+  if (opts.explicitKind && opts.hasFiltersPanel) return "filters";
+  return "types";
+}
+
 export interface EntitiesQueryState {
   q: string;
   sort?: Sort;
@@ -629,9 +675,24 @@ export interface EntitiesQueryState {
   paperType: string;
   status: string;
   tag: string;
+  payloadClass: string;
+  sidebar?: SidebarTab;
   cursor: string;
   tab: string;
   pmid: string;
+}
+
+export function countActiveEntityFilters(state: EntitiesQueryState, kind: string): number {
+  if (kind === "payloads") return state.payloadClass ? 1 : 0;
+  return (
+    (state.fullText ? 1 : 0) +
+    (state.hasResults ? 1 : 0) +
+    (state.conflicts ? 1 : 0) +
+    (state.phase ? 1 : 0) +
+    (state.paperType ? 1 : 0) +
+    (state.status ? 1 : 0) +
+    (state.tag ? 1 : 0)
+  );
 }
 
 export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState {
@@ -644,6 +705,9 @@ export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState
     sortRaw === "edges"
       ? sortRaw
       : undefined;
+  const payloadClassRaw = params.get("class") ?? "";
+  const payloadClass =
+    payloadClassRaw === "top1" || payloadClassRaw === "tubulin" || payloadClassRaw === "dna" ? payloadClassRaw : "";
   return {
     q: params.get("q") ?? "",
     sort,
@@ -654,6 +718,8 @@ export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState
     paperType: params.get("paperType") ?? "",
     status: params.get("status") ?? "",
     tag: params.get("tag") ?? "",
+    payloadClass,
+    sidebar: parseSidebarTab(params.get("sidebar")),
     cursor: params.get("cursor") ?? "",
     tab: params.get("tab") ?? "",
     pmid: params.get("pmid") ?? "",

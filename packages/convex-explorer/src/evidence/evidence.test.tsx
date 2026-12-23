@@ -12,12 +12,21 @@ import { DOCS_PAGES } from "./docsData";
 import { ENDPOINTS_BY_FAMILY, ENTITY_ENUMS, POPULATION_ENUMS, REASONING_ENUMS, RESULT_ENUMS, SITUATION_DIMENSIONS } from "./docsSchemaConstants";
 import { TECHNICAL_WALKTHROUGH_URL, buildEntityGrid, buildPipelineRows } from "./landingModel";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
-import { EntityDirectoryRow, EntityKindSidebar, PayloadsLensView, entityDirectoryQueryArgs } from "./EntitiesDirectory";
+import {
+  EntityDirectoryRow,
+  EntityKindMobileNav,
+  EntityKindNav,
+  EntityKindSidebar,
+  PayloadsLensView,
+  entityDirectoryQueryArgs,
+  entityListParams,
+} from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
 import {
   ENTITY_KINDS,
   ENTITY_SIDEBAR_GROUPS,
   claimFilterForEntity,
+  countActiveEntityFilters,
   displayEntityTags,
   kindDirectoryConfig,
   kindFromSlug,
@@ -25,6 +34,7 @@ import {
   matchPayloadFamily,
   parseEntitiesParams,
   prevalenceMidpoint,
+  resolveEntitiesSidebarTab,
 } from "./entityModel";
 import { AtlasBranch } from "./AtlasGraph";
 import { DecisionReport } from "./DecisionReport";
@@ -824,7 +834,7 @@ describe("Evidence reader rendering", () => {
       sort: "edges",
     });
 
-    const parsedTrialParams = parseEntitiesParams(new URLSearchParams("phase=3&results=1&full=1"));
+    const parsedTrialParams = parseEntitiesParams(new URLSearchParams("phase=3&results=1&full=1&sidebar=types"));
     const trialQuery = entityDirectoryQueryArgs("trial", parsedTrialParams);
     expect(trialQuery.listArgs).toMatchObject({
       kind: "trial",
@@ -833,6 +843,71 @@ describe("Evidence reader rendering", () => {
       hasFullText: true,
       sort: "results",
     });
+    expect(parsedTrialParams.sidebar).toBe("types");
+    expect(countActiveEntityFilters(parsedTrialParams, "trial")).toBe(3);
+    expect(entityListParams(parsedTrialParams).sidebar).toBe("types");
+
+    // Sidebar tab resolution defaults: explicit kind with filters -> filters; kind without filters or top-level -> types; active filters -> filters; explicit URL param wins.
+    expect(
+      resolveEntitiesSidebarTab(undefined, { hasFiltersPanel: true, activeFilterCount: 0, explicitKind: true }),
+    ).toBe("filters");
+    expect(
+      resolveEntitiesSidebarTab(undefined, { hasFiltersPanel: false, activeFilterCount: 0, explicitKind: true }),
+    ).toBe("types");
+    expect(
+      resolveEntitiesSidebarTab(undefined, { hasFiltersPanel: true, activeFilterCount: 0, explicitKind: false }),
+    ).toBe("types");
+    expect(
+      resolveEntitiesSidebarTab(undefined, { hasFiltersPanel: true, activeFilterCount: 2, explicitKind: false }),
+    ).toBe("filters");
+    expect(
+      resolveEntitiesSidebarTab("types", { hasFiltersPanel: true, activeFilterCount: 2, explicitKind: true }),
+    ).toBe("types");
+
+    // Verified real fields from live audit: drug includes standard-of-care and who-essential; non-faceted kinds declare empty slices honestly.
+    expect(kindDirectoryConfig("drug").statusOptions.some(o => o.value === "standard-of-care")).toBe(true);
+    expect(kindDirectoryConfig("drug").tagOptions.some(o => o.value === "who-essential")).toBe(true);
+    for (const noFilterKind of ["journal", "pairing", "roadmap", "section", "year"]) {
+      const cfg = kindDirectoryConfig(noFilterKind);
+      expect(cfg.quickSlices).toEqual([]);
+      expect(cfg.statusOptions).toEqual([]);
+      expect(cfg.tagOptions).toEqual([]);
+      expect(cfg.showResultToggles).toBe(false);
+    }
+
+    // Tabbed EntityKindNav renders both Filters (with active badge) and Entity types panels with proper ARIA state.
+    const tabbedNavHtml = renderToStaticMarkup(
+      <EntityKindNav
+        stats={null}
+        activeKind="trial"
+        filters={<div>Trial filters body</div>}
+        sidebarTab="filters"
+        activeFilterCount={2}
+      />,
+    );
+    expect(tabbedNavHtml).toContain('role="tablist"');
+    expect(tabbedNavHtml).toContain('id="ent-tab-filters" type="button" role="tab" aria-selected="true"');
+    expect(tabbedNavHtml).toContain('aria-label="2 active">2</span>');
+    expect(tabbedNavHtml).toContain("Trial filters body");
+    expect(tabbedNavHtml).toContain('id="ent-panel-types" role="tabpanel" aria-labelledby="ent-tab-types" class="ent-sidebar-panel" hidden=""');
+
+    // Mobile nav exposes both Filters (with badge) and Types buttons when filters are present.
+    const mobileHtml = renderToStaticMarkup(
+      <EntityKindMobileNav
+        stats={null}
+        activeKind="trial"
+        mobileOpen={true}
+        onToggleMobile={() => {}}
+        onSelectKind={() => {}}
+        filters={<div>Mobile trial filters</div>}
+        sidebarTab="filters"
+        activeFilterCount={1}
+      />,
+    );
+    expect(mobileHtml).toContain("Filters");
+    expect(mobileHtml).toContain("Types");
+    expect(mobileHtml).toContain('aria-label="1 active">1</span>');
+    expect(mobileHtml).toContain("Mobile trial filters");
 
     // Clean tag filtering strips internal ingestion tags
     expect(displayEntityTags(["ctgov-ingest", "gap-fill", "adc-target", "kinase", "target"], "target")).toEqual([

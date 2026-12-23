@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
-import { ArrowLeft, ExternalLink, Filter, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
 import { api, type Json } from "../api";
 import { count } from "../format";
 import { AppPanes, PaneEmpty } from "./AppPanes";
-import { EntityKindNav } from "./EntitiesDirectory";
+import { EntityKindMobileNav, EntityKindNav } from "./EntitiesDirectory";
+import { parseSidebarTab, type SidebarTab } from "./entityModel";
 import { TrialViewSwitch } from "./TrialViewSwitch";
 import { entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
@@ -14,6 +15,7 @@ import {
   PASSAGE_TOPIC_LABELS,
   STATUS_LABELS,
   buildTrialSpecFeedbackUrl,
+  countActiveTrialFilters,
   filterAndCountTrialSpecs,
   formatHeldPaperValue,
   formatStatedAge,
@@ -928,7 +930,16 @@ export function TrialSpecsExplorer({
   };
 
   const resetFilters = () => {
-    onNavigate(trialsHref(trialId), true);
+    const sidebar = params.get("sidebar") ?? undefined;
+    onNavigate(trialsHref(trialId, sidebar ? { sidebar } : {}), true);
+  };
+
+  const sidebarTab: SidebarTab = parseSidebarTab(params.get("sidebar")) ?? "filters";
+  const activeFilterCount = countActiveTrialFilters(state);
+
+  const handleSidebarTabChange = (next: SidebarTab) => {
+    const nextParams = { ...currentParamsObj, sidebar: next === "filters" ? undefined : next };
+    onNavigate(trialsHref(trialId, nextParams), false);
   };
 
   const backHref = trialsHref("", currentParamsObj);
@@ -957,20 +968,19 @@ export function TrialSpecsExplorer({
   );
 
   const mobileNavNode = (
-    <div className="ts-mobile-bar">
-      <button
-        type="button"
-        className="ts-mobile-filter-btn"
-        aria-expanded={mobileFiltersOpen}
-        onClick={() => setMobileFiltersOpen(v => !v)}
-      >
-        <Filter size={14} aria-hidden="true" />
-        {mobileFiltersOpen ? "Hide filters" : "Filter trials"}
-        {hasAnyTrialFilter(state) && <span className="ts-dot" aria-hidden="true" />}
-      </button>
-      <span className="ts-mobile-count">{count(result.items.length)} trials</span>
-      {mobileFiltersOpen && <div className="ts-mobile-drawer">{sidebarNode}</div>}
-    </div>
+    <EntityKindMobileNav
+      stats={null}
+      activeKind="trial"
+      kindSubtitle={`${count(result.items.length)} specs`}
+      mobileOpen={mobileFiltersOpen}
+      onToggleMobile={() => setMobileFiltersOpen(v => !v)}
+      onSelectKind={() => setMobileFiltersOpen(false)}
+      filters={sidebarNode}
+      sidebarTab={sidebarTab}
+      onSidebarTabChange={handleSidebarTabChange}
+      activeFilterCount={activeFilterCount}
+      showQuickStrip={false}
+    />
   );
 
   const listNode = (
@@ -1151,7 +1161,15 @@ export function TrialSpecsExplorer({
       detailKey={trialId}
       sidebar={
         // Without stats the kind list shows no counts, which keeps this page free of Convex browse reads.
-        <EntityKindNav stats={null} activeKind="trial" filters={sidebarNode} />
+        <EntityKindNav
+          stats={null}
+          activeKind="trial"
+          kindSubtitle="Protocol specs"
+          filters={sidebarNode}
+          sidebarTab={sidebarTab}
+          onSidebarTabChange={handleSidebarTabChange}
+          activeFilterCount={activeFilterCount}
+        />
       }
       mobileNav={mobileNavNode}
       list={listNode}

@@ -280,20 +280,30 @@ export function hasActiveNarrowingFilter(state: TrialSpecsFilterState): boolean 
   );
 }
 
-export function hasAnyTrialFilter(state: TrialSpecsFilterState): boolean {
+export function countActiveTrialFilters(state: TrialSpecsFilterState): number {
   return (
-    hasActiveNarrowingFilter(state) ||
-    state.q.trim() !== "" ||
-    state.cancer !== "" ||
-    state.specStatus !== "" ||
-    state.cns === "has-passage" ||
-    state.operability === "has-passage" ||
-    state.authority !== "" ||
-    state.phase !== "" ||
-    state.status !== "" ||
-    state.passage !== "" ||
-    state.hasGate
+    (state.q.trim() !== "" ? 1 : 0) +
+    (state.cancer !== "" ? 1 : 0) +
+    (state.specStatus !== "" ? 1 : 0) +
+    (state.age !== undefined ? 1 : 0) +
+    (state.ecog !== undefined ? 1 : 0) +
+    (state.crcl !== undefined ? 1 : 0) +
+    (state.lvef !== undefined ? 1 : 0) +
+    (state.cns !== "" ? 1 : 0) +
+    (state.hepatic !== "" ? 1 : 0) +
+    (state.pulmonary !== "" ? 1 : 0) +
+    (state.operability !== "" ? 1 : 0) +
+    (state.biomarker.trim() !== "" ? 1 : 0) +
+    (state.authority !== "" ? 1 : 0) +
+    (state.phase !== "" ? 1 : 0) +
+    (state.status !== "" ? 1 : 0) +
+    (state.passage !== "" ? 1 : 0) +
+    (state.hasGate ? 1 : 0)
   );
+}
+
+export function hasAnyTrialFilter(state: TrialSpecsFilterState): boolean {
+  return countActiveTrialFilters(state) > 0;
 }
 
 type DimCheck = "pass" | "fail" | "withheld" | "not-stated";

@@ -14,15 +14,18 @@ import {
   Database,
   Dna,
   FileText,
+  Filter,
   FlaskConical,
   GitBranch,
   Landmark,
+  Layers,
   Lightbulb,
   Link2,
   ListChecks,
   Map as MapIcon,
   Newspaper,
   Pill,
+  RotateCcw,
   Search,
   ShieldAlert,
   SlidersHorizontal,
@@ -35,16 +38,19 @@ import { count, label } from "../format";
 import {
   ENTITY_SIDEBAR_GROUPS,
   PAYLOAD_FAMILY_TERMS,
+  countActiveEntityFilters,
   formatTagLabel,
   kindDirectoryConfig,
   kindLabel,
   kindMeta,
   paperTypeDisplay,
   phaseDisplay,
+  resolveEntitiesSidebarTab,
   type EntitiesQueryState,
   type QuickSliceOption,
+  type SidebarTab,
 } from "./entityModel";
-import { entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { entitiesHref, entityHref, filterClaimsHref, trialsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { AppPanes, PaneEmpty } from "./AppPanes";
 import { TrialViewSwitch } from "./TrialViewSwitch";
@@ -141,6 +147,8 @@ export function entityListParams(state: EntitiesQueryState): Record<string, stri
     paperType: state.paperType || undefined,
     status: state.status || undefined,
     tag: state.tag || undefined,
+    class: state.payloadClass || undefined,
+    sidebar: state.sidebar,
   };
 }
 
@@ -226,13 +234,22 @@ export function PayloadsLensView({
   stats,
   payloadTerms,
   loading,
+  classFilter: controlledClassFilter,
+  onClassChange,
 }: {
   stats: Stats | null;
   payloadTerms: Entity[];
   loading: boolean;
+  classFilter?: string;
+  onClassChange?: (next: string) => void;
 }) {
   const [filter, setFilter] = useState("");
-  const [classFilter, setClassFilter] = useState("");
+  const [localClassFilter, setLocalClassFilter] = useState("");
+  const classFilter = controlledClassFilter !== undefined ? controlledClassFilter : localClassFilter;
+  const setClassFilter = (next: string) => {
+    if (onClassChange) onClassChange(next);
+    else setLocalClassFilter(next);
+  };
   const facetCounts = new Map((stats?.claimFacets?.payloads ?? []).map(p => [p.value, p]));
   const termById = new Map(payloadTerms.map(t => [t.entityId, t]));
 
@@ -444,138 +461,312 @@ export function EntityKindMobileNav({
   mobileOpen,
   onToggleMobile,
   onSelectKind,
+  filters,
+  sidebarTab,
+  onSidebarTabChange,
+  activeFilterCount = 0,
+  kindSubtitle,
+  showQuickStrip = true,
 }: {
   stats: Stats | null;
   activeKind: string;
   mobileOpen: boolean;
   onToggleMobile: () => void;
   onSelectKind: () => void;
+  filters?: ReactNode;
+  sidebarTab?: SidebarTab;
+  onSidebarTabChange?: (tab: SidebarTab) => void;
+  activeFilterCount?: number;
+  kindSubtitle?: string;
+  showQuickStrip?: boolean;
 }) {
   const countFor = useKindCounts(stats);
   const activeCount = activeKind ? countFor(activeKind) : stats?.totalEntities;
+  const [localTab, setLocalTab] = useState<SidebarTab>(filters ? "filters" : "types");
+  const currentTab: SidebarTab = sidebarTab ?? localTab;
+  const setTab = (next: SidebarTab) => {
+    if (onSidebarTabChange) onSidebarTabChange(next);
+    else setLocalTab(next);
+  };
+
+  const openOrToggleTab = (target: SidebarTab) => {
+    if (mobileOpen && currentTab === target) {
+      onToggleMobile();
+    } else {
+      setTab(target);
+      if (!mobileOpen) onToggleMobile();
+    }
+  };
+
   return (
     <>
-      {/* Mobile compact kind switcher + collapsible all-kinds drawer */}
+      {/* Mobile compact kind switcher + tabbed filters/types drawer */}
       <div className="ent-mobile-nav">
         <div className="ent-mobile-bar">
           <div className="ent-mobile-current">
             <KindIcon kind={activeKind || "trial"} size={16} />
             <strong>{activeKind ? kindLabel(activeKind, true) : "All 21 kinds"}</strong>
-            {activeCount != null && <span className="ent-mobile-count">{count(activeCount)}</span>}
+            {kindSubtitle ? (
+              <span className="ent-mobile-count">{kindSubtitle}</span>
+            ) : (
+              activeCount != null && <span className="ent-mobile-count">{count(activeCount)}</span>
+            )}
           </div>
-          <button
-            type="button"
-            className={"ent-mobile-toggle" + (mobileOpen ? " is-open" : "")}
-            aria-expanded={mobileOpen}
-            aria-controls="ent-mobile-drawer"
-            onClick={onToggleMobile}
-          >
-            <SlidersHorizontal size={14} aria-hidden="true" />
-            All kinds
-            <ChevronDown size={14} className="ent-mobile-chev" aria-hidden="true" />
-          </button>
+          {filters !== undefined ? (
+            <div className="ent-mobile-actions">
+              <button
+                type="button"
+                className={
+                  "ent-mobile-toggle" +
+                  (mobileOpen && currentTab === "filters" ? " is-open" : "") +
+                  (activeFilterCount > 0 ? " has-active" : "")
+                }
+                aria-expanded={mobileOpen && currentTab === "filters"}
+                aria-controls="ent-mobile-drawer"
+                onClick={() => openOrToggleTab("filters")}
+              >
+                <Filter size={13} aria-hidden="true" />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="ent-tab-badge" aria-label={`${activeFilterCount} active`}>
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                className={"ent-mobile-toggle" + (mobileOpen && currentTab === "types" ? " is-open" : "")}
+                aria-expanded={mobileOpen && currentTab === "types"}
+                aria-controls="ent-mobile-drawer"
+                onClick={() => openOrToggleTab("types")}
+              >
+                <Layers size={13} aria-hidden="true" />
+                <span>Types</span>
+                <ChevronDown size={13} className="ent-mobile-chev" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={"ent-mobile-toggle" + (mobileOpen ? " is-open" : "")}
+              aria-expanded={mobileOpen}
+              aria-controls="ent-mobile-drawer"
+              onClick={onToggleMobile}
+            >
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              All kinds
+              <ChevronDown size={14} className="ent-mobile-chev" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        <div className="ent-mobile-strip" role="navigation" aria-label="Quick entity kinds">
-          {MOBILE_QUICK_KINDS.map(k => {
-            const active = activeKind === k;
-            const n = countFor(k);
-            return (
-              <a
-                key={k}
-                href={entitiesHref(k)}
-                className={"ent-mobile-pill" + (active ? " is-active" : "")}
-                aria-current={active ? "page" : undefined}
-                onClick={onSelectKind}
-              >
-                <KindIcon kind={k} size={13} />
-                <span>{k === "payloads" ? "Payloads" : kindLabel(k, true)}</span>
-                {n != null && <small>{count(n)}</small>}
-              </a>
-            );
-          })}
-        </div>
+        {showQuickStrip && (
+          <div className="ent-mobile-strip" role="navigation" aria-label="Quick entity kinds">
+            {MOBILE_QUICK_KINDS.map(k => {
+              const active = activeKind === k;
+              const n = countFor(k);
+              return (
+                <a
+                  key={k}
+                  href={entitiesHref(k)}
+                  className={"ent-mobile-pill" + (active ? " is-active" : "")}
+                  aria-current={active ? "page" : undefined}
+                  onClick={onSelectKind}
+                >
+                  <KindIcon kind={k} size={13} />
+                  <span>{k === "payloads" ? "Payloads" : kindLabel(k, true)}</span>
+                  {n != null && <small>{count(n)}</small>}
+                </a>
+              );
+            })}
+          </div>
+        )}
 
         {mobileOpen && (
-          <nav id="ent-mobile-drawer" className="ent-mobile-drawer" aria-label="All 21 entity kinds and ADC Payloads">
-            {ENTITY_SIDEBAR_GROUPS.map(group => (
-              <div key={group.id} className="ent-drawer-group">
-                <div className="ent-sidebar-group-label">{group.label}</div>
-                <div className="ent-drawer-grid">
-                  {group.kinds.map(k => {
-                    const active = activeKind === k;
-                    const n = countFor(k);
-                    return (
-                      <a
-                        key={k}
-                        href={entitiesHref(k)}
-                        className={"ent-kind-link" + (active ? " is-active" : "")}
-                        aria-current={active ? "page" : undefined}
-                        onClick={onSelectKind}
-                      >
-                        <KindIcon kind={k} size={14} className="ent-kind-icon" />
-                        <span className="ent-kind-name">{kindLabel(k, true)}</span>
-                        {n != null && <span className="ent-kind-count">{count(n)}</span>}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </nav>
+          <div id="ent-mobile-drawer" className="ent-mobile-drawer">
+            {filters !== undefined && currentTab === "filters" ? (
+              <div className="ent-mobile-filters">{filters}</div>
+            ) : (
+              <nav aria-label="All 21 entity kinds and ADC Payloads">
+                {ENTITY_SIDEBAR_GROUPS.map(group => (
+                  <div key={group.id} className="ent-drawer-group">
+                    <div className="ent-sidebar-group-label">{group.label}</div>
+                    <div className="ent-drawer-grid">
+                      {group.kinds.map(k => {
+                        const active = activeKind === k;
+                        const n = countFor(k);
+                        return (
+                          <a
+                            key={k}
+                            href={entitiesHref(k)}
+                            className={"ent-kind-link" + (active ? " is-active" : "")}
+                            aria-current={active ? "page" : undefined}
+                            onClick={onSelectKind}
+                          >
+                            <KindIcon kind={k} size={14} className="ent-kind-icon" />
+                            <span className="ent-kind-name">{kindLabel(k, true)}</span>
+                            {n != null && <span className="ent-kind-count">{count(n)}</span>}
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </nav>
+            )}
+          </div>
         )}
       </div>
     </>
   );
 }
 
-/** Sidebar pane of the entities workspace: every kind, grouped. */
+/** Sidebar pane of the entities workspace: tabbed between active-type filters and all entity types. */
 export function EntityKindNav({
   stats,
   activeKind,
   filters,
+  sidebarTab,
+  onSidebarTabChange,
+  activeFilterCount = 0,
+  kindSubtitle,
 }: {
   stats: Stats | null;
   activeKind: string;
-  /** Filters for the active kind, shown between the heading and the kind list. */
+  /** Filters for the active kind, shown in the Filters tab. */
   filters?: ReactNode;
+  /** Controlled active tab ("filters" | "types"). */
+  sidebarTab?: SidebarTab;
+  onSidebarTabChange?: (tab: SidebarTab) => void;
+  /** Number of active structured filters for the badge on the Filters tab. */
+  activeFilterCount?: number;
+  /** Optional subtitle beside the active kind (e.g. "Protocol specs" on /trials). */
+  kindSubtitle?: string;
 }) {
   const countFor = useKindCounts(stats);
+  const [localTab, setLocalTab] = useState<SidebarTab>(filters !== undefined ? "filters" : "types");
+  const hasTabs = filters !== undefined;
+  const currentTab: SidebarTab = hasTabs ? (sidebarTab ?? localTab) : "types";
+  const selectTab = (next: SidebarTab) => {
+    if (onSidebarTabChange) onSidebarTabChange(next);
+    else setLocalTab(next);
+  };
+
+  const activeCount = activeKind ? countFor(activeKind) : stats?.totalEntities;
+
+  const kindListNav = (
+    <nav className="ent-sidebar-nav" aria-label="Browse by entity kind">
+      {ENTITY_SIDEBAR_GROUPS.map(group => (
+        <div key={group.id} className="ent-sidebar-group">
+          <div className="ent-sidebar-group-label">{group.label}</div>
+          <div className="ent-sidebar-list">
+            {group.kinds.map(k => {
+              const active = activeKind === k;
+              const n = countFor(k);
+              return (
+                <a
+                  key={k}
+                  href={entitiesHref(k)}
+                  className={"ent-kind-link" + (active ? " is-active" : "") + (k === "payloads" ? " is-lens" : "")}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <KindIcon kind={k} size={15} className="ent-kind-icon" />
+                  <span className="ent-kind-name">{kindLabel(k, true)}</span>
+                  {n != null && <span className="ent-kind-count">{count(n)}</span>}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+
   return (
     <>
       <div className="pane-sidebar-head">
-        <div className="pane-sidebar-kicker">Entity directory</div>
+        <div className="pane-sidebar-kicker">Entities</div>
+        <div className="pane-sidebar-current">
+          <KindIcon kind={activeKind || "trial"} size={14} className="ent-kind-icon" />
+          <strong>{activeKind ? kindLabel(activeKind, true) : "All entities"}</strong>
+          {kindSubtitle ? (
+            <span className="pane-sidebar-sub">{kindSubtitle}</span>
+          ) : (
+            activeCount != null && <span className="pane-sidebar-sub">{count(activeCount)}</span>
+          )}
+        </div>
         <div className="pane-sidebar-total">
           {stats ? `${count(stats.totalEntities)} records · 21 kinds` : "21 structured kinds"}
         </div>
       </div>
-      {filters}
 
-      <nav className="ent-sidebar-nav" aria-label="Browse by entity kind">
-        {ENTITY_SIDEBAR_GROUPS.map(group => (
-          <div key={group.id} className="ent-sidebar-group">
-            <div className="ent-sidebar-group-label">{group.label}</div>
-            <div className="ent-sidebar-list">
-              {group.kinds.map(k => {
-                const active = activeKind === k;
-                const n = countFor(k);
-                return (
-                  <a
-                    key={k}
-                    href={entitiesHref(k)}
-                    className={"ent-kind-link" + (active ? " is-active" : "") + (k === "payloads" ? " is-lens" : "")}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <KindIcon kind={k} size={15} className="ent-kind-icon" />
-                    <span className="ent-kind-name">{kindLabel(k, true)}</span>
-                    {n != null && <span className="ent-kind-count">{count(n)}</span>}
-                  </a>
-                );
-              })}
-            </div>
+      {hasTabs ? (
+        <>
+          <div
+            className="ent-sidebar-tabs"
+            role="tablist"
+            aria-label="Sidebar view"
+            onKeyDown={e => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                selectTab(currentTab === "filters" ? "types" : "filters");
+              }
+            }}
+          >
+            <button
+              id="ent-tab-filters"
+              type="button"
+              role="tab"
+              aria-selected={currentTab === "filters"}
+              aria-controls="ent-panel-filters"
+              tabIndex={currentTab === "filters" ? 0 : -1}
+              className={"ent-sidebar-tab" + (currentTab === "filters" ? " is-active" : "")}
+              onClick={() => selectTab("filters")}
+            >
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="ent-tab-badge" aria-label={`${activeFilterCount} active`}>
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+            <button
+              id="ent-tab-types"
+              type="button"
+              role="tab"
+              aria-selected={currentTab === "types"}
+              aria-controls="ent-panel-types"
+              tabIndex={currentTab === "types" ? 0 : -1}
+              className={"ent-sidebar-tab" + (currentTab === "types" ? " is-active" : "")}
+              onClick={() => selectTab("types")}
+            >
+              <span>Entity types</span>
+            </button>
           </div>
-        ))}
-      </nav>
+
+          <div
+            id="ent-panel-filters"
+            role="tabpanel"
+            aria-labelledby="ent-tab-filters"
+            className="ent-sidebar-panel"
+            hidden={currentTab !== "filters"}
+          >
+            {filters}
+          </div>
+
+          <div
+            id="ent-panel-types"
+            role="tabpanel"
+            aria-labelledby="ent-tab-types"
+            className="ent-sidebar-panel"
+            hidden={currentTab !== "types"}
+          >
+            {kindListNav}
+          </div>
+        </>
+      ) : (
+        kindListNav
+      )}
     </>
   );
 }
@@ -651,6 +842,8 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
       paperType: string;
       status: string;
       tag: string;
+      class: string;
+      sidebar: SidebarTab;
       cursor: string;
     }>,
     replace = false,
@@ -669,6 +862,8 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
       paperType: "paperType" in changes ? changes.paperType : kindChanged ? undefined : state.paperType || undefined,
       status: "status" in changes ? changes.status : kindChanged ? undefined : state.status || undefined,
       tag: "tag" in changes ? changes.tag : kindChanged ? undefined : state.tag || undefined,
+      class: "class" in changes ? changes.class : kindChanged ? undefined : state.payloadClass || undefined,
+      sidebar: "sidebar" in changes ? changes.sidebar : kindChanged ? undefined : state.sidebar,
       cursor: "cursor" in changes ? changes.cursor : undefined,
     };
     const dest =
@@ -692,18 +887,15 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
       paperType: undefined,
       status: undefined,
       tag: undefined,
+      class: undefined,
       cursor: undefined,
     });
 
+  const activeFilterCount = countActiveEntityFilters(state, effectiveKind);
+
   const hasFilters = Boolean(
     state.q.trim() ||
-    state.fullText ||
-    state.hasResults ||
-    state.conflicts ||
-    state.phase ||
-    state.paperType ||
-    state.status ||
-    state.tag,
+    activeFilterCount > 0,
   );
 
   const isSliceActive = (slice: QuickSliceOption): boolean => {
@@ -799,147 +991,227 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
           ? `${count(items.length)} of ${count(activeKindTotal)}`
           : `${count(items.length)}${more.canLoadMore ? "+" : ""}`;
 
-  const hasKindFilters = config.quickSlices.length > 0 || config.showResultToggles || showStatusSelect || showTagSelect;
+  const hasKindFilters =
+    isPayloads || config.quickSlices.length > 0 || config.showResultToggles || showStatusSelect || showTagSelect;
 
-  const kindFilters = hasKindFilters ? (
+  const sidebarTab = resolveEntitiesSidebarTab(state.sidebar, {
+    hasFiltersPanel: hasKindFilters,
+    activeFilterCount,
+    explicitKind: Boolean(activeKind),
+  });
+
+  const handleSidebarTabChange = (next: SidebarTab) => {
+    const defaultTab = resolveEntitiesSidebarTab(undefined, {
+      hasFiltersPanel: hasKindFilters,
+      activeFilterCount,
+      explicitKind: Boolean(activeKind),
+    });
+    updateDirectory({ sidebar: next === defaultTab ? undefined : next }, false);
+  };
+
+  const kindFiltersTitle = effectiveKind ? `${kindLabel(effectiveKind, true)} filters` : "Entity filters";
+
+  const kindFilters = (
     <div className="pane-sidebar-filters" aria-label={`Filter ${kindName}`} role="group">
-      {config.quickSlices.length > 0 && (
+      <div className="ent-filters-head">
+        <h2>{kindFiltersTitle}</h2>
+        {activeFilterCount > 0 && (
+          <button type="button" className="text-action ts-reset-btn" onClick={resetAllFilters}>
+            <RotateCcw size={12} aria-hidden="true" />
+            Reset ({activeFilterCount})
+          </button>
+        )}
+      </div>
+
+      {isPayloads ? (
         <div className="ent-sidebar-group">
-          <div className="ent-sidebar-group-label">{config.sliceLabel ?? "Quick slices"}</div>
-          <div className="ent-sidebar-list" role="group" aria-label={config.sliceLabel ?? "Quick slices"}>
-            <button
-              type="button"
-              className={"ent-kind-link" + (!hasActivePrimarySlice ? " is-active" : "")}
-              aria-pressed={!hasActivePrimarySlice}
-              onClick={clearPrimarySlice}
-            >
-              All
-            </button>
-            {config.quickSlices.map(slice => {
-              const active = isSliceActive(slice);
+          <div className="ent-sidebar-group-label">Mechanism</div>
+          <div className="ent-sidebar-list" role="group" aria-label="Payload mechanism classes">
+            {PAYLOAD_CLASS_FILTERS.map(opt => {
+              const active = state.payloadClass === opt.id;
               return (
                 <button
-                  key={`${slice.facet}:${slice.value}`}
+                  key={opt.id || "all"}
                   type="button"
                   className={"ent-kind-link" + (active ? " is-active" : "")}
                   aria-pressed={active}
-                  onClick={() => toggleSlice(slice)}
+                  onClick={() => updateDirectory({ class: opt.id || undefined, cursor: undefined })}
                 >
-                  {slice.label}
+                  {opt.label}
                 </button>
               );
             })}
           </div>
         </div>
-      )}
+      ) : hasKindFilters ? (
+        <>
+          {config.quickSlices.length > 0 && (
+            <div className="ent-sidebar-group">
+              <div className="ent-sidebar-group-label">{config.sliceLabel ?? "Quick slices"}</div>
+              <div className="ent-sidebar-list" role="group" aria-label={config.sliceLabel ?? "Quick slices"}>
+                <button
+                  type="button"
+                  className={"ent-kind-link" + (!hasActivePrimarySlice ? " is-active" : "")}
+                  aria-pressed={!hasActivePrimarySlice}
+                  onClick={clearPrimarySlice}
+                >
+                  All
+                </button>
+                {config.quickSlices.map(slice => {
+                  const active = isSliceActive(slice);
+                  return (
+                    <button
+                      key={`${slice.facet}:${slice.value}`}
+                      type="button"
+                      className={"ent-kind-link" + (active ? " is-active" : "")}
+                      aria-pressed={active}
+                      onClick={() => toggleSlice(slice)}
+                    >
+                      {slice.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
-      {showStatusSelect && (
-        <label className="ent-sidebar-group claims-facet">
-          <span className="ent-sidebar-group-label">Outcome or status</span>
-          <select
-            aria-label="Filter by outcome or status"
-            className={"ent-select" + (state.status ? " is-active" : "")}
-            value={state.status}
-            onChange={e =>
-              updateDirectory({
-                status: e.target.value || undefined,
-                cursor: undefined,
-              })
-            }
-          >
-            <option value="">All outcomes &amp; statuses</option>
-            {config.statusOptions.map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+          {showStatusSelect && (
+            <label className="ent-sidebar-group claims-facet">
+              <span className="ent-sidebar-group-label">Outcome or status</span>
+              <select
+                aria-label="Filter by outcome or status"
+                className={"ent-select" + (state.status ? " is-active" : "")}
+                value={state.status}
+                onChange={e =>
+                  updateDirectory({
+                    status: e.target.value || undefined,
+                    cursor: undefined,
+                  })
+                }
+              >
+                <option value="">All outcomes &amp; statuses</option>
+                {config.statusOptions.map(o => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
 
-      {showTagSelect && (
-        <label className="ent-sidebar-group claims-facet">
-          <span className="ent-sidebar-group-label">Category</span>
-          <select
-            aria-label="Filter by category"
-            className={"ent-select" + (state.tag ? " is-active" : "")}
-            value={state.tag}
-            onChange={e =>
-              updateDirectory({
-                tag: e.target.value || undefined,
-                cursor: undefined,
-              })
-            }
-          >
-            <option value="">All categories</option>
-            {config.tagOptions.map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+          {showTagSelect && (
+            <label className="ent-sidebar-group claims-facet">
+              <span className="ent-sidebar-group-label">Category</span>
+              <select
+                aria-label="Filter by category"
+                className={"ent-select" + (state.tag ? " is-active" : "")}
+                value={state.tag}
+                onChange={e =>
+                  updateDirectory({
+                    tag: e.target.value || undefined,
+                    cursor: undefined,
+                  })
+                }
+              >
+                <option value="">All categories</option>
+                {config.tagOptions.map(o => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
 
-      {config.showResultToggles && (
-        <div className="ent-sidebar-group">
-          <div className="ent-sidebar-group-label">Evidence</div>
-          <div className="ent-sidebar-list" role="group" aria-label="Evidence coverage filters">
-            <button
-              type="button"
-              className={"ent-kind-link" + (state.hasResults ? " is-active" : "")}
-              aria-pressed={state.hasResults}
-              onClick={() =>
-                updateDirectory({
-                  results: state.hasResults ? undefined : "1",
-                  cursor: undefined,
-                })
-              }
-            >
-              Has results
-            </button>
-            <button
-              type="button"
-              className={"ent-kind-link" + (state.fullText ? " is-active" : "")}
-              aria-pressed={state.fullText}
-              onClick={() =>
-                updateDirectory({
-                  full: state.fullText ? undefined : "1",
-                  cursor: undefined,
-                })
-              }
-            >
-              Full text
-            </button>
-            <button
-              type="button"
-              className={"ent-kind-link" + (state.conflicts ? " is-active" : "")}
-              aria-pressed={state.conflicts}
-              onClick={() =>
-                updateDirectory({
-                  conflicts: state.conflicts ? undefined : "1",
-                  cursor: undefined,
-                })
-              }
-            >
-              Conflicts
-            </button>
-          </div>
+          {config.showResultToggles && (
+            <div className="ent-sidebar-group">
+              <div className="ent-sidebar-group-label">Evidence</div>
+              <div className="ent-sidebar-list" role="group" aria-label="Evidence coverage filters">
+                <button
+                  type="button"
+                  className={"ent-kind-link" + (state.hasResults ? " is-active" : "")}
+                  aria-pressed={state.hasResults}
+                  onClick={() =>
+                    updateDirectory({
+                      results: state.hasResults ? undefined : "1",
+                      cursor: undefined,
+                    })
+                  }
+                >
+                  Has results
+                </button>
+                <button
+                  type="button"
+                  className={"ent-kind-link" + (state.fullText ? " is-active" : "")}
+                  aria-pressed={state.fullText}
+                  onClick={() =>
+                    updateDirectory({
+                      full: state.fullText ? undefined : "1",
+                      cursor: undefined,
+                    })
+                  }
+                >
+                  Full text
+                </button>
+                <button
+                  type="button"
+                  className={"ent-kind-link" + (state.conflicts ? " is-active" : "")}
+                  aria-pressed={state.conflicts}
+                  onClick={() =>
+                    updateDirectory({
+                      conflicts: state.conflicts ? undefined : "1",
+                      cursor: undefined,
+                    })
+                  }
+                >
+                  Conflicts
+                </button>
+              </div>
+            </div>
+          )}
+
+          {effectiveKind === "trial" && (
+            <div className="ent-filters-callout">
+              <div className="ent-filters-callout-title">Protocol eligibility limits</div>
+              <p>Filter by stated age, ECOG, kidney CrCl, heart LVEF, CNS, or biomarkers.</p>
+              <a href={trialsHref()} className="u-link">
+                Open Protocol specs <ArrowRight size={12} aria-hidden="true" />
+              </a>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="ent-filters-empty">
+          <p>
+            No structured filters for {kindName}. Use the search box or sort menu above the list to narrow {kindName}.
+          </p>
+          <button type="button" className="text-action" onClick={() => handleSidebarTabChange("types")}>
+            Browse entity types
+          </button>
         </div>
       )}
-
-      {hasFilters && (
-        <button type="button" className="text-action pane-sidebar-clear" onClick={resetAllFilters}>
-          Clear all filters
-        </button>
-      )}
     </div>
-  ) : undefined;
+  );
 
-  const sidebar = <EntityKindNav stats={stats} activeKind={effectiveKind} filters={kindFilters} />;
+  const sidebar = (
+    <EntityKindNav
+      stats={stats}
+      activeKind={effectiveKind}
+      filters={kindFilters}
+      sidebarTab={sidebarTab}
+      onSidebarTabChange={handleSidebarTabChange}
+      activeFilterCount={activeFilterCount}
+    />
+  );
 
   const list = isPayloads ? (
-    <PayloadsLensView stats={stats} payloadTerms={payloadData?.items ?? []} loading={payloadData === undefined} />
+    <PayloadsLensView
+      stats={stats}
+      payloadTerms={payloadData?.items ?? []}
+      loading={payloadData === undefined}
+      classFilter={state.payloadClass}
+      onClassChange={next => updateDirectory({ class: next || undefined, cursor: undefined })}
+    />
   ) : (
     <>
       {effectiveKind === "trial" && (
@@ -1090,6 +1362,10 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
           mobileOpen={mobileMenuOpen}
           onToggleMobile={() => setMobileMenuOpen(o => !o)}
           onSelectKind={() => setMobileMenuOpen(false)}
+          filters={kindFilters}
+          sidebarTab={sidebarTab}
+          onSidebarTabChange={handleSidebarTabChange}
+          activeFilterCount={activeFilterCount}
         />
       }
       list={list}

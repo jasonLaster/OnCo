@@ -1,0 +1,54 @@
+import { createHash } from "node:crypto";
+import { expect, test } from "vitest";
+import { evaluateRule, factKey, loadRules, RuleSchema, type Atom, type Criterion, type Patient, type Rule } from "./criterion";
+import { registryRules, tps } from "./criterion.fixtures";
+
+const n = { atom: "number", quantity: "x", unit: "mm", min: 2 } satisfies Atom;
+const text: Atom = { atom: "text", text: "untyped" };
+const base: Rule = { ...tps, source: { kind: "authored-judgement", note: "test" }, trust: "checked", criterion: n };
+const point = { facts: { [factKey(n)]: { min: 2, max: 2 } } };
+const run = (criterion: Criterion, patient: Patient = point) => evaluateRule({ ...base, criterion }, patient).verdict;
+test("registry wording round trips without promoting any unaudited record", () => {
+  for (const r of [...registryRules,tps]) {
+    expect(RuleSchema.parse(JSON.parse(JSON.stringify(r)))).toEqual(r);
+    if ("quote" in r.source) expect(createHash("sha256").update(r.source.quote).digest("hex")).toBe(r.source.quoteSha256);
+    expect(evaluateRule(r, point).verdict).toBe("unknown");
+  }
+});
+test("missing, negated text and unknown cohort stay open", () => {
+  expect(run(n,{ facts: {} })).toBe("unknown");
+  expect(run({ not: text })).toBe("unknown");
+  expect(evaluateRule({ ...base, reach: { kind: "cohort", text: "A" } },point).verdict).toBe("unknown");
+});
+test("trust gates even decisive facts", () => {
+  for (const trust of ["quoted","inferred","rejected"] as const)
+    expect(evaluateRule({ ...base, trust }, point).verdict).toBe("unknown");
+  expect(loadRules([{ ...base, trust: "rejected" }])).toEqual([]);
+});
+test("strict endpoints and exception", () => {
+  expect(run(n)).toBe("met");
+  expect(run({ ...n,minExclusive:true })).toBe("not-met");
+  expect(run({ ...n,max:2,min:undefined,maxExclusive:true })).toBe("not-met");
+  expect(run({ unless: { rule:text,except:n } })).toBe("met");
+});
+test("consistent refinements preserve settled answers", () => {
+  let seed = 174;
+  const pick = (k:number) => Math.floor(((seed = (seed * 16807) % 2147483647) / 2147483647) * k);
+  function tree(depth:number):Criterion {
+    if (!depth || !pick(4)) return pick(6) ? { ...n,atom:"number",quantity:String(pick(4)),min:pick(5),minExclusive:!!pick(2) } : text;
+    const a = tree(depth-1), b = tree(depth-1);
+    return [{ all:[a,b] },{ any:[a,b] },{ not:a },{ unless:{ rule:a,except:b } }][pick(4)];
+  }
+  let settled = 0;
+  for (let i=0;i<1500;i++) {
+    const c = tree(4), before:Patient={ facts:{} }, after:Patient={ facts:{} };
+    for (let j=0;j<4;j++) {
+      const key = factKey({ ...n,atom:"number",quantity:String(j) }), x=pick(5);
+      if (pick(3)) before.facts[key]={ min:x-pick(2),max:x+pick(2) };
+      after.facts[key]={ min:x,max:x };
+    }
+    const answer=run(c,before);
+    if (answer !== "unknown") { settled++; expect(run(c,after)).toBe(answer); }
+  }
+  expect(settled).toBeGreaterThan(100);
+});

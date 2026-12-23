@@ -135,7 +135,7 @@ const boundCheckmate9erCns: Bound = {
   criterion: "cns",
   population: "people with untreated or progressing brain metastases",
   quote: {
-    label: "ClinicalTrials.gov NCT03141177, protocol, pages 59–60",
+    label: "ClinicalTrials.gov NCT03141177, protocol",
     url: "https://cdn.clinicaltrials.gov/large-docs/77/NCT03141177/Prot_002.pdf#page=59",
     text: "Any active CNS metastases. Participants with treated, stable CNS metastases for at least 1 month are eligible as long as they meet the following criteria: Treated CNS metastases are defined as having no ongoing requirement for corticosteroids for at least 2 weeks prior to randomization and no evidence of progression or hemorrhage after treatment completed at least 1 month prior to randomization, as ascertained by clinical examination and brain imaging (MRI or CT).",
     checkedOn: "2026-12-12",
@@ -555,13 +555,12 @@ const boundLurbinectedinBasketSclcCns: Bound = {
 
 const boundRtog9811Renal: Bound = {
   criterion: "renal",
-  alternative: "Creatinine no greater than 1.5 mg/dL OR",
   population: "people with moderate renal impairment who meet neither creatinine criterion",
   quote: {
     label: "ClinicalTrials.gov NCT00003596, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT00003596",
-    text: "Creatinine clearance at least 80 mL/min",
-    checkedOn: "2026-12-12",
+    text: "Creatinine no greater than 1.5 mg/dL OR Creatinine clearance at least 80 mL/min",
+    checkedOn: "2026-12-22",
   },
 };
 

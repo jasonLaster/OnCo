@@ -169,7 +169,7 @@ describe("myeloma treatment evidence", () => {
     // survival and harms) or surrogate-only endpoints with open OS caveats still trace to their papers,
     // and are marked contested because the open doubt sits on their claim.
     const contested = new Set([
-      "mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-duration",
+      "mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-duration", "mm-magnetismm-32-pfs",
       "mm-magnetismm-survival", "mm-magnetismm-harms",
       "mm-perseus-pfs", "mm-perseus-response", "mm-perseus-mrd-negative",
       "mm-dreamm-8-pfs", "mm-dreamm-8-response", "mm-magnetismm-response", "mm-majestec-c-response",

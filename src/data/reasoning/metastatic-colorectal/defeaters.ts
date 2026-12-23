@@ -8,6 +8,8 @@ export const defeaters: Defeater[] = [
   limit("kn-changing-hazards", "kn-pfs", "kn-pfs-mean", "The curves crossed early. A single hazard ratio cannot show when the groups began to differ."),
   limit("kn-crossover", "kn-os", "kn-switch", "Many people who started chemotherapy later received checkpoint inhibition. Survival compares starting strategies and includes this switching."),
   limit("kn-test", "kn-os", "kn-os-final", "The planned survival test missed its threshold. The later estimate provides longer observation of the same people."),
+  { id: "mcrc-kn-later-immunotherapy", target: { claim: "mcrc-kn-os" }, kind: "undercutting", status: "residual", basis: { result: "35427471-subseq-pd1" },
+    statement: "Later treatment differed between the two starting groups: far more of those who started on chemotherapy went on to receive a checkpoint inhibitor. The survival figures include that later treatment." },
   limit("cm-population", "cm-all-pfs", "cm-all-pfs", "The comparison with nivolumab alone pooled several lines in people new to immunotherapy. It cannot establish an effect after prior checkpoint inhibition."),
   limit("side-selection", "side-interaction", "side-interaction", "The pooled analysis was retrospective and included only participants with both tumour side and RAS status available."),
   limit("right-uncertain", "right-pfs", "right-os", "This exploratory subgroup does not establish a survival advantage for either antibody."),

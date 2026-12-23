@@ -34,7 +34,8 @@ function claim(arm: Comparison, id: string, endpoint: Endpoint, statement: strin
 export const claims: ClaimInput[] = [
   claim("kn", "kn-pfs", pfs,
     "Over the first 24 months, people assigned pembrolizumab averaged 13.7 months alive without progression compared with 10.8 months on chemotherapy. The progression curves crossed early.",
-    {}, line("kn-pfs-mean", {}, repeated)),
+    {}, line("kn-pfs-median-interim", { superseded: "The final analysis gives the same medians, with intervals, after longer follow-up." },
+      "A different expression of the same participants' outcome at the same data cut."), line("kn-pfs-mean", {}, repeated)),
   claim("kn", "kn-os", os,
     "Five-year survival was 54.8% with pembrolizumab and 44.2% with chemotherapy. Longer follow-up does not change the earlier finding that the planned survival test missed its threshold.",
     { analysis: "This extended follow-up is descriptive after the planned final test." },

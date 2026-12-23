@@ -1,0 +1,485 @@
+[
+{
+"key": "wave27/remarc/p480-remarc-randomised",
+"wave": "wave27",
+"trial": "remarc",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p480-remarc-randomised\",\"nctId\":\"NCT01122472\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01122472, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01122472\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"80 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01122472, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01122472\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG performance status 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01122472, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01122472\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system or meningeal involvement by lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01122472, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01122472\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance>30mL/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01122472, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01122472\"}],\"ageMin\":60,\"ageMax\":80,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":30,\"renalMinCrClExclusive\":true}",
+"sha256": "51eb21893d156f7f024370964f7a63da149ba83dea2acdece45607a1e4ddd396"
+},
+{
+"key": "wave27/gained/p509-review",
+"wave": "wave27",
+"trial": "gained",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p509-review\",\"nctId\":\"NCT01659099\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01659099, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01659099\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01659099, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01659099\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system or meningeal involvement by lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01659099, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01659099\"},{\"section\":\"exclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Poor renal function (creatinine level > 150*mol/l or clearance < 30ml/min), poor hepatic function (total bilirubin level > 30µmol/l, transaminases > 2.5 X maximum normal level) unless these abnormalities are related to the lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01659099, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01659099\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Poor cardiac function (LVEF < 50%) on echocardiogram or MUGA scan\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01659099, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01659099\"}],\"ageMin\":18,\"ageMax\":60,\"cns\":\"excluded\",\"renalMinCrCl\":30,\"lvefMin\":50,\"notes\":{\"renal\":\"The renal limit is waived where the abnormality is related to the lymphoma.\"},\"unverified\":{\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "68df7153dd07eb20de9adfdee5835903f5e3a0eb0be4317c7a40f1f41ce72747"
+},
+{
+"key": "wave27/petal/p517-trial",
+"wave": "wave27",
+"trial": "petal",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p517-trial\",\"nctId\":\"NCT00554164\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00554164, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00554164\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"80 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00554164, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00554164\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Performance status ECOG 0-3\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00554164, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00554164\"}],\"ageMin\":18,\"ageMax\":80,\"ecogMax\":3,\"unverified\":{\"cns\":\"Primary central nervous system lymphoma is excluded; the registry gives no rule for secondary involvement.\"}}",
+"sha256": "3e9dea0ed6e5522bdc961fa57c37fc49448147fb279d5648f0206b5c4d4ea0ba"
+},
+{
+"key": "wave27/luo-cart-btki/p529-luo",
+"wave": "wave27",
+"trial": "luo-cart-btki",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p529-luo\",\"nctId\":\"NCT05020392\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05020392, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05020392\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"70 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05020392, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05020392\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group score≤ 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05020392, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05020392\"}],\"ageMin\":18,\"ageMax\":70,\"ecogMax\":2,\"unverified\":{\"cns\":\"Investigators judge central nervous system involvement case by case and pre-existing neurological conditions are excluded.\"}}",
+"sha256": "3244415a66823e05596fe715edab346157f6fad3801fe9d3a7028dac78d622c1"
+},
+{
+"key": "wave27/r-megachoep/p541-rmegachoep-itt",
+"wave": "wave27",
+"trial": "r-megachoep",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p541-rmegachoep-itt\",\"nctId\":\"NCT00129090\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00129090, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00129090\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00129090, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00129090\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Performance status: Eastern Cooperative Oncology Group (ECOG) 0-3\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00129090, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00129090\"}],\"ageMin\":18,\"ageMax\":60,\"ecogMax\":3,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "e300f2b754a8f189297e2708fc02a0d65e8376424627d94c05637a5f66a5e3c2"
+},
+{
+"key": "wave27/sparkle/p563-sparkle-itt",
+"wave": "wave27",
+"trial": "sparkle",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p563-sparkle-itt\",\"nctId\":\"NCT02703272\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"1 Year\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02703272, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02703272\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"30 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02703272, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02703272\"},{\"section\":\"inclusion\",\"supports\":[\"kpsMin\"],\"text\":\"Participants with lansky-Karnofsky score of greater than or equal to (>=) 50\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02703272, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02703272\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Participants with clinically significant arrhythmias, complex congenital heart disease, or left ventricular ejection fraction (LVEF) <50 percent (%) or shortening fraction (SF) <=28%\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02703272, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02703272\"}],\"ageMin\":1,\"ageMax\":30,\"kpsMin\":50,\"lvefMin\":50,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give a Karnofsky or Lansky floor and no ECOG ceiling.\"}}",
+"sha256": "8c0be75bddf5f0386e00ecec35702244dbce58dcab23275c80baac46eab140fa"
+},
+{
+"key": "wave27/remodl-b/p569-remodlb-gep",
+"wave": "wave27",
+"trial": "remodl-b",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p569-remodlb-gep\",\"nctId\":\"NCT01324596\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01324596, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01324596\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG performance status 0-2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01324596, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01324596\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Clinical CNS involvement.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01324596, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01324596\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Serum creatinine < 150μmol/L, measured or calculated creatinine clearance > 30mls/min, serum bilirubin < 35μmol/L and transaminases < 2.5x upper limit of normal at the time of study entry, unless attributable to lymphoma.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01324596, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01324596\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":30,\"renalMinCrClExclusive\":true}",
+"sha256": "ac5260695cb2e045eee31ecede2f334c79066d1719261536087a5bb67656aaff"
+},
+{
+"key": "wave27/nct03372837/p631-br-dlbcl-treated",
+"wave": "wave27",
+"trial": "nct03372837",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p631-br-dlbcl-treated\",\"nctId\":\"NCT03372837\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"20 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03372837, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03372837\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Patient with Performance Status (P.S.) 0-1.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03372837, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03372837\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Patients with central nervous system (CNS) involvement or patients with clinical symptoms suggestive of CNS involvement.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03372837, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03372837\"}],\"ageMin\":20,\"ecogMax\":1,\"cns\":\"excluded\"}",
+"sha256": "d2705dcd9c3bf82001aec25359e9390431dc13a6cdb10216a8c736d96e3eefef"
+},
+{
+"key": "wave27/nct01987505/p679-mabrella-dlbcl",
+"wave": "wave27",
+"trial": "nct01987505",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p679-mabrella-dlbcl\",\"nctId\":\"NCT01987505\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01987505, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01987505\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"80 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01987505, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01987505\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status ≤ 3.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01987505, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01987505\"}],\"ageMin\":18,\"ageMax\":80,\"ecogMax\":3,\"unverified\":{\"cns\":\"Primary central nervous system lymphoma is excluded; the registry gives no rule for secondary involvement.\"}}",
+"sha256": "eb10821c889b98b732b1cb78021ea65f1c8be51bef93310ef92bd42f6413d027"
+},
+{
+"key": "wave27/majestec-3/mm-majestec-3",
+"wave": "wave27",
+"trial": "majestec-3",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"mm-majestec-3\",\"nctId\":\"NCT05083169\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05083169, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05083169\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Have an eastern cooperative oncology group (ECOG) performance status score of 0, 1, or 2 at screening and prior to the start of administration of study treatment\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05083169, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05083169\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "7d5f8875c4dc81295bff16cbab8359414a796f66f6e1607a18fdcae94f608562"
+},
+{
+"key": "wave27/nct05572515/mm-majestec-9",
+"wave": "wave27",
+"trial": "nct05572515",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"mm-majestec-9\",\"nctId\":\"NCT05572515\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05572515, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05572515\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Have an Eastern Cooperative Oncology Group (ECOG) performance status score of 0 to 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05572515, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05572515\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system (CNS) involvement or clinical signs of meningeal involvement of multiple myeloma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05572515, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05572515\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "49ae604fc3422b9685b73d977cc0fd10e4872c57f6525d0ffef972cc0a199af8"
+},
+{
+"key": "wave27/nct06152575/mm-magnetismm-32",
+"wave": "wave27",
+"trial": "nct06152575",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"mm-magnetismm-32\",\"nctId\":\"NCT06152575\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT06152575, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT06152575\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG (Eastern Cooperative Oncology Group) performance status ≤2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT06152575, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT06152575\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known central nervous system (CNS) involvement or clinical signs of myelomatous meningeal involvement.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT06152575, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT06152575\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "6e0aa9d550890915eaf6ffebe01f49f3268d3f7da58322cbbad1a071547fce3e"
+},
+{
+"key": "wave27/nct03539744/p149-canova",
+"wave": "wave27",
+"trial": "nct03539744",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p149-canova\",\"nctId\":\"NCT03539744\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03539744, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03539744\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"An Eastern Cooperative Oncology Group (ECOG) performance status less than or equal to 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03539744, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03539744\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known central nervous system involvement of MM.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03539744, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03539744\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "b0354e28712bb6582abdba5051f7b25736e460c8bd62dfb82015c07fb79fcf56"
+},
+{
+"key": "wave27/octans/p499-o",
+"wave": "wave27",
+"trial": "octans",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p499-o\",\"nctId\":\"NCT03217812\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03217812, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03217812\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03217812, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03217812\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "93ed246fb3b10f2b7631cc7ac10f8cb4a92f8adc3efbca154e063e6766c9c5ac"
+},
+{
+"key": "wave27/auriga/p500-auriga",
+"wave": "wave27",
+"trial": "auriga",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p500-auriga\",\"nctId\":\"NCT03901963\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03901963, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03901963\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"79 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03901963, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03901963\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Must have an Eastern Cooperative Oncology Group (ECOG) performance status score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03901963, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03901963\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Be exhibiting clinical signs of meningeal or central nervous system involvement due to multiple myeloma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03901963, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03901963\"}],\"ageMin\":18,\"ageMax\":79,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "28f18d3ce58e9256d9f4f02a1130d69d71fe726b5436a18383b0d846f07eaeb7"
+},
+{
+"key": "wave27/belantamab-corneal-changes/p515-cornea",
+"wave": "wave27",
+"trial": "belantamab-corneal-changes",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p515-cornea\",\"nctId\":\"NCT04549363\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04549363, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04549363\"}],\"ageMin\":18,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "cc92f6f7ac746e07b0d70f35ea905db20f93f04327dbbb9d5f85c1a690dbc870"
+},
+{
+"key": "wave27/myeloma-xi/p524-my",
+"wave": "wave27",
+"trial": "myeloma-xi",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p524-my\",\"nctId\":\"NCT01554852\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01554852, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01554852\"}],\"ageMin\":18,\"notes\":{\"renal\":\"Acute renal failure excludes; no clearance floor is given.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "8905962f1141d5c464b7ceef54cbce1d1a7a1b93fa180f8f7a7d4351c8380f7e"
+},
+{
+"key": "wave27/ikema/p532-ikema",
+"wave": "wave27",
+"trial": "ikema",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p532-ikema\",\"nctId\":\"NCT03275285\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03275285, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03275285\"},{\"section\":\"exclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Participants less than 18 years old, participants with Eastern Cooperative Oncology Group performance status more than 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03275285, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03275285\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "f621cbd4770df024adca686e0a754d4b2a13b0da1a374697705f1477a5b4575b"
+},
+{
+"key": "wave27/pethema-gem2014main/p534-gem-all",
+"wave": "wave27",
+"trial": "pethema-gem2014main",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p534-gem-all\",\"nctId\":\"NCT02406144\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02406144, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02406144\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"67 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02406144, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02406144\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system involvement\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02406144, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02406144\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Calculated creatinine clearance > 30 mL/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02406144, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02406144\"}],\"ageMin\":18,\"ageMax\":67,\"cns\":\"excluded\",\"renalMinCrCl\":30,\"renalMinCrClExclusive\":true,\"notes\":{\"ecog\":\"ECOG at most 2, or 3 where due to myeloma, so no single ceiling is recorded.\"},\"unverified\":{\"ecogMax\":\"ECOG at most 2, or 3 where due to myeloma, so no single ceiling is recorded.\"}}",
+"sha256": "d2e116661b70813b3727fcba29bfaef95d7616a446e821dd8f2c7db6ab9233cc"
+},
+{
+"key": "wave27/castor/p535-castor-1p",
+"wave": "wave27",
+"trial": "castor",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p535-castor-1p\",\"nctId\":\"NCT02136134\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02136134, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02136134\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Must have an Eastern Cooperative Oncology Group Performance Status score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02136134, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02136134\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "7162d2f4056e53d08ea7dd58e72762819c6a6d4625e851a53a85f5ad09a7e0c7"
+},
+{
+"key": "wave27/pollux/p535-pollux-1p",
+"wave": "wave27",
+"trial": "pollux",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p535-pollux-1p\",\"nctId\":\"NCT02076009\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02076009, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02076009\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Must have an Eastern Cooperative Oncology Group Performance Status score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02076009, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02076009\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "af9dc7940da62a37ab6886f4ad95e7e9236b3f8a337a3ce1b9f45be8f7f2d158"
+},
+{
+"key": "wave27/icaria-mm/p538-icaria-itt",
+"wave": "wave27",
+"trial": "icaria-mm",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p538-icaria-itt\",\"nctId\":\"NCT02990338\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02990338, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02990338\"},{\"section\":\"exclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group performance status superior to 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02990338, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02990338\"},{\"section\":\"exclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance inferior to 30 mL per minute (Modification of Diet in Renal Disease [MDRD] Formula).\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02990338, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02990338\"}],\"ageMin\":18,\"ecogMax\":2,\"renalMinCrCl\":30,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "943556d94df02522403f84a94d0d7ea765dc87262d666c500f7841fdf8a70b71"
+},
+{
+"key": "wave27/arrow2/p548-arrow2-itt",
+"wave": "wave27",
+"trial": "arrow2",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p548-arrow2-itt\",\"nctId\":\"NCT03859427\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03859427, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03859427\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"99 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03859427, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03859427\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group Performance Status (ECOG PS) of 0 ≤ 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03859427, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03859427\"},{\"section\":\"exclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Calculated or measured creatinine clearance < 30 mL/min (calculation must be based on the Cockcroft and Gault formula) within 28 days prior to randomization.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03859427, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03859427\"}],\"ageMin\":18,\"ageMax\":99,\"ecogMax\":2,\"renalMinCrCl\":30,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "9e21cf7cfb35df254711374781b20ec053af96c569ad0320d4ae1e3649138122"
+},
+{
+"key": "wave27/boston/p667-boston-itt",
+"wave": "wave27",
+"trial": "boston",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p667-boston-itt\",\"nctId\":\"NCT03110562\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03110562, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03110562\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Must have an ECOG Status score of 0, 1, or 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03110562, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03110562\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"MM involving the central nervous system.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03110562, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03110562\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Adequate renal function within 28 days prior to C1D1 (estimated creatinine clearance [CrCl] of ≥20 mL/min, calculated using the formula of Cockroft and Gault):\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03110562, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03110562\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Congestive heart failure of New York Heart Association Class ≥ 3 or known left ventricular ejection fraction < 40%, or\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03110562, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03110562\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":20,\"lvefMin\":40}",
+"sha256": "a2486db359fadf3bf30fe5a46225e1fec870bcf0ec4559767ef987abb08c12eb"
+},
+{
+"key": "wave27/alcyone/p667-alcyone-itt",
+"wave": "wave27",
+"trial": "alcyone",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p667-alcyone-itt\",\"nctId\":\"NCT02195479\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02195479, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02195479\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Participant must have an Eastern Cooperative Oncology Group (ECOG) performance status score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02195479, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02195479\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "dbc9997914d3ad47ad4f54c3062740221130390681a71246eb113d7dd164236b"
+},
+{
+"key": "wave27/trial-emn01/p680-emn01-ind",
+"wave": "wave27",
+"trial": "trial-emn01",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p680-emn01-ind\",\"nctId\":\"NCT01093196\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01093196, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01093196\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Calculated or measured creatinine clearance: ≥30 mL/minute\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01093196, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01093196\"}],\"ageMin\":18,\"renalMinCrCl\":30,\"notes\":{\"kps\":\"The registry's Karnofsky line has a damaged comparison symbol, so no floor is recorded.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's Karnofsky line has a damaged comparison symbol, so no floor is recorded.\"}}",
+"sha256": "bd1ddc1301740ddb3d5007ac651a7324787baf58d138152b5f0783e933f6b7df"
+},
+{
+"key": "wave27/nct05023980/p149-bruin",
+"wave": "wave27",
+"trial": "nct05023980",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p149-bruin\",\"nctId\":\"NCT05023980\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05023980, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05023980\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) Performance Status 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05023980, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05023980\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system (CNS) involvement\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05023980, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05023980\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Kidney function: Estimated creatinine clearance ≥40 milliliters per minute (mL/min)\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05023980, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05023980\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":40}",
+"sha256": "24cfccf8379569db3200cf1988ee7d75180e78f01eb9201de3364313ecac0a4c"
+},
+{
+"key": "wave27/cll12/p474-cll",
+"wave": "wave27",
+"trial": "cll12",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p474-cll\",\"nctId\":\"NCT02863718\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02863718, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02863718\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG 0 - 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02863718, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02863718\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system (CNS) involvement as documented by spinal fluid cytology or imaging. Subjects who have signs or symptoms suggestive of leukemic meningitis or a history of leukemic meningitis must have a lumbar puncture procedure performed within two weeks prior to randomization\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02863718, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02863718\"},{\"section\":\"exclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance < 30ml/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02863718, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02863718\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":30}",
+"sha256": "5a577f59a363c320cae843275edac0c5243f3b1f6aeba2bc7b8f27c557a1d29c"
+},
+{
+"key": "wave27/cristallo/p487-cll",
+"wave": "wave27",
+"trial": "cristallo",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p487-cll\",\"nctId\":\"NCT04285567\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04285567, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04285567\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known central nervous system involvement\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04285567, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04285567\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Cumulative Illness Rating Scale (CIRS) score ≤ 6 and creatinine clearance (CrCl) ≥ 70 mL/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04285567, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04285567\"}],\"ageMin\":18,\"cns\":\"excluded\",\"renalMinCrCl\":70,\"unverified\":{\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "35f17db86a330509534922849a17a1ea56066877eb0ecaf7db0a7e96c73fe8f9"
+},
+{
+"key": "wave27/nct04578613/p496-cll",
+"wave": "wave27",
+"trial": "nct04578613",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p496-cll\",\"nctId\":\"NCT04578613\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04578613, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04578613\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG physical strength score is 0-2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04578613, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04578613\"}],\"ageMin\":18,\"ecogMax\":2,\"notes\":{\"renal\":\"Clearance of 30 to 69 mL/min is one of several reasons for entry, not a floor.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "fdf14fe658db016b94e846a91386393e5960763dedcedaabd1ec718b7e3d40c9"
+},
+{
+"key": "wave27/nct01678430/p514-rialto",
+"wave": "wave27",
+"trial": "nct01678430",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p514-rialto\",\"nctId\":\"NCT01678430\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01678430, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01678430\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"CNS involvement with CLL\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01678430, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01678430\"}],\"ageMin\":18,\"cns\":\"excluded\",\"notes\":{\"ecog\":\"WHO performance status 2 or 3 is one of several reasons for entry, not a ceiling; status 4 is excluded.\",\"renal\":\"An estimated GFR under 10 mL/min excludes; this is not a creatinine clearance.\"},\"unverified\":{\"ecogMax\":\"WHO performance status 2 or 3 is one of several reasons for entry, not a ceiling; status 4 is excluded.\"}}",
+"sha256": "f5f5d8a7a5e24f475a88a3e4a0fe09fcc20ae93d931afea88caa8f2e1afb71d4"
+},
+{
+"key": "wave27/illuminate/p627-illuminate-itt",
+"wave": "wave27",
+"trial": "illuminate",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p627-illuminate-itt\",\"nctId\":\"NCT02264574\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02264574, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02264574\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02264574, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02264574\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Evidence of central nervous system (CNS) involvement with primary disease of CLL/SLL\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02264574, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02264574\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"notes\":{\"renal\":\"A clearance under 70 mL/min is one of the listed reasons for entry, not a floor.\"}}",
+"sha256": "c69ef94345ad4ca7d1067b2def8305d76ca1e30d505ccab89c63646353818794"
+},
+{
+"key": "wave27/nct01905943/p679-green-gfc",
+"wave": "wave27",
+"trial": "nct01905943",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p679-green-gfc\",\"nctId\":\"NCT01905943\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01905943, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01905943\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01905943, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01905943\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "2a79397dccca8d92fd7453b078c09e6ec3478eda634b617dd6e0e1fe5bcc021e"
+},
+{
+"key": "wave27/msb-gvhd001/p401-gvhd-fas",
+"wave": "wave27",
+"trial": "msb-gvhd001",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p401-gvhd-fas\",\"nctId\":\"NCT02336230\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"17 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02336230, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02336230\"},{\"section\":\"inclusion\",\"supports\":[\"kpsMin\"],\"text\":\"Participant has a minimum Karnofsky/Lansky Performance Level of at least 30 at the time of study entry.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02336230, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02336230\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Participant must have adequate renal function as defined by a calculated creatinine clearance of >30 mL/min per 1.73 m^2. For participants 1 to 18 years of age, creatinine clearance is calculated using the Bedside Schwartz equation:\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02336230, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02336230\"}],\"ageMax\":17,\"kpsMin\":30,\"renalMinCrCl\":30,\"renalMinCrClExclusive\":true,\"unverified\":{\"ageMin\":\"The registry's minimum age is 2 months, which is under one year.\",\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give a Karnofsky or Lansky floor and no ECOG ceiling.\"}}",
+"sha256": "04f187e987abad6eca76ba080d3f96fd1133cc5736483505279a6e7e080ec63b"
+},
+{
+"key": "wave27/commands/p478-commands",
+"wave": "wave27",
+"trial": "commands",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p478-commands\",\"nctId\":\"NCT03682536\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03682536, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03682536\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) score of 0, 1, or 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03682536, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03682536\"}],\"ageMin\":18,\"ecogMax\":2,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "ed82c3b638ad108d662f30ea4a23ef431f34d3b92bfc81d0d5b73d81c5751593"
+},
+{
+"key": "wave27/amlsg-21-13/p482-cbf",
+"wave": "wave27",
+"trial": "amlsg-21-13",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p482-cbf\",\"nctId\":\"NCT02013648\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02013648, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02013648\"},{\"section\":\"exclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Performance status WHO >2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02013648, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02013648\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Patients with ejection fraction <50% by echocardiography within 14 days of day 1\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02013648, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02013648\"}],\"ageMin\":18,\"ecogMax\":2,\"lvefMin\":50,\"notes\":{\"renal\":\"Creatinine above 1.5 times the upper normal level excludes; no clearance floor is given.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "8ea957932a814c363448f92d8ea43912112d8e7239ba1e9047c6d42c71dad85d"
+},
+{
+"key": "wave27/daunodouble/p482-dd",
+"wave": "wave27",
+"trial": "daunodouble",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p482-dd\",\"nctId\":\"NCT02140242\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02140242, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02140242\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"65 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02140242, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02140242\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02140242, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02140242\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Central nervous system manifestation of AML\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02140242, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02140242\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Adequate cardiac function, i.e. left ventricular ejection fraction (LVEF) of ≥ 50% as assessed by transthoracic two-dimensional echocardiography (\\\"M Mode\\\") or multiple gated acquisition scan (MUGA scan)\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02140242, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02140242\"}],\"ageMin\":18,\"ageMax\":65,\"ecogMax\":2,\"cns\":\"excluded\",\"lvefMin\":50,\"notes\":{\"renal\":\"Creatinine at most 1.5 times the upper limit of normal; no clearance floor is given.\"}}",
+"sha256": "a33016da4038aab3e973ae2a5a4742e1fa8ae175f690dd4b25e65ab72f6b5318"
+},
+{
+"key": "wave27/e2906/p489-e2906",
+"wave": "wave27",
+"trial": "e2906",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p489-e2906\",\"nctId\":\"NCT02085408\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02085408, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02085408\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Documented CNS involvement\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02085408, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02085408\"}],\"ageMin\":60,\"cns\":\"excluded\",\"notes\":{\"ecog\":\"The ceiling differs by age and study step, so none is recorded.\",\"lvef\":\"The ejection fraction floor differs by study step and allows institutional normal limits.\",\"renal\":\"Renal rules differ by study step.\"},\"unverified\":{\"ecogMax\":\"The ceiling differs by age and study step, so none is recorded.\"}}",
+"sha256": "504948d7d7c392ed170000bfebc513914e31b9b9d4778630eeaa8bd267e0ff24"
+},
+{
+"key": "wave27/apl-rif-consolidation/p500-apl",
+"wave": "wave27",
+"trial": "apl-rif-consolidation",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p500-apl\",\"nctId\":\"NCT02899169\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"14 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02899169, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02899169\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"70 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02899169, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02899169\"}],\"ageMin\":14,\"ageMax\":70,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "e9edc824a9472d6d62e50f33185d5be4757917685ba6f4160f78904f9d407899"
+},
+{
+"key": "wave27/nct04778397/p508-enhance",
+"wave": "wave27",
+"trial": "nct04778397",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p508-enhance\",\"nctId\":\"NCT04778397\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04778397, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04778397\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Clinical suspicion of active CNS involvement with AML.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04778397, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04778397\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Individuals must have adequate renal function as demonstrated by a creatinine clearance ≥ 30 milliliters per minute calculated by the Cockcroft Gault formula.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04778397, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04778397\"}],\"ageMin\":18,\"cns\":\"excluded\",\"renalMinCrCl\":30,\"notes\":{\"ecog\":\"The ceiling depends on age and fitness for intensive therapy (2, or 3 for some).\",\"lvef\":\"The ejection fraction floor applies only to people fit for intensive therapy.\"},\"unverified\":{\"ecogMax\":\"The ceiling depends on age and fitness for intensive therapy (2, or 3 for some).\"}}",
+"sha256": "8d435343573f457a652c605cec53a933300499a488238e5a325ba52f19ab4631"
+},
+{
+"key": "wave27/nct03182244/p509-all",
+"wave": "wave27",
+"trial": "nct03182244",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p509-all\",\"nctId\":\"NCT03182244\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03182244, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03182244\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Participant has an Eastern Cooperative Oncology Group (ECOG) performance status ≤ 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03182244, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03182244\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Participant has clinically active central nervous system leukemia..\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03182244, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03182244\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"notes\":{\"renal\":\"Serum creatinine at most 1.5 times the upper limit of normal, or an estimated GFR above 50 mL/min.\"}}",
+"sha256": "ee75b8af501bc663ab2b98b7b74c2b12a7cd55953f164fadbd715304f87e511f"
+},
+{
+"key": "wave27/nct05079230/p513-aml",
+"wave": "wave27",
+"trial": "nct05079230",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p513-aml\",\"nctId\":\"NCT05079230\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05079230, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT05079230\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Clinical suspicion of or documented active central nervous system (CNS) involvement with AML\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT05079230, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT05079230\"}],\"ageMin\":18,\"cns\":\"excluded\",\"notes\":{\"ecog\":\"The ceiling depends on age (0 to 2 from 75 years, 0 to 3 below).\",\"renal\":\"A clearance of 30 to under 45 mL/min is one of several reasons for entry.\"},\"unverified\":{\"ecogMax\":\"The ceiling depends on age (0 to 2 from 75 years, 0 to 3 below).\"}}",
+"sha256": "3e699934a7fcffb54543b302ec2679a030369ed4ef43987db1c0f2abff5cd793"
+},
+{
+"key": "wave27/asap-aml/p523-asap-aml-itt",
+"wave": "wave27",
+"trial": "asap-aml",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p523-asap-aml-itt\",\"nctId\":\"NCT02461537\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02461537, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02461537\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"75 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02461537, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02461537\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Manifestation of AML in the central nervous system.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02461537, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02461537\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Left ventricular ejection fraction < 50 percent.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02461537, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02461537\"}],\"ageMin\":18,\"ageMax\":75,\"cns\":\"excluded\",\"lvefMin\":50,\"notes\":{\"renal\":\"An estimated GFR under 50 mL/min excludes; this is not a creatinine clearance.\"},\"unverified\":{\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "869dc0d642531fdc765d97cc419a9ae52c4e541ba600b7b86017cb4a656a0bab"
+},
+{
+"key": "wave27/astral-2/p536-astral2-itt",
+"wave": "wave27",
+"trial": "astral-2",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p536-astral2-itt\",\"nctId\":\"NCT02920008\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02920008, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02920008\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Performance status (Eastern Cooperative Oncology Group; ECOG) of 0-2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02920008, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02920008\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known clinically active central nervous system (CNS) or extramedullary AML, except leukemia cutis.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02920008, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02920008\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance or glomerular filtration rate ≥30 mL/min as estimated by the Cockroft-Gault (C-G) or other medically acceptable formulas, such as MDRD (Modification of Diet in Renal Disease) or CKD-EPI (the Chronic Kidney Disease Epidemiology Collaboration).\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02920008, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02920008\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"renalMinCrCl\":30}",
+"sha256": "368166328cb59ec009cc799a87a4f565776ce9f6379bc6e3cd65c767f9d3757d"
+},
+{
+"key": "wave27/haplo-cord-aml/p543-haplocord-itt",
+"wave": "wave27",
+"trial": "haplo-cord-aml",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p543-haplocord-itt\",\"nctId\":\"NCT03719534\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03719534, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03719534\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03719534, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03719534\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"With Eastern Cooperative Oncology Group (ECOG) performance status of 0-3\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03719534, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03719534\"},{\"section\":\"exclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Renal dysfunction (creatinine≥2 mg/dL creatinine clearance rate < 30 mL/min)\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03719534, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03719534\"}],\"ageMin\":18,\"ageMax\":60,\"ecogMax\":3,\"renalMinCrCl\":30,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "248688d0e4015c52f0cfd234928e21f975b603025a1995bdc651327c88be1508"
+},
+{
+"key": "wave27/astral-1/p611-astral1-itt",
+"wave": "wave27",
+"trial": "astral-1",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p611-astral1-itt\",\"nctId\":\"NCT02348489\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02348489, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02348489\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Performance status (ECOG) of 0-3. Adults with previously untreated AML except for hydroxyurea or corticosteroids. Prior hydroxyurea or lenalidomide treatment for myelodysplastic syndrome (MDS) is allowed.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02348489, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02348489\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known extramedullary central nervous system (CNS) AML.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02348489, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02348489\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance as estimated by the Cockcroft-Gault (C-G) or other medically acceptable formulas ≥30 mL/min.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02348489, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02348489\"}],\"ageMin\":18,\"ecogMax\":3,\"cns\":\"excluded\",\"renalMinCrCl\":30}",
+"sha256": "700eaa976d3913716dfb06af72d0bb00e8cb67e74621a9f0c76eac125c15a308"
+},
+{
+"key": "wave27/hamilton-mini-mtx/p613-hct",
+"wave": "wave27",
+"trial": "hamilton-mini-mtx",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p613-hct\",\"nctId\":\"NCT01951885\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"70 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01951885, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01951885\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Adult patients must have an Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1; pediatric patients must have Lansky score ≥ 60%\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01951885, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01951885\"}],\"ageMax\":70,\"ecogMax\":1,\"notes\":{\"ecog\":\"Adults; children needed a Lansky score of at least 60%.\"},\"unverified\":{\"ageMin\":\"The registry gives no minimum age.\",\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "e2abd912e6bba8bdac80d01f2f616903ffc54d696d50b1dad07df7cb9e70ecfb"
+},
+{
+"key": "wave27/midostaurin-flt3-aml-phase3b/p615-mido-3b-safety",
+"wave": "wave27",
+"trial": "midostaurin-flt3-aml-phase3b",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p615-mido-3b-safety\",\"nctId\":\"NCT03379727\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03379727, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03379727\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Patients must have an ECOG Performance Status of ≤ 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03379727, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03379727\"},{\"section\":\"exclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Patients with LVEF less than 45% (by echocardiogram or MUGA) or symptomatic congestive heart failure (Class III or IV) according to New York Heart Association (NYHA) classification\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03379727, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03379727\"}],\"ageMin\":18,\"ecogMax\":2,\"lvefMin\":45,\"notes\":{\"renal\":\"Serum creatinine at most 2.5 times the upper limit of normal; no clearance floor is given.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "ec16aebdc85d96ea4e6d66b4d32396a89df538cfc96fa0f902de4aed6465775e"
+},
+{
+"key": "wave27/nct03416179/p616-bright-int-fas",
+"wave": "wave27",
+"trial": "nct03416179",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p616-bright-int-fas\",\"nctId\":\"NCT03416179\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03416179, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03416179\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Subjects with known active CNS leukemia.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03416179, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03416179\"}],\"ageMin\":18,\"cns\":\"excluded\",\"notes\":{\"renal\":\"The registry prints a clearance of 30 mL/min without a comparison sign, so no floor is recorded.\",\"lvef\":\"An ejection fraction under 50% excludes from the intensive chemotherapy study only.\"},\"unverified\":{\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "540c3d06c7b149767e595f23439fea5486b73ad3911e2a0110b8100e068076f7"
+},
+{
+"key": "wave27/nct03268954/p641-itt",
+"wave": "wave27",
+"trial": "nct03268954",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p641-itt\",\"nctId\":\"NCT03268954\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03268954, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT03268954\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) status of 0, 1, or 2.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03268954, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03268954\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Has either clinical evidence of or history of central nervous system involvement by AML.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT03268954, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT03268954\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "ba7c4266304f060ca7ff83398e98f1fa11413c9116535b388e7c80015cdfbf7f"
+},
+{
+"key": "wave27/nct02752035/p644-aml",
+"wave": "wave27",
+"trial": "nct02752035",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p644-aml\",\"nctId\":\"NCT02752035\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02752035, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02752035\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Subject has clinically active central nervous system leukemia.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02752035, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02752035\"}],\"ageMin\":18,\"cns\":\"excluded\",\"unverified\":{\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "2efdc5e276dd01eccc73deee08aa3dc690094ea5be89006f1003deed6534d504"
+},
+{
+"key": "wave27/nilg-aml-02-06/p651-nilg-aml-02-06",
+"wave": "wave27",
+"trial": "nilg-aml-02-06",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p651-nilg-aml-02-06\",\"nctId\":\"NCT00495287\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"16 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00495287, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00495287\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"65 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00495287, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00495287\"}],\"ageMin\":16,\"ageMax\":65,\"notes\":{\"ecog\":\"Performance status 0 to 2, or a reversible score of 3 after intensive care of complications, so no single ceiling is recorded.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"Performance status 0 to 2, or a reversible score of 3 after intensive care of complications, so no single ceiling is recorded.\"}}",
+"sha256": "6b75c9748bdb7c9e2a14522ad1bce76dc31b1889d42b4d20c773f1fd1213ee1d"
+},
+{
+"key": "wave27/nct00136084/p680-aml02-lsc6",
+"wave": "wave27",
+"trial": "nct00136084",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p680-aml02-lsc6\",\"nctId\":\"NCT00136084\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"21 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00136084, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00136084\"}],\"ageMax\":21,\"unverified\":{\"ageMin\":\"The registry gives no minimum age.\",\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "79da267ccefdf50e51a19e07b08dec4ab5cb306d8f20274ae186acd8471f06f4"
+},
+{
+"key": "wave27/nct04680052/p471-mind",
+"wave": "wave27",
+"trial": "nct04680052",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p471-mind\",\"nctId\":\"NCT04680052\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04680052, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04680052\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG performance status of 0 to 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04680052, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04680052\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"CNS lymphoma involvement\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04680052, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04680052\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\"}",
+"sha256": "d9509acbd2295fd1795ba12457262d1854ae9f90d00a6d26e0e884b05966a6fa"
+},
+{
+"key": "wave27/swog-s0016/p486-s0016-randomised",
+"wave": "wave27",
+"trial": "swog-s0016",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p486-s0016-randomised\",\"nctId\":\"NCT00006721\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00006721, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00006721\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Zubrod 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00006721, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00006721\"},{\"section\":\"inclusion\",\"supports\":[\"cns\"],\"text\":\"No clinical evidence of central nervous system (CNS) involvement by lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00006721, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00006721\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"notes\":{\"lvef\":\"Ejection fraction at least the lower limit of normal is required only where the cardiac history is questionable; no number is given.\"}}",
+"sha256": "3b964300965555b186fec3b7edbb36bb40cec49f8ac444ab11f8fe5bf1b1891c"
+},
+{
+"key": "wave27/nct02354313/p504-mcl",
+"wave": "wave27",
+"trial": "nct02354313",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p504-mcl\",\"nctId\":\"NCT02354313\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02354313, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02354313\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02354313, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02354313\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Evidence of CNS involvement, patients with an history of uncontrolled seizures, central nervous system disorders or psychiatric disability considered by the Investigator to be clinically significant and adversely affecting compliance to study drugs. If clinically indicated, lumbar puncture, and MRI should be performed during the screening process.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02354313, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02354313\"}],\"ageMin\":18,\"ageMax\":60,\"cns\":\"excluded\",\"notes\":{\"ecog\":\"The ceiling depends on age (0 to 3 under 60, 0 to 2 from 60 to 65) and on whether the impairment is due to lymphoma.\",\"renal\":\"Serum creatinine above 2.0 mg/dL excludes unless related to the disease.\"},\"unverified\":{\"ecogMax\":\"The ceiling depends on age (0 to 3 under 60, 0 to 2 from 60 to 65) and on whether the impairment is due to lymphoma.\"}}",
+"sha256": "424eabb9511b343241e941c8e15d4a9fc6d05546dacabf3b524406992e855a94"
+},
+{
+"key": "wave27/foll12/p511-foll",
+"wave": "wave27",
+"trial": "foll12",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p511-foll\",\"nctId\":\"NCT02063685\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02063685, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02063685\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG performance status 0-2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02063685, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02063685\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Suspect or clinical evidence of CNS involvement by lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02063685, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02063685\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"notes\":{\"lvef\":\"The registry's ejection fraction line has a damaged comparison symbol, so no floor is recorded.\"}}",
+"sha256": "29201df0f2e40777ce4259751480b3da907a89f03d5a1b49aea7de93965d1b1f"
+},
+{
+"key": "wave27/mcl-r-had-bortezomib/p543-rhad-rand",
+"wave": "wave27",
+"trial": "mcl-r-had-bortezomib",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p543-rhad-rand\",\"nctId\":\"NCT01449344\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01449344, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01449344\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\",\"renalSerumCreatinineAlternative\"],\"text\":\"Creatinine <=2 mg/dL or calculated creatinine clearance >=50 mL/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01449344, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01449344\"}],\"ageMin\":18,\"renalMinCrCl\":50,\"renalSerumCreatinineAlternative\":\"Serum creatinine at most 2 mg/dL\",\"notes\":{\"ecog\":\"ECOG or WHO 0 to 2 unless the impairment is related to lymphoma, so no single ceiling is recorded.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"ECOG or WHO 0 to 2 unless the impairment is related to lymphoma, so no single ceiling is recorded.\"}}",
+"sha256": "028a48be0d004eb9c4e47c62ed8bc02459f23198e598c7932fc370d3bdca2112"
+},
+{
+"key": "wave27/chronos-4/p550-chronos4-fas",
+"wave": "wave27",
+"trial": "chronos-4",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p550-chronos4-fas\",\"nctId\":\"NCT02626455\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02626455, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02626455\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status ≤ 2\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02626455, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02626455\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known lymphomatous involvement of the central nervous system\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02626455, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02626455\"},{\"section\":\"inclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Left ventricular ejection fraction ≥ 50%\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02626455, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02626455\"}],\"ageMin\":18,\"ecogMax\":2,\"cns\":\"excluded\",\"lvefMin\":50}",
+"sha256": "87683ed5191cf16c38d61cecaa1c713d5189e3442ebebd86f7f21f82ce583bc1"
+},
+{
+"key": "wave27/selene/p618-selene-all",
+"wave": "wave27",
+"trial": "selene",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p618-selene-all\",\"nctId\":\"NCT01974440\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01974440, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01974440\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group performance status grade 0 or 1\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01974440, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01974440\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"Known central nervous system lymphoma\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01974440, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01974440\"}],\"ageMin\":18,\"ecogMax\":1,\"cns\":\"excluded\"}",
+"sha256": "2279af41d9a8a94499d72a2ecf8ed1730d0863e4e19dadac347532c036a62974"
+},
+{
+"key": "wave27/hd18/p495-hd18-itt",
+"wave": "wave27",
+"trial": "hd18",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p495-hd18-itt\",\"nctId\":\"NCT00515554\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00515554, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00515554\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"60 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00515554, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00515554\"}],\"ageMin\":18,\"ageMax\":60,\"notes\":{\"ecog\":\"The registry lists a WHO activity index below grade 2 under exclusion criteria, which reads as contradictory, so no ceiling is recorded.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry lists a WHO activity index below grade 2 under exclusion criteria, which reads as contradictory, so no ceiling is recorded.\"}}",
+"sha256": "4818c600eb5757cbd94402d9b1c29acab875043d51ff84ca8c086a47a4291f62"
+},
+{
+"key": "wave27/fil-hd0801/p675-hd",
+"wave": "wave27",
+"trial": "fil-hd0801",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p675-hd\",\"nctId\":\"NCT00784537\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00784537, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00784537\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"70 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00784537, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00784537\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"ECOG performance status grades 0-3 (see Appendix E).\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00784537, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00784537\"}],\"ageMin\":18,\"ageMax\":70,\"ecogMax\":3,\"notes\":{\"renal\":\"Renal failure, a creatinine at least twice normal, excludes; no clearance floor is given.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\"}}",
+"sha256": "d13ea21920b2653e992bf4c3d7b5bf9ca34e18c83016f49e6dfe04dc65698d9a"
+},
+{
+"key": "wave27/aall1331/p478-aall",
+"wave": "wave27",
+"trial": "aall1331",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p478-aall\",\"nctId\":\"NCT02101853\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"1 Year\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02101853, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02101853\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"31 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02101853, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02101853\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Patients must have a performance status corresponding to Eastern Cooperative Oncology Group (ECOG) scores of 0, 1, or 2; use Karnofsky for patients > 16 years of age and Lansky for patients =< 16 years of age\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02101853, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02101853\"},{\"section\":\"inclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Ejection fraction of >= 50% by radionuclide angiogram\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02101853, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT02101853\"}],\"ageMin\":1,\"ageMax\":31,\"ecogMax\":2,\"lvefMin\":50,\"notes\":{\"renal\":\"Clearance or GFR at least 70 mL/min/1.73 m2, or a serum creatinine limit by age and sex.\"},\"unverified\":{\"cns\":\"Relapse in the central nervous system is an allowed site; significant neurological disease is excluded.\"}}",
+"sha256": "42cb6c0f99485c7874656b8d85213ca44562cc452968584d22d5e480ef11eb5e"
+},
+{
+"key": "wave27/prevapix-all/p520-all",
+"wave": "wave27",
+"trial": "prevapix-all",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p520-all\",\"nctId\":\"NCT02369653\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"1 Year\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02369653, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02369653\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"17 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02369653, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02369653\"}],\"ageMin\":1,\"ageMax\":17,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "4150cff880ac9dbace6e4886e5b12f18159e2db89df30a9d4b898d9118cecdea"
+},
+{
+"key": "wave27/bucy-tbicy-b-all-2016/p557-bucy-pp",
+"wave": "wave27",
+"trial": "bucy-tbicy-b-all-2016",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p557-bucy-pp\",\"nctId\":\"NCT02670252\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"14 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02670252, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02670252\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"65 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT02670252, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT02670252\"}],\"ageMin\":14,\"ageMax\":65,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "27d8443a1cd041a5f7c4fb38c810bab5ec5a9283888fe0a8a1556f339ab3673b"
+},
+{
+"key": "wave27/aall0433/p651-aall0433",
+"wave": "wave27",
+"trial": "aall0433",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p651-aall0433\",\"nctId\":\"NCT00381680\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"1 Year\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00381680, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00381680\"},{\"section\":\"inclusion\",\"supports\":[\"ageMax\"],\"text\":\"29 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00381680, maximum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT00381680\"},{\"section\":\"inclusion\",\"supports\":[\"lvefMin\"],\"text\":\"Shortening fraction >= 27% by echocardiogram OR ejection fraction >= 50% by radionuclide angiogram\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT00381680, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT00381680\"}],\"ageMin\":1,\"ageMax\":29,\"lvefMin\":50,\"notes\":{\"lvef\":\"Shortening fraction of at least 27% is the other accepted route.\"},\"unverified\":{\"cns\":\"Relapse in the central nervous system is eligible in some groups; the registry gives no single rule.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "22a46d3d8e3774154b46b24f36f2446296e800f285c7fef11ca29ac52899181c"
+},
+{
+"key": "wave27/mpd-rc-112/p626-mpdrc-itt",
+"wave": "wave27",
+"trial": "mpd-rc-112",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p626-mpdrc-itt\",\"nctId\":\"NCT01259856\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01259856, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01259856\"}],\"ageMin\":18,\"notes\":{\"renal\":\"Serum creatinine at most 1.5 times the upper limit of normal; no clearance floor is given.\"},\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "5bbfe183af88c14c8400efa7d5f8afb49c8006ac1b88c9eff7b0edfdc1c57e4b"
+},
+{
+"key": "wave27/nct04170283/p527-switch",
+"wave": "wave27",
+"trial": "nct04170283",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p527-switch\",\"nctId\":\"NCT04170283\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04170283, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT04170283\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\"],\"text\":\"Creatinine clearance ≥ 30 mL/min\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT04170283, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT04170283\"}],\"ageMin\":18,\"renalMinCrCl\":30,\"unverified\":{\"cns\":\"The registry's eligibility criteria give no rule for central nervous system disease.\",\"ecogMax\":\"The registry's eligibility criteria give no ECOG performance status ceiling.\"}}",
+"sha256": "6ed9aa92331ac955b49cb2cb61bbc8cf3fd5a0669bf15f4c1a638c3e414b0a9a"
+},
+{
+"key": "wave27/e7777-ctcl/p502-dd-full",
+"wave": "wave27",
+"trial": "e7777-ctcl",
+"payloadJson": "{\"kind\":\"wave16-envelope\",\"sourceFile\":\"src/data/reasoning/envelopes-wave27-heme.ts\",\"cohortId\":\"p502-dd-full\",\"nctId\":\"NCT01871727\",\"enrolled\":{},\"sources\":[{\"section\":\"inclusion\",\"supports\":[\"ageMin\"],\"text\":\"18 Years\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01871727, minimum age field\",\"url\":\"https://clinicaltrials.gov/study/NCT01871727\"},{\"section\":\"inclusion\",\"supports\":[\"ecogMax\"],\"text\":\"Eastern Cooperative Oncology Group (ECOG) performance status 0, 1, or 2 in the Lead-In Part and performance status of 0 or 1 in the Main Study.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01871727, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01871727\"},{\"section\":\"exclusion\",\"supports\":[\"cns\"],\"text\":\"History of uncontrolled seizure disorder or active central nervous system disease\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01871727, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01871727\"},{\"section\":\"inclusion\",\"supports\":[\"renalMinCrCl\",\"renalSerumCreatinineAlternative\"],\"text\":\"Adequate renal function as evidenced by serum creatinine less than or equal to 1.8 mg/dL (158 umol/L) or calculated creatinine clearance greater than or equal to 50 mL/min (per the Cockcroft-Gault formula) with less than 2+ protein or 24- hour urine creatinine clearance greater than or equal to 50 mL/minute with 24- hour urine protein less than 1gram.\",\"checkedOn\":\"2026-12-22\",\"label\":\"ClinicalTrials.gov NCT01871727, eligibility criteria\",\"url\":\"https://clinicaltrials.gov/study/NCT01871727\"}],\"ageMin\":18,\"ecogMax\":1,\"cns\":\"excluded\",\"renalMinCrCl\":50,\"renalSerumCreatinineAlternative\":\"Serum creatinine at most 1.8 mg/dL\",\"notes\":{\"ecog\":\"The lead-in part allowed status 2; the ceiling is that of the main study.\"}}",
+"sha256": "62520d6a41fef33f302d4cd4873a83678c06c3b1ffa4b27acaae43215180e899"
+}
+]

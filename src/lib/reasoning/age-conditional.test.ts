@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Wave16EnvelopeSchema, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-schema";
 import { bundleProblems } from "@/lib/pool-bundle";
-import { summarizeProtocolSpec } from "../../../packages/convex-mirror/src/explorer-facets";
 import { AgeConditionalSchema, ageConditionalWords, type AgeConditional } from "./age-conditional";
 import { CohortSchema, type ArgumentGraph, type Cohort } from "./argument";
 import type { DecisionOption } from "./decision";
@@ -75,7 +74,7 @@ describe("conditional age rules", () => {
     expect(merged.ageMin).toBeUndefined();
   });
 
-  it("survives the wave converters, is grounded and reaches the Explorer summary", () => {
+  it("survives the wave converters and is grounded", () => {
     const row: Wave16Envelope = Wave16EnvelopeSchema.parse({ cohortId: "t", nctId: "NCT00000000", ageMin: 18, ageConditional: RULE, cns: "excluded", enrolled: {},
       sources: [{ ...source, supports: ["ageMin", "ageConditional"] }] });
     expect(waveEnvelopeToReadEnvelope(row).ageConditional).toEqual(RULE);
@@ -85,7 +84,6 @@ describe("conditional age rules", () => {
     expect(protocolSpecNumberGrounding(spec)).toEqual([]);
     expect(protocolSpecNumberGrounding(waveEnvelopeToSpec({ ...row, ageConditional: { ...RULE, max: 61 } }, "wave16-envelope")))
       .toEqual([{ field: "ageConditional.max", value: 61 }]);
-    expect(summarizeProtocolSpec(spec).eligibility).toEqual(["Age ≥ 18", "Ages under 75: admitted only with a comorbidity", "CNS: excluded"]);
   });
 });
 

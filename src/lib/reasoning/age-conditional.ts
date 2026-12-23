@@ -8,6 +8,10 @@ import { z } from "zod";
  * Ages are completed years. `min` and `max` are inclusive unless the matching flag excludes the figure itself, so that
  * the figure recorded is the one the source writes ("under 75", "18-49 years").
  */
+
+/** The range alone. Written out, not inferred: the schema's own check reads it, which would make its type circular. */
+type AgeRange = { min?: number; minExclusive?: boolean; max?: number; maxExclusive?: boolean };
+
 export const AgeConditionalSchema = z.strictObject({
   min: z.number().int().nonnegative().optional(),
   minExclusive: z.boolean().optional(),
@@ -21,7 +25,7 @@ export const AgeConditionalSchema = z.strictObject({
 export type AgeConditional = z.infer<typeof AgeConditionalSchema>;
 
 /** The completed years the condition governs, inclusive; `hi` Infinity for no upper end. */
-export function ageConditionalSpan(c: Pick<AgeConditional, "min" | "minExclusive" | "max" | "maxExclusive">): { lo: number; hi: number } {
+export function ageConditionalSpan(c: AgeRange): { lo: number; hi: number } {
   return {
     lo: c.min === undefined ? 0 : c.min + (c.minExclusive ? 1 : 0),
     hi: c.max === undefined ? Infinity : c.max - (c.maxExclusive ? 1 : 0),

@@ -377,3 +377,14 @@ test("against the corpus graph, the pilot specs and the extracted registry ids l
   // Every placement is a trial the corpus holds.
   for (const trial of Object.values(placed)) expect(real.trials.has(trial)).toBeTrue();
 }, 60_000);
+
+test("a conditional age rule is printed beside the age bound", () => {
+  const s = summarizeProtocolSpec({
+    specId: "wave16:t",
+    origin: "wave16-envelope",
+    gateStrength: "trial-eligibility",
+    fitness: { ageMin: 18, ageConditional: { max: 75, maxExclusive: true, condition: "with a comorbidity" } },
+    sources: [{ label: "Criteria", url: "https://example.org/p", text: "18 to 74 with a comorbidity, or 75", checkedOn: "2026-12-22" }],
+  });
+  expect(s.eligibility).toEqual(["Age ≥ 18", "Ages under 75: admitted only with a comorbidity"]);
+});

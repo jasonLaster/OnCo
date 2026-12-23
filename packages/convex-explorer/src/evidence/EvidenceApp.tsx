@@ -9,6 +9,7 @@ import { BlogPage } from "./BlogPage";
 import { findBlogPost } from "./blogData";
 import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
+import { TrialSpecsExplorer } from "./TrialSpecsExplorer";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { Inspector } from "./Inspector";
 import { LandingPage } from "./LandingPage";
@@ -107,8 +108,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     setUrl(new URL(location.href));
   };
 
-  const liveOverview = useQuery(api.overview, {});
-  const overview = useSsrFallback(liveOverview, "overview", {});
+  const isTrials = route.view === "trials";
+  const liveOverview = useQuery(api.overview, isTrials ? "skip" : {});
+  const overview = useSsrFallback(liveOverview, "overview", isTrials ? "skip" : {});
   const stats = overview?.stats ?? null;
   const facets = stats?.claimFacets ?? null;
 
@@ -186,6 +188,10 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
       document.title = "Reasoning Graph · OnCo Evidence";
+    } else if (route.view === "trials") {
+      document.title = route.trialId
+        ? `${route.trialId} · Trial Specs · OnCo`
+        : "Trial Protocol Specs · OnCo";
     } else if (route.view === "entities") {
       if (!route.entityId) {
         document.title = route.entityKind ? `${kindLabel(route.entityKind, true)} · OnCo Entities` : "Entities · OnCo";
@@ -249,6 +255,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     pathname.startsWith("/graph/") ||
     pathname === "/entities" ||
     pathname.startsWith("/entities/") ||
+    pathname === "/trials" ||
+    pathname.startsWith("/trials/") ||
     pathname === "/blog" ||
     pathname.startsWith("/blog/");
 
@@ -275,8 +283,12 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
-  // Claims, entities and decisions share the full-width three-pane application layout.
-  const appLayout = (isClaims && !showFullDossier) || route.view === "decisions" || route.view === "entities";
+  // Claims, entities, trials and decisions share the full-width three-pane application layout.
+  const appLayout =
+    (isClaims && !showFullDossier) ||
+    route.view === "decisions" ||
+    route.view === "entities" ||
+    route.view === "trials";
   const wideBar = appLayout || route.view === "graph";
   const entitiesState = parseEntitiesParams(url.searchParams);
 
@@ -334,6 +346,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           <div className="nav-links">
             <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
               Entities
+            </a>
+            <a href="/trials" aria-current={route.view === "trials" ? "page" : undefined}>
+              Trials
             </a>
             <span className="nav-sep" aria-hidden="true">
               ·
@@ -393,6 +408,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           <BlogPage slug={route.blogSlug ?? ""} />
         ) : route.view === "docs" ? (
           <DocsPage slug={route.docSlug ?? ""} hash={url.hash} schemaCatalog={stats?.schemaCatalog ?? null} />
+        ) : route.view === "trials" ? (
+          <TrialSpecsExplorer trialId={route.trialId || undefined} params={url.searchParams} onNavigate={go} />
         ) : route.view === "entities" ? (
           <EntitiesDirectory
             stats={stats}

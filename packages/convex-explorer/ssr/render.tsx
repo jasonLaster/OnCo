@@ -163,6 +163,23 @@ export async function renderEvidenceSsr(opts: {
           };
         }
       }
+    } else if (route.view === "trials") {
+      // Zero Convex reads during SSR: the client loads the static CDN index and fetches one spec only on selection.
+      fetchedPrimary = true;
+      const tid = route.trialId ?? "";
+      meta = tid
+        ? {
+            title: `${tid} · Trial Protocol Specs · OnCo`,
+            description:
+              "Audited registry-stated trial eligibility limits, verbatim ClinicalTrials.gov quotes, and withheld passages. Checked by a second model, not by a clinician.",
+            canonicalPath: `/trials/${encodeURIComponent(tid)}`,
+          }
+        : {
+            title: "Trial Protocol Specs · OnCo",
+            description:
+              "Browse and filter audited ClinicalTrials.gov protocol limits (age, ECOG, kidney, cardiac, CNS, biomarkers) with source quotes. Reference index, not eligibility advice.",
+            canonicalPath: "/trials",
+          };
     } else if (route.view === "docs") {
       fetchedPrimary = true;
       const slug = route.docSlug ?? "";

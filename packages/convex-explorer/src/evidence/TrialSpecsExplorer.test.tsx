@@ -1,0 +1,133 @@
+import { describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { TrialSpecIndexPayload } from "./trialSpecsModel";
+
+const mockUseQuery = vi.fn();
+vi.mock("convex/react", () => ({
+  useQuery: (...args: unknown[]) => mockUseQuery(...args),
+}));
+
+import { TrialSpecsExplorer } from "./TrialSpecsExplorer";
+
+const FIXTURE_INDEX: TrialSpecIndexPayload = {
+  version: 1,
+  generatedAt: "2026-12-23",
+  totalTrialsInCorpus: 7287,
+  releasableCount: 2,
+  noSpecCount: 135,
+  unlandableCount: 39,
+  cancerLabels: { nsclc: "Non-small-cell lung cancer" },
+  entries: [
+    {
+      id: "impower110",
+      nct: "NCT02409342",
+      label: "IMpower110",
+      name: "A Study of Atezolizumab in PD-L1-Selected NSCLC",
+      cancers: ["nsclc"],
+      phase: "3",
+      status: "completed",
+      ak: "randomized-protocol",
+      gs: "trial-eligibility",
+      w: "wave01",
+      amin: 18,
+      ecog: 1,
+      crcl: 45,
+      cv: 12,
+      mv: 4,
+      hg: 1,
+    },
+    {
+      id: "trial-withheld-cns",
+      nct: "NCT09999999",
+      label: "CNS-PASSAGE-1",
+      name: "Trial with conditional CNS passage",
+      cancers: ["nsclc"],
+      phase: "2",
+      status: "recruiting",
+      ak: "single-arm-protocol",
+      gs: "trial-eligibility",
+      w: "wave05",
+      amin: 18,
+      pt: ["cns"],
+      wh: ["cns", "ecog"],
+      cv: 5,
+      mv: 2,
+    },
+  ],
+};
+
+describe("TrialSpecsExplorer", () => {
+  it("renders the non-advice disclaimer, model-check disclosure, and withheld badge on narrowing filter", () => {
+    mockUseQuery.mockReturnValue(undefined);
+    const html = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        params={new URLSearchParams("ecog=1")}
+        onNavigate={() => {}}
+        initialIndex={FIXTURE_INDEX}
+      />,
+    );
+    expect(html).toContain("not eligibility advice");
+    expect(html).toContain("Checked by a second model, not by a clinician.");
+    expect(html).toContain("IMpower110");
+    expect(html).toContain("CNS-PASSAGE-1");
+    expect(html).toContain("Withheld (ECOG) — check registry");
+    expect(html).toContain("Not stated");
+  });
+
+  it("degrades gracefully in the inspector when getTrialSpec returns null", () => {
+    mockUseQuery.mockReturnValue(null);
+    const html = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        trialId="trial-withheld-cns"
+        params={new URLSearchParams()}
+        onNavigate={() => {}}
+        initialIndex={FIXTURE_INDEX}
+      />,
+    );
+    expect(html).toContain("Full spec not yet synced");
+    expect(html).toContain("Checked by a second model, not by a clinician.");
+    expect(html).toContain("NCT09999999");
+    expect(html).toContain("Not stated");
+  });
+
+  it("renders full quoted TrialSpecSection when getTrialSpec returns a spec", () => {
+    mockUseQuery.mockReturnValue({
+      specId: "spec-impower110",
+      trialId: "impower110",
+      nctId: "NCT02409342",
+      studyLabel: "IMpower110",
+      authorityKind: "randomized-protocol",
+      gateStrength: "trial-eligibility",
+      wave: "wave01",
+      codeValueCount: 1,
+      modelValueCount: 0,
+      heldValueCount: 0,
+      rejectedValueCount: 0,
+      hasGate: false,
+      sha256: "abc",
+      spec: { fitness: { ageMin: 18 } },
+      values: [
+        {
+          path: "fitness.ageMin",
+          value: 18,
+          fillMethod: "code-copied",
+          quote: "Minimum Age: 18 Years",
+          sourceLabel: "ClinicalTrials.gov NCT02409342",
+          sourceUrl: "https://clinicaltrials.gov/study/NCT02409342",
+          grade: "OK",
+        },
+      ],
+      gaps: [],
+    });
+    const html = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        trialId="impower110"
+        params={new URLSearchParams()}
+        onNavigate={() => {}}
+        initialIndex={FIXTURE_INDEX}
+      />,
+    );
+    expect(html).toContain("Minimum Age: 18 Years");
+    expect(html).toContain("Checked by a second model, not by a clinician.");
+  });
+});

@@ -96,6 +96,17 @@ export function entitiesHref(
   return qs ? `${base}?${qs}` : base;
 }
 
+/** Canonical URL to browse the Trial Specs Explorer (/trials or /trials/:trialId). */
+export function trialsHref(trialId = "", params: Record<string, string | undefined> = {}): string {
+  const base = trialId ? `/trials/${encodeURIComponent(trialId)}` : "/trials";
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) q.set(k, v);
+  }
+  const qs = q.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
 /** Canonical URL to open an entity dossier inside the unified editorial reader (/entities/:kind/:id). */
 export function entityHref(
   entityId: string,

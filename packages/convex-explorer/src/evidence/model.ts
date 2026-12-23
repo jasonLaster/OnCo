@@ -12,7 +12,7 @@ import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "docs" | "blog";
+export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "trials" | "docs" | "blog";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -22,6 +22,7 @@ export interface EvidenceRoute {
   sliceId: string;
   entityKind?: string;
   entityId?: string;
+  trialId?: string;
   docSlug?: string;
   blogSlug?: string;
 }
@@ -49,6 +50,10 @@ export function parseEvidencePath(pathname: string): EvidenceRoute {
   if (clean === "/graph" || clean.startsWith("/graph/")) {
     const rest = clean.replace(/^\/graph\/?/, "");
     return { view: "graph", sliceId: rest ? decodeURIComponent(rest) : "" };
+  }
+  if (clean === "/trials" || clean.startsWith("/trials/")) {
+    const rest = clean.replace(/^\/trials\/?/, "");
+    return { view: "trials", sliceId: "", trialId: rest ? decodeURIComponent(rest) : "" };
   }
   if (clean === "/entities" || clean.startsWith("/entities/")) {
     const rest = clean.replace(/^\/entities\/?/, "");

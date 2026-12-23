@@ -592,6 +592,9 @@ export const api = {
     { items: Entity[]; mode: "browse" | "search" | "ids"; continueCursor?: string | null; isDone?: boolean }
   >("explorer:searchEntities"),
   getEntity: makeFunctionReference<"query", { entityId: string }, EntityDetail | null>("explorer:getEntity"),
+  getTrialSpec: makeFunctionReference<"query", { trialId?: string; nctId?: string }, TrialSpecRecord | null>(
+    "explorer:getTrialSpec",
+  ),
   getPaperResults: makeFunctionReference<
     "query",
     { pmid: string; onlyConflicts?: boolean; limit?: number },

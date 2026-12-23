@@ -1,0 +1,620 @@
+/**
+ * Pure filter, facet-counting, and URL-state model for the Trial Specs Explorer (`/trials`).
+ *
+ * Clinical safety invariants enforced here:
+ *  1. A trial with no stated limit for an active narrowing filter is NEVER treated as eligible;
+ *     it is classified as `"not-stated"` (excluded by default, or explicitly badged `"Not stated"`
+ *     when the reader opts in to view unstated trials).
+ *  2. A narrowing filter MUST NEVER hide a trial because its value on that dimension was withheld
+ *     (either a held paper-quoted model value or a withheld/omitted registry passage). Those trials
+ *     are retained as `"withheld"` and carry `withheldDims` so the UI badges them clearly.
+ */
+
+export type TrialSpecIndexDimension =
+  | "age"
+  | "ecog"
+  | "kps"
+  | "renal"
+  | "cardiac"
+  | "hepatic"
+  | "pulmonary"
+  | "cns"
+  | "operability"
+  | "biomarker"
+  | "stage"
+  | "schedule";
+
+export type PassageTopic = "schedule" | "cns" | "surgery" | "testing";
+
+export type TrialSpecIndexEntry = {
+  id: string;
+  nct?: string;
+  label: string;
+  name: string;
+  cancers: string[];
+  phase?: string;
+  status?: string;
+  ak: string;
+  gs: string;
+  w: string;
+  amin?: number;
+  amax?: number;
+  ecog?: number;
+  kps?: number;
+  crcl?: number;
+  crclEx?: 1;
+  lvef?: number;
+  lvefEx?: 1;
+  cp?: "A" | "B" | "C";
+  ild?: "excluded" | "excluded-if-active" | "permitted";
+  cns?: string;
+  lepto?: "excluded" | "allowed";
+  op?: "unresectable" | "operable-or-unresectable";
+  st?: string[];
+  bm?: [string, string][];
+  pt?: PassageTopic[];
+  wh?: TrialSpecIndexDimension[];
+  cv: number;
+  mv: number;
+  hv?: number;
+  hg?: 1;
+};
+
+export type TrialSpecIndexPayload = {
+  version: 1;
+  generatedAt: string;
+  totalTrialsInCorpus: number;
+  releasableCount: number;
+  noSpecCount: number;
+  unlandableCount: number;
+  cancerLabels: Record<string, string>;
+  entries: TrialSpecIndexEntry[];
+};
+
+export type CnsFilter = "" | "excluded" | "lepto-excluded" | "lepto-allowed" | "has-passage";
+export type OperabilityFilter = "" | "unresectable" | "operable-or-unresectable" | "has-passage";
+export type HepaticFilter = "" | "A" | "B";
+export type PulmonaryFilter = "" | "excluded" | "excluded-if-active";
+
+export type TrialSpecsFilterState = {
+  q: string;
+  cancer: string;
+  age?: number;
+  ecog?: number;
+  crcl?: number;
+  lvef?: number;
+  cns: CnsFilter;
+  hepatic: HepaticFilter;
+  pulmonary: PulmonaryFilter;
+  operability: OperabilityFilter;
+  biomarker: string;
+  authority: string;
+  phase: string;
+  status: string;
+  passage: PassageTopic | "";
+  hasGate: boolean;
+  includeNotStated: boolean;
+};
+
+export type TrialMatchKind = "matched" | "withheld" | "not-stated";
+
+export type EvaluatedTrialEntry = {
+  entry: TrialSpecIndexEntry;
+  matchKind: TrialMatchKind;
+  withheldDims: TrialSpecIndexDimension[];
+  notStatedDims: TrialSpecIndexDimension[];
+};
+
+export type FacetBucket = { value: string; label: string; count: number };
+
+export type TrialSpecsFilterResult = {
+  items: EvaluatedTrialEntry[];
+  matchedCount: number;
+  withheldCount: number;
+  notStatedShownCount: number;
+  notStatedHiddenCount: number;
+  hasNarrowingFilter: boolean;
+  facets: {
+    cancers: FacetBucket[];
+    ecog: { value: number; count: number }[];
+    crclThresholds: { value: number; count: number }[];
+    lvefThresholds: { value: number; count: number }[];
+    cns: FacetBucket[];
+    hepatic: FacetBucket[];
+    pulmonary: FacetBucket[];
+    operability: FacetBucket[];
+    biomarkers: FacetBucket[];
+    authorities: FacetBucket[];
+    phases: FacetBucket[];
+    statuses: FacetBucket[];
+    passages: FacetBucket[];
+    gateCount: number;
+  };
+};
+
+export const DIMENSION_LABELS: Record<TrialSpecIndexDimension, string> = {
+  age: "Age",
+  ecog: "ECOG",
+  kps: "Karnofsky (KPS)",
+  renal: "Kidney function (CrCl)",
+  cardiac: "Heart function (LVEF)",
+  hepatic: "Liver function (Child-Pugh)",
+  pulmonary: "Lung (prior ILD)",
+  cns: "Brain / CNS metastases",
+  operability: "Operability",
+  biomarker: "Biomarker",
+  stage: "Stage",
+  schedule: "Dosing schedule",
+};
+
+export const PASSAGE_TOPIC_LABELS: Record<PassageTopic, string> = {
+  schedule: "Dosing schedule",
+  cns: "Brain / CNS metastases",
+  surgery: "Surgery / operability",
+  testing: "Biomarker testing",
+};
+
+export const AUTHORITY_LABELS: Record<string, string> = {
+  "randomized-protocol": "Randomized trial",
+  "single-arm-protocol": "Single-arm trial",
+  "observational-cohort": "Observational study",
+};
+
+export const STATUS_LABELS: Record<string, string> = {
+  recruiting: "Recruiting",
+  "active-not-recruiting": "Active, not recruiting",
+  "active_not_recruiting": "Active, not recruiting",
+  completed: "Completed",
+  "not-yet-recruiting": "Not yet recruiting",
+  "not_yet_recruiting": "Not yet recruiting",
+  terminated: "Terminated",
+  withdrawn: "Withdrawn",
+  suspended: "Suspended",
+  unknown: "Unknown status",
+};
+
+function parseOptionalNumber(raw: string | null, min: number, max: number): number | undefined {
+  if (!raw || !raw.trim()) return undefined;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < min || n > max) return undefined;
+  return n;
+}
+
+export function parseTrialSpecsParams(params: URLSearchParams): TrialSpecsFilterState {
+  const cnsRaw = params.get("cns") ?? "";
+  const cns: CnsFilter =
+    cnsRaw === "excluded" || cnsRaw === "lepto-excluded" || cnsRaw === "lepto-allowed" || cnsRaw === "has-passage"
+      ? cnsRaw
+      : "";
+  const hepaticRaw = params.get("hepatic") ?? "";
+  const hepatic: HepaticFilter = hepaticRaw === "A" || hepaticRaw === "B" ? hepaticRaw : "";
+  const pulmonaryRaw = params.get("pulmonary") ?? "";
+  const pulmonary: PulmonaryFilter =
+    pulmonaryRaw === "excluded" || pulmonaryRaw === "excluded-if-active" ? pulmonaryRaw : "";
+  const opRaw = params.get("operability") ?? "";
+  const operability: OperabilityFilter =
+    opRaw === "unresectable" || opRaw === "operable-or-unresectable" || opRaw === "has-passage" ? opRaw : "";
+  const passageRaw = params.get("passage") ?? "";
+  const passage: PassageTopic | "" =
+    passageRaw === "schedule" || passageRaw === "cns" || passageRaw === "surgery" || passageRaw === "testing"
+      ? passageRaw
+      : "";
+
+  return {
+    q: params.get("q") ?? "",
+    cancer: params.get("cancer") ?? "",
+    age: parseOptionalNumber(params.get("age"), 0, 120),
+    ecog: parseOptionalNumber(params.get("ecog"), 0, 4),
+    crcl: parseOptionalNumber(params.get("crcl"), 1, 300),
+    lvef: parseOptionalNumber(params.get("lvef"), 1, 100),
+    cns,
+    hepatic,
+    pulmonary,
+    operability,
+    biomarker: params.get("biomarker") ?? "",
+    authority: params.get("authority") ?? "",
+    phase: params.get("phase") ?? "",
+    status: params.get("status") ?? "",
+    passage,
+    hasGate: params.get("gate") === "1",
+    includeNotStated: params.get("unstated") === "1",
+  };
+}
+
+export function hasActiveNarrowingFilter(state: TrialSpecsFilterState): boolean {
+  return (
+    state.age !== undefined ||
+    state.ecog !== undefined ||
+    state.crcl !== undefined ||
+    state.lvef !== undefined ||
+    (state.cns !== "" && state.cns !== "has-passage") ||
+    state.hepatic !== "" ||
+    state.pulmonary !== "" ||
+    (state.operability !== "" && state.operability !== "has-passage") ||
+    state.biomarker.trim() !== ""
+  );
+}
+
+export function hasAnyTrialFilter(state: TrialSpecsFilterState): boolean {
+  return (
+    hasActiveNarrowingFilter(state) ||
+    state.q.trim() !== "" ||
+    state.cancer !== "" ||
+    state.cns === "has-passage" ||
+    state.operability === "has-passage" ||
+    state.authority !== "" ||
+    state.phase !== "" ||
+    state.status !== "" ||
+    state.passage !== "" ||
+    state.hasGate
+  );
+}
+
+type DimCheck = "pass" | "fail" | "withheld" | "not-stated";
+
+function hasWithheld(entry: TrialSpecIndexEntry, dim: TrialSpecIndexDimension): boolean {
+  return Boolean(entry.wh?.includes(dim));
+}
+
+function checkAge(entry: TrialSpecIndexEntry, age: number): DimCheck {
+  if (entry.amin === undefined && entry.amax === undefined) {
+    return hasWithheld(entry, "age") ? "withheld" : "not-stated";
+  }
+  if (entry.amin !== undefined && age < entry.amin) return "fail";
+  if (entry.amax !== undefined && age > entry.amax) return "fail";
+  return "pass";
+}
+
+function checkEcog(entry: TrialSpecIndexEntry, ecog: number): DimCheck {
+  if (entry.ecog === undefined) {
+    return hasWithheld(entry, "ecog") ? "withheld" : "not-stated";
+  }
+  return entry.ecog >= ecog ? "pass" : "fail";
+}
+
+function checkCrCl(entry: TrialSpecIndexEntry, crcl: number): DimCheck {
+  if (entry.crcl === undefined) {
+    return hasWithheld(entry, "renal") ? "withheld" : "not-stated";
+  }
+  const ok = entry.crclEx ? crcl > entry.crcl : crcl >= entry.crcl;
+  return ok ? "pass" : "fail";
+}
+
+function checkLvef(entry: TrialSpecIndexEntry, lvef: number): DimCheck {
+  if (entry.lvef === undefined) {
+    return hasWithheld(entry, "cardiac") ? "withheld" : "not-stated";
+  }
+  const ok = entry.lvefEx ? lvef > entry.lvef : lvef >= entry.lvef;
+  return ok ? "pass" : "fail";
+}
+
+function checkHepatic(entry: TrialSpecIndexEntry, cp: HepaticFilter): DimCheck {
+  if (!cp) return "pass";
+  if (!entry.cp) {
+    return hasWithheld(entry, "hepatic") ? "withheld" : "not-stated";
+  }
+  if (cp === "A") return entry.cp === "A" || entry.cp === "B" || entry.cp === "C" ? "pass" : "fail";
+  return entry.cp === "B" || entry.cp === "C" ? "pass" : "fail";
+}
+
+function checkPulmonary(entry: TrialSpecIndexEntry, ild: PulmonaryFilter): DimCheck {
+  if (!ild) return "pass";
+  if (!entry.ild) {
+    return hasWithheld(entry, "pulmonary") ? "withheld" : "not-stated";
+  }
+  return entry.ild === ild ? "pass" : "fail";
+}
+
+function checkCns(entry: TrialSpecIndexEntry, cns: CnsFilter): DimCheck {
+  if (!cns) return "pass";
+  if (cns === "has-passage") {
+    return entry.pt?.includes("cns") ? "pass" : "fail";
+  }
+  if (cns === "excluded") {
+    if (entry.cns === "excluded") return "pass";
+    if (hasWithheld(entry, "cns")) return "withheld";
+    return entry.cns ? "fail" : "not-stated";
+  }
+  if (cns === "lepto-excluded") {
+    if (entry.lepto === "excluded") return "pass";
+    if (entry.lepto === "allowed") return "fail";
+    return hasWithheld(entry, "cns") ? "withheld" : "not-stated";
+  }
+  if (cns === "lepto-allowed") {
+    if (entry.lepto === "allowed") return "pass";
+    if (entry.lepto === "excluded") return "fail";
+    return hasWithheld(entry, "cns") ? "withheld" : "not-stated";
+  }
+  return "pass";
+}
+
+function checkOperability(entry: TrialSpecIndexEntry, op: OperabilityFilter): DimCheck {
+  if (!op) return "pass";
+  if (op === "has-passage") {
+    return entry.pt?.includes("surgery") ? "pass" : "fail";
+  }
+  if (entry.op === op) return "pass";
+  if (entry.op && entry.op !== op) return "fail";
+  return hasWithheld(entry, "operability") ? "withheld" : "not-stated";
+}
+
+function checkBiomarker(entry: TrialSpecIndexEntry, biomarker: string): DimCheck {
+  const needle = biomarker.trim().toLowerCase();
+  if (!needle) return "pass";
+  if (entry.bm?.some(([marker]) => marker.toLowerCase().includes(needle))) return "pass";
+  if (hasWithheld(entry, "biomarker")) return "withheld";
+  return entry.bm?.length ? "fail" : "not-stated";
+}
+
+function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterState, cancerLabels: Record<string, string>): boolean {
+  if (state.cancer && !entry.cancers.includes(state.cancer)) return false;
+  if (state.authority && entry.ak !== state.authority) return false;
+  if (state.phase && entry.phase !== state.phase) return false;
+  if (state.status && entry.status !== state.status) return false;
+  if (state.passage && !entry.pt?.includes(state.passage)) return false;
+  if (state.hasGate && !entry.hg) return false;
+
+  const q = state.q.trim().toLowerCase();
+  if (q) {
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const haystack = [
+      entry.label,
+      entry.name,
+      entry.id,
+      entry.nct ?? "",
+      ...entry.cancers.map(c => cancerLabels[c] ?? c),
+      ...(entry.bm?.map(([m]) => m) ?? []),
+      ...(entry.st ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    for (const tok of tokens) {
+      if (!haystack.includes(tok)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Evaluate a single trial entry against all active filters.
+ * Returns `null` if excluded; otherwise returns the entry with its `matchKind` (`matched`, `withheld`, or `not-stated`).
+ */
+export function evaluateTrialSpecEntry(
+  entry: TrialSpecIndexEntry,
+  state: TrialSpecsFilterState,
+  cancerLabels: Record<string, string>,
+): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean } {
+  if (!matchesMetadata(entry, state, cancerLabels)) {
+    return { evaluated: null, hiddenNotStated: false };
+  }
+
+  const checks: [TrialSpecIndexDimension, DimCheck][] = [];
+  if (state.age !== undefined) checks.push(["age", checkAge(entry, state.age)]);
+  if (state.ecog !== undefined) checks.push(["ecog", checkEcog(entry, state.ecog)]);
+  if (state.crcl !== undefined) checks.push(["renal", checkCrCl(entry, state.crcl)]);
+  if (state.lvef !== undefined) checks.push(["cardiac", checkLvef(entry, state.lvef)]);
+  if (state.cns) checks.push(["cns", checkCns(entry, state.cns)]);
+  if (state.hepatic) checks.push(["hepatic", checkHepatic(entry, state.hepatic)]);
+  if (state.pulmonary) checks.push(["pulmonary", checkPulmonary(entry, state.pulmonary)]);
+  if (state.operability) checks.push(["operability", checkOperability(entry, state.operability)]);
+  if (state.biomarker.trim()) checks.push(["biomarker", checkBiomarker(entry, state.biomarker)]);
+
+  const withheldDims: TrialSpecIndexDimension[] = [];
+  const notStatedDims: TrialSpecIndexDimension[] = [];
+
+  for (const [dim, outcome] of checks) {
+    if (outcome === "fail") {
+      return { evaluated: null, hiddenNotStated: false };
+    }
+    if (outcome === "withheld") withheldDims.push(dim);
+    else if (outcome === "not-stated") notStatedDims.push(dim);
+  }
+
+  // If any active narrowing filter was not stated (and not withheld), only include when user opted in.
+  if (notStatedDims.length > 0 && withheldDims.length === 0 && !state.includeNotStated) {
+    return { evaluated: null, hiddenNotStated: true };
+  }
+  if (notStatedDims.length > 0 && withheldDims.length > 0 && !state.includeNotStated) {
+    // Still retain because at least one narrowing dimension was withheld — never hide a trial due to a withheld value.
+    return {
+      evaluated: { entry, matchKind: "withheld", withheldDims, notStatedDims },
+      hiddenNotStated: false,
+    };
+  }
+
+  const matchKind: TrialMatchKind =
+    withheldDims.length > 0 ? "withheld" : notStatedDims.length > 0 ? "not-stated" : "matched";
+
+  return {
+    evaluated: { entry, matchKind, withheldDims, notStatedDims },
+    hiddenNotStated: false,
+  };
+}
+
+export function filterAndCountTrialSpecs(
+  entries: TrialSpecIndexEntry[],
+  state: TrialSpecsFilterState,
+  cancerLabels: Record<string, string>,
+): TrialSpecsFilterResult {
+  const matched: EvaluatedTrialEntry[] = [];
+  const withheld: EvaluatedTrialEntry[] = [];
+  const notStated: EvaluatedTrialEntry[] = [];
+  let notStatedHiddenCount = 0;
+
+  // Compute facets across the metadata-filtered base (or full corpus when no metadata filters) so counts are intuitive.
+  const cancerCounts = new Map<string, number>();
+  const ecogCounts = new Map<number, number>();
+  const crclThresholdCounts = new Map<number, number>([
+    [30, 0],
+    [40, 0],
+    [50, 0],
+    [60, 0],
+  ]);
+  const lvefThresholdCounts = new Map<number, number>([
+    [40, 0],
+    [45, 0],
+    [50, 0],
+  ]);
+  const cnsCounts = new Map<string, number>();
+  const hepaticCounts = new Map<string, number>();
+  const pulmonaryCounts = new Map<string, number>();
+  const operabilityCounts = new Map<string, number>();
+  const biomarkerCounts = new Map<string, number>();
+  const authorityCounts = new Map<string, number>();
+  const phaseCounts = new Map<string, number>();
+  const statusCounts = new Map<string, number>();
+  const passageCounts = new Map<PassageTopic, number>();
+  let gateCount = 0;
+
+  for (const entry of entries) {
+    const { evaluated, hiddenNotStated } = evaluateTrialSpecEntry(entry, state, cancerLabels);
+    if (hiddenNotStated) {
+      notStatedHiddenCount++;
+      continue;
+    }
+    if (!evaluated) continue;
+
+    if (evaluated.matchKind === "matched") matched.push(evaluated);
+    else if (evaluated.matchKind === "withheld") withheld.push(evaluated);
+    else notStated.push(evaluated);
+
+    // Accumulate facet counts from surviving rows
+    for (const c of entry.cancers) cancerCounts.set(c, (cancerCounts.get(c) ?? 0) + 1);
+    if (entry.ecog !== undefined) ecogCounts.set(entry.ecog, (ecogCounts.get(entry.ecog) ?? 0) + 1);
+    if (entry.crcl !== undefined) {
+      for (const th of [30, 40, 50, 60]) {
+        const ok = entry.crclEx ? th > entry.crcl : th >= entry.crcl;
+        if (ok) crclThresholdCounts.set(th, (crclThresholdCounts.get(th) ?? 0) + 1);
+      }
+    }
+    if (entry.lvef !== undefined) {
+      for (const th of [40, 45, 50]) {
+        const ok = entry.lvefEx ? th > entry.lvef : th >= entry.lvef;
+        if (ok) lvefThresholdCounts.set(th, (lvefThresholdCounts.get(th) ?? 0) + 1);
+      }
+    }
+    if (entry.cns === "excluded") cnsCounts.set("excluded", (cnsCounts.get("excluded") ?? 0) + 1);
+    if (entry.lepto === "excluded") cnsCounts.set("lepto-excluded", (cnsCounts.get("lepto-excluded") ?? 0) + 1);
+    if (entry.lepto === "allowed") cnsCounts.set("lepto-allowed", (cnsCounts.get("lepto-allowed") ?? 0) + 1);
+    if (entry.pt?.includes("cns")) cnsCounts.set("has-passage", (cnsCounts.get("has-passage") ?? 0) + 1);
+
+    if (entry.cp) hepaticCounts.set(entry.cp, (hepaticCounts.get(entry.cp) ?? 0) + 1);
+    if (entry.ild) pulmonaryCounts.set(entry.ild, (pulmonaryCounts.get(entry.ild) ?? 0) + 1);
+    if (entry.op) operabilityCounts.set(entry.op, (operabilityCounts.get(entry.op) ?? 0) + 1);
+    if (entry.pt?.includes("surgery")) {
+      operabilityCounts.set("has-passage", (operabilityCounts.get("has-passage") ?? 0) + 1);
+    }
+    if (entry.bm) {
+      const seenMarkers = new Set<string>();
+      for (const [m] of entry.bm) {
+        if (!seenMarkers.has(m)) {
+          seenMarkers.add(m);
+          biomarkerCounts.set(m, (biomarkerCounts.get(m) ?? 0) + 1);
+        }
+      }
+    }
+    authorityCounts.set(entry.ak, (authorityCounts.get(entry.ak) ?? 0) + 1);
+    if (entry.phase) phaseCounts.set(entry.phase, (phaseCounts.get(entry.phase) ?? 0) + 1);
+    if (entry.status) statusCounts.set(entry.status, (statusCounts.get(entry.status) ?? 0) + 1);
+    if (entry.pt) {
+      for (const topic of entry.pt) passageCounts.set(topic, (passageCounts.get(topic) ?? 0) + 1);
+    }
+    if (entry.hg) gateCount++;
+  }
+
+  const sortBuckets = (m: Map<string, number>, labelFn: (k: string) => string, limit = 60): FacetBucket[] =>
+    [...m.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, limit)
+      .map(([value, count]) => ({ value, label: labelFn(value), count }));
+
+  return {
+    items: [...matched, ...withheld, ...notStated],
+    matchedCount: matched.length,
+    withheldCount: withheld.length,
+    notStatedShownCount: notStated.length,
+    notStatedHiddenCount,
+    hasNarrowingFilter: hasActiveNarrowingFilter(state),
+    facets: {
+      cancers: sortBuckets(cancerCounts, k => cancerLabels[k] ?? k, 120),
+      ecog: [0, 1, 2, 3, 4].map(v => ({ value: v, count: ecogCounts.get(v) ?? 0 })).filter(x => x.count > 0),
+      crclThresholds: [30, 40, 50, 60].map(v => ({ value: v, count: crclThresholdCounts.get(v) ?? 0 })),
+      lvefThresholds: [40, 45, 50].map(v => ({ value: v, count: lvefThresholdCounts.get(v) ?? 0 })),
+      cns: [
+        { value: "excluded", label: "Brain / CNS metastases excluded", count: cnsCounts.get("excluded") ?? 0 },
+        { value: "lepto-excluded", label: "Leptomeningeal disease excluded", count: cnsCounts.get("lepto-excluded") ?? 0 },
+        { value: "lepto-allowed", label: "Leptomeningeal disease allowed", count: cnsCounts.get("lepto-allowed") ?? 0 },
+        { value: "has-passage", label: "Has conditional CNS registry passage", count: cnsCounts.get("has-passage") ?? 0 },
+      ].filter(x => x.count > 0),
+      hepatic: [
+        { value: "A", label: "Child-Pugh A", count: hepaticCounts.get("A") ?? 0 },
+        { value: "B", label: "Child-Pugh B", count: hepaticCounts.get("B") ?? 0 },
+      ].filter(x => x.count > 0),
+      pulmonary: [
+        { value: "excluded", label: "Prior ILD / pneumonitis excluded", count: pulmonaryCounts.get("excluded") ?? 0 },
+        {
+          value: "excluded-if-active",
+          label: "Active ILD / pneumonitis excluded",
+          count: pulmonaryCounts.get("excluded-if-active") ?? 0,
+        },
+      ].filter(x => x.count > 0),
+      operability: [
+        { value: "unresectable", label: "Unresectable", count: operabilityCounts.get("unresectable") ?? 0 },
+        {
+          value: "operable-or-unresectable",
+          label: "Operable or unresectable",
+          count: operabilityCounts.get("operable-or-unresectable") ?? 0,
+        },
+        { value: "has-passage", label: "Has surgery registry passage", count: operabilityCounts.get("has-passage") ?? 0 },
+      ].filter(x => x.count > 0),
+      biomarkers: sortBuckets(biomarkerCounts, k => k, 40),
+      authorities: sortBuckets(authorityCounts, k => AUTHORITY_LABELS[k] ?? k, 10),
+      phases: sortBuckets(phaseCounts, k => `Phase ${k}`, 12),
+      statuses: sortBuckets(statusCounts, k => STATUS_LABELS[k] ?? k, 12),
+      passages: (["schedule", "cns", "surgery", "testing"] as PassageTopic[])
+        .map(t => ({ value: t, label: PASSAGE_TOPIC_LABELS[t], count: passageCounts.get(t) ?? 0 }))
+        .filter(x => x.count > 0),
+      gateCount,
+    },
+  };
+}
+
+/** Human-readable stated age range or explicit "Not stated". */
+export function formatStatedAge(entry: TrialSpecIndexEntry): string {
+  if (entry.amin !== undefined && entry.amax !== undefined) return `${entry.amin}–${entry.amax} yr`;
+  if (entry.amin !== undefined) return `≥ ${entry.amin} yr (max not stated)`;
+  if (entry.amax !== undefined) return `≤ ${entry.amax} yr (min not stated)`;
+  return "Not stated";
+}
+
+export function formatStatedEcog(entry: TrialSpecIndexEntry): string {
+  return entry.ecog !== undefined ? `≤ ${entry.ecog}` : "Not stated";
+}
+
+export function formatStatedCrCl(entry: TrialSpecIndexEntry): string {
+  if (entry.crcl === undefined) return "Not stated";
+  return `${entry.crclEx ? ">" : "≥"} ${entry.crcl} mL/min`;
+}
+
+export function formatStatedLvef(entry: TrialSpecIndexEntry): string {
+  if (entry.lvef === undefined) return "Not stated";
+  return `${entry.lvefEx ? ">" : "≥"} ${entry.lvef}%`;
+}
+
+export function formatStatedCns(entry: TrialSpecIndexEntry): string {
+  const parts: string[] = [];
+  if (entry.cns === "excluded") parts.push("Brain/CNS excluded");
+  if (entry.lepto === "excluded") parts.push("Leptomeningeal excluded");
+  else if (entry.lepto === "allowed") parts.push("Leptomeningeal allowed");
+  if (entry.pt?.includes("cns")) parts.push("See CNS registry passage");
+  if (!parts.length && entry.wh?.includes("cns")) return "Withheld — check registry";
+  return parts.length ? parts.join(" · ") : "Not stated";
+}
+
+export function formatStatedOperability(entry: TrialSpecIndexEntry): string {
+  if (entry.op === "unresectable") return "Unresectable";
+  if (entry.op === "operable-or-unresectable") return "Operable or unresectable";
+  if (entry.pt?.includes("surgery")) return "See surgery registry passage";
+  if (entry.wh?.includes("operability")) return "Withheld — check registry";
+  return "Not stated";
+}

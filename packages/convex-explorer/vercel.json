@@ -58,6 +58,8 @@
     { "source": "/graph/:ssrpath*", "destination": "/api/ssr?__ssr_path=/graph/:ssrpath*" },
     { "source": "/entities", "destination": "/api/ssr?__ssr_path=/entities" },
     { "source": "/entities/:ssrpath*", "destination": "/api/ssr?__ssr_path=/entities/:ssrpath*" },
+    { "source": "/trials", "destination": "/api/ssr?__ssr_path=/trials" },
+    { "source": "/trials/:ssrpath*", "destination": "/api/ssr?__ssr_path=/trials/:ssrpath*" },
     {
       "source": "/reports/targets",
       "destination": "/reports/targets.html"
@@ -77,11 +79,24 @@
     { "source": "/ask", "destination": "/legacy.html" },
     { "source": "/design", "destination": "/legacy.html" },
     {
-      "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|legacy\\.html$|assets/|docs-diagrams/|favicon\\.ico|robots\\.txt|build-id\\.txt|skill\\.md|mcp$|reports/fonts/|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
+      "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|legacy\\.html$|assets/|data/|docs-diagrams/|favicon\\.ico|robots\\.txt|build-id\\.txt|skill\\.md|mcp$|reports/fonts/|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
       "destination": "/app.html"
     }
   ],
   "headers": [
+    {
+      "source": "/data/trial-specs-index.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
     {
       "source": "/build-id.txt",
       "headers": [

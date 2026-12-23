@@ -613,6 +613,35 @@ describe("SSR handler & renderer", () => {
     expect(drugClaimsTab.html).toContain("Pembrolizumab improves EFS in stage II");
   });
 
+  it("renders /trials and /trials/:id with zero Convex queries", async () => {
+    let calls = 0;
+    const queryFn = async () => {
+      calls++;
+      return undefined;
+    };
+
+    const listRes = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/trials",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(listRes.status).toBe(200);
+    expect(listRes.ssrHit).toBe(true);
+    expect(listRes.html).toContain("Trial Protocol Specs · OnCo");
+
+    const detailRes = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/trials/impower110",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(detailRes.status).toBe(200);
+    expect(detailRes.ssrHit).toBe(true);
+    expect(detailRes.html).toContain("impower110 · Trial Protocol Specs · OnCo");
+    expect(calls).toBe(0);
+  });
+
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {
     const res = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/entities/trials/keynote-522",

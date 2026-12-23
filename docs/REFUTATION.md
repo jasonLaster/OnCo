@@ -36,7 +36,7 @@ evidence: its supporting ratios on its own comparison and endpoint, each read ag
 | Assertion | When |
 | --- | --- |
 | `difference`, with a side | A supporting ratio's two-sided interval excludes 1, or it prints no interval and a two-sided superiority test is below 0.05. |
-| `no-difference` | Every supporting ratio includes 1. |
+| `no-difference` | No supporting ratio establishes a side, and each can show it: its interval includes 1, or it prints no interval and a two-sided superiority test is not below 0.05. |
 
 Some claims assert nothing a result could contradict. The audit names the reason and leaves them out.
 
@@ -46,6 +46,7 @@ Some claims assert nothing a result could contradict. The audit names the reason
 | `endpoint-not-comparable` | A harm, function or care endpoint. One endpoint id covers many events, so two results on it may not measure the same thing. |
 | `no-oriented-estimate` | No supporting ratio on the claim's comparison and endpoint. A median or a rate has no side of no effect. |
 | `mixed-sides` | Its own supporting ratios establish opposite sides. |
+| `direction-unknown` | No supporting ratio establishes a side, and at least one prints no interval and no two-sided superiority test that settles it (for example a one-sided or non-inferiority test, or no test). |
 
 ## The rubric
 
@@ -157,6 +158,8 @@ Procedure for a search wave, adapted from the source experiment:
 ## Measured
 
 Measured on 21 December 2026 at `68b010fe8` (38,492 claims) with `refutation-audit.ts`.
+
+Correction, 22 December 2026: At content edition seq 64, 33 claims that the audit read as "no difference" have no determinable direction. The figures below are left as first published.
 
 | Measure | Count |
 | --- | ---: |

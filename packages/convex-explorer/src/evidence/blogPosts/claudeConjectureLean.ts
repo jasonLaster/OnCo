@@ -149,6 +149,8 @@ The kernel separates raw published estimates (\`PaperResult\`), population/endpo
 
 ## 3. What the Audit Exposed as Weak in OnCo
 
+> **Correction, 22 December 2026:** At content edition seq 64, 33 claims that the audit read as "no difference" have no determinable direction. The figures below are left as first published.
+
 Measuring OnCo's live graph (38,492 claims at \`68b010fe8\`) through \`claude-conjecture-01\`'s lens exposed a sharp asymmetry: **the graph recorded support and self-limitation, and almost no external challenge.**
 
 | Measure | Count | Reading |

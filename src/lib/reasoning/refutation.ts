@@ -71,6 +71,11 @@ export const UNASSERTABLE = [
   "no-oriented-estimate",
   /** Its own supporting ratios establish opposite sides. */
   "mixed-sides",
+  /**
+   * None establishes a side, and at least one cannot show that there is none: no interval, and no two-sided
+   * superiority test that settles it at 0.05. Unknown direction is not "no difference".
+   */
+  "direction-unknown",
 ] as const;
 export type Unassertable = (typeof UNASSERTABLE)[number];
 
@@ -80,7 +85,7 @@ export type Assertion = {
   endpoint: string;
   intervention: string[];
   comparator: string[];
-  /** difference: a supporting ratio excludes no effect. no-difference: every supporting ratio includes it. */
+  /** difference: a supporting ratio establishes a side. no-difference: every one shows it establishes neither. */
   asserts: "difference" | "no-difference";
   /** The side asserted; 0 for no-difference. */
   side: -1 | 0 | 1;
@@ -177,6 +182,19 @@ export function readingOf(g: ArgumentGraph, result: string, flip = false): Readi
     && (test.testType ?? "superiority") === "superiority" && (test.relation ?? "equal") !== "greater-than" && test.relation !== "greater-than-or-equal";
   const establishes = interval ? (interval.upper < 1 ? -1 : interval.lower > 1 ? 1 : 0) : tested ? point : 0;
   return { result, measure: r.measure, estimate, ...(interval ? { interval } : {}), point, establishes };
+}
+
+/**
+ * Whether a supporting ratio can show which side of no effect it establishes, including neither: it prints an interval,
+ * or a two-sided superiority test whose value and relation put it below 0.05 or not below it. A one-sided or
+ * non-inferiority test, a missing p value and a bound on the wrong side of 0.05 ("p < 0.1") cannot.
+ */
+function settles(g: ArgumentGraph, reading: Reading): boolean {
+  if (reading.interval) return true;
+  const r = g.results.get(reading.result)?.result;
+  const test = r?.kind === "relative-effect" ? r.hypothesisTest : undefined;
+  if (test?.pValue === undefined || test.sidedness === "one-sided" || (test.testType ?? "superiority") !== "superiority") return false;
+  return !(test.relation ?? "equal").startsWith(test.pValue < 0.05 ? "greater" : "less");
 }
 
 /**
@@ -354,6 +372,7 @@ function computeAssertion(g: ArgumentGraph, claim: Claim): Assertion | NoAsserti
   const established = new Set(witnesses.map(w => w.establishes).filter(s => s !== 0));
   if (established.size > 1) return no("mixed-sides");
   const [only] = [...established];
+  if (only === undefined && !witnesses.every(w => settles(g, w))) return no("direction-unknown");
   return {
     claim: claim.id, endpoint, intervention: ci, comparator: cc,
     asserts: only === undefined ? "no-difference" : "difference", side: only ?? 0, witnesses, strength,

@@ -14,7 +14,7 @@ type Study = {
   population?: Situation; endpoint?: "overall-survival" | "progression-free-survival" | "objective-response" | "adverse-event";
   intervention?: string[]; comparator?: string[]; comparatorKind?: "active" | "none";
   study?: string; inference?: EvidenceLine["inference"]; groupBasis?: string; subgroup?: boolean; analysis?: string;
-  timeOrigin?: string; regimen?: string; supersedes?: string;
+  timeOrigin?: string; regimen?: string; supersedes?: string; test?: Record<string, unknown>;
 };
 const everyone: Situation = { cancer: "gastric" };
 const search = { registry: "pubmed" as const, query: "drug one control overall survival randomized", url: "https://pubmed.ncbi.nlm.nih.gov/?term=x", on: "2026-12-21", found: 14, reading: "No second randomised comparison." };
@@ -31,7 +31,7 @@ function corpus(studies: Record<string, Study>, opts: { defeaters?: Defeater[]; 
     results.set(id, { pmid: s.study ?? id, result: {
       kind: "relative-effect", measure: "hazard-ratio", estimate: s.hr, endpoint, cohort: s.study ?? id, group: "Treatment", referenceGroup: "Control",
       groupBasis: s.groupBasis ?? "assigned-treatment",
-      ...(s.ci ? { confidenceInterval: { lower: s.ci[0], upper: s.ci[1] } } : {}), ...(s.p !== undefined ? { hypothesisTest: { pValue: s.p } } : {}),
+      ...(s.ci ? { confidenceInterval: { lower: s.ci[0], upper: s.ci[1] } } : {}), ...(s.p !== undefined || s.test ? { hypothesisTest: { ...(s.p !== undefined ? { pValue: s.p } : {}), ...s.test } } : {}),
       ...(s.subgroup ? { subgroup: { definition: "A subgroup", basis: "measured-characteristic" } } : {}),
       ...(s.analysis ? { analysis: s.analysis } : {}), ...(s.timeOrigin ? { timeOrigin: s.timeOrigin } : {}), ...(s.supersedes ? { supersedes: s.supersedes } : {}),
     } as unknown as CitedResult["result"] });
@@ -67,6 +67,37 @@ describe("what a claim asserts", () => {
     expect(readingOf(g, "tested")?.establishes).toBe(-1);
     expect(readingOf(g, "untested")?.establishes).toBe(0);
     expect(readingOf(g, "both")?.establishes).toBe(0);
+  });
+
+  it.each<[string, Partial<Study>]>([
+    ["no test", {}],
+    ["a one-sided test (RATIFY, SEQUOIA)", { p: 0.009, test: { relation: "equal", sidedness: "one-sided" } }],
+    ["a one-sided bound (PALOMA-2)", { p: 0.0001, test: { relation: "less-than", sidedness: "one-sided" } }],
+    ["a one-sided superiority test (TRIANGLE)", { p: 0.0026, test: { sidedness: "one-sided", testType: "superiority" } }],
+    ["a non-inferiority test", { p: 0.5, test: { testType: "non-inferiority" } }],
+    ["a test with no p value", { test: { sidedness: "two-sided" } }],
+    ["a bound above 0.05", { p: 0.1, test: { relation: "less-than" } }],
+    ["a lower bound below 0.05", { p: 0.01, test: { relation: "greater-than" } }],
+  ])("does not read a ratio with no interval and %s as no difference", (_name, over) => {
+    const g = corpus({ claim: { hr: 0.7, ...over }, other: benefit });
+    expect(assertionOf(g, g.claims.get("claim")!)).toEqual({ claim: "claim", unassertable: "direction-unknown" });
+    expect(challengeOf(g, "claim")).toBeUndefined();
+  });
+
+  it("needs every witness to show it before reading no difference", () => {
+    const g = corpus({ claim: { hr: 0.95, ci: [0.8, 1.13] }, bare: { hr: 0.7 }, shown: benefit },
+      { edit: c => { c.claim.evidence.push({ ...c.bare.evidence[0] }); c.shown.evidence.push({ ...c.bare.evidence[0] }); } });
+    expect(assertionOf(g, g.claims.get("claim")!)).toEqual({ claim: "claim", unassertable: "direction-unknown" });
+    // A side that another witness establishes is still asserted.
+    expect(assertionOf(g, g.claims.get("shown")!)).toMatchObject({ asserts: "difference", side: -1 });
+  });
+
+  // The five claims that state a benefit and were read as "no difference". Either answer stays right if a later
+  // reading adds an interval or a two-sided test to their results.
+  it.each(["aml-ratify-os", "aml-ratify-efs", "iml-triangle-ai-a", "cll-sequoia-pfs", "mhrpos-palbociclib-pfs"])("does not read %s as no difference", id => {
+    const g = argumentGraph();
+    const read = assertionOf(g, g.claims.get(id)!);
+    expect("unassertable" in read ? read.unassertable : read.asserts).toMatch(/^(direction-unknown|difference)$/);
   });
 
   it("reads a result with the arms swapped the other way round", () => {

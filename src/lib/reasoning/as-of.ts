@@ -204,7 +204,7 @@ export function argumentGraphAsOf(g: ArgumentGraph, asOf: AsOf, opts: AsOfOption
   const reopenedDefeaters: string[] = [];
   let defeaters: Defeater[];
   if (!hasHidden) {
-    defeaters = g.defeaters;
+    defeaters = [...g.defeaters];
   } else {
     const hidden = (rid: string | undefined) => rid !== undefined && g.results.has(rid) && !results.has(rid);
     defeaters = [];

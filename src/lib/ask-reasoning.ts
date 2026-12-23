@@ -680,14 +680,14 @@ export function stratumCuesOf(claims: readonly ReasoningClaim[]): StratumCue[] {
  */
 type IndexedCues = {
   byFirst: Map<string, number[]>;
-  ageCues: Array<{ cue: StratumCue; older: boolean; younger: boolean }>;
+  ageIdx: number[];
 };
 const cueIndexCache = new WeakMap<readonly StratumCue[], IndexedCues>();
 function indexCues(cues: readonly StratumCue[]): IndexedCues {
   let hit = cueIndexCache.get(cues);
   if (hit) return hit;
   const byFirst = new Map<string, number[]>();
-  const ageCues: IndexedCues["ageCues"] = [];
+  const ageIdx: number[] = [];
   const add = (word: string, i: number) => {
     const list = byFirst.get(word);
     if (list) { if (list[list.length - 1] !== i) list.push(i); }
@@ -695,16 +695,14 @@ function indexCues(cues: readonly StratumCue[]): IndexedCues {
   };
   for (let i = 0; i < cues.length; i++) {
     const cue = cues[i];
-    const older = OLDER_VALUE.test(cue.value);
-    const younger = YOUNGER_VALUE.test(cue.value);
-    if (older || younger) ageCues.push({ cue, older, younger });
+    if (OLDER_VALUE.test(cue.value) || YOUNGER_VALUE.test(cue.value)) ageIdx.push(i);
     for (const phrase of cue.phrases) {
       if (!phrase.length) continue;
       add(phrase[0], i);
       if (phrase.length > 1) add(phrase.join(""), i);
     }
   }
-  hit = { byFirst, ageCues };
+  hit = { byFirst, ageIdx };
   cueIndexCache.set(cues, hit);
   return hit;
 }
@@ -718,7 +716,7 @@ export function namedStrata(question: string, cues: readonly StratumCue[], inter
     .replace(/\bat least (\d+)/gi, " $1 or more ").replace(/\b(?:less than|under|fewer than) (\d+)/gi, " below $1 ");
   const text = normalise(cueText);
   const tokens = text ? text.split(" ") : [];
-  const { byFirst, ageCues } = indexCues(cues);
+  const { byFirst, ageIdx } = indexCues(cues);
   const hasOlder = OLDER_WORDS.test(text);
   const hasYounger = YOUNGER_WORDS.test(text);
   const candidateIdx = new Set<number>();
@@ -729,18 +727,11 @@ export function namedStrata(question: string, cues: readonly StratumCue[], inter
   // Every value the question's words reach, as a span of its tokens; within a dimension a longer span hides the shorter ones
   // inside it ("non-squamous" is not also "squamous").
   const found: Array<{ dim: string; value: string; at: number; len: number; weight: number }> = [];
-  const ageMatched = new Set<StratumCue>();
-  if (hasOlder || hasYounger) {
-    for (const entry of ageCues) {
-      if ((entry.older && hasOlder) || (entry.younger && hasYounger)) {
-        found.push({ dim: entry.cue.dim, value: entry.cue.value, at: -1, len: 0, weight: 1 });
-        ageMatched.add(entry.cue);
-      }
-    }
-  }
-  for (const idx of candidateIdx) {
+  if (hasOlder || hasYounger) for (const i of ageIdx) candidateIdx.add(i);
+  // In cue order: the order of `found` sets the order of the dimensions and values returned.
+  for (const idx of [...candidateIdx].sort((a, b) => a - b)) {
     const cue = cues[idx];
-    if (ageMatched.has(cue)) continue;
+    if ((hasOlder && OLDER_VALUE.test(cue.value)) || (hasYounger && YOUNGER_VALUE.test(cue.value))) { found.push({ dim: cue.dim, value: cue.value, at: -1, len: 0, weight: 1 }); continue; }
     for (const phrase of cue.phrases) {
       const joined = phrase.length > 1 ? phrase.join("") : "";
       let at = -1, len = 0;

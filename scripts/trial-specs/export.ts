@@ -121,7 +121,7 @@ const PATIENT_GAP = /^(?:ecogMax|renal|cardiac|stage):|^No criterion is copied b
 export function isWithheldClass(path: string, value: unknown): boolean {
   if (/^arms\[\d+\]\.schedules\[/.test(path)) return true;
   if (path === "cns.policy") return value !== "excluded";
-  if (path === "diseaseGates.operability") return value === "operable";
+  if (path === "diseaseGates.operability") return (value as { requirement?: unknown } | null)?.requirement === "operable";
   return path.startsWith("biomarkerGates[") && (value as { requirement?: unknown } | null)?.requirement === "testing-required";
 }
 

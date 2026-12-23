@@ -228,7 +228,8 @@ describe("trial-specs export release rules", () => {
     expect(isWithheldClass("arms[0].schedules[0]", { cycles: 6 })).toBe(true);
     expect(isWithheldClass("cns.policy", "asymptomatic-allowed")).toBe(true);
     expect(isWithheldClass("cns.policy", "excluded")).toBe(false);
-    expect(isWithheldClass("diseaseGates.operability", "operable")).toBe(true);
+    expect(isWithheldClass("diseaseGates.operability", { requirement: "operable", text: "Completely resected" })).toBe(true);
+    expect(isWithheldClass("diseaseGates.operability", { requirement: "unresectable" })).toBe(false);
     expect(isWithheldClass("biomarkerGates[0]", { requirement: "testing-required" })).toBe(true);
     expect(isWithheldClass("arms[0]", { label: "A" })).toBe(false);
   });

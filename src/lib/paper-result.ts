@@ -1541,8 +1541,9 @@ function exchangedArms(result: PaperResult | PaperResultInput): boolean {
   const leading = /^(\d+(?:\.\d+)?)(?=\s|%|$|\()/;
   let exchanged = false;
   for (const header of headings) {
-    // A two-level heading flattened with " / " has no column positions to read the data cells against.
-    if (/\s\/\s/.test(header)) continue;
+    // A two-level heading flattened with " / " (cells on both sides) has no column positions to read the data
+    // cells against. A slash inside one heading cell ("Grade 3 / 4") does not count.
+    if (/\|.*\s\/\s.*\|/.test(header)) continue;
     const cells = header.split("|").map(s => s.trim());
     const columns = cells.map(s => arms.indexOf(labelKey(s)));
     if (!arms.every((_, i) => columns.includes(i))) continue;
@@ -1555,9 +1556,10 @@ function exchangedArms(result: PaperResult | PaperResultInput): boolean {
       const data = numericText(row, source.decimalSeparator).split("|").map(s => Number(leading.exec(s.trim())?.[1]));
       // A row with one cell per heading is read by column, so a total or other column before the arms is not
       // taken for an arm. Otherwise a flattened excerpt can hold several rows: anchor each block after its label.
-      const aligned = data.length === cells.length;
+      // Alignment needs a row-label heading before the arms; an aligned column need not follow a label.
+      const aligned = first > 0 && data.length === cells.length;
       for (let start = aligned ? first : 1; start + order.length <= data.length && (!aligned || start === first); start++) {
-        if (!Number.isNaN(data[start - 1])) continue;
+        if (!aligned && !Number.isNaN(data[start - 1])) continue;
         const owners = values.map(value => order.filter((arm, i) => arm >= 0 && data[start + i] === value));
         if (owners.some(xs => xs.length !== 1) || new Set(owners.flat()).size !== arms.length) continue;
         // A second row can contain the same values in reverse. Any matching
@@ -1578,7 +1580,12 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
   if ((result.kind === "observed-proportion" || result.kind === "reported-percentage") &&
     result.endpointType === "safety" && /\badverse events?\b/i.test(result.endpoint)) {
     const range = /\bgrades?\s*([1-5])\s*(?:or|to|[-–/])\s*([1-5])\b/i;
-    const stated = range.exec(result.source.text);
+    // "Grade 3 ... (no grade 4 or 5 events)" counts the single grade; the negated range is not the row's grade.
+    const single = /^grade ([1-5])\b(?!\s*(?:or|to|[-–/]))(?=.*\bno grade 4(?: or |\/)5\b)/i.exec(result.endpoint);
+    if (single && (result.adverseEventGrade?.minimum !== Number(single[1]) || result.adverseEventGrade?.maximum !== Number(single[1]))) {
+      conflicts.push("adverseEventGrade: expected grade " + single[1]);
+    }
+    const stated = single ? null : range.exec(result.source.text);
     const named = range.exec(result.endpoint);
     const direct = /^(?:treatment-related )?adverse events?$/i.test(result.endpoint) &&
       /^(?:maximum )?grades?\s*[1-5]\s*(?:or|to|[-–/])\s*[1-5]\s+(?:treatment-related )?adverse events?\b/i.test(result.source.text);
@@ -1590,7 +1597,7 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
   if ("analysisSet" in result && result.analysisSet && "population" in result) {
     // A treated subset is incompatible with ITT. It need not tell us which
     // of safety, per-protocol or as-treated the investigators used.
-    const treated = /\b(?:who (?:received|started|began) (?:study )?treatment|treated participants|patients who received (?:at least )?one dose|per[- ]protocol(?![- ](?:interim |central )?PET)|safety (?:set|population|cohort))\b/i;
+    const treated = /\b(?:who (?:received|started|began) (?:study )?treatment|treated participants|patients who received (?:at least )?one dose|per[- ]protocol(?![- ](?:interim|central) PET\b(?![- ](?:population|set|analysis|cohort)))|safety (?:set|population|cohort))\b/i;
     if (result.analysisSet === "intention-to-treat" && treated.test(result.population)) {
       conflicts.push("analysisSet: restricted population labelled intention-to-treat");
     }
@@ -1601,7 +1608,8 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
       if (!match) continue;
       const expected = /^i/i.test(match[1]) ? "intention-to-treat" : match[1].toLowerCase().replaceAll(" ", "-");
       // Response-evaluable patients of the intention-to-treat population are an evaluable set, not all of it.
-      if (expected === "intention-to-treat" && result.analysisSet === "evaluable" && /\bresponse[- ]evaluable\b/i.test(span)) continue;
+      // Only where the same sentence gives the count over the evaluable patients.
+      if (expected === "intention-to-treat" && result.analysisSet === "evaluable" && /^[^.]*\bof \d[\d,]* response[- ]evaluable\b/i.test(span)) continue;
       if (expected !== result.analysisSet) conflicts.push("analysisSet: " + match[0]);
     }
   }

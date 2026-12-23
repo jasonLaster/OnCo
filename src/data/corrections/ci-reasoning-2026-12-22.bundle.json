@@ -957,42 +957,6 @@
     }
    }
   ],
-  "34261675": [
-   {
-    "kind": "observed-proportion",
-    "id": "34261675-trae-grade3",
-    "cohort": "p396-mpem-atezobev",
-    "endpoint": "Grade 3 treatment-related adverse events (no grade 4 or 5 events)",
-    "endpointType": "safety",
-    "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
-    "groupBasis": "received-treatment",
-    "analysis": "secondary",
-    "analysisSet": "safety",
-    "nAnalysed": 20,
-    "source": {
-     "section": "full-text",
-     "location": "Results › Safety Analyses",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
-     "text": "Grade 3 TRAEs occurred in 10 (50%) patients; most common were hypertension (40%) and anemia (10%). No grade 4/5 events occurred."
-    },
-    "context": {
-     "location": "Results › Safety Analyses",
-     "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
-    },
-    "assessment": "From initiation of protocol therapy until at least 28 days after last dose per CTCAE v4.0",
-    "adverseEventGrade": {
-     "minimum": 4,
-     "maximum": 5
-    },
-    "groups": [
-     {
-      "group": "Atezolizumab plus bevacizumab",
-      "numerator": 10,
-      "denominator": 20
-     }
-    ]
-   }
-  ],
   "34543477": [
    {
     "kind": "observed-proportion",
@@ -3956,7 +3920,7 @@
      "target": {
       "claim": "hn-k048-mono-cps20"
      },
-     "statement": "Later treatment differed between the arms. Across the whole trial, 19 of 301 people (6.3%) on pembrolizumab alone and 75 of 300 (25.0%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies. More later immunotherapy in the comparison arm would be expected to narrow the difference, not create it.",
+     "statement": "Later treatment differed between the arms. Across the whole trial, 19 of 301 people (6.3%) on pembrolizumab alone and 75 of 300 (25.0%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies.",
      "basis": {
       "result": "36219809-mono-next-pd1"
      }
@@ -3968,7 +3932,7 @@
      "target": {
       "claim": "hn-k048-mono-cps1"
      },
-     "statement": "Later treatment differed between the arms. Across the whole trial, 19 of 301 people (6.3%) on pembrolizumab alone and 75 of 300 (25.0%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies. More later immunotherapy in the comparison arm would be expected to narrow the difference, not create it.",
+     "statement": "Later treatment differed between the arms. Across the whole trial, 19 of 301 people (6.3%) on pembrolizumab alone and 75 of 300 (25.0%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies.",
      "basis": {
       "result": "36219809-mono-next-pd1"
      }
@@ -3980,7 +3944,7 @@
      "target": {
       "claim": "hn-k048-combo-total"
      },
-     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies. More later immunotherapy in the comparison arm would be expected to narrow the difference, not create it.",
+     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies.",
      "basis": {
       "result": "36219809-combo-next-pd1"
      }
@@ -3992,7 +3956,7 @@
      "target": {
       "claim": "hn-k048-combo-cps20"
      },
-     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies. More later immunotherapy in the comparison arm would be expected to narrow the difference, not create it.",
+     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies.",
      "basis": {
       "result": "36219809-combo-next-pd1"
      }
@@ -4004,7 +3968,7 @@
      "target": {
       "claim": "hn-k048-combo-cps1"
      },
-     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies. More later immunotherapy in the comparison arm would be expected to narrow the difference, not create it.",
+     "statement": "Later treatment differed between the arms. Across the whole trial, 21 of 281 people (7.5%) on pembrolizumab with chemotherapy and 69 of 278 (24.8%) on cetuximab with chemotherapy went on to receive an anti-PD-1 or anti-PD-L1 drug, so the survival result compares treatment strategies.",
      "basis": {
       "result": "36219809-combo-next-pd1"
      }
@@ -4933,12 +4897,12 @@
       "claim": "gist-imadgist-dfs-to-renal",
       "assumption": "holds-with-moderate-renal-impairment"
      },
-     "statement": "The eligibility rule limits the evidence for people with moderate renal impairment who met neither the serum creatinine nor the clearance requirement. ClinicalTrials.gov NCT02260505, eligibility criteria states “Serum creatinine ≤ 1.5 x ULN or creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).”",
+     "statement": "The eligibility rule limits the evidence for people with moderate renal impairment who met neither the serum creatinine nor the clearance requirement. ClinicalTrials.gov NCT02260505, eligibility criteria states “1) Serum creatinine ≤ 1.5 x ULN or 2) creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).”",
      "basis": {
       "quote": {
        "label": "ClinicalTrials.gov NCT02260505, eligibility criteria",
        "url": "https://clinicaltrials.gov/study/NCT02260505",
-       "text": "Serum creatinine ≤ 1.5 x ULN or creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).",
+       "text": "1) Serum creatinine ≤ 1.5 x ULN or 2) creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).",
        "checkedOn": "2026-12-22"
       }
      }

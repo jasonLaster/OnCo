@@ -445,7 +445,7 @@ const boundImadgistRenal: Bound = {
   quote: {
     label: "ClinicalTrials.gov NCT02260505, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT02260505",
-    text: "Serum creatinine ≤ 1.5 x ULN or creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).",
+    text: "1) Serum creatinine ≤ 1.5 x ULN or 2) creatinine clearance estimate ≥ 50 mL/min (as calculated according to Cockcroft-Gault formula or MDRD formula for patients > 65 years).",
     checkedOn: "2026-12-22",
   },
 };

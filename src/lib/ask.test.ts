@@ -756,6 +756,11 @@ describe("Ask OnCo end to end", () => {
     // proliferative-signalling hallmark.
     // lung-17 is a tie between two tier-2 records and stands, as does tnbc-01. The floor is unchanged.
     { date: "2026-12-15", recall: 0.4310, note: "paper result rows wired into Ask (0.4260) plus concept-search ties broken by kind tier before id; extractive rubric 0.6840" },
+    // 23 December 2026: after Convex cutover froze RETIRED_IDS at 970 pre-cutover papers, newly ingested
+    // Convex papers carrying reportedResults entered Ask at full weight (1.0) instead of 0.5, crowding out
+    // primary records on tnbc-02/05/08/10, lung-17, gi-32/35, io-36/40 and heme-47 (recall 0.4227).
+    // Giving all papers with reportedResults the same slicepaper provenance weight (0.5) restores 0.4310.
+    { date: "2026-12-23", recall: 0.4310, note: "post-cutover papers with reportedResults carry slicepaper provenance weight (0.5); extractive rubric 0.6780" },
   ];
   /** Floors set since the ratchet began, in order. Each entry must be at least the one before it. */
   const EXTRACTIVE_FLOORS: ReadonlyArray<{ date: string; recall: number; rubric: number; change: string }> = [
@@ -777,8 +782,11 @@ describe("Ask OnCo end to end", () => {
     const registry = readFileSync("src/lib/evidence-papers.ts", "utf8");
     for (const f of files) expect(registry, f).toContain(`from "@/data/spikes/${f.slice(0, -3)}";`);
     expect(isEvidencePaper("paper-pacific-31622733")).toBe(true);
-    const doc = searchDocs().find((d) => d.id === "paper-pacific-31622733")!;
+    const docs = searchDocs();
+    const doc = docs.find((d) => d.id === "paper-pacific-31622733")!;
     expect(recordWeight(doc.kind, doc.tags)).toBe(0.5);
+    const convexPaper = docs.find((d) => d.id === "paper-ascent-initial-subtype");
+    if (convexPaper) expect(recordWeight(convexPaper.kind, convexPaper.tags)).toBe(0.5);
   });
 
   it("only ever raises the extractive floor", () => {

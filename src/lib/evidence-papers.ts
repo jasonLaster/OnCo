@@ -13,3 +13,12 @@ const RETIRED_IDS: readonly string[] = ["paper-111-one-cycle-bep-stage-i-nsgct-e
 const IDS = new Set<string>(RETIRED_IDS);
 
 export const isEvidencePaper = (id: string): boolean => IDS.has(id);
+
+/**
+ * True for both the 970 pre-cutover slice evidence papers in RETIRED_IDS and any post-cutover
+ * Convex-ingested paper that carries structured `reportedResults`. Keeping both on the same 0.5
+ * provenance weight prevents newly ingested result papers from crowding out primary cancer, drug
+ * and trial records in Ask retrieval.
+ */
+export const isEvidencePaperEntity = (e: { id: string; kind: string; reportedResults?: readonly unknown[] }): boolean =>
+  IDS.has(e.id) || (e.kind === "paper" && (e.reportedResults?.length ?? 0) > 0);

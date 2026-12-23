@@ -10,7 +10,7 @@ import { DECISION_TOOLS, toolRoute } from "./decision-tools";
 import { COMPARE_SETS, compareRoute } from "./cancer-compare";
 import { autoCountryCodes, autoCountry, COUNTRY_PAGES, countryRoute } from "./country-pages";
 import { GLOBOCAN } from "./globocan";
-import { EVIDENCE_PAPER_TAG, isEvidencePaper } from "@/lib/evidence-papers";
+import { EVIDENCE_PAPER_TAG, isEvidencePaperEntity } from "@/lib/evidence-papers";
 
 export type SearchDoc = { id: string; kind: Kind | "page"; name: string; /** Aliases, one per line: MiniSearch tokenises on the newline as it does on a space, and the ranking can still tell "Breast cancer in men" from a lone "Breast". */ aka: string; tldr: string; tags: string; route: string; status?: string; /** Space-separated ids of the cancers the record links to, for the "for my cancer" filter. */ cancers?: string; /** The broader record this is a subtype of (a cancer's parent page); Ask ranks a subtype below its parent unless the query names it. */ parent?: string; /** A person's portrait, so the command palette can show a face without importing the portrait index. */ portrait?: string; /** A product that is not a medicine (src/lib/product-class.ts), so its result chip says Test rather than Treatment. */ cls?: Exclude<ProductClass, "medicine">; /** A product's dated approvals, "<date> <region>" (ask-index.ts approvalDates). Not indexed for search: Ask's retrieval reads it to tell a product approved in a period from a record that mentions the period. */ approved?: string[]; /** A medicine's target, when its record types exactly one. Not indexed for search: Ask's retrieval reads it so that the target the concept search found follows a medicine the question names (ask.ts retrieveIds). */ target?: string };
 
@@ -83,7 +83,7 @@ export function searchDocs(): SearchDoc[] {
     // with "menin" in their names: revumenib, the first, ranked 27th by words for "What is the first menin inhibitor?". Measured
     // 12 December 2026 with the 247 ring 2 rare-disease pages: extractive recall 0.425 to 0.433, rubric 0.697 to 0.693,
     // pipeline rubric 0.805. Owner's choice in chat.
-    tags: [...e.tags, ...(isEvidencePaper(e.id) ? [EVIDENCE_PAPER_TAG] : []), ...(e.kind === "drug" && e.modality ? [e.modality] : [])].join(" "),
+    tags: [...e.tags, ...(isEvidencePaperEntity(e) ? [EVIDENCE_PAPER_TAG] : []), ...(e.kind === "drug" && e.modality ? [e.modality] : [])].join(" "),
     route: routeFor(e),
     status: e.status,
     cancers: e.cancers.length ? e.cancers.join(" ") : undefined,

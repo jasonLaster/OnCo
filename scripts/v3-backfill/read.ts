@@ -83,6 +83,9 @@ async function mistral(path: string, body?: unknown) {
 export const answerText = (content: string | { type: string; text?: string }[]) =>
   typeof content === "string" ? content : content.filter(c => c.type === "text").map(c => c.text).join("");
 
+/** A refusal for money, which a rerun cannot cure. */
+export const billingError = (e: unknown) => /billing_|spending[ _]limit|insufficient (credit|fund)|credit balance/i.test(String((e as Error).message ?? e));
+
 export async function batch(work: string, model: string, effort: string, todo: string[], requestOf: (file: string) => object,
   keep: (pmid: string, content: string, meta: { stop: string; usage: { cost?: number } }) => void, failed: (pmid: string, e: unknown) => void) {
   const stateFile = join(work, "read-batch.json");
@@ -104,7 +107,7 @@ export async function batch(work: string, model: string, effort: string, todo: s
   const lines = [];
   for (const file of [job.output_file, job.error_file].filter(Boolean))
     lines.push(...(await (await mistral(`/v1/files/${file}/content`)).text()).split("\n").filter(Boolean).map(l => JSON.parse(l)));
-  let cost = 0;
+  let cost = 0, refused = 0;
   for (const line of lines) {
     try {
       const reply = line.response?.body;
@@ -114,10 +117,12 @@ export async function batch(work: string, model: string, effort: string, todo: s
       const paid = ((u.prompt_tokens - cached) * 0.21 + cached * 0.025 + u.completion_tokens * 0.6) / 2e6;
       cost += paid;
       keep(line.custom_id, answerText(reply.choices[0].message.content), { stop: reply.choices[0].finish_reason, usage: { ...u, cost: paid } });
-    } catch (e) { failed(line.custom_id, e); }
+    } catch (e) { if (billingError(e)) refused++; failed(line.custom_id, e); }
   }
   // Kept under the job's id; with the state file gone, the next run submits whatever has no reading.
   renameSync(stateFile, join(work, `read-batch-${id}.json`));
   console.log(job.status, lines.length, "replies, $" + cost.toFixed(3));
+  // Thrown, so that a wait loop ends here: another run would only submit the refused requests again.
+  if (refused) throw Error(`billing error on ${refused} of ${lines.length} requests; do not resubmit until the limit is raised`);
 }
 if (process.argv[1]?.endsWith("read.ts")) main();

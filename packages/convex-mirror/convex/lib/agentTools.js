@@ -64,7 +64,7 @@ export const TOOLS = [
     name: "get_paper_results",
     description: "Read a paper's extracted numeric results by PMID digits: estimates, intervals, groups, endpoints and the source passage for each. " +
       "onlyConflicts returns rows where the source prints a different value. " +
-      "Set include_provenance=true (default false) to include backfillProvenance for backfilled Schema v3 facet values (timeOrigin, subgroupTimingAt, subgroupFormedAt, subgroupPrespecified): fill method (model-quoted or rule), verbatim quote when stored, reader model and stored audit status; inferred sidecar entries are not applied and are excluded." + PAGED,
+      "Set include_provenance=true (default false) to include backfillProvenance listing recorded backfill fills (not tied to single rows) for Schema v3 facet values (timeOrigin, subgroupTimingAt, subgroupFormedAt, subgroupPrespecified): fill method (model-quoted or rule), verbatim quote when stored, reader model and stored audit status; inferred sidecar entries are not applied and are excluded." + PAGED,
     paged: true,
     inputSchema: { type: "object", additionalProperties: false, required: ["pmid"], properties: {
       pmid: str("PubMed id digits."),

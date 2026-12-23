@@ -88,6 +88,17 @@ export function buildBackfillProvenance({
     };
   }
 
+  // A fill is skipped where the document already holds a value, and facets carry no v3 ids. So an entry is listed only
+  // when a returned row could be showing it: same field, flagged as filled, and the same value where one is stored.
+  const shown = new Map(SURFACED_FACET_NAMES.map(n => [n, new Set()]));
+  for (const row of rows) {
+    const f = row?.facets ?? {};
+    if (f.timeOriginInferred === true) shown.get("timeOrigin").add(f.timeOrigin);
+    if (f.subgroupTimingInferred === true) shown.get("subgroupTimingAt").add(f.subgroupTimingAt);
+    if (f.subgroupFormedAtInferred === true) shown.get("subgroupFormedAt").add(f.subgroupFormedAt);
+    if (f.subgroupPrespecified !== undefined) shown.get("subgroupPrespecified").add(f.subgroupPrespecified);
+  }
+
   const auditByKey = new Map();
   const candidates = [];
   const seen = new Set();
@@ -139,7 +150,7 @@ export function buildBackfillProvenance({
       if (!entry || entry.basis !== "quoted") continue;
       if (entry.target !== "analysis" && entry.target !== "subgroupFamily") continue;
       const facetField = SURFACED_BACKFILL_FIELDS[entry.target]?.[entry.field];
-      if (!facetField || !active.activeFields.has(facetField)) continue;
+      if (!facetField || !shown.get(facetField).has(entry.value)) continue;
       const key = `${entry.target}:${entry.id}:${entry.field}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -153,7 +164,7 @@ export function buildBackfillProvenance({
         ...(entry.value !== undefined ? { value: entry.value } : {}),
         fillMethod: "model-quoted",
         ...(quote ? { quote } : {}),
-        model: readerModel,
+        model: prov?.model ?? readerModel,
         audit: prov?.audit ?? "unknown",
         ...(prov?.auditModel ? { auditModel: prov.auditModel } : {}),
         ...(prov?.date ? { date: prov.date } : {}),
@@ -179,7 +190,7 @@ export function buildBackfillProvenance({
     ? hasAnySource
       ? "No quoted sidecar or rule backfill entries matched the surfaced facet fields on the returned rows; any inferred facet values have unknown backfill provenance or came from non-backfill timing inference."
       : "No backfill sidecar or provenance records found for this PMID; any inferred facet values have unknown backfill provenance."
-    : "Covers backfilled Schema v3 values surfaced on rows[].facets (timeOrigin, subgroupTimingAt, subgroupFormedAt, subgroupPrespecified). Inferred sidecar entries are not applied and are excluded. Entries are keyed by v3 analysis or subgroupFamily id because row-level facets do not store those ids.";
+    : "Recorded backfill fills for this paper that match a field on the returned rows' facets. Rows do not store v3 analysis or subgroupFamily ids, so an entry cannot be tied to one row and does not prove that a row's value came from it. Inferred sidecar entries are not applied and are excluded.";
 
   return {
     scope: "facet-fields",

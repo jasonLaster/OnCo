@@ -32,7 +32,7 @@ curl -s https://onco.jlast.io/mcp -H 'content-type: application/json' -d '{
 | `search_claims` | Find claims by keywords, drug name or PMID. Filter by `cancer`, `drug` or `kind` (`result`, `practice`, `absence`, `translation`, `cohort`). |
 | `get_claim` | Open a claim: evidence quotes, premises, typed assumptions, objections and the decisions that use it. |
 | `search_entities`, `get_entity` | Find and read cancers, drugs, trials, papers, targets and biomarkers, with their linked records. A PMID or NCT id works as an id. |
-| `get_paper_results` | Read a paper's extracted numeric results by PMID, with the source passage for each. `onlyConflicts` shows rows where the source prints a different value. Pass `include_provenance: true` (default `false`) for Schema v3 backfill provenance (fill method, verbatim quote, reader model, stored audit status) on surfaced facet fields. |
+| `get_paper_results` | Read a paper's extracted numeric results by PMID, with the source passage for each. `onlyConflicts` shows rows where the source prints a different value. Pass `include_provenance: true` (default `false`) for Schema v3 backfill provenance (fill method, verbatim quote, reader model, stored audit status) on surfaced facet fields. Entries are recorded fills for the paper, not tied to single rows. |
 | `search_decisions`, `get_decision` | Find and read compiled decision models: options, evidence tiers, head-to-head comparisons and what cannot be compared. |
 | `create_claim`, `create_decision`, `get_session` | Save your own inference and decision comparison as session drafts, then read them back. |
 

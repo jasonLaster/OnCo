@@ -485,3 +485,12 @@ test("getPaperResults backfill provenance is opt-in, excludes inferred entries, 
   assert.ok(capped.entries.length <= provenance.MAX_PROVENANCE_ENTRIES);
   assert.ok(JSON.stringify(capped.entries).length <= provenance.MAX_PROVENANCE_BYTES + 500);
 });
+
+test("backfill provenance drops an entry no returned row could be showing", async () => {
+  const provenance = await import("../convex/lib/backfillProvenance.js");
+  const sidecarRow = { pmcid: "PMC1", quotedCount: 1, payloadJson: JSON.stringify({ model: "m", entries: [
+    { target: "analysis", id: "analysis-1", field: "timeOrigin", value: "surgery", basis: "quoted", quote: "q" },
+  ] }) };
+  const rows = [{ facets: { timeOrigin: "randomization", timeOriginInferred: true } }];
+  assert.deepEqual(provenance.buildBackfillProvenance({ rows, sidecarRow }).entries, []);
+});

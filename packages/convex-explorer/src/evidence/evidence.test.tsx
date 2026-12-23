@@ -51,6 +51,8 @@ import {
 } from "./evalTraceModel";
 import { ArgumentFlow } from "./GraphView";
 import { Combobox, matchOptions } from "./Combobox";
+import { buildFacetMenu, isGroup } from "./facetMenu";
+import { aimingAt } from "./menuAim";
 import { ClaimsListHead, ClaimsMobileNav, ClaimsSidebar, LedgerList } from "./Ledger";
 import { AppPanes, clampPane, readStoredWidths, PANE_DEFAULTS } from "./AppPanes";
 import { parseEvidenceParams as claimsState } from "./model";
@@ -2096,7 +2098,13 @@ describe("claims filter typeahead", () => {
   });
   it("shows the chosen option on the closed trigger", () => {
     const html = renderToStaticMarkup(
-      <Combobox ariaLabel="Filter by cancer" allLabel="All cancers" value="sclc" options={cancers} onChange={() => {}} />,
+      <Combobox
+        ariaLabel="Filter by cancer"
+        allLabel="All cancers"
+        value="sclc"
+        menu={buildFacetMenu("cancer", cancers)}
+        onChange={() => {}}
+      />,
     );
     expect(html).toContain('role="combobox"');
     expect(html).toContain("Small-cell lung cancer (2)");
@@ -2130,5 +2138,59 @@ describe("claims infinite list", () => {
     const html = list("offset=80", { canLoadMore: true, isLoadingMore: false });
     expect(html).toContain("Starting at claim 81.");
     expect(html).toContain("Show from the first claim");
+  });
+});
+
+describe("claims filter menus", () => {
+  const option = (value: string, label: string, count: number) => ({ value, label, count });
+  const groups = (menu: ReturnType<typeof buildFacetMenu>) => menu.entries.filter(isGroup);
+
+  it("groups cancers by organ system and steps subtypes under their parent without adding counts up", () => {
+    const menu = buildFacetMenu("cancer", [
+      option("nsclc", "Non-small-cell lung cancer", 3608),
+      option("lung-cancer", "Lung cancer (all types)", 17),
+      option("basket-trial", "Basket trial", 5),
+      option("not-a-record", "Added later", 1),
+    ]);
+    const [lung, other] = groups(menu);
+    expect(lung!.label).toBe("Lung");
+    expect(lung!.items.map(i => [i.value, i.label, i.depth, i.count])).toEqual([
+      ["lung-cancer", "Lung cancer", 0, 17],
+      ["nsclc", "Non-small-cell lung cancer", 1, 3608],
+    ]);
+    expect(lung!.items[0]!.hint).toBe("Subtypes counted separately");
+    expect(other!.label).toBe("Other");
+    expect(other!.items.map(i => i.value)).toEqual(["basket-trial", "not-a-record"]);
+    expect(menu.options.find(o => o.value === "nsclc")!.context).toBe("Lung · Lung cancer");
+  });
+
+  it("files a setting under each broader one it counts towards and leaves the rest at the top", () => {
+    const menu = buildFacetMenu("setting", [
+      option("metastatic", "Metastatic (all)", 10),
+      option("metastatic-first-line", "Metastatic · First-line", 5),
+      option("neoadjuvant", "Neoadjuvant", 2),
+    ]);
+    const byId = Object.fromEntries(groups(menu).map(g => [g.id, g.items.map(i => i.value)]));
+    expect(byId).toEqual({
+      metastatic: ["metastatic", "metastatic-first-line"],
+      "first-line": ["metastatic-first-line"],
+    });
+    expect(menu.entries.filter(e => !isGroup(e)).map(e => (e as { value: string }).value)).toEqual(["neoadjuvant"]);
+  });
+
+  it("keeps a facet with no stated hierarchy flat and searches past a hundred matches", () => {
+    expect(groups(buildFacetMenu("claimKind", [option("safety", "Safety", 2)]))).toEqual([]);
+    const many = Array.from({ length: 250 }, (_, i) => option(`drug-${i}`, `Drug ${i}`, 1));
+    expect(matchOptions(buildFacetMenu("drug", many).options, "drug")).toHaveLength(250);
+  });
+
+  it("treats a diagonal into the submenu as aiming, and a move down the list as not", () => {
+    const edge = { x: 300, top: 0, bottom: 300 };
+    expect(aimingAt({ x: 100, y: 100 }, { x: 130, y: 130 }, edge)).toBe(true);
+    expect(aimingAt({ x: 100, y: 100 }, { x: 100, y: 130 }, edge)).toBe(false);
+    expect(aimingAt({ x: 100, y: 100 }, { x: 80, y: 100 }, edge)).toBe(false);
+    expect(aimingAt({ x: 100, y: 100 }, { x: 105, y: 160 }, edge)).toBe(false);
+    // A submenu that opened to the left.
+    expect(aimingAt({ x: 400, y: 100 }, { x: 370, y: 130 }, edge)).toBe(true);
   });
 });

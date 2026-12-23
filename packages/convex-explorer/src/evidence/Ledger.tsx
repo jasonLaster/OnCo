@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
 import { Combobox } from "./Combobox";
+import { buildFacetMenu, flatMenu } from "./facetMenu";
 import { InfiniteListFooter, type LoadMoreControls } from "./useInfiniteList";
 import {
   FOCUS_MODES,
@@ -178,13 +179,15 @@ function FacetCombobox({
   state: EvidenceQueryState;
   setFilter: Update;
 }) {
+  const options = facets?.[f.facet];
+  const menu = useMemo(() => buildFacetMenu(f.key, options ?? []), [f.key, options]);
   return (
     <Combobox
       ariaLabel={f.aria}
       allLabel={f.all}
       className={state[f.key] ? "is-active" : ""}
       value={state[f.key]}
-      options={facets?.[f.facet] ?? []}
+      menu={menu}
       onChange={value => setFilter({ [f.key]: value || undefined })}
     />
   );
@@ -195,7 +198,14 @@ function SidebarFacets(props: { facets?: ClaimFacets | null; state: EvidenceQuer
     <>
       {FACETS.map(f => (
         <div key={f.key} className="ent-sidebar-group claims-facet">
-          <div className="ent-sidebar-group-label">{f.label}</div>
+          <div className="ent-sidebar-group-label claims-facet-label">
+            {f.label}
+            {Boolean(props.facets?.[f.facet].length) && (
+              <span className="claims-facet-count" title={`${count(props.facets![f.facet].length)} to choose from`}>
+                {count(props.facets![f.facet].length)}
+              </span>
+            )}
+          </div>
           <FacetCombobox facet={f} {...props} />
         </div>
       ))}
@@ -208,6 +218,8 @@ const SORT_OPTIONS = [
   { value: "newest", label: "Newest study" },
   { value: "relevance", label: "Search relevance" },
 ];
+
+const SORT_MENU = flatMenu(SORT_OPTIONS);
 
 function SortCombobox({
   state,
@@ -224,7 +236,7 @@ function SortCombobox({
       searchable={false}
       className={className}
       value={state.sort ?? (state.q.trim() ? "relevance" : "priority")}
-      options={SORT_OPTIONS}
+      menu={SORT_MENU}
       onChange={sort => setFilter({ sort })}
     />
   );

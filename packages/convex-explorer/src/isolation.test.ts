@@ -32,9 +32,8 @@ const imports = new Set([
   "convex/react",
   "convex/server",
   "lucide-react",
-  // The claims filter combobox (shadcn's popover + command pattern).
+  // The claims filter menus.
   "@radix-ui/react-popover",
-  "cmdk",
   "@fontsource-variable/public-sans",
   "@fontsource-variable/source-serif-4",
   "react-markdown",

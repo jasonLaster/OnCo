@@ -2455,3 +2455,20 @@ search fallbacks. The last completed CI runs on main failed.
 - CI has no passing run. The continual improvement manager is auditing two fix branches.
 - Live site: 200, build `a4ca13159` (fork/main head), overview ok, AI search 0 of 5 fallbacks. Search health still failed on its last run.
 - Largest opportunity is Convex spend. The open feedback item from 22 Dec put the month on course for $1,311 against $70.
+
+## Delta, Wed 23 Dec 2:55 PM PT
+
+| Curve, last full hour (1 PM PT) | Value | Median, previous 24 hours (9 active) |
+| --- | ---: | ---: |
+| Estimated Modal $ | 0.061 | 0.105 |
+| Failed jobs $ | 0.018 | 0.035 |
+| CPU used % | 116 | 130 |
+| Jobs over memory request % | 0 | 0 |
+| Mean job wall seconds | 57 | 68 |
+| Full-suite runs | 0 | 0 |
+
+- No curve is flagged. No loop dispatch is open.
+- Live site: 200, build `e08f8a50a` (ancestor of fork/main, no Explorer change after it), overview ok, AI search 0 of 5 fallbacks.
+- fork/main is 11 commits ahead of local main (`fcbbc8bac` to `b19a52db2`), none behind.
+- CI on `main` still has no passing run among the latest. The manager has a build-speed worker on the 30-minute limit, which is the largest open opportunity.
+- The manager reports a much lower Convex read rate after the search read cut and the crawler pause. The loop has not verified that figure.

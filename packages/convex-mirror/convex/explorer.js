@@ -42,6 +42,10 @@ function trialSpecView(doc) {
         return entry;
       })
     : [];
+  // Omit `spec.sources` from the hydrated view so quotes are never duplicated across `spec.sources` and `values`.
+  const spec = payload?.spec && typeof payload.spec === "object"
+    ? (() => { const { sources: _sources, ...rest } = payload.spec; return rest; })()
+    : undefined;
   return {
     trialId: doc.trialId,
     nctId: doc.nctId ?? null,
@@ -56,6 +60,7 @@ function trialSpecView(doc) {
     hasGate: doc.hasGate,
     sha256: doc.sha256,
     ...payload,
+    ...(spec ? { spec } : {}),
     values,
   };
 }
@@ -628,16 +633,11 @@ export const getEntity = query({
 
     let trialSpec = null;
     if (doc.kind === "trial") {
-      let specDoc = await ctx.db
+      // Match strictly by trialId: separate trials can share an NCT id (e.g. i-spy-2 / i-spy-2-2).
+      const specDoc = await ctx.db
         .query("trialSpecs")
         .withIndex("by_trial_id", q => q.eq("trialId", doc.entityId))
         .unique();
-      if (!specDoc && doc.nctId) {
-        specDoc = await ctx.db
-          .query("trialSpecs")
-          .withIndex("by_nct_id", q => q.eq("nctId", doc.nctId))
-          .first();
-      }
       if (specDoc) trialSpec = trialSpecView(specDoc);
     }
 
@@ -2557,7 +2557,7 @@ export const trialSpecHashes = internalQuery({
   handler: async (ctx, { cursor, numItems }) => {
     const page = await ctx.db
       .query("trialSpecs")
-      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 1000, 2000) });
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 200, 200) });
     return {
       rows: page.page.map(d => ({ trialId: d.trialId, sha256: d.sha256 })),
       isDone: page.isDone,

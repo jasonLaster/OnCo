@@ -5,7 +5,7 @@ import { ConvexProvider, ConvexReactClient } from "convex/react";
 import type { EntityDetail, ResultFacets } from "../api";
 import { EntityDossierContent } from "./EntityDossier";
 import { endpointFacet, interactionGapChip, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet } from "./model";
-import { ProtocolSummarySection, ResultFacetStrip, TrialSpecSection } from "./V3Facets";
+import { formatSpecValue, ProtocolSummarySection, ResultFacetStrip, TrialSpecSection } from "./V3Facets";
 
 const noop = () => {};
 
@@ -324,7 +324,75 @@ describe("dossier tabs", () => {
 });
 
 describe("audited trial spec display", () => {
-  it("renders releasable values with fill method, verbatim registry quote, source link, and missing-field gaps", () => {
+  it("formats therapy timeWindow, biomarker positivityRule, schedules, crossovers, and exclusive bounds without raw JSON", () => {
+    expect(
+      formatSpecValue(
+        "therapyRules[0]",
+        {
+          agentOrClass: "platinum chemotherapy",
+          phase: "prior",
+          rule: "excluded",
+          timeWindow: { min: 4, unit: "weeks", measures: "last-dose", direction: "before", relativeTo: "trial entry" },
+          note: "adjuvant allowed",
+        },
+      ),
+    ).toBe("Excluded: platinum chemotherapy (prior) · last dose at least 4 weeks before trial entry · adjuvant allowed");
+
+    expect(
+      formatSpecValue(
+        "biomarkerGates[0]",
+        {
+          marker: "PD-L1",
+          requirement: "required-positive",
+          specimen: "tumour-tissue",
+          collectionTiming: "pretreatment",
+          assay: "22C3 pharmDx",
+          positivityRule: { text: "CPS >= 10", comparator: ">=", thresholdPercent: 10, classifiesAs: "positive" },
+          requiredConfirmed: true,
+        },
+      ),
+    ).toBe("PD-L1 (required positive) · cutoff >= 10% classified as positive · assay: 22C3 pharmDx · tumor tissue · pretreatment · confirmed result required");
+
+    expect(
+      formatSpecValue("arms[0].schedules[0]", {
+        cycles: 6,
+        calendarDuration: { value: 18, unit: "weeks", approximate: true },
+      }),
+    ).toBe("6 cycles · about 18 weeks");
+
+    expect(
+      formatSpecValue("crossover", {
+        allowed: true,
+        actualControlRatePercent: 32,
+        trigger: "disease progression",
+      }),
+    ).toBe("Crossover allowed · 32% of control arm crossed over · when: disease progression");
+
+    expect(formatSpecValue("renal.minCrCl", 60, { renal: { exclusive: true } })).toBe("> 60 mL/min");
+    expect(formatSpecValue("renal.minCrCl", 60, { renal: { exclusive: false } })).toBe("≥ 60 mL/min");
+    expect(formatSpecValue("cardiac.lvefMin", 50, { cardiac: { lvefExclusive: true } })).toBe("> 50%");
+    expect(formatSpecValue("cardiac.lvefMin", 50, {})).toBe("≥ 50%");
+
+    // Negated excluded criterion is omitted so meaning is never inverted.
+    expect(
+      formatSpecValue("diseaseGates.otherCriteria[3]", {
+        criterion: "6.1 No history of other malignancy within 4 years",
+        requirement: "excluded",
+      }),
+    ).toBeNull();
+
+    // Unknown qualifier key causes omission rather than silent dropping or raw JSON.
+    expect(
+      formatSpecValue("therapyRules[0]", {
+        agentOrClass: "taxane",
+        phase: "prior",
+        rule: "excluded",
+        unknownQualifier: "except in Japan",
+      }),
+    ).toBeNull();
+  });
+
+  it("renders patient-facing wording without internal terms and omits raw gate paths", () => {
     const html = renderToStaticMarkup(
       <TrialSpecSection
         trialSpec={{
@@ -341,7 +409,7 @@ describe("audited trial spec display", () => {
           rejectedValueCount: 1,
           hasGate: true,
           sha256: "abc",
-          spec: {},
+          spec: { renal: { exclusive: true } },
           values: [
             {
               path: "fitness.ageMin",
@@ -353,10 +421,10 @@ describe("audited trial spec display", () => {
               grade: "OK",
             },
             {
-              path: "fitness.ecogMax",
-              value: 1,
+              path: "renal.minCrCl",
+              value: 60,
               fillMethod: "registry-model",
-              quote: "ECOG performance status 0 or 1",
+              quote: "CrCl > 60 mL/min",
               sourceLabel: "ClinicalTrials.gov NCT01234567",
               sourceUrl: "https://clinicaltrials.gov/study/NCT01234567",
               section: "inclusion",
@@ -366,6 +434,7 @@ describe("audited trial spec display", () => {
           gaps: [
             "cardiac: no value read from the sources.",
             "2 paper-quoted model values held (not exported pending audit threshold).",
+            "1 value excluded after audit.",
           ],
           gate: {
             id: "trial-gate-demo-trial",
@@ -380,22 +449,24 @@ describe("audited trial spec display", () => {
         }}
       />,
     );
-    expect(html).toContain("Audited protocol spec");
-    expect(html).toContain("Randomized protocol");
-    expect(html).toContain("1 code-copied · 1 model-read (registry) · 2 paper-quoted held · 1 audit-omitted");
-    expect(html).toContain("Code-copied");
-    expect(html).toContain("Model-read (registry)");
+    expect(html).toContain("Trial eligibility and protocol details");
+    expect(html).toContain("Checked by a second model, not by a clinician.");
+    expect(html).toContain("Copied from registry");
+    expect(html).toContain("Extracted from registry text");
+    expect(html).toContain("&gt; 60 mL/min");
     expect(html).toContain("Minimum age: 18 Years");
     expect(html).toContain("https://clinicaltrials.gov/study/NCT01234567");
-    expect(html).toContain("Missing or not recorded (2)");
-    expect(html).toContain("cardiac: no value read from the sources.");
-    expect(html).toContain("2 paper-quoted model values held");
-    expect(html).toContain("Decision gate");
+    expect(html).toContain("Minimum heart function (LVEF) was not listed in the registry.");
+    expect(html).toContain("ECOG performance status");
+    // Internal terms must not appear on the patient-facing page.
+    expect(html).not.toContain("wave01");
+    expect(html).not.toContain("paper-quoted held");
+    expect(html).not.toContain("audit-omitted");
+    expect(html).not.toContain("fitness.ecogMax");
   });
 
-  it("states plainly when no audited spec is available yet", () => {
-    const html = renderToStaticMarkup(<TrialSpecSection trialSpec={null} />);
-    expect(html).toContain("data-testid=\"trial-spec-empty\"");
-    expect(html).toContain("No audited protocol spec is available for this trial yet.");
+  it("renders nothing when no audited spec is available", () => {
+    expect(renderToStaticMarkup(<TrialSpecSection trialSpec={null} />)).toBe("");
+    expect(renderToStaticMarkup(<TrialSpecSection trialSpec={undefined} />)).toBe("");
   });
 });

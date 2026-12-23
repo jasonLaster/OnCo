@@ -20,7 +20,8 @@ import { basename, join, resolve } from "node:path";
 import { createRpcClient, loadConfig, sha256Hex } from "../../packages/convex-mirror/src/client";
 import type { DecisionGate } from "../../src/lib/reasoning/argument-schema";
 import { AuthoredProtocolSpecSchema, protocolSpecNumberGrounding, type ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
-import type { Value } from "./assemble";
+import { assemble, type Reading, type Value } from "./assemble";
+import type { Input } from "./inputs";
 import { without } from "./wave";
 
 export type GradedValue = Value & { grade: string; cause?: string; why?: string };
@@ -87,8 +88,59 @@ export type SpecFile = {
 const INDEXED = /^(.*)\[(\d+)\]$/;
 const REGISTRY_URL_PREFIX = "https://clinicaltrials.gov/";
 
+/**
+ * Leading negation on an `excluded` criterion (e.g. "6.1 No history of other malignancy...") would invert meaning
+ * when rendered under an "Excluded" label. Omit these rather than flip their sense.
+ */
+const LEADING_NEGATED_EXCLUSION =
+  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:patients?|subjects?|participants?)\s+(?:must not|may not|should not|shall not|cannot|can not|with no|without)\b)/i;
+
 export const valueKey = (v: Pick<Value, "trialId" | "path" | "value" | "quote">) =>
   JSON.stringify([v.trialId, v.path, v.value, v.quote]);
+
+const stripIndices = (path: string) => path.replace(/\[\d+\]/g, "[]");
+
+/** Index-insensitive key so values match across re-assembled runs and arm audits whose array indices shifted. */
+export const semanticValueKey = (v: Pick<Value, "trialId" | "path" | "value" | "quote">) =>
+  JSON.stringify([v.trialId, stripIndices(v.path), v.value, v.quote]);
+
+export function isNegatedExclusionCriterion(path: string, value: unknown): boolean {
+  if (!path.startsWith("diseaseGates.otherCriteria[") || !value || typeof value !== "object") return false;
+  const obj = value as { requirement?: unknown; criterion?: unknown };
+  if (obj.requirement !== "excluded" || typeof obj.criterion !== "string") return false;
+  return LEADING_NEGATED_EXCLUSION.test(obj.criterion);
+}
+
+/** Recursively find every non-batch `audit*.json` file under a directory and collect all semantic keys graded P1. */
+export function collectRejectedAcrossAudits(roots: string[]): Set<string> {
+  const rejected = new Set<string>();
+  const visited = new Set<string>();
+  const walk = (dir: string) => {
+    const abs = resolve(dir);
+    if (visited.has(abs) || !existsSync(abs)) return;
+    visited.add(abs);
+    for (const entry of readdirSync(abs, { withFileTypes: true })) {
+      const full = join(abs, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/^audit.*\.json$/.test(entry.name) && !entry.name.includes("batch")) {
+        try {
+          const parsed = JSON.parse(readFileSync(full, "utf8")) as { items?: GradedValue[] };
+          if (!Array.isArray(parsed.items)) continue;
+          for (const item of parsed.items) {
+            if (item && item.grade === "P1" && typeof item.trialId === "string" && typeof item.path === "string") {
+              rejected.add(semanticValueKey(item));
+            }
+          }
+        } catch {
+          // Ignore unreadable non-audit JSON.
+        }
+      }
+    }
+  };
+  for (const r of roots) walk(r);
+  return rejected;
+}
 
 /** Classify one assembled value against the release rules. Fails closed on unknown src or grade. */
 export function classifyValue(v: Value, grade: string | undefined): ValueDisposition {
@@ -164,6 +216,17 @@ export type BuildRowResult =
       };
     };
 
+export type BuildRowOptions = {
+  /** Semantic keys emitted by the CURRENT `assemble()` on saved `in/` and `out/` files. Values not in this set are dropped. */
+  currentEmittedKeys?: Set<string>;
+  /** Whether current `assemble()` still produces a spec at all. */
+  currentHasSpec?: boolean;
+  /** Whether current `assemble()` still emits a pivotal rule for the gate. */
+  currentHasPivotal?: boolean;
+  /** Semantic keys rejected (P1) by ANY audit run across all waves/arms. */
+  rejectedInAnyAudit?: Set<string>;
+};
+
 /** Build one releasable `trialSpecs` row for a single trial, excluding all held and rejected values. */
 export function buildTrialSpecRow(
   trialId: string,
@@ -171,12 +234,13 @@ export function buildTrialSpecRow(
   specFile: SpecFile,
   trialValues: Value[],
   grades: Map<string, string>,
+  opts: BuildRowOptions = {},
 ): BuildRowResult {
   const gateDropped = specFile.dropped?.length ?? 0;
   let heldPaperModel = 0;
   let rejectedOrUngraded = 0;
 
-  if (!specFile.spec) {
+  if (!specFile.spec || opts.currentHasSpec === false) {
     return {
       status: "skipped",
       reason: "no-spec",
@@ -188,6 +252,7 @@ export function buildTrialSpecRow(
   const surviving: { v: Value; fillMethod: "code-copied" | "registry-model"; grade: "OK" | "P2" }[] = [];
 
   for (const v of trialValues) {
+    const semKey = semanticValueKey(v);
     const grade = grades.get(valueKey(v));
     const disposition = classifyValue(v, grade);
     if (disposition === "held-paper-model") {
@@ -196,10 +261,23 @@ export function buildTrialSpecRow(
     } else if (disposition === "rejected-or-ungraded") {
       rejectedOrUngraded++;
       badPaths.push(v.path);
+    } else if (opts.rejectedInAnyAudit?.has(semKey)) {
+      rejectedOrUngraded++;
+      badPaths.push(v.path);
+    } else if (disposition === "gate") {
+      if (opts.currentHasPivotal === false) {
+        rejectedOrUngraded++;
+        badPaths.push("gate");
+      }
+    } else if (opts.currentEmittedKeys && !opts.currentEmittedKeys.has(semKey)) {
+      rejectedOrUngraded++;
+      badPaths.push(v.path);
+    } else if (isNegatedExclusionCriterion(v.path, v.value)) {
+      rejectedOrUngraded++;
+      badPaths.push(v.path);
     } else if (disposition === "code-copied" || disposition === "registry-model") {
       surviving.push({ v, fillMethod: disposition, grade: grade as "OK" | "P2" });
     }
-    // disposition === "gate": kept unless `without()` drops it because its pivotal rule was removed
   }
 
   const kept = without(specFile.spec, specFile.gate, badPaths);
@@ -354,11 +432,15 @@ export const CONVEX_COST_PARAMS = {
   fullCorpusTrials: 7287,
 } as const;
 
-export function collectWaves(waveDirs: string[]): { rows: TrialSpecRow[]; report: DryRunReport } {
+export function collectWaves(
+  waveDirs: string[],
+  opts: { auditRoots?: string[] } = {},
+): { rows: TrialSpecRow[]; report: DryRunReport } {
   const byTrial = new Map<string, TrialSpecRow>();
   const waveStats: WaveStats[] = [];
   let maxPayloadBytes = 0;
   let maxRowBytes = 0;
+  const rejectedInAnyAudit = collectRejectedAcrossAudits(opts.auditRoots ?? waveDirs);
 
   for (const dir of waveDirs) {
     const wave = basename(dir);
@@ -398,7 +480,21 @@ export function collectWaves(waveDirs: string[]): { rows: TrialSpecRow[]; report
     for (const f of files) {
       const trialId = f.slice(0, -5);
       const specFile = JSON.parse(readFileSync(join(specDir, f), "utf8")) as SpecFile;
-      const res = buildTrialSpecRow(trialId, wave, specFile, byId.get(trialId) ?? [], grades);
+      let buildOpts: BuildRowOptions = { rejectedInAnyAudit };
+      const inPath = join(dir, "in", f);
+      if (specFile.spec && existsSync(inPath)) {
+        const input = JSON.parse(readFileSync(inPath, "utf8")) as Input;
+        const outPath = join(dir, "out", f);
+        const reading: Reading = existsSync(outPath) ? (JSON.parse(readFileSync(outPath, "utf8")) as Reading) : { items: [] };
+        const fresh = assemble(input, reading, specFile.spec.studyLabel ?? trialId);
+        buildOpts = {
+          rejectedInAnyAudit,
+          currentHasSpec: Boolean(fresh.spec),
+          currentHasPivotal: Boolean(fresh.pivotal),
+          currentEmittedKeys: new Set(fresh.values.map(semanticValueKey)),
+        };
+      }
+      const res = buildTrialSpecRow(trialId, wave, specFile, byId.get(trialId) ?? [], grades, buildOpts);
       st.trialsInspected++;
       if (res.status === "skipped") {
         if (res.reason === "no-spec") st.skippedNoSpec++;
@@ -525,6 +621,7 @@ function parseCli(argv: string[]) {
   let apply = false;
   let allowRemote = false;
   let prune = false;
+  let noPrune = false;
   let configPath: string | undefined;
   let outFile: string | undefined;
 
@@ -536,11 +633,12 @@ function parseCli(argv: string[]) {
     else if (a === "--apply") apply = true;
     else if (a === "--allow-remote") allowRemote = true;
     else if (a === "--prune") prune = true;
+    else if (a === "--no-prune") noPrune = true;
     else if (a === "--config") configPath = argv[++i];
     else if (a === "--out") outFile = resolve(argv[++i] ?? "");
     else throw new Error(`Unknown argument: ${a}`);
   }
-  return { wavesRoot, waves, apply, allowRemote, prune, configPath, outFile };
+  return { wavesRoot, waves, apply, allowRemote, prune, noPrune, configPath, outFile };
 }
 
 function chunkByBytes<T>(items: T[], maxBytes: number, maxItems: number): T[][] {
@@ -561,6 +659,14 @@ function chunkByBytes<T>(items: T[], maxBytes: number, maxItems: number): T[][] 
   return chunks;
 }
 
+export function validateCliOptions(opts: { waves: string[]; prune: boolean; noPrune?: boolean }): { shouldPrune: boolean } {
+  if (opts.prune && opts.waves.length > 0) {
+    throw new Error("Refusing --prune with a --wave subset; run a full --waves export to prune stale or unlandable rows.");
+  }
+  // Full syncs prune stale / newly-unlandable rows by default; --wave subsets never prune.
+  return { shouldPrune: opts.waves.length === 0 && !opts.noPrune };
+}
+
 async function applyRows(rows: TrialSpecRow[], opts: { configPath?: string; allowRemote: boolean; prune: boolean }) {
   const cfg = loadConfig(opts.configPath);
   const rpc = createRpcClient(cfg.site, cfg.token, "/mirror", { allowRemote: opts.allowRemote });
@@ -570,7 +676,7 @@ async function applyRows(rows: TrialSpecRow[], opts: { configPath?: string; allo
   for (;;) {
     const page = await rpc<{ rows: { trialId: string; sha256: string }[]; isDone: boolean; continueCursor?: string }>(
       "explorerTrialSpecHashes",
-      cursor ? { cursor, numItems: 1000 } : { numItems: 1000 },
+      cursor ? { cursor, numItems: 200 } : { numItems: 200 },
     );
     for (const r of page.rows) existing.set(r.trialId, r.sha256);
     if (page.isDone || !page.continueCursor) break;
@@ -604,17 +710,19 @@ async function applyRows(rows: TrialSpecRow[], opts: { configPath?: string; allo
 
 async function main() {
   const opts = parseCli(process.argv.slice(2));
+  const { shouldPrune } = validateCliOptions(opts);
   const waveDirs = opts.waves.length > 0 ? opts.waves : discoverWaveDirs(opts.wavesRoot);
   if (waveDirs.length === 0) throw new Error(`No completed wave directories found under ${opts.wavesRoot}`);
 
-  const { rows, report } = collectWaves(waveDirs);
+  const auditRoots = opts.waves.length > 0 ? [...opts.waves, opts.wavesRoot] : [opts.wavesRoot];
+  const { rows, report } = collectWaves(waveDirs, { auditRoots });
   if (opts.outFile) writeFileSync(opts.outFile, JSON.stringify(report, null, 2) + "\n");
 
   if (!opts.apply) {
     console.log(JSON.stringify({ mode: "dry-run", ...report }, null, 2));
     return;
   }
-  const applied = await applyRows(rows, opts);
+  const applied = await applyRows(rows, { configPath: opts.configPath, allowRemote: opts.allowRemote, prune: shouldPrune });
   console.log(JSON.stringify({ mode: "apply", ...report, applied }, null, 2));
 }
 

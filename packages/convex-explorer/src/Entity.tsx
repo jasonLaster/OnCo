@@ -179,7 +179,7 @@ export function EntityPage({ id }: { id: string }) {
             <FieldList fields={p} priority={priority} omit={["id", "kind", "name", "summary", "tldr"]} />
             <Raw value={p} />
           </section>
-          {e.kind === "trial" && (
+          {e.kind === "trial" && data.trialSpec && (
             <section className="panel pad">
               <TrialSpecSection trialSpec={data.trialSpec} />
             </section>

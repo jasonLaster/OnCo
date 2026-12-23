@@ -180,10 +180,15 @@ test("explorer trialSpecs handlers upsert, hydrate sourceIndex, attach on getEnt
       _id: "ent-1", entityId: "demo-trial", kind: "trial", name: "DEMO-1", tldr: "Demo",
       nctId: "NCT01234567", hasFullText: false, resultCount: 0, conflictCount: 0, edgeCount: 0,
       tags: [], sha256: "e1", payload: JSON.stringify({ id: "demo-trial", kind: "trial", name: "DEMO-1" }),
+    }, {
+      _id: "ent-2", entityId: "demo-trial-2", kind: "trial", name: "DEMO-2 (shared NCT)", tldr: "Demo 2",
+      nctId: "NCT01234567", hasFullText: false, resultCount: 0, conflictCount: 0, edgeCount: 0,
+      tags: [], sha256: "e2", payload: JSON.stringify({ id: "demo-trial-2", kind: "trial", name: "DEMO-2" }),
     }],
     explorerEdges: [],
   };
   let nextId = 1;
+  let lastPaginateNumItems = null;
   const db = {
     query(table) {
       let rows = [...(tables[table] ?? [])];
@@ -198,7 +203,7 @@ test("explorer trialSpecs handlers upsert, hydrate sourceIndex, attach on getEnt
         take: n => Promise.resolve(rows.slice(0, n)),
         first: () => Promise.resolve(rows[0] ?? null),
         unique: () => Promise.resolve(rows[0] ?? null),
-        paginate: ({ numItems }) => Promise.resolve({ page: rows.slice(0, numItems), isDone: true, continueCursor: "" }),
+        paginate: ({ numItems }) => { lastPaginateNumItems = numItems; return Promise.resolve({ page: rows.slice(0, numItems), isDone: true, continueCursor: "" }); },
       };
       return chain;
     },
@@ -250,18 +255,26 @@ test("explorer trialSpecs handlers upsert, hydrate sourceIndex, attach on getEnt
   const r2 = await h(explorer.upsertTrialSpecs)({ db }, { entries: [entry] });
   assert.deepEqual(r2, { inserted: 0, updated: 0, unchanged: 1 });
 
-  const hashes = await h(explorer.trialSpecHashes)({ db }, {});
+  const hashes = await h(explorer.trialSpecHashes)({ db }, { numItems: 500 });
+  assert.equal(lastPaginateNumItems, 200);
   assert.deepEqual(hashes.rows, [{ trialId: "demo-trial", sha256: "sha-1" }]);
 
   const spec = await h(explorer.getTrialSpec)({ db }, { nctId: "nct01234567" });
   assert.equal(spec.values[0].quote, "Minimum age: 18 Years");
   assert.equal(spec.values[0].sourceUrl, "https://clinicaltrials.gov/study/NCT01234567");
   assert.equal(spec.values[0].section, "inclusion");
+  // Quotes are not duplicated in spec.sources.
+  assert.equal(spec.spec.sources, undefined);
 
   const ent = await h(explorer.getEntity)({ db }, { entityId: "demo-trial" });
   assert.equal(ent.trialSpec.trialId, "demo-trial");
   assert.equal(ent.trialSpec.values[0].fillMethod, "code-copied");
   assert.equal(ent.trialSpec.gaps[0], "ecogMax: no value read from the sources.");
+  assert.equal(ent.trialSpec.spec.sources, undefined);
+
+  // Another trial sharing the same NCT id must NOT receive demo-trial's spec.
+  const sibling = await h(explorer.getEntity)({ db }, { entityId: "demo-trial-2" });
+  assert.equal(sibling.trialSpec, undefined);
 
   const pruned = await h(explorer.pruneTrialSpecs)({ db }, { trialIds: ["demo-trial"] });
   assert.deepEqual(pruned, { deleted: 1 });

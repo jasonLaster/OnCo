@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import type { DecisionGate } from "../../src/lib/reasoning/argument-schema";
 import type { ProtocolSpec } from "../../src/lib/reasoning/protocol-spec";
 import type { Value } from "./assemble";
-import { assertReleasablePayload, buildTrialSpecRow, classifyValue, valueKey, type SpecFile } from "./export";
+import {
+  assertReleasablePayload,
+  buildTrialSpecRow,
+  classifyValue,
+  isNegatedExclusionCriterion,
+  semanticValueKey,
+  validateCliOptions,
+  valueKey,
+  type SpecFile,
+} from "./export";
 
 const REG_URL = "https://clinicaltrials.gov/study/NCT01234567";
 const PAPER_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999999/";
@@ -175,5 +184,86 @@ describe("trial-specs export release rules", () => {
     const tampered = structuredClone(res.payload);
     tampered.spec.sources[0].url = PAPER_URL;
     expect(() => assertReleasablePayload(tampered)).toThrow(/non-registry source/);
+  });
+
+  it("drops values and gates that current assemble() no longer emits", () => {
+    const { specFile, values, grades } = fixture();
+    // Simulate current assemble() no longer emitting fitness.ecogMax (the pivotal rule)
+    const currentEmittedKeys = new Set(
+      values.filter(v => v.path !== "fitness.ecogMax").map(semanticValueKey),
+    );
+    const res = buildTrialSpecRow("demo-trial", "wave01", specFile, values, grades, {
+      currentHasSpec: true,
+      currentHasPivotal: false,
+      currentEmittedKeys,
+    });
+    expect(res.status).toBe("releasable");
+    if (res.status !== "releasable") return;
+    expect(res.payload.values.some(v => v.path === "fitness.ecogMax")).toBe(false);
+    expect(res.payload.spec.fitness?.ecogMax).toBeUndefined();
+    expect(res.row.hasGate).toBe(false);
+    expect(res.payload.gate).toBeUndefined();
+
+    // If current assemble() produces no spec at all, the trial is skipped.
+    const gone = buildTrialSpecRow("demo-trial", "wave01", specFile, values, grades, {
+      currentHasSpec: false,
+    });
+    expect(gone.status).toBe("skipped");
+  });
+
+  it("excludes any value rejected (P1) by an earlier or arm audit run, even with a shifted array index", () => {
+    const { specFile, values, grades } = fixture();
+    // otherCriteria[0] is graded P2 in main audit.json, but rejected as otherCriteria[2] in an arm audit:
+    const shiftedArmP1 = semanticValueKey({ ...values[4], path: "diseaseGates.otherCriteria[2]" });
+    const res = buildTrialSpecRow("demo-trial", "wave01", specFile, values, grades, {
+      rejectedInAnyAudit: new Set([shiftedArmP1]),
+    });
+    expect(res.status).toBe("releasable");
+    if (res.status !== "releasable") return;
+    expect(res.payload.values.some(v => v.path.startsWith("diseaseGates.otherCriteria"))).toBe(false);
+    expect(res.payload.spec.diseaseGates?.otherCriteria).toBeUndefined();
+  });
+
+  it("omits excluded-type otherCriteria whose text is itself negated", () => {
+    expect(
+      isNegatedExclusionCriterion("diseaseGates.otherCriteria[3]", {
+        criterion: "6.1 No history of other malignancy within the past 4 years",
+        requirement: "excluded",
+      }),
+    ).toBe(true);
+    expect(
+      isNegatedExclusionCriterion("diseaseGates.otherCriteria[0]", {
+        criterion: "Prior platinum chemotherapy",
+        requirement: "excluded",
+      }),
+    ).toBe(false);
+    expect(
+      isNegatedExclusionCriterion("diseaseGates.otherCriteria[0]", {
+        criterion: "No prior chemotherapy",
+        requirement: "required",
+      }),
+    ).toBe(false);
+
+    const { specFile, values, grades } = fixture();
+    // Replace otherCriteria[0] with a negated exclusion like bwel's
+    const negatedCrit = { criterion: "6.2 No diabetes mellitus currently treated with insulin.", requirement: "excluded" as const };
+    specFile.spec!.diseaseGates!.otherCriteria![0] = negatedCrit;
+    specFile.spec!.sources[4].text = negatedCrit.criterion;
+    values[4] = { ...values[4], value: negatedCrit, quote: negatedCrit.criterion };
+    grades.set(valueKey(values[4]), "OK");
+
+    const res = buildTrialSpecRow("demo-trial", "wave01", specFile, values, grades);
+    expect(res.status).toBe("releasable");
+    if (res.status !== "releasable") return;
+    expect(res.payload.spec.diseaseGates?.otherCriteria).toBeUndefined();
+    expect(JSON.stringify(res.payload)).not.toContain("No diabetes mellitus");
+  });
+
+  it("refuses --prune with a --wave subset and enables pruning by default on full syncs", () => {
+    expect(() => validateCliOptions({ waves: ["/tmp/wave01"], prune: true })).toThrow(/Refusing --prune/);
+    expect(validateCliOptions({ waves: ["/tmp/wave01"], prune: false })).toEqual({ shouldPrune: false });
+    expect(validateCliOptions({ waves: [], prune: false })).toEqual({ shouldPrune: true });
+    expect(validateCliOptions({ waves: [], prune: true })).toEqual({ shouldPrune: true });
+    expect(validateCliOptions({ waves: [], prune: false, noPrune: true })).toEqual({ shouldPrune: false });
   });
 });

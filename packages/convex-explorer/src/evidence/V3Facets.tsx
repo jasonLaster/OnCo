@@ -157,144 +157,336 @@ const SPEC_GATE_LABELS: Record<string, string> = {
 const SPEC_FIELD_LABELS: Record<string, string> = {
   "fitness.ageMin": "Minimum age",
   "fitness.ageMax": "Maximum age",
-  "fitness.ecogMax": "ECOG max",
-  "fitness.kpsMin": "KPS min",
-  "cns.policy": "CNS policy",
+  "fitness.ecogMax": "ECOG performance status",
+  "fitness.kpsMin": "Karnofsky performance status",
+  "cns.policy": "Brain or CNS metastases",
   "cns.leptomeningeal": "Leptomeningeal disease",
-  "renal.minCrCl": "Minimum CrCl",
+  "renal.minCrCl": "Minimum kidney function (CrCl)",
   "renal.serumCrAlt": "Serum creatinine alternative",
-  "cardiac.lvefMin": "Minimum LVEF",
-  "cardiac.qtcFMaxMs": "Maximum QTcF",
-  "hepatic.childPugh": "Child-Pugh",
-  "pulmonary.priorIldPneumonitis": "Prior ILD / pneumonitis",
-  "diseaseGates.stageAtEntry": "Stage at entry",
-  "diseaseGates.operability": "Operability",
-  "diseaseGates.histologyRequired": "Required histology",
-  crossover: "Crossover",
+  "cardiac.lvefMin": "Minimum heart pumping function (LVEF)",
+  "cardiac.qtcFMaxMs": "Maximum QTcF interval",
+  "hepatic.childPugh": "Liver function (Child-Pugh)",
+  "pulmonary.priorIldPneumonitis": "Prior lung inflammation (ILD / pneumonitis)",
+  "diseaseGates.stageAtEntry": "Cancer stage at entry",
+  "diseaseGates.operability": "Whether surgery is possible",
+  "diseaseGates.histologyRequired": "Required tumor histology",
+  crossover: "Treatment crossover",
   authorityKind: "Trial design",
 };
 
-function specFieldLabel(path: string): string {
+const LEADING_NEGATED_EXCLUSION =
+  /^\s*(?:[*•-]|\d+(?:\.\d+)*[.)]?|[a-z][.)])?\s*(?:(?:no|not|without|never|none)\b|free of\b|absence of\b|(?:patients?|subjects?|participants?)\s+(?:must not|may not|should not|shall not|cannot|can not|with no|without)\b)/i;
+
+const BIOMARKER_REQ_LABELS: Record<string, string> = {
+  "required-positive": "required positive",
+  "required-negative": "required negative",
+  "testing-required": "testing required",
+  excluded: "excluded",
+  permitted: "permitted",
+};
+
+const SPECIMEN_LABELS: Record<string, string> = {
+  "germline-blood": "germline blood",
+  "tumour-tissue": "tumor tissue",
+  "blood-ctdna": "blood ctDNA",
+  "plasma-ctdna": "plasma ctDNA",
+  other: "other specimen",
+};
+
+const TIMING_LABELS: Record<string, string> = {
+  pretreatment: "pretreatment",
+  "at-diagnosis": "at diagnosis",
+  "post-neoadjuvant": "after neoadjuvant therapy",
+  "post-all-local-therapy": "after local therapy",
+  other: "other timing",
+};
+
+function hasOnlyKnownKeys(obj: Record<string, Json>, known: ReadonlySet<string>): boolean {
+  return Object.keys(obj).every(k => known.has(k));
+}
+
+function formatTimeWindow(raw: Json): string | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const tw = raw as Record<string, Json>;
+  if (!hasOnlyKnownKeys(tw, new Set(["min", "max", "unit", "measures", "direction", "relativeTo"]))) return null;
+  const unit = typeof tw.unit === "string" ? tw.unit : "";
+  const measures = tw.measures === "last-dose" ? "last dose" : tw.measures === "completion" ? "completion" : "";
+  const direction = typeof tw.direction === "string" ? tw.direction : "";
+  const relativeTo = typeof tw.relativeTo === "string" ? tw.relativeTo : "";
+  if (!unit || !measures || !direction || !relativeTo) return null;
+  const hasMin = typeof tw.min === "number";
+  const hasMax = typeof tw.max === "number";
+  if (!hasMin && !hasMax) return null;
+  const span = hasMin && hasMax ? `${tw.min}–${tw.max} ${unit}` : hasMin ? `at least ${tw.min} ${unit}` : `within ${tw.max} ${unit}`;
+  return `${measures} ${span} ${direction} ${relativeTo}`;
+}
+
+function formatPositivityRule(raw: Json): string | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const pr = raw as Record<string, Json>;
+  if (!hasOnlyKnownKeys(pr, new Set(["text", "comparator", "thresholdPercent", "classifiesAs"]))) return null;
+  const hasCutoff =
+    typeof pr.comparator === "string" &&
+    typeof pr.thresholdPercent === "number" &&
+    typeof pr.classifiesAs === "string";
+  if (hasCutoff) {
+    return `cutoff ${pr.comparator} ${pr.thresholdPercent}% classified as ${pr.classifiesAs}`;
+  }
+  if (typeof pr.text === "string" && pr.text.trim()) return pr.text.trim();
+  return null;
+}
+
+function formatCalendarDuration(raw: Json): string | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const cd = raw as Record<string, Json>;
+  if (!hasOnlyKnownKeys(cd, new Set(["value", "unit", "approximate"]))) return null;
+  if (typeof cd.value !== "number" || typeof cd.unit !== "string") return null;
+  return `${cd.approximate ? "about " : ""}${cd.value} ${cd.unit}`;
+}
+
+export function specFieldLabel(path: string): string {
   if (SPEC_FIELD_LABELS[path]) return SPEC_FIELD_LABELS[path];
-  if (path.startsWith("arms[") && path.includes(".schedules[")) return "Arm schedule";
+  if (path.startsWith("arms[") && path.includes(".schedules[")) return "Treatment schedule";
   if (path.startsWith("arms[")) return "Trial arm";
   if (path.startsWith("diseaseGates.otherCriteria[")) return "Eligibility criterion";
-  if (path.startsWith("biomarkerGates[")) return "Biomarker gate";
-  if (path.startsWith("therapyRules[")) return "Therapy rule";
+  if (path.startsWith("biomarkerGates[")) return "Biomarker requirement";
+  if (path.startsWith("therapyRules[")) return "Prior or concurrent therapy";
   if (path.startsWith("unverified.")) return `Unverified ${path.slice(11)} limit`;
   return path;
 }
 
-function formatSpecValue(path: string, value: Json): string {
-  if (value === null || value === undefined) return "Not specified";
+/**
+ * Format a releasable protocol spec value in plain words without losing any qualifier.
+ * Returns `null` (omitting the value) if an object contains an unrecognized field or qualifier
+ * rather than silently dropping it or dumping raw JSON.
+ */
+export function formatSpecValue(path: string, value: Json, spec?: Fields): string | null {
+  if (value === null && path.startsWith("unverified.")) return "Limit stated in registry (see quote)";
+  if (value === null || value === undefined) return null;
+
+  const renalObj = spec?.renal && typeof spec.renal === "object" && !Array.isArray(spec.renal) ? (spec.renal as Fields) : undefined;
+  const cardiacObj = spec?.cardiac && typeof spec.cardiac === "object" && !Array.isArray(spec.cardiac) ? (spec.cardiac as Fields) : undefined;
+
   if (typeof value === "number") {
     if (path === "fitness.ageMin") return `≥ ${value} years`;
     if (path === "fitness.ageMax") return `≤ ${value} years`;
     if (path === "fitness.ecogMax") return `≤ ${value}`;
     if (path === "fitness.kpsMin") return `≥ ${value}`;
-    if (path === "renal.minCrCl") return `≥ ${value} mL/min`;
-    if (path === "cardiac.lvefMin") return `≥ ${value}%`;
+    if (path === "renal.minCrCl") return `${renalObj?.exclusive === true ? ">" : "≥"} ${value} mL/min`;
+    if (path === "cardiac.lvefMin") return `${cardiacObj?.lvefExclusive === true ? ">" : "≥"} ${value}%`;
     return String(value);
   }
-  if (typeof value === "string") return value;
+  if (typeof value === "string") return value.trim() || null;
   if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (Array.isArray(value)) return value.map(item => formatSpecValue(path, item)).join(", ");
+  if (Array.isArray(value)) {
+    const parts = value.map(item => formatSpecValue(path, item, spec));
+    if (parts.some(p => p === null)) return null;
+    return parts.join(", ");
+  }
+
   const obj = value as Record<string, Json>;
-  if (path.startsWith("arms[") && !path.includes(".schedules[")) {
-    const labelText = typeof obj.label === "string" ? obj.label : "";
-    const roleText = typeof obj.role === "string" ? obj.role : "";
-    return [labelText, roleText && `(${roleText})`].filter(Boolean).join(" ");
+
+  if (path.startsWith("arms[") && path.includes(".schedules[")) {
+    if (!hasOnlyKnownKeys(obj, new Set(["cycles", "fractions", "calendarDuration", "description"]))) return null;
+    const parts: string[] = [];
+    if (typeof obj.cycles === "number") parts.push(`${obj.cycles} cycle${obj.cycles === 1 ? "" : "s"}`);
+    if (typeof obj.fractions === "number") parts.push(`${obj.fractions} fraction${obj.fractions === 1 ? "" : "s"}`);
+    if (obj.calendarDuration !== undefined) {
+      const dur = formatCalendarDuration(obj.calendarDuration);
+      if (!dur) return null;
+      parts.push(dur);
+    }
+    if (typeof obj.description === "string" && obj.description.trim()) parts.push(obj.description.trim());
+    return parts.length ? parts.join(" · ") : null;
   }
-  if (path.startsWith("diseaseGates.otherCriteria[")) {
-    const req = typeof obj.requirement === "string" ? obj.requirement : "";
-    const crit = typeof obj.criterion === "string" ? obj.criterion : "";
-    return [req && `[${req}]`, crit].filter(Boolean).join(" ");
+
+  if (path.startsWith("arms[")) {
+    if (!hasOnlyKnownKeys(obj, new Set(["key", "label", "role", "regimen", "schedules"]))) return null;
+    const labelText = typeof obj.label === "string" ? obj.label.trim() : "";
+    const roleText = typeof obj.role === "string" ? obj.role.replace(/-/g, " ") : "";
+    const regimenText = typeof obj.regimen === "string" ? obj.regimen.trim() : "";
+    if (!labelText) return null;
+    return [labelText, roleText && `(${roleText})`, regimenText && `— ${regimenText}`].filter(Boolean).join(" ");
   }
+
+  if (path === "crossover") {
+    if (!hasOnlyKnownKeys(obj, new Set(["allowed", "actualControlRatePercent", "trigger"]))) return null;
+    if (typeof obj.allowed !== "boolean") return null;
+    const parts: string[] = [obj.allowed ? "Crossover allowed" : "Crossover not allowed"];
+    if (typeof obj.actualControlRatePercent === "number") {
+      parts.push(`${obj.actualControlRatePercent}% of control arm crossed over`);
+    }
+    if (typeof obj.trigger === "string" && obj.trigger.trim()) {
+      parts.push(`when: ${obj.trigger.trim()}`);
+    }
+    return parts.join(" · ");
+  }
+
   if (path.startsWith("therapyRules[")) {
+    if (!hasOnlyKnownKeys(obj, new Set(["agentOrClass", "phase", "rule", "timeWindow", "note", "sources"]))) return null;
     const rule = typeof obj.rule === "string" ? obj.rule : "";
-    const agent = typeof obj.agentOrClass === "string" ? obj.agentOrClass : "";
+    const agent = typeof obj.agentOrClass === "string" ? obj.agentOrClass.trim() : "";
     const phase = typeof obj.phase === "string" ? obj.phase : "";
-    return [rule, agent, phase && `(${phase})`].filter(Boolean).join(" ");
+    if (!rule || !agent) return null;
+    const head = `${rule.charAt(0).toUpperCase() + rule.slice(1)}: ${agent}${phase ? ` (${phase})` : ""}`;
+    const parts = [head];
+    if (obj.timeWindow !== undefined) {
+      const tw = formatTimeWindow(obj.timeWindow);
+      if (!tw) return null;
+      parts.push(tw);
+    }
+    if (typeof obj.note === "string" && obj.note.trim()) parts.push(obj.note.trim());
+    return parts.join(" · ");
   }
+
   if (path.startsWith("biomarkerGates[")) {
-    const marker = typeof obj.biomarker === "string" ? obj.biomarker : typeof obj.marker === "string" ? obj.marker : "";
+    if (!hasOnlyKnownKeys(obj, new Set(["marker", "requirement", "specimen", "collectionTiming", "assay", "positivityRule", "requiredConfirmed"]))) {
+      return null;
+    }
+    const marker = typeof obj.marker === "string" ? obj.marker.trim() : "";
+    const reqKey = typeof obj.requirement === "string" ? obj.requirement : "";
+    const req = BIOMARKER_REQ_LABELS[reqKey];
+    if (!marker || !req) return null;
+    const parts = [`${marker} (${req})`];
+    if (obj.positivityRule !== undefined) {
+      const pr = formatPositivityRule(obj.positivityRule);
+      if (!pr) return null;
+      parts.push(pr);
+    }
+    if (typeof obj.assay === "string" && obj.assay.trim()) parts.push(`assay: ${obj.assay.trim()}`);
+    if (typeof obj.specimen === "string") {
+      const sp = SPECIMEN_LABELS[obj.specimen];
+      if (!sp) return null;
+      parts.push(sp);
+    }
+    if (typeof obj.collectionTiming === "string") {
+      const ct = TIMING_LABELS[obj.collectionTiming];
+      if (!ct) return null;
+      parts.push(ct);
+    }
+    if (obj.requiredConfirmed === true) parts.push("confirmed result required");
+    return parts.join(" · ");
+  }
+
+  if (path.startsWith("diseaseGates.otherCriteria[")) {
+    if (!hasOnlyKnownKeys(obj, new Set(["criterion", "requirement", "text"]))) return null;
     const req = typeof obj.requirement === "string" ? obj.requirement : "";
-    return [marker, req].filter(Boolean).join(" · ") || JSON.stringify(obj);
+    const crit = typeof obj.criterion === "string" ? obj.criterion.trim() : "";
+    if (!req || !crit) return null;
+    // Never render "Excluded: No ..." which would invert the criterion's meaning.
+    if (req === "excluded" && LEADING_NEGATED_EXCLUSION.test(crit)) return null;
+    const prefix = req === "required" ? "Required" : req === "excluded" ? "Excluded" : req === "permitted" ? "Permitted" : "";
+    if (!prefix) return null;
+    return `${prefix}: ${crit}`;
   }
+
+  if (path === "diseaseGates.stageAtEntry") {
+    if (!hasOnlyKnownKeys(obj, new Set(["basis", "stages", "text"]))) return null;
+    if (!Array.isArray(obj.stages) || !obj.stages.every(s => typeof s === "string")) return null;
+    const basis = typeof obj.basis === "string" ? obj.basis.replace(/-/g, " ") : "";
+    return [obj.stages.join(", "), basis && `(${basis})`].filter(Boolean).join(" ");
+  }
+
+  if (path === "diseaseGates.operability") {
+    if (!hasOnlyKnownKeys(obj, new Set(["requirement", "text"]))) return null;
+    return typeof obj.requirement === "string" ? obj.requirement.replace(/-/g, " ") : null;
+  }
+
+  if (path === "diseaseGates.histologyRequired") {
+    if (!hasOnlyKnownKeys(obj, new Set(["histologies", "text"]))) return null;
+    if (!Array.isArray(obj.histologies) || !obj.histologies.every(s => typeof s === "string")) return null;
+    return obj.histologies.join(", ");
+  }
+
   if (path === "cardiac.qtcFMaxMs") {
-    const parts = [
-      typeof obj.male === "number" && `male ${obj.exclusive ? "<" : "≤"} ${obj.male} ms`,
-      typeof obj.female === "number" && `female ${obj.exclusive ? "<" : "≤"} ${obj.female} ms`,
-    ].filter(Boolean);
-    if (parts.length) return parts.join(", ");
+    if (!hasOnlyKnownKeys(obj, new Set(["male", "female", "exclusive"]))) return null;
+    if (typeof obj.male !== "number" || typeof obj.female !== "number" || typeof obj.exclusive !== "boolean") return null;
+    const op = obj.exclusive ? "<" : "≤";
+    return `male ${op} ${obj.male} ms, female ${op} ${obj.female} ms`;
   }
-  if (typeof obj.text === "string" && obj.text.trim()) return obj.text.trim();
-  return JSON.stringify(obj);
+
+  // Unknown object shape: omit rather than silently dropping fields or dumping raw JSON.
+  return null;
 }
 
 function fillMethodChip(fillMethod: TrialSpecValue["fillMethod"]): FacetChip {
   if (fillMethod === "code-copied") {
     return {
-      text: "Code-copied",
+      text: "Copied from registry",
       tone: "decided",
-      title: "Copied directly from structured ClinicalTrials.gov registry fields or deterministic eligibility rules",
+      title: "Copied directly from structured ClinicalTrials.gov registry fields",
     };
   }
   return {
-    text: "Model-read (registry)",
+    text: "Extracted from registry text",
     tone: "proposed",
-    title: "Extracted by a model from ClinicalTrials.gov registry text, verbatim-verified and audited",
+    title: "Extracted from ClinicalTrials.gov eligibility text by a model and checked by a second model, not by a clinician",
   };
+}
+
+function formatPatientGap(gap: string): string | null {
+  if (/^No claim rests on this trial's results alone/i.test(gap)) return null;
+  if (/^No typed pivotal criterion/i.test(gap)) return null;
+  if (/^An observational study imposes no gate/i.test(gap)) return null;
+  if (/^ecogMax:/i.test(gap)) return "ECOG performance status was not listed in the registry.";
+  if (/^renal:/i.test(gap)) return "Minimum kidney function (CrCl) was not listed in the registry.";
+  if (/^cardiac:/i.test(gap)) return "Minimum heart function (LVEF) was not listed in the registry.";
+  if (/^stage:/i.test(gap)) return "Cancer stage at entry was not listed in a structured field.";
+  if (/paper-quoted model value/i.test(gap)) {
+    return "Details reported only in linked papers are not shown yet because they have not passed our accuracy check.";
+  }
+  if (/excluded after audit/i.test(gap)) {
+    return "Some automatically extracted items were left out after a second-model accuracy check.";
+  }
+  if (/^No criterion is copied by code:/i.test(gap)) {
+    return "Eligibility criteria vary by group or arm and were not copied automatically.";
+  }
+  if (/eligibility items were not copied:/i.test(gap)) {
+    return "Some complex eligibility lines were not copied automatically; check the full registry entry for complete criteria.";
+  }
+  return gap;
 }
 
 /**
  * Audited protocol spec for a trial (Schema v3, TS-SERVE).
- * Shows only releasable values (code-copied and registry-quoted model values audited OK/P2),
- * how each value was filled, its verbatim registry quote and source, and what is missing.
+ * Renders nothing when no audited spec is available for the trial.
+ * Shows only releasable values from ClinicalTrials.gov, how each value was filled,
+ * its verbatim quote and source link, and what is missing.
  */
 export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | null }) {
-  if (!trialSpec) {
-    return (
-      <section className="section-block" data-testid="trial-spec-empty">
-        <div className="section-label">Audited protocol spec</div>
-        <p className="u-card-meta">
-          No audited protocol spec is available for this trial yet.
-        </p>
-      </section>
-    );
-  }
+  if (!trialSpec) return null;
 
   const authority = SPEC_AUTHORITY_LABELS[trialSpec.authorityKind] ?? trialSpec.authorityKind;
   const gateLabel = SPEC_GATE_LABELS[trialSpec.gateStrength] ?? trialSpec.gateStrength;
-  const values = trialSpec.values ?? [];
-  const gaps = trialSpec.gaps ?? [];
+  const renderedValues = (trialSpec.values ?? [])
+    .map(item => ({ item, formatted: formatSpecValue(item.path, item.value, trialSpec.spec) }))
+    .filter((entry): entry is { item: TrialSpecValue; formatted: string } => entry.formatted !== null);
+  const gaps = [...new Set((trialSpec.gaps ?? []).map(formatPatientGap).filter((g): g is string => g !== null))];
 
   return (
     <section className="section-block" data-testid="trial-spec">
-      <div className="section-label">Audited protocol spec</div>
+      <div className="section-label">Trial eligibility and protocol details</div>
       <article className="u-card">
         <div className="u-card-top">
           <span className="u-card-kind">{authority}</span>
           <span className="v3-chip is-plain">{gateLabel}</span>
-          <span className="v3-chip is-plain">{trialSpec.wave}</span>
         </div>
         <p className="u-card-meta" data-testid="trial-spec-counts">
           {[
-            `${trialSpec.codeValueCount} code-copied`,
-            `${trialSpec.modelValueCount} model-read (registry)`,
-            trialSpec.heldValueCount > 0 && `${trialSpec.heldValueCount} paper-quoted held`,
-            trialSpec.rejectedValueCount > 0 && `${trialSpec.rejectedValueCount} audit-omitted`,
+            trialSpec.codeValueCount > 0 && `${trialSpec.codeValueCount} copied from ClinicalTrials.gov`,
+            trialSpec.modelValueCount > 0 && `${trialSpec.modelValueCount} extracted from registry text`,
           ]
             .filter(Boolean)
             .join(" · ")}
+          {" · "}Checked by a second model, not by a clinician.
         </p>
 
-        {values.length > 0 ? (
+        {renderedValues.length > 0 ? (
           <ul className="v3-rules" data-testid="trial-spec-values">
-            {values.map((item, idx) => (
+            {renderedValues.map(({ item, formatted }, idx) => (
               <li key={`${item.path}-${idx}`}>
                 <div>
-                  <strong>{specFieldLabel(item.path)}</strong>: {formatSpecValue(item.path, item.value)}{" "}
+                  <strong>{specFieldLabel(item.path)}</strong>: {formatted}{" "}
                   <Chip chip={fillMethodChip(item.fillMethod)} />
                   {item.section && <span className="v3-chip is-plain">{item.section}</span>}
                 </div>
@@ -314,16 +506,20 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
             ))}
           </ul>
         ) : (
-          <p className="u-card-meta">No releasable protocol values recorded.</p>
+          <p className="u-card-meta">No protocol values are available to display.</p>
         )}
 
         {trialSpec.gate && (
           <div className="v3-facets" data-testid="trial-spec-gate">
             <div className="v3-facet-row">
-              <span className="v3-facet-label">Decision gate</span>
-              <code className="v3-code">{trialSpec.gate.reversalTriggers[0]?.condition?.path ?? trialSpec.gate.id}</code>
+              <span className="v3-facet-label">Key eligibility condition</span>
+              <span>
+                {trialSpec.gate.reversalTriggers[0]?.condition?.path
+                  ? specFieldLabel(trialSpec.gate.reversalTriggers[0].condition.path)
+                  : "Trial entry rule"}
+              </span>
               <span className="v3-family">
-                {trialSpec.gate.claimIds.length} linked claim{trialSpec.gate.claimIds.length === 1 ? "" : "s"}
+                Applies to {trialSpec.gate.claimIds.length} linked finding{trialSpec.gate.claimIds.length === 1 ? "" : "s"}
               </span>
             </div>
           </div>
@@ -332,7 +528,7 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
         {gaps.length > 0 && (
           <div data-testid="trial-spec-gaps">
             <p className="u-card-meta">
-              <strong>Missing or not recorded ({gaps.length})</strong>
+              <strong>Not recorded here ({gaps.length})</strong>
             </p>
             <ul className="v3-rules">
               {gaps.map((gap, idx) => (

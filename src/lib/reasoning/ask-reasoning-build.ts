@@ -119,8 +119,13 @@ function statementScanner(rows: ReasoningTerm[]) {
   });
   return (tokens: string[]) => {
     const candidates = new Set<number>();
-    for (const word of tokens) for (const i of byFirst.get(word) ?? []) candidates.add(i);
-    return scanTerms(tokens, [...candidates].sort((a, b) => a - b).map(i => terms[i]));
+    for (const word of tokens) {
+      const list = byFirst.get(word);
+      if (list) for (let k = 0; k < list.length; k++) candidates.add(list[k]);
+    }
+    if (!candidates.size) return [];
+    const ordered = candidates.size === 1 ? [terms[[...candidates][0]]] : [...candidates].sort((a, b) => a - b).map(i => terms[i]);
+    return scanTerms(tokens, ordered);
   };
 }
 
@@ -251,21 +256,33 @@ function headline(g: ArgumentGraph, resultId: string): string {
   return `${parts.join(", ")}${cohort && cohort.length <= 90 ? ` — ${cohort}` : ""}`;
 }
 
-export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly DecisionModel[], corpus: ReasoningCorpus): ReasoningAskIndex {
+export function buildReasoningAskIndex(
+  g: ArgumentGraph,
+  models: readonly DecisionModel[],
+  corpus: ReasoningCorpus,
+  opts: { cancer?: string } = {},
+): ReasoningAskIndex {
   const entity = (id: string) => corpus.get(id);
   const paperYear = new Map<string, number>();
   for (const p of corpus.kind("paper")) if (p.pmid && p.year) paperYear.set(String(p.pmid), p.year);
 
-  const claimsIn = [...g.claims.values()].filter((c) => SHOWN_KINDS.has(c.kind)).sort((a, b) => a.id.localeCompare(b.id));
+  const scopeCancer = opts.cancer;
+  const scopedModels = scopeCancer ? models.filter((m) => m.situation.cancer === scopeCancer) : models;
+  const claimsIn = [...g.claims.values()]
+    .filter((c) => SHOWN_KINDS.has(c.kind) && (!scopeCancer || c.situation.cancer === scopeCancer))
+    .sort((a, b) => a.id.localeCompare(b.id));
 
   /* ---------------------------------------------------------------- the drug vocabulary */
   const drugIds = new Set<string>();
-  for (const c of g.claims.values()) interventionDrugs([...c.intervention, ...c.comparator]).forEach((d) => drugIds.add(d));
-  for (const b of g.bindings.values()) {
-    const { intervention, comparator } = armsOf(b);
-    interventionDrugs([...intervention, ...comparator]).forEach((d) => drugIds.add(d));
+  const drugClaims = scopeCancer ? claimsIn : [...g.claims.values()];
+  for (const c of drugClaims) interventionDrugs([...c.intervention, ...c.comparator]).forEach((d) => drugIds.add(d));
+  if (!scopeCancer) {
+    for (const b of g.bindings.values()) {
+      const { intervention, comparator } = armsOf(b);
+      interventionDrugs([...intervention, ...comparator]).forEach((d) => drugIds.add(d));
+    }
   }
-  for (const m of models) for (const o of m.options) interventionDrugs(o.intervention).forEach((d) => drugIds.add(d));
+  for (const m of scopedModels) for (const o of m.options) interventionDrugs(o.intervention).forEach((d) => drugIds.add(d));
   const drugTerms = termRows("drug", [...drugIds].sort().map((id) => ({ id, phrases: phrasesOf(entity(id), id) })));
   // A drug with no usable term (a record the corpus lacks) is still matched by its id spelled out.
   const scanDrugs = statementScanner(drugTerms);
@@ -275,7 +292,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   // and the same cancer: an option's uncertainty about a different drug is not a question about this claim's evidence.
   const optionUncertainties = new Map<string, Set<string>>();
   const modelCited = new Set<string>();
-  for (const m of models) for (const o of m.options) {
+  for (const m of scopedModels) for (const o of m.options) {
     for (const id of o.uncertainties) modelCited.add(id);
     for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) {
       modelCited.add(a.claim);
@@ -389,7 +406,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   const comparisons: ReasoningComparison[] = [];
   const shownIds = new Set(claims.map((c) => c.id));
   const memo = combinationMemo();
-  for (const m of models) {
+  for (const m of scopedModels) {
     const byId = new Map(m.options.map((o) => [o.id, o]));
     const { pairs } = g.compareOptions(m, m.situation);
     // The phases an option applies to: a model can span adjuvant and first-line options (RCC), and a pair of options from
@@ -513,7 +530,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     ...comparisons.flatMap((c) => [...c.drugsA, ...c.drugsB, c.cancer]),
   ]).sort();
   for (const id of nameIds) names[id] = displayName(entity(id), id);
-  for (const m of models) names[m.id] = m.title;
+  for (const m of scopedModels) names[m.id] = m.title;
 
   const cited = new Set(claims.flatMap((c) => c.heads));
   const supersessions = [...supersessionByHead.values()].filter((s) => cited.has(s.headResultId)).sort((u, v) => u.headResultId.localeCompare(v.headResultId));

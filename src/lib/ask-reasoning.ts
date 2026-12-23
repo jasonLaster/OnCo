@@ -361,14 +361,19 @@ const singular = (t: string) => (t.length > 4 && t.endsWith("s") && !t.endsWith(
 type PreparedTerm = { tokens: string[]; kind: ReasoningTerm[1]; id: string; weak: 0 | 1 | 2 | 3; spelling?: string };
 type Prepared = {
   terms: Array<PreparedTerm>;
+  termsByFirst: Map<string, number[]>;
   /** Procedure, modality and biomarker topics, scanned on their own so a topic never hides a drug or a cancer. */
   topicTerms: Array<PreparedTerm>;
+  topicTermsByFirst: Map<string, number[]>;
   vocab: Map<string, ReasoningTerm[1]>;
   claimTokens: Map<string, Set<string>>;
   /** Each claim's tokens, stemmed, and every word of every lookup term: what a named study must be found in. */
   stems: Map<string, Set<string>>;
   termWords: Set<string>;
   byId: Map<string, ReasoningClaim>;
+  byCancer: Map<string, ReasoningClaim[]>;
+  byTrial: Map<string, ReasoningClaim[]>;
+  stemDfByCancer: Map<string, Map<string, number>>;
   superByHead: Map<string, ReasoningSupersession>;
   /** Each claim's statement and id as one normalised string with a space at both ends: what a study label is looked for in. */
   claimText: Map<string, string>;
@@ -376,26 +381,98 @@ type Prepared = {
   trialLabels: Map<string, string[][]>;
   /** The population strata a question can name, from the strata of the claims in the index. */
   stratumCues: StratumCue[];
+  tokensOfClaim: (c: ReasoningClaim) => Set<string>;
+  stemsOfClaim: (c: ReasoningClaim) => Set<string>;
+  textOfClaim: (c: ReasoningClaim) => string;
 };
 const prepared = new WeakMap<ReasoningAskIndex, Prepared>();
+
+function indexByFirstToken(terms: ReadonlyArray<PreparedTerm>): Map<string, number[]> {
+  const byFirst = new Map<string, number[]>();
+  const add = (word: string, i: number) => {
+    const list = byFirst.get(word);
+    if (list) list.push(i);
+    else byFirst.set(word, [i]);
+  };
+  terms.forEach(({ tokens }, i) => {
+    if (!tokens.length) return;
+    add(tokens[0], i);
+    if (tokens.length === 1) add(tokens[0] + "s", i);
+  });
+  return byFirst;
+}
+
+function scanTermsIndexed(tokens: readonly string[], terms: ReadonlyArray<PreparedTerm>, byFirst: ReadonlyMap<string, number[]>, used?: boolean[]): TermHit[] {
+  const candidates = new Set<number>();
+  for (const word of tokens) {
+    const list = byFirst.get(word);
+    if (list) for (let k = 0; k < list.length; k++) candidates.add(list[k]);
+  }
+  if (!candidates.size) return [];
+  const ordered = candidates.size === 1 ? [terms[[...candidates][0]]] : [...candidates].sort((a, b) => a - b).map((i) => terms[i]);
+  return scanTerms(tokens, ordered, used);
+}
 
 function prepare(index: ReasoningAskIndex): Prepared {
   let p = prepared.get(index);
   if (p) return p;
   const terms = preparedTerms(index.terms.filter((t) => t[1] !== "topic"));
   const topicTerms = preparedTerms(index.terms.filter((t) => t[1] === "topic"));
+  const termsByFirst = indexByFirstToken(terms);
+  const topicTermsByFirst = indexByFirstToken(topicTerms);
   const vocab = new Map<string, ReasoningTerm[1]>();
   for (const t of terms) vocab.set(`${t.kind}:${t.id}`, t.kind);
   const claimTokens = new Map<string, Set<string>>();
-  for (const c of index.claims) claimTokens.set(c.id, new Set(tokensOf(`${c.statement} ${c.id}`).filter((t) => !STOP.has(t)).map(singular)));
   const stems = new Map<string, Set<string>>();
-  for (const [id, set] of claimTokens) stems.set(id, new Set([...set].map(stem)));
+  const claimText = new Map<string, string>();
+  const tokensOfClaim = (c: ReasoningClaim) => {
+    let set = claimTokens.get(c.id);
+    if (!set) {
+      set = new Set(tokensOf(`${c.statement} ${c.id}`).filter((t) => !STOP.has(t)).map(singular));
+      claimTokens.set(c.id, set);
+    }
+    return set;
+  };
+  const stemsOfClaim = (c: ReasoningClaim) => {
+    let set = stems.get(c.id);
+    if (!set) {
+      set = new Set([...tokensOfClaim(c)].map(stem));
+      stems.set(c.id, set);
+    }
+    return set;
+  };
+  const textOfClaim = (c: ReasoningClaim) => {
+    let t = claimText.get(c.id);
+    if (t === undefined) {
+      t = ` ${normalise(`${c.statement} ${c.id}`)} `;
+      claimText.set(c.id, t);
+    }
+    return t;
+  };
   const termWords = new Set<string>();
   for (const t of index.terms) for (const w of t[0].split(" ")) termWords.add(singular(w));
-  const claimText = new Map(index.claims.map((c) => [c.id, ` ${normalise(`${c.statement} ${c.id}`)} `]));
   const trialLabels = new Map<string, string[][]>();
   for (const t of terms) if (t.kind === "trial") trialLabels.set(t.id, [...(trialLabels.get(t.id) ?? []), t.tokens]);
-  p = { terms, topicTerms, stems, termWords, vocab, claimTokens, claimText, trialLabels, stratumCues: stratumCuesOf(index.claims), byId: new Map(index.claims.map((c) => [c.id, c])), superByHead: new Map(index.supersessions.map((s) => [s.headResultId, s])) };
+  const byId = new Map<string, ReasoningClaim>();
+  const byCancer = new Map<string, ReasoningClaim[]>();
+  const byTrial = new Map<string, ReasoningClaim[]>();
+  for (const c of index.claims) {
+    byId.set(c.id, c);
+    const list = byCancer.get(c.cancer);
+    if (list) list.push(c);
+    else byCancer.set(c.cancer, [c]);
+    for (const tid of c.trials) {
+      const tlist = byTrial.get(tid);
+      if (tlist) tlist.push(c);
+      else byTrial.set(tid, [c]);
+    }
+  }
+  p = {
+    terms, termsByFirst, topicTerms, topicTermsByFirst, stems, termWords, vocab, claimTokens, claimText,
+    trialLabels, stratumCues: stratumCuesOf(index.claims), byId, byCancer, byTrial, stemDfByCancer: new Map(),
+    superByHead: new Map(index.supersessions.map((s) => [s.headResultId, s])),
+    tokensOfClaim, stemsOfClaim, textOfClaim,
+  };
   prepared.set(index, p);
   return p;
 }
@@ -656,7 +733,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   if (!tokens.length) return undefined;
 
   const used = new Array<boolean>(tokens.length).fill(false);
-  const hits = scanTerms(tokens, p.terms, used);
+  const hits = scanTermsIndexed(tokens, p.terms, p.termsByFirst, used);
   const drugs = new Set(hits.filter((h) => h.kind === "drug").map((h) => h.id));
   for (const id of namedIds) if (p.vocab.get(`drug:${id}`) === "drug") drugs.add(id);
   const cancers = new Set(hits.filter((h) => h.kind === "cancer").map((h) => h.id));
@@ -672,7 +749,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   for (const h of trialHits) {
     if (!h.weak) { trials.add(h.id); continue; }
     const verbatim = !!h.spelling && /[A-Z]/.test(h.spelling.slice(1)) && new RegExp(`(^|[^A-Za-z0-9])${h.spelling.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z0-9])`).test(question);
-    const own = index.claims.filter((c) => c.trials.includes(h.id));
+    const own = p.byTrial.get(h.id) ?? [];
     const corroborated = own.some((c) => c.drugs.some((d) => drugs.has(d)) || cancers.has(c.cancer));
     if (h.weak === 3) { if (corroborated) trials.add(h.id); continue; }
     if (verbatim || corroborated || (h.weak === 1 && (clinicalCue || endpointHintsIn(tokens)))) trials.add(h.id);
@@ -700,7 +777,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // Topics: the procedures, radiotherapy schedules, monitoring strategies and biomarkers the question names. They carry a
   // question that names no drug and no trial, but only when it names a cancer (or the topic belongs to one cancer alone)
   // and says what it asks of the evidence; a question about how a thing is done is never matched.
-  const topicHits = scanTerms(tokens, p.topicTerms).filter((h) => h.len > 1 || !TOPIC_WORD_CONTEXT[tokens[h.at]] || TOPIC_WORD_CONTEXT[tokens[h.at]].test(text));
+  const topicHits = scanTermsIndexed(tokens, p.topicTerms, p.topicTermsByFirst).filter((h) => h.len > 1 || !TOPIC_WORD_CONTEXT[tokens[h.at]] || TOPIC_WORD_CONTEXT[tokens[h.at]].test(text));
   const topics = new Set(topicHits.map((h) => h.id));
   const topicWords = new Set(topicHits.flatMap((h) => tokens.slice(h.at, h.at + h.len)));
   if (!cancers.size && !otherCancer && topics.size) {
@@ -713,11 +790,11 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const D = [...drugs], T = [...trials], C = [...cancers];
   // What the question's own cancer says is all a question about a topic is read against, so the card is the same whether the
   // index holds the claims of every cancer or only of that one (see `selectReasoningShards`).
-  const inCancers = index.claims.filter((c) => !C.length || cancers.has(c.cancer));
+  const inCancers = !C.length ? index.claims : C.length === 1 ? (p.byCancer.get(C[0]) ?? []) : index.claims.filter((c) => cancers.has(c.cancer));
   // A study the question names that the index has never heard of (c-TRAK TN) is not answered by claims about its topic.
   // Only a part written as a name counts ("TRAK" in c-TRAK, "ctDNA"); "guided" in ctDNA-guided is a word.
   const studyWords = (question.match(/[A-Za-z0-9]+/g) ?? []).filter((w) => /[A-Z]/.test(w) && (w.match(/[A-Z0-9]/g) ?? []).length >= 2);
-  const unknownStudy = topics.size > 0 && studyWords.some((w) => tokensOf(w).some((t) => t.length >= 4 && !/^\d+$/.test(t) && !GENERIC_NAMES.has(t) && !p.termWords.has(singular(t)) && !inCancers.some((c) => p.claimTokens.get(c.id)?.has(singular(t)))));
+  const unknownStudy = topics.size > 0 && studyWords.some((w) => tokensOf(w).some((t) => t.length >= 4 && !/^\d+$/.test(t) && !GENERIC_NAMES.has(t) && !p.termWords.has(singular(t)) && !inCancers.some((c) => p.tokensOfClaim(c).has(singular(t)))));
   // A question about "me" is about one person's choice, which a card of what the trials found does not answer.
   const personal = /\b(?:i|me|my|mine|myself|i m|i ve|i d|i ll)\b/.test(text);
   const topicAsked = topics.size > 0 && C.length > 0 && TOPIC_CUE.test(text) && !LOGISTICS.test(text) && !unknownStudy && !personal;
@@ -781,7 +858,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // that name, not the ones that carry only its sibling's.
   const namedLabels = trialHits.filter((h) => trials.has(h.id)).map((h) => ({ id: h.id, own: ` ${tokens.slice(h.at, h.at + h.len).join(" ")} ` }));
   const foreignLabel = (c: ReasoningClaim) => {
-    const text = p.claimText.get(c.id) ?? "";
+    const text = p.textOfClaim(c);
     return namedLabels.some(({ id, own }) => c.trials.includes(id) && !text.includes(own)
       && (p.trialLabels.get(id) ?? []).some((l) => {
         // Another name of the record (KEYNOTE-024), not another spelling of the one asked about (B-51, B51, NSABP B-51).
@@ -795,17 +872,29 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // How many of the claims of the question's cancer say each word: a word few of them say tells claims apart.
   let stemCounts: Map<string, number> | undefined;
   const stemDf = () => {
-    if (!stemCounts) { stemCounts = new Map(); for (const c of inCancers) for (const t of p.stems.get(c.id) ?? []) stemCounts.set(t, (stemCounts.get(t) ?? 0) + 1); }
+    if (!stemCounts) {
+      if (C.length === 1) {
+        stemCounts = p.stemDfByCancer.get(C[0]);
+        if (!stemCounts) {
+          stemCounts = new Map();
+          for (const c of inCancers) for (const t of p.stemsOfClaim(c)) stemCounts.set(t, (stemCounts.get(t) ?? 0) + 1);
+          p.stemDfByCancer.set(C[0], stemCounts);
+        }
+      } else {
+        stemCounts = new Map();
+        for (const c of inCancers) for (const t of p.stemsOfClaim(c)) stemCounts.set(t, (stemCounts.get(t) ?? 0) + 1);
+      }
+    }
     return stemCounts;
   };
   const questionStems = new Set([...content].filter((t) => !topicWords.has(t)).map(stem));
   // "How close to the nipple" asks about distance.
   if (/\bhow (?:close|far)\b/.test(text)) questionStems.add(stem("distance"));
   const nodalResponse = /\b(?:nod\w*|axilla\w*)\b.*\b(?:clear\w*|response|negative|downstag\w*)\b|\b(?:ypn0|ycn0)\b/.test(text) && /\b(?:chemo\w*|neoadjuvant|preoperative|systemic)\b/.test(text);
-  const rawOverlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (ct.has(t)) n++; return n; };
+  const rawOverlap = (c: ReasoningClaim) => { const ct = p.tokensOfClaim(c); let n = 0; for (const t of content) if (ct.has(t)) n++; return n; };
   const overlap = (c: ReasoningClaim) => Math.min(rawOverlap(c), 3);
   // A shared word that is not itself a word for harms: "radiotherapy" in "is olaparib safe with radiotherapy", not "side effects".
-  const specificOverlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (!HARM_WORDS.has(t) && ct.has(t)) n++; return n; };
+  const specificOverlap = (c: ReasoningClaim) => { const ct = p.tokensOfClaim(c); let n = 0; for (const t of content) if (!HARM_WORDS.has(t) && ct.has(t)) n++; return n; };
   const endpointMatch = (c: ReasoningClaim) => endpointHints.size > 0 && c.endpoints.some((e) => endpointHints.has(e));
 
   /* comparisons: two or more named drugs, one on each side of a pair of options */
@@ -858,8 +947,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   // A question about a neoadjuvant regimen is about the claims that hold before surgery, not the ones that span or follow it.
   const neoOriented = (neoadjuvant || backbone) && !adjuvant && !residual;
   const asksQuality = /\b(?:quality|qol|life|patient reported|prom|proms)\b/.test(text);
-  for (const c of index.claims) {
-    if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c) || !stratumOk(c) || foreignLabel(c)) continue;
+  for (const c of inCancers) {
+    if (!receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c) || !stratumOk(c) || (namedLabels.length > 0 && foreignLabel(c))) continue;
     const drugHits = D.filter((d) => c.drugs.includes(d)).length;
     const trialHit = T.some((t) => c.trials.includes(t));
     // Three or more drugs ("capecitabine or pembrolizumab or olaparib"): a claim about two of them speaks to the choice.
@@ -894,7 +983,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       const exactTopics = claimTopics.filter((t) => topics.has(t));
       const primaryExact = exactTopics.filter((t) => !CONTEXT_TOPICS.has(t)).length;
       let rare = 0;
-      for (const t of questionStems) if (p.stems.get(c.id)?.has(t)) rare += Math.log(inCancers.length / (stemDf().get(t) ?? 1));
+      for (const t of questionStems) if (p.stemsOfClaim(c).has(t)) rare += Math.log(inCancers.length / (stemDf().get(t) ?? 1));
       const unasked = claimTopics.filter((t) => !topics.has(t) && !questionFamilies.includes(familyOf(t)));
       score += 1.5 + 3 * Math.min(primaryExact, 2) + 0.75 * Math.min(exactTopics.length - primaryExact, 2) - Math.min(1.5, 0.5 * unasked.filter((t) => !CONTEXT_TOPICS.has(t)).length + 0.25 * unasked.filter((t) => CONTEXT_TOPICS.has(t)).length) + Math.min(4, rare / 3);
       // After neoadjuvant chemotherapy with the nodes cleared: the claims about that setting, not the ones about surgery first.

@@ -611,7 +611,7 @@ const knownDefects = new Set([
 
 export function runRealWorldEval() {
   const g = argumentGraph();
-  const index = buildReasoningAskIndex(g, decisionModels, graph() as unknown as ReasoningCorpus);
+  const index = buildReasoningAskIndex(g, decisionModels, graph() as unknown as ReasoningCorpus, { cancer: "breast-cancer" });
   const context = corpusLineageContext(g);
   const candidates = [...g.claims.values()].filter(c => c.situation.cancer === "breast-cancer");
   const gaps = new Set(g.citeClosure().map(x => x.claim));

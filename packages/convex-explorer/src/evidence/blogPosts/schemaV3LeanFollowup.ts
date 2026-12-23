@@ -62,7 +62,7 @@ Schema v3 defines rich metadata on every paper result, but most of the 3,479 pap
 
 We also enforce a strict visibility boundary in the [per-paper sidecars](https://github.com/jasonLaster/OnCo/tree/main/src/data/v3-backfill): **only \`quoted\` values are applied and shown to readers. Values marked \`inferred\` stay stored in the sidecar file and are not applied.**
 
-Across 3,479 papers (0 conversion failures), comparing prod before the backfill (21 December) against prod after, the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus 11,441 of 11,441 quoted baseline rows across 1,086 papers.
+Across 3,479 papers (0 conversion failures), comparing prod before the backfill (21 December) against prod after, the backfill produced **69,352 stored sidecar values across 1,718 paper files**: **25,294 quoted** and **44,058 inferred** (43,213 of those inferred values would fill an empty cell if applied, but remain hidden). Readers currently see 13,613 of 13,853 quoted field values plus all 11,441 quoted baseline rows across 1,086 papers.
 
 | Field | What it captures | Denominator | Before | Visible in prod | Quoted sidecar | Rule fill | Inferred only (not shown) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |

@@ -1244,12 +1244,7 @@ export function statementNumbers(text: string, knownTrialNames?: readonly string
  * context and verified table contextHeader, with numbers written in words read as digits) and the unit a per-unit
  * estimate is per, in its premises' statements, in its quotes, and in its recorded searches (`found` and `reading`).
  */
-const allowedNumbersCache = new WeakMap<ArgumentGraph, WeakMap<Claim, Set<string>>>();
-
 export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
-  let byClaim = allowedNumbersCache.get(g);
-  const hit = byClaim?.get(claim);
-  if (hit) return hit;
   const out = new Set<string>();
   // A statement may print a figure with either sign: "-4.1 points" and "4.1 points lower" are one estimate.
   const put = (n: number) => { for (const x of n === 0 ? [n] : [n, -n]) for (const f of [String(x), x.toFixed(1), x.toFixed(2)]) out.add(f); };
@@ -1275,8 +1270,6 @@ export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
   }
   for (const p of claim.premises) { const pc = g.claims.get(p); if (pc) statementNumbers(pc.statement).forEach(put); }
   for (const s of claim.searches) { put(s.found); statementNumbers(numericText(s.reading)).forEach(put); }
-  if (!byClaim) allowedNumbersCache.set(g, (byClaim = new WeakMap()));
-  byClaim.set(claim, out);
   return out;
 }
 

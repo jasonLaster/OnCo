@@ -375,7 +375,7 @@ export function formatSpecValue(path: string, value: Json, spec?: Fields): strin
   if (path.startsWith("diseaseGates.otherCriteria[")) {
     if (!hasOnlyKnownKeys(obj, new Set(["criterion", "requirement", "text"]))) return null;
     const req = typeof obj.requirement === "string" ? obj.requirement : "";
-    const crit = typeof obj.criterion === "string" ? obj.criterion.trim() : "";
+    const crit = typeof obj.criterion === "string" ? obj.criterion.trim().replace(/^[*•]\s+/, "") : "";
     if (!req || !crit) return null;
     // Never render "Excluded: No ..." which would invert the criterion's meaning.
     if (req === "excluded" && LEADING_NEGATED_EXCLUSION.test(crit)) return null;

@@ -29,7 +29,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "schema-v3-backfill-and-lean-certificates",
     title: "From Refutation Audit to Advisory Lean 4 Certificates: Schema v3, Backfill, and What Did Not Work",
     summary:
-      "A follow-up to our Claude Conjecture 01 post: unifying Schema v3 across evals, Ask and Explorer (and the paired eval that missed its floor), backfilling 1,718 papers, staging scripted trial specs, checking all 77 decision models with advisory Lean 4 certificates (R1 to R11), a scratch eligibility proof, first results on the 437-claim search queue, and how we track parallel workstreams in the portfolio app.",
+      "A follow-up to our Claude Conjecture 01 post: unifying Schema v3, backfilling 1,718 papers, checking all 77 decision models with advisory Lean 4 certificates, and testing a cheaper refutation search pipeline, plus the misses, limits, and how we track parallel workstreams.",
     source: "OnCo",
     date: "2026-12-22",
     href: "/blog/schema-v3-backfill-and-lean-certificates",

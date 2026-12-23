@@ -368,6 +368,8 @@ describe("SSR handler & renderer", () => {
     // Both architecture SVG diagrams render instead of raw fenced blocks.
     expect(blogPost.html).toContain('class="blog-diagram"');
     expect(blogPost.html).not.toContain("language-diagram:");
+    expect(blogPost.html).toContain('class="blog-outline"');
+    expect(blogPost.html).toContain('href="#1-deep-dive-into-claude-conjecture-01"');
 
     const novogaiaPost = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/blog/novogaia-gaia-id-benchmarking-calibration-lessons",
@@ -385,6 +387,7 @@ describe("SSR handler & renderer", () => {
     expect(novogaiaPost.html).toContain('class="katex-display"');
     expect(novogaiaPost.html).not.toContain("katex-error");
     expect(novogaiaPost.html).not.toContain("$$");
+    expect(novogaiaPost.html).toContain('class="blog-outline"');
 
     const followupPost = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/blog/schema-v3-backfill-and-lean-certificates",
@@ -404,6 +407,8 @@ describe("SSR handler & renderer", () => {
     expect(followupPost.html).not.toContain("$$");
     expect(followupPost.html).toContain('class="blog-diagram"');
     expect(followupPost.html).not.toContain("language-diagram:");
+    expect(followupPost.html).toContain('class="blog-outline"');
+    expect(followupPost.html).toContain('href="#1-schema-v3-one-shape-across-surfaces-and-a-paired-eval-miss"');
 
     const blogMissing = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/blog/does-not-exist",

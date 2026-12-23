@@ -1,16 +1,16 @@
-export const SCHEMA_V3_LEAN_FOLLOWUP_BODY = `In [our previous post](/blog/claude-conjecture-lean-refutation-audit), we borrowed the structure of \`claude-conjecture-01\` to build a deterministic refutation audit into OnCo's reasoning kernel. That piece ended with two open bets: unifying the corpus around Schema v3 so cross-study checks have typed inputs to read, and testing whether Lean 4 can verify derivations over OnCo's argument graph rather than leaving every invariant to sampled unit tests.
+export const SCHEMA_V3_LEAN_FOLLOWUP_BODY = `In [our previous post](/blog/claude-conjecture-lean-refutation-audit), we borrowed the structure of \`claude-conjecture-01\` to build a deterministic refutation audit into OnCo's reasoning kernel. That piece ended with two bets: unifying the corpus under Schema v3 so cross-study checks have typed inputs, and testing whether Lean 4 can verify derivations over OnCo's argument graph instead of relying only on sampled tests.
 
-Over the following two days we built both, ran the first backfill and trial-spec pipelines, tried a cheaper way to search the 437-claim refutation queue, and tested a small Lean 4 proof of eligibility monotonicity. Several parts worked cleanly. Others missed their targets or exposed limits that were not obvious on paper.
+Over the next two days we built both. We also ran the first backfill and trial-spec pipelines, tested a cheaper way to search the 437-claim refutation queue, and tried a small Lean 4 proof of eligibility monotonicity. Several parts worked cleanly. Others missed their targets or exposed limits that were not obvious on paper.
 
-This follow-up reports what we shipped, what stayed experimental, and what did not work:
+Here is what shipped, what stayed experimental, and what did not work:
 
-1. **Schema v3 in production and a paired evaluation that failed its pass rule.**
-2. **Backfilling v3 fields across 1,718 papers**, where most stored values remain inferred and hidden from readers.
-3. **Scripted trial protocol specs**, which are still partial, gated, and not yet served to readers.
-4. **Advisory Lean 4 argument certificates (v1 to v2)** checking rules R1 to R11 across all 77 decision models, alongside an independent Python checker.
-5. **A scratch Lean 4 eligibility probe** that matched TypeScript on 16,896 synthetic checks and exposed why naive field-addition monotonicity is false.
+1. **Schema v3 in prod**, and a before-and-after evaluation that failed its pass rule.
+2. **Backfilling 1,718 papers**, where most stored values are inferred and kept hidden from readers.
+3. **Scripted trial protocol specs**, still partial, gated, and not yet served to readers.
+4. **Advisory Lean 4 argument certificates (v1 to v2)** checking rules R1 to R11 across all 77 decision models alongside an independent Python checker.
+5. **A scratch Lean 4 eligibility probe** that matched TypeScript on 16,896 checks and showed why naive field-addition monotonicity is false.
 6. **A first search experiment on the 437-claim queue**, where paper maps failed to find contrary studies and no tested claim was contradicted on its own terms.
-7. **An aside on how we coordinate all of this:** workstream managers, milestone tracking, and the portfolio view at [/ops/workstreams](/ops/workstreams).
+7. **An aside on coordination:** workstream managers, milestone tracking, and the public portfolio view at [/ops/workstreams](/ops/workstreams).
 
 ---
 
@@ -22,7 +22,9 @@ The goal of Schema v3 was to stop maintaining separate ad hoc representations of
 - **[Protocol specifications](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/protocol-spec.ts):** typed eligibility criteria, biomarker positivity rules, directional therapy washouts, and organ-function bounds.
 - **[Decision gates](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/decision-gate.ts):** pivotal protocol or situation conditions attached to claims that can flip a decision branch.
 
-Those shapes are now read by three consumers: [corpus consistency evaluations](https://github.com/jasonLaster/OnCo/blob/main/scripts/reasoning/eval-corpus-consistency.ts), [production Ask](https://github.com/jasonLaster/OnCo/blob/main/src/lib/ask-result-registries.ts), and the [Explorer](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-mirror/src/explorer-sync.ts). During the hosted sync to prod, 11,742 ordinal result keys were migrated to content IDs with zero conflicts, bringing six-kind index parity from 71 legacy slice differences to 0 across 178,215 rows, and publishing 61,644 stored facet signatures across 2,925 PMIDs plus 749 protocol summaries across 711 trials.
+Those shapes are now read by three consumers: [corpus consistency evaluations](https://github.com/jasonLaster/OnCo/blob/main/scripts/reasoning/eval-corpus-consistency.ts), [production Ask](https://github.com/jasonLaster/OnCo/blob/main/src/lib/ask-result-registries.ts), and the [Explorer](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-mirror/src/explorer-sync.ts).
+
+During the hosted sync to prod, 11,742 ordinal result keys were migrated to content IDs with zero conflicts. That brought six-kind index parity from 71 legacy slice differences down to 0 across 178,215 rows, and published 61,644 stored facet signatures across 2,925 PMIDs plus 749 protocol summaries across 711 trials.
 
 ### Where the paired evaluation failed
 
@@ -44,10 +46,10 @@ Across the full 100 rows (as-run and re-scored under the constant tip grader), p
 
 Diagnosing all 10 pass-to-fail flips showed two different lessons:
 
-1. **Six flips were grading artefacts, and four were real answer defects without an identified schema regression.** Two were label-distance regex failures where a markdown table separated a ratio from its header by more than 50 characters; three were citation allowlist rejections on real PMIDs or NCTs visible in search results; one matched a negated phrase ("rather than as independent confirmation"). The remaining four were real omissions or wrong source selections, though none traced to a Schema v3 data change between the before and after snapshots.
+1. **Six flips were grading artefacts, and four were real answer defects without an identified schema regression.** Of the six artefacts, two were regex distance failures where a markdown table put more than 50 characters between a ratio and its header; three were citation allowlist rejections on real PMIDs or NCTs visible in search results; and one matched a negated phrase ("rather than as independent confirmation"). The remaining four were real omissions or wrong source selections, though none traced to a Schema v3 data change between the before and after snapshots.
 2. **Schema validation did not guarantee retrieval wiring.** Inspecting the tool paths showed that neither eval arm could actually reach the new flagship \`ProtocolSpec\` records, and the serialised argument graph had zero claims with non-empty \`decisionGates\`. Exporting typed gates alongside claims was not enough; they were never attached to the claims returned by the tools.
 
-The recorded FAIL stands. We tightened the strict offline grader rule afterwards (an off-list ID counts only when the model explicitly requested that study, lifting \`core\` after-pass from 14/48 to 19/48 in offline regrading), but the larger lesson was operational: a schema migration is only real once the retrieval tools return the new fields and an end-to-end eval proves readers use them.
+The recorded FAIL stands. Tightening the strict offline grader afterwards (so an off-list ID counts only when the model explicitly requested that study) lifted \`core\` after-pass from 14/48 to 19/48. The larger lesson was operational: a schema migration is only real once the retrieval tools return the new fields and an end-to-end eval proves readers use them.
 
 ---
 
@@ -89,7 +91,12 @@ Two honest observations stand out from this census:
 
 ## 3. Trial Protocol Specs: Partial, Gated, and Not Served Yet
 
-To populate \`ProtocolSpec\` and \`DecisionGate\` beyond hand-authored flagships, we built a separate [scripted pipeline](https://github.com/jasonLaster/OnCo/tree/main/scripts/trial-specs). [Deterministic code](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/limits.ts) copies whole eligibility criteria from ClinicalTrials.gov records when a trial's criteria apply uniformly across arms; [a model reader](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/extract.ts) extracts typed organ, biomarker, stage, and washout bounds from the registry record and one linked paper; [narrowing gates](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/narrows.ts) drop values that omit exceptions or reverse polarity; and [Claude Sonnet 5.6](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/grade.ts) audits every model-read value plus a sample of code-copied values against a **2% serious-error (P1) stop rule**.
+To populate \`ProtocolSpec\` and \`DecisionGate\` beyond hand-authored flagships, we built a separate [scripted pipeline](https://github.com/jasonLaster/OnCo/tree/main/scripts/trial-specs) with four stages:
+
+1. **Copy:** [deterministic code](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/limits.ts) copies whole eligibility criteria from ClinicalTrials.gov whenever a trial's criteria apply uniformly across arms.
+2. **Read:** [a model reader](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/extract.ts) extracts typed organ, biomarker, stage, and washout bounds from the registry record and one linked paper.
+3. **Gate:** [narrowing gates](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/narrows.ts) drop values that omit exceptions or reverse polarity.
+4. **Audit:** [Claude Sonnet 5.6](https://github.com/jasonLaster/OnCo/blob/main/scripts/trial-specs/grade.ts) audits every model-read value plus a sample of code-copied values against a **2% serious-error (P1) stop rule**.
 
 Across three waves so far, the pipeline has processed **1,130 trials** (Wave 1: 250, Wave 2: 500, Wave 3: partial 380 of 1,000 before pausing partway through):
 
@@ -146,7 +153,7 @@ $$
 
 - **R7 (ledger arithmetic):** every claim's tier equals \`start\` minus the sum of its nonnegative downgrade \`steps\`, floored at \`very-low\` (and an \`untested\` start must stay \`untested\` with zero steps).
 - **R8 (search invariance on this edition):** regrading in a separate graph with recorded searches removed yields the exact same tier for every claim.
-- **R9 (both directions of \`supported\`):** a branch is \`supported\` if and only if eligibility is \`applies\`, the strongest argument for and strongest effect argument for are each at least \`moderate\`, the strongest argument against is strictly weaker, the open defeater count is zero, and the supporting premise closure contains no contradicted claim.
+- **R9 (both directions of \`supported\`):** a branch is \`supported\` if and only if all five conditions hold: eligibility is \`applies\`, the strongest argument for (and strongest effect argument for) is at least \`moderate\`, the strongest argument against is strictly weaker, there are zero open defeaters, and no claim in the supporting premise closure is contradicted.
 - **R10 (dominance witnesses):** every dominance edge $(a, b)$ is backed by a head-to-head comparison containing at least one effect claim cited by one of the two options.
 - **R11 (acyclic supersession):** across an edition-wide table of \`supersedes\` links, every predecessor sits at a strictly earlier index. Lean's theorem \`cuts_acyclic\` proves by induction on \`CutPath\` that every nonempty path strictly increases index, ruling out cycles.
 
@@ -206,7 +213,9 @@ Three findings stood out, two of them negative:
 
 1. **No tested claim was contradicted on its own terms.** Almost every useful find was a near neighbour, such as a different drug in the same class failing in the same disease, rather than a direct refutation of the claim's exact comparison.
 2. **Search depth, not abstract reading, was the bottleneck.** Only 21 of the 55 useful results were found by both methods. Every single one of the 18 results that only the Sonnet worker found was never placed in front of the abstract reader at all: 5 sat between ranks 61 and 150 on the PubMed candidate list, and most of the rest were retrospective or very recent papers.
-3. **Existing paper maps did not work for finding contrary studies.** Testing 30 graded author-stated conflict pairs ("our result conflicts with study X") yielded only 6 useful results and **0 of 13** on queued claims; testing 50 graded "no significant difference" pairs on the same drug and cancer yielded only 4 useful results. Where paper maps *did* look useful was a different job entirely: checking a claim against its own paper for an unmentioned missed primary endpoint. Code checked 1,632 claims and flagged 42 from 28 papers; reading 16 of those turned up about 5 worth fixing (such as \`aml-morpho-rfs-detected\`, which reports a subgroup favouring gilteritinib without noting that the overall primary endpoint narrowly missed at $P = 0.0518$, and \`p51-ino-pfs\`, which reports progression benefit without noting that overall survival missed its planned threshold).
+3. **Existing paper maps did not work for finding contrary studies.** Grading 30 author-stated conflict pairs ("our result conflicts with study X") yielded only 6 useful results and **0 of 13** on queued claims. Grading 50 "no significant difference" pairs on the same drug and cancer yielded only 4 useful results.
+
+Where paper maps *did* look useful was a different job: checking a claim against its own paper for an unmentioned missed primary endpoint. Code checked 1,632 claims and flagged 42 from 28 papers. Reading 16 of those turned up about 5 worth fixing, including \`aml-morpho-rfs-detected\` (reports a subgroup favouring gilteritinib without noting that the overall primary endpoint narrowly missed at $P = 0.0518$) and \`p51-ino-pfs\` (reports progression benefit without noting that overall survival missed its planned threshold).
 
 ### Limits of the search experiment
 
@@ -236,9 +245,9 @@ The setup has clear limits today. Detailed milestone files are only wired for th
 
 Looking back at the roadmap from our previous post, the picture is much clearer and more grounded:
 
-- **Done and live:** Schema v3 unifies paper results, protocol specs, and decision gates across evals, Ask, and Explorer; 1,718 paper backfill sidecars are checked and committed (with inferred values kept separate from quoted ones); and an advisory Lean 4 + Python certificate workflow verifies rules R1 to R11 across all 77 decision models on every relevant change.
-- **Proved feasible as a scratch probe, not yet integrated:** Formalising normalised three-valued eligibility in Lean matched TypeScript on 16,896 cases and identified the exact exception class (implicit omitted-stage defaults) that blocks naive raw-record monotonicity.
-- **Still open:** Raising visible backfill coverage where papers do not print fields verbatim, finishing Wave 3 of scripted trial specs and bringing paper-quoted model values under the 2% error bar before serving them, widening the Lean certificate to recompute gaps from typed inputs instead of trusting the exporter's gap list, and running the deeper candidate search across all 275 comparisons in the refutation queue with human spot-checks.
+- **Done and live:** Schema v3 unifies paper results, protocol specs, and decision gates across evals, Ask, and Explorer. 1,718 paper backfill sidecars are checked and committed (with inferred values kept separate from quoted ones), and an advisory Lean 4 + Python certificate workflow verifies rules R1 to R11 across all 77 decision models on every relevant change.
+- **Proved feasible as a scratch probe, not yet integrated:** Formalising normalised three-valued eligibility in Lean matched TypeScript on 16,896 cases and pinned down the exact exception class (implicit omitted-stage defaults) that blocks naive raw-record monotonicity.
+- **Still open:** Raising visible backfill coverage where papers do not print fields verbatim; finishing Wave 3 of scripted trial specs and bringing paper-quoted model values under the 2% error bar before serving them; widening the Lean certificate to recompute gaps from typed inputs instead of trusting the exporter's gap list; and running the deeper candidate search across all 275 comparisons in the refutation queue with human spot-checks.
 
 Formal proofs in Lean have already earned their keep on OnCo as an advisory tripwire over derivation rules. The harder part remains what it always was: faithfully extracting structured clinical facts from messy papers and verifying that the retrieval path actually puts them in front of the reader.
 `;

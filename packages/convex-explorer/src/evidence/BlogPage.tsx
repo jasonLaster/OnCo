@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -216,63 +217,185 @@ function LeanCertPipelineDiagram() {
   );
 }
 
+interface OutlineItem {
+  id: string;
+  level: 2 | 3;
+  label: string;
+}
+
+function stripInlineMarkdown(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\\([\\`*_{}[\]()#+\-.!])/g, "$1")
+    .replace(/\s+#*$/, "")
+    .trim();
+}
+
+function slugifyHeading(label: string): string {
+  const base = label
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return base || "section";
+}
+
+function nextUniqueSlug(base: string, counts: Map<string, number>): string {
+  const n = (counts.get(base) ?? 0) + 1;
+  counts.set(base, n);
+  return n === 1 ? base : `${base}-${n}`;
+}
+
+function extractOutline(body: string): OutlineItem[] {
+  const items: OutlineItem[] = [];
+  const counts = new Map<string, number>();
+  let inFence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = /^(#{2,3})\s+(.+)$/.exec(line);
+    if (!match) continue;
+    const level = match[1]!.length as 2 | 3;
+    const label = stripInlineMarkdown(match[2]!);
+    if (!label) continue;
+    items.push({ id: nextUniqueSlug(slugifyHeading(label), counts), level, label });
+  }
+  return items;
+}
+
+function nodeText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(nodeText).join("");
+  if (node && typeof node === "object" && "props" in node) {
+    return nodeText((node as { props?: { children?: ReactNode } }).props?.children);
+  }
+  return "";
+}
+
 function BlogArticle({ post }: { post: BlogPost }) {
+  const body = post.body ?? "";
+  const outline = extractOutline(body);
+  const [activeId, setActiveId] = useState<string>(outline[0]?.id ?? "");
+
+  useEffect(() => {
+    setActiveId(outline[0]?.id ?? "");
+    if (typeof window === "undefined" || !("IntersectionObserver" in window) || outline.length === 0) return;
+    const elements = outline
+      .map(item => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const firstVisible = outline.find(item => visible.has(item.id));
+        if (firstVisible) setActiveId(firstVisible.id);
+      },
+      { rootMargin: "-80px 0px -65% 0px", threshold: 0 },
+    );
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [post.slug]);
+
+  const headingCounts = new Map<string, number>();
+  const headingId = (children: ReactNode) => nextUniqueSlug(slugifyHeading(nodeText(children)), headingCounts);
+
   return (
     <div className="shell blog-article-page">
       <a className="blog-back" href="/blog">
         ← Blog
       </a>
-      <article className="blog-article">
-        <header className="blog-article-head">
-          <div className="blog-meta">
-            <span>{post.kind}</span>
-            <span aria-hidden="true">·</span>
-            <span>{post.source}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
-          </div>
-          <h1>{post.title}</h1>
-          <p className="blog-lead">{post.summary}</p>
-        </header>
-        <div className="blog-prose">
-          <Markdown
-            remarkPlugins={[remarkGfm, remarkMath]}
-            rehypePlugins={[rehypeKatex]}
-            components={{
-              table: ({ children }) => (
-                <div className="blog-table-wrap">
-                  <table tabIndex={0}>{children}</table>
-                </div>
-              ),
-              a: ({ href, children }) =>
-                href && /^https?:\/\//.test(href) ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {children}
-                  </a>
-                ) : (
-                  <a href={href}>{children}</a>
+      <div className="blog-article-layout">
+        <article className="blog-article">
+          <header className="blog-article-head">
+            <div className="blog-meta">
+              <span>{post.kind}</span>
+              <span aria-hidden="true">·</span>
+              <span>{post.source}</span>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+            </div>
+            <h1>{post.title}</h1>
+            <p className="blog-lead">{post.summary}</p>
+          </header>
+          {outline.length > 0 && (
+            <details className="blog-outline-mobile">
+              <summary>On this page</summary>
+              <ol>
+                {outline.map(item => (
+                  <li key={item.id} className={item.level === 3 ? "is-sub" : undefined}>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          <div className="blog-prose">
+            <Markdown
+              remarkPlugins={[remarkGfm, remarkMath]}
+              rehypePlugins={[rehypeKatex]}
+              components={{
+                h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
+                h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
+                table: ({ children }) => (
+                  <div className="blog-table-wrap">
+                    <table tabIndex={0}>{children}</table>
+                  </div>
                 ),
-              pre: ({ children }) => {
-                const child = Array.isArray(children) ? children[0] : children;
-                if (
-                  child &&
-                  typeof child === "object" &&
-                  "props" in child &&
-                  typeof (child as { props?: { className?: string } }).props?.className === "string"
-                ) {
-                  const cls = (child as { props: { className: string } }).props.className;
-                  if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
-                  if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
-                  if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
-                }
-                return <pre>{children}</pre>;
-              },
-            }}
-          >
-            {post.body ?? ""}
-          </Markdown>
-        </div>
-      </article>
+                a: ({ href, children }) =>
+                  href && /^https?:\/\//.test(href) ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {children}
+                    </a>
+                  ) : (
+                    <a href={href}>{children}</a>
+                  ),
+                pre: ({ children }) => {
+                  const child = Array.isArray(children) ? children[0] : children;
+                  if (
+                    child &&
+                    typeof child === "object" &&
+                    "props" in child &&
+                    typeof (child as { props?: { className?: string } }).props?.className === "string"
+                  ) {
+                    const cls = (child as { props: { className: string } }).props.className;
+                    if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
+                    if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
+                    if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
+                  }
+                  return <pre>{children}</pre>;
+                },
+              }}
+            >
+              {body}
+            </Markdown>
+          </div>
+        </article>
+        {outline.length > 0 && (
+          <aside className="blog-outline" aria-label="On this page">
+            <div className="blog-outline-title">On this page</div>
+            <ol>
+              {outline.map(item => (
+                <li key={item.id} className={item.level === 3 ? "is-sub" : undefined}>
+                  <a href={`#${item.id}`} aria-current={activeId === item.id ? "location" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
+      </div>
     </div>
   );
 }

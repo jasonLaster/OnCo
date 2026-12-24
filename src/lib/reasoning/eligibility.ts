@@ -298,6 +298,113 @@ export function withoutIndeterminateLite<P extends SituationLite>(patient: P, op
   return out;
 }
 
+const LOCAL_PHASES = ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant", "primary-prevention"];
+const SPREAD_PHASES = ["metastatic-first-line", "metastatic-later-line", "metastatic-maintenance"];
+const RESECTED_PHASES = ["adjuvant-after-primary-surgery", "extended-adjuvant"];
+
+/** Families whose stage IV means distant spread. Elsewhere it can be local: head and neck IVA, cervical IVA. */
+const STAGE_IV_IS_SPREAD = ["breast-cancer", "nsclc", "sclc", "prostate", "colorectal"];
+
+/** Diagnoses that themselves state spread, or (prostate) that the first local treatment choice is behind the patient. */
+const SPREAD_DIAGNOSES = [
+  "tnbc-metastatic", "her2-low-metastatic-breast-cancer", "her2-positive-breast-brain-metastases", "hr-positive-metastatic-post-cdk46",
+  "prostate-mhspc", "prostate-mcrpc", "prostate-nmcrpc", "prostate-bcr",
+];
+
+/** Values that state localised or fully resected disease, in the dimensions whose other values state spread. */
+const LOCAL_SETTINGS: Readonly<Record<string, readonly string[]>> = {
+  umSetting: ["primary-localised"],
+  penileSetting: ["superficial", "invasive-glans", "extensive", "cn0-low", "cn0-intermediate", "cn0-high", "mobile", "bulky-mobile"],
+  salivarySetting: ["resectable", "high-risk", "close", "resected-acc"],
+  vulvarSetting: ["early-groin-staging", "node-positive-after-groin-surgery"],
+  tgctSetting: ["stage-i", "stage-iia-iib"],
+  mccSetting: ["completely-resected"],
+  csccSetting: ["resectable-before-surgery", "high-risk-resected-irradiated"],
+  thymicSetting: ["resected-ii-iii"],
+  accSetting: ["resected"],
+  stsSetting: ["high-risk-limb-trunk", "resectable-retroperitoneal"],
+  gistSetting: ["resected-high-risk"],
+  hccSetting: ["high-risk-after-resection", "high-risk-after-ablation"],
+  npcSetting: ["locoregionally-advanced-untreated", "after-induction-chemoradiotherapy"],
+  boneSarcomaSetting: ["localised-at-diagnosis", "localised-after-map-and-surgery", "high-risk-localised-after-vide"],
+  mesoSetting: ["resectable-after-induction"],
+  gallbladderOperation: ["after-cholecystectomy", "after-definitive-resection"],
+  bccRisk: ["low", "high"],
+  nmibcRisk: ["low", "intermediate", "high", "very-high"],
+};
+
+/** The values among those that are written for the operation still to come. */
+const BEFORE_SURGERY_SETTINGS: Readonly<Record<string, readonly string[]>> = {
+  penileSetting: ["superficial", "invasive-glans", "extensive"],
+  salivarySetting: ["resectable"],
+  csccSetting: ["resectable-before-surgery"],
+  stsSetting: ["resectable-retroperitoneal"],
+};
+
+const statedWithin = (values: string | readonly string[] | undefined, allowed: readonly string[]): values is readonly string[] =>
+  Array.isArray(values) && values.length > 0 && values.every(v => allowed.includes(v));
+
+const inFamily = (cancer: string, family: string, parents?: ReadonlyMap<string, string>) =>
+  cancer === family || hasAncestor(cancer, family, parents);
+
+const writtenWithin = (b: SituationLite, settings: Readonly<Record<string, readonly string[]>>) =>
+  Object.entries(settings).some(([d, values]) => statedWithin(b[d], values));
+
+export type CareSettingConflict = {
+  dimension: "phase" | "clinicalStage" | "prostateDiseaseState" | "cancer";
+  /** What the branch is written for, in that dimension's own values. */
+  claim: readonly string[];
+  result: readonly string[];
+};
+
+/**
+ * A branch written for one point in care, for a patient stated to be past it. Many local-treatment branches do not write
+ * the point: a lobectomy is written on a T/N stage, active surveillance on a prostate risk group, breast surgery on a
+ * planned operation. A patient who states metastatic disease, or an operation already done, was then asked for that
+ * stage or group (`undetermined`), or offered the option outright when an old stage was still on the chart.
+ *
+ * Only a stated contradiction rules a branch out. A patient who says nothing about phase or stage keeps every answer,
+ * and a set that still includes a compatible value is not a contradiction. A branch that names its own metastatic phase
+ * is never touched. `post-neoadjuvant` alone is not an operation done: the axillary branches use it before surgery. It
+ * takes stated surgical pathology, and a chart that says the operation is being planned is believed.
+ *
+ * `localised-anal-cancer` is left to `excludesSubtype`, which reads the stated extent: its aid asks the drug line of
+ * everyone, so a phase beside a localised diagnosis there is a leftover answer, not a statement of spread.
+ */
+export function careSettingConflict(branch: SituationLite, patient: SituationLite, parents?: ReadonlyMap<string, string>): CareSettingConflict | undefined {
+  if (branch.phase && !statedWithin(branch.phase, LOCAL_PHASES)) return;
+  const family = STAGE_IV_IS_SPREAD.find(f => inFamily(branch.cancer, f, parents));
+
+  // Written before the first local treatment is chosen, or while it is.
+  const beforeSurgery = !branch.phase && (writtenWithin(branch, BEFORE_SURGERY_SETTINGS)
+    || (family === "breast-cancer" && statedWithin(branch.breastProcedure, ["planning"]))
+    || (family === "nsclc" && Boolean(branch.lungStage || statedWithin(branch.clinicalStage, ["III"])))
+    || (family === "prostate" && !branch.prostateDiseaseState && Boolean(branch.prostateCpg || branch.radicalTreatment)));
+
+  const localOnly = beforeSurgery || writtenWithin(branch, LOCAL_SETTINGS)
+    || branch.cancer === "limited-stage-sclc" || branch.cancer === "locally-advanced-cervical-cancer"
+    || (Boolean(family) && (statedWithin(branch.phase, LOCAL_PHASES) || statedWithin(branch.clinicalStage, ["I", "II", "III"])))
+    || (family === "breast-cancer" && Boolean(branch.breastProcedure || branch.axillaryFinding));
+
+  if (localOnly) {
+    if (statedWithin(patient.phase, SPREAD_PHASES)) return { dimension: "phase", claim: LOCAL_PHASES, result: patient.phase };
+    if (family && statedWithin(patient.clinicalStage, ["IV"])) return { dimension: "clinicalStage", claim: ["I", "II", "III"], result: patient.clinicalStage };
+    // Hormone-sensitive metastatic and castration-resistant disease are both past the choice of a first local treatment.
+    if (family === "prostate" && Array.isArray(patient.prostateDiseaseState) && patient.prostateDiseaseState.length) {
+      return { dimension: "prostateDiseaseState", claim: [], result: patient.prostateDiseaseState };
+    }
+    if (family && SPREAD_DIAGNOSES.some(d => inFamily(patient.cancer, d, parents)) && !SPREAD_DIAGNOSES.some(d => inFamily(branch.cancer, d, parents))) {
+      return { dimension: "cancer", claim: [branch.cancer], result: [patient.cancer] };
+    }
+  }
+  if (beforeSurgery && !patient.breastProcedure?.includes("planning")) {
+    const operated = statedWithin(patient.phase, RESECTED_PHASES)
+      || (statedWithin(patient.phase, ["post-neoadjuvant", ...RESECTED_PHASES])
+        && Boolean(patient.pathologicResponse || patient.residualNodes || patient.postNeoadjuvantPathNodes));
+    if (operated) return { dimension: "phase", claim: ["neoadjuvant"], result: patient.phase as readonly string[] };
+  }
+}
+
 /**
  * Mirror eligibilityOf. Each branch is a conjunction. One complete branch settles the union. A patient stated at a
  * parent cancer is undetermined, turning on `cancer`, for a branch written on one of its subtypes that nothing else the
@@ -370,6 +477,7 @@ function branchEligibilityLite(
     if (excludesPostSurgeryPrimaryBreast(rule, patient)) continue;
 
     const implied = normalizeLite(rule, cancerParents);
+    if (careSettingConflict(rule, patient, cancerParents)) continue;
     const open: string[] = [];
     for (const d of Object.keys(implied)) {
       const allowed = implied[d];

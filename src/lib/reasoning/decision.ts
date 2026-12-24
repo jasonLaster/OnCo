@@ -11,6 +11,8 @@ export * from "./decision-schema";
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
 import type { Patient, Source } from "./criterion";
+import { careSettingConflict } from "./eligibility";
+import { invasiveMarginCaveats } from "./invasive-margin-caveat";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
 import {
@@ -227,7 +229,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     if (excludesSubtype(b, patient.cancer, cancerParents, patient.analExtent)) continue;
     if (excludesPostSurgeryPrimaryBreast(b, patient)) continue;
     const open: Dimension[] = [];
-    let contradicted = false;
+    let contradicted = Boolean(careSettingConflict(b, patient, cancerParents));
     // A branch binds on what it writes and on what that implies (`normalizeSituation`).
     // Only the dimensions either holds a key for are read: the rest are open on both, and bind nothing.
     const implied = normalizeSituation(b, cancerParents);
@@ -391,6 +393,12 @@ export function evaluateDecision(
             : [{ dimension: "phase", kind: "differs", claim: ["neoadjuvant"], result: patient.phase ?? [] } satisfies DimensionGap]
           : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
+    // Ruled out only by a point in care the branch does not write: say which stated fact did it.
+    if (situational.eligibility === "ineligible" && !eligibilityGaps.some(g => g.kind === "differs")) {
+      const past = branches.map(b => careSettingConflict(b, patient, graph.cancerParents)).find(c => c !== undefined);
+      if (past) eligibilityGaps.push({ kind: "differs", ...past });
+    }
+
     // A starting dose can have a narrower range than the treatment itself.
     // Keep subgroup evidence visible by default. Only explicitly conditional
     // arguments require a known match, including for the open-defeater list.
@@ -511,6 +519,8 @@ export function evaluateDecision(
         }
       }
     }
+
+    trialCaveats.push(...invasiveMarginCaveats(opt, patient, context.patientFacts));
 
     const ruledOutReasons: RuledOutReason[] = [];
     if (eligibility === "ineligible") {

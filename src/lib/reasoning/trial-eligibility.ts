@@ -27,6 +27,7 @@ import {
   type Trust,
   type Verdict,
 } from "./criterion";
+import { entailedFindings } from "./dimension-findings";
 import { drugClassesOf, type PriorLine } from "./intervention";
 import { cancerRelation, normalizeSituation, type AtomicValues, type DimensionGap, type Situation } from "./situation";
 
@@ -350,6 +351,13 @@ const CONTEXT_ATOM_KEYS: Readonly<Record<string, readonly [string, string]>> = {
  * without an audited structured gap identifier are never promoted into findings.
  */
 const AUDITED_SCHEMA_GAP_FINDINGS: Readonly<Record<string, readonly { finding: string; values: string[] }[]>> = {
+  // An earlier CT showed ground-glass opacities and the follow-up report is missing, so interstitial lung disease is
+  // neither confirmed nor ruled out. That is the wording of DESTINY-Breast03's checked exclusion, and only of that part:
+  // it does not state a history of the disease, current disease, or steroid treatment.
+  "unresolved-prior-chest-ct-ggo-for-ild-risk": [
+    { finding: "suspected-ild-pneumonitis-not-ruled-out-by-screening-imaging", values: ["yes"] },
+  ],
+  "atrial-fibrillation-comorbidity-for-btki": [{ finding: "atrial-fibrillation", values: ["yes"] }],
   "hcc-portal-vein-thrombosis-vp4": [
     { finding: "main-portal-branch-portal-vein-invasion-vp4", values: ["yes"] },
     { finding: "main-portal-vein-tumor-thrombosis", values: ["yes"] },
@@ -452,6 +460,9 @@ export function situationToPatient(
       facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
     }
   }
+
+  // The same safety fact in the other words checked rules use for it. Never overrides an exact bridge above.
+  for (const finding of entailedFindings(norm)) facts["finding:" + canonicalFinding(finding)] ??= { values: ["yes"] };
 
   if (norm.hccGiBleeding?.length) {
     if (norm.hccGiBleeding.every(v => HCC_GI_BLEED_WITHIN_12_MONTHS.has(v))) {

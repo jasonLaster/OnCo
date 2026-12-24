@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, writeSync } from "node:fs";
 import { argumentData, argumentGraph, citableResults, decisionModels } from "../../../src/data/reasoning";
 import { eligibilityOf, optionSituations } from "../../../src/lib/reasoning/decision";
+import { careSettingConflict } from "../../../src/lib/reasoning/eligibility";
 import { excludesSubtype } from "../../../src/lib/reasoning/subtype-exclusions";
 import { DIMENSIONS, DIMENSION_META, normalizeSituation, situationDimensions, cancerRelation,
   CANCER_PARENTS, SituationSchema, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
@@ -42,7 +43,7 @@ function branch(id:string, b:Situation, patient:Situation): Tokens {
   const family = [p.cancer];
   if (relation === "broader") family.push(patient.cancer);
   const parts: Tokens[] = [[leaf(id+"/family",family,[p.cancer])],
-    [leaf(id+"/subtype",[p.cancer],excludesSubtype(b,p.cancer,parents,p.analExtent) ? [] : [p.cancer])]];
+    [leaf(id+"/subtype",[p.cancer],excludesSubtype(b,p.cancer,parents,p.analExtent) || careSettingConflict(b,p,parents) ? [] : [p.cancer])]];
   const implied = normalizeSituation(b,parents), norm = normalizeSituation(p,parents);
   for (const d of situationDimensions(b,implied)) {
     if (!b[d] && !implied[d]) continue;

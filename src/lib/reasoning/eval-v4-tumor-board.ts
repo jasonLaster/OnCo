@@ -2,6 +2,7 @@
 // fails as that probe, with the name of what is missing, instead of failing the whole run at load time. That is how the
 // Axis B baseline was measured, before tumor-board.ts existed.
 import * as D from "./decision";
+import { careSettingConflict } from "./eligibility";
 import * as E from "./eligibility";
 import { INDETERMINATE_ASSAY_VALUES } from "./patient-safety";
 import * as Rz from "./reasoner";
@@ -610,6 +611,16 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
       }
       return s as Patient;
     };
+    // The one stated exception. A branch that does not write its point in care stays open while a patient's is unstated
+    // (an omitted phase must not turn a pre-surgery option undetermined), so newly stating spread, or an operation already
+    // done, is allowed to close an option, and must: every branch it contradicts goes, and nothing else may move.
+    let passedPoint = 0;
+    const closedByCareSetting = (m: (typeof decisionModels)[number], id: string, outer: Patient, inner: Patient) => {
+      const branches = D.optionSituations(m.options.find(o => o.id === id)!);
+      const gone = branches.filter(b => careSettingConflict(b, inner, g.cancerParents));
+      if (!gone.some(b => !careSettingConflict(b, outer, g.cancerParents))) return false;
+      return gone.length === branches.length || D.eligibilityOf(inner, branches.filter(b => !gone.includes(b)), g.cancerParents).eligibility !== "applies";
+    };
     for (const m of decisionModels) {
       const sweep = sweepPatients(m);
       for (let i = 0; i < 14; i++) {
@@ -627,7 +638,9 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
           if (before.ev !== "undetermined") {
             settled++;
             const nowEv = D.evidenceEligibility(o);
-            L.check(nowEv === before.ev, `${m.id}/${o.id}: evidence ${before.ev} for ${key(outer)}, ${nowEv} once narrowed to ${key(inner)}`);
+            const closed = before.ev === "applies" && nowEv !== "applies" && closedByCareSetting(m, o.id, outer, inner);
+            if (closed) passedPoint++;
+            L.check(closed || nowEv === before.ev, `${m.id}/${o.id}: evidence ${before.ev} for ${key(outer)}, ${nowEv} once narrowed to ${key(inner)}`);
           }
           if (before.clin === "ineligible") {
             L.check(o.eligibility === "ineligible", `${m.id}/${o.id}: contraindicated/ineligible for ${key(outer)}, reopened to ${o.eligibility} once narrowed to ${key(inner)}`);
@@ -642,7 +655,7 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
         for (const o of bo.options) {
           if (o.verdict === "undetermined") continue;
           const now = optionOf(bi, o.id).verdict;
-          const ok = OPEN.includes(o.verdict) ? now === o.verdict : o.verdict === "ineligible" ? now === "ineligible" : now === "prerequisite-unmet" || now === "ineligible";
+          const ok = OPEN.includes(o.verdict) ? now === o.verdict || (!OPEN.includes(now) && closedByCareSetting(m, o.id, outer, inner)) : o.verdict === "ineligible" ? now === "ineligible" : now === "prerequisite-unmet" || now === "ineligible";
           L.check(ok, `${m.id}/${o.id}: board ${o.verdict}, then ${now} once narrowed`);
         }
         // History refinement: unknown, then known. A pending prerequisite may settle; a settled verdict may not move.
@@ -651,7 +664,7 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
       }
     }
     L.check(pairs > 150, `only ${pairs} refinement pairs`);
-    L.note(`${pairs} refinement pairs, ${settled} settled option answers checked, ${boardPairs} through the board as well`);
+    L.note(`${pairs} refinement pairs, ${settled} settled option answers checked, ${boardPairs} through the board as well; ${passedPoint} closed because the narrower patient is stated past the option's point in care`);
   });
 
   // ===================================================================================================================

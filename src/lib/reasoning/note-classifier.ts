@@ -54,7 +54,7 @@ const POPULATION_SCOPE_RE =
   /\b(drug(?:'s)? label covers|fda label|ema label|authorisations? cover|label (?:limits|covers|restricts|is restricted)|enrolled node-positive disease at earlier stages|stages? [ivx]+(?:\s*(?:to|–|-)\s*[ivx]+)?\s+only|cannot separate those contributions or establish the effect of adding|not a basis for treating the earlier stages on the label)\b/i;
 
 const UNTESTED_COMPARISON_RE =
-  /\b(percentages are printed without a comparison|printed without a (?:formal |statistical )?comparison|not tested for a difference|no (?:formal |statistical )?comparison between|without a statistical comparison)\b/i;
+  /\b(percentages are printed without a comparison|printed without a (?:formal |statistical )?comparison|not tested for a difference|no (?:formal |statistical )?comparison between|without a statistical comparison|gives limited evidence for repeating)\b/i;
 
 /**
  * Deterministically classify a defeater/note into one of the 7 Release 1 note types.
@@ -67,14 +67,21 @@ export function classifyNote(
   const id = defeater.id;
   const targetFamily = endpointFamily(targetClaim?.outcome?.endpoint);
 
-  // 1. OnCo housekeeping (card/headline/aid wording bugs -> correction queue, zero grade/blocking impact)
+  // Narrow rollback (24 Dec, AUDIT-R1 stop rule: 9/122 = 7.4% false benefit):
+  // Every open note blocks ("always") and lowers target claim grade ("lowersTargetGrade: true") again
+  // until note-typing rules are re-audited without id-suffix shortcuts.
+  // Keep classification metadata (`type`, `flagsHarmUncertain`, `housekeeping`, and `gradeDomain: "imprecision"`
+  // for untested-comparison / limited-repeat-evidence notes).
+  const isUntestedComparison = UNTESTED_COMPARISON_RE.test(text);
+
+  // 1. OnCo housekeeping (flagged for correction queue; still blocks/lowers during narrow rollback)
   if (HOUSEKEEPING_RE.test(text)) {
     return {
       id,
       type: "onco-housekeeping",
-      reason: "OnCo card/copy housekeeping note; routed to correction queue with no grade or blocking effect",
-      lowersTargetGrade: false,
-      blocksWhenOpen: "never",
+      reason: "OnCo card/copy housekeeping note; blocks and lowers grade during narrow rollback",
+      lowersTargetGrade: true,
+      blocksWhenOpen: "always",
       flagsHarmUncertain: false,
       housekeeping: true,
     };
@@ -93,24 +100,21 @@ export function classifyNote(
     };
   }
 
-  // 3. Survival not shown (on a non-survival claim -> shown on survival line, never lowers another outcome or blocks)
+  // 3. Survival not shown (blocks and lowers grade during narrow rollback; no id-suffix unblocking)
   const isNonSurvivalClaim = targetFamily !== "death";
-  if (
-    isNonSurvivalClaim &&
-    (SURVIVAL_NOT_SHOWN_RE.test(text) || id.endsWith("-survival-limit") || id.endsWith("-surrogate"))
-  ) {
+  if (isNonSurvivalClaim && SURVIVAL_NOT_SHOWN_RE.test(text)) {
     return {
       id,
       type: "survival-not-shown",
-      reason: "Notes missing/unproven overall survival on a non-survival endpoint; shown on survival line without lowering the measured outcome",
-      lowersTargetGrade: false,
-      blocksWhenOpen: "never",
+      reason: "Notes missing/unproven overall survival on a non-survival endpoint; blocks and lowers grade during narrow rollback",
+      lowersTargetGrade: true,
+      blocksWhenOpen: "always",
       flagsHarmUncertain: false,
       housekeeping: false,
     };
   }
 
-  // 4. No head-to-head comparison (blocks ranking two options against each other, not support for either)
+  // 4. No head-to-head comparison (blocks and lowers grade during narrow rollback)
   if (
     NO_HEAD_TO_HEAD_RE.test(text) ||
     (targetClaim?.kind === "translation" && /ranking|comparison|common-control/i.test(id))
@@ -118,35 +122,35 @@ export function classifyNote(
     return {
       id,
       type: "no-head-to-head",
-      reason: "Notes absence of a head-to-head comparison; blocks ranking options against each other, not individual support",
-      lowersTargetGrade: targetClaim?.kind === "translation" || /comparison|ranking/i.test(targetClaim?.id ?? ""),
-      blocksWhenOpen: "never",
+      reason: "Notes absence of a head-to-head comparison; blocks and lowers grade during narrow rollback",
+      lowersTargetGrade: true,
+      blocksWhenOpen: "always",
       flagsHarmUncertain: false,
       housekeeping: false,
     };
   }
 
-  // 5. Safety gap or signal (does not lower benefit; surfaces "Harm uncertain" beside the label)
+  // 5. Safety gap or signal (blocks and lowers grade during narrow rollback; keeps 'Harm uncertain' flag)
   if (targetClaim?.kind === "safety" || (targetClaim?.kind !== "effect" && SAFETY_GAP_RE.test(text))) {
     return {
       id,
       type: "safety-gap-or-signal",
-      reason: "Safety gap or signal; does not lower benefit and surfaces 'Harm uncertain' beside the label",
-      lowersTargetGrade: targetClaim?.kind === "safety",
-      blocksWhenOpen: "never",
+      reason: "Safety gap or signal; blocks and lowers grade during narrow rollback and surfaces 'Harm uncertain'",
+      lowersTargetGrade: true,
+      blocksWhenOpen: "always",
       flagsHarmUncertain: true,
       housekeeping: false,
     };
   }
 
-  // 6. Population / label scope ("who it covers": sets who the option is for; lowers only outside that group)
+  // 6. Population / label scope (blocks and lowers grade during narrow rollback)
   if (id.includes("label-stage") || POPULATION_SCOPE_RE.test(text)) {
     return {
       id,
       type: "population-scope",
-      reason: "Defines who the trial or label covers; sets option scope without lowering certainty within that group",
-      lowersTargetGrade: false,
-      blocksWhenOpen: "outside-scope",
+      reason: "Defines who the trial or label covers; blocks and lowers grade during narrow rollback",
+      lowersTargetGrade: true,
+      blocksWhenOpen: "always",
       flagsHarmUncertain: false,
       housekeeping: false,
     };
@@ -154,17 +158,16 @@ export function classifyNote(
 
   // 7. Default: genuine doubt about the estimate itself
   // When the note records that figures/percentages are printed without a statistical comparison
-  // (or not tested for a difference), it specifically concerns imprecision rather than indirectness.
-  const isUntestedComparison = UNTESTED_COMPARISON_RE.test(text);
+  // (or limited evidence for repeating a drug), it specifically concerns imprecision rather than indirectness.
   return {
     id,
     type: "doubt-about-estimate",
     reason: isUntestedComparison
-      ? "Doubt about an untested comparison (percentages/figures printed without a statistical comparison); lowers imprecision and blocks if open on the case for the option"
-      : "Doubt about the clinical estimate itself; lowers claim grade and blocks if open on the case for the option",
+      ? "Doubt about an untested comparison or sparse repeat evidence; lowers imprecision and blocks if open"
+      : "Doubt about the clinical estimate itself; lowers claim grade and blocks if open",
     lowersTargetGrade: true,
     ...(isUntestedComparison ? { gradeDomain: "imprecision" as const } : {}),
-    blocksWhenOpen: "on-for",
+    blocksWhenOpen: "always",
     flagsHarmUncertain: false,
     housekeeping: false,
   };

@@ -24,13 +24,26 @@ describe("Discounting Fix Release 1 (all 4 changes together)", () => {
     expect(opt.outcomeGrades.progression.tier).toBe("high");
   });
 
-  it("Change 1: ASCENT-03 sacituzumab first-line names progression and states Survival: not known", () => {
-    const { opt } = findOpt("metastatic-tnbc-sequencing-decision", "mtnbc-first-sg");
-    expect(opt.benefitVerdict).toBe("supported");
-    expect(opt.outcomeLabel).toContain("Delays progression");
-    expect(opt.outcomeLabel).toContain("Survival: not known");
-    expect(opt.outcomeGrades.progression.tier).toBe("moderate");
-    expect(opt.outcomeGrades.survival.status).toBe("not-known");
+  it("Narrow rollback: all 12 AUDIT-R1 flagged options and cll-ibrutinib-continuous are held out of supported", () => {
+    const heldOptions: Array<[string, string]> = [
+      ["cll-treatment-decision", "cll-ibrutinib-continuous"],
+      ["cll-treatment-decision", "cll-ibrutinib-relapsed"],
+      ["kaposi-sarcoma-decision", "ks-art-liposomal-daunorubicin"],
+      ["pcnsl-treatment-decision", "pcnsl-other-asct"],
+      ["pcnsl-treatment-decision", "pcnsl-wbrt"],
+      ["kaposi-sarcoma-decision", "ks-art-pld"],
+      ["thyroid-treatment-decision", "thy-lenvatinib"],
+      ["testicular-gct-decision", "tgct-bep-three-cycles"],
+      ["testicular-gct-decision", "tgct-carboplatin-seminoma"],
+      ["thyroid-treatment-decision", "thy-no-radioiodine"],
+      ["metastatic-hrpos-sequencing-decision", "mhrpos-postmonarch-after-abemaciclib"],
+      ["kaposi-sarcoma-decision", "ks-art-immediate-etoposide"],
+      ["pleural-mesothelioma-decision", "meso-atezo-epi"],
+    ];
+    for (const [decId, optId] of heldOptions) {
+      const { opt } = findOpt(decId, optId);
+      expect(opt.benefitVerdict, `${decId}/${optId} should not be supported`).not.toBe("supported");
+    }
   });
 
   it("Change 2: agreeing same-trial subgroups do not charge inconsistency and remain visible in ledger", () => {
@@ -46,7 +59,7 @@ describe("Discounting Fix Release 1 (all 4 changes together)", () => {
     expect(togaOs.ledger.some(e => e.domain === "inconsistency" && e.steps === 1)).toBe(true);
   });
 
-  it("Change 3: classifies all 7 note types deterministically and keeps Case 12 uncertain while unblocking Cases 1-5", () => {
+  it("Narrow rollback: all open notes block and lower grades while preserving classification metadata", () => {
     const hk = classifyNote({
       id: "panc-cycle-length",
       kind: "undercutting",
@@ -54,7 +67,8 @@ describe("Discounting Fix Release 1 (all 4 changes together)", () => {
       statement: "The card headline gives six cycles without naming a regimen.",
     });
     expect(hk.type).toBe("onco-housekeeping");
-    expect(hk.blocksWhenOpen).toBe("never");
+    expect(hk.blocksWhenOpen).toBe("always");
+    expect(hk.lowersTargetGrade).toBe(true);
 
     const dnt = classifyNote({
       id: "kn522-pcr-no-os",
@@ -65,37 +79,17 @@ describe("Discounting Fix Release 1 (all 4 changes together)", () => {
     expect(dnt.type).toBe("decision-not-tested");
     expect(dnt.blocksWhenOpen).toBe("always");
 
-    const surv = classifyNote(
-      {
-        id: "mtnbc-ascent-03-pfs-survival-limit",
-        kind: "undermining",
-        status: "open",
-        statement: "Progression-free survival alone does not establish that people live longer.",
-      },
-      { id: "mtnbc-ascent-03-pfs", kind: "effect", outcome: { endpoint: "progression-free-survival" } },
-    );
-    expect(surv.type).toBe("survival-not-shown");
-    expect(surv.lowersTargetGrade).toBe(false);
-    expect(surv.blocksWhenOpen).toBe("never");
-
     // Case 12 stays uncertain
     const case12 = findOpt("tnbc-residual-adjuvant-decision", "opt-tnbc-pcr-continue-adjuvant-pembrolizumab").opt;
     expect(case12.benefitVerdict).toBe("uncertain");
     expect(case12.blockingDefeaters).toContain("kn522-pcr-no-os");
 
-    // Case 11 (cll-ibrutinib-continuous) stays uncertain because its survival claim is an untested 3-year percentage pair
+    // Case 11 (cll-ibrutinib-continuous) stays uncertain
     const cllOsGrade = gradeClaim(g, "cll-cll17-vo-os");
     expect(cllOsGrade.tier).toBe("low");
     const case11 = findOpt("cll-treatment-decision", "cll-ibrutinib-continuous").opt;
     expect(case11.benefitVerdict).toBe("uncertain");
     expect(case11.harmUncertain).toBe(true);
-
-    // Cases 1-5 are supported
-    expect(findOpt("metastatic-her2-decision", "mher2-thp").opt.benefitVerdict).toBe("supported");
-    expect(findOpt("nsclc-resected-adjuvant-decision", "opt-nsclc-osimertinib").opt.benefitVerdict).toBe("supported");
-    expect(findOpt("gyn-cervical-decision", "gyn-a18").opt.benefitVerdict).toBe("supported");
-    expect(findOpt("pancreatic-first-decision", "panc-postop-gemcap").opt.benefitVerdict).toBe("supported");
-    expect(findOpt("metastatic-tnbc-sequencing-decision", "mtnbc-first-sg").opt.benefitVerdict).toBe("supported");
   });
 
   it("Change 4: zero ungraded-vs-ungraded contested options and zero board-vs-core verdict divergences", () => {

@@ -112,37 +112,32 @@ function makeReport(cards: DecisionCardRow[]): DecisionReportRow {
   };
 }
 
-describe("DecisionReport Release 1 outcome-split UI & clinician-review disclosure", () => {
-  it("renders survival guard verdict, all 4 outcome lines, and Not clinician-reviewed notice on option card", () => {
+describe("DecisionReport Release 1 narrow rollback UI & clinician-review disclosure", () => {
+  it("renders survival guard verdict and Not clinician-reviewed notice while hiding outcomeGrades", () => {
     const card = makeCard();
     const report = makeReport([card]);
     const html = renderToStaticMarkup(<DecisionReport report={report} selectedOptionId={card.optionId} />);
 
     expect(BENEFIT_VERDICT_LABELS["not-supported"]).toBe("Not supported");
     expect(html).toContain("Not supported: survival was shorter");
-    expect(html).toContain('data-testid="outcome-grades-list"');
-    expect(html).toContain("Survival");
-    expect(html).toContain("Shorter (moderate)");
-    expect(html).toContain("Recurrence or progression");
-    expect(html).toContain("High");
-    expect(html).toContain("Response");
-    expect(html).toContain("Function or quality of life");
+    expect(html).not.toContain('data-testid="outcome-grades-list"');
     expect(html).toContain('data-testid="clinician-review-notice"');
     expect(html).toContain("Not clinician-reviewed");
     expect(html).toContain(CLINICIAN_REVIEW_NOTICE.slice(0, 40));
   });
 
-  it("renders Harm uncertain badge and Not clinician-reviewed notice on decision overview", () => {
+  it("hides non-survival-guard outcomeLabel while keeping Harm uncertain badge and Not clinician-reviewed notice", () => {
     const card = makeCard({
       optionId: "cll-ibrutinib-continuous",
       shortName: "Continuous ibrutinib",
-      benefitVerdict: "supported",
+      benefitVerdict: "uncertain",
       outcomeLabel: "Longer survival (moderate). Harm uncertain.",
       harmUncertain: true,
     });
     const report = makeReport([card]);
     const html = renderToStaticMarkup(<DecisionReport report={report} />);
 
+    expect(html).not.toContain("Longer survival (moderate)");
     expect(html).toContain('data-testid="harm-uncertain-badge"');
     expect(html).toContain("Harm uncertain");
     expect(html).toContain('data-testid="clinician-review-notice"');

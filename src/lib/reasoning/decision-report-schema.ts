@@ -564,10 +564,11 @@ function buildCompiledCard(
     comparisonMode: inferred.mode,
     tier: opt.strongestFor,
     tierDisplay,
-    tierRule: opt.outcomeGrades ? "outcome-split" : "strongest-argument-for",
+    tierRule: "strongest-argument-for",
     benefitVerdict: effectiveVerdict,
-    ...(opt.outcomeGrades ? { outcomeGrades: opt.outcomeGrades } : {}),
-    ...(opt.outcomeLabel ? { outcomeLabel: opt.outcomeLabel } : {}),
+    // Narrow rollback (24 Dec, AUDIT-R1 stop rule): omit outcomeGrades and non-survival-guard outcomeLabel
+    // until computeOptionOutcomeGrades checks direction, significance, and non-inferiority.
+    ...(opt.survivalGuard?.triggered && opt.outcomeLabel ? { outcomeLabel: opt.outcomeLabel } : {}),
     ...(opt.survivalGuard?.triggered ? { survivalGuard: opt.survivalGuard } : {}),
     ...(opt.harmUncertain ? { harmUncertain: true } : {}),
     ...(opt.tolerability ? { tolerability: opt.tolerability } : {}),

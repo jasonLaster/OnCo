@@ -315,7 +315,7 @@ describe("Q4 benefit + tolerability separation", () => {
     expect(safetyCardClaim?.safetyProfile?.category).toBe("severe-organ-risk");
   });
 
-  it("matches exact Release 1 shadow parity (302/394/310/4 -> 302/394/310/4) and both T-DXd options", async () => {
+  it("matches exact Release 1 narrow-rollback shadow parity (207/485/314/4 -> 207/485/314/4) and both T-DXd options", async () => {
     const q4Path = path.join(os.homedir(), "onco-evals/reasoning-fundamentals/q4/safety-classifications.json");
     if (!existsSync(q4Path) || !existsSync(path.resolve(".convex-edition"))) return;
 
@@ -411,8 +411,8 @@ describe("Q4 benefit + tolerability separation", () => {
       }
     }
 
-    expect(before).toEqual({ supported: 302, uncertain: 394, contested: 310, "not-supported": 4 });
-    expect(after).toEqual({ supported: 302, uncertain: 394, contested: 310, "not-supported": 4 });
+    expect(before).toEqual({ supported: 207, uncertain: 485, contested: 314, "not-supported": 4 });
+    expect(after).toEqual({ supported: 207, uncertain: 485, contested: 314, "not-supported": 4 });
     expect(tdxdAfter["mher2-tdxd-after-docetaxel"]).toEqual({
       verdict: "supported",
       standing: "severe-organ-risk",

@@ -107,22 +107,9 @@ function BenefitBadge({ verdict }: { verdict: BenefitVerdict }) {
   );
 }
 
-function OutcomeGradesList({ card }: { card: DecisionCardRow }) {
-  if (!card.outcomeGrades) return null;
-  const order = ["survival", "progression", "response", "function"] as const;
-  return (
-    <dl className="dr-outcome-lines" data-testid="outcome-grades-list">
-      {order.map(bucket => {
-        const line = card.outcomeGrades![bucket];
-        return (
-          <div key={bucket} className={"dr-outcome-line is-" + line.status}>
-            <dt>{line.label}</dt>
-            <dd>{line.summary}</dd>
-          </div>
-        );
-      })}
-    </dl>
-  );
+function OutcomeGradesList({ card: _card }: { card: DecisionCardRow }) {
+  // Narrow rollback (24 Dec, AUDIT-R1 stop rule): hide outcomeGrades until direction/significance/NI checks land.
+  return null;
 }
 
 function ClinicianReviewBanner() {
@@ -338,7 +325,7 @@ function CardDrillDown({
           <small>Benefit</small>
           <div className="dr-tier-banner-val">
             {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
-            {card.outcomeLabel && (
+            {card.benefitVerdict === "not-supported" && card.outcomeLabel && (
               <span className="dr-outcome-label" data-testid="outcome-split-label">
                 {card.outcomeLabel}
               </span>
@@ -1378,7 +1365,7 @@ export function DecisionReport({
                         <span className="dr-opt-study">· {card.studyLabel}</span>
                         <TierBadge tier={card.tierDisplay} />
                         {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
-                        {card.outcomeLabel && (
+                        {card.benefitVerdict === "not-supported" && card.outcomeLabel && (
                           <span className="dr-outcome-label" data-testid="outcome-split-label">
                             {card.outcomeLabel}
                           </span>

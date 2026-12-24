@@ -62,10 +62,13 @@ export function PrintVisitHeader({
 export function PrintVisitFooter({
   pagePath,
   editionLabel,
+  disclaimer = PRINT_VISIT_DISCLAIMER,
 }: {
   /** Fallback canonical path when window.location is unavailable (e.g. SSR/tests). */
   pagePath?: string;
   editionLabel?: string;
+  /** Optional surface-specific plain-language disclaimer. */
+  disclaimer?: string;
 }) {
   const resolvedUrl =
     typeof window !== "undefined" && window.location?.href
@@ -76,7 +79,7 @@ export function PrintVisitFooter({
 
   return (
     <footer className="print-visit-footer" data-testid="print-visit-footer">
-      <p className="print-visit-disclaimer">{PRINT_VISIT_DISCLAIMER}</p>
+      <p className="print-visit-disclaimer">{disclaimer}</p>
       <p className="print-visit-source">
         Source page: {resolvedUrl}
         {editionLabel ? ` · ${editionLabel}` : ""}

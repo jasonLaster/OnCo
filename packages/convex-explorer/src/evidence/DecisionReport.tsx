@@ -3,10 +3,13 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
   ChevronRight,
+  Columns2,
   RotateCcw,
   ShieldAlert,
   Sparkles,
+  X,
 } from "lucide-react";
 import type {
   BenefitVerdict,
@@ -21,6 +24,7 @@ import { humanize } from "../claimView";
 import {
   BENEFIT_VERDICT_LABELS,
   EVIDENCE_FOUNDATION_HEADING,
+  MAX_COMPARE_OPTIONS,
   OPTION_EXCLUSIONS_HEADING,
   OPTION_EXCLUSIONS_NOTE,
   TOLERABILITY_STANDING_LABELS,
@@ -34,8 +38,11 @@ import {
   formatClinicalLabel,
   formatEvidenceFoundation,
   formatPricedInBenefitNote,
+  parseCompareOptionIds,
   selectCardDecidingExclusions,
+  serializeCompareOptionIds,
 } from "./decisionReportModel";
+import { DecisionReportCompare } from "./DecisionReportCompare";
 import { claimHref } from "./links";
 import { parseTrustTier, TRUST_META } from "./trust";
 import { TrustPill } from "./TrustLegend";
@@ -65,6 +72,10 @@ export interface DecisionReportProps {
   onHighlightClaim?: (claimId: string | null) => void;
   /** Render mode: `"report"` (editorial HTML decision report) or `"evidence"` (structured GRADE ledger). */
   mode?: "report" | "evidence";
+  /** URL-backed `?compare=optA,optB` query param for side-by-side option comparison. */
+  compareParam?: string;
+  /** Callback to sync `?compare=...` in the URL (preserving other query params). */
+  onCompareChange?: (compare: string | undefined) => void;
   /** Optional future patient/case evaluation context. */
   evaluationContext?: {
     label: string;
@@ -859,9 +870,13 @@ export function DecisionReport({
   litClaimId,
   onHighlightClaim,
   mode = "report",
+  compareParam,
+  onCompareChange,
   evaluationContext,
 }: DecisionReportProps) {
   const [localAnswers, setLocalAnswers] = useState<Record<string, string>>({});
+  const [stagedCompareIds, setStagedCompareIds] = useState<string[]>([]);
+  const [localCompareIds, setLocalCompareIds] = useState<string[]>([]);
   const answers = controlledAnswers ?? localAnswers;
   const setAnswers = (next: Record<string, string>) => {
     if (onSituationChange) onSituationChange(next);
@@ -874,6 +889,46 @@ export function DecisionReport({
     () => new Map(report.cards.map(c => [c.optionId, c])),
     [report.cards],
   );
+  const validOptionIds = useMemo(() => report.cards.map(c => c.optionId), [report.cards]);
+
+  const urlCompareIds = useMemo(
+    () => parseCompareOptionIds(compareParam, validOptionIds, MAX_COMPARE_OPTIONS),
+    [compareParam, validOptionIds],
+  );
+  const activeCompareIds = useMemo(() => {
+    if (urlCompareIds.length >= 2) return urlCompareIds;
+    if (onCompareChange) return [];
+    return localCompareIds.filter(id => cardById.has(id)).slice(0, MAX_COMPARE_OPTIONS);
+  }, [urlCompareIds, onCompareChange, localCompareIds, cardById]);
+
+  const validStagedIds = useMemo(
+    () => stagedCompareIds.filter(id => cardById.has(id)).slice(0, MAX_COMPARE_OPTIONS),
+    [stagedCompareIds, cardById],
+  );
+  const pinnedForCompare = activeCompareIds.length >= 2 ? activeCompareIds : validStagedIds;
+  const canCompare = report.cards.length >= 2;
+
+  const commitCompareIds = (nextIds: string[]) => {
+    const serialized = serializeCompareOptionIds(nextIds, MAX_COMPARE_OPTIONS);
+    if (onCompareChange) {
+      onCompareChange(serialized);
+    } else {
+      setLocalCompareIds(serialized ? serialized.split(",") : []);
+    }
+  };
+
+  const togglePinOption = (optionId: string) => {
+    setStagedCompareIds(prev => {
+      const clean = prev.filter(id => cardById.has(id));
+      if (clean.includes(optionId)) {
+        return clean.filter(id => id !== optionId);
+      }
+      if (clean.length >= MAX_COMPARE_OPTIONS) {
+        return [...clean.slice(1), optionId];
+      }
+      return [...clean, optionId];
+    });
+  };
 
   const eligibilityByOption = useMemo(() => {
     const out = new Map<string, "applies" | "undetermined" | "ineligible">();
@@ -963,6 +1018,57 @@ export function DecisionReport({
     );
   }
 
+  const comparedCards = activeCompareIds
+    .map(id => cardById.get(id))
+    .filter((c): c is DecisionCardRow => Boolean(c));
+
+  if (comparedCards.length >= 2) {
+    return (
+      <DecisionReportCompare
+        report={report}
+        cards={comparedCards}
+        allCards={report.cards}
+        answers={answers}
+        onSituationChange={setAnswers}
+        onSwapOption={(index, nextOptionId) => {
+          if (!cardById.has(nextOptionId)) return;
+          const next = [...activeCompareIds];
+          const existingIdx = next.indexOf(nextOptionId);
+          if (existingIdx >= 0 && existingIdx !== index) {
+            next[existingIdx] = next[index]!;
+          }
+          next[index] = nextOptionId;
+          commitCompareIds(next);
+        }}
+        onRemoveOption={optionId => {
+          const remaining = activeCompareIds.filter(id => id !== optionId);
+          setStagedCompareIds(remaining);
+          commitCompareIds(remaining);
+        }}
+        onExitCompare={() => {
+          setStagedCompareIds([]);
+          commitCompareIds([]);
+        }}
+        onSelectOption={onSelectOption}
+        claimLinkHref={claimLinkHref}
+        litClaimId={litClaimId}
+        onHighlightClaim={onHighlightClaim}
+      />
+    );
+  }
+
+  const openCompareMode = () => {
+    const pool = activeCards.length >= 2 ? activeCards : report.cards;
+    const next = [...validStagedIds];
+    for (const c of pool) {
+      if (next.length >= MAX_COMPARE_OPTIONS) break;
+      if (!next.includes(c.optionId)) next.push(c.optionId);
+    }
+    if (next.length >= 2) {
+      commitCompareIds(next);
+    }
+  };
+
   const activeComparators = report.comparators.filter(c => activeOptionSet.has(c.optionId));
   const showDiagram = activeComparators.length > 0 && activeComparators.length <= 10;
 
@@ -1009,6 +1115,18 @@ export function DecisionReport({
             )}
           </span>
           <ClinicalTermsGuideButton category="all" />
+          {canCompare && (
+            <button
+              type="button"
+              className="dr-compare-launch-btn"
+              data-testid="open-compare-btn"
+              onClick={openCompareMode}
+              title={`Compare up to ${MAX_COMPARE_OPTIONS} treatment options side by side`}
+            >
+              <Columns2 size={13} aria-hidden="true" />
+              <span>Compare options</span>
+            </button>
+          )}
           <PrintVisitSummaryButton />
         </div>
       </div>
@@ -1137,6 +1255,53 @@ export function DecisionReport({
       )}
 
       {/* Grouped compiled option cards */}
+      {canCompare && pinnedForCompare.length > 0 && (
+        <section className="dr-cmp-tray" aria-label="Pinned options for comparison" data-testid="compare-pin-tray">
+          <div className="dr-cmp-tray-chips">
+            <span className="dr-cmp-tray-label">
+              Compare ({pinnedForCompare.length}/{MAX_COMPARE_OPTIONS}):
+            </span>
+            {pinnedForCompare.map(id => {
+              const pinnedCard = cardById.get(id);
+              if (!pinnedCard) return null;
+              return (
+                <span key={id} className="dr-cmp-tray-chip">
+                  <span>{pinnedCard.shortName}</span>
+                  <button
+                    type="button"
+                    className="dr-cmp-tray-chip-x"
+                    aria-label={`Unpin ${pinnedCard.shortName}`}
+                    onClick={() => togglePinOption(id)}
+                  >
+                    <X size={11} aria-hidden="true" />
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+          <div className="dr-cmp-tray-actions">
+            <button
+              type="button"
+              className="dr-cmp-tray-go"
+              data-testid="compare-tray-submit"
+              disabled={pinnedForCompare.length < 2}
+              onClick={() => commitCompareIds(pinnedForCompare)}
+            >
+              <Columns2 size={13} aria-hidden="true" />
+              <span>
+                {pinnedForCompare.length < 2 ? "Pick 1 more option" : "Compare side by side"}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="dr-sit-reset"
+              onClick={() => setStagedCompareIds([])}
+            >
+              Clear
+            </button>
+          </div>
+        </section>
+      )}
       {visibleGroups.length === 0 ? (
         <div className="dr-empty">
           <p>No modelled option matches that exact combination of answers.</p>
@@ -1212,32 +1377,47 @@ export function DecisionReport({
                     <ChevronRight size={16} className="dr-opt-chev" />
                   </>
                 );
-                if (href) {
-                  return (
-                    <a
-                      key={card.optionId}
-                      href={href}
-                      className="dr-opt-row"
-                      onClick={e => {
-                        if (onSelectOption && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                          e.preventDefault();
-                          onSelectOption(card.optionId);
-                        }
-                      }}
-                    >
-                      {content}
-                    </a>
-                  );
-                }
-                return (
+                const isPinned = pinnedForCompare.includes(card.optionId);
+                const rowNav = href ? (
+                  <a
+                    href={href}
+                    className="dr-opt-row"
+                    onClick={e => {
+                      if (onSelectOption && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onSelectOption(card.optionId);
+                      }
+                    }}
+                  >
+                    {content}
+                  </a>
+                ) : (
                   <button
-                    key={card.optionId}
                     type="button"
                     className="dr-opt-row"
                     onClick={() => onSelectOption?.(card.optionId)}
                   >
                     {content}
                   </button>
+                );
+                if (!canCompare) {
+                  return <Fragment key={card.optionId}>{rowNav}</Fragment>;
+                }
+                return (
+                  <div key={card.optionId} className="dr-opt-item">
+                    {rowNav}
+                    <button
+                      type="button"
+                      className={"dr-opt-pin-btn" + (isPinned ? " is-pinned" : "")}
+                      aria-pressed={isPinned}
+                      aria-label={isPinned ? `Remove ${card.shortName} from comparison` : `Pin ${card.shortName} to compare`}
+                      data-testid={`pin-compare-${card.optionId}`}
+                      onClick={() => togglePinOption(card.optionId)}
+                    >
+                      {isPinned ? <Check size={12} aria-hidden="true" /> : <Columns2 size={12} aria-hidden="true" />}
+                      <span>{isPinned ? "Pinned" : "Compare"}</span>
+                    </button>
+                  </div>
                 );
               })}
             </div>

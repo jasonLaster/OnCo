@@ -464,6 +464,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               sliceId={route.sliceId}
               decisionId={url.searchParams.get("decision") ?? ""}
               traceClaimId={url.searchParams.get("claim") ?? ""}
+              compareParam={url.searchParams.get("compare") ?? ""}
               initialQ={url.searchParams.get("q") ?? ""}
               onQueryChange={q =>
                 go(
@@ -472,10 +473,18 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
                     url.searchParams.get("decision") || undefined,
                     url.searchParams.get("claim") || undefined,
                     q.trim() || undefined,
+                    url.searchParams.get("compare") || undefined,
                   ),
                   true,
                 )
               }
+              onCompareChange={compare => {
+                const nextParams = new URLSearchParams(url.searchParams);
+                if (compare) nextParams.set("compare", compare);
+                else nextParams.delete("compare");
+                const qs = nextParams.toString();
+                go(`${url.pathname}${qs ? `?${qs}` : ""}`, true);
+              }}
             />
           )
         ) : route.view === "graph" ? (

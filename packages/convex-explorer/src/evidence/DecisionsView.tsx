@@ -18,8 +18,10 @@ export interface DecisionsViewProps {
   sliceId: string;
   decisionId: string;
   traceClaimId: string;
+  compareParam?: string;
   initialQ?: string;
   onQueryChange?: (q: string) => void;
+  onCompareChange?: (compare: string | undefined) => void;
 }
 
 const PRIMARY_DECISION_BY_SLICE: Record<string, string> = {
@@ -69,8 +71,10 @@ export function DecisionsContent({
   loading,
   decisionId,
   traceClaimId,
+  compareParam = "",
   initialQ = "",
   onQueryChange,
+  onCompareChange,
   hasDetail = false,
 }: {
   slices: Slice[];
@@ -81,8 +85,10 @@ export function DecisionsContent({
   loading: boolean;
   decisionId: string;
   traceClaimId: string;
+  compareParam?: string;
   initialQ?: string;
   onQueryChange?: (q: string) => void;
+  onCompareChange?: (compare: string | undefined) => void;
   /** A slice was named in the URL: on narrow screens the report replaces the list. */
   hasDetail?: boolean;
 }) {
@@ -440,6 +446,8 @@ export function DecisionsContent({
                         <DecisionReport
                           report={report}
                           mode={effectiveMode === "evidence" ? "evidence" : "report"}
+                          compareParam={compareParam}
+                          onCompareChange={onCompareChange}
                           selectedOptionId={selectedOptionByDec[report.decisionId] ?? null}
                           onSelectOption={optId =>
                             setSelectedOptionByDec(prev => ({
@@ -484,8 +492,10 @@ export function DecisionsView({
   sliceId,
   decisionId,
   traceClaimId,
+  compareParam = "",
   initialQ = "",
   onQueryChange,
+  onCompareChange,
 }: DecisionsViewProps) {
   const slices = [...stats.slices]
     .filter(s => s.decisions > 0)
@@ -527,8 +537,10 @@ export function DecisionsView({
       loading={Boolean(activeSlice) && data === undefined && serverReport === undefined}
       decisionId={decisionId}
       traceClaimId={traceClaimId}
+      compareParam={compareParam}
       initialQ={initialQ}
       onQueryChange={onQueryChange}
+      onCompareChange={onCompareChange}
       hasDetail={Boolean(sliceId)}
     />
   );

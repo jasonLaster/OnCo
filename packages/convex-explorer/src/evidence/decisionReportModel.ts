@@ -1866,3 +1866,57 @@ export function formatBenefitOutcomeCaveat(
   const key = card.cardKey || `${card.decisionId}/${card.optionId}`;
   return BENEFIT_OUTCOME_CAVEATS[key] ?? null;
 }
+
+/**
+ * Maximum number of treatment options pinned simultaneously in the side-by-side comparator.
+ * Capped at 2 options because OnCo's three-pane desktop layout (sidebar + decision list + detail pane)
+ * allocates ~425–764px inner width across 1024px–1440px viewports; 3 columns drops below readable width
+ * for verbatim trial exclusion quotes and clinical badges.
+ */
+export const MAX_COMPARE_OPTIONS = 2;
+
+export const COMPARE_VISIT_DISCLAIMER =
+  "This summary is for discussion with your oncology team. It does not decide whether a treatment is right for you.";
+
+/**
+ * Parse a `?compare=optA,optB` query value against the valid option IDs for a decision.
+ * Silently ignores invalid/unknown option IDs, deduplicates preserving order, and caps at `maxOptions`.
+ */
+export function parseCompareOptionIds(
+  raw: string | null | undefined,
+  validOptionIds: readonly string[],
+  maxOptions: number = MAX_COMPARE_OPTIONS,
+): string[] {
+  if (!raw || !validOptionIds.length || maxOptions <= 0) return [];
+  const valid = new Set(validOptionIds);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of raw.split(",")) {
+    const id = part.trim();
+    if (!id || !valid.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+    if (out.length >= maxOptions) break;
+  }
+  return out;
+}
+
+/**
+ * Serialize pinned option IDs into a `?compare=...` query value.
+ * Returns `undefined` when fewer than 2 distinct option IDs are present so the URL stays clean.
+ */
+export function serializeCompareOptionIds(
+  optionIds: readonly string[],
+  maxOptions: number = MAX_COMPARE_OPTIONS,
+): string | undefined {
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const raw of optionIds) {
+    const id = raw.trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    clean.push(id);
+    if (clean.length >= maxOptions) break;
+  }
+  return clean.length >= 2 ? clean.join(",") : undefined;
+}

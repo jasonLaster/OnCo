@@ -41,4 +41,12 @@ describe("an interim report replaced by a final one", () => {
       expect(gradeClaim(g, id).ledger.some(e => e.domain === "inconsistency" && e.steps === 1), id).toBe(true);
     }
   });
+
+  it("a subgroup's own p-value is not read as an interaction test (ARASENS, Japan)", () => {
+    const grade = gradeClaim(g, "mprost-arasens-os");
+    expect(grade.ledger.some(e => e.domain === "inconsistency" && e.steps > 0)).toBe(false);
+    expect(grade.ledger.some(e => e.keys.some(k => k.endsWith("39527466-jp-os-hr/agreeing-subgroup")))).toBe(true);
+    // EXAM's RET M918T-negative interval leaves out the whole-trial ratio, so it still counts as disagreement.
+    expect(gradeClaim(g, "thy-exam-pfs").ledger.some(e => e.domain === "inconsistency" && e.steps === 1)).toBe(true);
+  });
 });

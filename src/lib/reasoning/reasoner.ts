@@ -179,8 +179,8 @@ function isAgreeingSameTrialSubgroup(
   ) {
     return false;
   }
-  // If a credible interaction test shows a difference, it is real disagreement.
-  if (interactionSignificant(sub as PaperResult)) return false;
+  // If a credible interaction test shows a difference, it is real disagreement. The subgroup's own p-value compares its
+  // arms, not the subgroup with the rest of the trial, so it is not read here.
   if (
     g.interactionTestsFor(line.result).some(tid => {
       const tr = g.results.get(tid)?.result;

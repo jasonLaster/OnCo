@@ -16,7 +16,7 @@ describe("convex spend", () => {
   });
 
   it("alerts when the limit is in sight or nothing is known", () => {
-    const ok = { usedGb: 100, usedUsd: 10, gbPerHour: 0.05, safeGbPerHour: 0.4, hoursLeft: 6000, limitUsd: 70, overPace: false, stale: false };
+    const ok = { usedGb: 100, usedUsd: 10, gbPerHour: 0.05, safeGbPerHour: 0.4, hoursLeft: 6000, limitUsd: 100, overPace: false, stale: false };
     expect(verdict(ok)).toBeNull();
     expect(verdict({ ...ok, overPace: true, gbPerHour: 0.5 })).toContain("0.50 GB/h");
     expect(verdict({ ...ok, usedGb: null })).toContain("No figure");

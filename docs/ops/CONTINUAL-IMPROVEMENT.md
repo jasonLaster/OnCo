@@ -227,7 +227,7 @@ npx tsx scripts/convex-spend.ts --check           # hosted Convex database I/O a
 ```
 
 **Convex database I/O is a spend line beside Modal.** Run the last command on every review. It lists who downloaded
-data and checks the /ops estimate against the owner's $70 on-demand limit; exit 1 means read
+data and checks the /ops estimate against the owner's $100 on-demand limit; exit 1 means read
 [Convex spend](CONVEX-SPEND.md) and act, because crossing the limit takes the live site down.
 
 `npm run ops:trends` is the same command. Options: `--since` (default 2026-12-11), `--window` days for

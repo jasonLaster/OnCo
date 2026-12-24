@@ -388,7 +388,7 @@ export function evaluateDecision(
       ...argumentsAgainst.map(a => a.claim),
       ...opt.uncertainties,
     ]);
-    const doubtPatient = situationToPatient(patient, graph.cancerParents, context.patientFacts);
+    const doubtPatient = situationToPatient(patient, graph.cancerParents, context.patientFacts, context.atoms, context.priorLines);
     const openDefeaters: string[] = [];
     const setAsideDoubts: SetAsideDoubt[] = [];
     const seenDefeaters = new Set<string>();

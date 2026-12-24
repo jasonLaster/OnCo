@@ -527,7 +527,7 @@ export function assessOptionTolerability(
   let standing: TolerabilityStanding = "unmeasured";
   let pricedInBenefit: TolerabilityPricedInBenefit = "not-applicable";
 
-  const evalPatient = situationToPatient(patient, g.cancerParents, context.patientFacts);
+  const evalPatient = situationToPatient(patient, g.cancerParents, context.patientFacts, context.atoms, context.priorLines);
 
   for (const arg of against) {
     const claim = g.claims.get(arg.claim);

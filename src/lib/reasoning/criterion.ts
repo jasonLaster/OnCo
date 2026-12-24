@@ -1,5 +1,6 @@
 /** Advisory only. Trust is assigned to the whole record by the external audit. */
 import { z } from "zod";
+import { canonicalFinding, canonicalTreatment, normalizeNumberKey } from "./canonical-vocab";
 import { DIMENSIONS, type Dimension } from "./situation/dimensions";
 
 const word = z.string().trim().min(1);
@@ -57,7 +58,12 @@ export type Reach = z.infer<typeof ReachSchema>;
 export const trusted = (rule: Rule) => rule.trust === "checked" && !rule.lost.length;
 export const loadRules = (rules: Rule[]) => rules.filter(r => r.trust !== "rejected");
 export type Fact = { values: string[] } | { min?: number; max?: number };
-export type Patient = { facts: Record<string, Fact | undefined>; reach?: Partial<Record<string,string>> };
+export type Patient = {
+  facts: Record<string, Fact | undefined>;
+  reach?: Partial<Record<string, string>>;
+  /** Optional provenance map from raw or canonical factKey to verbatim chart quote. */
+  factQuotes?: Record<string, string>;
+};
 export type Verdict = "met" | "not-met" | "unknown";
 export type Result = { verdict: Verdict; witness: { ruleIds: string[]; atoms: Atom[] }; missing: string[] };
 
@@ -71,6 +77,36 @@ export function factKey(a: Atom): string {
     case "treatment": return JSON.stringify([a.agentOrClass,a.settings?.slice().sort(),a.outcome,a.combinedWith,a.window,a.count?.unit]);
     case "text": return "text:" + a.text;
   }
+}
+
+/** Canonicalized key for lookup without altering original source words on any rule atom. */
+export function canonicalFactKey(a: Atom): string {
+  switch (a.atom) {
+    case "dimension": return a.dimension;
+    case "finding": return "finding:" + canonicalFinding(a.finding);
+    case "number": return JSON.stringify(normalizeNumberKey(a.quantity, a.unit));
+    case "window": return JSON.stringify([a.from, a.to, a.unit]);
+    case "treatment":
+      return JSON.stringify([
+        canonicalTreatment(a.agentOrClass),
+        a.settings?.slice().sort(),
+        a.outcome,
+        a.combinedWith,
+        a.window,
+        a.count?.unit,
+      ]);
+    case "text": return "text:" + a.text;
+  }
+}
+
+/** Resolve a patient fact by exact key first, then canonicalized key. */
+export function lookupPatientFact(patient: Patient, a: Atom): Fact | undefined {
+  return patient.facts[factKey(a)] ?? patient.facts[canonicalFactKey(a)];
+}
+
+/** Resolve the verbatim chart quote (if any) backing a patient fact for an atom. */
+export function lookupPatientFactQuote(patient: Patient, a: Atom): string | undefined {
+  return patient.factQuotes?.[factKey(a)] ?? patient.factQuotes?.[canonicalFactKey(a)];
 }
 
 function compare(a: Atom, f?: Fact): Verdict {
@@ -97,7 +133,7 @@ export function evaluateRule(rule: Rule, patient: Patient): Result {
   if (reach.kind !== "all" && patient.reach?.[reach.kind] !== reach.text) return unknown("reach:" + reach.kind);
   function visit(c: Criterion): Result {
     if ("atom" in c) {
-      const key = factKey(c), verdict = compare(c, patient.facts[key]);
+      const key = factKey(c), verdict = compare(c, lookupPatientFact(patient, c));
       return verdict === "unknown" ? unknown(key) : { verdict, witness: { ruleIds: [rule.id], atoms: [c] }, missing: [] };
     }
     if ("not" in c) {

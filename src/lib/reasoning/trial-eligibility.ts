@@ -8,9 +8,16 @@
  * - Doubts are set aside only when `appliesWhen` positively evaluates to `not-met` (Q3).
  */
 import {
+  canonicalFinding,
+  canonicalTreatment,
+  expandChartTreatmentAgents,
+  normalizeNumberKey,
+} from "./canonical-vocab";
+import {
   evaluateRule,
-  factKey,
   loadRules,
+  lookupPatientFact,
+  lookupPatientFactQuote,
   type Atom,
   type Fact,
   type Patient,
@@ -20,7 +27,8 @@ import {
   type Trust,
   type Verdict,
 } from "./criterion";
-import { normalizeSituation, type Situation } from "./situation";
+import { drugClassesOf, type PriorLine } from "./intervention";
+import { normalizeSituation, type AtomicValues, type Situation } from "./situation";
 
 export type ChartFact = {
   id?: string;
@@ -28,11 +36,22 @@ export type ChartFact = {
   status: "live" | "unresolved" | "replaced";
   dimension?: string;
   values?: string[];
+  finding?: string;
   quantity?: string;
   value?: number | string | null;
   unit?: string | null;
   from?: string;
   to?: string;
+  qualifier?: string;
+  agent?: string;
+  setting?: string;
+  statusTreatment?: string;
+  count?: { value?: number; unit?: string };
+  outcome?: string;
+  schemaGap?: string;
+  quote?: string;
+  note?: string;
+  dateOrTiming?: string;
 };
 
 export type ChartRecord = {
@@ -67,6 +86,8 @@ export type TrialCaveat = {
   atoms: Atom[];
   missing: string[];
   source: Source;
+  /** Verbatim chart quote(s) backing the patient facts that triggered this caveat, when available. */
+  chartQuotes?: string[];
 };
 
 export type TrialEvaluation = {
@@ -117,17 +138,51 @@ const RESIDUAL_NODES_TO_AXILLARY: Record<string, readonly string[]> = {
   "ypn-positive": ["1-3", "4-or-more"],
 };
 
+const CONTEXT_ATOM_KEYS: Readonly<Record<string, readonly [string, string]>> = {
+  ageYears: ["ageYears", "years"],
+  ecogScore: ["ecogScore", "score"],
+  creatinineClearanceMlMin: ["crcl", "mL/min"],
+  lvefPercent: ["lvef", "%"],
+  karnofsky: ["karnofsky", "%"],
+  pdl1Tps: ["pdl1Tps", "%"],
+};
+
 /**
- * Project a clinical `Situation` (and optional extra checked `Patient` facts) into a `Patient` fact map
- * suitable for `evaluateRule` / `evaluateDoubtAppliesWhen`.
+ * Audited structured `schemaGap` identifiers on live chart records that correspond to
+ * explicit clinical findings outside `situation/dimensions.ts`. Arbitrary free-text notes
+ * without an audited structured gap identifier are never promoted into findings.
+ */
+const AUDITED_SCHEMA_GAP_FINDINGS: Readonly<Record<string, readonly { finding: string; values: string[] }[]>> = {
+  "hcc-portal-vein-thrombosis-vp4": [
+    { finding: "main-portal-branch-portal-vein-invasion-vp4", values: ["yes"] },
+  ],
+};
+
+function recordFact(
+  facts: Record<string, Fact | undefined>,
+  factQuotes: Record<string, string>,
+  key: string,
+  fact: Fact,
+  quote?: string,
+) {
+  facts[key] = fact;
+  if (quote && !factQuotes[key]) factQuotes[key] = quote;
+}
+
+/**
+ * Project a clinical `Situation` (and optional extra checked `Patient` facts, measured `atoms`,
+ * and `priorLines`) into a `Patient` fact map suitable for `evaluateRule` / `evaluateDoubtAppliesWhen`.
  */
 export function situationToPatient(
   situation: Situation,
   cancerParents?: ReadonlyMap<string, string>,
   extraFacts?: Patient,
+  contextAtoms?: AtomicValues,
+  priorLines?: readonly PriorLine[],
 ): Patient {
   const norm = normalizeSituation(situation, cancerParents);
   const facts: Record<string, Fact | undefined> = {};
+  const factQuotes: Record<string, string> = {};
 
   for (const [key, value] of Object.entries(norm)) {
     if (key === "cancer" || !Array.isArray(value) || value.length === 0) continue;
@@ -162,21 +217,100 @@ export function situationToPatient(
     }
   }
 
+  // Clinically exact situation-dimension -> finding/number bridges (never merging treated vs untreated)
+  if (norm.cnsMetastasisStatus?.length === 1) {
+    const status = norm.cnsMetastasisStatus[0];
+    if (status === "active-untreated") {
+      facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
+    } else if (status === "none") {
+      facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["no"] };
+    } else if (status === "stable-treated") {
+      facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
+    }
+  }
+
+  if (norm.childPugh?.length === 1) {
+    const cp = norm.childPugh[0];
+    if (cp === "a") {
+      facts[JSON.stringify(["childPughScore", "score"])] = { min: 5, max: 6 };
+      facts["finding:" + canonicalFinding("child-pugh-score-a")] = { values: ["yes"] };
+    } else if (cp === "b7") {
+      facts[JSON.stringify(["childPughScore", "score"])] = { min: 7, max: 7 };
+      facts["finding:" + canonicalFinding("child-pugh-score-a")] = { values: ["no"] };
+    } else if (cp === "b8-9") {
+      facts[JSON.stringify(["childPughScore", "score"])] = { min: 8, max: 9 };
+      facts["finding:" + canonicalFinding("child-pugh-score-a")] = { values: ["no"] };
+    } else if (cp === "c") {
+      facts[JSON.stringify(["childPughScore", "score"])] = { min: 10, max: 15 };
+      facts["finding:" + canonicalFinding("child-pugh-score-a")] = { values: ["no"] };
+    }
+  }
+
+  if (norm.cllTp53Status?.length === 1 && norm.cllTp53Status[0] === "intact") {
+    facts["finding:" + canonicalFinding("del-17p-detected")] = { values: ["no"] };
+    facts["finding:" + canonicalFinding("tp53-mutation-detected")] = { values: ["no"] };
+  }
+
+  if (contextAtoms) {
+    for (const [qty, val] of Object.entries(contextAtoms)) {
+      if (typeof val !== "number" || !Number.isFinite(val)) continue;
+      const mapped = CONTEXT_ATOM_KEYS[qty];
+      if (!mapped) continue;
+      const point: Fact = { min: val, max: val };
+      facts[JSON.stringify(mapped)] = point;
+      facts[JSON.stringify(normalizeNumberKey(mapped[0], mapped[1]))] = point;
+    }
+  }
+
+  if (priorLines?.length) {
+    for (const line of priorLines) {
+      const agents = new Set<string>();
+      if (line.drug) {
+        for (const a of expandChartTreatmentAgents(line.drug)) agents.add(a);
+        for (const cls of drugClassesOf(line.drug)) agents.add(canonicalTreatment(cls));
+      }
+      if (line.drugClass) {
+        agents.add(canonicalTreatment(line.drugClass));
+      }
+      for (const agent of agents) {
+        const key = JSON.stringify([agent, ["prior"], undefined, undefined, undefined, undefined]);
+        facts[key] = { values: ["yes"] };
+      }
+    }
+  }
+
   if (extraFacts?.facts) {
     for (const [key, value] of Object.entries(extraFacts.facts)) {
       if (value !== undefined) facts[key] = value;
     }
   }
+  if (extraFacts?.factQuotes) {
+    for (const [key, quote] of Object.entries(extraFacts.factQuotes)) {
+      factQuotes[key] = quote;
+    }
+  }
 
-  return extraFacts?.reach ? { facts, reach: extraFacts.reach } : { facts };
+  const out: Patient = { facts };
+  if (extraFacts?.reach) out.reach = extraFacts.reach;
+  if (Object.keys(factQuotes).length > 0) out.factQuotes = factQuotes;
+  return out;
 }
 
 /**
- * Deterministically project live/unresolved chart facts to a `Patient` fact map.
- * Excludes `replaced` facts, never promotes `text` notes into `finding`s, and applies
- * only unit-exact canonical quantity aliases (`age` -> `ageYears`,
- * `karnofsky-performance-status` -> `karnofsky`, `performanceStatus` -> `ecogScore` /
- * `whoPerformanceStatus`).
+ * Deterministically project live/unresolved chart facts to a `Patient` fact map, preserving
+ * verbatim chart quotes for every projected fact.
+ * Excludes `replaced` facts, normalizes number keys/units, projects time windows (including
+ * one-sided qualifiers), prior treatments (with pharmacological class expansion), findings,
+ * and audited structured `schemaGap` clinical facts.
  */
 export function projectChartToPatient(
   chart: ChartRecord,
@@ -185,24 +319,114 @@ export function projectChartToPatient(
   if (chart.evaluable === false) {
     throw new Error(`Chart ${chart.id} is marked unevaluable: ${chart.notEvaluableReason ?? "no reason given"}`);
   }
-  const { facts } = situationToPatient(chart.situation, cancerParents);
+  const base = situationToPatient(chart.situation, cancerParents);
+  const facts = base.facts;
+  const factQuotes: Record<string, string> = { ...(base.factQuotes ?? {}) };
 
   for (const fact of chart.facts) {
     if (fact.status !== "live" && fact.status !== "unresolved") continue;
-    if (fact.kind === "number" && typeof fact.value === "number" && fact.quantity && fact.unit != null) {
-      const point: Fact = { min: fact.value, max: fact.value };
-      facts[JSON.stringify([fact.quantity, fact.unit])] = point;
+    const quote = fact.quote;
+
+    if (fact.kind === "dimension" && fact.dimension && fact.values?.length) {
+      if (quote && !factQuotes[fact.dimension]) factQuotes[fact.dimension] = quote;
+      if (fact.dimension === "performanceStatus" && quote) {
+        factQuotes[JSON.stringify(["ecogScore", "score"])] = quote;
+        factQuotes[JSON.stringify(["whoPerformanceStatus", "score"])] = quote;
+      }
+      if (fact.dimension === "cnsMetastasisStatus" && quote) {
+        for (const f of ["untreated-cns-metastases", "untreated-brain-metastases", "brain-metastases", "cns-metastases"]) {
+          factQuotes["finding:" + canonicalFinding(f)] = quote;
+        }
+      }
+      if (fact.dimension === "childPugh" && quote) {
+        factQuotes[JSON.stringify(["childPughScore", "score"])] = quote;
+        factQuotes["finding:" + canonicalFinding("child-pugh-score-a")] = quote;
+      }
+      if (fact.dimension === "cllTp53Status") {
+        if (fact.values.includes("del17p-or-tp53-mutated") && quote) {
+          if (/\bdel(?:etion)?\s*\(?17p\)?/i.test(quote)) {
+            recordFact(facts, factQuotes, "finding:" + canonicalFinding("del-17p-detected"), { values: ["yes"] }, quote);
+          }
+          if (/\btp53\b/i.test(quote)) {
+            recordFact(facts, factQuotes, "finding:" + canonicalFinding("tp53-mutation-detected"), { values: ["yes"] }, quote);
+          }
+        } else if (fact.values.includes("intact") && quote) {
+          factQuotes["finding:" + canonicalFinding("del-17p-detected")] = quote;
+          factQuotes["finding:" + canonicalFinding("tp53-mutation-detected")] = quote;
+        }
+      }
+    } else if (fact.kind === "number" && typeof fact.value === "number" && fact.quantity && fact.unit != null) {
+      const point: Fact =
+        fact.qualifier === "more-than"
+          ? { min: fact.value }
+          : fact.qualifier === "less-than"
+            ? { max: fact.value }
+            : { min: fact.value, max: fact.value };
+      recordFact(facts, factQuotes, JSON.stringify([fact.quantity, fact.unit]), point, quote);
+      const normKey = JSON.stringify(normalizeNumberKey(fact.quantity, fact.unit));
+      recordFact(facts, factQuotes, normKey, point, quote);
       if (fact.quantity === "age" && fact.unit === "years") {
-        facts[JSON.stringify(["ageYears", "years"])] = point;
+        recordFact(facts, factQuotes, JSON.stringify(["ageYears", "years"]), point, quote);
       } else if (fact.quantity === "karnofsky-performance-status" && fact.unit === "%") {
-        facts[JSON.stringify(["karnofsky", "%"])] = point;
+        recordFact(facts, factQuotes, JSON.stringify(["karnofsky", "%"]), point, quote);
       }
     } else if (fact.kind === "window" && typeof fact.value === "number" && fact.from && fact.to && fact.unit) {
-      facts[JSON.stringify([fact.from, fact.to, fact.unit])] = { min: fact.value, max: fact.value };
+      const bound: Fact =
+        fact.qualifier === "more-than"
+          ? { min: fact.value }
+          : fact.qualifier === "less-than"
+            ? { max: fact.value }
+            : { min: fact.value, max: fact.value };
+      recordFact(facts, factQuotes, JSON.stringify([fact.from, fact.to, fact.unit]), bound, quote);
+    } else if (fact.kind === "finding" && fact.finding && fact.values?.length) {
+      const val: Fact = { values: [...fact.values] };
+      recordFact(facts, factQuotes, "finding:" + fact.finding, val, quote);
+      recordFact(facts, factQuotes, "finding:" + canonicalFinding(fact.finding), val, quote);
+    } else if (fact.kind === "treatment" && fact.agent) {
+      const st = fact.statusTreatment?.toLowerCase();
+      if (st === "planned") continue;
+      const isOngoing = st === "ongoing" || /\bongoing\b/i.test(fact.outcome ?? "");
+      const isGiven = !st || st === "given" || st === "stopped-early" || st === "completed" || st === "ongoing";
+      const isNotGiven = st === "not-given" || st === "not-started";
+      if (!isGiven && !isNotGiven) continue;
+
+      const settingVariants: (string[] | undefined)[] = [];
+      if (!isOngoing) settingVariants.push(["prior"]);
+      else settingVariants.push(["concurrent"]);
+      if (fact.setting && fact.setting !== "prior") {
+        settingVariants.push([fact.setting]);
+        if (!isOngoing) settingVariants.push([fact.setting, "prior"].sort());
+      }
+      if (!isOngoing) settingVariants.push(undefined);
+
+      if (isGiven) {
+        const agents = expandChartTreatmentAgents(fact.agent);
+        for (const agent of agents) {
+          for (const settings of settingVariants) {
+            const key = JSON.stringify([agent, settings, undefined, undefined, undefined, undefined]);
+            recordFact(facts, factQuotes, key, { values: ["yes"] }, quote);
+          }
+        }
+      } else {
+        const agent = canonicalTreatment(fact.agent);
+        for (const settings of settingVariants) {
+          const key = JSON.stringify([agent, settings, undefined, undefined, undefined, undefined]);
+          recordFact(facts, factQuotes, key, { values: ["no"] }, quote);
+        }
+      }
+    } else if (fact.kind === "text" && fact.schemaGap) {
+      const mapped = AUDITED_SCHEMA_GAP_FINDINGS[fact.schemaGap];
+      if (mapped) {
+        for (const item of mapped) {
+          const val: Fact = { values: [...item.values] };
+          recordFact(facts, factQuotes, "finding:" + item.finding, val, quote);
+          recordFact(facts, factQuotes, "finding:" + canonicalFinding(item.finding), val, quote);
+        }
+      }
     }
   }
 
-  return { facts };
+  return Object.keys(factQuotes).length > 0 ? { facts, factQuotes } : { facts };
 }
 
 /**
@@ -241,6 +465,13 @@ export function evaluateTrialRules(trialId: string, allTrialRules: Rule[], patie
       metCount++;
     } else if (res.verdict === "not-met") {
       notMetCount++;
+      const chartQuotes = [
+        ...new Set(
+          res.witness.atoms
+            .map(atom => lookupPatientFactQuote(patient, atom))
+            .filter((q): q is string => typeof q === "string" && q.length > 0),
+        ),
+      ];
       caveats.push({
         ruleId: rule.id,
         trialId,
@@ -251,6 +482,7 @@ export function evaluateTrialRules(trialId: string, allTrialRules: Rule[], patie
         atoms: res.witness.atoms,
         missing: res.missing,
         source: rule.source,
+        ...(chartQuotes.length > 0 ? { chartQuotes } : {}),
       });
     } else {
       unknownCount++;
@@ -335,10 +567,13 @@ const KNOWN_TRIAL_LABELS: Record<string, string> = {
   mariposa: "MARIPOSA",
   olympia: "OlympiA",
   "checkmate-9la": "CheckMate 9LA",
+  "checkmate-214": "CheckMate 214",
   "checkmate-227": "CheckMate 227",
+  "cll13-gaia": "CLL13/GAIA",
   "destiny-breast05": "DESTINY-Breast05",
   "keynote-024-189": "KEYNOTE-024 / KEYNOTE-189",
   "keynote-407": "KEYNOTE-407",
+  "keynote-426": "KEYNOTE-426",
 };
 
 /** Format a corpus trial id for patient-facing display without raw internal slugs. */
@@ -416,7 +651,7 @@ export function describeTrialCaveatReason(
 ): string {
   const parts: string[] = [];
   for (const atom of witness.atoms) {
-    const fact = patient.facts[factKey(atom)];
+    const fact = lookupPatientFact(patient, atom);
     if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
       if (atom.dimension === "axillaryNodes" && atom.values.length === 1 && atom.values[0] === "none" && fact.values.includes("none")) {
         parts.push("Trial excluded node-negative disease; the stated situation is node-negative.");
@@ -482,7 +717,7 @@ export function describeSetAsideReason(
 ): string {
   const parts: string[] = [];
   for (const atom of witness.atoms) {
-    const fact = patient.facts[factKey(atom)];
+    const fact = lookupPatientFact(patient, atom);
     if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
       const dim = formatDimensionName(atom.dimension);
       const patientText = formatValueList(fact.values);

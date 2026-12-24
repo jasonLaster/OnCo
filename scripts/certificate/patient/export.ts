@@ -5,7 +5,7 @@ import { eligibilityOf, optionSituations } from "../../../src/lib/reasoning/deci
 import { excludesSubtype } from "../../../src/lib/reasoning/subtype-exclusions";
 import { DIMENSIONS, DIMENSION_META, normalizeSituation, situationDimensions, cancerRelation,
   CANCER_PARENTS, SituationSchema, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
-import { evaluateRule, factKey, loadRules, RuleSchema, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
+import { evaluateRule, factKey, loadRules, lookupPatientFact, RuleSchema, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
 import { registryRules, tps } from "../../../src/lib/reasoning/criterion.fixtures";
 import { evaluateDoubtAppliesWhen, evaluateTrialRules, projectChartToPatient, scaleBoundsToIntegers,
   type ChartRecord } from "../../../src/lib/reasoning/trial-eligibility";
@@ -68,7 +68,7 @@ function trial(r:Rule,p:Patient,c:Criterion): Tokens {
   if ("unless" in c) return join("any",[trial(r,p,c.unless.rule),trial(r,p,c.unless.except)]);
   if ("all" in c) return join("all",c.all.map(x=>trial(r,p,x)));
   if ("any" in c) return join("any",c.any.map(x=>trial(r,p,x)));
-  const key = factKey(c), f = p.facts[key];
+  const key = factKey(c), f = lookupPatientFact(p, c);
   const l = leaf(r.id+"/"+key,unknown,["yes"],"quote" in r.source ? r.source.quoteSha256 : r.source.note,
     r.trust === "checked" && r.source.kind === "authored-judgement" ? "authored-judgement" : r.trust);
   l.input.permitted = r.statedAs === "permitted";
@@ -81,8 +81,12 @@ function trial(r:Rule,p:Patient,c:Criterion): Tokens {
   } else {
     if ("values" in f) return [l];
     const b = c.atom === "treatment" ? c.count : c;
-    if (!b || f.min === undefined || f.max === undefined) return [l];
-    const scaled = scaleBoundsToIntegers(f.min, f.max, b.min, b.max);
+    if (!b || (f.min === undefined && f.max === undefined)) return [l];
+    // Preserve exact order for one-sided intervals (e.g. { min: 2 } -> [2, +Inf)) using finite sentinels strictly beyond b.min/b.max.
+    const anchor = f.min ?? f.max!;
+    const lo = f.min ?? Math.min(anchor, b.min ?? anchor, b.max ?? anchor) - 1;
+    const hi = f.max ?? Math.max(anchor, b.min ?? anchor, b.max ?? anchor) + 1;
+    const scaled = scaleBoundsToIntegers(lo, hi, b.min, b.max);
     l.bounds = { ...scaled,
       strictLo:c.atom==="number" && !!c.minExclusive,strictHi:c.atom==="number" && !!c.maxExclusive };
   }

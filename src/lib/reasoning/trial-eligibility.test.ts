@@ -125,3 +125,128 @@ test("scales finite decimal bounds to order-preserving integers", () => {
   expect(scaleBoundsToIntegers(1.5, 1.5, 2, undefined)).toEqual({ lo: 15, hi: 15, lower: 20, upper: null });
   expect(scaleBoundsToIntegers(0.25, 0.75, 0.5, 1.5)).toEqual({ lo: 25, hi: 75, lower: 50, upper: 150 });
 });
+
+test("normalizes number keys/units without conflating scales and resolves audited finding/treatment synonyms", async () => {
+  const { canonicalFinding, canonicalTreatment, normalizeNumberKey } = await import("./canonical-vocab");
+  expect(normalizeNumberKey("alanineAminotransferase", "x institutional ULN")).toEqual(["alt", "xULN"]);
+  expect(normalizeNumberKey("totalBilirubin", "times-uln")).toEqual(["bilirubin", "xULN"]);
+  expect(normalizeNumberKey("totalBilirubin", "mg/dl")).toEqual(["bilirubin", "mg/dL"]);
+  expect(normalizeNumberKey("plateletCount", "cells/mm^3")).toEqual(["platelets", "/mm3"]);
+  expect(normalizeNumberKey("plateletCount", "x10^9/L")).toEqual(["platelets", "10^9/L"]);
+
+  // True synonyms merge; clinically distinct states remain separate
+  expect(canonicalFinding("active-central-nervous-system-metastases")).toBe(canonicalFinding("active-cns-metastases"));
+  expect(canonicalFinding("untreated-cns-metastases")).not.toBe(canonicalFinding("treated-brain-metastasis"));
+  expect(canonicalTreatment("pd-1-inhibitor")).toBe("anti-pd-1");
+  expect(canonicalTreatment("anti-pd-1")).not.toBe(canonicalTreatment("anti-pd-l1"));
+});
+
+test("projects treatments, one-sided windows, audited schemaGaps, and chart quotes for caveats", () => {
+  const chart: ChartRecord = {
+    id: "showcase-check",
+    situation: {
+      cancer: "clear-cell-rcc",
+      clinicalStage: ["IV"],
+      cnsMetastasisStatus: ["active-untreated"],
+    },
+    facts: [
+      {
+        id: "f1",
+        kind: "treatment",
+        agent: "pembrolizumab",
+        setting: "adjuvant",
+        statusTreatment: "given",
+        quote: "Completed one year of adjuvant pembrolizumab.",
+        status: "live",
+      },
+      {
+        id: "f2",
+        kind: "treatment",
+        agent: "nivolumab",
+        setting: "metastatic-first-line",
+        statusTreatment: "planned",
+        quote: "Nivolumab planned.",
+        status: "live",
+      },
+      {
+        id: "f3",
+        kind: "window",
+        from: "initial-nephrectomy",
+        to: "current-labs",
+        value: 2,
+        unit: "years",
+        qualifier: "more-than",
+        quote: "More than two years since initial nephrectomy.",
+        status: "live",
+      },
+      {
+        id: "f4",
+        kind: "text",
+        value: "Main portal vein tumor thrombosis (VP4)",
+        schemaGap: "hcc-portal-vein-thrombosis-vp4",
+        quote: "Final multiphasic CT addendum upgrades this to main portal vein tumor thrombosis (VP4).",
+        status: "live",
+      },
+      {
+        id: "f5",
+        kind: "dimension",
+        dimension: "cnsMetastasisStatus",
+        values: ["active-untreated"],
+        quote: "Two untreated metastases.",
+        status: "live",
+      },
+    ],
+  };
+
+  const patient = projectChartToPatient(chart, parents);
+  const rules: Rule[] = [
+    {
+      id: "rule-anti-pd1",
+      subject: { kind: "trial", id: "keynote-426" },
+      statedAs: "excluded",
+      criterion: { not: { atom: "treatment", agentOrClass: "pd-1-inhibitor", settings: ["prior"] } },
+      reach: { kind: "all" },
+      source: { kind: "authored-judgement", note: "prior anti-PD-1 excluded" },
+      trust: "checked",
+      lost: [],
+    },
+    {
+      id: "rule-planned-not-prior",
+      subject: { kind: "trial", id: "keynote-426" },
+      statedAs: "excluded",
+      criterion: { not: { atom: "treatment", agentOrClass: "nivolumab", settings: ["prior"] } },
+      reach: { kind: "all" },
+      source: { kind: "authored-judgement", note: "planned nivolumab is not prior" },
+      trust: "checked",
+      lost: [],
+    },
+    {
+      id: "rule-vp4",
+      subject: { kind: "trial", id: "reflect" },
+      statedAs: "excluded",
+      criterion: { not: { atom: "finding", finding: "main-portal-branch-portal-vein-invasion-vp4", values: ["yes"] } },
+      reach: { kind: "all" },
+      source: { kind: "authored-judgement", note: "Vp4 excluded" },
+      trust: "checked",
+      lost: [],
+    },
+    {
+      id: "rule-untreated-cns",
+      subject: { kind: "trial", id: "checkmate-227" },
+      statedAs: "excluded",
+      criterion: { not: { atom: "finding", finding: "untreated-cns-metastases", values: ["yes"] } },
+      reach: { kind: "all" },
+      source: { kind: "authored-judgement", note: "untreated CNS excluded" },
+      trust: "checked",
+      lost: [],
+    },
+  ];
+
+  const ev = evaluateTrialRules("mixed", rules, patient);
+  expect(ev.caveats.map(c => c.ruleId)).toEqual(["rule-anti-pd1", "rule-vp4", "rule-untreated-cns"]);
+  expect(ev.caveats[0]!.chartQuotes).toEqual(["Completed one year of adjuvant pembrolizumab."]);
+  expect(ev.caveats[1]!.chartQuotes).toEqual([
+    "Final multiphasic CT addendum upgrades this to main portal vein tumor thrombosis (VP4).",
+  ]);
+  expect(ev.caveats[2]!.chartQuotes).toEqual(["Two untreated metastases."]);
+});

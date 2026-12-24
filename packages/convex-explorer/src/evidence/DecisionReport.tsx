@@ -29,6 +29,7 @@ import {
   evaluateCardTolerability,
   evaluateCardTrialCaveats,
   explainCardIneligibility,
+  formatBenefitOutcomeCaveat,
   formatClaimCiteLabel,
   formatClinicalLabel,
   formatEvidenceFoundation,
@@ -297,6 +298,11 @@ function CardDrillDown({
           <small>Benefit</small>
           <div className="dr-tier-banner-val">
             {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+            {formatBenefitOutcomeCaveat(card) && (
+              <span className="dr-benefit-caveat" data-testid="benefit-outcome-caveat">
+                {formatBenefitOutcomeCaveat(card)}
+              </span>
+            )}
             <TierBadge tier={card.tierDisplay} />
             <strong>
               {card.tierDisplay === "guideline"
@@ -1154,6 +1160,7 @@ export function DecisionReport({
                 const exclCount = exclusionsByOption.get(card.optionId)?.totalCheckedExclusions ?? 0;
                 const cardTol = tolerabilityByOption.get(card.optionId);
                 const cardFoundation = formatEvidenceFoundation(card);
+                const cardBenefitCaveat = formatBenefitOutcomeCaveat(card);
                 const content = (
                   <>
                     <div className="dr-opt-main">
@@ -1162,6 +1169,11 @@ export function DecisionReport({
                         <span className="dr-opt-study">· {card.studyLabel}</span>
                         <TierBadge tier={card.tierDisplay} />
                         {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+                        {cardBenefitCaveat && (
+                          <span className="dr-benefit-caveat" data-testid="benefit-outcome-caveat">
+                            {cardBenefitCaveat}
+                          </span>
+                        )}
                         {cardFoundation && (
                           <span
                             className={`dr-foundation-tag is-${cardFoundation.kind}`}

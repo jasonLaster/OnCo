@@ -1836,3 +1836,33 @@ export function buildClientDecisionReport(
     cards,
   };
 }
+
+/**
+ * Display-only endpoint caveats for options rated "Benefit: Supported" where
+ * whole-population overall survival was shorter, conflicting, or uncertain.
+ * Does not alter engine rules, verdicts, or certainty grades.
+ */
+export const BENEFIT_OUTCOME_CAVEATS: Readonly<Record<string, string>> = {
+  "ovarian-recurrent-decision/ovrec-rucaparib-brca-relapse":
+    "Supported for progression only; overall survival was shorter",
+  "ovarian-recurrent-decision/ovrec-secondary-cytoreductive-surgery":
+    "Supported for delaying progression; overall survival was longer in one trial and uncertain in two others",
+  "sclc-treatment-decision/sclc-extensive-pci-with-mri":
+    "Supported for fewer symptomatic brain metastases and longer survival without scheduled MRI; survival with it was uncertain",
+  "breast-axilla-nodal-rt-decision/intermediate-pmrt":
+    "Supported for fewer chest-wall recurrences only; overall survival effect was uncertain",
+  "breast-axilla-nodal-rt-decision/primary-node-positive-pmrt":
+    "Supported for lower breast cancer mortality in older trials; survival was uncertain in a newer trial of chest-wall radiation alone",
+  "ovarian-maintenance-decision/ovarian-niraparib":
+    "Supported for delaying progression only; overall survival effect was uncertain",
+  "breast-survivorship-decision/bsurv-goserelin":
+    "Supported for ovarian function and pregnancy; overall survival effect was uncertain",
+};
+
+export function formatBenefitOutcomeCaveat(
+  card: Pick<DecisionCardRow, "cardKey" | "decisionId" | "optionId" | "benefitVerdict">,
+): string | null {
+  if (card.benefitVerdict !== "supported") return null;
+  const key = card.cardKey || `${card.decisionId}/${card.optionId}`;
+  return BENEFIT_OUTCOME_CAVEATS[key] ?? null;
+}

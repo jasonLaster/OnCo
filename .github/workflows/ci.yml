@@ -184,11 +184,14 @@ jobs:
           name: reasoning-eval-${{ github.sha }}
       - run: echo "ONCO_BUILD_EVAL=$(cat reasoning-eval.json)" >> "$GITHUB_ENV"
       - run: npm run build
-        # Next runs the same TypeScript project again during the static export.
-        # Bound static export workers to 2 on the 16 GiB runner so main + workers never spill into swap.
+        # `gates` already runs `npm run typecheck`, so skip Next's duplicate TypeScript pass here:
+        # it saves ~1.5 min and avoids holding ~6 GiB of TS AST memory in the parent process before
+        # static export workers fork. With parent heap small and Worker 1 serving lightweight /embed/[id]
+        # pages (~0.7 GiB RSS), 4 workers fit comfortably in the 16 GiB runner and cut the heavy tail in half.
         env:
-          NODE_OPTIONS: --max-old-space-size=10240
-          NEXT_BUILD_WORKERS: 2
+          NODE_OPTIONS: --max-old-space-size=6144
+          NEXT_BUILD_WORKERS: 4
+          NEXT_SKIP_TYPECHECK: "1"
       - uses: ./.github/actions/eval-receipts
         if: always()
         continue-on-error: true

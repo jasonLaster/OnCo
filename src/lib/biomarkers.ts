@@ -78,23 +78,44 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Aliases short enough to be ambiguous in trial text ("CPS", "TPS", "MSS", "IC score") are only matched with a gene or context word nearby. */
 const MIN_ALIAS = 5;
 
+type TrialHaystack = { trial: Trial; text: string };
+const trialHaystackCache = new WeakMap<ReturnType<typeof graph>, TrialHaystack[]>();
+const trialsNamingCache = new WeakMap<ReturnType<typeof graph>, Map<string, Trial[]>>();
+
+function trialHaystacks(g: ReturnType<typeof graph>): TrialHaystack[] {
+  let hit = trialHaystackCache.get(g);
+  if (!hit) {
+    hit = g.kind("trial").map((trial) => ({ trial, text: `${trial.name} ${trial.setting} ${trial.tldr} ${trial.summary}` }));
+    trialHaystackCache.set(g, hit);
+  }
+  return hit;
+}
+
 /**
  * Trials whose name, setting, summary or TL;DR names the readout or one of its aliases (whole-word, case-insensitive).
  * Aliases shorter than MIN_ALIAS characters are skipped unless they contain a digit or a symbol (G12C, V600E, T790M),
  * which are specific enough on their own.
  */
 export function trialsNaming(bm: Biomarker, limit = 40): Trial[] {
+  const g = graph();
+  let cache = trialsNamingCache.get(g);
+  if (!cache) trialsNamingCache.set(g, (cache = new Map()));
+  const key = `${bm.id}:${limit}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
   // An internal parenthesis can precede the defining qualifier: "HER2 (ERBB2) activating mutation".
   // Only omit a final explanatory annotation, keeping useful short names such as "HER2-low".
   const shortName = bm.name.replace(/\s+\([^()]*\)\s*$/, "");
   const names = [bm.name, shortName, ...bm.aka].filter((a) => a.length >= MIN_ALIAS || /[\d≥>=+]/.test(a));
-  if (!names.length) return [];
+  if (!names.length) { cache.set(key, []); return []; }
   const re = new RegExp(`(^|[^A-Za-z0-9])(${names.map(esc).join("|")})(?=$|[^A-Za-z0-9])`, "i");
   const out: Trial[] = [];
-  for (const t of graph().kind("trial")) {
-    if (re.test(`${t.name} ${t.setting} ${t.tldr} ${t.summary}`)) { out.push(t); if (out.length >= limit) break; }
+  for (const { trial, text } of trialHaystacks(g)) {
+    if (re.test(text)) { out.push(trial); if (out.length >= limit) break; }
   }
-  return out.sort((a, b) => (b.yearReported ?? 0) - (a.yearReported ?? 0) || a.name.localeCompare(b.name));
+  out.sort((a, b) => (b.yearReported ?? 0) - (a.yearReported ?? 0) || a.name.localeCompare(b.name));
+  cache.set(key, out);
+  return out;
 }
 
 /** Drugs the readout's thresholds name, resolved, de-duplicated, threshold order kept. */

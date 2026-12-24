@@ -1,6 +1,8 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { argumentGraph } from "@/data/reasoning";
 import { corpusLineageContext } from "./lineage-export";
-import { buildProofBundle, computeGraphSha256, verifyProofBundle, type ProofBundle, type ProofTarget } from "./proof";
+import { buildProofBundle, computeGraphSha256, verifyProofBundle, type ProofBundle, type ProofManifest, type ProofTarget } from "./proof";
 
 /**
  * PROOF HANDLES: what a server-rendered page prints to point a reader at the proof of what it shows.
@@ -36,8 +38,36 @@ const handleOf = (b: ProofBundle, verified: boolean): ProofHandle =>
 /** A bundle that proves nothing beyond the output's own text: no claim, result, quoted statement or source under it. */
 const isEmpty = (b: ProofBundle) => !b.claims.length && !b.results.length && !b.statements.length && !b.sources.length;
 
+let precomputedManifest: Pick<ProofManifest, "graphSha256" | "index"> | null | undefined;
+
+/**
+ * During `next build` static export workers (`NEXT_IS_EXPORT_WORKER === "true"`), `npm run build:api` has already
+ * built and verified every proof bundle and written `public/api/v1/reasoning/proofs/manifest.json` (`writeV1` exits
+ * non-zero and writes nothing if any bundle fails verification). Reusing that manifest avoids recomputing the
+ * full-graph SHA-256 and rebuilding/verifying Merkle bundles inside every export worker.
+ */
+function exportProofManifest(): Pick<ProofManifest, "graphSha256" | "index"> | null {
+  if (precomputedManifest !== undefined) return precomputedManifest;
+  if (process.env.NEXT_IS_EXPORT_WORKER !== "true") {
+    precomputedManifest = null;
+    return null;
+  }
+  const file = join(process.cwd(), "public", "api", "v1", "reasoning", "proofs", "manifest.json");
+  if (!existsSync(file)) {
+    precomputedManifest = null;
+    return null;
+  }
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as Partial<ProofManifest>;
+  precomputedManifest = parsed.graphSha256 && parsed.index?.claims
+    ? { graphSha256: parsed.graphSha256, index: parsed.index }
+    : null;
+  return precomputedManifest;
+}
+
 /** SHA-256 of the argument graph every handle on this build is checked against. */
 export function graphSha256(): string {
+  const precomputed = exportProofManifest();
+  if (precomputed) return precomputed.graphSha256;
   return computeGraphSha256(argumentGraph());
 }
 
@@ -49,6 +79,15 @@ const claimCache = new Map<string, ProofHandle | null>();
  */
 export function claimProofHandle(claimId: string): ProofHandle | null {
   if (claimCache.has(claimId)) return claimCache.get(claimId)!;
+  const precomputed = exportProofManifest();
+  if (precomputed) {
+    const root = precomputed.index.claims[claimId];
+    const out: ProofHandle | null = root
+      ? { root, shortRoot: root.slice(0, SHORT_ROOT_LENGTH), verified: true, href: proofBundleHref(root) }
+      : null;
+    claimCache.set(claimId, out);
+    return out;
+  }
   const g = argumentGraph();
   let out: ProofHandle | null = null;
   if (g.claims.has(claimId)) {

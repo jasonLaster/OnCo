@@ -1,9 +1,31 @@
 import Link from "next/link";
 import { readPublicJson } from "@/lib/feed-meta";
-import { graph } from "@/lib/graph";
+import { graph, type Graph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
+import type { Entity } from "@/lib/schema";
 import { matchAuthorToPerson, type InstitutionResearch } from "@/lib/research";
 import { ScrollRow } from "./ScrollRow";
+
+type Person = Extract<Entity, { kind: "person" }>;
+const peopleByInstCache = new WeakMap<Graph, Map<string, Person[]>>();
+function peopleForInstitution(g: Graph, institutionId: string): Person[] {
+  let index = peopleByInstCache.get(g);
+  if (!index) {
+    index = new Map();
+    const add = (id: string, p: Person) => {
+      let list = index!.get(id);
+      if (!list) index!.set(id, (list = []));
+      if (!list.includes(p)) list.push(p);
+    };
+    for (const p of g.kind("person")) {
+      if (p.institutionId) add(p.institutionId, p);
+      for (const id of p.institutions ?? []) add(id, p);
+      for (const id of p.companies ?? []) add(id, p);
+    }
+    peopleByInstCache.set(g, index);
+  }
+  return index.get(institutionId) ?? [];
+}
 
 /** Snapshot for one institution written by scripts/fetch-institution-research.ts, or null before the first fetch. */
 export const readResearch = (institutionId: string) => readPublicJson<InstitutionResearch>(`openalex/research/${institutionId}.json`);
@@ -37,7 +59,7 @@ export function ResearchOutput({ institutionId }: { institutionId: string }) {
   const r = readResearch(institutionId);
   if (!r || r.works === 0) return null;
   const g = graph();
-  const people = g.kind("person");
+  const people = peopleForInstitution(g, institutionId);
   const current = new Date().getUTCFullYear();
   const partial = r.years[1] >= current;
   return (

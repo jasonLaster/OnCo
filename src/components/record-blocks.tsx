@@ -94,7 +94,7 @@ export const Summary = ({ e }: { e: Entity }) => {
   );
 };
 
-type LinkedBulletIndex = { map: Map<string, Entity>; longEntries: Array<[string, Entity]> };
+type LinkedBulletIndex = { map: Map<string, Entity>; order: Map<string, number> };
 const linkedBulletCache = new WeakMap<Graph, LinkedBulletIndex>();
 
 function linkedBulletIndex(g: Graph): LinkedBulletIndex {
@@ -102,9 +102,10 @@ function linkedBulletIndex(g: Graph): LinkedBulletIndex {
   if (hit) return hit;
   const map = new Map<string, Entity>();
   for (const k of ["target", "term", "technology", "drug", "cancer", "pathway"] as const) for (const x of g.kind(k)) { map.set(x.name.toLowerCase(), x); for (const a of x.aka) map.set(a.toLowerCase(), x); const bare = x.name.replace(/\s*\(.*?\)\s*$/, "").toLowerCase(); if (!map.has(bare)) map.set(bare, x); }
-  const longEntries: Array<[string, Entity]> = [];
-  for (const entry of map.entries()) if (entry[0].length > 3) longEntries.push(entry);
-  const out: LinkedBulletIndex = { map, longEntries };
+  const order = new Map<string, number>();
+  let rank = 0;
+  for (const k of map.keys()) if (k.length > 3) order.set(k, rank++);
+  const out: LinkedBulletIndex = { map, order };
   linkedBulletCache.set(g, out);
   return out;
 }
@@ -115,16 +116,28 @@ function linkedBulletIndex(g: Graph): LinkedBulletIndex {
  * sentence gets glossary hovers.
  */
 export function LinkedBullets({ items, skipId }: { items: string[]; skipId?: string }) {
-  const { map: index, longEntries } = linkedBulletIndex(graph());
+  const { map: index, order } = linkedBulletIndex(graph());
   const find = (label: string): Entity | undefined => {
     const l = label.trim().toLowerCase();
     const direct = index.get(l) ?? index.get(l.replace(/-positive$|-negative$|\+$|-$/g, "").trim());
     if (direct) return direct;
-    for (let i = 0; i < longEntries.length; i++) {
-      const [k, ent] = longEntries[i];
-      if (l === k || l.startsWith(k + " ") || l.endsWith(" " + k)) return ent;
+    // Match the earliest-indexed key k (length > 3) where l starts with `k + " "` or ends with `" " + k`.
+    // Checking every space boundary in l is equivalent to scanning all entries, in O(words) Map lookups.
+    let bestRank = Infinity;
+    let bestKey: string | undefined;
+    for (let pos = l.indexOf(" "); pos !== -1; pos = l.indexOf(" ", pos + 1)) {
+      if (pos > 3) {
+        const pre = l.slice(0, pos);
+        const r = order.get(pre);
+        if (r !== undefined && r < bestRank) { bestRank = r; bestKey = pre; }
+      }
+      if (l.length - pos - 1 > 3) {
+        const suf = l.slice(pos + 1);
+        const r = order.get(suf);
+        if (r !== undefined && r < bestRank) { bestRank = r; bestKey = suf; }
+      }
     }
-    return undefined;
+    return bestKey !== undefined ? index.get(bestKey) : undefined;
   };
   return (
     <ul className="list-disc ps-5 space-y-1.5 text-[15px] leading-relaxed">

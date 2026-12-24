@@ -8,6 +8,9 @@ class Graph {
   readonly byId: Map<string, Entity>;
   readonly byKind: Map<Kind, Entity[]>;
   private backlinks: Map<string, Backlink[]>;
+  private incomingCache = new Map<string, Map<Kind, Entity[]>>();
+  private neighboursCache = new Map<string, Map<Kind, Entity[]>>();
+  private forCancerCache = new Map<string, Map<Kind, Entity[]>>();
 
   constructor(inputs: unknown[]) {
     const parsed: Entity[] = [];
@@ -59,59 +62,71 @@ class Graph {
 
   /** Everything that links to `id`, grouped by the kind of the linking entity. */
   incoming(id: string): Map<Kind, Entity[]> {
-    const seen = new Set<string>();
-    const out = new Map<Kind, Entity[]>();
-    for (const b of this.backlinks.get(id) ?? []) {
-      if (seen.has(b.from.id)) continue;
-      seen.add(b.from.id);
-      const list = out.get(b.from.kind) ?? [];
-      list.push(b.from);
-      out.set(b.from.kind, list);
+    let cached = this.incomingCache.get(id);
+    if (!cached) {
+      const seen = new Set<string>();
+      cached = new Map<Kind, Entity[]>();
+      for (const b of this.backlinks.get(id) ?? []) {
+        if (seen.has(b.from.id)) continue;
+        seen.add(b.from.id);
+        const list = cached.get(b.from.kind) ?? [];
+        list.push(b.from);
+        cached.set(b.from.kind, list);
+      }
+      for (const list of cached.values()) list.sort((a, b) => a.name.localeCompare(b.name));
+      this.incomingCache.set(id, cached);
     }
-    for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name));
-    return out;
+    return new Map(cached);
   }
 
   /** Outgoing + incoming neighbours, grouped by kind, de-duplicated. */
   neighbours(id: string): Map<Kind, Entity[]> {
-    const e = this.must(id);
-    const seen = new Set<string>([id]);
-    const out = new Map<Kind, Entity[]>();
-    const add = (n: Entity) => {
-      if (seen.has(n.id)) return;
-      seen.add(n.id);
-      const list = out.get(n.kind) ?? [];
-      list.push(n);
-      out.set(n.kind, list);
-    };
-    for (const [to] of outgoing(e)) {
-      const n = this.byId.get(to);
-      if (n) add(n);
+    let cached = this.neighboursCache.get(id);
+    if (!cached) {
+      const e = this.must(id);
+      const seen = new Set<string>([id]);
+      cached = new Map<Kind, Entity[]>();
+      const add = (n: Entity) => {
+        if (seen.has(n.id)) return;
+        seen.add(n.id);
+        const list = cached!.get(n.kind) ?? [];
+        list.push(n);
+        cached!.set(n.kind, list);
+      };
+      for (const [to] of outgoing(e)) {
+        const n = this.byId.get(to);
+        if (n) add(n);
+      }
+      for (const b of this.backlinks.get(id) ?? []) add(b.from);
+      for (const list of cached.values()) list.sort((a, b) => a.name.localeCompare(b.name));
+      this.neighboursCache.set(id, cached);
     }
-    for (const b of this.backlinks.get(id) ?? []) add(b.from);
-    for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name));
-    return out;
+    return new Map(cached);
   }
 
   /** Everything relevant to a cancer: direct links plus things linked to its drugs/targets. */
   forCancer(cancerId: string): Map<Kind, Entity[]> {
-    const direct = this.neighbours(cancerId);
-    const out = new Map<Kind, Set<Entity>>();
-    const add = (n: Entity) => {
-      if (n.id === cancerId) return;
-      const s = out.get(n.kind) ?? new Set();
-      s.add(n);
-      out.set(n.kind, s);
-    };
-    for (const list of direct.values()) list.forEach(add);
-    for (const d of direct.get("drug") ?? []) {
-      for (const t of d.targets) add(this.must(t));
-      for (const c of d.companies) add(this.must(c));
-      for (const t of d.technologies) add(this.must(t));
+    let cached = this.forCancerCache.get(cancerId);
+    if (!cached) {
+      const direct = this.neighbours(cancerId);
+      const out = new Map<Kind, Set<Entity>>();
+      const add = (n: Entity) => {
+        if (n.id === cancerId) return;
+        const s = out.get(n.kind) ?? new Set();
+        s.add(n);
+        out.set(n.kind, s);
+      };
+      for (const list of direct.values()) list.forEach(add);
+      for (const d of direct.get("drug") ?? []) {
+        for (const t of d.targets) add(this.must(t));
+        for (const c of d.companies) add(this.must(c));
+        for (const t of d.technologies) add(this.must(t));
+      }
+      cached = new Map<Kind, Entity[]>();
+      for (const [k, s] of out) cached.set(k, [...s].sort((a, b) => a.name.localeCompare(b.name)));
+      this.forCancerCache.set(cancerId, cached);
     }
-    const res = new Map<Kind, Entity[]>();
-    for (const [k, s] of out) res.set(k, [...s].sort((a, b) => a.name.localeCompare(b.name)));
-    return res;
+    return new Map(cached);
   }
 
   degree(id: string): number {

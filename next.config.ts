@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
 const buildWorkers = Number(process.env.NEXT_BUILD_WORKERS);
+const skipTypecheck = process.env.NEXT_SKIP_TYPECHECK === "1";
 
 const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
+  ...(skipTypecheck ? { typescript: { ignoreBuildErrors: true } } : {}),
   ...(Number.isInteger(buildWorkers) && buildWorkers > 0 ? { experimental: { cpus: buildWorkers } } : {}),
   turbopack: {
     resolveAlias: {

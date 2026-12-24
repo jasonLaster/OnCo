@@ -49,7 +49,17 @@ export function buildMatcher<T>(entries: MatchEntry<T>[]): Matcher<T> {
   return { nodes, entries };
 }
 
-const isWordChar = (c: string | undefined) => !!c && /[\p{L}\p{N}-]/u.test(c);
+const ASCII_WORD = new Uint8Array(128);
+for (let c = 48; c <= 57; c++) ASCII_WORD[c] = 1; // 0-9
+for (let c = 65; c <= 90; c++) ASCII_WORD[c] = 1; // A-Z
+for (let c = 97; c <= 122; c++) ASCII_WORD[c] = 1; // a-z
+ASCII_WORD[45] = 1; // '-'
+const UNICODE_WORD = /[\p{L}\p{N}-]/u;
+const isWordChar = (c: string | undefined) => {
+  if (!c) return false;
+  const code = c.charCodeAt(0);
+  return code < 128 ? ASCII_WORD[code] === 1 : UNICODE_WORD.test(c);
+};
 
 /** Every boundary-respecting occurrence, before overlap resolution. */
 export function scan<T>(m: Matcher<T>, text: string): Match<T>[] {
@@ -57,13 +67,20 @@ export function scan<T>(m: Matcher<T>, text: string): Match<T>[] {
   // toLowerCase can change string length for a few scripts; fall back to per-character lowering then.
   const src = lower.length === text.length ? lower : Array.from(text, (c) => { const l = c.toLowerCase(); return l.length === 1 ? l : c; }).join("");
   const hits: Match<T>[] = [];
+  const nodes = m.nodes;
+  const entries = m.entries;
   let state = 0;
   for (let i = 0; i < src.length; i++) {
     const ch = src[i];
-    while (state && !m.nodes[state].next.has(ch)) state = m.nodes[state].fail;
-    state = m.nodes[state].next.get(ch) ?? 0;
-    for (const ei of m.nodes[state].out) {
-      const e = m.entries[ei];
+    let nx = nodes[state].next.get(ch);
+    while (nx === undefined && state) {
+      state = nodes[state].fail;
+      nx = nodes[state].next.get(ch);
+    }
+    state = nx ?? 0;
+    const out = nodes[state].out;
+    for (let oi = 0; oi < out.length; oi++) {
+      const e = entries[out[oi]];
       const start = i - e.pattern.length + 1, end = i + 1;
       if (isWordChar(src[start - 1]) || isWordChar(src[end])) continue;
       if (e.exact) {

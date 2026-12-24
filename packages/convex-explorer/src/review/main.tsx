@@ -267,6 +267,31 @@ function Archive({ q, replace }: { q: URLSearchParams; replace: (url: string) =>
           </div>
           <h1>{isAgentSuite ? activeFilter.label : activeSuiteMeta?.name ?? activeSuite}</h1>
           <p>{isAgentSuite ? activeFilter.description : activeSuiteMeta?.description ?? "Archived suite runs."}</p>
+          {isAgentSuite && (
+            <p className="runs-explainer">
+              Each run grades how accurately AI models answer real clinical oncology cases using OnCo’s linked evidence
+              graph compared to papers alone, entity lookup, or no tools.
+            </p>
+          )}
+        </div>
+
+        <div className="runs-mobile-filters" role="group" aria-label="Clinical eval categories">
+          {RUN_FILTERS.map((f) => {
+            const c = counts.get(f.id) ?? 0;
+            const active = isAgentSuite && f.id === runType;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                className={"runs-mobile-pill" + (active ? " is-active" : "")}
+                aria-pressed={active}
+                onClick={() => updateFilters(f.id, model, term, "agent-ablation")}
+              >
+                {f.label}
+                {isAgentSuite && <span>{c}</span>}
+              </button>
+            );
+          })}
         </div>
 
         <div className="runs-toolbar">

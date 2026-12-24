@@ -68,7 +68,6 @@ import {
   buildPrefetchEntityIdBatches,
   canonicalConvexQuery,
   highlightQuerySegments,
-  isDirectIdentifierQuery,
   rankArgumentGraphResults,
   rankEntityResults,
   type ArgumentIconKind,
@@ -204,6 +203,7 @@ function EntitySearchBox({
 }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [interacted, setInteracted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -211,19 +211,29 @@ function EntitySearchBox({
   const entityCacheRef = useRef<Map<string, Entity>>(new Map());
   const listboxId = useId();
 
-  // Warm client cache with top foundational cancers, drugs, and targets/modalities for 0ms fuzzy matching
-  const prefetchBatches = useMemo(() => buildPrefetchEntityIdBatches(stats), [stats]);
-  const prefetchedCancers = useQuery(
+  // Defer warming the client cache until the user focuses or types in the search box,
+  // consolidated into a single bounded 30-ID batch (zero Convex reads on initial `/` load).
+  const prefetchEntityIds = useMemo(() => {
+    const batches = buildPrefetchEntityIdBatches(stats);
+    const merged: string[] = [];
+    const seen = new Set<string>();
+    const take = (ids: readonly string[], cap: number) => {
+      for (const id of ids) {
+        if (merged.length >= 30 || cap <= 0) break;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        merged.push(id);
+        cap--;
+      }
+    };
+    take(batches.cancers, 12);
+    take(batches.drugs, 10);
+    take(batches.targets, 8);
+    return merged;
+  }, [stats]);
+  const prefetchedEntities = useQuery(
     api.searchEntities,
-    prefetchBatches.cancers.length ? { entityIds: prefetchBatches.cancers } : "skip",
-  );
-  const prefetchedDrugs = useQuery(
-    api.searchEntities,
-    prefetchBatches.drugs.length ? { entityIds: prefetchBatches.drugs } : "skip",
-  );
-  const prefetchedTargets = useQuery(
-    api.searchEntities,
-    prefetchBatches.targets.length ? { entityIds: prefetchBatches.targets } : "skip",
+    interacted && prefetchEntityIds.length ? { entityIds: prefetchEntityIds } : "skip",
   );
 
   const rawQuery = q.trim();
@@ -231,24 +241,11 @@ function EntitySearchBox({
   const debounced = useDebounced(rawQuery, 180);
   const activeQuery = debounced.length >= 2 ? debounced : "";
   const convexQ = activeQuery ? canonicalConvexQuery(activeQuery) : "";
-  const isExactId = activeQuery ? isDirectIdentifierQuery(activeQuery) : false;
 
-  // Parallel live Convex searches across general corpus + high-signal foundational kinds
+  // Single consolidated live Convex search across all entity kinds (cancers, drugs, targets, trials, papers)
   const liveAll = useQuery(
     api.searchEntities,
-    convexQ ? { q: convexQ, limit: 24 } : "skip",
-  );
-  const liveCancers = useQuery(
-    api.searchEntities,
-    convexQ && !isExactId ? { q: convexQ, kind: "cancer", limit: 12 } : "skip",
-  );
-  const liveDrugs = useQuery(
-    api.searchEntities,
-    convexQ && !isExactId ? { q: convexQ, kind: "drug", limit: 8 } : "skip",
-  );
-  const liveTargets = useQuery(
-    api.searchEntities,
-    convexQ && !isExactId ? { q: convexQ, kind: "target", limit: 8 } : "skip",
+    convexQ ? { q: convexQ, limit: 30 } : "skip",
   );
 
   // Merge newly received entities into the bounded session cache
@@ -269,14 +266,9 @@ function EntitySearchBox({
         }
       }
     };
-    addBatch(prefetchedCancers?.items);
-    addBatch(prefetchedDrugs?.items);
-    addBatch(prefetchedTargets?.items);
+    addBatch(prefetchedEntities?.items);
     addBatch(liveAll?.items);
-    addBatch(liveCancers?.items);
-    addBatch(liveDrugs?.items);
-    addBatch(liveTargets?.items);
-  }, [prefetchedCancers, prefetchedDrugs, prefetchedTargets, liveAll, liveCancers, liveDrugs, liveTargets]);
+  }, [prefetchedEntities, liveAll]);
 
   const { hits, livePending } = useMemo(() => {
     if (deferredQuery.length < 1) return { hits: [], livePending: false };
@@ -293,24 +285,16 @@ function EntitySearchBox({
 
     // Live hits first so they take precedence during dedupe, then prefetched & cached entities
     if (deferredQuery.length >= 2) {
-      pushList(liveCancers?.items, true);
-      pushList(liveTargets?.items, true);
-      pushList(liveDrugs?.items, true);
       pushList(liveAll?.items, true);
     }
-    pushList(prefetchedCancers?.items, false);
-    pushList(prefetchedDrugs?.items, false);
-    pushList(prefetchedTargets?.items, false);
+    pushList(prefetchedEntities?.items, false);
     for (const cached of entityCacheRef.current.values()) {
       candidates.push(cached);
     }
 
     const pending =
       rawQuery.length >= 2 &&
-      (rawQuery !== debounced ||
-        (Boolean(convexQ) &&
-          (liveAll === undefined ||
-            (!isExactId && (liveCancers === undefined || liveDrugs === undefined || liveTargets === undefined)))));
+      (rawQuery !== debounced || (Boolean(convexQ) && liveAll === undefined));
 
     return {
       hits: rankEntityResults(deferredQuery, candidates, { liveEntityIds: liveIds, limit: 8 }),
@@ -321,14 +305,8 @@ function EntitySearchBox({
     rawQuery,
     debounced,
     convexQ,
-    isExactId,
     liveAll,
-    liveCancers,
-    liveDrugs,
-    liveTargets,
-    prefetchedCancers,
-    prefetchedDrugs,
-    prefetchedTargets,
+    prefetchedEntities,
   ]);
 
   const seeAllHref = entitiesHref("", { q: rawQuery });
@@ -444,8 +422,12 @@ function EntitySearchBox({
               aria-controls={showMenu ? listboxId : undefined}
               aria-activedescendant={activeOptionId}
               value={q}
-              onFocus={() => setOpen(true)}
+              onFocus={() => {
+                setInteracted(true);
+                setOpen(true);
+              }}
               onChange={e => {
+                setInteracted(true);
                 setQ(e.target.value);
                 setOpen(true);
                 setActiveIndex(-1);
@@ -1124,6 +1106,60 @@ export function LandingPage({
           </div>
 
           <EntitySearchBox stats={stats} onNavigate={onNavigate} />
+
+          <div className="land-paths" role="navigation" aria-label="Start exploring">
+            <a href="/entities/trials" className="land-path-card">
+              <span className="land-path-icon" aria-hidden="true">
+                <FlaskConical size={18} />
+              </span>
+              <span className="land-path-body">
+                <strong>Browse treatments &amp; trials</strong>
+                <span>
+                  Filter clinical trials by cancer, phase, and eligibility criteria, or look up drugs.
+                </span>
+              </span>
+              <span className="land-path-meta">
+                {stats?.entityCounts?.find(c => c.kind === "trial")?.count
+                  ? `${count(stats.entityCounts.find(c => c.kind === "trial")!.count)} trials`
+                  : "Trials & drugs"}
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </a>
+
+            <a href="/decisions" className="land-path-card">
+              <span className="land-path-icon" aria-hidden="true">
+                <Scale size={18} />
+              </span>
+              <span className="land-path-body">
+                <strong>Explore clinical decisions</strong>
+                <span>
+                  Compare treatment options side by side with trial caveats, doubts, and safety ratings.
+                </span>
+              </span>
+              <span className="land-path-meta">
+                {stats?.slices
+                  ? `${count(stats.slices.filter(s => s.decisions > 0).length)} reports`
+                  : "Decision reports"}
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </a>
+
+            <a href="/claims" className="land-path-card">
+              <span className="land-path-icon" aria-hidden="true">
+                <FileCheck2 size={18} />
+              </span>
+              <span className="land-path-body">
+                <strong>Search evidence</strong>
+                <span>
+                  Inspect source-verified clinical claims, verbatim trial quotes, and open objections.
+                </span>
+              </span>
+              <span className="land-path-meta">
+                {stats?.totalClaims ? `${count(stats.totalClaims)} claims` : "Claims ledger"}
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
 
           {entityGrid.length > 0 && (
             <ul className="kind-grid" aria-label="Records by entity kind">

@@ -319,7 +319,10 @@ export function DecisionsContent({
             <>
               <div className="dossier-bar">
                 <div className="dossier-bar-left">
-                  <a href="/decisions" className="back-btn pane-back">
+                  <a
+                    href={decisionHref("", undefined, undefined, trimmedFilter || undefined)}
+                    className="back-btn pane-back"
+                  >
                     <ArrowLeft size={15} /> Decisions
                   </a>
                   <strong className="dossier-bar-title">{activeSlice.title}</strong>
@@ -381,7 +384,10 @@ export function DecisionsContent({
                     <a className="u-link" href={graphHref(activeSlice.id, traceClaimId)}>
                       Trace in graph <ArrowRight size={13} />
                     </a>
-                    <a className="u-link" href={decisionHref(activeSlice.id, decisionId || undefined)}>
+                    <a
+                      className="u-link"
+                      href={decisionHref(activeSlice.id, decisionId || undefined, undefined, trimmedFilter || undefined)}
+                    >
                       Clear
                     </a>
                   </div>
@@ -399,7 +405,12 @@ export function DecisionsContent({
                           key={r.key}
                           className="switch-link"
                           aria-current={selectedRow?.key === r.key ? "page" : undefined}
-                          href={decisionHref(activeSlice.id, parsed.id, traceClaimId || undefined)}
+                          href={decisionHref(
+                            activeSlice.id,
+                            parsed.id,
+                            traceClaimId || undefined,
+                            trimmedFilter || undefined,
+                          )}
                         >
                           {parsed.title}
                         </a>

@@ -24,6 +24,7 @@ const expected = [
   "getSlice",
   "getDecisionReport",
   "getRevisionHistory",
+  "getTrialSpec",
 ];
 const imports = new Set([
   "react",
@@ -93,6 +94,18 @@ describe("Convex isolation", () => {
                     ? "parseClaimQueryRef"
                     : "evalInspectRunResultsRef",
               );
+            } else if (fn === "fetch" && name === "evidence/TrialSpecsExplorer.tsx") {
+              // Static same-origin JSON indexes bundled under public/data/ (zero Convex read cost).
+              expect(["INDEX_URL", "HELD_PAPER_URL"]).toContain(node.arguments[0]?.getText(file));
+              expect(source).toContain('INDEX_URL = "/data/trial-specs-index.json"');
+              expect(source).toContain('HELD_PAPER_URL = "/data/trial-specs-held-paper.json"');
+            } else if (fn === "fetch" && name === "evidence/prototypeFeedback.ts") {
+              // Static same-origin JSON assets bundled under public/data/ (zero Convex read cost).
+              expect([
+                '"/data/refutation-preview.json"',
+                '"/data/paper-backfill/index.json"',
+                "`/data/paper-backfill/b-${bucket}.json`",
+              ]).toContain(node.arguments[0]?.getText(file));
             } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
             );

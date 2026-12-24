@@ -15,6 +15,10 @@
   --dr-warn-hair: var(--rust-hair, #e8ccb9);
   --dr-ok: var(--ok, #166534);
   --dr-ok-bg: var(--ok-bg, #e8f5ee);
+  --dr-bad: var(--bad, #9f1239);
+  --dr-bad-bg: var(--bad-bg, #ffe4e6);
+  --dr-bad-hair: color-mix(in srgb, var(--bad, #9f1239) 42%, var(--hair, #d9d9de));
+  --dr-bad-surface: color-mix(in srgb, var(--bad-bg, #ffe4e6) 55%, var(--paper, #fdfcf9));
   --dr-serif: var(--serif, "Source Serif 4 Variable", Georgia, serif);
   --dr-sans: var(--sans, "Public Sans Variable", system-ui, -apple-system, sans-serif);
   --dr-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
@@ -928,8 +932,8 @@
 }
 
 .dr-trust-pill.is-rejected {
-  background: #fbe4e4;
-  color: #9e1c1c;
+  background: var(--dr-bad-bg);
+  color: var(--dr-bad);
 }
 
 .dr-tol-source {
@@ -965,8 +969,8 @@
 
 .dr-tol-box.is-severe-organ-risk,
 .dr-tol-box.is-elevated-patient-risk {
-  border-color: #d97a7a;
-  background: #fdf3f3;
+  border-color: var(--dr-bad-hair);
+  background: var(--dr-bad-surface);
 }
 
 .dr-tol-note {
@@ -1027,16 +1031,16 @@
 
 .dr-tol-badge.is-severe-organ-risk,
 .dr-tol-badge.is-elevated-patient-risk {
-  background: #fbe4e4;
-  color: #9e1c1c;
-  border-color: #d97a7a;
+  background: var(--dr-bad-bg);
+  color: var(--dr-bad);
+  border-color: var(--dr-bad-hair);
   font-weight: 700;
 }
 
 .dr-severe-risk-callout {
-  border: 1px solid #d97a7a;
-  border-left: 4px solid #b42318;
-  background: #fdf3f3;
+  border: 1px solid var(--dr-bad-hair);
+  border-left: 4px solid var(--dr-bad);
+  background: var(--dr-bad-surface);
   border-radius: 0 8px 8px 0;
   padding: 11px 14px;
   margin: 0 0 14px;
@@ -1051,7 +1055,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #9e1c1c;
+  color: var(--dr-bad);
   margin-bottom: 6px;
 }
 
@@ -1076,7 +1080,7 @@
 
 .dr-tol-row.is-severe-organ-risk,
 .dr-tol-row.is-elevated-patient-risk {
-  border-left: 3px solid #b42318;
+  border-left: 3px solid var(--dr-bad);
 }
 
 .dr-tol-row:last-child {

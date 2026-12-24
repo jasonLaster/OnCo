@@ -10,7 +10,8 @@ vi.mock("convex/react", () => ({
 
 import { EntitiesDirectory, entityDirectoryQueryArgs } from "./EntitiesDirectory";
 import { countActiveEntityFilters, parseEntitiesParams } from "./entityModel";
-import { TrialSpecsExplorer } from "./TrialSpecsExplorer";
+import { TrialSpecsExplorer, buildTrialSpecChips } from "./TrialSpecsExplorer";
+import { parseTrialSpecsParams } from "./trialSpecsModel";
 
 const FIXTURE_INDEX: TrialSpecIndexPayload = {
   version: 1,
@@ -336,5 +337,18 @@ describe("Trials inside Entities (unified Filters tab over one list)", () => {
     expect(html).toContain("Decision gate");
     expect(html).toContain("+1 held paper preview");
     expect(html).toContain('href="/entities/trials/impower110?phase=3&amp;ecog=1&amp;unstated=1"');
+  });
+
+  it("shows a removable 'Including \"Not stated\"' chip when unstated=1 is active and omits it by default", () => {
+    const onUpdate = vi.fn();
+    const defaultChips = buildTrialSpecChips(parseTrialSpecsParams(new URLSearchParams()), {}, onUpdate);
+    expect(defaultChips.find(c => c.key === "unstated")).toBeUndefined();
+
+    const activeChips = buildTrialSpecChips(parseTrialSpecsParams(new URLSearchParams("unstated=1")), {}, onUpdate);
+    const chip = activeChips.find(c => c.key === "unstated");
+    expect(chip).toBeDefined();
+    expect(chip?.text).toBe('Including "Not stated"');
+    chip?.onClear();
+    expect(onUpdate).toHaveBeenCalledWith({ unstated: undefined });
   });
 });

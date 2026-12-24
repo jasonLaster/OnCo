@@ -763,6 +763,13 @@ export function buildTrialSpecChips(
       onClear: () => onUpdate({ gate: undefined }),
     });
   }
+  if (specState.includeNotStated) {
+    chips.push({
+      key: "unstated",
+      text: 'Including "Not stated"',
+      onClear: () => onUpdate({ unstated: undefined }),
+    });
+  }
   return chips;
 }
 

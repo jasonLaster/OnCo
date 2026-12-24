@@ -1855,12 +1855,43 @@
 }
 
 @media print {
-  .dr {
+  .dr,
+  :root[data-theme="dark"] .dr {
+    --dr-ink: black;
+    --dr-dim: black;
+    --dr-muted: black;
+    --dr-paper: white;
+    --dr-stone: white;
+    --dr-hair: gray;
+    --dr-hair-soft: silver;
+    --dr-accent: black;
+    --dr-accent-wash: white;
+    --dr-warn: black;
+    --dr-warn-bg: white;
+    --dr-warn-hair: gray;
+    --dr-ok: black;
+    --dr-ok-bg: white;
+    --dr-bad: black;
+    --dr-bad-bg: white;
+    --dr-bad-hair: gray;
+    --dr-bad-surface: white;
     max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
     color: black !important;
     background: white !important;
+  }
+
+  .dr-cmp-elig-pill,
+  .dr-cmp-muted-pill,
+  .dr-cmp-study-pill,
+  .dr-cmp-count-pill,
+  .dr-benefit-badge,
+  .dr-tol-badge,
+  .dr-tier {
+    background: white !important;
+    color: black !important;
+    border: 1pt solid gray !important;
   }
 
   .dr-kicker {

@@ -626,6 +626,32 @@ export type TolerabilityAssessmentRow = {
 
 export type BenefitVerdict = "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
 
+export type EvidenceFoundationKind = "single-study" | "joint-studies" | "multi-study";
+
+export type StudySupportSummaryRow = {
+  studyId: string;
+  studyLabel: string;
+  randomized: boolean;
+  sampleSize: number | null;
+  certainty: string;
+  primaryClaimId: string;
+  primaryClaimSummary: string;
+  primaryEndpoint: string | null;
+  resultIds: string[];
+  verdictWithout: BenefitVerdict;
+  critical: boolean;
+};
+
+export type OptionEvidenceFoundationRow = {
+  kind: EvidenceFoundationKind;
+  label: string;
+  studyCount: number;
+  criticalStudies: StudySupportSummaryRow[];
+  studies: StudySupportSummaryRow[];
+  primaryStudy: StudySupportSummaryRow;
+  whatWouldChange: string;
+};
+
 export type DecisionCardClaim = {
   id: string;
   role: "for" | "against" | "uncertain";
@@ -664,6 +690,7 @@ export type DecisionCardRow = {
   tierRule: string;
   benefitVerdict?: BenefitVerdict;
   tolerability?: TolerabilityAssessmentRow;
+  evidenceFoundation?: OptionEvidenceFoundationRow;
   cardSummary: DecisionReportParagraph;
   detailNarrative: DecisionReportParagraph;
   watchFor?: DecisionReportParagraph;

@@ -20,6 +20,7 @@ import type {
 import { humanize } from "../claimView";
 import {
   BENEFIT_VERDICT_LABELS,
+  EVIDENCE_FOUNDATION_HEADING,
   OPTION_EXCLUSIONS_HEADING,
   OPTION_EXCLUSIONS_NOTE,
   TOLERABILITY_STANDING_LABELS,
@@ -29,6 +30,7 @@ import {
   evaluateCardTrialCaveats,
   formatClaimCiteLabel,
   formatClinicalLabel,
+  formatEvidenceFoundation,
   formatPricedInBenefitNote,
   selectCardDecidingExclusions,
 } from "./decisionReportModel";
@@ -209,6 +211,7 @@ function CardDrillDown({
     [tolerability],
   );
   const decidingExclusions = useMemo(() => selectCardDecidingExclusions(card), [card]);
+  const foundation = useMemo(() => formatEvidenceFoundation(card), [card]);
   const forClaims = card.claims.filter(c => c.role === "for");
   const againstClaims = card.claims.filter(c => c.role === "against");
   const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
@@ -332,6 +335,24 @@ function CardDrillDown({
           </div>
         )}
       </div>
+
+      {foundation && (
+        <section
+          className={`dr-foundation-box is-${foundation.kind}`}
+          aria-label={EVIDENCE_FOUNDATION_HEADING}
+          data-testid="evidence-foundation-box"
+        >
+          <small className="dr-foundation-eyebrow">{EVIDENCE_FOUNDATION_HEADING}</small>
+          <div className="dr-foundation-head">
+            <strong className="dr-foundation-label">{foundation.headline}</strong>
+            <span className="dr-foundation-meta">{foundation.studyMeta}</span>
+          </div>
+          <p className="dr-foundation-note">{foundation.contextNote}</p>
+          <p className="dr-foundation-change" data-testid="evidence-foundation-change">
+            <strong>What would change this answer:</strong> {foundation.whatWouldChange}
+          </p>
+        </section>
+      )}
 
       {tolerability && (tolerability.standing === "severe-organ-risk" || tolerability.standing === "elevated-patient-risk") && (
         <section className="dr-severe-risk-callout" aria-label="Severe organ or patient-specific safety risk">
@@ -1121,6 +1142,7 @@ export function DecisionReport({
                 const caveatCount = trialCaveatsByOption.get(card.optionId)?.length ?? 0;
                 const exclCount = exclusionsByOption.get(card.optionId)?.totalCheckedExclusions ?? 0;
                 const cardTol = tolerabilityByOption.get(card.optionId);
+                const cardFoundation = formatEvidenceFoundation(card);
                 const content = (
                   <>
                     <div className="dr-opt-main">
@@ -1129,6 +1151,14 @@ export function DecisionReport({
                         <span className="dr-opt-study">· {card.studyLabel}</span>
                         <TierBadge tier={card.tierDisplay} />
                         {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+                        {cardFoundation && (
+                          <span
+                            className={`dr-foundation-tag is-${cardFoundation.kind}`}
+                            data-testid="evidence-foundation-tag"
+                          >
+                            {cardFoundation.rowTag}
+                          </span>
+                        )}
                         {cardTol && (
                           <TolerabilityBadge
                             standing={cardTol.standing}

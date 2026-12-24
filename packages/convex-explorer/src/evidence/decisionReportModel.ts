@@ -1242,6 +1242,90 @@ export const BENEFIT_VERDICT_LABELS: Record<BenefitVerdict, string> = {
   ineligible: "Not applicable",
 };
 
+export const EVIDENCE_FOUNDATION_HEADING = "What this answer rests on";
+
+export type FormattedEvidenceFoundation = {
+  kind: "single-study" | "joint-studies" | "multi-study";
+  /** Compact tag shown on the option list row (e.g. "Rests on one study · N = 524"). */
+  rowTag: string;
+  /** Primary headline badge inside the card detail box (e.g. "Rests on one study"). */
+  headline: string;
+  /** Study design, trial name, sample size (when known), and GRADE certainty grade. */
+  studyMeta: string;
+  /** Plain-language clarification so "one study" is never misread as "weak" or "avoid this treatment". */
+  contextNote: string;
+  /** Specific finding whose removal would change the verdict (or confirm multi-study resilience). */
+  whatWouldChange: string;
+};
+
+const CERTAINTY_WORD: Record<string, string> = {
+  high: "High certainty",
+  moderate: "Moderate certainty",
+  low: "Low certainty",
+  "very-low": "Very low certainty",
+};
+
+/**
+ * Formats leave-one-study-out evidence foundation metadata for a supported option card.
+ * Always pairs "Rests on one study" with trial size (when known), certainty grade, and
+ * explicit context so a single well-conducted trial is never misread as "avoid this treatment".
+ */
+export function formatEvidenceFoundation(card: DecisionCardRow): FormattedEvidenceFoundation | null {
+  const f = card.evidenceFoundation;
+  if (!f) return null;
+  const p = f.primaryStudy;
+  const certLabel = CERTAINTY_WORD[p.certainty] ?? CERTAINTY_WORD[card.tier] ?? "Graded evidence";
+  const sizePart = p.sampleSize && p.sampleSize > 0 ? `N = ${p.sampleSize.toLocaleString("en-US")}` : null;
+  const patientsPart = p.sampleSize && p.sampleSize > 0 ? `${p.sampleSize.toLocaleString("en-US")} patients` : null;
+
+  if (f.kind === "single-study") {
+    const studyType = p.randomized ? "randomised trial" : "study";
+    const rowTag = sizePart ? `${f.label} · ${sizePart}` : f.label;
+    const studyMetaParts = [
+      `${p.studyLabel} (${studyType}${patientsPart ? `, ${patientsPart}` : ""})`,
+      certLabel,
+    ];
+    const contextNote = p.randomized
+      ? "One well-conducted randomised trial can provide solid evidence for a supported option — relying on one study does not make this option weak or unsafe. It means no second independent trial has yet confirmed the same result."
+      : "This supported option currently rests on one study — relying on one study does not make this option weak or unsafe, but no second independent study has yet confirmed the same result.";
+    return {
+      kind: f.kind,
+      rowTag,
+      headline: f.label,
+      studyMeta: studyMetaParts.join(" · "),
+      contextNote,
+      whatWouldChange: f.whatWouldChange,
+    };
+  }
+
+  if (f.kind === "joint-studies") {
+    const names = f.criticalStudies
+      .map(s => (s.sampleSize ? `${s.studyLabel} (N = ${s.sampleSize.toLocaleString("en-US")})` : s.studyLabel))
+      .join(" and ");
+    return {
+      kind: f.kind,
+      rowTag: f.label,
+      headline: f.label,
+      studyMeta: `${names} · ${certLabel}`,
+      contextNote:
+        "This supported option relies on both studies together — relying on both studies does not make this option weak or unsafe, but losing either study would change the verdict.",
+      whatWouldChange: f.whatWouldChange,
+    };
+  }
+
+  const names = f.studies
+    .map(s => (s.sampleSize ? `${s.studyLabel} (N = ${s.sampleSize.toLocaleString("en-US")})` : s.studyLabel))
+    .join(", ");
+  return {
+    kind: f.kind,
+    rowTag: `${f.studyCount} independent studies`,
+    headline: f.label,
+    studyMeta: `${names} · ${certLabel}`,
+    contextNote: "Multiple independent studies back this supported option.",
+    whatWouldChange: f.whatWouldChange,
+  };
+}
+
 export const TOLERABILITY_STANDING_LABELS: Record<TolerabilityStanding, string> = {
   "elevated-patient-risk": "Elevated patient risk",
   "severe-organ-risk": "Severe organ risk",

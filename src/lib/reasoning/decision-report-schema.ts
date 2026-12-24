@@ -4,6 +4,7 @@ import type { ArgumentGraph, Claim, EvidenceLine, SafetyProfile } from "./argume
 import type { Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import type { CompileConfig } from "./decision-compiler";
+import { assessOptionFragility, type OptionEvidenceFoundation } from "./fragility";
 import { projectClaim, projectModelOverview, type ArgumentProjection, type OptionProjection } from "./projection";
 import type { GradeTier, OptionComparison, OptionPair, SetAsideDoubt, TolerabilityAssessment, TrialCaveat } from "./reasoner";
 import { cancerAncestors, type Situation } from "./situation";
@@ -119,6 +120,8 @@ export interface CompiledOptionCard {
   benefitVerdict?: OptionComparison["verdict"];
   /** Q4 orthogonal tolerability and safety standing compiled into the card payload (zero extra reads). */
   tolerability?: TolerabilityAssessment;
+  /** Leave-one-study-out evidence foundation for supported options (study count, size N, certainty, and critical finding). */
+  evidenceFoundation?: OptionEvidenceFoundation;
   cardSummary: CitedParagraph;
   detailNarrative: CitedParagraph;
   watchFor?: CitedParagraph;
@@ -534,6 +537,12 @@ function buildCompiledCard(
   const allClaimIds = claims.map(c => c.id);
   const forClaimIds = opt.argumentsFor.map(a => a.claim);
   const againstClaimIds = opt.argumentsAgainst.map(a => a.claim);
+  const modelOption = model.options.find(o => o.id === opt.id);
+  const effectiveVerdict = opt.benefitVerdict ?? opt.verdict;
+  const evidenceFoundation =
+    modelOption && effectiveVerdict === "supported"
+      ? assessOptionFragility(graph, model, modelOption) ?? undefined
+      : undefined;
 
   return {
     cardKey: `${model.id}/${opt.id}`,
@@ -548,8 +557,9 @@ function buildCompiledCard(
     tier: opt.strongestFor,
     tierDisplay,
     tierRule: "strongest-argument-for",
-    benefitVerdict: opt.benefitVerdict ?? opt.verdict,
+    benefitVerdict: effectiveVerdict,
     ...(opt.tolerability ? { tolerability: opt.tolerability } : {}),
+    ...(evidenceFoundation ? { evidenceFoundation } : {}),
     cardSummary: authored?.cardSummary ?? {
       text: clipLabel(compiledSummaryText, 240),
       claims: (forClaimIds.length ? forClaimIds : allClaimIds).slice(0, 4),

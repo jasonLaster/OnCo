@@ -619,6 +619,80 @@
   margin-top: 6px;
 }
 
+/* Leave-one-study-out evidence foundation (calm informational tone; never warning/red) */
+.dr-foundation-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--dr-accent) 26%, var(--dr-hair));
+  background: var(--dr-stone);
+  color: var(--dr-ink);
+  font-size: 11px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.dr-foundation-tag.is-multi-study {
+  border-color: color-mix(in srgb, var(--dr-good, #17693f) 32%, var(--dr-hair));
+  background: color-mix(in srgb, var(--dr-good, #17693f) 8%, var(--dr-paper));
+}
+
+.dr-foundation-box {
+  border: 1px solid var(--dr-hair);
+  border-left: 3px solid var(--dr-accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  background: var(--dr-stone);
+}
+
+.dr-foundation-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dr-dim);
+  margin-bottom: 5px;
+}
+
+.dr-foundation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dr-foundation-label {
+  font: 650 14.5px/1.25 var(--dr-sans, inherit);
+  color: var(--dr-ink);
+}
+
+.dr-foundation-meta {
+  font-size: 12.5px;
+  color: var(--dr-dim);
+}
+
+.dr-foundation-note {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dr-ink);
+}
+
+.dr-foundation-change {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--dr-dim);
+}
+
+.dr-foundation-change strong {
+  color: var(--dr-ink);
+}
+
 .dr-constraint {
   margin: 8px 0 0;
   font-size: 12.5px;

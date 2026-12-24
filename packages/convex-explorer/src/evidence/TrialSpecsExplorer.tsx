@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { ArrowLeft, ChevronDown, ExternalLink, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
 import { api, type Json } from "../api";
@@ -1427,6 +1427,11 @@ export function TrialSpecsExplorer({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const state = useMemo(() => parseTrialSpecsParams(params), [params]);
+  const deferredQuery = useDeferredValue(state.q);
+  const filterState = useMemo(
+    () => (deferredQuery === state.q ? state : { ...state, q: deferredQuery }),
+    [state, deferredQuery],
+  );
 
   const filterKey = params.toString();
   useEffect(() => {
@@ -1435,8 +1440,8 @@ export function TrialSpecsExplorer({
 
   const result = useMemo<TrialSpecsFilterResult | null>(() => {
     if (!index) return null;
-    return filterAndCountTrialSpecs(index.entries, state, index.cancerLabels);
-  }, [index, state]);
+    return filterAndCountTrialSpecs(index.entries, filterState, index.cancerLabels);
+  }, [index, filterState]);
 
   const selectedEntry = useMemo(() => {
     if (!trialId || !index) return undefined;

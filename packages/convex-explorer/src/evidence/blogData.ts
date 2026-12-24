@@ -1,5 +1,6 @@
 import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
 import { NOVOGAIA_GAIA_ID_BODY } from "./blogPosts/novogaiaGaiaId";
+import { REASONING_FOUNDATIONS_EDITIONS_73_BODY } from "./blogPosts/reasoningFoundationsAndEditions73";
 import { SCHEMA_V3_LEAN_FOLLOWUP_BODY } from "./blogPosts/schemaV3LeanFollowup";
 
 /**
@@ -25,6 +26,17 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "checked-trial-rules-safety-profiles-and-edition-73",
+    title: "From Advisory Certificates to Checked Trial Rules: Reasoning Foundations, Editions 60 to 73, and What Missed the 2% Bar",
+    summary:
+      "A follow-up to Part 2 on semi-formal reasoning: closing Schema v3 backfill across 7,287 trials, scaling answerable checked trial rules from 460 to 3,935, separating safety profiles from clinical benefit, growing to Edition 73, running over one million Lean-vs-TypeScript eligibility checks, and showing every class that missed the 2% serious-error bar.",
+    source: "OnCo",
+    date: "2026-12-24",
+    href: "/blog/checked-trial-rules-safety-profiles-and-edition-73",
+    kind: "Engineering & reasoning",
+    body: REASONING_FOUNDATIONS_EDITIONS_73_BODY,
+  },
   {
     slug: "schema-v3-backfill-and-lean-certificates",
     title: "From Refutation Audit to Advisory Lean 4 Certificates: Schema v3, Backfill, and What Did Not Work",

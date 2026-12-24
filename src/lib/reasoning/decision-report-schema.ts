@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
+import type { Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import type { CompileConfig } from "./decision-compiler";
 import { projectClaim, projectModelOverview, type ArgumentProjection, type OptionProjection } from "./projection";
-import type { GradeTier, OptionPair } from "./reasoner";
+import type { GradeTier, OptionPair, SetAsideDoubt } from "./reasoner";
 import { cancerAncestors, type Situation } from "./situation";
 
 const kebabId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids must be kebab-case");
@@ -121,7 +122,8 @@ export interface CompiledOptionCard {
   requiresPrior: string[];
   conflictsWith: string[];
   claims: CompiledCardClaim[];
-  openDefeaters: { id: string; kind: string; statement: string }[];
+  openDefeaters: { id: string; kind: string; statement: string; appliesWhen?: Rule }[];
+  setAsideDoubts?: SetAsideDoubt[];
   papers: { pmid: string; url: string }[];
   trials: { nctId: string; url: string }[];
   quotes: CompiledCardQuote[];
@@ -562,6 +564,7 @@ function buildCompiledCard(
     conflictsWith: opt.conflictsWith,
     claims,
     openDefeaters: opt.openDefeaters,
+    ...(opt.setAsideDoubts?.length ? { setAsideDoubts: opt.setAsideDoubts } : {}),
     papers: [...pmids].sort().map(pmid => ({ pmid, url: pubmedUrl(pmid) })),
     trials: [...ncts].sort().map(nctId => ({ nctId, url: trialUrl(nctId) })),
     quotes: extractQuotes(graph, opt),

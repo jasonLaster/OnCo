@@ -1,8 +1,9 @@
 import type { ArgumentGraph, Claim, Defeater } from "./argument";
+import type { Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKey } from "./intervention";
 import { resolutionStandings, whatIfResolved } from "./reasoner";
-import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget } from "./reasoner";
+import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget, SetAsideDoubt } from "./reasoner";
 import type { ClaimKindName, DefeaterKindName, GradeDomainName, ReasoningTier } from "./reasoning-labels";
 import { REASONING_TIERS } from "./reasoning-labels";
 import { describeSituation, situationBranches, type Situation } from "./situation";
@@ -186,7 +187,8 @@ export type OptionProjection = {
   argumentsFor: ArgumentProjection[];
   argumentsAgainst: ArgumentProjection[];
   uncertainties: OptionComparison["uncertainties"];
-  openDefeaters: { id: string; kind: string; statement: string }[];
+  openDefeaters: { id: string; kind: string; statement: string; appliesWhen?: Rule }[];
+  setAsideDoubts?: SetAsideDoubt[];
   dominatedBy: string[];
 };
 
@@ -248,8 +250,9 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
       argumentsFor, argumentsAgainst, uncertainties: o.uncertainties,
       openDefeaters: o.openDefeaters.map(id => {
         const d = defeaters.get(id);
-        return { id, kind: d?.kind ?? "", statement: d?.statement ?? "" };
+        return { id, kind: d?.kind ?? "", statement: d?.statement ?? "", ...(d?.appliesWhen ? { appliesWhen: d.appliesWhen } : {}) };
       }),
+      ...(o.setAsideDoubts.length ? { setAsideDoubts: o.setAsideDoubts } : {}),
       dominatedBy: o.dominatedBy,
     };
   });

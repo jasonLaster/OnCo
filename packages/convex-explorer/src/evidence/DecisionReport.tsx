@@ -16,6 +16,7 @@ import type {
 import { humanize } from "../claimView";
 import {
   evaluateCardAgainstFilters,
+  evaluateCardDoubts,
   formatClaimCiteLabel,
   formatClinicalLabel,
 } from "./decisionReportModel";
@@ -102,9 +103,34 @@ function ClaimCiteChips({
   );
 }
 
+function formatDoubtSource(source: { kind: string; ref?: string; note?: string }): { label: string; url?: string } | null {
+  if (source.kind === "paper" && source.ref) {
+    const pmid = source.ref.replace(/^PMID:/i, "").trim();
+    if (/^\d+$/.test(pmid)) {
+      return { label: `PubMed ${pmid}`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` };
+    }
+    return { label: source.ref };
+  }
+  if (source.kind === "registry" && source.ref) {
+    const nct = source.ref.trim();
+    if (/^NCT\d{8}$/i.test(nct)) {
+      return { label: nct.toUpperCase(), url: `https://clinicaltrials.gov/study/${nct.toUpperCase()}` };
+    }
+    return { label: nct };
+  }
+  if ((source.kind === "protocol" || source.kind === "label") && source.ref) {
+    return { label: `${humanize(source.kind)} (${source.ref})` };
+  }
+  if (source.kind === "authored-judgement" && source.note) {
+    return { label: source.note };
+  }
+  return null;
+}
+
 function CardDrillDown({
   report,
   card,
+  answers,
   decisionBackHref,
   onBackToReport,
   claimLinkHref,
@@ -113,12 +139,17 @@ function CardDrillDown({
 }: {
   report: DecisionReportRow;
   card: DecisionCardRow;
+  answers: Record<string, string>;
   decisionBackHref?: string;
   onBackToReport?: () => void;
   claimLinkHref?: (claimId: string) => string;
   litClaimId?: string | null;
   onHighlightClaim?: (claimId: string | null) => void;
 }) {
+  const { openDefeaters: activeOpenDefeaters, setAsideDoubts } = useMemo(
+    () => evaluateCardDoubts(card, report.questions, answers, report.situation),
+    [card, report.questions, answers, report.situation],
+  );
   const forClaims = card.claims.filter(c => c.role === "for");
   const againstClaims = card.claims.filter(c => c.role === "against");
   const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
@@ -312,17 +343,55 @@ function CardDrillDown({
         </details>
       )}
 
-      {card.openDefeaters.length > 0 && (
+      {activeOpenDefeaters.length > 0 && (
         <details className="dr-fold">
           <summary>
-            <span>Open objections ({card.openDefeaters.length})</span>
+            <span>Open objections ({activeOpenDefeaters.length})</span>
           </summary>
           <div className="dr-fold-body">
-            {card.openDefeaters.map(d => (
+            {activeOpenDefeaters.map(d => (
               <p key={d.id} className="dr-defeater-row">
                 <strong>{humanize(d.kind)}:</strong> {d.statement}
               </p>
             ))}
+          </div>
+        </details>
+      )}
+
+      {setAsideDoubts.length > 0 && (
+        <details className="dr-fold dr-set-aside-fold" open>
+          <summary>
+            <span>Set aside for this situation ({setAsideDoubts.length})</span>
+          </summary>
+          <div className="dr-fold-body">
+            <p className="dr-set-aside-intro">
+              Checked against the stated clinical situation. These concerns apply to a different patient group and do not block this option here.
+            </p>
+            {setAsideDoubts.map(d => {
+              const src = formatDoubtSource(d.source);
+              return (
+                <div key={d.id} className="dr-set-aside-row" data-doubt-id={d.id} data-rule-id={d.ruleId}>
+                  <p className="dr-defeater-row">
+                    <strong>{humanize(d.kind)}:</strong> {d.statement}
+                  </p>
+                  <p className="dr-set-aside-reason">
+                    {d.reason}
+                    {src && (
+                      <>
+                        {" "}
+                        {src.url ? (
+                          <a href={src.url} target="_blank" rel="noreferrer" className="dr-set-aside-src">
+                            {src.label} <ArrowUpRight size={11} />
+                          </a>
+                        ) : (
+                          <span className="dr-set-aside-src">{src.label}</span>
+                        )}
+                      </>
+                    )}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </details>
       )}
@@ -475,6 +544,14 @@ export function DecisionReport({
     return out;
   }, [report.cards, report.questions, answers]);
 
+  const doubtsByOption = useMemo(() => {
+    const out = new Map<string, ReturnType<typeof evaluateCardDoubts>>();
+    for (const card of report.cards) {
+      out.set(card.optionId, evaluateCardDoubts(card, report.questions, answers, report.situation));
+    }
+    return out;
+  }, [report.cards, report.questions, answers, report.situation]);
+
   const activeCards = useMemo(() => {
     if (!activeFilterCount) return report.cards;
     return report.cards.filter(c => eligibilityByOption.get(c.optionId) !== "ineligible");
@@ -503,6 +580,7 @@ export function DecisionReport({
       <CardDrillDown
         report={report}
         card={selectedCard}
+        answers={answers}
         decisionBackHref={decisionBackHref}
         onBackToReport={onBackToReport}
         claimLinkHref={claimLinkHref}
@@ -685,6 +763,7 @@ export function DecisionReport({
               {group.cards.map(card => {
                 const href = optionHref ? optionHref(card.optionId) : undefined;
                 const elig = eligibilityByOption.get(card.optionId);
+                const setAsideCount = doubtsByOption.get(card.optionId)?.setAsideDoubts.length ?? 0;
                 const content = (
                   <>
                     <div className="dr-opt-main">
@@ -694,6 +773,11 @@ export function DecisionReport({
                         <TierBadge tier={card.tierDisplay} />
                         {activeFilterCount > 0 && elig === "undetermined" && (
                           <span className="dr-elig-tag">May apply</span>
+                        )}
+                        {setAsideCount > 0 && (
+                          <span className="dr-set-aside-tag">
+                            {setAsideCount} {setAsideCount === 1 ? "objection" : "objections"} set aside
+                          </span>
                         )}
                       </div>
                       <p className="dr-opt-desc">{card.cardSummary.text}</p>

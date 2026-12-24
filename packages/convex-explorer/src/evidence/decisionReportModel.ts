@@ -8,8 +8,12 @@ import type {
   DecisionReportParagraph,
   DecisionReportRow,
   DecisionSituationQuestion,
+  DoubtScopeAtom,
+  DoubtScopeCriterion,
+  DoubtScopeRule,
   Json,
   Row,
+  SetAsideDoubtRow,
 } from "../api";
 import { humanize, isDesignDefeater } from "../claimView";
 import { object, text } from "../format";
@@ -727,6 +731,148 @@ export function evaluateCardAgainstFilters(
   return matchedAnyBranch ? "undetermined" : "ineligible";
 }
 
+const DOUBT_DIMENSION_LABELS: Record<string, string> = {
+  adjuvantImmunotherapy: "adjuvant immunotherapy",
+  boneSarcomaSetting: "bone sarcoma setting",
+  cllLine: "CLL treatment line",
+  cllPriorTargeted: "prior targeted therapy",
+  cupCourse: "disease course",
+  gallbladderT: "gallbladder tumour stage",
+  gtnSetting: "gestational trophoblastic neoplasia risk group",
+  mesoCheckpointHistory: "prior checkpoint therapy",
+  neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
+  osteosarcomaMtpGroup: "osteosarcoma treatment group",
+  penileSetting: "penile cancer setting",
+  performanceStatus: "performance status",
+  thymicHistology: "thymic tumour histology",
+};
+
+function formatDoubtDimension(dim: string): string {
+  return DOUBT_DIMENSION_LABELS[dim] ?? formatClinicalLabel(dim, false);
+}
+
+function formatDoubtValues(values: readonly string[]): string {
+  const items = values.map(v => formatClinicalLabel(v, false));
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} or ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+}
+
+type ScopeVerdict = "met" | "not-met" | "unknown";
+type ScopeEval = { verdict: ScopeVerdict; atoms: DoubtScopeAtom[] };
+
+function evaluateScopeCriterion(c: DoubtScopeCriterion, facts: Record<string, string[]>): ScopeEval {
+  if ("atom" in c) {
+    if (c.atom !== "dimension") return { verdict: "unknown", atoms: [] };
+    const vals = facts[c.dimension];
+    if (!vals?.length) return { verdict: "unknown", atoms: [] };
+    const matches = vals.filter(v => c.values.includes(v));
+    if (!matches.length) return { verdict: "not-met", atoms: [c] };
+    if (matches.length === vals.length) return { verdict: "met", atoms: [c] };
+    return { verdict: "unknown", atoms: [] };
+  }
+  if ("not" in c) {
+    const r = evaluateScopeCriterion(c.not, facts);
+    return {
+      verdict: r.verdict === "unknown" ? "unknown" : r.verdict === "met" ? "not-met" : "met",
+      atoms: r.atoms,
+    };
+  }
+  const children = "all" in c ? c.all : "any" in c ? c.any : [c.unless.rule, c.unless.except];
+  const parts = children.map(child => evaluateScopeCriterion(child, facts));
+  const decisive = parts.find(p => p.verdict === ("all" in c ? "not-met" : "met"));
+  if (decisive) return decisive;
+  if (parts.some(p => p.verdict === "unknown")) return { verdict: "unknown", atoms: [] };
+  return {
+    verdict: "all" in c ? "met" : "not-met",
+    atoms: parts.flatMap(p => p.atoms),
+  };
+}
+
+function evaluateDoubtScopeRule(rule: DoubtScopeRule, facts: Record<string, string[]>): ScopeEval {
+  if (rule.statedAs === "permitted") return { verdict: "unknown", atoms: [] };
+  if (rule.trust !== "checked" || rule.lost.length > 0) return { verdict: "unknown", atoms: [] };
+  if (rule.reach.kind !== "all") return { verdict: "unknown", atoms: [] };
+  return evaluateScopeCriterion(rule.criterion, facts);
+}
+
+function formatSetAsideExplanation(atoms: readonly DoubtScopeAtom[], facts: Record<string, string[]>): string {
+  const parts: string[] = [];
+  for (const atom of atoms) {
+    if (atom.atom !== "dimension") continue;
+    const vals = facts[atom.dimension];
+    if (!vals?.length) continue;
+    const dim = formatDoubtDimension(atom.dimension);
+    const stated = formatDoubtValues(vals);
+    const overlaps = vals.some(v => atom.values.includes(v));
+    if (overlaps) {
+      parts.push(`Set aside when ${dim} is ${stated}.`);
+    } else {
+      parts.push(`Applies when ${dim} is ${formatDoubtValues(atom.values)}; the stated situation is ${stated}.`);
+    }
+  }
+  if (parts.length > 0) return [...new Set(parts)].join(" ");
+  return "Set aside because the stated situation falls outside the scope of this concern.";
+}
+
+/**
+ * Q3 doubt-scope evaluation for a decision card under the active situation filters.
+ * A doubt moves from `openDefeaters` to `setAsideDoubts` ONLY when its `appliesWhen` rule has
+ * `trust === "checked"`, empty `lost`, and positively evaluates to `"not-met"` against checked facts.
+ */
+export function evaluateCardDoubts(
+  card: DecisionCardRow,
+  questions: DecisionSituationQuestion[],
+  answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+): { openDefeaters: DecisionCardRow["openDefeaters"]; setAsideDoubts: SetAsideDoubtRow[] } {
+  const facts: Record<string, string[]> = {};
+  if (reportSituation) {
+    for (const [dim, val] of Object.entries(reportSituation)) {
+      if (dim === "cancer") continue;
+      if (Array.isArray(val) && val.length > 0) facts[dim] = [...val];
+      else if (typeof val === "string" && val) facts[dim] = [val];
+    }
+  }
+  for (const q of questions) {
+    const val = answers[q.id];
+    if (!val || val === q.unknownValue) continue;
+    const opt = q.options.find(o => o.value === val);
+    if (!opt?.set) continue;
+    for (const [dim, vals] of Object.entries(opt.set)) {
+      if (vals.length > 0) facts[dim] = [...vals];
+    }
+  }
+
+  const setAsideById = new Map<string, SetAsideDoubtRow>();
+  for (const d of card.setAsideDoubts ?? []) {
+    setAsideById.set(d.id, d);
+  }
+
+  const openDefeaters: DecisionCardRow["openDefeaters"] = [];
+  for (const d of card.openDefeaters) {
+    if (setAsideById.has(d.id)) continue;
+    if (d.appliesWhen) {
+      const res = evaluateDoubtScopeRule(d.appliesWhen, facts);
+      if (res.verdict === "not-met") {
+        setAsideById.set(d.id, {
+          id: d.id,
+          kind: d.kind,
+          statement: d.statement,
+          ruleId: d.appliesWhen.id,
+          reason: formatSetAsideExplanation(res.atoms, facts),
+          witness: { ruleIds: [d.appliesWhen.id], atoms: res.atoms },
+          source: d.appliesWhen.source,
+        });
+        continue;
+      }
+    }
+    openDefeaters.push(d);
+  }
+
+  return { openDefeaters, setAsideDoubts: [...setAsideById.values()] };
+}
+
 function inferClaimTierDisplay(claim: ClaimRow | undefined): DecisionCardClaim["tierDisplay"] {
   if (!claim) return "untested";
   if (claim.claimKind === "absence") return "untested";
@@ -834,14 +980,19 @@ export function buildClientDecisionReport(
     const papersMap = new Map<string, { pmid: string; url: string }>();
     const quotes: DecisionCardQuote[] = [];
     const seenQuotes = new Set<string>();
-    const defeatersMap = new Map<string, { id: string; kind: string; statement: string }>();
+    const defeatersMap = new Map<string, DecisionCardRow["openDefeaters"][number]>();
 
     for (const c of claims) {
       const row = claimById.get(c.id);
       if (!row) continue;
       for (const d of row.defeaters ?? []) {
         if (d.status === "open" && !isDesignDefeater(d) && !defeatersMap.has(d.id)) {
-          defeatersMap.set(d.id, { id: d.id, kind: d.kind, statement: d.statement });
+          defeatersMap.set(d.id, {
+            id: d.id,
+            kind: d.kind,
+            statement: d.statement,
+            ...(d.appliesWhen ? { appliesWhen: d.appliesWhen } : {}),
+          });
         }
       }
       for (const ev of row.evidenceItems ?? []) {

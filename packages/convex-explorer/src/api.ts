@@ -28,11 +28,52 @@ export type ClaimFacets = {
   endpoints: FacetOption[];
   claimKinds: FacetOption[];
 };
+export type DoubtScopeSource =
+  | { kind: "registry" | "paper" | "protocol" | "label"; ref: string; path: string; quote: string; quoteSha256: string }
+  | { kind: "authored-judgement"; note: string };
+
+export type DoubtScopeAtom =
+  | { atom: "dimension"; dimension: string; values: string[] }
+  | { atom: "finding"; finding: string; values: string[] }
+  | { atom: "number"; quantity: string; unit: string; min?: number; max?: number; minExclusive?: boolean; maxExclusive?: boolean }
+  | { atom: "window"; from: string; to: string; unit: string; min?: number; max?: number }
+  | { atom: "treatment"; agentOrClass: string; settings?: string[]; outcome?: string; combinedWith?: string; window?: string; count?: { min?: number; max?: number; unit: string } }
+  | { atom: "text"; text: string };
+
+export type DoubtScopeCriterion =
+  | DoubtScopeAtom
+  | { all: DoubtScopeCriterion[] }
+  | { any: DoubtScopeCriterion[] }
+  | { not: DoubtScopeCriterion }
+  | { unless: { rule: DoubtScopeCriterion; except: DoubtScopeCriterion } };
+
+export type DoubtScopeRule = {
+  id: string;
+  subject: { kind: "trial" | "option-limit" | "doubt"; id: string };
+  statedAs: "required" | "excluded" | "permitted";
+  criterion: DoubtScopeCriterion;
+  reach: { kind: "all" } | { kind: "arm" | "cohort" | "part" | "stated-group"; text: string };
+  source: DoubtScopeSource;
+  trust: "checked" | "quoted" | "inferred" | "rejected";
+  lost: string[];
+};
+
+export type SetAsideDoubtRow = {
+  id: string;
+  kind: string;
+  statement: string;
+  ruleId: string;
+  reason: string;
+  witness: { ruleIds: string[]; atoms: DoubtScopeAtom[] };
+  source: DoubtScopeSource;
+};
+
 export type ClaimDefeater = {
   id: string;
   kind: string;
   status: string;
   statement: string;
+  appliesWhen?: DoubtScopeRule;
 };
 export type ClaimPremise = {
   id: string;
@@ -545,7 +586,8 @@ export type DecisionCardRow = {
   requiresPrior: string[];
   conflictsWith: string[];
   claims: DecisionCardClaim[];
-  openDefeaters: { id: string; kind: string; statement: string }[];
+  openDefeaters: { id: string; kind: string; statement: string; appliesWhen?: DoubtScopeRule }[];
+  setAsideDoubts?: SetAsideDoubtRow[];
   papers: { pmid: string; url: string }[];
   trials: { nctId: string; url: string }[];
   quotes: DecisionCardQuote[];

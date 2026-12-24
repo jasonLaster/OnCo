@@ -810,6 +810,59 @@
   color: var(--dr-ink);
 }
 
+.dr-set-aside-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dr-ink-soft);
+  background: var(--dr-stone);
+  border: 1px solid var(--dr-hair);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.dr-set-aside-intro {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  color: var(--dr-ink-soft);
+}
+
+.dr-set-aside-row {
+  padding: 8px 10px;
+  margin: 0 0 8px;
+  border-radius: 8px;
+  background: var(--dr-stone);
+  border: 1px solid var(--dr-hair-soft);
+}
+
+.dr-set-aside-row:last-child {
+  margin-bottom: 0;
+}
+
+.dr-set-aside-row .dr-defeater-row {
+  margin-bottom: 4px;
+}
+
+.dr-set-aside-reason {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--dr-ink-soft);
+}
+
+.dr-set-aside-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--dr-accent);
+  text-decoration: none;
+}
+
+.dr-set-aside-src:hover {
+  text-decoration: underline;
+}
+
 .dr-ev-card-block {
   border: 1px solid var(--dr-hair);
   border-radius: 10px;

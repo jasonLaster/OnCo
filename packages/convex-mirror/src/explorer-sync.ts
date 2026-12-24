@@ -169,6 +169,7 @@ export type ClaimDefeaterSummary = {
   kind: string;
   status: string;
   statement: string;
+  appliesWhen?: unknown;
 };
 
 export type ClaimPremiseSummary = {
@@ -1578,6 +1579,7 @@ export async function buildCorpusInMemory() {
         kind: String(d.kind ?? "undercutting"),
         status: String(d.status ?? "open"),
         statement: clip(String(d.statement ?? ""), 1200),
+        ...(d.appliesWhen ? { appliesWhen: d.appliesWhen } : {}),
       };
       if (!list.some(x => x.id === entry.id)) {
         list.push(entry);
@@ -1705,6 +1707,7 @@ export async function buildCorpusInMemory() {
           kind: String(d.kind ?? "undercutting"),
           status: String(d.status ?? "open"),
           statement: clip(String(d.statement ?? ""), 1200),
+          ...(d.appliesWhen ? { appliesWhen: d.appliesWhen } : {}),
         });
         defeatersByClaim.set(targetClaim, list);
       }

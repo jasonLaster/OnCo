@@ -1,6 +1,7 @@
 import { AgeConditionalSchema } from "./age-conditional";
 import { z } from "zod";
 import { TIME_ORIGINS, type PaperResult } from "../paper-result";
+import { RuleSchema } from "./criterion";
 import type { AuthorityKind, GateStrength } from "./protocol-spec";
 import { INFERENCES } from "./inferences";
 import { InterventionSchema } from "./intervention";
@@ -489,6 +490,12 @@ export const DefeaterSchema = z.strictObject({
   /** open: unanswered. resolved: answered by evidence in `resolution`. residual: accepted and stated, not answered. */
   status: z.enum(["open", "resolved", "residual"]),
   resolution: z.strictObject({ statement: z.string().min(1), basis: Basis }).optional(),
+  /**
+   * Optional Q3 doubt-scope rule (`RuleSchema`). An open doubt stops blocking for a patient only when
+   * `appliesWhen.trust === "checked"` (with empty `lost`) and checked patient or situation facts positively evaluate
+   * `appliesWhen` to `"not-met"`. `"unknown"`, `"met"`, and non-`checked` rules still block.
+   */
+  appliesWhen: RuleSchema.optional(),
 }).refine(d => d.status !== "resolved" || d.resolution !== undefined, "A resolved defeater says what resolved it");
 export type Defeater = z.infer<typeof DefeaterSchema>;
 

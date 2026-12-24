@@ -9,6 +9,7 @@
  */
 import {
   evaluateRule,
+  factKey,
   loadRules,
   type Atom,
   type Fact,
@@ -90,6 +91,17 @@ export type DoubtScopeEvaluation = {
   missing: string[];
 };
 
+export type SetAsideDoubt = {
+  id: string;
+  kind: "rebutting" | "undermining" | "undercutting";
+  statement: string;
+  ruleId: string;
+  /** Plain-language explanation of why this doubt does not apply for this patient or situation. */
+  reason: string;
+  witness: { ruleIds: string[]; atoms: Atom[] };
+  source: Source;
+};
+
 const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
   "0-1": [0, 1],
   "2": [2, 2],
@@ -97,21 +109,16 @@ const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
 };
 
 /**
- * Deterministically project live/unresolved chart facts to a `Patient` fact map.
- * Excludes `replaced` facts, never promotes `text` notes into `finding`s, and applies
- * only unit-exact canonical quantity aliases (`age` -> `ageYears`,
- * `karnofsky-performance-status` -> `karnofsky`, `performanceStatus` -> `ecogScore` /
- * `whoPerformanceStatus`).
+ * Project a clinical `Situation` (and optional extra checked `Patient` facts) into a `Patient` fact map
+ * suitable for `evaluateRule` / `evaluateDoubtAppliesWhen`.
  */
-export function projectChartToPatient(
-  chart: ChartRecord,
+export function situationToPatient(
+  situation: Situation,
   cancerParents?: ReadonlyMap<string, string>,
+  extraFacts?: Patient,
 ): Patient {
-  if (chart.evaluable === false) {
-    throw new Error(`Chart ${chart.id} is marked unevaluable: ${chart.notEvaluableReason ?? "no reason given"}`);
-  }
-  const norm = normalizeSituation(chart.situation, cancerParents);
-  const facts: Record<string, Fact> = {};
+  const norm = normalizeSituation(situation, cancerParents);
+  const facts: Record<string, Fact | undefined> = {};
 
   for (const [key, value] of Object.entries(norm)) {
     if (key === "cancer" || !Array.isArray(value) || value.length === 0) continue;
@@ -129,6 +136,31 @@ export function projectChartToPatient(
       facts[JSON.stringify(["whoPerformanceStatus", "score"])] = { min, max };
     }
   }
+
+  if (extraFacts?.facts) {
+    for (const [key, value] of Object.entries(extraFacts.facts)) {
+      if (value !== undefined) facts[key] = value;
+    }
+  }
+
+  return extraFacts?.reach ? { facts, reach: extraFacts.reach } : { facts };
+}
+
+/**
+ * Deterministically project live/unresolved chart facts to a `Patient` fact map.
+ * Excludes `replaced` facts, never promotes `text` notes into `finding`s, and applies
+ * only unit-exact canonical quantity aliases (`age` -> `ageYears`,
+ * `karnofsky-performance-status` -> `karnofsky`, `performanceStatus` -> `ecogScore` /
+ * `whoPerformanceStatus`).
+ */
+export function projectChartToPatient(
+  chart: ChartRecord,
+  cancerParents?: ReadonlyMap<string, string>,
+): Patient {
+  if (chart.evaluable === false) {
+    throw new Error(`Chart ${chart.id} is marked unevaluable: ${chart.notEvaluableReason ?? "no reason given"}`);
+  }
+  const { facts } = situationToPatient(chart.situation, cancerParents);
 
   for (const fact of chart.facts) {
     if (fact.status !== "live" && fact.status !== "unresolved") continue;
@@ -236,6 +268,78 @@ export function evaluateDoubtAppliesWhen(
     witness: res.witness,
     missing: res.missing,
   };
+}
+
+const DIMENSION_LABELS: Record<string, string> = {
+  adjuvantImmunotherapy: "adjuvant immunotherapy",
+  boneSarcomaSetting: "bone sarcoma setting",
+  cllLine: "CLL treatment line",
+  cllPriorTargeted: "prior targeted therapy",
+  cupCourse: "disease course",
+  gallbladderT: "gallbladder tumour stage",
+  gtnSetting: "gestational trophoblastic neoplasia risk group",
+  mesoCheckpointHistory: "prior checkpoint therapy",
+  neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
+  osteosarcomaMtpGroup: "osteosarcoma treatment group",
+  penileSetting: "penile cancer setting",
+  performanceStatus: "performance status",
+  thymicHistology: "thymic tumour histology",
+};
+
+function humanizeToken(raw: string): string {
+  return raw
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function formatDimensionName(dim: string): string {
+  return DIMENSION_LABELS[dim] ?? humanizeToken(dim);
+}
+
+function formatValueList(values: readonly string[]): string {
+  const items = values.map(v => humanizeToken(v));
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} or ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+}
+
+/**
+ * Plain-language patient-facing explanation of why a Q3 doubt was set aside for a patient/situation.
+ * Uses no internal identifiers, camelCase slugs, or em/en dashes.
+ */
+export function describeSetAsideReason(
+  _appliesWhen: Rule,
+  witness: { ruleIds: string[]; atoms: Atom[] },
+  patient: Patient,
+): string {
+  const parts: string[] = [];
+  for (const atom of witness.atoms) {
+    const fact = patient.facts[factKey(atom)];
+    if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
+      const dim = formatDimensionName(atom.dimension);
+      const patientText = formatValueList(fact.values);
+      const overlaps = fact.values.some(v => atom.values.includes(v));
+      if (overlaps) {
+        parts.push(`Set aside when ${dim} is ${patientText}.`);
+      } else {
+        parts.push(`Applies when ${dim} is ${formatValueList(atom.values)}; the stated situation is ${patientText}.`);
+      }
+    } else if (atom.atom === "finding" && fact && "values" in fact && fact.values.length > 0) {
+      const label = humanizeToken(atom.finding);
+      const patientText = formatValueList(fact.values);
+      const overlaps = fact.values.some(v => atom.values.includes(v));
+      if (overlaps) {
+        parts.push(`Set aside when ${label} is ${patientText}.`);
+      } else {
+        parts.push(`Applies when ${label} is ${formatValueList(atom.values)}; the stated finding is ${patientText}.`);
+      }
+    }
+  }
+  if (parts.length > 0) return [...new Set(parts)].join(" ");
+  return "Set aside because the stated patient facts fall outside the scope of this concern.";
 }
 
 /** Count decimal places of a finite JS number string representation. */

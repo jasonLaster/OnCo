@@ -10,8 +10,10 @@ import {
 export * from "./decision-schema";
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
+import type { Patient } from "./criterion";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
+import { describeSetAsideReason, evaluateDoubtAppliesWhen, situationToPatient, type SetAsideDoubt } from "./trial-eligibility";
 
 export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
 
@@ -86,6 +88,8 @@ export type OptionEvaluation = {
   argumentsAgainst: { claim: string; summary: string; openDoubts: number; acceptedDoubts: number; independentCohorts: number }[];
   uncertainties: { claim: string; statement: string; ongoingTrials: string[] }[];
   openDefeaters: string[];
+  /** Open doubts set aside for this patient/situation because a checked `appliesWhen` rule positively evaluated to `not-met`. */
+  setAsideDoubts: SetAsideDoubt[];
 };
 
 /**
@@ -223,7 +227,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
  * grade group, T stage). `priorLines`: treatment already had, by drug or class and outcome; undefined when the history
  * is not known, which leaves an option with a history rule undetermined rather than judged.
  */
-export type EvaluationContext = { atoms?: AtomicValues; priorLines?: readonly PriorLine[] };
+export type EvaluationContext = { atoms?: AtomicValues; priorLines?: readonly PriorLine[]; patientFacts?: Patient };
 
 export const HER2_DIMENSIONS: readonly Dimension[] = [
   "receptorStatus", "primaryReceptorStatus", "metastaticReceptorStatus", "her2Status", "her2Expression",
@@ -375,13 +379,34 @@ export function evaluateDecision(
       ...argumentsAgainst.map(a => a.claim),
       ...opt.uncertainties,
     ]);
-    const openDefeaters = [...new Set(
-      [...citedClaims].flatMap(cid =>
-        [cid, ...graph.premisesOf(cid)].flatMap(c =>
-          graph.defeatersOn(c).filter(d => d.status === "open").map(d => d.id),
-        ),
-      ),
-    )];
+    const doubtPatient = situationToPatient(patient, graph.cancerParents, context.patientFacts);
+    const openDefeaters: string[] = [];
+    const setAsideDoubts: SetAsideDoubt[] = [];
+    const seenDefeaters = new Set<string>();
+    for (const cid of citedClaims) {
+      for (const c of [cid, ...graph.premisesOf(cid)]) {
+        for (const d of graph.defeatersOn(c)) {
+          if (d.status !== "open" || seenDefeaters.has(d.id)) continue;
+          seenDefeaters.add(d.id);
+          if (d.appliesWhen) {
+            const scope = evaluateDoubtAppliesWhen(d.id, d.appliesWhen, doubtPatient);
+            if (scope.setAside) {
+              setAsideDoubts.push({
+                id: d.id,
+                kind: d.kind,
+                statement: d.statement,
+                ruleId: scope.ruleId,
+                reason: describeSetAsideReason(d.appliesWhen, scope.witness, doubtPatient),
+                witness: scope.witness,
+                source: d.appliesWhen.source,
+              });
+              continue;
+            }
+          }
+          openDefeaters.push(d.id);
+        }
+      }
+    }
 
     const uncertainties = opt.uncertainties.map(cid => {
       const c = graph.claims.get(cid);
@@ -402,6 +427,7 @@ export function evaluateDecision(
       argumentsAgainst: summarize(argumentsAgainst),
       uncertainties,
       openDefeaters,
+      setAsideDoubts,
     };
   });
 }

@@ -34,6 +34,31 @@ export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?:
   if (branch.cancer === "localised-anal-cancer" && analExtent?.includes("metastatic")) return true;
   // Bowen's disease is in situ, even if a conflicting invasive treatment setting is supplied.
   if (branch.cancer === "cutaneous-scc" && (branch as SituationLite).csccSetting && cancer === "bowens-disease") return true;
+  // DCIS is non-invasive (AJCC 8th ed Stage 0 / Tis N0 M0). Exclude invasive Stage I–IV, systemic/metastatic phases,
+  // invasive receptor-subtype branches, axillary nodal management, and invasive PMRT; keep local breast surgery/WBI.
+  if (branch.cancer === "breast-cancer" && cancer === "ductal-carcinoma-in-situ") {
+    const b = branch as SituationLite;
+    if (b.clinicalStage || b.phase || b.receptorStatus || b.axillaryFinding || b.postMastectomyRisk) return true;
+  }
+  // Classic LCIS is a non-invasive high-risk marker removed from AJCC 8th ed TNM staging; invasive, metastatic,
+  // axillary, and local carcinoma surgery/RT branches do not apply.
+  if (branch.cancer === "breast-cancer" && cancer === "lobular-carcinoma-in-situ") return true;
+  // Lung AIS (Tis, Stage 0) and MIA (T1mi, Stage IA1; AJCC 8th ed) do not inherit Stage IB–IV systemic, CRT, or
+  // Stage II–III local branches; keep only Stage IA local surgical, SABR, and pre-treatment assessment options.
+  if (branch.cancer === "nsclc" && cancer === "lung-adenocarcinoma-in-situ-and-minimally-invasive") {
+    const b = branch as SituationLite;
+    if (b.clinicalStage || b.phase || disjointValues(b.lungStage, ["IA"])) return true;
+  }
+  // Non-invasive IPMN cystic precursors sit under pancreatic for navigation; invasive PDAC pathways
+  // (`pancreatic-first-decision`) apply to `ipmn-associated-carcinoma`, not cystic precursors.
+  if (branch.cancer === "pancreatic" && cancer === "ipmn-cystic-precursors") return true;
+  // Gallbladder carcinoma in situ / dysplasia (Tis, Stage 0) does not inherit unresectable or metastatic biliary
+  // systemic regimens, while keeping gallbladder polyp/precursor ultrasound surveillance and cholecystectomy options.
+  if ((branch.cancer === "gallbladder" || branch.cancer === "biliary-tract-cancer")
+    && cancer === "gallbladder-carcinoma-in-situ-and-dysplasia") {
+    const b = branch as SituationLite;
+    if (b.phase || b.resectability) return true;
+  }
   // CTCL sits under PTCL for navigation. Systemic nodal evidence must never follow that link into skin disease.
   if (branch.cancer === "peripheral-t-cell-lymphoma" && (branch as SituationLite).tclSetting) {
     const histology = (branch as SituationLite).tclHistology;

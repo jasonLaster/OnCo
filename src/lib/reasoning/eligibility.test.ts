@@ -114,4 +114,136 @@ describe("browser eligibility", () => {
     }
     expect(() => compileLookupTable(["a", "a"], () => [])).toThrow("Duplicate answer key");
   });
+
+  describe("in-situ and precursor subtype exclusions", () => {
+    const g = argumentGraph();
+    const openFor = (cancer: string) => {
+      const open: string[] = [];
+      for (const model of decisionModels) {
+        for (const option of model.options) {
+          const branches = optionSituations(option);
+          const full = evaluateDecision(g, model, { cancer }, {}, [option])[0]!;
+          const lite = evaluateEligibilityLite(branches, { cancer }, g.cancerParents);
+          expect(lite, `${cancer} ${model.id}/${option.id}`).toEqual({
+            eligibility: full.situationEligibility,
+            missingDimensions: full.situationEligibility === "undetermined" ? full.missingDimensions : [],
+          });
+          if (full.situationEligibility !== "ineligible") open.push(`${model.id}/${option.id}`);
+        }
+      }
+      return open;
+    };
+
+    const assertExcludedEvenWithBranchDimensions = (cancer: string, modelIds: readonly string[]) => {
+      for (const modelId of modelIds) {
+        const model = decisionModels.find(m => m.id === modelId)!;
+        expect(model, modelId).toBeDefined();
+        for (const option of model.options) {
+          const branches = optionSituations(option);
+          for (const branch of branches) {
+            const patient: Situation = { ...branch, cancer };
+            const full = evaluateDecision(g, model, patient, {}, [option])[0]!;
+            const lite = evaluateEligibilityLite(branches, patient, g.cancerParents);
+            expect(full.situationEligibility, `${cancer} ${modelId}/${option.id}`).toBe("ineligible");
+            expect(lite, `${cancer} ${modelId}/${option.id}`).toEqual({ eligibility: "ineligible", missingDimensions: [] });
+          }
+        }
+      }
+    };
+
+    it("excludes invasive/metastatic breast options for DCIS while keeping local surgery and WBI options", () => {
+      expect(g.cancerParents.get("ductal-carcinoma-in-situ")).toBe("breast-cancer");
+      expect(openFor("ductal-carcinoma-in-situ")).toEqual([
+        "breast-surgery-decision/conserve-rt",
+        "breast-surgery-decision/mastectomy",
+        "breast-surgery-decision/reconstruction",
+        "breast-surgery-decision/whole-breast",
+      ]);
+      assertExcludedEvenWithBranchDimensions("ductal-carcinoma-in-situ", [
+        "tnbc-residual-adjuvant-decision",
+        "tnbc-neoadjuvant-backbone-decision",
+        "metastatic-tnbc-sequencing-decision",
+        "her2-residual-adjuvant-decision",
+        "metastatic-her2-decision",
+        "hr-positive-cdk46-adjuvant-decision",
+        "metastatic-hrpos-sequencing-decision",
+        "breast-axilla-nodal-rt-decision",
+        "mastectomy-type-decision",
+        "breast-radiotherapy-decision",
+        "breast-survivorship-decision",
+      ]);
+      // Invasive breast cancer controls remain eligible on systemic/metastatic models.
+      const metHer2 = decisionModels.find(m => m.id === "metastatic-her2-decision")!;
+      const thp = metHer2.options.find(o => o.id === "mher2-thp")!;
+      const invPatient: Situation = { ...optionSituations(thp)[0]!, cancer: "invasive-breast-carcinoma-no-special-type" };
+      expect(evaluateDecision(g, metHer2, invPatient, {}, [thp])[0]!.situationEligibility).toBe("applies");
+      expect(evaluateEligibilityLite(optionSituations(thp), invPatient, g.cancerParents).eligibility).toBe("applies");
+    });
+
+    it("excludes all invasive and local carcinoma breast options for LCIS", () => {
+      expect(g.cancerParents.get("lobular-carcinoma-in-situ")).toBe("breast-cancer");
+      expect(openFor("lobular-carcinoma-in-situ")).toEqual([]);
+      assertExcludedEvenWithBranchDimensions("lobular-carcinoma-in-situ", [
+        "metastatic-hrpos-sequencing-decision",
+        "hr-positive-cdk46-adjuvant-decision",
+        "breast-surgery-decision",
+      ]);
+      // Invasive lobular carcinoma control stays eligible.
+      const metHr = decisionModels.find(m => m.id === "metastatic-hrpos-sequencing-decision")!;
+      const ribo = metHr.options.find(o => o.id === "mhrpos-first-ribociclib")!;
+      const ilcPatient: Situation = { ...optionSituations(ribo)[0]!, cancer: "invasive-lobular-carcinoma" };
+      expect(evaluateDecision(g, metHr, ilcPatient, {}, [ribo])[0]!.situationEligibility).toBe("applies");
+      expect(evaluateEligibilityLite(optionSituations(ribo), ilcPatient, g.cancerParents).eligibility).toBe("applies");
+    });
+
+    it("excludes Stage IB–IV NSCLC systemic/CRT options for lung AIS/MIA while keeping Stage IA local options", () => {
+      expect(g.cancerParents.get("lung-adenocarcinoma-in-situ-and-minimally-invasive")).toBe("nsclc");
+      expect(openFor("lung-adenocarcinoma-in-situ-and-minimally-invasive")).toEqual([
+        "nsclc-early-local-decision/nsclc-early-lobectomy",
+        "nsclc-early-local-decision/nsclc-early-sublobar-or-sabr",
+        "nsclc-early-local-decision/nsclc-early-sabr-declining-surgery",
+        "nsclc-early-local-decision/nsclc-early-lung-function-tests",
+      ]);
+      assertExcludedEvenWithBranchDimensions("lung-adenocarcinoma-in-situ-and-minimally-invasive", [
+        "nsclc-resected-adjuvant-decision",
+        "metastatic-nsclc-1l-decision",
+        "nsclc-stage3-decision",
+      ]);
+      // Invasive lung adenocarcinoma control stays eligible for metastatic 1L.
+      const metNsclc = decisionModels.find(m => m.id === "metastatic-nsclc-1l-decision")!;
+      const osi = metNsclc.options.find(o => o.id === "opt-mnsclc-osimertinib")!;
+      const invLung: Situation = { ...optionSituations(osi)[0]!, cancer: "lung-adenocarcinoma" };
+      expect(evaluateDecision(g, metNsclc, invLung, {}, [osi])[0]!.situationEligibility).toBe("applies");
+      expect(evaluateEligibilityLite(optionSituations(osi), invLung, g.cancerParents).eligibility).toBe("applies");
+    });
+
+    it("excludes invasive PDAC options for IPMN cystic precursors while leaving IPMN-associated carcinoma untouched", () => {
+      expect(g.cancerParents.get("ipmn-cystic-precursors")).toBe("pancreatic");
+      expect(openFor("ipmn-cystic-precursors")).toEqual([]);
+      assertExcludedEvenWithBranchDimensions("ipmn-cystic-precursors", ["pancreatic-first-decision"]);
+      // Invasive IPMN-associated carcinoma control retains all 18 PDAC options.
+      expect(openFor("ipmn-associated-carcinoma")).toHaveLength(18);
+    });
+
+    it("excludes unresectable/metastatic biliary systemic options for gallbladder CIS while keeping polyp pathway options", () => {
+      expect(g.cancerParents.get("gallbladder-carcinoma-in-situ-and-dysplasia")).toBe("gallbladder");
+      expect(openFor("gallbladder-carcinoma-in-situ-and-dysplasia")).toEqual([
+        "gallbladder-polyp-decision/ultrasound",
+        "gallbladder-polyp-decision/cholecystectomy",
+        "gallbladder-polyp-decision/reached",
+        "gallbladder-polyp-decision/review-growth",
+        "gallbladder-polyp-decision/surveillance",
+        "gallbladder-polyp-decision/discharge",
+      ]);
+      assertExcludedEvenWithBranchDimensions("gallbladder-carcinoma-in-situ-and-dysplasia", [
+        "biliary-tract-treatment-decision",
+      ]);
+      // Invasive gallbladder adenocarcinoma control stays eligible for biliary systemic therapy.
+      const btc = decisionModels.find(m => m.id === "biliary-tract-treatment-decision")!;
+      const gemcis = btc.options.find(o => o.id === "btc-gemcis")!;
+      const invGb: Situation = { ...optionSituations(gemcis)[0]!, cancer: "gallbladder-adenocarcinoma" };
+      expect(evaluateDecision(g, btc, invGb, {}, [gemcis])[0]!.situationEligibility).toBe("applies");
+      expect(evaluateEligibilityLite(optionSituations(gemcis), invGb, g.cancerParents).eligibility).toBe("applies");
+    });
+  });
 });

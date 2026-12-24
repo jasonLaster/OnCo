@@ -245,5 +245,19 @@ describe("browser eligibility", () => {
       expect(evaluateDecision(g, btc, invGb, {}, [gemcis])[0]!.situationEligibility).toBe("applies");
       expect(evaluateEligibilityLite(optionSituations(gemcis), invGb, g.cancerParents).eligibility).toBe("applies");
     });
+
+    it("keeps both engines in agreement when ruling out primary mastectomy options after surgery", () => {
+      const mst = decisionModels.find(m => m.id === "mastectomy-type-decision")!;
+      const postSurg: Situation = { cancer: "tnbc", clinicalStage: ["III"], phase: ["post-neoadjuvant"], breastProcedure: ["conservation"] };
+      const full = evaluateDecision(g, mst, postSurg).map(({ id, eligibility }) => [id, eligibility]);
+      const lite = mst.options.map(o => [o.id, evaluateEligibilityLite(optionSituations(o), postSurg, g.cancerParents).eligibility]);
+      expect(full).toEqual(lite);
+      expect(full).toEqual([
+        ["mst-nsm", "ineligible"],
+        ["mst-ssm", "ineligible"],
+        ["mst-bct", "ineligible"],
+        ["mst-cpm", "undetermined"],
+      ]);
+    });
   });
 });

@@ -30,6 +30,29 @@ describe("breast surgery and contralateral prevention", () => {
     expect(status("ssm", { clinicalStage: ["IV"] })).toBe("ineligible");
   });
 
+  it("rules out primary mastectomy and conservation surgery choices after surgery while preserving pre-surgery planning", () => {
+    // Pre-surgery planning (omitted phase/breastProcedure, or explicit planning/neoadjuvant) still applies.
+    expect(status("ssm", {})).toBe("applies");
+    expect(status("ssm", { breastProcedure: ["planning"] })).toBe("applies");
+    expect(status("ssm", { phase: ["neoadjuvant"] })).toBe("applies");
+    expect(status("bct", { conservationWithRt: ["feasible"] })).toBe("applies");
+
+    // Post-surgery phases (adjuvant-io-rechallenge, vaccine-checkpoint-translation, residual-forecast) rule out primary surgery options.
+    for (const phase of ["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"] as const) {
+      expect(status("ssm", { phase: [phase] }), phase).toBe("ineligible");
+      expect(status("nsm", { phase: [phase], tumourToNippleDistance: ["over-2cm"], nippleMargin: ["negative"] }), phase).toBe("ineligible");
+      expect(status("bct", { phase: [phase], conservationWithRt: ["feasible"] }), phase).toBe("ineligible");
+    }
+    // Completed primary breast surgery also rules out primary surgery options.
+    for (const proc of ["conservation", "mastectomy"] as const) {
+      expect(status("ssm", { breastProcedure: [proc] }), proc).toBe("ineligible");
+      expect(status("nsm", { breastProcedure: [proc], tumourToNippleDistance: ["over-2cm"], nippleMargin: ["negative"] }), proc).toBe("ineligible");
+      expect(status("bct", { breastProcedure: [proc], conservationWithRt: ["feasible"] }), proc).toBe("ineligible");
+    }
+    // Contralateral prophylactic mastectomy discussion remains open for high-risk carriers even post-surgery.
+    expect(status("cpm", { phase: ["post-neoadjuvant"], germlineBrca: ["pathogenic-variant"] })).toBe("applies");
+  });
+
   it("keeps conservation feasibility separate from inherited risk and focality", () => {
     const high: Situation = { ...patient, germlineBrca: ["pathogenic-variant"], receptorStatus: ["triple-negative"],
       breastFocality: ["multifocal-multicentric"] };

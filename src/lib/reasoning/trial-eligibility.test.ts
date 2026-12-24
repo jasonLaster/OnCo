@@ -2,8 +2,10 @@ import { expect, test } from "vitest";
 import { type Rule } from "./criterion";
 import { CANCER_PARENTS } from "./situation";
 import {
+  DCIS_WBI_MARGIN_RULE,
   evaluateDoubtAppliesWhen,
   evaluateTrialRules,
+  normalizeTrialRule,
   projectChartToPatient,
   scaleBoundsToIntegers,
   type ChartRecord,
@@ -355,4 +357,110 @@ test("CLEAR clear-reg-9 catches prior adjuvant pembrolizumab in RCC and ignores 
     ],
   };
   expect(evaluateTrialRules("clear", [clearRule], projectChartToPatient(investigationalRcc, parents)).caveats).toEqual([]);
+});
+
+test("prostate-scans: FDG+/PSMA- discordant liver lesion triggers checked TheraP therap-reg-17 caveat", () => {
+  const therapRule: Rule = {
+    id: "therap-reg-17",
+    subject: { kind: "trial", id: "therap" },
+    statedAs: "excluded",
+    criterion: {
+      not: {
+        all: [
+          { atom: "finding", finding: "fdg-positive-sites-of-disease", values: ["yes"] },
+          {
+            any: [
+              { atom: "text", text: "FDG intensity > 68Ga-PSMA activity" },
+              { atom: "text", text: "68Ga-PSMA SUVmax < 10" },
+            ],
+          },
+        ],
+      },
+    },
+    reach: { kind: "all" },
+    source: {
+      kind: "registry",
+      ref: "NCT03392428",
+      path: "waves/wave02/in/therap.json",
+      quote: "2. Site(s) of disease that are FDG positive with minimal PSMA expression defined as FDG intensity > 68Ga-PSMA activity OR 68Ga-PSMA SUVmax < 10",
+      quoteSha256: "1bf1f834edf86533acc355a049c0c8415b2bb4d91c6bc31463b35894b188ce54",
+    },
+    trust: "checked",
+    lost: [],
+  };
+
+  const prostateScansChart: ChartRecord = {
+    id: "prostate-scans",
+    situation: {
+      cancer: "prostate-mcrpc",
+      ageBand: ["70-or-older"],
+      prostateDiseaseState: ["mcrpc"],
+      clinicalStage: ["IV"],
+      phase: ["metastatic-later-line"],
+      priorArpi: ["given"],
+      priorTaxane: ["given"],
+      psmaPet: ["positive"],
+    },
+    facts: [
+      {
+        id: "f13",
+        kind: "text",
+        schemaGap: "fdg-psma-discordant-lesion",
+        quote: "New liver focus is intensely FDG avid with negligible PSMA uptake. Small and indeterminate on CT. Diagnostic liver imaging requested.",
+        status: "live",
+      },
+    ],
+  };
+
+  const pt = projectChartToPatient(prostateScansChart, parents);
+  expect(pt.facts["finding:fdg-positive-sites-of-disease"]).toEqual({ values: ["yes"] });
+  expect(pt.facts["finding:fdg-psma-discordant-disease"]).toEqual({ values: ["yes"] });
+
+  const normalized = normalizeTrialRule(therapRule);
+  const evalRes = evaluateTrialRules("therap", normalized, pt);
+  expect(evalRes.caveats.map(c => c.ruleId)).toEqual(["therap-reg-17"]);
+  expect(evalRes.caveats[0]!.trialLabel).toBe("TheraP");
+  expect(evalRes.caveats[0]!.reason).toContain("FDG/PSMA discordance");
+  expect(evalRes.caveats[0]!.chartQuotes).toEqual([
+    "New liver focus is intensely FDG avid with negligible PSMA uptake. Small and indeterminate on CT. Diagnostic liver imaging requested.",
+  ]);
+});
+
+test("chart-skin: DCIS 1 mm anterior margin clearance projects marginClearanceMm and triggers 2 mm DCIS guideline caveat", () => {
+  const chartSkin: ChartRecord = {
+    id: "chart-skin",
+    situation: {
+      cancer: "ductal-carcinoma-in-situ",
+      breastProcedure: ["conservation"],
+      breastRtField: ["whole-breast"],
+    },
+    facts: [
+      {
+        id: "f5",
+        kind: "number",
+        quantity: "anterior-margin-clearance",
+        value: 1,
+        unit: "mm",
+        quote: "Anterior clearance 1 mm, no ink on DCIS.",
+        status: "live",
+      },
+    ],
+  };
+
+  const pt = projectChartToPatient(chartSkin, parents);
+  expect(pt.facts[JSON.stringify(["marginClearanceMm", "mm"])]).toEqual({ min: 1, max: 1 });
+  const evalRes = evaluateTrialRules("sso-astro-asco-dcis-margin", [DCIS_WBI_MARGIN_RULE], pt);
+  expect(evalRes.caveats.map(c => c.ruleId)).toEqual(["sso-astro-asco-dcis-margin-2mm"]);
+  expect(evalRes.caveats[0]!.reason).toContain("2 mm");
+  expect(evalRes.caveats[0]!.reason).toContain("1 mm");
+  expect(evalRes.caveats[0]!.reason).toContain("re-excision");
+  expect(evalRes.caveats[0]!.chartQuotes).toEqual(["Anterior clearance 1 mm, no ink on DCIS."]);
+
+  // >= 2 mm DCIS clearance does not trigger the caveat
+  const wideMarginChart: ChartRecord = {
+    ...chartSkin,
+    id: "chart-skin-2mm",
+    facts: [{ ...chartSkin.facts[0]!, value: 2, quote: "Anterior clearance 2 mm, no ink on DCIS." }],
+  };
+  expect(evaluateTrialRules("sso-astro-asco-dcis-margin", [DCIS_WBI_MARGIN_RULE], projectChartToPatient(wideMarginChart, parents)).caveats).toEqual([]);
 });

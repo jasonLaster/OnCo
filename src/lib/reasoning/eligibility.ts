@@ -99,6 +99,31 @@ export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?:
   return false;
 }
 
+const POST_SURGERY_PHASES = new Set(["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"]);
+const COMPLETED_BREAST_PROCEDURES = new Set(["conservation", "mastectomy"]);
+
+/**
+ * Primary breast surgery choice branches (`mst-nsm`, `mst-ssm`, `mst-bct` in `mastectomy-type-decision`)
+ * intentionally omit `phase` and `breastProcedure` so pre-surgery planning vignettes that omit those
+ * dimensions remain eligible. When a patient explicitly states a post-surgery `phase` or an already-completed
+ * `breastProcedure` (`conservation`, `mastectomy`), primary mastectomy/conservation choice branches are ruled out.
+ */
+export function excludesPostSurgeryPrimaryBreast(branch: SituationLite, patient: SituationLite): boolean {
+  if (branch.cancer !== "breast-cancer" || branch.phase || branch.breastProcedure) return false;
+  if (!branch.clinicalStage) return false;
+  if (branch.surveillanceContext || branch.fertilityGoal || branch.contralateralRisk || branch.germlineBrca) return false;
+  const extraKeys = Object.keys(branch).filter(k => k !== "cancer" && k !== "clinicalStage");
+  const isPrimarySurgeryChoice =
+    extraKeys.length === 0 ||
+    extraKeys.every(k => k === "tumourToNippleDistance" || k === "nippleMargin" || k === "conservationWithRt");
+  if (!isPrimarySurgeryChoice) return false;
+  const phase = patient.phase;
+  if (Array.isArray(phase) && phase.length > 0 && phase.every(v => POST_SURGERY_PHASES.has(v))) return true;
+  const proc = patient.breastProcedure;
+  if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) return true;
+  return false;
+}
+
 type EligibilityLite = {
   eligibility: "applies" | "ineligible" | "undetermined";
   missingDimensions: string[];
@@ -342,6 +367,7 @@ function branchEligibilityLite(
     if (patient.cancer !== rule.cancer && (hasAncestor(rule.cancer, patient.cancer, cancerParents)
       || !hasAncestor(patient.cancer, rule.cancer, cancerParents))) continue;
     if (excludesSubtype(rule, patient.cancer, cancerParents, patient.analExtent)) continue;
+    if (excludesPostSurgeryPrimaryBreast(rule, patient)) continue;
 
     const implied = normalizeLite(rule, cancerParents);
     const open: string[] = [];

@@ -510,6 +510,11 @@ describe("safety in the engine", () => {
       expect(specific(m, p, id, { atoms: below }), `${id} ${JSON.stringify(below)}`).toEqual([]);
       expect(specific(m, p, id, {})).toEqual([]);
     }
+    // FDG/PSMA discordance projected from chart patientFacts also raises the Lu-PSMA safety caution (prostate-scans).
+    const discordantFacts = { facts: { "finding:fdg-psma-discordant-disease": { values: ["yes"] } } };
+    expect(specific("metastatic-prostate-decision", mcrpc, "mprost-lu-psma-after-taxane", { patientFacts: discordantFacts }).some(d => /FDG\/PSMA discordance/.test(d))).toBe(true);
+    // An explicit atoms.fdgPsmaDiscordance = "absent" still overrides.
+    expect(specific("metastatic-prostate-decision", mcrpc, "mprost-lu-psma-after-taxane", { atoms: { fdgPsmaDiscordance: "absent" }, patientFacts: discordantFacts })).toEqual([]);
   });
 
   it("puts a platinum-free interval under six months on the board and in the plan, through the backbones too (Wave 26A)", () => {

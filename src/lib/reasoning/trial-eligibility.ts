@@ -202,6 +202,29 @@ export const KEYNOTE_189_CNS_RULE: Rule = {
   lost: [],
 };
 
+export const DCIS_WBI_MARGIN_RULE: Rule = {
+  id: "sso-astro-asco-dcis-margin-2mm",
+  subject: { kind: "option-limit", id: "whole-breast" },
+  statedAs: "required",
+  criterion: {
+    atom: "number",
+    quantity: "marginClearanceMm",
+    unit: "mm",
+    min: 2,
+  },
+  reach: { kind: "all" },
+  source: {
+    kind: "paper",
+    ref: "PMC5477830",
+    path: "src/data/reasoning/protocol-specs-pilot.ts",
+    quote:
+      "The use of a 2 mm margin as the standard for an adequate margin in DCIS treated with WBRT is associated with low rates of IBTR and has the potential to decrease re-excision rates, improve cosmetic outcome, and decrease health care costs.",
+    quoteSha256: "db5b72201f2723b94786f2dfdedf7b8995a0709c15661e11003e9f71bc328cfa",
+  },
+  trust: "checked",
+  lost: [],
+};
+
 function isSimpleAphinityNodeNegCriterion(criterion: Rule["criterion"]): boolean {
   return (
     "not" in criterion &&
@@ -222,6 +245,9 @@ function isSimpleAphinityNodeNegCriterion(criterion: Rule["criterion"]): boolean
  *    adjuvant trial) so post-neoadjuvant `ypN0` (after neoadjuvant therapy for baseline cN1/cN2-3
  *    disease) does not trigger a false node-negative-at-diagnosis caveat, while still catching
  *    primary-surgery node-negative tumors and baseline `cN0` disease.
+ * 3. Normalize TheraP `therap-reg-17` (NCT03392428: FDG-positive sites with minimal PSMA
+ *    expression) so audited FDG/PSMA-discordant disease findings trigger a checked caveat instead
+ *    of staying unknown on its unparsed text sub-atoms.
  */
 export function normalizeTrialRule(rule: Rule): Rule[] {
   if (
@@ -232,6 +258,28 @@ export function normalizeTrialRule(rule: Rule): Rule[] {
     !rule.lost.length
   ) {
     return [KEYNOTE_024_CNS_RULE, KEYNOTE_189_CNS_RULE];
+  }
+  if (
+    rule.id === "therap-reg-17" &&
+    rule.subject.kind === "trial" &&
+    rule.subject.id === "therap" &&
+    rule.trust === "checked" &&
+    !rule.lost.length &&
+    "not" in rule.criterion
+  ) {
+    return [
+      {
+        ...rule,
+        criterion: {
+          not: {
+            any: [
+              rule.criterion.not,
+              { atom: "finding", finding: "fdg-psma-discordant-disease", values: ["yes"] },
+            ],
+          },
+        },
+      },
+    ];
   }
   if (
     rule.id === "aphinity-reg-12" &&
@@ -306,7 +354,24 @@ const AUDITED_SCHEMA_GAP_FINDINGS: Readonly<Record<string, readonly { finding: s
     { finding: "main-portal-branch-portal-vein-invasion-vp4", values: ["yes"] },
     { finding: "main-portal-vein-tumor-thrombosis", values: ["yes"] },
   ],
+  "fdg-psma-discordant-lesion": [
+    { finding: "fdg-positive-sites-of-disease", values: ["yes"] },
+    { finding: "fdg-psma-discordant-disease", values: ["yes"] },
+  ],
 };
+
+const MARGIN_CLEARANCE_QUANTITIES = new Set([
+  "anterior-margin-clearance",
+  "posterior-margin-clearance",
+  "superior-margin-clearance",
+  "inferior-margin-clearance",
+  "medial-margin-clearance",
+  "lateral-margin-clearance",
+  "radial-margin-clearance",
+  "margin-clearance",
+  "dcis-margin-clearance",
+  "surgical-margin-clearance",
+]);
 
 function recordFact(
   facts: Record<string, Fact | undefined>,
@@ -560,6 +625,12 @@ export function projectChartToPatient(
         recordFact(facts, factQuotes, JSON.stringify(["ageYears", "years"]), point, quote);
       } else if (fact.quantity === "karnofsky-performance-status" && fact.unit === "%") {
         recordFact(facts, factQuotes, JSON.stringify(["karnofsky", "%"]), point, quote);
+      } else if (fact.unit === "mm" && MARGIN_CLEARANCE_QUANTITIES.has(fact.quantity)) {
+        const marginKey = JSON.stringify(["marginClearanceMm", "mm"]);
+        const existing = facts[marginKey];
+        if (!existing || !("min" in existing) || (point.max !== undefined && (existing.max === undefined || point.max < existing.max))) {
+          recordFact(facts, factQuotes, marginKey, point, quote);
+        }
       }
     } else if (fact.kind === "window" && typeof fact.value === "number" && fact.from && fact.to && fact.unit) {
       const bound: Fact =
@@ -755,6 +826,7 @@ const QUANTITY_LABELS: Record<string, string> = {
   ageYears: "age",
   ecogScore: "ECOG performance status",
   karnofsky: "Karnofsky performance status",
+  marginClearanceMm: "DCIS surgical margin clearance",
   whoPerformanceStatus: "WHO performance status",
 };
 
@@ -780,6 +852,8 @@ const KNOWN_TRIAL_LABELS: Record<string, string> = {
   "keynote-407": "KEYNOTE-407",
   "keynote-426": "KEYNOTE-426",
   reflect: "REFLECT",
+  "sso-astro-asco-dcis-margin": "SSO/ASTRO/ASCO DCIS Margin Guideline (NICE NG101 1.4.4)",
+  therap: "TheraP",
 };
 
 /** Format a corpus trial id for patient-facing display without raw internal slugs. */
@@ -885,6 +959,12 @@ export function describeTrialCaveatReason(
       const qty = formatQuantityName(atom.quantity);
       const range = formatNumericRange(atom, atom.unit);
       const stated = formatNumericFact(fact, atom.unit);
+      if (atom.quantity === "marginClearanceMm" && rule.id === DCIS_WBI_MARGIN_RULE.id && stated) {
+        parts.push(
+          `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard (distinct from invasive cancer's 1 mm / no-ink-on-tumor guidance); the stated margin clearance is ${stated}, so discuss re-excision weighing residual calcifications, extent of DCIS near the margin, anatomic boundary, and cosmesis.`,
+        );
+        continue;
+      }
       if (range && stated) {
         if (rule.statedAs === "excluded") {
           parts.push(`Trial excluded ${qty} ${range}; the stated situation is ${stated}.`);
@@ -893,6 +973,10 @@ export function describeTrialCaveatReason(
         }
       }
     } else if (atom.atom === "finding" && fact && "values" in fact && fact.values.length > 0) {
+      if (atom.finding === "fdg-psma-discordant-disease" && fact.values.includes("yes")) {
+        parts.push("Trial excluded FDG-positive disease with minimal PSMA expression (FDG/PSMA discordance); the stated finding reports an FDG-avid, PSMA-negative lesion.");
+        continue;
+      }
       const label = humanizeToken(atom.finding);
       const patientText = formatValueList(fact.values);
       const overlaps = fact.values.some(v => atom.values.includes(v));

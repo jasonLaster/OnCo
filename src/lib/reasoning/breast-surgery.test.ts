@@ -48,4 +48,23 @@ describe("breast surgery choice", () => {
     expect(options({ ...mastectomy, postMastectomyRisk: ["low"] })).toEqual(["omit-pmrt"]);
     expect(options({ ...mastectomy, postMastectomyRisk: ["macro-or-involved-margin"] })).toEqual(["pmrt"]);
   });
+
+  it("surfaces the 2 mm DCIS margin guideline caveat and NICE re-excision claims for a 1 mm DCIS margin (chart-skin)", () => {
+    const dcisBcs: Situation = { cancer: "ductal-carcinoma-in-situ", breastProcedure: ["conservation"], breastRtField: ["whole-breast"] };
+    const closeMarginFacts = {
+      facts: { [JSON.stringify(["marginClearanceMm", "mm"])]: { min: 1, max: 1 } },
+      factQuotes: { [JSON.stringify(["marginClearanceMm", "mm"])]: "Anterior clearance 1 mm, no ink on DCIS." },
+    };
+    const wbi = evaluateDecision(graph, model, dcisBcs, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
+    expect(wbi.eligibility).toBe("applies");
+    expect(wbi.trialCaveats.map(c => c.ruleId)).toEqual(["sso-astro-asco-dcis-margin-2mm"]);
+    expect(wbi.trialCaveats[0]!.chartQuotes).toEqual(["Anterior clearance 1 mm, no ink on DCIS."]);
+    expect(wbi.argumentsAgainst.map(a => a.claim)).toEqual(expect.arrayContaining(["bsurg-margin", "bsurg-margin-change", "bsurg-share"]));
+
+    // Invasive breast cancer with a 1 mm margin does NOT trigger the DCIS 2 mm caveat.
+    const invasiveBcs: Situation = { cancer: "breast-cancer", breastProcedure: ["conservation"], breastRtField: ["whole-breast"] };
+    const invWbi = evaluateDecision(graph, model, invasiveBcs, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
+    expect(invWbi.trialCaveats).toEqual([]);
+    expect(invWbi.argumentsAgainst.map(a => a.claim)).not.toContain("bsurg-margin");
+  });
 });

@@ -1,6 +1,6 @@
 import type { DecisionModel, DecisionOption } from "./decision-schema";
 import { interventionKey, lineInClass, type PriorLine } from "./intervention";
-import { excludesSubtype } from "./subtype-exclusions";
+import { excludesPostSurgeryPrimaryBreast, excludesSubtype } from "./subtype-exclusions";
 import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
@@ -14,6 +14,7 @@ import type { Patient, Source } from "./criterion";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
 import {
+  DCIS_WBI_MARGIN_RULE,
   describeEligibilityGapReason,
   describeSetAsideReason,
   evaluateDoubtAppliesWhen,
@@ -224,6 +225,7 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     const cancer = cancerRelation(b.cancer, patient.cancer, cancerParents);
     if (cancer !== "match" && cancer !== "narrower") continue;
     if (excludesSubtype(b, patient.cancer, cancerParents, patient.analExtent)) continue;
+    if (excludesPostSurgeryPrimaryBreast(b, patient)) continue;
     const open: Dimension[] = [];
     let contradicted = false;
     // A branch binds on what it writes and on what that implies (`normalizeSituation`).
@@ -383,7 +385,11 @@ export function evaluateDecision(
         ? b.cancer === "localised-anal-cancer" && patient.analExtent
           ? [{ dimension: "analExtent", kind: "differs", claim: DIMENSIONS.analExtent.filter(v => v !== "metastatic"), result: patient.analExtent } satisfies DimensionGap]
           : [{ dimension: "cancer", kind: "differs", claim: [b.cancer], result: [patient.cancer] } satisfies DimensionGap]
-        : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
+        : excludesPostSurgeryPrimaryBreast(b, patient)
+          ? patient.breastProcedure?.length && patient.breastProcedure.every(v => v === "conservation" || v === "mastectomy")
+            ? [{ dimension: "breastProcedure", kind: "differs", claim: ["planning"], result: patient.breastProcedure } satisfies DimensionGap]
+            : [{ dimension: "phase", kind: "differs", claim: ["neoadjuvant"], result: patient.phase ?? [] } satisfies DimensionGap]
+          : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
     // A starting dose can have a narrower range than the treatment itself.
     // Keep subgroup evidence visible by default. Only explicitly conditional
@@ -394,7 +400,32 @@ export function evaluateDecision(
       return applies && claim && eligibilityOf(patient, claim.situation, graph.cancerParents).eligibility === "applies";
     });
     const argumentsFor = applicable(opt.argumentsFor);
-    const argumentsAgainst = applicable(opt.argumentsAgainst);
+    const argumentsAgainst = [...applicable(opt.argumentsAgainst)];
+    const doubtPatient = situationToPatient(patient, graph.cancerParents, context.patientFacts, context.atoms, context.priorLines);
+
+    // Verified DCIS <2 mm margin guideline (SSO/ASTRO/ASCO PMC5477830 & NICE NG101 1.4.4-1.4.6):
+    // When DCIS without invasion has a recorded surgical margin clearance below 2 mm after breast conservation,
+    // surface the 2 mm DCIS guideline caveat and re-excision discussion claims rather than treating WBI as settled
+    // clear-margin invasive therapy.
+    const dcisMarginCaveats: TrialCaveat[] = [];
+    if (model.id === "breast-surgery-decision" && opt.id === "whole-breast" && patient.cancer === "ductal-carcinoma-in-situ") {
+      const marginEval = evaluateTrialRules("sso-astro-asco-dcis-margin", [DCIS_WBI_MARGIN_RULE], doubtPatient);
+      if (marginEval.caveats.length > 0) {
+        dcisMarginCaveats.push(...marginEval.caveats);
+        const existingAgainst = new Set(argumentsAgainst.map(a => a.claim));
+        const dcisMarginArgs: { claim: string; summary: string }[] = [
+          { claim: "bsurg-margin", summary: "NICE NG101 (1.4.4) considers further surgery (re-excision or mastectomy) for DCIS alone when radial margin clearance is below 2 mm." },
+          { claim: "bsurg-margin-change", summary: "NICE retained the 2 mm threshold for DCIS alone when adopting 1 mm for invasive cancer." },
+          { claim: "bsurg-share", summary: "NICE NG101 (1.4.6) calls for shared decision-making weighing the benefits and risks of further surgery." },
+        ];
+        for (const extra of dcisMarginArgs) {
+          if (!existingAgainst.has(extra.claim) && graph.claims.has(extra.claim)) {
+            argumentsAgainst.push(extra);
+          }
+        }
+      }
+    }
+
     const summarize = (args: { claim: string; summary: string }[]) =>
       args.map(a => {
         const s = graph.standing(a.claim);
@@ -412,7 +443,6 @@ export function evaluateDecision(
       ...argumentsAgainst.map(a => a.claim),
       ...opt.uncertainties,
     ]);
-    const doubtPatient = situationToPatient(patient, graph.cancerParents, context.patientFacts, context.atoms, context.priorLines);
     const openDefeaters: string[] = [];
     const setAsideDoubts: SetAsideDoubt[] = [];
     const seenDefeaters = new Set<string>();
@@ -448,7 +478,7 @@ export function evaluateDecision(
     });
 
     // Q2: evaluate checked trial entry rules on linked supporting trials as advisory caveats only (never remove option).
-    const trialCaveats: TrialCaveat[] = [];
+    const trialCaveats: TrialCaveat[] = [...dcisMarginCaveats];
     if (graph.trialRules.size > 0) {
       const linkedTrialIds = new Set<string>();
       for (const a of argumentsFor) {

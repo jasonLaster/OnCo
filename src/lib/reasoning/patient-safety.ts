@@ -1586,7 +1586,12 @@ export function contextSafetyFindings(
       basis: "The US prescribing information for lutetium-177 vipivotide tetraxetan gives the course as six doses; retreatment beyond them is outside the label." });
   }
 
-  if (text(atoms, "fdgPsmaDiscordance") === "present" && lu.length) {
+  const fdgPsmaAtom = text(atoms, "fdgPsmaDiscordance");
+  const fdgPsmaFact = context.patientFacts?.facts["finding:fdg-psma-discordant-disease"];
+  const hasFdgPsmaDiscordance =
+    fdgPsmaAtom === "present" ||
+    (fdgPsmaAtom === undefined && fdgPsmaFact !== undefined && "values" in fdgPsmaFact && fdgPsmaFact.values.includes("yes"));
+  if (hasFdgPsmaDiscordance && lu.length) {
     out.push({ gate: "fdg-psma-discordance", severity: "warning", drugs: lu,
       detail: "an FDG-positive lesion without PSMA uptake (FDG/PSMA discordance): a PSMA-targeted radioligand does not reach it, and the evidence for Lu-PSMA-617 was gathered in PSMA-selected disease",
       basis: "Lu-PSMA-617 delivers radiation only where PSMA is expressed. A discordant FDG-positive, PSMA-negative lesion is untreated by it, and the trials selected people by PSMA imaging." });

@@ -1,0 +1,856 @@
+{
+  "pmid": "31303643",
+  "pmcid": "PMC6738068",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-dlt-evaluable-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "DLT evaluable"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-non-dlt-grade4-neutropenia-96mg",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 4 neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-rp2d-selection",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "RP2D"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-expansion-grade4-febrile-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 4 febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-expansion-neutropenia-duration",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 4 neutropenia persisting for 9 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-cycles-administered",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "In the safety-evaluable population (n = 52), the median number of cycles administered was 2 (range 1–45)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-cycles-administered",
+      "field": "dataCut",
+      "value": "2018-06-05",
+      "basis": "quoted",
+      "quote": "Data cut-off for the safety-evaluable population was June 5, 2018."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-cycles-administered",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median number of cycles administered"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-nausea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-diarrhoea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-neutropenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-anorexia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-vomiting-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-dyspepsia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "dyspepsia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-hypomagnesaemia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hypomagnesaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-prose-dehydration-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "dehydration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-grade3-4-neutropenia-overall-prose",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 3/4 treatment-related AE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-grade2-neutropenia-48mg",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 2 neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-cycle1-grade3-4-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 3/4 neutropenic events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-time-to-first-grade3-4-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "first grade 3/4 neutropenic event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-neutrophil-recovery-time",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "neutrophils to recover to grade ≤1"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-dose-interruptions-overall",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "dose interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-dose-reductions-overall",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "dose reduced"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-no-dose-reduction-64mg",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "dose reduced"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-ae-discontinuation-overall",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "study discontinuation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-ae-discontinuation-febrile-neutropenia-64mg",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "grade 3 febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-long-term-tolerability-48mg",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "remained on 48 mg at data cut-off for >3 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade1-dlt-zero",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "DLT description"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade2-dlt-zero",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "DLT description"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade3-dlt-zero-doses",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "Neutropenia, febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade3-dlt-nonzero-doses",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "Neutropenia, febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade4-dlt-zero-doses",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "Febrile neutropenia, lipase elevated"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade4-dlt-nonzero-doses",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "Febrile neutropenia, lipase elevated"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-grade5-dlt-zero",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "DLT description"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t2-total-dlt-by-dose",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "quoted",
+      "quote": "Total number of patients with DLT at each dosage"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-fatigue-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-fatigue-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-fatigue-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-nausea-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-nausea-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-nausea-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-diarrhoea-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-diarrhoea-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-diarrhoea-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-neutropenia-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-neutropenia-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-neutropenia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-anorexia-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-anorexia-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-anorexia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-vomiting-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-vomiting-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-vomiting-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dyspepsia-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspepsia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dyspepsia-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspepsia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dyspepsia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspepsia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dehydration-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dehydration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dehydration-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dehydration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-dehydration-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dehydration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-hypomagnesaemia-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypomagnesaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-hypomagnesaemia-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypomagnesaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-t3-hypomagnesaemia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypomagnesaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-efficacy-evaluable-proportion",
+      "field": "dataCut",
+      "value": "2019-01-21",
+      "basis": "quoted",
+      "quote": "Data cut-off for the efficacy-evaluable population was January 21, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-efficacy-evaluable-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "efficacy evaluable"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pd-without-target-measurements",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "progressive disease as best response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pd-non-target-progression",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "progression of non-target lesions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pd-clinical-progression-pain",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "clinical progression (pain)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-duration-on-study",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "The median duration on study for the efficacy-evaluable population was 1.9 months (range 0.1–40.7), and median progression-free survival was 3.2 months (95% confidence interval: 1.6–4.9)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-duration-on-study",
+      "field": "dataCut",
+      "value": "2019-01-21",
+      "basis": "quoted",
+      "quote": "Data cut-off for the efficacy-evaluable population was January 21, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-duration-on-study",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "duration on study"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-pfs",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "The median duration on study for the efficacy-evaluable population was 1.9 months (range 0.1–40.7), and median progression-free survival was 3.2 months (95% confidence interval: 1.6–4.9)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-pfs",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Patients received CFI-400945 until disease progression, unacceptable toxicity, patient withdrawal, or investigator-recommended withdrawal from treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-pfs",
+      "field": "dataCut",
+      "value": "2019-01-21",
+      "basis": "quoted",
+      "quote": "Data cut-off for the efficacy-evaluable population was January 21, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-median-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "progression-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-treated-at-or-above-rp2d",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "Among the efficacy-evaluable patients, 26 (53%) were treated at or above the RP2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-treated-at-or-above-rp2d",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "were treated at or above the RP2D"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-31303643-treated-at-or-above-rp2d",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "Among the efficacy-evaluable patients, 26 (53%) were treated at or above the RP2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pr-adenoid-cystic-48mg",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "One PR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pr-duration-45-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "remained on trial (45 cycles)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-sd-best-response-count",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "SD as best response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-sd-at-least-6-months",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "SD ≥6 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-colorectal-target-lesion-reduction",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "maximum reduction in target lesions of 24%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-colorectal-time-on-study",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "on study for 12 cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-endometrial-target-lesion-reduction",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "reduction in target lesions of 3.7%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-endometrial-sd-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "SD for 8 cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-progressive-disease-best-response",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "Progressive disease as best response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-objective-response-rate",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "ORR for the efficacy-evaluable cohort was 2% (1/49), and the CBR was 6% (3/49)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-objective-response-rate",
+      "field": "dataCut",
+      "value": "2019-01-21",
+      "basis": "quoted",
+      "quote": "Data cut-off for the efficacy-evaluable population was January 21, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-objective-response-rate",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "ORR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-clinical-benefit-rate",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "ORR for the efficacy-evaluable cohort was 2% (1/49), and the CBR was 6% (3/49)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-clinical-benefit-rate",
+      "field": "dataCut",
+      "value": "2019-01-21",
+      "basis": "quoted",
+      "quote": "Data cut-off for the efficacy-evaluable population was January 21, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-clinical-benefit-rate",
+      "field": "endpointCode",
+      "value": "cbr",
+      "basis": "inferred",
+      "quote": "CBR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-second-endometrial-target-reduction",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "target lesion reduction (−19%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-second-endometrial-sd-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "remained on study for 6 cycles with SD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day1-cmax-64mg",
+      "field": "analysisSet",
+      "value": "evaluable",
+      "basis": "quoted",
+      "quote": "Plasma PKs of CFI-400945 was determined for all patients enrolled in the study who received at least 1 dose of study drug and had evaluable PK samples."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day1-cmax-64mg",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Cmax"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day1-auc-64mg",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUC0–24 h"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-half-life-64mg",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "half-life"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day28-exposure-increase",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "exposure at Day 28"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day28-cmax-64mg",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Cmax"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-day28-auc-64mg",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUC0–24 h"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-dose-proportionality-cmax",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "dose proportional"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-pk-dose-proportionality-auc",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "dose proportional"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-paired-fresh-biopsies-count",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Paired fresh tumour biopsies"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-31303643-paired-biopsies-with-tumour-cells",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "tumour cells present in both biopsy samples"
+    }
+  ]
+}

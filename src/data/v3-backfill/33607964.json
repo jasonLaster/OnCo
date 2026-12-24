@@ -1,0 +1,448 @@
+{
+  "pmid": "33607964",
+  "pmcid": "PMC7893883",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-allocated-nacrt-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "Ninety-seven patients successfully received the allocated NACRT."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-surgery-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "patients underwent surgical treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-surgery-abandonment",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "patients abandoned further surgical treatment after NACRT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-neoadjuvant-chemotherapy-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median cycles number of 4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pcr-all-patients",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "The pCR rate was 18.0% (18/100)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pcr-surgery-cohort",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR Yes18 (19.4%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-bladder-function-retained",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "patients retained bladder function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-bladder-function-retained-discussion",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "the bladder function was retained"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-small-intestine-resection-avoided",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "avoided small intestine resection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-entire-group",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up period of surviving patients was 32 (IQR 24–55) months in the entire group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-entire-group",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "Progression-free survival (PFS) was calculated from the initial diagnosis to the first disease progression or death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-entire-group",
+      "field": "dataCut",
+      "value": "2019-12-31",
+      "basis": "quoted",
+      "quote": "The last follow-up time point was December 31, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-entire-group",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Progression-free survival (PFS)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-entire-group",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up period of surviving patients was 32 (IQR 24–55) months in the entire group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-entire-group",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-entire-group",
+      "field": "dataCut",
+      "value": "2019-12-31",
+      "basis": "quoted",
+      "quote": "The last follow-up time point was December 31, 2019."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-entire-group",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival (OS)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-local-control-failure",
+      "field": "endpointCode",
+      "value": "local-recurrence",
+      "basis": "inferred",
+      "quote": "local control failed"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-distant-metastasis-entire-group",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "quoted",
+      "quote": "DM occurred in 28 (28/100, 28.0%) patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-r0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Progression-free survival (PFS) was calculated from the initial diagnosis to the first disease progression or death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-r0",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "the 3-year PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-r0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-r0",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "the 3-year PFS, OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-lr-3-years-r0",
+      "field": "endpointCode",
+      "value": "local-recurrence",
+      "basis": "quoted",
+      "quote": "The local recurrence (LR) rate was calculated in the R0 group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-dm-3-years-r0",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "quoted",
+      "quote": "the 3-year PFS, OS, LR and DM rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-non-r0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Progression-free survival (PFS) was calculated from the initial diagnosis to the first disease progression or death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-pfs-3-years-non-r0",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The cumulative 3 year PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-non-r0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-3-years-non-r0",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The cumulative 3 year PFS, OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-local-progression-3-years-non-r0",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "quoted",
+      "quote": "local progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-dm-3-years-non-r0",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "quoted",
+      "quote": "DM rates for this cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-ypn-n1-n2-vs-n0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-ypn-n1-n2-vs-n0",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-mvr-yes-vs-non",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-mvr-yes-vs-non",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-r0-vs-non-r0",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "inferred",
+      "quote": "Overall survival (OS) was calculated from the diagnosis to the date of death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-os-r0-vs-non-r0",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-myelosuppression-grade-0-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Myelosuppression Grade 0–2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-myelosuppression-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Grade 3–417 (17.0%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-mucositis-dermatitis-grade-0-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Mucositis/dermatitis Grade 0–2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-mucositis-dermatitis-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Mucositis/dermatitis Grade 3–4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-gi-toxicities-grade-0-2",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "GI toxicities Grade 0–2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-gi-toxicities-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "GI toxicities Grade 3–4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-intestinal-obstruction-during-nacrt",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Intestinal obstruction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-diarrhea-and-abdominal-pain-during-radiotherapy",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "diarrhea and abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-tumor-perforation-during-nacrt",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "tumor perforation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-radiation-course-incomplete-due-to-tumor-rupture",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "did not complete the radiation course due to tumor rupture"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-emergency-surgery-after-tumor-rupture",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "two patients underwent emergency surgery"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-deaths-during-nacrt",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "No patients died during NACRT."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-full-dose-radiotherapy-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "successfully completed the full doses of radiotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-postsurgical-complications-grade-3-4-prose",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "grade 3/4 Clavien-Dindo postsurgical complications"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-anastomotic-leakage-table",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anastomotic leakage"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-anastomotic-leakage-prose",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "anastomotic leakage after radical surgery"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-33607964-survival-by-mmr-status",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "similar survival rates"
+    }
+  ]
+}

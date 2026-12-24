@@ -1,0 +1,808 @@
+{
+  "pmid": "29284010",
+  "pmcid": "PMC5746232",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pd-l1-positivity",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "PD-L1–positive tumors"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-trae-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Treatment-related AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-trae-no-grade-3",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "grade 3 treatment-related AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-hyperthyroidism-grade-2-immune",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 2 hyperthyroidism"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-fatigue-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-fatigue-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-fatigue-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-asthenia-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Asthenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-asthenia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Asthenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-asthenia-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Asthenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-stomatitis-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-stomatitis-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-stomatitis-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-arthralgia-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Arthralgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-arthralgia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Arthralgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-arthralgia-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Arthralgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-constipation-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-constipation-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-constipation-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-decreased-appetite-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-decreased-appetite-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-decreased-appetite-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-diarrhea-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-diarrhea-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-diarrhea-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-erythema-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Erythema"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-erythema-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Erythema"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-erythema-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Erythema"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-flatulence-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-flatulence-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-flatulence-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-myalgia-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-myalgia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-myalgia-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-nausea-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-nausea-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-nausea-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-pruritus-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pruritus"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-pruritus-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pruritus"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-pruritus-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pruritus"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-vomiting-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-vomiting-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-vomiting-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-bilirubin-g12",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Increased blood bilirubin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-bilirubin-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Increased blood bilirubin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-table-bilirubin-g4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Increased blood bilirubin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-orr",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "The ORR was 4%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-partial-response",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-partial-response",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "partial response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-time-to-response",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-time-to-response",
+      "field": "endpointCode",
+      "value": "time-to-response",
+      "basis": "quoted",
+      "quote": "time to response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-sd-rate",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-sd-rate",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-sd-duration",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-sd-duration",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pd-rate",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pd-rate",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-clinical-benefit-rate",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-clinical-benefit-rate",
+      "field": "endpointCode",
+      "value": "cbr",
+      "basis": "inferred",
+      "quote": "overall clinical benefit rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-not-assessed-efficacy",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-not-assessed-efficacy",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "not assessed for efficacy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-ae-unrelated-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuation owing to AEs unrelated to treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-clinical-progression-before-imaging",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-clinical-progression-before-imaging",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "quoted",
+      "quote": "clinical progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-target-lesion-decrease",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-target-lesion-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "decrease from baseline in the size of the target lesions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-dor",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-dor",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "inferred",
+      "quote": "response duration of 22.7 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-treatment-discontinuation-responder",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-treatment-discontinuation-responder",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinued treatment at 23.2 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-msi-h-antitumor-activity",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-msi-h-antitumor-activity",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "antitumor activity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-median",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-median",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "progression-free survival (PFS), defined as time from enrollment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-median",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-median",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Median PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-6m",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-6m",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "progression-free survival (PFS), defined as time from enrollment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-6m",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-6m",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-12m",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-12m",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "progression-free survival (PFS), defined as time from enrollment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-12m",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-pfs-12m",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-median",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-median",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "OS, defined as time from enrollment to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-median",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-6m",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-6m",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "OS, defined as time from enrollment to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-6m",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-6m",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-12m",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "months"
+      },
+      "basis": "inferred",
+      "quote": "The median follow-up duration as of the data cutoff date was 5.3 months (range, 1.0–26.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-12m",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "OS, defined as time from enrollment to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-12m",
+      "field": "dataCut",
+      "value": "2016-06-20",
+      "basis": "quoted",
+      "quote": "The data cutoff for this analysis was June 20, 2016."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29284010-os-12m",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS rates"
+    }
+  ]
+}

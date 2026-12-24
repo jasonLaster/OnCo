@@ -1,0 +1,692 @@
+{
+  "pmid": "34562750",
+  "pmcid": "PMC8477142",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-dlt-at-14",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "quoted",
+      "quote": "In phase I, 3/11 patients had a DLT at the lenvatinib dose of 14 mg/m2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-dlt-hypertension",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Two patients experienced grade 3 or 4 hypertension as a DLT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-dlt-alt",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "quoted",
+      "quote": "One patient had increased serum alanine aminotransferase levels that led to interruption of study drug administration; the DLT improved from grade 3 to grade 2."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-discontinuation-progression",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "The primary reasons for discontinuation were disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-discontinuation-ae",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "AE (17 mg/m2 group, n = 1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-discontinuation-choice",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "patient choice (17 mg/m2 group, n = 1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-discontinuation-investigator",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "investigator's decision (14 mg/m2 group, n = 1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-teae-dose-modification",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "TEAEs led to dose modification of lenvatinib in 18 patients (78.3%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-dose-reductions-overall",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "dose reductions occurred in 10/23 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-grade3-teae-overall",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "20/23 had grade ≥3 TEAEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-grade4-hypertension-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "Treatment-related TEAEs leading to study drug discontinuation occurred in one patient"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-deaths-progression",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "There were five deaths during treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-treatment-related-grade3-teae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "treatment-related treatment-emergent adverse events of grade ≥3"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-still-on-treatment",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "quoted",
+      "quote": "At the cut-off date (2 August 2018), 3 patients were still on treatment; 28 patients had discontinued treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-discontinued-treatment",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "quoted",
+      "quote": "At the cut-off date (2 August 2018), 3 patients were still on treatment; 28 patients had discontinued treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-discontinued-treatment",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "28 patients had discontinued treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-discontinuation-progression",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "quoted",
+      "quote": "The primary reasons for treatment discontinuation were disease progression (n = 25)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-discontinuation-consent",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "withdrawal of consent (n = 2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-time-to-first-dose-reduction",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "quoted",
+      "quote": "Median time to first dose reduction was 44.0 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-grade3-diarrhea-interruption",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "quoted",
+      "quote": "lenvatinib treatment (14 mg/m2) was interrupted for 3 days due to grade 3 diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-restart-dose",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "and then restarted at 11 mg/m2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade3-back-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "back pain (n = 5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade3-tumor-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "tumor pain (n = 3)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pneumothorax-overall",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Pneumothorax was reported in five patients with osteosarcoma."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade1-pneumothorax",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "One patient had grade 1 pneumothorax"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade2-pneumothorax",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "two patients had grade 2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade3-pneumothorax",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "two patients had grade 3"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-pneumothorax-prior-lung-radiotherapy",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "prior lung radiotherapy (n = 2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-pneumothorax-dose-interruptions",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "three had lenvatinib dose interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-pneumothorax-dose-reduction",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "one had a dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-pneumothorax-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "one patient discontinued lenvatinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-grade3-thrombosis-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "treatment-related TEAEs leading to study drug discontinuation occurred in one patient"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-treatment-related-grade3-hypertension",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-treatment-related-grade3-diarrhea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-treatment-related-grade3-proteinuria",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "proteinuria"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-treatment-related-grade3-decreased-weight",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "decreased weight"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-treatment-related-grade3-abdominal-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-deaths-progression",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "There were four deaths during treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-combined-pneumothorax-incidence",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "The incidence of pneumothorax in this study (phase I/II; 11%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-stable-disease",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "Eleven patients had stable disease (SD)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-durable-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "durable SD of ≥23 weeks"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-median-pfs",
+      "field": "dataCut",
+      "value": "2017-03-31",
+      "basis": "inferred",
+      "quote": "the data cut-off date was 31 March 2017 for phase I"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-median-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The overall median PFS in phase I was 5.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-median-os",
+      "field": "dataCut",
+      "value": "2017-03-31",
+      "basis": "inferred",
+      "quote": "the data cut-off date was 31 March 2017 for phase I"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase1-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median OS was 7.7 months overall"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-binomial",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "at or before 16 weeks after the first dose of study drug"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-binomial",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 ... for phase II osteosarcoma"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-binomial",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "the PFS-4 rate was 29.0%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-kaplan-meier",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "at or before 16 weeks after the first dose of study drug"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-kaplan-meier",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-pfs4-kaplan-meier",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The Kaplan–Meier estimate of PFS-4 rate was 37.8%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-pfs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 16.6,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "with a median follow-up time of 16.6 months (95% CI 5.5-16.6 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-pfs",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Median PFS was 3.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-partial-response-count",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "Two patients experienced partial response (PR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-stable-disease-count",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "13 had SD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-first-pr-dor",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "a DOR of 4.6 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-first-pr-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, 11.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-first-pr-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS, 6.5 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-dor",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-dor",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "a DOR of 2.8+ months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-os",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, 7.9+ months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-pfs",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-second-pr-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS, 5.5+ months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-orr",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "The ORR in the osteosarcoma cohort was 6.7%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-dor",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-dor",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "with a median DOR of 4.6 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-os",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS of 10.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-dcr",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-dcr",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "quoted",
+      "quote": "The DCR was 51.6%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-durable-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "four patients exhibiting durable SD ≥23 weeks"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-progression-events",
+      "field": "dataCut",
+      "value": "2018-08-02",
+      "basis": "inferred",
+      "quote": "2 August 2018 and 31 May 2019 for phase II osteosarcoma and DTC patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-phase2-progression-events",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "quoted",
+      "quote": "74.2% of patients had a progression event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-treatment-duration",
+      "field": "dataCut",
+      "value": "2019-05-31",
+      "basis": "inferred",
+      "quote": "31 May 2019 for phase II osteosarcoma and DTC patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "the patient had received 185 days (seven cycles) of study drug"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-treatment-cycles",
+      "field": "dataCut",
+      "value": "2019-05-31",
+      "basis": "inferred",
+      "quote": "31 May 2019 for phase II osteosarcoma and DTC patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-dor",
+      "field": "dataCut",
+      "value": "2019-05-31",
+      "basis": "inferred",
+      "quote": "31 May 2019 for phase II osteosarcoma and DTC patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-dor",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "The DOR for this patient was 1.9 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-pfs",
+      "field": "dataCut",
+      "value": "2019-05-31",
+      "basis": "inferred",
+      "quote": "31 May 2019 for phase II osteosarcoma and DTC patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS was 5.5 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-os",
+      "field": "dataCut",
+      "value": "2019-05-31",
+      "basis": "inferred",
+      "quote": "31 May 2019 for phase II osteosarcoma and DTC patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34562750-rrdtc-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS was 6.1 months"
+    }
+  ]
+}

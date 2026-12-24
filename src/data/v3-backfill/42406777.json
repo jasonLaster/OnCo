@@ -1,0 +1,344 @@
+{
+  "pmid": "42406777",
+  "pmcid": "PMC13550677",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-treatment-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "After exclusions, 287 patients were enrolled and randomized to receive linzagolix (n = 143) or leuprorelin (n = 144); of these, 131 (91.6%) and 133 (92.4%), respectively, completed the treatment period."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-primary-pbac-response-per-protocol",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "In supplementary analyses, non-inferiority for the primary endpoint was similarly achieved in the per-protocol set, thus confirming the robustness of the primary analysis results (Supplementary Table S3)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-time-to-pbac-response",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "For time to a total PBAC score <10, the total PBAC score was calculated for each successive 42 day interval (i.e. Days 1–42, 2–43, 3–44, etc.), and the event onset date was defined as the first day of the 42-day period in which a total PBAC score <10 was achieved and maintained through to the end of study treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-time-to-pain-response",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "For time to a maximum NRS score ≤1, the maximum NRS score was evaluated for each successive 28 day interval (i.e. Days 1–28, 2–29, 3–30, etc.), and the event onset date was defined as the first day of the 28-day period in which a maximum NRS score ≤1 was achieved and maintained through to the end of study treatment."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-42406777-time-to-pain-response",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Although the time to a maximum NRS score ≤1 was not significantly different between groups in post hoc Kaplan–Meier analyses (P = 0.805), the median time to a maximum NRS score ≤1 was numerically shorter in the linzagolix group (12.0 days [95% CI, 4.0, 33.0]) versus leuprorelin (22.0 days [11.0, 39.0]; Fig. 2C)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ufsqol-symptom-week12",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Change in UFS-QOL symptom severity score from baseline, mean (SD)e] Week 12 | [Col: Linzagolix (n = 143)] −24.9 (15.3) | [Col: Leuprorelin (n = 144)] −25.3 (15.0) | [Col: Difference vs leuprorelin (95% CI)] 0.4 (−3.2, 4.0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ufsqol-symptom-week24",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Change in UFS-QOL symptom severity score from baseline, mean (SD)e] Week 24 | [Col: Linzagolix (n = 143)] −24.6 (15.6) | [Col: Leuprorelin (n = 144)] −26.1 (14.6) | [Col: Difference vs leuprorelin (95% CI)] 1.5 (−2.2, 5.1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ufsqol-hrqol-week12",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Change in UFS-QOL HRQoL total score from baseline, mean (SD)e] Week 12 | [Col: Linzagolix (n = 143)] 17.0 (20.0) | [Col: Leuprorelin (n = 144)] 16.8 (18.7) | [Col: Difference vs leuprorelin (95% CI)] 0.3 (−4.4, 4.9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ufsqol-hrqol-week24",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Change in UFS-QOL HRQoL total score from baseline, mean (SD)e] Week 24 | [Col: Linzagolix (n = 143)] 18.5 (20.4) | [Col: Leuprorelin (n = 144)] 17.5 (18.9) | [Col: Difference vs leuprorelin (95% CI)] 1.0 (−3.8, 5.8)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-pgic-response-week12",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Patients with PGIC of ‘very much improved’ or ‘much improved’, n/N (%)c,f] Week 12 | [Col: Linzagolix (n = 143)] 95/136 (69.9) | [Col: Leuprorelin (n = 144)] 88/137 (64.2) | [Col: Difference vs leuprorelin (95% CI)] 5.6 (−5.5, 16.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-pgic-response-week24",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "[Parent: Patients with PGIC of ‘very much improved’ or ‘much improved’, n/N (%)c,f] Week 24 | [Col: Linzagolix (n = 143)] 102/132 (77.3) | [Col: Leuprorelin (n = 144)] 91/131 (69.5) | [Col: Difference vs leuprorelin (95% CI)] 7.8 (−2.9, 18.6)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-pgic-distribution-week12",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Similarly, the distribution of patients across PGIC categories was not significantly different between groups at Week 12 (P = 0.547) or Week 24 (P = 0.513; Supplementary Table S7)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-pgic-distribution-week24",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Similarly, the distribution of patients across PGIC categories was not significantly different between groups at Week 12 (P = 0.547) or Week 24 (P = 0.513; Supplementary Table S7)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-any-ae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Any AE | 139 (97.2) | 139 (96.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-mild-ae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Mild | 121 (84.6) | 114 (79.2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-moderate-ae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Moderate | 17 (11.9) | 24 (16.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-severe-ae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Severe | 1 (0.7) | 1 (0.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-treatment-related-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Treatment-related AEs | 120 (83.9) | 131 (91.0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ae-treatment-interruption",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "quoted",
+      "quote": "AEs leading to treatment interruption | 3 (2.1) | 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ae-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "AEs leading to treatment discontinuation | 8 (5.6) | 7 (4.9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-serious-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Serious AEs | 2 (1.4) | 2 (1.4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-ae-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "AEs leading to death | 0 | 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-hot-flush-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Hot flush | 77 (53.8) | 77 (53.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-breakthrough-bleeding-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Breakthrough bleeding | 57 (39.9) | 80 (55.6)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-nasopharyngitis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Nasopharyngitis | 33 (23.1) | 29 (20.1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-hyperhidrosis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Hyperhidrosis | 19 (13.3) | 17 (11.8)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-arthralgia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Arthralgia | 18 (12.6) | 14 (9.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-headache-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Parent: AEs occurring in ≥10% of patients] Headache | 15 (10.5) | 15 (10.4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-breakthrough-bleeding-first28-days",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "During this period, breakthrough bleeding was the most common AE in the linzagolix and leuprorelin groups, reported in 32.9% and 51.4% of patients, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-serious-subarachnoid-haemorrhage",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Serious AEs were reported in two patients in each treatment group, including subarachnoid haemorrhage and abdominal pain in the linzagolix group (1 patient each), and vestibular neuronitis and heavy genital bleeding in the leuprorelin group (1 patient each)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-serious-abdominal-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Serious AEs were reported in two patients in each treatment group, including subarachnoid haemorrhage and abdominal pain in the linzagolix group (1 patient each), and vestibular neuronitis and heavy genital bleeding in the leuprorelin group (1 patient each)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-serious-vestibular-neuronitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Serious AEs were reported in two patients in each treatment group, including subarachnoid haemorrhage and abdominal pain in the linzagolix group (1 patient each), and vestibular neuronitis and heavy genital bleeding in the leuprorelin group (1 patient each)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-serious-heavy-genital-bleeding",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Serious AEs were reported in two patients in each treatment group, including subarachnoid haemorrhage and abdominal pain in the linzagolix group (1 patient each), and vestibular neuronitis and heavy genital bleeding in the leuprorelin group (1 patient each)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-hot-flush-recovery-time",
+      "field": "timeOrigin",
+      "value": "post-treatment",
+      "basis": "quoted",
+      "quote": "Among those with hot flushes (the most common AE overall) at the end of the treatment period, a post hoc analysis found that the median time from the last dose of study treatment to the recovery of hot flushes was 21 days (interquartile range [IQR], 11–44) in the linzagolix group (n = 64) versus 83 days (51–105) in the leuprorelin group (n = 58)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-hot-flush-recovery-time",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Among those with hot flushes (the most common AE overall) at the end of the treatment period, a post hoc analysis found that the median time from the last dose of study treatment to the recovery of hot flushes was 21 days (interquartile range [IQR], 11–44) in the linzagolix group (n = 64) versus 83 days (51–105) in the leuprorelin group (n = 58)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-42406777-hot-flush-recovery-time",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Among those with hot flushes (the most common AE overall) at the end of the treatment period, a post hoc analysis found that the median time from the last dose of study treatment to the recovery of hot flushes was 21 days (interquartile range [IQR], 11–44) in the linzagolix group (n = 64) versus 83 days (51–105) in the leuprorelin group (n = 58)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-bmd-week12",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "In the linzagolix group, the mean percent change in BMD from baseline was −2.6% at Week 12 and −5.3% at Week 24, versus −1.7% and −4.2%, respectively, in the leuprorelin group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-bmd-week24",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "In the linzagolix group, the mean percent change in BMD from baseline was −2.6% at Week 12 and −5.3% at Week 24, versus −1.7% and −4.2%, respectively, in the leuprorelin group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-bmd-followup-week24",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "BMD tended to increase after linzagolix cessation; at Week 24 of the follow-up period, the mean percent change in BMD from baseline was −2.8% in the linzagolix group versus −3.7% in patients who received leuprorelin."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-tscore-osteoporosis",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "One patient in the linzagolix group with a T-score of >−2.5 and ≤−1 (indicating osteopenia) at baseline experienced a T-score reduction to ≤−2.5 (indicating osteoporosis) at Week 24 of the treatment period and at Week 24 of the follow-up period."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-menstrual-recovery-time",
+      "field": "timeOrigin",
+      "value": "post-treatment",
+      "basis": "quoted",
+      "quote": "The median time from the last dose of study treatment to menstruation was 30 days (IQR, 27–32) in patients receiving linzagolix, versus 89 days (79–106) in those receiving leuprorelin."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-42406777-menstrual-recovery-time",
+      "field": "endpointCode",
+      "value": "menstrual-resumption",
+      "basis": "inferred",
+      "quote": "The median time from the last dose of study treatment to menstruation was 30 days (IQR, 27–32) in patients receiving linzagolix, versus 89 days (79–106) in those receiving leuprorelin."
+    }
+  ]
+}

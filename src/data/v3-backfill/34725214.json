@@ -1,0 +1,1016 @@
+{
+  "pmid": "34725214",
+  "pmcid": "PMC8562535",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-full-irradiation-dose",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "all patients received the full irradiation dose of 25 Gy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-at-least-one-capox-camrelizumab-cycle",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "received at least one cycle of CAPOX plus camrelizumab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-surgery-received",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "underwent surgery in the full analysis set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-surgery-received",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "underwent surgery"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-r0-resection",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "in the full analysis set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-anal-preservation",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "in the full analysis set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-postoperative-complications-total",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "postoperative complications"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-postoperative-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-postoperative-bleeding",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-pd-l1-cps-ge1",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-pd-l1-cps-ge1",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-pd-l1-cps-lt1",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-pd-l1-cps-lt1",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-tmb-ge10",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-tmb-ge10",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-tmb-lt10",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-tmb-lt10",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-without-fgfr-deletions",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-without-fgfr-deletions",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-pcr-with-fgfr-deletions",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-34725214-pcr-with-fgfr-deletions",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Given that ours was an exploratory analysis with a small sample, we recommend that this finding be interpreted with caution."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-serious-treatment-emergent-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "serious treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-serious-grade2-radiation-enteritis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade 2 radiation enteritis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-serious-abdominal-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-grade4-5-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "grade 4 or 5 AE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-pcr-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-pcr-total",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR (ypT0N0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-pcr-pmmr",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR (ypT0N0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-pcr-dmmr",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR (ypT0N0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypt0-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-yptis-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypt2-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypt3-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypn0-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypn1-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-ypn2-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-stage0-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-stagei-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-stageii-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-stageiii-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-trg0-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-trg1-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-trg2-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t2-trg3-total",
+      "field": "analysisSet",
+      "value": "modified-intention-to-treat",
+      "basis": "quoted",
+      "quote": "efficacy analyses were conducted for those who were administered at least one dose of camrelizumab (full analysis set)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-any-ae-any-grade",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-any-ae-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Any AE, n (%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-any-ae-grade3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-any-ae-grade3",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Any AE, n (%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-leukopenia-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-leukopenia-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Leukopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-leukopenia-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-leukopenia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Leukopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-rccep-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-rccep-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Reactive cutaneous capillary endothelial proliferation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-rccep-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-rccep-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Reactive cutaneous capillary endothelial proliferation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-proctitis-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-proctitis-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Radiation proctitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-proctitis-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-proctitis-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Radiation proctitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anemia-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anemia-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anemia-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anemia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neurotoxicity-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neurotoxicity-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Peripheral neurotoxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neurotoxicity-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neurotoxicity-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Peripheral neurotoxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neutropenia-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neutropenia-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neutropenia-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-neutropenia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-thrombocytopenia-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-thrombocytopenia-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Thrombocytopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-thrombocytopenia-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-thrombocytopenia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Thrombocytopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-fatigue-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-fatigue-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-fatigue-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-fatigue-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anorexia-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anorexia-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anorexia-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-anorexia-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-alt-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-alt-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alanine transaminase increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-alt-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-alt-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alanine transaminase increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-ast-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-ast-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Aspartate transaminase increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-ast-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-ast-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Aspartate transaminase increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-vomiting-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-vomiting-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-vomiting-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-vomiting-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-nausea-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-nausea-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-nausea-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-nausea-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hypothyroidism-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hypothyroidism-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypothyroidism"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hypothyroidism-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hypothyroidism-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypothyroidism"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-abdominal-pain-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-abdominal-pain-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-abdominal-pain-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-abdominal-pain-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hand-foot-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hand-foot-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hand-foot syndrome"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hand-foot-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-hand-foot-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hand-foot syndrome"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-constipation-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-constipation-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-constipation-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-constipation-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-diarrhea-any",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-diarrhea-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-diarrhea-g3",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Baseline and safety analyses were performed for all enrolled patients (intention-to-treat (ITT) population)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-diarrhea-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-any",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Immune-related AEs, n (%)*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-g3",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Immune-related AEs, n (%)*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-rccep-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Reactive cutaneous capillary endothelial proliferation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-rccep-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Reactive cutaneous capillary endothelial proliferation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-hypothyroidism-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypothyroidism"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-34725214-t3-immune-hypothyroidism-g3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypothyroidism"
+    }
+  ]
+}

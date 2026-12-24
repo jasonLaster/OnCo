@@ -1,0 +1,184 @@
+{
+  "pmid": "40696453",
+  "pmcid": "PMC12281745",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-tissue-median-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "median TTF2 from the start of second-line therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-tissue-median-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "median TTF2 from the start of second-line therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-median-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Outcome further included overall survival (OS) defined from the start of second-line therapy to withdrawal, sponsor termination, loss to follow-up, or death (Fig. 1A)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-median-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "median TTF2 65 vs. 243"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-median-os",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "For prediction of OS from the start of second-line treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS 125 vs. 345 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-tissue-cxcr3-cox-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Treatment continued until progression, withdrawal, non-compliance, toxicity, or death (TTF2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-tissue-cxcr3-cox-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "predictor of L-TTF2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg1-cox-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Treatment continued until progression, withdrawal, non-compliance, toxicity, or death (TTF2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg1-cox-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "associated with L-TTF2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg4-cox-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Treatment continued until progression, withdrawal, non-compliance, toxicity, or death (TTF2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg4-cox-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "associated with L-TTF2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg2-cox-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Treatment continued until progression, withdrawal, non-compliance, toxicity, or death (TTF2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg2-cox-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "linked to S-TTF2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg3-cox-ttf2",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "inferred",
+      "quote": "Treatment continued until progression, withdrawal, non-compliance, toxicity, or death (TTF2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-hg3-cox-ttf2",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "linked to S-TTF2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-cv-roc-auc",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "S-/L-TTF2 (binary class) prediction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-validation-roc-auc",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "A similar result was obtained in an independent validation set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-cv-accuracy-comparison",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "TTF2Pred achieved the highest accuracies"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-validation-accuracy-comparison",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "TTF2Pred achieved the highest accuracies"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-os-prediction-accuracy",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "performance for OS prediction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-40696453-pbmc-os-prediction-roc-auc",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "performance for OS prediction"
+    }
+  ]
+}

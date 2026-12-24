@@ -1,0 +1,608 @@
+{
+  "pmid": "38062124",
+  "pmcid": "PMC10912032",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-induction-duration-training",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "The median duration of induction treatment was 89 (range 2–281) days."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-induction-completion-training",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "quoted",
+      "quote": "completed regular induction treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-antibacterial-prophylaxis-training",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "received antibacterial prophylaxis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-death-training",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "quoted",
+      "quote": "death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-death-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection and/or death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-hd4",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-mm5",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-hd6",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-infection-cause-of-death-training",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "infections were the most common cause of death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-first-two-cycles",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-death-first-two-cycles",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-death-first-two-cycles",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "a combination of both"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-time-to-severe-infection",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "from the start of induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-time-to-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections: 36 [range 1–119] days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-time-to-death",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "from the start of induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-time-to-severe-infection-death",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "from the start of induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-time-to-severe-infection-death",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection/death: 37 [range 1–146] days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-respiratory-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "respiratory (48/158 [30.4%] patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-fuo-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "fever of unknown origin (29/158 [18.4%] patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-bloodstream-sepsis-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "bloodstream/sepsis (18/158 [11.4%] patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-cutaneous-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "cutaneous (14/158 [8.9%] patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-gastrointestinal-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "gastro-intestinal (13/158 [8.2%] patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-platelets-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-calcium-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-iss-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-who-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-age-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infections during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-severe-infection-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "risk of death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-thromboembolic-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "risk of death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-who-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "risk of death during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-iss-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "risk of death during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-platelets-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "risk of death during induction therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-platelets-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-who-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-iss-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-calcium-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-univariable-age-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-platelets-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-iss-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-who-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-age-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-calcium-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-bmi-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-hemoglobin-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-crp-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-ldh-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-sex-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-wbc-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-creatinine-combined",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-mm5-trial-effect",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-multivariable-hd6-trial-effect",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "combined endpoint of severe infection/death during induction therapy in the training cohort"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-risk-group-distribution-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "A sum score was built based on the identified four major risk factors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-severe-infection-by-risk-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-severe-infection-by-risk-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "The risk score predicted increasing risk"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-death-by-risk-training",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-death-by-risk-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "The risk score predicted increasing risk"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-by-risk-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "combined endpoint of severe infection/death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-by-risk-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "The risk score predicted increasing risk"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-high-vs-intermediate-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Severe infection/death rates"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-high-vs-intermediate-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "A sum score was built based on the identified four major risk factors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-high-vs-low-training",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Severe infection/death rates"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-high-vs-low-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "A sum score was built based on the identified four major risk factors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-incidence-ho65",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-incidence-emn02",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Severe infection/death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-incidence-hd7",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Severe infection/death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-risk-group-distribution-ho65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "evaluable patients"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-risk-group-distribution-emn02",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "evaluable patients"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-risk-group-distribution-hd7",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "evaluable patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-high-vs-low-ho65",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection/death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-high-vs-low-ho65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "Validation of the novel risk score"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-high-vs-low-emn02",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection/death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-high-vs-low-emn02",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "Validation of the novel risk score"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-38062124-combined-high-vs-low-hd7",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "severe infection/death"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-38062124-combined-high-vs-low-hd7",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "Validation of the novel risk score"
+    }
+  ]
+}

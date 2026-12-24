@@ -1,0 +1,808 @@
+{
+  "pmid": "41410381",
+  "pmcid": "PMC12758242",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-frontline-brigatinib-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Median treatment duration of frontline brigatinib from the first dose in ALTA-1L to discontinuation before or after ALTA-1L study end (ie, index date) was 19.4 months (Q1, Q3: 5.0, 38.6) (Supplementary Table S1)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-frontline-brigatinib-pd-discontinuation",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "The most common reason for discontinuation of frontline brigatinib was PD (71% [34/48]) (Supplementary Table S2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-subsequent-systemic-therapy-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Forty (83%) of the 48 enrolled patients received subsequent systemic anticancer therapy (Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-time-to-2l-start",
+      "field": "endpointCode",
+      "value": "time-to-treatment",
+      "basis": "inferred",
+      "quote": "The median time from the final dose of frontline brigatinib to start of 2L anticancer treatment was 4.0 days (Q1, Q3: 2.0, 21.5)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t2-alk-tki-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "ALK TKI | 30 (75)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t2-lorlatinib-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Lorlatinibb | 16 (40)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t2-alectinib-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Alectiniba | 8 (20)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t2-crizotinib-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Crizotinib | 6 (15)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t2-non-alk-tki-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Non–ALK TKI therapya,c ± immunotherapy | 11 (28)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-alk-tki-lorlatinib-share",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Thirty of those 40 patients (75%) received another ALK TKI as their first subsequent therapy, most commonly lorlatinib (53% [16/30]), followed by alectinib (27% [8/30) and crizotinib (20% [6/30])."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-alk-tki-alectinib-share",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Thirty of those 40 patients (75%) received another ALK TKI as their first subsequent therapy, most commonly lorlatinib (53% [16/30]), followed by alectinib (27% [8/30) and crizotinib (20% [6/30])."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-alk-tki-crizotinib-share",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Thirty of those 40 patients (75%) received another ALK TKI as their first subsequent therapy, most commonly lorlatinib (53% [16/30]), followed by alectinib (27% [8/30) and crizotinib (20% [6/30])."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-radiotherapy-during-2l",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "During their second line of therapy, 28% (11/40) of patients received radiotherapy; two patients (5%) had surgery, both for brain metastases."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-surgery-brain-metastases-during-2l",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "During their second line of therapy, 28% (11/40) of patients received radiotherapy; two patients (5%) had surgery, both for brain metastases."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rwcr-count",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "[Parent: Best overall response to 2L treatment, n] [Col: Response] rwCR | [Col: 2LALK TKI] 1 | [Col: 2Llorlatinib] 1 | [Col: 2Lalectinib] 0 | [Col: 2Lcrizotinib] 0 | [Col: 2L non–ALK TKI therapy] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rwpr-count",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "[Parent: Best overall response to 2L treatment, n] [Col: Response] rwPR | [Col: 2LALK TKI] 7 | [Col: 2Llorlatinib] 3 | [Col: 2Lalectinib] 4 | [Col: 2Lcrizotinib] 0 | [Col: 2L non–ALK TKI therapy] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rwsd-count",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "[Parent: Best overall response to 2L treatment, n] [Col: Response] rwSD | [Col: 2LALK TKI] 9 | [Col: 2Llorlatinib] 6 | [Col: 2Lalectinib] 2 | [Col: 2Lcrizotinib] 1 | [Col: 2L non–ALK TKI therapy] 2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rwpd-count",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "[Parent: Best overall response to 2L treatment, n] [Col: Response] rwPD | [Col: 2LALK TKI] 7 | [Col: 2Llorlatinib] 3 | [Col: 2Lalectinib] 1 | [Col: 2Lcrizotinib] 3 | [Col: 2L non–ALK TKI therapy] 7"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rworr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "[Col: Response] rwORR, n/N (%) | [Col: 2LALK TKI] 8/24 (33) | [Col: 2Llorlatinib] 4/13 (31) | [Col: 2Lalectinib] 4/7 (57) | [Col: 2Lcrizotinib] 0/4 (0) | [Col: 2L non–ALK TKI therapy] 0/9 (0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t3-rwdcr",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "[Col: Response] rwDCR, n/N (%) | [Col: 2LALK TKI] 17/24 (71) | [Col: 2Llorlatinib] 10/13 (77) | [Col: 2Lalectinib] 6/7 (86) | [Col: 2Lcrizotinib] 1/4 (25) | [Col: 2L non–ALK TKI therapy] 2/9 (22)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rworr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "For patients who had a response to frontline brigatinib and received subsequent treatment with an ALK TKI, the rwORR was 33% and the rwDCR was 67% (Supplementary Table S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rworr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwdcr",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "For patients who had a response to frontline brigatinib and received subsequent treatment with an ALK TKI, the rwORR was 33% and the rwDCR was 67% (Supplementary Table S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwdcr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rworr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "For patients who did not have a response to brigatinib, the rwORR was 33% and the rwDCR was 83% with 2L ALK-TKI treatment."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rworr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwdcr",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "For patients who did not have a response to brigatinib, the rwORR was 33% and the rwDCR was 83% with 2L ALK-TKI treatment."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwdcr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwttd-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwttd-median",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwttd-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwttd-2-year",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwttd-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwttd-median",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The median rwTTD of 2L ALK TKIs was 37.2 months (95% CI: 3.6–NR) in brigatinib responders and 11.6 months (95% CI: 2.8–NR) in nonresponders, with 57% (95% CI: 32%–76%) and 43% (95% CI: 10%–73%), respectively, remaining on 2L ALK TKI treatment at 2 years (Supplementary Figure S1)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwttd-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwttd-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwttd-median",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The median rwTTD of 2L ALK TKIs was 37.2 months (95% CI: 3.6–NR) in brigatinib responders and 11.6 months (95% CI: 2.8–NR) in nonresponders, with 57% (95% CI: 32%–76%) and 43% (95% CI: 10%–73%), respectively, remaining on 2L ALK TKI treatment at 2 years (Supplementary Figure S1)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwttd-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwttd-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwttd-2-year",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The median rwTTD of 2L ALK TKIs was 37.2 months (95% CI: 3.6–NR) in brigatinib responders and 11.6 months (95% CI: 2.8–NR) in nonresponders, with 57% (95% CI: 32%–76%) and 43% (95% CI: 10%–73%), respectively, remaining on 2L ALK TKI treatment at 2 years (Supplementary Figure S1)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwttd-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwttd-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world time to treatment discontinuation (rwTTD) of 2L treatment was defined as the time from 2L treatment initiation to discontinuation for any reason."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwttd-2-year",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "The median rwTTD of 2L ALK TKIs was 37.2 months (95% CI: 3.6–NR) in brigatinib responders and 11.6 months (95% CI: 2.8–NR) in nonresponders, with 57% (95% CI: 32%–76%) and 43% (95% CI: 10%–73%), respectively, remaining on 2L ALK TKI treatment at 2 years (Supplementary Figure S1)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwttd-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs-median",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs-2-year",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs-median",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "In brigatinib responders versus nonresponders, the median rwPFS for 2L ALK TKIs was 25.6 months (95% CI: 3.8–NR; 2-year rwPFS: 51% [95% CI: 26%–71%]) versus 13.0 months (95% CI: 2.4–NR; 2-year rwPFS: 34% [95% CI: 5%–69%]) (Supplementary Figure S2)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwpfs-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs-median",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "In brigatinib responders versus nonresponders, the median rwPFS for 2L ALK TKIs was 25.6 months (95% CI: 3.8–NR; 2-year rwPFS: 51% [95% CI: 26%–71%]) versus 13.0 months (95% CI: 2.4–NR; 2-year rwPFS: 34% [95% CI: 5%–69%]) (Supplementary Figure S2)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwpfs-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs-2-year",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "In brigatinib responders versus nonresponders, the median rwPFS for 2L ALK TKIs was 25.6 months (95% CI: 3.8–NR; 2-year rwPFS: 51% [95% CI: 26%–71%]) versus 13.0 months (95% CI: 2.4–NR; 2-year rwPFS: 34% [95% CI: 5%–69%]) (Supplementary Figure S2)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwpfs-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs-2-year",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The real-world PFS (rwPFS) on 2L treatment was defined as the time from initiation of the first subsequent treatment to real-world progressive disease (rwPD) or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs-2-year",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "In brigatinib responders versus nonresponders, the median rwPFS for 2L ALK TKIs was 25.6 months (95% CI: 3.8–NR; 2-year rwPFS: 51% [95% CI: 26%–71%]) versus 13.0 months (95% CI: 2.4–NR; 2-year rwPFS: 34% [95% CI: 5%–69%]) (Supplementary Figure S2)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwpfs-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs2-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs2-median",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs2-2-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-rwpfs2-2-year",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs2-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs2-median",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "inferred",
+      "quote": "Median rwPFS2 was 68.8 months (95% CI: 25.9–NR) in brigatinib responders who received 2L ALK TKIs (2-year rwPFS2: 81% [95% CI: 57%–93%]) and 51.6 months (95% CI: 3.5–NR) in brigatinib nonresponders treated with 2L ALK TKIs (2-year rwPFS2: 69% [95% CI: 21%–91%]) (Supplementary Figure S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwpfs2-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs2-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs2-median",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "inferred",
+      "quote": "Median rwPFS2 was 68.8 months (95% CI: 25.9–NR) in brigatinib responders who received 2L ALK TKIs (2-year rwPFS2: 81% [95% CI: 57%–93%]) and 51.6 months (95% CI: 3.5–NR) in brigatinib nonresponders treated with 2L ALK TKIs (2-year rwPFS2: 69% [95% CI: 21%–91%]) (Supplementary Figure S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwpfs2-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs2-2-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-rwpfs2-2-year",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "inferred",
+      "quote": "Median rwPFS2 was 68.8 months (95% CI: 25.9–NR) in brigatinib responders who received 2L ALK TKIs (2-year rwPFS2: 81% [95% CI: 57%–93%]) and 51.6 months (95% CI: 3.5–NR) in brigatinib nonresponders treated with 2L ALK TKIs (2-year rwPFS2: 69% [95% CI: 21%–91%]) (Supplementary Figure S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-rwpfs2-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs2-2-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Real-world PFS2 (rwPFS2) was defined as the time from randomization to brigatinib in ALTA-1L to the first progressive disease (PD) documentation on the first subsequent (ie, 2L) systemic anticancer treatment (not including surgery or radiotherapy) or death in patients who initiated subsequent systemic anticancer therapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-rwpfs2-2-year",
+      "field": "endpointCode",
+      "value": "pfs2",
+      "basis": "inferred",
+      "quote": "Median rwPFS2 was 68.8 months (95% CI: 25.9–NR) in brigatinib responders who received 2L ALK TKIs (2-year rwPFS2: 81% [95% CI: 57%–93%]) and 51.6 months (95% CI: 3.5–NR) in brigatinib nonresponders treated with 2L ALK TKIs (2-year rwPFS2: 69% [95% CI: 21%–91%]) (Supplementary Figure S4)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-rwpfs2-2-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-os-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-os-3-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-os-3-year",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-all-cause-mortality-by-2l-therapy",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "The median OS after randomization to brigatinib in ALTA-1L was 74.7 months (95% CI: 30.0–NR) for patients who received 2L ALK TKIs (14 [47%] of 30 patients died), 74.7 months (95% CI: 30.0–NR) for 2L lorlatinib (6 [38%] of 16 patients died), NR (95% CI: 13.8–NR) for 2L alectinib (4 [50%] of 8 patients died), and 22.9 months (95% CI: 8.2–NR) for 2L crizotinib (4 [67%] of 6 patients died)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-os-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "For brigatinib responders treated 2L with ALK TKIs, the median OS was NR (95% CI: 30.0 months – NR) with an estimated 3-year OS rate of 70% (95% CI: 47%–84%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-os-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-os-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Brigatinib nonresponders receiving 2L ALK TKIs had a median OS of 74.7 months (95% CI: 8.2–NR) and 3-year OS of 57% (95% CI: 17%–84%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-os-median",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-os-3-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-responders-os-3-year",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "For brigatinib responders treated 2L with ALK TKIs, the median OS was NR (95% CI: 30.0 months – NR) with an estimated 3-year OS rate of 70% (95% CI: 47%–84%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-responders-os-3-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-os-3-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Overall survival (OS) was defined as the time from the date of randomization to brigatinib in ALTA-1L until death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-nonresponders-os-3-year",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Brigatinib nonresponders receiving 2L ALK TKIs had a median OS of 74.7 months (95% CI: 8.2–NR) and 3-year OS of 57% (95% CI: 17%–84%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-41410381-nonresponders-os-3-year",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "patients who were responders (ie, achieved best response of complete response [CR] or partial response [PR] by BIRC assessment) or nonresponders (ie, did not achieve best response of CR or PR by BIRC assessment) to frontline brigatinib among patients who received 2L ALK TKIs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-any-aesi",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Any AESI | [Col: 2LALK TKI(n = 30)] 14 (46.7) | [Col: 2L lorlatinib(n = 16)] 9 (56.3) | [Col: 2Lalectinib(n = 8)] 3 (37.5) | [Col: 2Lcrizotinib(n = 6)] 2 (33.3) | [Col: 2L non–ALK TKI therapy(n = 11)] 1 (9.1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-serious-aesi-alk",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Serious AESI | [Col: 2LALK TKI(n = 30)] 1 (3.3) | [Col: 2L lorlatinib(n = 16)] 1 (6.3) | [Col: 2Lalectinib(n = 8)] 0 | [Col: 2Lcrizotinib(n = 6)] 0 | [Col: 2L non–ALK TKI therapy(n = 11)] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-serious-aesi-lorlatinib",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Serious AESI | [Col: 2LALK TKI(n = 30)] 1 (3.3) | [Col: 2L lorlatinib(n = 16)] 1 (6.3) | [Col: 2Lalectinib(n = 8)] 0 | [Col: 2Lcrizotinib(n = 6)] 0 | [Col: 2L non–ALK TKI therapy(n = 11)] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-serious-aesi-alectinib",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Serious AESI | [Col: 2LALK TKI(n = 30)] 1 (3.3) | [Col: 2L lorlatinib(n = 16)] 1 (6.3) | [Col: 2Lalectinib(n = 8)] 0 | [Col: 2Lcrizotinib(n = 6)] 0 | [Col: 2L non–ALK TKI therapy(n = 11)] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-serious-aesi-crizotinib",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Serious AESI | [Col: 2LALK TKI(n = 30)] 1 (3.3) | [Col: 2L lorlatinib(n = 16)] 1 (6.3) | [Col: 2Lalectinib(n = 8)] 0 | [Col: 2Lcrizotinib(n = 6)] 0 | [Col: 2L non–ALK TKI therapy(n = 11)] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-serious-aesi-non-alk",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Serious AESI | [Col: 2LALK TKI(n = 30)] 1 (3.3) | [Col: 2L lorlatinib(n = 16)] 1 (6.3) | [Col: 2Lalectinib(n = 8)] 0 | [Col: 2Lcrizotinib(n = 6)] 0 | [Col: 2L non–ALK TKI therapy(n = 11)] 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41410381-t4-nonserious-aesi",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: AESI,a n (%)] Nonserious AESI | [Col: 2LALK TKI(n = 30)] 13 (43.3) | [Col: 2L lorlatinib(n = 16)] 8 (50.0) | [Col: 2Lalectinib(n = 8)] 3 (37.5) | [Col: 2Lcrizotinib(n = 6)] 2 (33.3) | [Col: 2L non–ALK TKI therapy(n = 11)] 1 (9.1)"
+    }
+  ]
+}

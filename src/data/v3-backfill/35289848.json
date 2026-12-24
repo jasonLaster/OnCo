@@ -1,0 +1,220 @@
+{
+  "pmid": "35289848",
+  "pmcid": "PMC8932511",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-abstract-median-wound-healing",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "quoted",
+      "quote": "The definition of time to complete wound healing (time from operation until there is a dry scar requiring no further special care or dressing) seems to be more appropriate for all techniques."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-abstract-median-wound-healing",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Median wound healing time"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-days-to-complete-wound-healing",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "quoted",
+      "quote": "The definition of time to complete wound healing (time from operation until there is a dry scar requiring no further special care or dressing) seems to be more appropriate for all techniques."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-days-to-complete-wound-healing",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Days to complete wound healing**"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-open-postoperative-wound",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Patients with open wound in the postoperative period (n)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-open-wound-length",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Length of open wound (mm)**"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-open-wound-width",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Width of open wound (mm)**"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-open-wound-depth",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Depth of open wound (mm)**"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-healed-wound-3-months",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Healed wound at 3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-healed-wound-1-year",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Healed wound at 1 year"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-operating-time",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Operating time (min)**"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-loose-hair-shafts-subcutaneous-sinus",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Loose hair shafts in subcutaneous sinus (yes/no/missing)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-postoperative-antibiotics",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Antibiotics in the postoperative period"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-hospital-stay",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Hospital stay (days on postoperative daycare ward)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-recurrence-count",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 3940.5,
+        "unit": "days"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up time was 3940.5 (range 11 to 5069) days."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-recurrence-count",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "Recurrence (yes/no/missing)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-recurrence-within-3-months",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "One recurrence occurred within 3 months in each group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-0-normal-healing",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Normal healing"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-i-mild-bruising-haematoma",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Normal healing with mild bruising or haematoma"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-ii-erythema-inflammation",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Erythema plus other signs of inflammation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-iii-discharge",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Clear or haemoserous discharge"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-iv-pus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pus"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-grade-v-severe-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Deep or severe wound infection with or without tissue breakdown; haematoma requiring aspiration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-global-fisher",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Wound healing categorized according to the Southampton Wound Assessment Scale is presented in Table 3."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-swas-ordinal-mann-whitney",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Southampton Wound Assessment Scale"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-35289848-complication-free-wound-healing",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "complication-free postoperative wound healing"
+    }
+  ]
+}

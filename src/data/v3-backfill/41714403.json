@@ -1,0 +1,44 @@
+{
+  "pmid": "41714403",
+  "pmcid": "PMC13056591",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-41714403-discovery-mir29c-os-terciles",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS for 1st vs. 3rd tercile: 6.6 vs. 10.4 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41714403-discovery-mir29c-pfs-terciles",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS for 1st vs. 3rd tercile: 2.2 vs. 6.6 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41714403-indolent-late-progression",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 11,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "median follow up: 11 years, range: 7–16 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-41714403-indolent-late-progression",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "progressed during follow-up after 8 and 13 years"
+    }
+  ]
+}

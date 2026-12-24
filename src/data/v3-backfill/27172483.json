@@ -1,0 +1,688 @@
+{
+  "pmid": "27172483",
+  "pmcid": "PMC4864810",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-pfs-itt-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "An intent‐to‐treat (ITT) analysis (comparing groups as randomized, without adjustment for treatment switching)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-pfs-itt-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-pfs-itt-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-itt-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "An intent‐to‐treat (ITT) analysis (comparing groups as randomized, without adjustment for treatment switching)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-itt-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-itt-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-median-not-reached",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "An intent‐to‐treat (ITT) analysis (comparing groups as randomized, without adjustment for treatment switching)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-median-not-reached",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-os-median-not-reached",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-historical-control-switching",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switch onto trametinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-control-switching",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-control-switching",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switched to trametinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switch-after-progression",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switch-after-progression",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switched after disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-all-cause-deaths",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-all-cause-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-deaths-switchers",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-deaths-switchers",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-deaths-nonswitchers",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-deaths-nonswitchers",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-time-progression-to-switch",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-time-progression-to-switch",
+      "field": "endpointCode",
+      "value": "time-to-treatment",
+      "basis": "inferred",
+      "quote": "time from progression until switching"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switch-fewer-than-40-days",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switch-fewer-than-40-days",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switching occurred fewer than 40 days after PD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switch-more-than-100-days",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switched more than 100 days after PD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-pike-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "GSK use a Pike estimator to calculate ITT HRs."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-pike-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-pike-hr",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-pike-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-no-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-no-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-rpsftm-no-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-no-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-no-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-median-two-stage-no-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-recensoring",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-recensoring",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-recensoring",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-no-recensoring",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-no-recensoring",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-rpsftm-cf-hr-no-recensoring",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-postprogression-af-switching",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-postprogression-af-switching",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "a treatment that extends survival time"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switching-adjusted-os-af",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switching-adjusted-os-af",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switching-adjusted-os-af",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS AF"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-hr-censored-422-days",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "resulted in an ITT HR of 0.56"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-hr-censored-422-days",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-os-itt-hr-censored-422-days",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "survival time"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-primary-switchers-remaining-after-400-days",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "remained on trametinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-control-switching",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "switched to trametinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-all-cause-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-deaths-switchers",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-deaths-nonswitchers",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-pike-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "GSK use a Pike estimator to calculate ITT HRs."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-pike-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-pike-hr",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-pike-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-no-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-no-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-rpsftm-no-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-no-recensoring-chemo",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-no-recensoring-chemo",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-median-two-stage-no-recensoring-chemo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-recensoring",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-recensoring",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-recensoring",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-no-recensoring",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-no-recensoring",
+      "field": "dataCut",
+      "value": "2013-05-20",
+      "basis": "quoted",
+      "quote": "There were 273 patients in the primary efficacy population (trametinib, n = 178; chemotherapy, n = 95) and 176 patients in the first‐line metastatic subgroup (trametinib, n = 114; chemotherapy, n = 62). Further details of the study design are provided elsewhere 2, 20. The study cutoff date for this analysis of OS was May 20, 2013."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-rpsftm-cf-hr-no-recensoring",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "overall survival treatment effect"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-hr-censored-611-days",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "resulted in an ITT HR of 0.66 for the first‐line subgroup"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-hr-censored-611-days",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "comparing groups as randomized"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27172483-first-line-os-itt-hr-censored-611-days",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "survival time"
+    }
+  ]
+}

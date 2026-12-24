@@ -1,0 +1,72 @@
+{
+  "pmid": "25660225",
+  "pmcid": "PMC4648022",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-primary-time-to-treatment-decision-all",
+      "field": "endpointCode",
+      "value": "time-to-treatment",
+      "basis": "inferred",
+      "quote": "The median time-to-treatment decision was longer after CDS (29 days [95% CI 23–35]), than after EBUS (14 days [14–15]; HR 1·98, 95% CI 1·39–2·82, p<0·0001) in the intention-to-diagnose population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-diagnosis-staging-completed-by-14-days",
+      "field": "endpointCode",
+      "value": "time-to-treatment",
+      "basis": "inferred",
+      "quote": "A greater proportion of patients had diagnosis and staging completed by 14 days in the EBUS group than in the CDS group (35 [53%] vs 8 [12%], p<0·0001)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-primary-time-to-treatment-decision-nsclc",
+      "field": "endpointCode",
+      "value": "time-to-treatment",
+      "basis": "inferred",
+      "quote": "In the subset of patients with non-small-cell lung cancer (figure 2B), initial EBUS-TBNA resulted in a shorter time-to-treatment decision of 15 days (95% CI 14–16), compared with 30 days (95% CI 23–34) in the CDS group (HR 2·09, 95% CI 1·38–3·15, p=0·0002)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25660225-primary-time-to-treatment-decision-nsclc",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "We prespecified that the primary outcome measure would be analysed in the subgroup of patients with non-small-cell lung cancer."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-overall-survival-nsclc",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "In a post-hoc analysis, the median survival of patients with non-small-cell lung cancer in the EBUS group of 503 days (95% CI 312–715) was longer than the median survival in the CDS group of 312 days (95% CI 231–488; HR 0·60, 0·37–0·98, p=0·0382; figure 3)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25660225-overall-survival-nsclc",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "In a post-hoc analysis, the median survival of patients with non-small-cell lung cancer in the EBUS group of 503 days (95% CI 312–715) was longer than the median survival in the CDS group of 312 days (95% CI 231–488; HR 0·60, 0·37–0·98, p=0·0382; figure 3)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-pneumothorax-ct-guided-biopsy",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "One patient in each group had a pneumothorax from a CT-guided biopsy sample; the patient in the CDS group needed intercostal drainage and was admitted to hospital."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25660225-pneumothorax-intercostal-drainage",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "One patient in each group had a pneumothorax from a CT-guided biopsy sample; the patient in the CDS group needed intercostal drainage and was admitted to hospital."
+    }
+  ]
+}

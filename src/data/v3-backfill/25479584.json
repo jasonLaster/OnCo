@@ -1,0 +1,688 @@
+{
+  "pmid": "25479584",
+  "pmcid": "PMC4327560",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-overall-pfs-primary",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression or death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-overall-pfs-primary",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The primary end point was PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-local-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression or death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-local-pfs",
+      "field": "dataCut",
+      "value": "2010-02-28",
+      "basis": "quoted",
+      "quote": "The cutoff date for this analysis was February 28, 2010."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-local-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The primary end point was PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-chemo-local-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-local-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression or death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-local-pfs",
+      "field": "dataCut",
+      "value": "2010-02-28",
+      "basis": "quoted",
+      "quote": "The cutoff date for this analysis was February 28, 2010."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-local-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The primary end point was PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-local-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-central-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression or death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-central-pfs",
+      "field": "dataCut",
+      "value": "2010-02-28",
+      "basis": "quoted",
+      "quote": "The cutoff date for this analysis was February 28, 2010."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-chemo-central-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The primary end point was PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-chemo-central-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-central-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression or death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-central-pfs",
+      "field": "dataCut",
+      "value": "2010-02-28",
+      "basis": "quoted",
+      "quote": "The cutoff date for this analysis was February 28, 2010."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-central-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "The primary end point was PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-central-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-overall-stable-disease",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "Stable disease was the best overall response in 73% of everolimus-treated patients (151/207)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-everolimus-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "The median duration of everolimus treatment for patients who received prior chemotherapy was 35.9 (range, 3.6–106.0) weeks."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-everolimus-treatment-duration",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-everolimus-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "In those who were naive to chemotherapy, the median duration of everolimus exposure was 41.8 (range, 1.1–118.1) weeks."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-everolimus-treatment-duration",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-placebo-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "In the placebo arm, the median duration of treatment was 13.4 (range, 0.4–87.4) weeks for patients with a history of chemotherapy treatment and 23.9 (range, 1.7–132.4) weeks for those patients who did not receive prior chemotherapy."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-placebo-treatment-duration",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-placebo-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "In the placebo arm, the median duration of treatment was 13.4 (range, 0.4–87.4) weeks for patients with a history of chemotherapy treatment and 23.9 (range, 1.7–132.4) weeks for those patients who did not receive prior chemotherapy."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-placebo-treatment-duration",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-treatment-duration-52-weeks",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "For the prior chemotherapy group, treatment duration of at least 52 weeks was observed among 28% of patients in the everolimus arm (vs 34% of patients in the everolimus arm who were chemonaive) and 10% of patients in the placebo arm who received prior chemotherapy (vs 12% of patients in the placebo arm who were chemonaive)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-treatment-duration-52-weeks",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-treatment-duration-52-weeks",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "For the prior chemotherapy group, treatment duration of at least 52 weeks was observed among 28% of patients in the everolimus arm (vs 34% of patients in the everolimus arm who were chemonaive) and 10% of patients in the placebo arm who received prior chemotherapy (vs 12% of patients in the placebo arm who were chemonaive)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-treatment-duration-52-weeks",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-treatment-ongoing",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-treatment-ongoing",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-pd-discontinuation",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "Primary reasons for discontinuation of treatment for patients who received prior chemotherapy included disease progression (41% of patients in the everolimus arm vs 87% in the placebo arm), AEs (23% vs 2%), withdrawal of consent (1% in each arm), and death (3% vs 1%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-pd-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "Primary reasons for discontinuation of treatment for patients who received prior chemotherapy included disease progression (41% of patients in the everolimus arm vs 87% in the placebo arm), AEs (23% vs 2%), withdrawal of consent (1% in each arm), and death (3% vs 1%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-ae-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-consent-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Primary reasons for discontinuation of treatment for patients who received prior chemotherapy included disease progression (41% of patients in the everolimus arm vs 87% in the placebo arm), AEs (23% vs 2%), withdrawal of consent (1% in each arm), and death (3% vs 1%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-consent-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-death-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Primary reasons for discontinuation of treatment for patients who received prior chemotherapy included disease progression (41% of patients in the everolimus arm vs 87% in the placebo arm), AEs (23% vs 2%), withdrawal of consent (1% in each arm), and death (3% vs 1%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-death-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-pd-discontinuation",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "For chemonaive patients, the primary reasons for discontinuation of treatment included disease progression (48% of patients in the everolimus arm vs 73% in the placebo arm), AEs (12% vs 5%), withdrawal of consent (3% in each arm), and death (1% vs 2%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-pd-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "For chemonaive patients, the primary reasons for discontinuation of treatment included disease progression (48% of patients in the everolimus arm vs 73% in the placebo arm), AEs (12% vs 5%), withdrawal of consent (3% in each arm), and death (1% vs 2%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-ae-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-consent-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "For chemonaive patients, the primary reasons for discontinuation of treatment included disease progression (48% of patients in the everolimus arm vs 73% in the placebo arm), AEs (12% vs 5%), withdrawal of consent (3% in each arm), and death (1% vs 2%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-consent-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-death-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "For chemonaive patients, the primary reasons for discontinuation of treatment included disease progression (48% of patients in the everolimus arm vs 73% in the placebo arm), AEs (12% vs 5%), withdrawal of consent (3% in each arm), and death (1% vs 2%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-death-discontinuation",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-stomatitis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-stomatitis-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-stomatitis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-stomatitis-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-rash-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-rash-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-rash-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-rash-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-diarrhea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-diarrhea-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-diarrhea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-diarrhea-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-fatigue-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "The most common drug-related AEs (prior chemotherapy vs chemonaive group) included stomatitis (59.6% vs 69.0%), rash (50.0% vs 47.0%), diarrhea (33.7% vs 34.0%), and fatigue (28.8% vs 34.0%)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-fatigue-any-grade",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-grade-3-4-stomatitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-grade-3-4-stomatitis",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-grade-3-4-stomatitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-grade-3-4-stomatitis",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-grade-3-4-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-grade-3-4-anemia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-grade-3-4-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-grade-3-4-anemia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-grade-3-4-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-grade-3-4-pneumonitis",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-grade-3-4-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the frequency of grade 3 or 4 drug-related stomatitis (6.7% of patients in the prior chemotherapy group vs 7.0% in the chemonaive group), anemia (4.8% vs 7.0%), and pneumonitis (1.9% vs 3.0%) was comparable in both groups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-grade-3-4-pneumonitis",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-grade-3-4-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the proportion of patients who experienced grade 3 or 4 thrombocytopenia was higher in the prior chemotherapy group (5.8% vs 2.0% for the chemonaive group), and that of grade 3 or 4 hyperglycemia was higher in the chemonaive group (8.0% vs 2.9% for the prior chemotherapy group)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-grade-3-4-thrombocytopenia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-grade-3-4-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the proportion of patients who experienced grade 3 or 4 thrombocytopenia was higher in the prior chemotherapy group (5.8% vs 2.0% for the chemonaive group), and that of grade 3 or 4 hyperglycemia was higher in the chemonaive group (8.0% vs 2.9% for the prior chemotherapy group)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-grade-3-4-thrombocytopenia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-prior-grade-3-4-hyperglycemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the proportion of patients who experienced grade 3 or 4 thrombocytopenia was higher in the prior chemotherapy group (5.8% vs 2.0% for the chemonaive group), and that of grade 3 or 4 hyperglycemia was higher in the chemonaive group (8.0% vs 2.9% for the prior chemotherapy group)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-prior-grade-3-4-hyperglycemia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25479584-chemonaive-grade-3-4-hyperglycemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "In the everolimus arm, the proportion of patients who experienced grade 3 or 4 thrombocytopenia was higher in the prior chemotherapy group (5.8% vs 2.0% for the chemonaive group), and that of grade 3 or 4 hyperglycemia was higher in the chemonaive group (8.0% vs 2.9% for the prior chemotherapy group)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25479584-chemonaive-grade-3-4-hyperglycemia",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were prospectively stratified according to status with respect to prior chemotherapy (receipt vs no receipt)"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "pmid": "28651604",
+  "pmcid": "PMC5485496",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-total-lenalidomide-dose-median",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "[Col: Lenalidomide] Median | [Col: <65 years(n = 97)a] 2540.0† | [Col: ≥65 to <75 years(n = 98)] 1507.5 | [Col: ≥75 years(n = 91)] 1070.0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-total-dose-diff-young-vs-65-75",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The median total lenalidomide dose received was significantly higher in the <65 years group (2540.0 mg [range, 65.0–13,730.0]) than in the ≥65 to <75 years (1507.5 mg [range, 30.0–10,295.0]; p = 0.045) and ≥75 years groups (1070.0 mg [range, 50.0–10,980.0]; p = 0.001; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-total-dose-diff-young-vs-75",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The median total lenalidomide dose received was significantly higher in the <65 years group (2540.0 mg [range, 65.0–13,730.0]) than in the ≥65 to <75 years (1507.5 mg [range, 30.0–10,295.0]; p = 0.045) and ≥75 years groups (1070.0 mg [range, 50.0–10,980.0]; p = 0.001; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-lenalidomide-number-of-cycles-median",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "[Col: Lenalidomide] Median | [Col: <65 years(n = 97)a] 17.0‡ | [Col: ≥65 to <75 years(n = 98)] 14.0 | [Col: ≥75 years(n = 91)] 10.0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cycles-diff-young-vs-65-75",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Patients in the <65 years group received a higher median number of cycles of lenalidomide than those in the ≥65 to <75 years (17 vs. 14; p = 0.130) and ≥75 years groups (17 vs. 10; p = 0.002; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cycles-diff-young-vs-75",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Patients in the <65 years group received a higher median number of cycles of lenalidomide than those in the ≥65 to <75 years (17 vs. 14; p = 0.130) and ≥75 years groups (17 vs. 10; p = 0.002; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-dose-reduction-neutropenia",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "quoted",
+      "quote": "[Col: Lenalidomide] Neutropenia | [Col: <65 years(n = 97)a] 33 (34.0) | [Col: ≥65 to <75 years(n = 98)] 31 (31.6) | [Col: ≥75 years(n = 91)] 23 (25.3)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-dose-reduction-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "quoted",
+      "quote": "[Col: Lenalidomide] Thrombocytopenia | [Col: <65 years(n = 97)a] 13 (13.4)§ | [Col: ≥65 to <75 years(n = 98)] 20 (20.4) | [Col: ≥75 years(n = 91)] 27 (29.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-dose-reduction-thrombocytopenia-rd-75-vs-young",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "quoted",
+      "quote": "Dose reductions due to thrombocytopenia were more common in the ≥75 years group compared with the <65 years group (p = 0.008; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-dose-reduction-neutropenia-and-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "quoted",
+      "quote": "[Col: Lenalidomide] Neutropenia and thrombocytopenia | [Col: <65 years(n = 97)a] 6 (6.2) | [Col: ≥65 to <75 years(n = 98)] 8 (8.2) | [Col: ≥75 years(n = 91)] 9 (9.9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-treatment-discontinuation-any-aes",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "[Col: Lenalidomide] Any AEs | [Col: <65 years(n = 97)a] 8 (8.2)¶ | [Col: ≥65 to <75 years(n = 98)] 17 (17.3) | [Col: ≥75 years(n = 91)] 18 (19.8)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-treatment-discontinuation-ae-rd-75-vs-young",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "More patients discontinued due to AEs in the ≥75 years group compared with the <65 years group (19.8 vs. 8.2%; p = 0.033; Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-treatment-discontinuation-lack-of-effect",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "[Col: Lenalidomide] Lack of therapeutic effect | [Col: <65 years(n = 97)a] 14 (14.4) | [Col: ≥65 to <75 years(n = 98)] 12 (12.2) | [Col: ≥75 years(n = 91)] 10 (11.0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-rbc-ti-26-weeks",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "[Col: Response] RBC-TI ≥26 weeks, n (%) | [Col: <65 years(n = 97)a] 54 (55.7) | [Col: ≥65 to <75 years(n = 98)] 53 (54.1) | [Col: ≥75 years(n = 91)] 41 (45.1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-median-time-to-rbc-ti",
+      "field": "endpointCode",
+      "value": "time-to-response",
+      "basis": "inferred",
+      "quote": "[Col: Response] Median time to RBC-TI ≥26 weeks, weeks (range)b | [Col: <65 years(n = 97)a] 2.48 (1.49–NE) | [Col: ≥65 to <75 years(n = 98)] 2.48 (1.36–NE) | [Col: ≥75 years(n = 91)] 7.80 (2.15–NE)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-median-duration-of-rbc-ti",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "inferred",
+      "quote": "[Col: Response] Median duration of RBC-TI ≥26 weeks, years (range)b | [Col: <65 years(n = 97)a] 4.60 (2.31–NE) | [Col: ≥65 to <75 years(n = 98)] 3.19 (1.74–NE) | [Col: ≥75 years(n = 91)] 2.19 (1.20–NE)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cytogenetic-response-major-plus-minor",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "[Col: Response] Major + minor | [Col: <65 years(n = 97)a] 32/71 (45.1)‡ | [Col: ≥65 to <75 years(n = 98)] 38/58 (65.5) | [Col: ≥75 years(n = 91)] 33/52 (63.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cytogenetic-response-rd-65-75-vs-young",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Cytogenetic response rates (major + minor responses) were significantly higher in the ≥65 to <75 years (65.5%; p = 0.022) and ≥75 years groups (63.5%; p = 0.047) than in the <65 years group (45.1%; Table 3)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cytogenetic-response-rd-75-vs-young",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Cytogenetic response rates (major + minor responses) were significantly higher in the ≥65 to <75 years (65.5%; p = 0.022) and ≥75 years groups (63.5%; p = 0.047) than in the <65 years group (45.1%; Table 3)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-patients-with-at-least-1-ae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Patients with ≥1 AE | [Col: <65 years(n = 97)a] 91 (93.8) | [Col: ≥65 to <75 years(n = 98)] 95 (96.9) | [Col: ≥75 years(n = 91)] 89 (97.8)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Neutropenia | [Col: <65 years(n = 97)a] 73 (75.3) | [Col: ≥65 to <75 years(n = 98)] 75 (76.5)† | [Col: ≥75 years(n = 91)] 57 (62.6)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-neutropenia-rd-65-75-vs-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "However, the incidence of grade 3–4 neutropenia was significantly lower in patients aged ≥75 years than in patients aged ≥65 to <75 years (p = 0.041)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Thrombocytopenia | [Col: <65 years(n = 97)a] 37 (38.1)‡ | [Col: ≥65 to <75 years(n = 98)] 58 (59.2) | [Col: ≥75 years(n = 91)] 51 (56.0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-thrombocytopenia-rd-young-vs-65-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "The incidence of grade 3–4 thrombocytopenia was significantly lower in patients aged <65 years than in patients aged ≥65 to <75 years (p = 0.004) and ≥75 years (p = 0.019)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-thrombocytopenia-rd-young-vs-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "The incidence of grade 3–4 thrombocytopenia was significantly lower in patients aged <65 years than in patients aged ≥65 to <75 years (p = 0.004) and ≥75 years (p = 0.019)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Anemia | [Col: <65 years(n = 97)a] 9 (9.3) | [Col: ≥65 to <75 years(n = 98)] 12 (12.2) | [Col: ≥75 years(n = 91)] 14 (15.4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-leukopenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Leukopenia | [Col: <65 years(n = 97)a] 9 (9.3) | [Col: ≥65 to <75 years(n = 98)] 9 (9.2) | [Col: ≥75 years(n = 91)] 15 (16.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-pneumonia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Pneumonia | [Col: <65 years(n = 97)a] 4 (4.1) | [Col: ≥65 to <75 years(n = 98)] 10 (10.2) | [Col: ≥75 years(n = 91)] 9 (9.9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-fatigue",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Fatigue | [Col: <65 years(n = 97)a] 1 (1.0)§ | [Col: ≥65 to <75 years(n = 98)] 8 (8.2) | [Col: ≥75 years(n = 91)] 3 (3.3)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-fatigue-rd-young-vs-65-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "AE adverse event † p = 0.041 vs. ≥75 years; ‡ p = 0.004 vs. ≥65 to <75 years; p = 0.019 vs. ≥75 years; § p = 0.035 vs. ≥65 to <75 years; ¶ p = 0.025 vs. ≥75 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-dyspnea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Dyspnea | [Col: <65 years(n = 97)a] 2 (2.1) | [Col: ≥65 to <75 years(n = 98)] 4 (4.1) | [Col: ≥75 years(n = 91)] 7 (7.7)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-febrile-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Febrile neutropenia | [Col: <65 years(n = 97)a] 7 (7.2) | [Col: ≥65 to <75 years(n = 98)] 5 (5.1) | [Col: ≥75 years(n = 91)] 3 (3.3)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-deep-vein-thrombosis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Deep vein thrombosis | [Col: <65 years(n = 97)a] 2 (2.1) | [Col: ≥65 to <75 years(n = 98)] 7 (7.1) | [Col: ≥75 years(n = 91)] 3 (3.3)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-diarrhea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Diarrhea | [Col: <65 years(n = 97)a] 6 (6.2) | [Col: ≥65 to <75 years(n = 98)] 7 (7.1) | [Col: ≥75 years(n = 91)] 5 (5.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-hypokalemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Hypokalemia | [Col: <65 years(n = 97)a] 4 (4.1) | [Col: ≥65 to <75 years(n = 98)] 1 (1.0) | [Col: ≥75 years(n = 91)] 6 (6.6)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-cardiac-failure-congestive",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Cardiac failure congestive | [Col: <65 years(n = 97)a] 0¶ | [Col: ≥65 to <75 years(n = 98)] 2 (2.0) | [Col: ≥75 years(n = 91)] 5 (5.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-cardiac-failure-rd-young-vs-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "AE adverse event † p = 0.041 vs. ≥75 years; ‡ p = 0.004 vs. ≥65 to <75 years; p = 0.019 vs. ≥75 years; § p = 0.035 vs. ≥65 to <75 years; ¶ p = 0.025 vs. ≥75 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-fall",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Fall | [Col: <65 years(n = 97)a] 0¶ | [Col: ≥65 to <75 years(n = 98)] 1 (1.0) | [Col: ≥75 years(n = 91)] 5 (5.5)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-fall-rd-young-vs-75",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "AE adverse event † p = 0.041 vs. ≥75 years; ‡ p = 0.004 vs. ≥65 to <75 years; p = 0.019 vs. ≥75 years; § p = 0.035 vs. ≥65 to <75 years; ¶ p = 0.025 vs. ≥75 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-alanine-aminotransferase-increased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Alanine aminotransferase increased | [Col: <65 years(n = 97)a] 5 (5.2) | [Col: ≥65 to <75 years(n = 98)] 2 (2.0) | [Col: ≥75 years(n = 91)] 2 (2.2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-grade-3-4-rash",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: AE, n (%)] Rash | [Col: <65 years(n = 97)a] 4 (4.1) | [Col: ≥65 to <75 years(n = 98)] 5 (5.1) | [Col: ≥75 years(n = 91)] 4 (4.4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cumulative-aml-rd-75-vs-65-75",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "The cumulative incidence of AML was significantly lower in the ≥75 years group than in the ≥65 to <75 years (p = 0.010) and <65 years age groups (p = 0.006; Fig. 1a)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-cumulative-aml-rd-75-vs-young",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "The cumulative incidence of AML was significantly lower in the ≥75 years group than in the ≥65 to <75 years (p = 0.010) and <65 years age groups (p = 0.006; Fig. 1a)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-aml-after-failure-rd-75-vs-65-75",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "Similarly, the incidence of AML after treatment failure was significantly lower in the ≥75 years group than in the ≥65 to <75 years (p = 0.006) and <65 years groups (p = 0.022; Fig. 1b)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-aml-after-failure-rd-75-vs-young",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "Similarly, the incidence of AML after treatment failure was significantly lower in the ≥75 years group than in the ≥65 to <75 years (p = 0.006) and <65 years groups (p = 0.022; Fig. 1b)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28651604-overall-survival-median-by-age",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median OS was 4.87 years (95% confidence interval [CI], 3.58–not estimable), 3.46 years (95% CI, 2.31–4.27), and 2.40 years (95% CI, 2.04–3.22) in the <65 years, ≥65 to <75 years, and ≥75 years groups, respectively (p = 0.001; Fig. 2)."
+    }
+  ]
+}

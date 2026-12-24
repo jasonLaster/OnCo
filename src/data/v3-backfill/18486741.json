@@ -1,0 +1,260 @@
+{
+  "pmid": "18486741",
+  "pmcid": "PMC2431123",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-all-cause-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "At the time of analysis, 393 (96%) patients had died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-mesothelioma-deaths",
+      "field": "endpointCode",
+      "value": "cancer-mortality",
+      "basis": "inferred",
+      "quote": "The cause of death was reported to be mesothelioma in 365 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-treatment-related-death",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "One patient in the ASC plus vinorelbine group was considered to have had a treatment-related death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-treatment-contributory-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "treatment was regarded as a contributory factor in a further three patients in the ASC plus MVP group and nine in the ASC plus vinorelbine group"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-alive-more-than-four-years",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Five patients (three ASC plus MVP, two ASC plus vinorelbine) were still alive more than 4 years after randomisation."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-alive-more-than-four-years",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "were still alive more than 4 years after randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-survivor-follow-up",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 36.4,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "the median follow-up of the 16 survivors was 36·4 months (IQR 13·2–50·2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-combined-chemotherapy",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-combined-chemotherapy",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-combined-chemotherapy",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Figure 4 shows the overall survival for ASC plus chemotherapy versus ASC alone."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-combined-chemotherapy",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-combined-chemotherapy",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-combined-chemotherapy",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "the estimated median survival was 7·6 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-one-year-combined-chemotherapy",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-one-year-combined-chemotherapy",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-one-year-combined-chemotherapy",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "29% of patients were alive at 1 year"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "patients in the ASC plus vinorelbine group had a longer overall survival"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-18486741-os-hr-vinorelbine",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "In exploratory analyses (figure 4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-vinorelbine",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-vinorelbine",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-median-vinorelbine",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "a 2-month absolute increase in median survival"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-18486741-os-median-vinorelbine",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "In exploratory analyses (figure 4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-mvp",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-mvp",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-mvp",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "no evidence of a benefit with ASC plus MVP (HR 0·99 [0·78–1·27]; p=0·95)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-18486741-os-hr-mvp",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "In exploratory analyses (figure 4)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine-vs-mvp",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Analysis was by intention to treat."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine-vs-mvp",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Duration of survival was calculated from the date of randomisation to the date of death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-18486741-os-hr-vinorelbine-vs-mvp",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "A comparison of the two chemotherapy groups directly gave an HR of 0·77"
+    }
+  ]
+}

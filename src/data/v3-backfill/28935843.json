@@ -1,0 +1,704 @@
+{
+  "pmid": "28935843",
+  "pmcid": "PMC5664395",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-treatment-stop-before-cycle8",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinued study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-treatment-stop-ae-before-cycle8",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "because of AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-study-withdrawal-death",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "because of death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-treatment-period-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "completed the treatment period"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-exposure-duration",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-exposure-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "duration of rituximab exposure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eight-rituximab-cycles",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eight-rituximab-cycles",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "received eight rituximab cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-chop-exposure-duration",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-chop-exposure-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "durations of CHOP exposure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-six-chop-cycles",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "received six, seven, and eight CHOP cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-seven-chop-cycles",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "received six, seven, and eight CHOP cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eight-chop-cycles",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "received six, seven, and eight CHOP cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eoi-crcru-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eoi-crcru-itt",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eoi-crcru-randomized",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-eoi-crcru-eight-cycles",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-overall-response-rate",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "overall response rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pr-rate-itt",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "Partial response (PR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pd-rate-itt",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "progressive disease (PD)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-pfs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 35 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-efs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-efs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 35 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-efs",
+      "field": "endpointCode",
+      "value": "efs",
+      "basis": "inferred",
+      "quote": "EFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-dfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-dfs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 35 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "DFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-os",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-os",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 35 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-deaths-final-lock",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "had died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-no-progression-final-lock",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-efs-no-event-final-lock",
+      "field": "endpointCode",
+      "value": "efs",
+      "basis": "inferred",
+      "quote": "EFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-24-month",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-crcru-subgroup-low-intermediate-ipi",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-crcru-subgroup-low-intermediate-ipi",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-crcru-subgroup-age-60-plus",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-crcru-subgroup-age-60-plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-subgroup-age-60-plus",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-pfs-subgroup-age-60-plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-subgroup-low-intermediate-ipi",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-pfs-subgroup-low-intermediate-ipi",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-events-chop14",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-pfs-events-chop14",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pfs-events-low-bsa",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "progressed, relapsed or died"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-pfs-events-low-bsa",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-efs-events-low-bsa",
+      "field": "endpointCode",
+      "value": "efs",
+      "basis": "inferred",
+      "quote": "experienced an event"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-efs-events-low-bsa",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade2-3-aes-pooled",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade2-3-aes-pooled",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade3-plus-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "AE of grade ≥3"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-arr-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "ARRs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-arr-grade3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "ARR of grade ≥3"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-injection-site-pain-grade3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "injection site pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-any-sae",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "SAE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-fn-sae",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "FN as an SAE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-fn-grade3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "grade 3/4 FN"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-discontinuation-ae",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-discontinuation-ae",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinued rituximab treatment because of AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-infection-discontinuation-all-cycles",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-infection-discontinuation-all-cycles",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "infections and infestations"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-discontinuation-ae-cycle2-plus",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuation rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-infection-discontinuation-cycle2-plus",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "infection and infestation rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-interruption-delay-ae",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rituximab-interruption-delay-ae",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "interruption/delay"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-neutropenia-interruption-delay",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-fn-interruption-delay",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "FN"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-pneumonia-interruption-delay",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "pneumonia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-neutrophil-count-decreased-interruption-delay",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "neutrophil count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-wbc-count-decreased-interruption-delay",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "white blood cell count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade5-teae-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "Death due to treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade5-infections-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "infections and infestations"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade5-cardiac-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "cardiac disorders"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-grade5-respiratory-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "respiratory, thoracic, and mediastinal disorders"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rasq-satisfaction-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "RASQ"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rasq-adl-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "RASQ"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rasq-convenience-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "RASQ"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-rasq-time-just-right-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "RASQ"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-sc-preference-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "preference for SC over IV"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-ctsq-scores-cycle7",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "CTSQ"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-overall-fn-incidence",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "FN"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28935843-chop14-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "received CHOP-14"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28935843-chop14-receipt",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "these analyses were exploratory only"
+    }
+  ]
+}

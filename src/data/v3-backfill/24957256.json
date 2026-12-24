@@ -1,0 +1,216 @@
+{
+  "pmid": "24957256",
+  "pmcid": "PMC4511071",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-double-blind-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "During the double-blind period, 38 patients (29 %) in the placebo group and 7 (11 %) patients in the regorafenib group discontinued study treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-combined-baseline-eq5d-mean",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "From the combined data set, the mean EQ-5D index score at baseline (day 1 of cycle 1) was 0.769 (SD 0.226)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t1-regorafenib-baseline-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Group] Regorafenib 160 mg + best supportive care (BSC) | [Col: Baseline EQ-5D index / n] 122 | [Col: Baseline EQ-5D index / Mean] 0.779 | [Col: Baseline EQ-5D index / SD] 0.240 | [Col: Baseline EQ-5D index / p] 0.437"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t1-placebo-baseline-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Group] Placebo + BSC | [Col: Baseline EQ-5D index / n] 60 | [Col: Baseline EQ-5D index / Mean] 0.751 | [Col: Baseline EQ-5D index / SD] 0.195"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t1-third-line-baseline-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Group] Third line | [Col: Baseline EQ-5D index / n] 100 | [Col: Baseline EQ-5D index / Mean] 0.755 | [Col: Baseline EQ-5D index / SD] 0.232 | [Col: Baseline EQ-5D index / p] 0.352"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-24957256-t1-third-line-baseline-utility",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified at randomization according to (1) whether study treatment represented either third-line or fourth-line treatment (or beyond), and (2) geographic region (Asia vs. the rest of the world)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t1-fourth-line-baseline-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Group] Fourth line and beyond | [Col: Baseline EQ-5D index / n] 82 | [Col: Baseline EQ-5D index / Mean] 0.787 | [Col: Baseline EQ-5D index / SD] 0.219"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-24957256-t1-fourth-line-baseline-utility",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified at randomization according to (1) whether study treatment represented either third-line or fourth-line treatment (or beyond), and (2) geographic region (Asia vs. the rest of the world)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t1-no-progression-baseline-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Group] No | [Col: Baseline EQ-5D index / n] 51 | [Col: Baseline EQ-5D index / Mean] 0.793 | [Col: Baseline EQ-5D index / SD] 0.232 | [Col: Baseline EQ-5D index / p] 0.380"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t2-p00-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "P0.0 (first progression-free state)a | [Col: n] 77 | [Col: Mean] 0.767 | [Col: SD] 0.221 | [Col: SEM] 0.025"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t2-p11-utility",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "P1.1 (first post-progression state)b | [Col: n] 77 | [Col: Mean] 0.647 | [Col: SD] 0.343 | [Col: SEM] 0.039 | [Col: p] 0.001"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-paired-post-progression-utility-difference",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Mean baseline utility was 0.767 (SD 0.221) with no significant between-group differences for active treatment and BSC. The first post-progression health state was 0.647 (SD 0.343), suggesting significantly impaired health-related quality of life after confirmed disease progression showed a decrease of −0.120 (paired samples t test, p = 0.001)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-p10-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P1.0 (at progression) | [Col: Estimate] −0.032 | [Col: SE] 0.028 | [Col: df] 708 | [Col: t] −1.121 | [Col: Significance] 0.262 | [Col: 95 % CI of estimate / Lower] −0.087 | [Col: 95 % CI of estimate / Upper] 0.024"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-p1n-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P1.n (post-first progression) | [Col: Estimate] −0.034 | [Col: SE] 0.022 | [Col: df] 740 | [Col: t] −1.526 | [Col: Significance] 0.127 | [Col: 95 % CI of estimate / Lower] −0.077 | [Col: 95 % CI of estimate / Upper] 0.010"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-p2-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P2 (post-second progression) | [Col: Estimate] −0.182 | [Col: SE] 0.061 | [Col: df] 698 | [Col: t] −2.962 | [Col: Significance] 0.003 | [Col: 95 % CI of estimate / Lower] −0.302 | [Col: 95 % CI of estimate / Upper] −0.061"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-cycle-number-effect",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] Cycle number | [Col: Estimate] −0.003 | [Col: SE] 0.003 | [Col: df] 696 | [Col: t] −0.952 | [Col: Significance] 0.341 | [Col: 95 % CI of estimate / Lower] −0.009 | [Col: 95 % CI of estimate / Upper] 0.003"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-placebo-vs-regorafenib",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] Placebo + BSC | [Col: Estimate] 0.037 | [Col: SE] 0.031 | [Col: df] 335 | [Col: t] 1.194 | [Col: Significance] 0.233 | [Col: 95 % CI of estimate / Lower] −0.024 | [Col: 95 % CI of estimate / Upper] 0.097"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t3-off-treatment-vs-regorafenib",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] Off-treatment | [Col: Estimate] −0.013 | [Col: SE] 0.039 | [Col: df] 647 | [Col: t] −0.321 | [Col: Significance] 0.749 | [Col: 95 % CI of estimate / Lower] −0.090 | [Col: 95 % CI of estimate / Upper] 0.065"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t4-p10-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P1.0 (at progression) | [Col: Estimate] −0.034 | [Col: SE] 0.028 | [Col: df] 708 | [Col: t] −1.237 | [Col: Significance] 0.216 | [Col: 95 % CI of estimate / Lower] −0.089 | [Col: 95 % CI of estimate / Upper] 0.020"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t4-p1n-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P1.n (post-first progression) | [Col: Estimate] −0.041 | [Col: SE] 0.021 | [Col: df] 715 | [Col: t] −1.958 | [Col: Significance] 0.051 | [Col: 95 % CI of estimate / Lower] −0.082 | [Col: 95 % CI of estimate / Upper] 0.000"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t4-p2-vs-p0",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Parameter] P2 (post-second progression) | [Col: Estimate] −0.231 | [Col: SE] 0.050 | [Col: df] 695 | [Col: t] −4.651 | [Col: Significance] 0.000 | [Col: 95 % CI of estimate / Lower] −0.328 | [Col: 95 % CI of estimate / Upper] −0.133"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t5-p0-marginal-mean",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Disease status] P0 (progression free) | [Col: Mean] 0.743 | [Col: SE] 0.016 | [Col: df] 206 | [Col: 95 % CI of mean / Lower] 0.712 | [Col: 95 % CI of mean / Upper] 0.775"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t5-p10-marginal-mean",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Disease status] P1.0 (at progression) | [Col: Mean] 0.709 | [Col: SE] 0.029 | [Col: df] 755 | [Col: 95 % CI of mean / Lower] 0.652 | [Col: 95 % CI of mean / Upper] 0.767"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t5-p1n-marginal-mean",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Disease status] P1.n (post-first progression) | [Col: Mean] 0.703 | [Col: SE] 0.023 | [Col: df] 575 | [Col: 95 % CI of mean / Lower] 0.657 | [Col: 95 % CI of mean / Upper] 0.748"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-t5-p2-marginal-mean",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "[Col: Disease status] P2 (post-second progression) | [Col: Mean] 0.513 | [Col: SE] 0.051 | [Col: df] 769 | [Col: 95 % CI of mean / Lower] 0.414 | [Col: 95 % CI of mean / Upper] 0.612"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24957256-grid-pfs-qualitative",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The clinical trial investigation of regorafenib for GIST demonstrated significantly improved progression-free survival compared with BSC [18]."
+    }
+  ]
+}

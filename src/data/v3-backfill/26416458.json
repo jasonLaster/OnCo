@@ -1,0 +1,308 @@
+{
+  "pmid": "26416458",
+  "pmcid": "PMC4741822",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-first-line-gemcitabine-by-kras",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "All patients received platinum-doublet chemotherapy in the first-line setting with higher percentage of wild-type KRAS tumor patients receiving gemcitabine (57.1%) as compared to mutated tumor patients (37.9%)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-first-line-pemetrexed-by-kras",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "The latter received pemetrexed in a higher (50.0%) percentage compared to wild-type (30.4%)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-first-line-vinorelbine-by-kras",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Vinorelbine option was less frequent but homogenously administered (12.5% and 12.1% in wild-type and mutated tumor patients respectively)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-second-line-docetaxel-by-kras",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "In particular, 52.4% and 56.7% of wild-type and mutated patients respectively were further treated with docetaxel in second-line treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-second-line-erlotinib-by-kras",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "On the other hand, 47.6% of wild-type and 43.3% of mutated patients received erlotinib."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-no-third-line-by-kras",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "Among the randomized patients a higher percentage of patients with KRAS mutant tumor did not reach the third-line treatment (76.7%) compared to wild-type (54.3%) (P = 0.028)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-median-follow-up",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 52.5,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 52.5 months (95%Confidence Interval [CI] 42.0-64.7), 225 patients had progressed or died and 202 had died."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-progressed-or-died-count",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 52.5,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 52.5 months (95%Confidence Interval [CI] 42.0-64.7), 225 patients had progressed or died and 202 had died."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-deaths-count",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 52.5,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 52.5 months (95%Confidence Interval [CI] 42.0-64.7), 225 patients had progressed or died and 202 had died."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-deaths-count",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "After a median follow-up of 52.5 months (95%Confidence Interval [CI] 42.0-64.7), 225 patients had progressed or died and 202 had died."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-abstract-os-medians",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-abstract-os-medians",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-medians-and-unadjusted-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-medians-and-unadjusted-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-adjusted-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-adjusted-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-g13-os-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-g13-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The 4 patients harboring G13 KRAS mutations showed a median OS of 9.0 months."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-ecog-ps-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-ecog-ps-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "ECOG-PS (HR = 1.79, 95%CI: 1.41-2.27 P < 0.001), sex (HR = 0.65, 95%CI: 0.47-0.89 P = 0.007) and tumor stage (HR = 1.18, 95%CI: 1.02-1.37 P = 0.024) were clinical factors significantly associated with OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-sex-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-sex-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "ECOG-PS (HR = 1.79, 95%CI: 1.41-2.27 P < 0.001), sex (HR = 0.65, 95%CI: 0.47-0.89 P = 0.007) and tumor stage (HR = 1.18, 95%CI: 1.02-1.37 P = 0.024) were clinical factors significantly associated with OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-tumor-stage-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The primary endpoint was OS defined as the time from the day of first-line treatment start to the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-os-tumor-stage-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "ECOG-PS (HR = 1.79, 95%CI: 1.41-2.27 P < 0.001), sex (HR = 0.65, 95%CI: 0.47-0.89 P = 0.007) and tumor stage (HR = 1.18, 95%CI: 1.02-1.37 P = 0.024) were clinical factors significantly associated with OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-medians-and-unadjusted-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-medians-and-unadjusted-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-adjusted-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-adjusted-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-g13-pfs-median",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-g13-pfs-median",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Patients with G13 KRAS mutant tumor showed a median PFS of 3.9 months."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-histology-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-histology-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Tumor histology (HR = 0.70, 95%CI: 0.51-0.97 P = 0.033), ECOG-PS (HR = 1.53, 95%CI: 1.23-1.90 P < .001), and tumor stage (HR = 1.29, 95%CI: 1.11-1.48 P = 0.001) were statistically correlated with PFS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-ecog-ps-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-ecog-ps-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Tumor histology (HR = 0.70, 95%CI: 0.51-0.97 P = 0.033), ECOG-PS (HR = 1.53, 95%CI: 1.23-1.90 P < .001), and tumor stage (HR = 1.29, 95%CI: 1.11-1.48 P = 0.001) were statistically correlated with PFS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-tumor-stage-hr",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "The secondary endpoint was PFS defined as the time from the day of first-line treatment start up to the date of first progression or death from any cause, whichever came first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26416458-pfs-tumor-stage-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Tumor histology (HR = 0.70, 95%CI: 0.51-0.97 P = 0.033), ECOG-PS (HR = 1.53, 95%CI: 1.23-1.90 P < .001), and tumor stage (HR = 1.29, 95%CI: 1.11-1.48 P = 0.001) were statistically correlated with PFS."
+    }
+  ]
+}

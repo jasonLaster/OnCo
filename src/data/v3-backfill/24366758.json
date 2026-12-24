@@ -1,0 +1,408 @@
+{
+  "pmid": "24366758",
+  "pmcid": "PMC3895196",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-itt-median-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "The overall survival and progression-free survival were calculated on the basis of an intent-to-treat analysis, and response rates were calculated on the basis of the per-protocol set (Fig. 1)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-itt-median-hr",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 11.4,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up of intent-to-treat group (ITT) was 11.4 months (inter-quartile range 6.21–21.2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-itt-median-hr",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "The primary end point was overall survival, defined as the interval between enrollment and death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-itt-median-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The primary end point was overall survival, defined as the interval between enrollment and death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pfs-itt-median-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "The overall survival and progression-free survival were calculated on the basis of an intent-to-treat analysis, and response rates were calculated on the basis of the per-protocol set (Fig. 1)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pfs-itt-median-hr",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 11.4,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up of intent-to-treat group (ITT) was 11.4 months (inter-quartile range 6.21–21.2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pfs-itt-median-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "Progression-free survival also differed significantly"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-deaths-itt-followup",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "Of 635 cases, 582 died, 36 were still alive, and 17 were lost to follow-up."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-cr-per-protocol-measurable",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "The response rate was calculated on the basis of the 480 (77.3 %) of the 621 patients in the per-protocol set."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-cr-per-protocol-measurable",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "complete response, 3"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pr-per-protocol-measurable",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "The response rate was calculated on the basis of the 480 (77.3 %) of the 621 patients in the per-protocol set."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pr-per-protocol-measurable",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "partial response, 89"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-measurable-subgroup",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "The primary end point was overall survival, defined as the interval between enrollment and death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-measurable-subgroup",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival between the docetaxel plus S-1 group"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-24366758-os-measurable-subgroup",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "In our pre-planned subgroup analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-nonmeasurable-subgroup",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "The primary end point was overall survival, defined as the interval between enrollment and death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-nonmeasurable-subgroup",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "the overall survival was significantly longer"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-24366758-os-nonmeasurable-subgroup",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "In our pre-planned subgroup analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-pfs-measurable-subgroup",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "progression-free survival was significantly better"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-24366758-pfs-measurable-subgroup",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "For pre-stratified measurable tumors"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-ps0-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-ps1-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-no-lymph-node-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-lymph-node-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-japanese-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-os-subgroup-korean-qualitative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "showed significantly better overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-any-grade3",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Any"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-leukopenia-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Leukopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-neutropenia-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-platelets-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Platelets"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-hemoglobin-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Hemoglobin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-ast-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] AST"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-alt-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] ALT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-bilirubin-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Bilirubin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-creatinine-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Creatinine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-nausea-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-vomiting-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-diarrhea-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-stomatitis-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-anorexia-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-fatigue-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-rash-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Rash"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-ae-febrile-neutropenia-grade3",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "[Col: Adverse event] Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-treatment-related-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "There were two treatment-related deaths in the docetaxel plus S-1 group (0.6 %)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-rdi-docetaxel",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "The median relative dose intensity was 80.4 % for docetaxel"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-rdi-s1",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "The median relative dose intensity was 80.4 % for docetaxel and 76.0 % for S-1"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-second-line-after-withdrawal",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "quoted",
+      "quote": "second-line therapy was given to 69.7 %"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-second-line-japanese-regimens",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "79 % were given irinotecan, cisplatin, or taxanes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-24366758-second-line-korean-receipt",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "60 % of Korean patients who received second-line chemotherapy"
+    }
+  ]
+}

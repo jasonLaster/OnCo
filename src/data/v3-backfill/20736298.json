@@ -1,0 +1,496 @@
+{
+  "pmid": "20736298",
+  "pmcid": "PMC3228041",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-prior-updated-ttp",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP (defined as time from randomization to disease progression or death resulting from breast cancer)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-prior-updated-ttp",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "TTP, the primary endpoint"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-prior-updated-os",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-prior-updated-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "analysis of OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-itt-median-os",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-itt-median-os",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-itt-median-os",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-itt-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS times"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-408-median-os",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-408-median-os",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-408-median-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "An analysis of OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-adjusted-os-cox",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-adjusted-os-cox",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-adjusted-os-cox",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "lower risk for death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-excluding-crossover",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-excluding-crossover",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS times"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-censoring-at-crossover",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-censoring-at-crossover",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS times"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-crossover-effect",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-crossover-effect",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-crossover-effect",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "risk for death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-time-dependent-treatment-effect",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-time-dependent-treatment-effect",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-time-dependent-treatment-effect",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "lower risk for death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-adjusted-prognostic-crossover",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-adjusted-prognostic-crossover",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-os-adjusted-prognostic-crossover",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "survival benefit"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-one-prior-trastuzumab-ttp",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP (defined as time from randomization to disease progression or death resulting from breast cancer)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-one-prior-trastuzumab-ttp",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "median TTP"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20736298-one-prior-trastuzumab-ttp",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory subgroup analyses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-one-prior-trastuzumab-os",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-one-prior-trastuzumab-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS times"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20736298-one-prior-trastuzumab-os",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory subgroup analyses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-ttp",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP (defined as time from randomization to disease progression or death resulting from breast cancer)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-ttp",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "median TTP"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-ttp",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory subgroup analyses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-os",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "time from randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS times"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20736298-multiple-prior-trastuzumab-os",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory subgroup analyses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-cause-mortality-overall",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "quoted",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-cause-mortality-overall",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "340 (83%) of the 408 patients had died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-cause-mortality-by-arm",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "inferred",
+      "quote": "As of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-all-cause-mortality-by-arm",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "patients had died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-crossover-rate",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "crossed over to combination therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-crossover-total",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "crossed over to the combination arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-total",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "quoted",
+      "quote": "data cutoff of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-total",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "severe adverse events (SAEs)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-by-treatment",
+      "field": "dataCut",
+      "value": "2008-10-01",
+      "basis": "quoted",
+      "quote": "data cutoff of October 1, 2008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-by-treatment",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "severe adverse events (SAEs)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-deaths-overall",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "deaths resulted from SAEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-deaths-combination",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "four patients died as a result of the following SAEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-additional-deaths-combination",
+      "field": "endpointCode",
+      "value": "cancer-mortality",
+      "basis": "inferred",
+      "quote": "related to disease progression and central nervous system metastases"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-sae-deaths-monotherapy",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "six patients died from the following nine SAEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-decrease-overall",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "decreased left ventricular ejection fraction (LVEF)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-protocol-defined-grade-3-4",
+      "field": "endpointCode",
+      "value": "cardiac-event",
+      "basis": "quoted",
+      "quote": "grade 3 or 4 left ventricular systolic dysfunction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-asymptomatic",
+      "field": "endpointCode",
+      "value": "cardiac-event",
+      "basis": "inferred",
+      "quote": "all eight patients were reported as asymptomatic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-crossover-two-events",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "two LVEF decrease events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-mean-age",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "protocol-specific serious definition"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-mean-time-to-onset",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "mean time to onset of decrease in LVEF"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-lvef-mean-nadir-decline",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "mean nadir absolute decline in LVEF"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20736298-serious-hepatobiliary-events",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "serious hepatobiliary events"
+    }
+  ]
+}

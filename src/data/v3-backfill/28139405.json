@@ -1,0 +1,556 @@
+{
+  "pmid": "28139405",
+  "pmcid": "PMC5589180",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-overall",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Efficacy analyses were performed in the intent-to-treat population including all randomised patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-overall",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 14,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median (Q1, Q3) follow-up duration for PFS was 14 (7, 18) months."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-overall",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-overall",
+      "field": "dataCut",
+      "value": "2015-10-07",
+      "basis": "quoted",
+      "quote": "Updated data are presented in this manuscript with a cutoff date of 07 October 2015."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-overall",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "The primary endpoint was PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-sensitivity-ae-discontinuations",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-sensitivity-ae-discontinuations",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "median PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-neither-del17p-tp53",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-neither-del17p-tp53",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-pfs-neither-del17p-tp53",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A prespecified analysis of patient subgroups favored the idelalisib arm, including patients with high-risk features."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-del17p-tp53mut",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-del17p-tp53mut",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-pfs-del17p-tp53mut",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A prespecified analysis of patient subgroups favored the idelalisib arm, including patients with high-risk features."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-del17p-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-del17p-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PFS HR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-pfs-del17p-hr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A prespecified analysis of patient subgroups favored the idelalisib arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-unmutated-ighv",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-unmutated-ighv",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Median PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-pfs-unmutated-ighv",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "Overall survival in prespecified subgroups is presented in Fig. 2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-mutated-ighv",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "PFS, defined as the interval from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pfs-mutated-ighv",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-pfs-mutated-ighv",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "Overall survival in prespecified subgroups is presented in Fig. 2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "In the ITT population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-hr",
+      "field": "dataCut",
+      "value": "2015-10-07",
+      "basis": "inferred",
+      "quote": "Updated data are presented in this manuscript with a cutoff date of 07 October 2015."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "improvement in OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-median-idelalisib",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-overall-median-idelalisib",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-del17p",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-del17p",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-os-del17p",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A prespecified analysis of patient subgroups favored the idelalisib arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-unmutated-ighv",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-unmutated-ighv",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-os-unmutated-ighv",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "Overall survival in prespecified subgroups is presented in Fig. 2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-mutated-ighv",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-mutated-ighv",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-os-mutated-ighv",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "Overall survival in prespecified subgroups is presented in Fig. 2D."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-discontinued-ae",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-discontinued-ae",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median (95% CI) OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-discontinued-pd",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "overall survival (OS, the interval from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-os-discontinued-pd",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "months in patients who discontinued due to PD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-all-cause-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "patients died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-overall-prose",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Efficacy analyses were performed in the intent-to-treat population including all randomised patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-overall-prose",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Overall response rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-absolute-difference",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORRs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-overall-table",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Overall response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-overall",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "CR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cri-overall",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "CRi"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-pr-overall",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "PR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-unconfirmed-bone-marrow",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "met criteria for CR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-lymph-node-response-overall-table",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥50% reduction in lymph nodes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-dor-overall",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "Duration of response, months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-spleen-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Organomegaly response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-liver-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Organomegaly response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-hemoglobin-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Hematologic response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-neutrophil-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Hematologic response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-platelet-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Hematologic response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-del17p",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28139405-orr-del17p",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A prespecified analysis of patient subgroups favored the idelalisib arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-no17p-idelalisib",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "123 (73)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-orr-no17p-placebo",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "85 (50)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-or-no17p",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Odds ratio for overall response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-del17p-idelalisib",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "/ 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-del17p-placebo",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "/ 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-no17p-idelalisib",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "/ 3 (2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-cr-no17p-placebo",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "/ 0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-or-unmutated-ighv",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Odds ratio for overall response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28139405-or-mutated-ighv",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Odds ratio for overall response"
+    }
+  ]
+}

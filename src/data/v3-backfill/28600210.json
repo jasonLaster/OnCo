@@ -1,0 +1,868 @@
+{
+  "pmid": "28600210",
+  "pmcid": "PMC5489700",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-treatment-completion-all-eight-cycles",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "quoted",
+      "quote": "received all eight cycles of allocated treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-epirubicin-dose-density",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "actual fraction of the intended dose density"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-relative-dose-intensity-cycles-5-8",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "relative dose intensity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-accelerated-vs-standard",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "intention-to-treat population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-accelerated-vs-standard",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 85.6,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up in patients was 85·6 months (IQR 80·6–95·9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-accelerated-vs-standard",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation to first invasive relapse or breast cancer death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-accelerated-vs-standard",
+      "field": "dataCut",
+      "value": "2015-08-25",
+      "basis": "quoted",
+      "quote": "database frozen on Aug 25, 2015"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-accelerated-vs-standard",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "time to tumour recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-pp-noninferiority",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "per-protocol population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-pp-noninferiority",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation to first invasive relapse or breast cancer death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-pp-noninferiority",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "TTR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-itt-noninferiority",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "intention-to-treat population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-itt-noninferiority",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-hr-capecitabine-vs-cmf-itt-noninferiority",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "TTR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-adjusted-hr-accelerated",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-adjusted-hr-accelerated",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "TTR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-adjusted-hr-capecitabine",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-adjusted-hr-capecitabine",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "TTR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-3-year-standard-accelerated",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-3-year-standard-accelerated",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "free from TTR events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-5-year-standard-accelerated",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-5-year-standard-accelerated",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "free from TTR events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-3-year-standard-accelerated",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "overall survival (time from randomisation to death from any cause)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-3-year-standard-accelerated",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-3-year-cmf-capecitabine",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-3-year-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-5-year-standard-accelerated",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-os-5-year-standard-accelerated",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-all-deaths-overall",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "patients died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-chemotherapy-infection-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "infection related to chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ovarian-suppression-18-months",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "receiving adjuvant ovarian suppression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-end-epirubicin",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-12-months-epirubicin",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-24-months-epirubicin",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-deterioration-end-epirubicin",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-longitudinal-epirubicin",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "quality of life over time"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-end-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-12-months-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-24-months-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-deterioration-end-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-deterioration-12-months-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS/QOL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-qol-longitudinal-cmf-capecitabine",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "quality of life over time"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-late-hand-foot-any-grade-prose",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "late hand–foot syndrome of any grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-more-than-ten-nodes",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "dose-dense chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-ttr-more-than-ten-nodes",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "inferred",
+      "quote": "disease recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r1-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r1-itt",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "time to tumour recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r1-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r1-pp",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "quoted",
+      "quote": "time to tumour recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r2-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r2-itt",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "quoted",
+      "quote": "Distant recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r2-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r2-pp",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "quoted",
+      "quote": "Distant recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r3-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r3-itt",
+      "field": "endpointCode",
+      "value": "locoregional-recurrence",
+      "basis": "quoted",
+      "quote": "Locoregional recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r3-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r3-pp",
+      "field": "endpointCode",
+      "value": "locoregional-recurrence",
+      "basis": "quoted",
+      "quote": "Locoregional recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r4-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r4-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r5-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r5-itt",
+      "field": "endpointCode",
+      "value": "ipsilateral-breast-tumour-recurrence",
+      "basis": "quoted",
+      "quote": "Ipsilateral breast"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r5-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r5-pp",
+      "field": "endpointCode",
+      "value": "ipsilateral-breast-tumour-recurrence",
+      "basis": "quoted",
+      "quote": "Ipsilateral breast"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r6-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r6-itt",
+      "field": "endpointCode",
+      "value": "contralateral-breast-cancer",
+      "basis": "quoted",
+      "quote": "Contralateral breast"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r6-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r6-pp",
+      "field": "endpointCode",
+      "value": "contralateral-breast-cancer",
+      "basis": "quoted",
+      "quote": "Contralateral breast"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r7-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r7-itt",
+      "field": "endpointCode",
+      "value": "second-primary",
+      "basis": "quoted",
+      "quote": "Non-breast second primary cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r7-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r7-pp",
+      "field": "endpointCode",
+      "value": "second-primary",
+      "basis": "quoted",
+      "quote": "Non-breast second primary cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r8-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r8-itt",
+      "field": "endpointCode",
+      "value": "second-primary",
+      "basis": "quoted",
+      "quote": "Myeloid leukaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r8-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r8-pp",
+      "field": "endpointCode",
+      "value": "second-primary",
+      "basis": "quoted",
+      "quote": "Myeloid leukaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r10-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r10-itt",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "quoted",
+      "quote": "Deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r10-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r10-pp",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "quoted",
+      "quote": "Deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r11-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r11-itt",
+      "field": "endpointCode",
+      "value": "breast-cancer-mortality",
+      "basis": "quoted",
+      "quote": "Breast cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r11-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r11-pp",
+      "field": "endpointCode",
+      "value": "breast-cancer-mortality",
+      "basis": "quoted",
+      "quote": "Breast cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r12-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r12-itt",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Other causes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r12-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r12-pp",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Other causes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r13-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r13-itt",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "Infection related to chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r13-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r13-pp",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "Infection related to chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r14-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r14-itt",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Infection not related to chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r14-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r14-pp",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Infection not related to chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r15-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r15-itt",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Vascular"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r15-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r15-pp",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Vascular"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r16-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r16-itt",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Second cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r16-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r16-pp",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Second cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r17-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Intention-to-treat analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r17-itt",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Other"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r17-pp",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "Per-protocol analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28600210-t2-r17-pp",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "Other"
+    }
+  ]
+}

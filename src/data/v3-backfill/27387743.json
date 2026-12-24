@@ -1,0 +1,864 @@
+{
+  "pmid": "27387743",
+  "pmcid": "PMC4936301",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-ctc-prevalence-before-chemotherapy",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "CTCs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-ctc-count-among-positive-patients",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "CTCs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-all-cause-deaths-overall",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "died during follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-all-cause-deaths-by-ctc-status",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-breast-cancer-deaths-overall",
+      "field": "endpointCode",
+      "value": "breast-cancer-mortality",
+      "basis": "inferred",
+      "quote": "breast-cancer specific"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-breast-cancer-deaths-by-ctc-status",
+      "field": "endpointCode",
+      "value": "breast-cancer-mortality",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-recurrence-overall",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "Breast cancer recurred"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-recurrence-by-ctc-status",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "relapses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-distant-metastases-by-ctc-status",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "inferred",
+      "quote": "Distant metastases"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-os-ctc-positive-vs-negative",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Univariate survival analyses based on a median follow-up of 64 months revealed no significant differences between CTC-positive and CTC-negative patients with regard to DFS, DDFS, BCSS, or OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-os-ctc-positive-vs-negative",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-os-ctc-positive-vs-negative",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-bcss-ctc-positive-vs-negative",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Univariate survival analyses based on a median follow-up of 64 months revealed no significant differences between CTC-positive and CTC-negative patients with regard to DFS, DDFS, BCSS, or OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-bcss-ctc-positive-vs-negative",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-bcss-ctc-positive-vs-negative",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-dfs-ctc-positive-vs-negative",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Univariate survival analyses based on a median follow-up of 64 months revealed no significant differences between CTC-positive and CTC-negative patients with regard to DFS, DDFS, BCSS, or OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-dfs-ctc-positive-vs-negative",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-dfs-ctc-positive-vs-negative",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "DFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-ddfs-ctc-positive-vs-negative",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Univariate survival analyses based on a median follow-up of 64 months revealed no significant differences between CTC-positive and CTC-negative patients with regard to DFS, DDFS, BCSS, or OS."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-ddfs-ctc-positive-vs-negative",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-univariate-ddfs-ctc-positive-vs-negative",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "DDFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-age-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-age-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-tumor-stage-overall-p",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-tumor-stage-overall-p",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Tumor stage"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t2-vs-t1-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t3-vs-t1-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-t4-vs-t1-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-nodal-stage-overall-p",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-nodal-stage-overall-p",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Nodal stage"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n1-vs-n0-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n2-vs-n0-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-n3-vs-n0-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-hormone-receptor-pos-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-her2-pos-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-grading-overall-bcss-p",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-grading-overall-bcss-p",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-g2-vs-g1-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-g2-vs-g1-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-g3-vs-g1-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-g3-vs-g1-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-menopausal-post-vs-pre-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-menopausal-post-vs-pre-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-os",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-bcss",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-bcss",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "Breast-cancer-specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-dfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-dfs",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "Disease-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-ddfs",
+      "field": "timeOrigin",
+      "value": "diagnosis",
+      "basis": "quoted",
+      "quote": "All time-to-event intervals were measured from the time of the primary diagnosis to the date of the event."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27387743-t2-ctc-pos-vs-neg-ddfs",
+      "field": "endpointCode",
+      "value": "ddfs",
+      "basis": "inferred",
+      "quote": "Distant-disease-free survival"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "pmid": "21324184",
+  "pmcid": "PMC3050853",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-qol-compliance-baseline",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Compliance with quality of life assessment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-qol-compliance-6-weeks",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Compliance with quality of life assessment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-treatment-completion-whole",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "75% and 70% of patients received all the planned therapy in the control and experimental arms, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-treatment-completion-docetaxel-capecitabine",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "The rate of patients receiving all planned cycles of docetaxel and capecitabine"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-21324184-treatment-completion-docetaxel-capecitabine",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were: group of treatment (locally advanced vs metastatic not pretreated with anthracyclines vs metastatic previously treated with anthracyclines), performance status (0 vs. 1 vs. 2) and age (≤50, >50 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-response-rate-whole",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-response-rate-locally-advanced",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response rate"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-21324184-response-rate-locally-advanced",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were: group of treatment (locally advanced vs metastatic not pretreated with anthracyclines vs metastatic previously treated with anthracyclines), performance status (0 vs. 1 vs. 2) and age (≤50, >50 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-response-rate-metastatic-no-anthracyclines",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response rate"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-21324184-response-rate-metastatic-no-anthracyclines",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were: group of treatment (locally advanced vs metastatic not pretreated with anthracyclines vs metastatic previously treated with anthracyclines), performance status (0 vs. 1 vs. 2) and age (≤50, >50 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-response-rate-metastatic-prior-anthracyclines",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response rate"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-21324184-response-rate-metastatic-prior-anthracyclines",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were: group of treatment (locally advanced vs metastatic not pretreated with anthracyclines vs metastatic previously treated with anthracyclines), performance status (0 vs. 1 vs. 2) and age (≤50, >50 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-complete-response-whole",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "Complete response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-21324184-complete-response-locally-advanced",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "Complete response"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-21324184-complete-response-locally-advanced",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were: group of treatment"
+    }
+  ]
+}

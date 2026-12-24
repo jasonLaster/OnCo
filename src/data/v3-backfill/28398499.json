@@ -1,0 +1,680 @@
+{
+  "pmid": "28398499",
+  "pmcid": "PMC5815562",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-intensity-cyclosphosphamide",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "Median total doses of cyclosphosphamide"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-intensity-doxorubicin",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "Median total doses of cyclosphosphamide, doxorubicin"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-intensity-vincristine",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "Median total doses of cyclosphosphamide, doxorubicin, vincristine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-intensity-prednisolone",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "prednisolone"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-intensity-rituximab",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "rituximab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-treatment-cycle-noncompletion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "did not complete all treatment cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-dose-reductions",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "quoted",
+      "quote": "Frequency of dose reductions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-all-toxicities-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "All toxicities"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-all-toxicities-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "All toxicities"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-neutropenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-thrombocytopenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Thrombocytopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-infection-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-infection-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-fever-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fever"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-fever-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fever"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-mucositis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Mucositis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-mucositis-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Mucositis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-nausea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-nausea-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-vomiting-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-vomiting-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-diarrhoea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-diarrhoea-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-constipation-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-constipation-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-neurological-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neurological"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-neurological-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neurological"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-fatigue-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-bone-pain-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Bone pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-bone-pain-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Bone pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-cardiac-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Cardiac"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-cardiac-grade-3-plus",
+      "field": "endpointCode",
+      "value": "cardiac-event",
+      "basis": "inferred",
+      "quote": "Cardiac"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-treatment-related-deaths-by-arm",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "Treatment-related deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-complete-response-end-of-treatment",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "Complete response (CR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-unconfirmed-complete-response-end-of-treatment",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "Unconfirmed complete response (CRu)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-partial-response-end-of-treatment",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "Partial response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-stable-disease-end-of-treatment",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "Stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-progressive-disease-or-relapse-end-of-treatment",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "Progressive disease or relapse"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-orr-end-of-treatment",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "Overall response rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-cr-cru-after-four-cycles",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "CR/CRu rates after four cycles of therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-alive-without-progression",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "still alive without progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-cns-relapse",
+      "field": "endpointCode",
+      "value": "cns-recurrence",
+      "basis": "quoted",
+      "quote": "central nervous system relapse"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-5y-age-60-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 77.7,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 77.7 months, there was no evidence of a difference in progression-free survival (PFS) and overall survival (OS) between treatment arms in patients ≥60y or ≥70y (Figure 1A-D)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-5y-age-60-plus",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "5y-PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-5y-age-70-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 77.7,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 77.7 months, there was no evidence of a difference in progression-free survival (PFS) and overall survival (OS) between treatment arms in patients ≥60y or ≥70y (Figure 1A-D)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-5y-age-70-plus",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "5y-PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-5y-age-60-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 77.7,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 77.7 months, there was no evidence of a difference in progression-free survival (PFS) and overall survival (OS) between treatment arms in patients ≥60y or ≥70y (Figure 1A-D)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-5y-age-60-plus",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "5y-OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-5y-age-70-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 77.7,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up of 77.7 months, there was no evidence of a difference in progression-free survival (PFS) and overall survival (OS) between treatment arms in patients ≥60y or ≥70y (Figure 1A-D)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-5y-age-70-plus",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "5y-OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-3y-age-60-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 6.5,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "With a median follow-up of 6.5y, we provide a detailed analysis of outcome and toxicities from patients with newly diagnosed DLBCL aged ≥60y treated on the phase 3 R-CHOP14v21 trial."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-3y-age-60-plus",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "3y-PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-3y-age-60-plus",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 6.5,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "With a median follow-up of 6.5y, we provide a detailed analysis of outcome and toxicities from patients with newly diagnosed DLBCL aged ≥60y treated on the phase 3 R-CHOP14v21 trial."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-3y-age-60-plus",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "3y-OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-treatment-by-pr-after-four-cycles",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "P = 0.79 for PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-pfs-treatment-by-pr-after-four-cycles",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-treatment-by-pr-after-four-cycles",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "P = 0.68 for OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-os-treatment-by-pr-after-four-cycles",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-treatment-by-gender",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "P = 0.54 for PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-pfs-treatment-by-gender",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-treatment-by-gender",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "P = 0.67 for OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-os-treatment-by-gender",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-treatment-by-ipi",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "P = 0.64 for PFS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-pfs-treatment-by-ipi",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-treatment-by-ipi",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "P = 0.50 for OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-os-treatment-by-ipi",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "However, the study was not powered for this posthoc subgroup analysis in elderly patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-myc-r-unadjusted",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-myc-r-adjusted",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Similar effect sizes were observed after adjusting for individual IPI factors and trial arms"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-dhl-unadjusted",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-dhl-adjusted",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Similar effect sizes were observed after adjusting for individual IPI factors and trial arms"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-dhl-versus-myc-r",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-bcl2-rearrangement",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-os-bcl6-rearrangement",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-consolidation-radiotherapy-receipt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "received consolidation radiotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pre-radiotherapy-cr-cru",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "CR/CRu"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pre-radiotherapy-pr",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "PR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pre-radiotherapy-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "SD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-pfs-5y-younger-patients",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "5y-PFS 64% versus 72%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28398499-grade-3-neutropenia-elderly-vs-younger",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade ≥3 neutropenia"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28398499-grade-3-neutropenia-elderly-vs-younger",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "Toxicities were also similar between elderly and younger patients (data not shown)"
+    }
+  ]
+}

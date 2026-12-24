@@ -1,0 +1,224 @@
+{
+  "pmid": "27773929",
+  "pmcid": "PMC5383927",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-time-to-rbc-transfusion-independence",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Days from randomization to the date at which RBC-transfusion independence starts were summarized using descriptive statistics (N, mean, median, s.d., minimum and maximum)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-time-to-rbc-transfusion-independence",
+      "field": "endpointCode",
+      "value": "time-to-response",
+      "basis": "quoted",
+      "quote": "Only subjects achieving RBC-transfusion independence were included in the analysis of time to response."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-rbc-transfusion-independence-duration",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "Duration of the RBC-transfusion independence was the time origin to the date of the next RBC transfusion, which had to be ⩾84 days after the time origin."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-rbc-transfusion-independence-duration-over-186-days",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "Among 25 responders in the pomalidomide cohort, 12 had a response duration >186 days compared with 1 of the 12 responders in the placebo cohort."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-pomalidomide-response-or-rbc-intensity",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "Response in both cohorts was more common in subjects with low vs high U RBC/28 days prerandomization (pomalidomide OR=3.1 (0.9, 11.1); P=0.09; placebo (OR=8.6 ((0.9, 82.3); P=0.06)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-pomalidomide-response-or-rbc-intensity",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomization sequence allocation was stratified for three variables: (1) age (⩽vs >65 years); (2) white blood cell < or ⩾25 × 109/l; and (3) intensity of RBC-transfusion dependence prerandomization (⩽vs >4 U RBC/28 days averaged over the preceding 84 days)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-placebo-response-or-rbc-intensity",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "Response in both cohorts was more common in subjects with low vs high U RBC/28 days prerandomization (pomalidomide OR=3.1 (0.9, 11.1); P=0.09; placebo (OR=8.6 ((0.9, 82.3); P=0.06)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-placebo-response-or-rbc-intensity",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomization sequence allocation was stratified for three variables: (1) age (⩽vs >65 years); (2) white blood cell < or ⩾25 × 109/l; and (3) intensity of RBC-transfusion dependence prerandomization (⩽vs >4 U RBC/28 days averaged over the preceding 84 days)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-pomalidomide-response-or-age",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "However, other variables associated with response to pomalidomide including age (⩽65 vs >65 years: OR=2.3 (0.9, 5.5); P=0.07) and type of MPN-associated myelofibrosis (primary myelofibrosis vs other: OR=2.6 (0.7, 9.5); P=0.14) differed from those associated with response to placebo including white blood cell (>25 vs ⩽25 × 109/l; OR=4.9 (0.8, 28.9); P=0.08) and interval from diagnosis to randomization (>2 vs ⩽2 years; OR=4.9; (1.1, 21.9); P=0.04)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-pomalidomide-response-or-age",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomization sequence allocation was stratified for three variables: (1) age (⩽vs >65 years); (2) white blood cell < or ⩾25 × 109/l; and (3) intensity of RBC-transfusion dependence prerandomization (⩽vs >4 U RBC/28 days averaged over the preceding 84 days)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-pomalidomide-response-or-mpn-type",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "However, other variables associated with response to pomalidomide including age (⩽65 vs >65 years: OR=2.3 (0.9, 5.5); P=0.07) and type of MPN-associated myelofibrosis (primary myelofibrosis vs other: OR=2.6 (0.7, 9.5); P=0.14) differed from those associated with response to placebo including white blood cell (>25 vs ⩽25 × 109/l; OR=4.9 (0.8, 28.9); P=0.08) and interval from diagnosis to randomization (>2 vs ⩽2 years; OR=4.9; (1.1, 21.9); P=0.04)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-pomalidomide-response-or-mpn-type",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory end points were prestudy subject-, disease- and therapy-related variables correlated with RBC-transfusion independence and with response duration and serum pomalidomide concentrations."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-placebo-response-or-wbc",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "However, other variables associated with response to pomalidomide including age (⩽65 vs >65 years: OR=2.3 (0.9, 5.5); P=0.07) and type of MPN-associated myelofibrosis (primary myelofibrosis vs other: OR=2.6 (0.7, 9.5); P=0.14) differed from those associated with response to placebo including white blood cell (>25 vs ⩽25 × 109/l; OR=4.9 (0.8, 28.9); P=0.08) and interval from diagnosis to randomization (>2 vs ⩽2 years; OR=4.9; (1.1, 21.9); P=0.04)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-placebo-response-or-wbc",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomization sequence allocation was stratified for three variables: (1) age (⩽vs >65 years); (2) white blood cell < or ⩾25 × 109/l; and (3) intensity of RBC-transfusion dependence prerandomization (⩽vs >4 U RBC/28 days averaged over the preceding 84 days)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-placebo-response-or-diagnosis-interval",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "However, other variables associated with response to pomalidomide including age (⩽65 vs >65 years: OR=2.3 (0.9, 5.5); P=0.07) and type of MPN-associated myelofibrosis (primary myelofibrosis vs other: OR=2.6 (0.7, 9.5); P=0.14) differed from those associated with response to placebo including white blood cell (>25 vs ⩽25 × 109/l; OR=4.9 (0.8, 28.9); P=0.08) and interval from diagnosis to randomization (>2 vs ⩽2 years; OR=4.9; (1.1, 21.9); P=0.04)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-27773929-placebo-response-or-diagnosis-interval",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Exploratory end points were prestudy subject-, disease- and therapy-related variables correlated with RBC-transfusion independence and with response duration and serum pomalidomide concentrations."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-placebo-response-by-centre",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "At one centre, 4 of the 12 subjects receiving placebo responded vs 8 of the 65 at all other centres combined (P=0.03)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-clinical-benefit",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "We also examined rates of clinical benefit (50% decrease in RBC transfusions) in an unprespecified postunblinding analysis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-platelet-response-baseline-platelets-under-50",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Platelet response rates in subjects with baseline platelets <50 × 109/l (pomalidomide, N=54; placebo, N=33) were significantly different between pomalidomide (22% (95% CI, 11, 35%)) and placebo (none (0, 12%); P=0.006) and was not significantly correlated with RBC-transfusion-independence response, P=0.69)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-treatment-emergent-aes-overall",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "(3) a safety population including all randomized subjects receiving ⩾1 dose of investigational product (N=250)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-treatment-emergent-aes-overall",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Peripheral oedema, fatigue, pyrexia and diarrhoea were the most commonly reported treatment-emergent AEs."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-grade-3-treatment-emergent-aes-overall",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "(3) a safety population including all randomized subjects receiving ⩾1 dose of investigational product (N=250)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-grade-3-treatment-emergent-aes-overall",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "The most frequently reported grade ⩾3 treatment-emergent AEs were neutropenia, thrombocytopenia, anaemia and pneumonia."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-grade-3-neutropenia",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "(3) a safety population including all randomized subjects receiving ⩾1 dose of investigational product (N=250)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-grade-3-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "There was no significant difference in incidences between the cohorts except for neutropenia, which occurred in 14% of subjects receiving pomalidomide and 6% of subjects receiving placebo (P=0.06)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-rbc-transfusion-independence-iwg-mrt-hb-check",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "As a check, we re-evaluated responders in the pomalidomide and placebo cohorts and censored subjects in whom haemoglobin concentration at the time response was declared was <85 g/l."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27773929-response-associations-jak2-basophilia",
+      "field": "endpointCode",
+      "value": "transfusion-independence",
+      "basis": "quoted",
+      "quote": "We could not confirm either association (data not shown) nor did our conclusion change when we considered response rates only in subjects with JAK2V617F."
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "pmid": "28453896",
+  "pmcid": "PMC5655733",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-accrual-45",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "accrual rates"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-neoadjuvant-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "responded to neoadjuvant chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-ct4-after-response",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "quoted",
+      "quote": "received CT4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-overall-allocated-definitive-treatment",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "received definitive treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-rc-allocated-rc",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "underwent RC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-rc-allocated-rt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "receiving RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-sbp-protocol-treatment",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "received protocol defined treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-sbp-responder-rt-per-protocol",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "received RT per protocol"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-sbp-nonresponder-rc-per-protocol",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "proceeded to RC per protocol"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-salvage-rc-after-rt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "underwent salvage RC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-bladder-preservation-sbp",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "bladder preservation rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-bladder-preservation-per-protocol",
+      "field": "analysisSet",
+      "value": "per-protocol",
+      "basis": "quoted",
+      "quote": "in those SBP patients who received RT per protocol"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-bladder-preservation-per-protocol",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "bladder preservation rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-os-hr-randomised",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Time‐to‐event endpoints were assessed using Kaplan–Meier methods in the population of responders in both groups, and repeated according to both intention to treat (ITT) and definitive treatment received."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-os-hr-randomised",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "All times are calculated from randomisation."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-os-hr-randomised",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-os-hr-treatment-received",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "All times are calculated from randomisation."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-os-hr-treatment-received",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-locoregional-recurrence-2y",
+      "field": "endpointCode",
+      "value": "locoregional-recurrence",
+      "basis": "quoted",
+      "quote": "loco‐regional recurrence rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-nmibc-recurrence-sbp",
+      "field": "endpointCode",
+      "value": "local-recurrence",
+      "basis": "inferred",
+      "quote": "NMIBC recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-nmibc-salvage-survivors",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "long‐term survivors after salvage treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-mfs-no-evidence-difference",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "All times are calculated from randomisation."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-mfs-no-evidence-difference",
+      "field": "endpointCode",
+      "value": "mfs",
+      "basis": "quoted",
+      "quote": "MFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-dss-no-evidence-difference",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "All times are calculated from randomisation."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-dss-no-evidence-difference",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "quoted",
+      "quote": "disease‐specific survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-non-salvageable-recurrences",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "non‐salvageable recurrences"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-fatigue-grade1-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-nocturia-grade1-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "nocturia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-time-to-grade34-toxicity",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE grade 3–4 toxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-body-image-change",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "body image"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-male-sexual-problems-change",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "male sexual problems"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-future-perspectives-change",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "future perspectives"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-responder",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Responder"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-responder-rc",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "RC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-responder-rt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-nonresponder",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Non‐responder"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-nonresponder-rc",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "RC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-nonresponder-rt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-response-missing",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Response data missing"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-response-missing-rc",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "RC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t1-response-missing-rt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade0",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade1",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade2",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade3",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade4",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-all-grade0-2",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Total grade 0–2"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t2-excluding-ed-grade0",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "CTCAE v3 grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-global-health",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "Global health status"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-physical-function",
+      "field": "endpointCode",
+      "value": "qlq-c30-physical-functioning",
+      "basis": "quoted",
+      "quote": "Physical function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-role-function",
+      "field": "endpointCode",
+      "value": "qlq-c30-role-functioning",
+      "basis": "quoted",
+      "quote": "Role function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-emotional-function",
+      "field": "endpointCode",
+      "value": "qlq-c30-emotional-functioning",
+      "basis": "quoted",
+      "quote": "Emotional function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-cognitive-function",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Cognitive function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-social-function",
+      "field": "endpointCode",
+      "value": "qlq-c30-social-functioning",
+      "basis": "quoted",
+      "quote": "Social function"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-fatigue",
+      "field": "endpointCode",
+      "value": "qlq-c30-fatigue",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-nausea-vomiting",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Nausea/vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-pain",
+      "field": "endpointCode",
+      "value": "qlq-c30-pain",
+      "basis": "quoted",
+      "quote": "Pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-dyspnoea",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Dyspnoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-insomnia",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Insomnia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-appetite-loss",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Appetite loss"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-constipation",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-diarrhoea",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28453896-t3-financial-problems",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Financial problems"
+    }
+  ]
+}

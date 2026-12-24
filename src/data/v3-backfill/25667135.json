@@ -1,0 +1,520 @@
+{
+  "pmid": "25667135",
+  "pmcid": "PMC4448126",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-any-complications",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Complications, any | [Col: Ethanol (n=193)] 85 (44%) | [Col: Saline (n=194)] 82 (42%) | [Col: p Value] 0.75*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-pancreatic-fistula",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Pancreatic fistula | [Col: Ethanol (n=193)] 22 (11%) | [Col: Saline (n=194)] 33 (17%) | [Col: p Value] 0.12*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-dge",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] DGE | [Col: Ethanol (n=193)] 41 (21%) | [Col: Saline (n=194)] 33 (17%) | [Col: p Value] 0.29*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-intraabdominal-abscess",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Intra-abdominal abscess | [Col: Ethanol (n=193)] 15 (8%) | [Col: Saline (n=194)] 22 (11%) | [Col: p Value] 0.24*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-wound-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Wound infection | [Col: Ethanol (n=193)] 12 (6%) | [Col: Saline (n=194)] 17 (9%) | [Col: p Value] 0.33*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-uti",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] UTI | [Col: Ethanol (n=193)] 16 (8%) | [Col: Saline (n=194)] 13 (7%) | [Col: p Value] 0.58*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-cardiac-complications",
+      "field": "endpointCode",
+      "value": "cardiac-event",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Cardiac | [Col: Ethanol (n=193)] 12 (6%) | [Col: Saline (n=194)] 11 (6%) | [Col: p Value] 0.83*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-hj-dj-leak",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] HJ or DJ leak | [Col: Ethanol (n=193)] 6 (3%) | [Col: Saline (n=194)] 9 (5%) | [Col: p Value] 0.42*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-other-complications",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] Other | [Col: Ethanol (n=193)] 9 (5%) | [Col: Saline (n=194)] 8 (4%) | [Col: p Value] 0.77*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-complications-per-patient",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] No. of complications per patient, mean | [Col: Ethanol (n=193)] 0.7 | [Col: Saline (n=194)] 0.8 | [Col: p Value] 0.28†"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-30d-mortality-arms",
+      "field": "endpointCode",
+      "value": "early-death",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] 30-d Mortality, n (%) | [Col: Ethanol (n=193)] 4 (2.1) | [Col: Saline (n=194)] 3 (1.5) | [Col: p Value] 0.66*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-90d-mortality-arms",
+      "field": "endpointCode",
+      "value": "early-death",
+      "basis": "inferred",
+      "quote": "[Col: Total (n=387)] 90-d Mortality, n (%) | [Col: Ethanol (n=193)] 4 (2.1) | [Col: Saline (n=194)] 7 (3.6) | [Col: p Value] 0.37*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-30d-mortality-overall",
+      "field": "endpointCode",
+      "value": "early-death",
+      "basis": "inferred",
+      "quote": "Combining both groups, the median length of stay for all resectable patients was 7 days, and the 30 day and 90 day mortality rates were 1.8% and 2.8%, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-resected-90d-mortality-overall",
+      "field": "endpointCode",
+      "value": "early-death",
+      "basis": "inferred",
+      "quote": "Combining both groups, the median length of stay for all resectable patients was 7 days, and the 30 day and 90 day mortality rates were 1.8% and 2.8%, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-unresectable-any-complications",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Patients with unresectable tumors as a whole experienced a much lower rate of complications as would be expected, but between the ethanol and saline groups the rates were similar (14% vs 11%, p=0.39), respectively."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-primary-rp-12mo",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-primary-rnp-12mo",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-15m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-15m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-18m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-18m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-21m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-21m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rp-24m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-monthly-rnp-24m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-ur-pain-primary-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-ur-nopain-primary-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-ur-nopain-ethanol-pain-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-pain-baseline",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-nopain-baseline",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-pain-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-pain-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-nopain-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-nopain-3m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-pain-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-pain-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-nopain-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-nopain-6m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-pain-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-pain-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-nopain-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-nopain-9m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-pain-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-pain-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-score-nopain-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25667135-t5-pain-change-nopain-12m",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "They were stratified by tumor resectability (resectable/unresectable) and the presence or absence of preoperative pain (pain/no pain)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-qol-resected-pain-vs-no-pain",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "The highest achievable score on this scale is 180, and patients with preoperative pain initially averaged lower QOL scores (116) than those without preoperative pain (141) (p<0.01), and this difference remained consistent throughout the study period."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-qol-unresected-pain-vs-no-pain",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "The same trend existed for unresectable patients, with the average FACT-Hep total score being lower in the UR/P group (119) as compared to the UR/NP group (134) (p=0.18)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-treatment",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "inferred",
+      "quote": "When examining only the subset of patients with resected PDA, the overall median survival between the groups was nearly identical at 18.3 months in the ethanol group, and 17.6 months in the saline group (Figure 6)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-treatment",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "When examining only the subset of patients with resected PDA, the overall median survival between the groups was nearly identical at 18.3 months in the ethanol group, and 17.6 months in the saline group (Figure 6)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-pain-status",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "inferred",
+      "quote": "There were also no differences in overall median survival when resected patients with preoperative pain (18.8 months) were compared to those without preoperative pain (18.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-pain-status",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "There were also no differences in overall median survival when resected patients with preoperative pain (18.8 months) were compared to those without preoperative pain (18.2 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-5y",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "inferred",
+      "quote": "The 5-year survival rate for resected PDA was 26.8%."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-resected-pda-5y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The 5-year survival rate for resected PDA was 26.8%."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-unresectable-pda-1y",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "inferred",
+      "quote": "The 1-year survival rate for unresectable PDA was 37.5%."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25667135-os-unresectable-pda-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The 1-year survival rate for unresectable PDA was 37.5%."
+    }
+  ]
+}

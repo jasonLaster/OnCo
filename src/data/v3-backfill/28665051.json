@@ -1,0 +1,600 @@
+{
+  "pmid": "28665051",
+  "pmcid": "PMC5581522",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-disp-pd",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "disease progression (75%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-disp-ae",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "AEs/toxicity (6%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-disp-consent",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "withdrawal of consent (19%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-exposure-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median of 4.5 cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-exposure-days-total",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median of 133.5 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-exposure-days-400",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median of 165.0 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dlt-400-grade3",
+      "field": "endpointCode",
+      "value": "dlt",
+      "basis": "inferred",
+      "quote": "DLT of grade 3 nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-related-nausea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "nausea (93.8%, all grades)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-related-vomiting",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "vomiting (87.5%, all grades)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-sae-count",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "two patients experienced a SAE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-overall",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "AEs leading to veliparib dose interruption, reduction, or delay"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-pelvic-infection",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "pelvic infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-nausea",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "nausea, fatigue, neutropenia and thrombocytopenia (in three patients each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-fatigue",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "nausea, fatigue, neutropenia and thrombocytopenia (in three patients each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-neutropenia",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "neutropenia and thrombocytopenia (in three patients each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-thrombocytopenia",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "neutropenia and thrombocytopenia (in three patients each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-vomiting",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "vomiting (in two patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-anemia",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "anemia, decreased appetite, and essential tremor (in one patient each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-decreased-appetite",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "anemia, decreased appetite, and essential tremor (in one patient each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dose-mod-essential-tremor",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "essential tremor (in one patient each)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ae-death",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "There were no AEs or SAEs leading to death."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-rp2d",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The RP2D of veliparib monotherapy was established as 400 mg BID."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-response-noncr-nonpd",
+      "field": "endpointCode",
+      "value": "bor",
+      "basis": "inferred",
+      "quote": "non‐CR/non‐PD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-dcr-overall",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "Overall, disease control was observed for 12 of 16 patients (75%)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-pr-platinum-sensitive",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "PR in two patients, both with platinum sensitive ovarian cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-target-lesion-median-change",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "median percentage change from baseline"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ttp-by-dose",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "time to progression (TTP), defined as the number of days from the date the patient was dosed to the date the patient experienced an event of progressive disease (PD)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ttp-by-dose",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "inferred",
+      "quote": "Median TTP"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ttp-platinum-sensitive-400",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "time to progression (TTP), defined as the number of days from the date the patient was dosed to the date the patient experienced an event of progressive disease (PD)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ttp-platinum-sensitive-400",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "inferred",
+      "quote": "median TTP was 218 days"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ca125-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "CA‐125 response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ca125-unconfirmed",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "a 50% reduction in CA‐125 levels"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-ca125-median-change",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "median change in CA‐125 level from baseline"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-any-ae-all",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Any AE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-any-ae-g34",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Any AE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-neutropenia-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia†"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-neutropenia-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropenia†"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-thrombocytopenia-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Thrombocytopenia‡"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-thrombocytopenia-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Thrombocytopenia‡"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-abdominal-pain-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-abdominal-pain-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-diarrhea-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-diarrhea-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-nausea-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-nausea-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-vomiting-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-vomiting-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-fatigue-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-fatigue-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-malaise-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Malaise"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-malaise-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Malaise"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-decreased-appetite-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-decreased-appetite-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-dysgeusia-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dysgeusia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-dysgeusia-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dysgeusia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-insomnia-all",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Insomnia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t2-insomnia-g34",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Insomnia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-tmax-200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "T max (h)†"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-tmax-400",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "T max (h)†"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-cmax-200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "C max (μg/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-cmax-400",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "C max (μg/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-auc08-200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUC0–8 (μg·h/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-auc08-400",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUC0–8 (μg·h/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-aucinf-200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUCinf (μg·h/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-aucinf-400",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "AUCinf (μg·h/mL)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-half-life-200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "t 1/2 (h)‡"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t3-half-life-400",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "t 1/2 (h)‡"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "ORR‡ [95% CI]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-cr",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "CR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-pr",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "PR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "Stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-pd",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "PD"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-not-evaluable",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Not evaluable"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28665051-t4-dcr",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "DCR (CR + PR + stable disease)"
+    }
+  ]
+}

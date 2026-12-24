@@ -1,0 +1,920 @@
+{
+  "pmid": "20877359",
+  "pmcid": "PMC2990612",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-total-sample",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "patients randomly assigned to GemCap or Gem"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-total-sample",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "median time to progression (TTP)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-increased-ca199",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-increased-ca199",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "TTP GemCap and Gem: 4.4 and 3.9 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-separate-model",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-separate-model",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-tiredness-good-separate-model",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-separate-model",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-separate-model",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-good-separate-model",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-tumour-response-cr-pr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Baseline QOL was not associated with tumour response (CR/PR: N=27; SD: N=173; PD: N=53)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-tumour-response-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "SD: N=173"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-tumour-response-pd",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "PD: N=53"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-medication-clinical",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-medication-clinical",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-medication-clinical",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified by KPS (90–100 vs 60–80), disease extent (locally advanced v metastatic), presence or absence of pain, and enrolling centre"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-disease-extent-clinical",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-disease-extent-clinical",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-disease-extent-clinical",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified by KPS (90–100 vs 60–80), disease extent (locally advanced v metastatic), presence or absence of pain, and enrolling centre"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-disease-extent-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-disease-extent-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-disease-extent-combined",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified by KPS (90–100 vs 60–80), disease extent (locally advanced v metastatic), presence or absence of pain, and enrolling centre"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-kps-clinical",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-kps-clinical",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-kps-clinical",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified by KPS (90–100 vs 60–80), disease extent (locally advanced v metastatic), presence or absence of pain, and enrolling centre"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-kps-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-kps-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-kps-combined",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Patients were stratified by KPS (90–100 vs 60–80), disease extent (locally advanced v metastatic), presence or absence of pain, and enrolling centre"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-treatment-clinical",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-treatment-clinical",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-treatment-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-treatment-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-ca199-low-clinical",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-ca199-low-clinical",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-ca199-low-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-ca199-low-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-tiredness-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-poor-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-poor-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-tiredness-poor-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-tiredness-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-tiredness-good-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-tiredness-good-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-poor-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-poor-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-poor-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-pain-good-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-pain-good-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-physical-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-poor-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-poor-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-physical-poor-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-physical-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-good-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-physical-good-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-physical-good-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-functional-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-functional-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-functional-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-functional-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-functional-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-functional-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-mood-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-poor-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-poor-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-mood-poor-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-mood-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-good-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-mood-good-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-mood-good-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-poor-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-poor-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-coping-poor-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-poor-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-poor-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-coping-poor-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-good-qol",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-good-qol",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-coping-good-qol",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-good-combined",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-os-coping-good-combined",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A Cox model for overall survival was calculated with stratification factors, treatment arm, and baseline CA 19-9 as predictors."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-20877359-os-coping-good-combined",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The predictive and prognostic value of baseline QOL was specified in the protocol."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-correlation-functional-performance-max-ca199",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-correlation-physical-wellbeing-max-ca199",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-qol-interaction-baseline-ca199-max-decrease",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-four-period-subsample",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "and then randomly assigned to GemCap"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-ttp-four-period-subsample",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "TTP GemCap and Gem: 7.1 and 5.8 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-mood-change-within-20-days-before-best-response",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-coping-change-within-20-days-before-best-response",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-physical-wellbeing-change-by-maximum-ca199-decrease",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-pain-correlation-within-21-days-before",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-pain-correlation-within-21-days-after",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-pain-correlation-below-median-baseline-ca199",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-20877359-baseline-pain-by-median-ca199",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of life was a secondary end point (Bernhard et al, 2008)."
+    }
+  ]
+}

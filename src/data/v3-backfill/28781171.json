@@ -1,0 +1,496 @@
+{
+  "pmid": "28781171",
+  "pmcid": "PMC5593813",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-overall",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-overall",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 43.3,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up was 43·3 months (IQR 31·6–58·4)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-overall",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "overall survival, defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-overall",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-liver-only",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-liver-only",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "overall survival, defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-liver-only",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28781171-os-liver-only",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "prespecified, liver-metastasis-only subgroup analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-eligible-sensitivity",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "Median overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-os-eligible-sensitivity",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-overall",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-overall",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 43.3,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up was 43·3 months (IQR 31·6–58·4)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-overall",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "progression-free survival as the time from randomisation to radiological progression or death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-overall",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Progression-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-liver-only",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-liver-only",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "progression-free survival as the time from randomisation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-liver-only",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "progression-free survival"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28781171-pfs-liver-only",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "prespecified subgroup analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-site-reported-sensitivity",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-site-reported-sensitivity",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "Progression-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-pfs-site-reported-sensitivity",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "radiological scan data"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28781171-pfs-site-reported-sensitivity",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "prespecified sensitivity analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-liver-first-progression-proportion",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-liver-first-progression-proportion",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "first progression events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-liver-progression-12-months",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-liver-progression-12-months",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Liver-specific progression-free survival was defined as the time from randomisation to radiological hepatic progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-liver-progression-12-months",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "progression within the liver"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-extrahepatic-first-progression-proportion",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-extrahepatic-first-progression-proportion",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "first progression was extrahepatic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-extrahepatic-progression-12-months",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-extrahepatic-progression-12-months",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "in 12 months of follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-extrahepatic-progression-12-months",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "progression outside the liver"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-objective-response-overall",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-objective-response-overall",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "objective (complete or partial) response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-objective-response-liver",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-objective-response-liver",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "objective response in the liver"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-hepatic-resection",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "We did all efficacy analyses on an intention-to-treat basis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-hepatic-resection",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "hepatic resection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-full-dose-oxaliplatin-cycles",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "full protocol dose"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-bevacizumab-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "Bevacizumab was given"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-cetuximab-receipt-foxfire",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "received cetuximab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-later-sirt-crossover",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "quoted",
+      "quote": "received SIRT in a later course of therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-sirt-not-received",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "did not receive SIRT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-grade3plus-overall",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "patients who received at least one dose of study treatment in the as-treated population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-grade3plus-overall",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "grade 3 or worse adverse event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-grade3plus-haematological",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "haematological grade 3 or worse adverse event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-grade3plus-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-discontinuation-foxfire",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "discontinued treatment because of an adverse event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-serious-ae-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Serious adverse events of any grade"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-ae-deaths-main-window",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "died due to an adverse event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "treatment-related"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-surgery-sirt",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "complications of surgery"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-liver-failure",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "liver failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-pneumonitis",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "drug-induced pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-off-target",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "off-target delivery of microspheres"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-surgery-control",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "treatment-related deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-neutropenic-sepsis",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "neutropenic sepsis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-treatment-related-death-bowel-perforation",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "bowel perforation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-late-hepatic-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "deaths due to hepatic events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28781171-eq5d-qualitative",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "EQ-5D-3L utility scores"
+    }
+  ]
+}

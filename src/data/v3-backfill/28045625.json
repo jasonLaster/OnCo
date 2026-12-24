@@ -1,0 +1,452 @@
+{
+  "pmid": "28045625",
+  "pmcid": "PMC5455353",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-week2-ki67-le10-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "At week 2, 165 women (69.9%) had a Ki67 value of ≤ 10%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-week2-ki67-gt10-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "49 women (20.8%) had a Ki67 value > 10%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-week2-ki67-insufficient-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "22 women (9.3%) had insufficient tumor to make a Ki67 determination"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-anthracycline-regimen-receipt",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "Twenty-five (71.4%) of the 35 had an anthracycline-containing regimen (Table 2)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-chemotherapy-noncompletion-intolerability",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "Six patients (17.1%) failed to complete their planned course of chemotherapy because of intolerability."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pcr-chemo-ki67-gt10",
+      "field": "endpointCode",
+      "value": "pcr",
+      "basis": "quoted",
+      "quote": "pCR was defined as histologic evidence of no invasive tumor cells in the surgical breast specimen or ipsilateral lymph nodes."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pepi0-rate-ai",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Thus, the PEPI-0 rate was 34.4% (95% CI, 27.6% to 41.7%)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pepi1-7-count-ai",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "PEPI scores were: 0 in 64 patients; 1 to 7 in 109 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pepi-not-determined-count-ai",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "and not determined in 13 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pathology-residual-breast-only-ai",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "in only the breast in 92 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pathology-residual-breast-and-nodes-ai",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "in both the breast and lymph nodes in 82 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-no-adjuvant-chemo-pepi0-z1031b",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "This occurred in 57 of 64 PEPI = 0 patients (89%)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-adjuvant-chemo-pepi-gt0-z1031b",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "quoted",
+      "quote": "In contrast, 45 (41.2%) of 109 patients with a PEPI > 0 received adjuvant chemotherapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pepi0-prevalence-long-term",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Overall, 119 (25.9%) tumors were categorized as PEPI = 0."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-adjuvant-chemo-pepi0-long-term",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "quoted",
+      "quote": "Adjuvant chemotherapy was administered in 18 (15.1%) of 119 PEPI = 0 cases"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-adjuvant-chemo-pepi-gt0-long-term",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "quoted",
+      "quote": "162 (47.5%) of 341 PEPI > 0 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-adjuvant-radiation-pepi0-long-term",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "Adjuvant radiation was administered in 80 (67.2%) of 119 PEPI = 0 cases"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-adjuvant-radiation-pepi-gt0-long-term",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "242 (71.0%) of 341 PEPI > 0 cases"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-relapse-proportion-pepi0",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.5,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "After 5.5 years of median follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-relapse-proportion-pepi0",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "four (3.7%) of the 109 patients with a PEPI = 0 score relapsed"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28045625-relapse-proportion-pepi0",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A second objective was to examine risk of relapse using the Ki67-based Preoperative Endocrine Prognostic Index (PEPI)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-relapse-proportion-pepi-gt0",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 5.5,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "After 5.5 years of median follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-relapse-proportion-pepi-gt0",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "49 (14.4%) of 341 of patients with PEPI > 0"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28045625-relapse-proportion-pepi-gt0",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "A second objective was to examine risk of relapse using the Ki67-based Preoperative Endocrine Prognostic Index (PEPI)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-five-year-relapse-risk-pepi0-no-chemo",
+      "field": "timeOrigin",
+      "value": "surgery",
+      "basis": "inferred",
+      "quote": "Time to breast cancer recurrence (TBCR) was defined as the time from surgery to first local, regional, or distant disease recurrence."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-five-year-relapse-risk-pepi0-no-chemo",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "inferred",
+      "quote": "For patients with PEPI = 0 disease, the relapse risk over 5 years was only 3.6% without chemotherapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-status-alive-no-progression-long-term",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "365 patients alive without a disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-status-alive-recurrence-long-term",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "quoted",
+      "quote": "21 alive with disease recurrence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-status-dead-after-recurrence-long-term",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "32 dead after disease recurrences"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-death-second-cancer-long-term",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "dead as a result of a second cancer (six patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-death-noncancer-long-term",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "noncancer causes (28 patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-death-unknown-long-term",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "unknown causes (eight patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-recurrence-local-pepi-gt0",
+      "field": "endpointCode",
+      "value": "local-recurrence",
+      "basis": "quoted",
+      "quote": "experienced recurrence: local (seven)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-recurrence-regional-pepi-gt0",
+      "field": "endpointCode",
+      "value": "locoregional-recurrence",
+      "basis": "inferred",
+      "quote": "regional (two)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-recurrence-distant-pepi-gt0",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "inferred",
+      "quote": "distant (39)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-recurrence-locoregional-distant-pepi-gt0",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "locoregional/distant (one)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-recurrence-distant-pepi0",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "inferred",
+      "quote": "four patients with PEPI = 0 disease experienced recurrence (all distant)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-chemo-alive-no-progression",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "24 patients alive without a disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-chemo-alive-progression",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "six were alive with disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-chemo-breast-cancer-death",
+      "field": "endpointCode",
+      "value": "breast-cancer-mortality",
+      "basis": "quoted",
+      "quote": "two had died of breast cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-chemo-noncancer-death",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "quoted",
+      "quote": "three had died as a result of noncancer causes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-ki67-relapse-logrank",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 4.4,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "With a median follow-up of 4.4 years post registration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-ki67-relapse-logrank",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "With a median follow-up of 4.4 years post registration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-ki67-relapse-logrank",
+      "field": "endpointCode",
+      "value": "ttr",
+      "basis": "inferred",
+      "quote": "the risk of relapse was increased for those with 2- to 4-week Ki67 > 10%"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-28045625-ki67-relapse-logrank",
+      "field": "prespecified",
+      "value": true,
+      "basis": "inferred",
+      "quote": "If the Ki67 was > 10%, patients were switched to neoadjuvant chemotherapy."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-mgps-by-ki67",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The MGPS scores were higher at both baseline and after 2 weeks"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-ki67-mgps-correlation",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The Spearman correlation coefficient at 2 to 4 weeks between Ki67 values and the MGPS was 0.49"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pol-higher-pepi",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "associated with a higher PEPI score (P = .01)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pol-smaller-pepi0",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "a smaller number of patients in the PEPI-0 group (P = .08)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-pol-worse-rfs",
+      "field": "endpointCode",
+      "value": "rfs",
+      "basis": "quoted",
+      "quote": "worse relapse-free survival (P = .0016)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-impact-higher-pepi",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "predicted a higher PEPI score (P = .001)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-impact-smaller-pepi0",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "smaller numbers of patients in the PEPI-0 group (P = .004)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-impact-worse-rfs",
+      "field": "endpointCode",
+      "value": "rfs",
+      "basis": "quoted",
+      "quote": "worse relapse-free survival (P = .008"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28045625-training-pepi0-count",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "only one PEPI-0 case among 51 patients"
+    }
+  ]
+}

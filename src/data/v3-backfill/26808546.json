@@ -1,0 +1,80 @@
+{
+  "pmid": "26808546",
+  "pmcid": "PMC4725948",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26808546-pa3-overall-survival-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS in the experimental and control arms differed by only 0.3 months (6.2 versus 5.9)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26808546-her2-continuous-interaction-training",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "we sought to identify biomarkers that predicted for a response to therapy by measuring the interaction effect between erlotinib treatment, biomarker level, and OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26808546-her2-continuous-interaction-training",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "the statistical constraints were relaxed to p<0.1 for the training set and p<0.05 in the validation set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26808546-her2-continuous-interaction-validation",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "we sought to identify biomarkers that predicted for a response to therapy by measuring the interaction effect between erlotinib treatment, biomarker level, and OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26808546-her2-continuous-interaction-validation",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "the statistical constraints were relaxed to p<0.1 for the training set and p<0.05 in the validation set"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26808546-her2-high-validation-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS 8.2 vs. 5 months"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26808546-her2-high-validation-os",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "when the level of each marker was examined as a continuous variable and the statistical constraints were relaxed"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26808546-her2-low-validation-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS 6.0 vs. 8.3 months"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26808546-her2-low-validation-os",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "when the level of each marker was examined as a continuous variable and the statistical constraints were relaxed"
+    }
+  ]
+}

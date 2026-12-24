@@ -1,0 +1,800 @@
+{
+  "pmid": "25691677",
+  "pmcid": "PMC4477786",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-rt-receipt-adt-plus-rt",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "586 (97%) received RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-rt-receipt-adt-alone",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "quoted",
+      "quote": "Nine (1%) of 602 patients randomly assigned to ADT alone received RT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-lhrh-agonist-use",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "LHRH agonists were used in 1,105 patients (92%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-orchiectomy-use",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "bilateral orchiectomy was performed in 93 patients (8%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-by-arm",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-by-arm",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-by-arm",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "There were 260 deaths reported in patients treated with ADT alone and 205 deaths in patients treated with ADT+RT."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-total",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-total",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-all-cause-deaths-total",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "included 465 reported deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-cox1",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-cox1",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS, defined as time from random assignment to death from any cause or censoring at last follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-cox1",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-cox1",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The addition of RT led to a 30% reduction in the risk of death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-median",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS, defined as time from random assignment to death from any cause or censoring at last follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-median",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-median",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The median OS time was 9.7 years"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-10-year",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-10-year",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS, defined as time from random assignment to death from any cause or censoring at last follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-10-year",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-10-year",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The 10-year OS rate was 49%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-adjusted-cox2",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-adjusted-cox2",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS, defined as time from random assignment to death from any cause or censoring at last follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-adjusted-cox2",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-os-hr-adjusted-cox2",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "A multivariable Cox model confirmed the effect of treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-dss-hr",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-dss-hr",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-dss-hr",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "significant reduction in the risk of death from prostate cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-prostate-cancer-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-prostate-cancer-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-prostate-cancer-deaths",
+      "field": "endpointCode",
+      "value": "prostate-cancer-mortality",
+      "basis": "inferred",
+      "quote": "[Col: Cause of Death] Prostate cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-cardiac-stroke-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-cardiac-stroke-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-cardiac-stroke-deaths",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "[Col: Cause of Death] Cardiac/stroke"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-cancer-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-cancer-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-cancer-deaths",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "[Col: Cause of Death] Other cancer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-pneumonia-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-pneumonia-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-pneumonia-deaths",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "[Col: Cause of Death] Pneumonia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-other-deaths",
+      "field": "endpointCode",
+      "value": "other-cause-mortality",
+      "basis": "inferred",
+      "quote": "[Col: Cause of Death] Other"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-unknown-deaths",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-unknown-deaths",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-alive",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t2-alive",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-prespecified",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-prespecified",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP was defined as the time from random assignment to the date of the first documented disease progression or death from prostate cancer."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-prespecified",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-prespecified",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "inferred",
+      "quote": "the 10-year disease progression–free rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-prespecified",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-prespecified",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP was defined as the time from random assignment to the date of the first documented disease progression or death from prostate cancer."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-prespecified",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-prespecified",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "The HR for TTP on the ADT+RT arm versus the ADT-alone arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-phoenix",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-phoenix",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP was defined as the time from random assignment to the date of the first documented disease progression or death from prostate cancer."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-phoenix",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-10-year-phoenix",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "inferred",
+      "quote": "the 10-year biochemical progression-free rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-phoenix",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 8,
+        "unit": "years"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time was 8 years (range, 0 to 15.2 years)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-phoenix",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "TTP was defined as the time from random assignment to the date of the first documented disease progression or death from prostate cancer."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-phoenix",
+      "field": "dataCut",
+      "value": "2010-12-31",
+      "basis": "quoted",
+      "quote": "The database contained data up to and including December 31, 2010, and included 465 reported deaths."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-ttp-hr-phoenix",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "The HR for TTP on the ADT+RT arm versus the ADT arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-grade3plus-impotence-libido",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "impotence/libido"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-grade3plus-hot-flushes",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hot flushes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-grade3plus-urinary-frequency",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "urinary frequency"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-grade3plus-ischemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "ischemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-grade3plus-hypertension",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-diarrhea-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-diarrhea-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-diarrhea-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-flatulence-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-flatulence-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-flatulence-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Flatulence"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-bleeding-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-bleeding-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-bleeding-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-pain-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-pain-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-pain-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-proctitis-any",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Proctitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-proctitis-grade1-2",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Proctitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-t3-proctitis-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Toxicity] Proctitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-rt-field-os-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "showed a trend toward improved OS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25691677-rt-field-os-hr",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "we performed exploratory post hoc analyses (uncorrected for multiple comparisons)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-rt-field-ttp-hr",
+      "field": "endpointCode",
+      "value": "ttp",
+      "basis": "quoted",
+      "quote": "for TTP, the HR was 0.77"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25691677-rt-field-ttp-hr",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "we performed exploratory post hoc analyses (uncorrected for multiple comparisons)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25691677-rt-field-dss-hr",
+      "field": "endpointCode",
+      "value": "css",
+      "basis": "inferred",
+      "quote": "for DSS, the HR was 0.53"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25691677-rt-field-dss-hr",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "we performed exploratory post hoc analyses (uncorrected for multiple comparisons)"
+    }
+  ]
+}

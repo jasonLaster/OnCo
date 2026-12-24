@@ -1,0 +1,1480 @@
+{
+  "pmid": "25625938",
+  "pmcid": "PMC4307981",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-median-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "The primary analysis was to compare OS in the intent to treat (ITT) population using Kaplan-Meier curve and log-rank test"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-median-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-median-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Primary end point was overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-prolongation-difference",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-prolongation-difference",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival (8.21 months)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-ppi-ge2",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-ppi-ge2",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-ppi-ge2",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "stratified by pain level (PPI≥2 vs. <2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-ppi-lt2",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-ppi-lt2",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-ppi-lt2",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "stratified by pain level (PPI≥2 vs. <2)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-kps-ge80",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-kps-ge80",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-kps-ge80",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "performance status (KPS≥80 vs. <80)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-kps-lt80",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-kps-lt80",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-kps-lt80",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "performance status (KPS≥80 vs. <80)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-age",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-age",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-age",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "prognostic factors of interest (age, baseline PSA and visceral involvement)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-psa-lt110",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-psa-lt110",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-psa-lt110",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "prognostic factors of interest (age, baseline PSA and visceral involvement)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-psa-ge110",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-psa-ge110",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-psa-ge110",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "prognostic factors of interest (age, baseline PSA and visceral involvement)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-visceral",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-visceral",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-visceral",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "prognostic factors of interest (age, baseline PSA and visceral involvement)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-no-visceral",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "at randomization"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-os-subgroup-no-visceral",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The primary analysis on overall survival in subgroups."
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-25625938-os-subgroup-no-visceral",
+      "field": "prespecified",
+      "value": false,
+      "basis": "inferred",
+      "quote": "prognostic factors of interest (age, baseline PSA and visceral involvement)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-response-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for pain, PSA, tumor, QoL were calculated in ITT population using chi-square or Fisher’s exact test."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-response-rate",
+      "field": "endpointCode",
+      "value": "psa-response",
+      "basis": "quoted",
+      "quote": "PSA response rate(95%CI*)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-response-duration",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "inferred",
+      "quote": "PSA response duration, months(95%CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Secondary efficacy analyses for events progression-free survival in ITT population were conducted using Kaplan-Meier curve and log-rank test for pain, PSA, tumor, and disease."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-psa-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "PSA Progression-Free Survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-response-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for pain, PSA, tumor, QoL were calculated in ITT population using chi-square or Fisher’s exact test."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-response-rate",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "quoted",
+      "quote": "Pain response rate(95%CI*)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-response-duration",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "inferred",
+      "quote": "Pain response duration, months(95%CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Secondary efficacy analyses for events progression-free survival in ITT population were conducted using Kaplan-Meier curve and log-rank test for pain, PSA, tumor, and disease."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-pain-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Pain Progression-Free Survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-complete-response",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT for tumor efficacy assessment | [Col: D3P] 29 | [Col: M3P] 31"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-complete-response",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "Complete Response Rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-partial-response",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT for tumor efficacy assessment | [Col: D3P] 29 | [Col: M3P] 31"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-partial-response",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "Partial Response Rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-no-change",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT for tumor efficacy assessment | [Col: D3P] 29 | [Col: M3P] 31"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-no-change",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "no change"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-progressive-disease",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT for tumor efficacy assessment | [Col: D3P] 29 | [Col: M3P] 31"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-progressive-disease",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-response-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for pain, PSA, tumor, QoL were calculated in ITT population using chi-square or Fisher’s exact test."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-response-rate",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Tumor Response Rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Secondary efficacy analyses for events progression-free survival in ITT population were conducted using Kaplan-Meier curve and log-rank test for pain, PSA, tumor, and disease."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-tumor-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Tumor Progression-Free Survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-disease-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Secondary efficacy analyses for events progression-free survival in ITT population were conducted using Kaplan-Meier curve and log-rank test for pain, PSA, tumor, and disease."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-disease-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "A total of 228 patients recruited from 15 centers were randomized to receive 10 cycles of D3P arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-disease-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Disease progression-free survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-qol-response-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Assessment for QoL, ITT | [Col: D3P] 81 | [Col: M3P] 76"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-qol-response-rate",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "quoted",
+      "quote": "Quality of Life †"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-study-medicine-received",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "No. of patients receiving study medicine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-total-cycles-received",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "No. of total cycles received"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-median-cycles-received",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Median cycles received by patient"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-any-dose-reduction",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "quoted",
+      "quote": "No. of patients with dose reduction*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-one-dose-reduction",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "quoted",
+      "quote": "One dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-two-dose-reductions",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "quoted",
+      "quote": "Two dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-cycles-delayed-hematologic-toxicity",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Hematologic toxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-cycles-delayed-nonhematologic-toxicity",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Non-hematologic toxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-cycles-delayed-both-toxicities",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Hematologic and non-hematologic toxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-drug-related-cycles-delayed-prose",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "quoted",
+      "quote": "cycles delay"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-completed-treatment",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "quoted",
+      "quote": "Completed treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-progression-death-table",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "Progressive disease or death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-progression-death-prose",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "discontinued study due to disease progression or death"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-adverse-event-table",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "Adverse event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-lost-followup",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Lost to follow-up"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-other-therapy",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Other therapy not permitted"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-consent-withdrawn",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Consent withdrawn"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-discontinuation-decline-continue",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "Decline to continue further treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-any-grade-teae-overall",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "The safety analyses were to compare the safety parameters between the two treatment groups in the safety population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-any-grade-teae-overall",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "TEAEs happened more frequently"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p34",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "The safety analyses were to compare the safety parameters between the two treatment groups in the safety population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p34",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "withdrawal"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p29-d3p",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p29-d3p",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "dropped out from D3P arm for TEAEs-related reasons"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p29-m3p",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-withdrawal-p29-m3p",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "withdrew out of TEAEs-related reasons"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-chemotherapy-related-toxicity-deaths",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-chemotherapy-related-toxicity-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "died from chemotherapy related toxicity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-d3p-leukopenia",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-d3p-leukopenia",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "leukopenia (n = 2, 1.80%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-d3p-lung-infection",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-d3p-lung-infection",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "lung infection (n = 2, 1.80%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-m3p-neutropenia",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-m3p-neutropenia",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "neutropenia (n = 3, 2.75%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-m3p-infection",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "An overview of treatment-emergent-adverse-events (TEAEs) in safety set analysis was shown in Table 4."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-withdrawal-m3p-infection",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "infection (n = 2, 1.83%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-febrile-neutropenia-prose-d3p",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "The safety analyses were to compare the safety parameters between the two treatment groups in the safety population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-febrile-neutropenia-prose-d3p",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Febrile neutropenia (5.41%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-neutropenia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-neutropenia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-neutropenia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-neutropenia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-leukopenia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-leukopenia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Leukopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-leukopenia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-leukopenia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Leukopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-alopecia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-alopecia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-alopecia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-alopecia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-infection-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-infection-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-infection-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-infection-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fever-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fever-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fever"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fever-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fever-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fever"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-anemia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-anemia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-anemia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-anemia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-nausea-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-nausea-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-nausea-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-nausea-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fatigue-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fatigue-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fatigue-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-fatigue-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-diarrhea-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-diarrhea-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-diarrhea-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-diarrhea-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-febrile-neutropenia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-febrile-neutropenia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-febrile-neutropenia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-febrile-neutropenia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-pharyngitis-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-pharyngitis-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Pharyngitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-pharyngitis-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-pharyngitis-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Pharyngitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-oral-ulcer-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-oral-ulcer-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Oral ulcer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-oral-ulcer-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-oral-ulcer-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Oral ulcer"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hypokalemia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hypokalemia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypokalemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hypokalemia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hypokalemia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypokalemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-cardiac-failure-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-cardiac-failure-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Cardiac failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-cardiac-failure-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-cardiac-failure-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Cardiac failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-peripheral-edema-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-peripheral-edema-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Peripheral edema"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-peripheral-edema-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-peripheral-edema-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Peripheral edema"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-erythra-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-erythra-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Erythra"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-erythra-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-erythra-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Erythra"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-vomiting-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-vomiting-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-vomiting-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-vomiting-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-bone-pain-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-bone-pain-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Bone pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-bone-pain-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-bone-pain-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Bone pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hyponatremia-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hyponatremia-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hyponatremia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hyponatremia-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-hyponatremia-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hyponatremia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-allergic-reactions-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-allergic-reactions-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Allergic reactions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-allergic-reactions-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-allergic-reactions-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Allergic reactions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-constipation-all-grades",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-constipation-all-grades",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-constipation-grade3-5",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "A summary of the incidence of TEAEs in the safety population.*"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-25625938-teae-constipation-grade3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Constipation"
+    }
+  ]
+}

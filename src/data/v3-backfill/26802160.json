@@ -1,0 +1,968 @@
+{
+  "pmid": "26802160",
+  "pmcid": "PMC4803454",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-baseline-measurement-count",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Patients with a baseline measurement, n | 379 | 371"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-baseline-median-ca199",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Baseline median, U/ml (min, max) | 2294 (2, 6 159 233) | 2759 (0, 12 207 654)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-baseline-ca199-ge200",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥200 U/ml at baseline, n (%) | 282 (74) | 275 (74)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-baseline-ca199-ge1000",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥1000 U/ml at baseline, n (%) | 228 (60) | 220 (59)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-week8-measurement-count",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Patients with baseline and week-8 measurements (landmark), n | 252 | 202"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-no-change-or-increase",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "No change or any increase | 46 (18) | 43 (21)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t1-no-change-or-increase",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-any-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Any decrease | 206 (82) | 159 (79)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t1-any-decrease",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-ge20-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥20% decrease | 197 (78) | 141 (70)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t1-ge20-decrease",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-ge60-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥60% decrease | 146 (58) | 95 (47)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t1-ge60-decrease",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t1-ge90-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "≥90% decrease | 59 (23) | 34 (17)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t1-ge90-decrease",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t2-any-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Patients with the specified decrease / Median OS (months)] 11.1"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t2-any-decrease-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t2-ge20-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Patients with the specified decrease / Median OS (months)] 11.1"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t2-ge20-decrease-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t2-ge60-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Patients with the specified decrease / Median OS (months)] 11.9"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t2-ge60-decrease-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t2-ge90-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Patients with the specified decrease / Median OS (months)] 11.1"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t2-ge90-decrease-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-none-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-none-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-none-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-none-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-none-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-none-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-none-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-none-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-vs-none-os-hr-nab",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "patients with any CA19-9 decrease had longer OS than patients with no change/any increase"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-vs-none-os-hr-nab",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-any-vs-none-os-hr-gem",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "A similar trend was observed in the Gem-alone arm"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-any-vs-none-os-hr-gem",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge20-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge20-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge20-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge20-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge20-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge20-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge20-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge20-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt20-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt20-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt20-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt20-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt20-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt20-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt20-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt20-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge60-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge60-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge60-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge60-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge60-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge60-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge60-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge60-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt60-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR (%)c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt60-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt60-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt60-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt60-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt60-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt60-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt60-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge90-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR, %c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge90-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge90-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge90-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge90-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge90-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-ge90-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-ge90-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt90-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] ORR, %c"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt90-orr",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt90-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] PFS, median (months)b"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt90-pfs",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt90-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] OS, median (months)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt90-os",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t3-lt90-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "[Col: Decreases in CA19-9 level] 1-year survival rate (%)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26802160-t3-lt90-1y",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "the prespecified MPACT exploratory end points of changes in CA19-9 levels and correlations with OS, progression-free survival (PFS), and overall response rate (ORR)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-ge90-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 13.4 | 9.8"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-ge60-lt90-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 14.3 | 10.4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-ge40-lt60-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 10.5 | 7.9"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-ge20-lt40-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 8.1 | 8.4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-gt0-lt20-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 10.5 | 9.0"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-increase-0-20-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 8.7 | 7.1"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-increase-20-40-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 9.2 | 6.9"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-t4-increase-gt40-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "OS, median (months) | 8.1 | 6.1"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-postbaseline-ca199-available",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "CA19-9 levels at baseline and at least one time point postbaseline were available for 512 patients"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-itt-final-os",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "In the intention-to-treat (ITT) population of MPACT"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-itt-final-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "the final median OS was 8.7 months in the nab-P + Gem arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-os-top",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS, 13.4 and 13.2 versus 8.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-os-middle",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS, 13.4 and 13.2 versus 8.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-os-lowest",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "median OS, 13.4 and 13.2 versus 8.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-pfs-top",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS, 8.5 and 7.6 versus 5.9 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-pfs-middle",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS, 8.5 and 7.6 versus 5.9 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-pfs-lowest",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS, 8.5 and 7.6 versus 5.9 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-orr-top",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, 51% and 29% versus 19%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-orr-middle",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, 51% and 29% versus 19%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-velocity-orr-lowest",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, 51% and 29% versus 19%"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-radiologic-response-rate",
+      "field": "endpointCode",
+      "value": "bor",
+      "basis": "inferred",
+      "quote": "A CR or PR was achieved in 16% (40/252) of patients in the nab-P + Gem arm and 6% (13/202) of patients in the Gem-alone arm by week 8."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-radiologic-response-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "The median OS for patients with a radiologic response was 13.7 and 14.7 months, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-radiologic-response-ca199-decrease",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Thirty-eight of the 40 patients in the nab-P + Gem arm and all 13 patients in the Gem-alone arm with CR/PR had a decrease in CA19-9 at week 8."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-sd-rate",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "Most CA19-9 assessable patients had unconfirmed stable disease (SD) by week 8"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-sd-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "with corresponding median OS of 11.1 and 9.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-sd-decrease-rate",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Among patients with SD, 79% (158/199) in the nab-P + Gem arm and 78% (133/170) in the Gem-alone arm had a CA19-9 decrease at week 8"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-sd-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "with corresponding median OS of 13.2 and 9.4 months, respectively"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-sd-no-decrease-os",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median OS for SD patients without CA19-9 decrease at week 8 was 8.3 and 7.1 months, respectively."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26802160-any-decrease-with-ge60-proportion",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "the majority of patients with ‘any’ CA19-9 decrease (66%, 241/365) had in fact a ≥60% decrease in CA19-9"
+    }
+  ]
+}

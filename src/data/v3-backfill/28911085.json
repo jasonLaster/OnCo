@@ -1,0 +1,952 @@
+{
+  "pmid": "28911085",
+  "pmcid": "PMC5834051",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-os-median-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All efficacy analyses were carried out on the intent-to-treat (ITT) population, which comprised all randomized patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-os-median-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "The primary efficacy endpoint was OS, measured from the date of randomization until date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-os-median-hr",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Median OS was 9.5 months for eribulin versus 9.5 months for TPC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pfs-median-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All efficacy analyses were carried out on the intent-to-treat (ITT) population, which comprised all randomized patients."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pfs-median-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Secondary efficacy endpoints were PFS, defined as the time from date of randomization to date of first documentation of disease progression, or death (whichever occurred first), and ORR, defined as the proportion of patients who had best overall response of complete response (CR) or PR per RECIST v1.1."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pfs-median-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "Median PFS was 3.0 months for eribulin versus 2.8 months for TPC"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-orr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Objective response rate, %"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-complete-response",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-complete-response",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "Complete response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-partial-response",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-partial-response",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "inferred",
+      "quote": "Partial response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stable-disease",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stable-disease",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "Stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-progressive-disease",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-progressive-disease",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "Progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-not-evaluable-response",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-not-evaluable-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Not evaluable"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-disease-control-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-disease-control-rate",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "inferred",
+      "quote": "Disease control rate, %"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-clinical-benefit-rate",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Response rates for the intent-to-treat population (investigator assessment)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-clinical-benefit-rate",
+      "field": "endpointCode",
+      "value": "cbr",
+      "basis": "inferred",
+      "quote": "Clinical benefit rate, %"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "The median (range) duration of treatment was 12.0 (2.1–109.9) weeks with eribulin and 12.0 (1.0–111.6) weeks with TPC."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-treatment-cycles",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "Median number (range) of cycles was 4.0 (1–36) with eribulin and 4.0 (1–37) with TPC."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-eribulin-relative-dose-intensity",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "inferred",
+      "quote": "The relative dose intensity for eribulin was 93%."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-serious-adverse-events",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Serious adverse events (AEs) were reported in 36% of patients receiving eribulin and 32% of patients receiving TPC."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-treatment-related-death-cardiac-failure",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "In the eribulin arm, there was one treatment-related death (cardiac failure), compared with none in the TPC arm."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-neutropenia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-neutropenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropeniaa"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-neutropenia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-neutropenia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutropeniaa"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-leukopenia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-leukopenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Leukopeniab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-leukopenia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-leukopenia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Leukopeniab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-anemia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-anemia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-anemia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-anemia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-decreased-appetite-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-decreased-appetite-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-decreased-appetite-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-decreased-appetite-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Decreased appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-alopecia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-alopecia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-alopecia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-alopecia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-nausea-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-nausea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-nausea-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-nausea-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-fatigue-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-fatigue-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-fatigue-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-constipation-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-constipation-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-constipation-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-constipation-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-dyspnea-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-dyspnea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspnea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-dyspnea-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-dyspnea-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspnea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-asthenia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-asthenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Asthenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-asthenia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-asthenia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Asthenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pyrexia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pyrexia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pyrexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pyrexia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-pyrexia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pyrexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-cough-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-cough-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Cough"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-cough-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-cough-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Cough"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-sensory-neuropathy-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-sensory-neuropathy-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Peripheral sensory neuropathy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-sensory-neuropathy-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-sensory-neuropathy-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Peripheral sensory neuropathy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stomatitis-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stomatitis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stomatitis-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-stomatitis-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-diarrhea-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-diarrhea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-diarrhea-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-diarrhea-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-edema-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-edema-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Edema, peripheral"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-edema-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-peripheral-edema-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Edema, peripheral"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-headache-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-headache-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Headache"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-headache-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-headache-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Headache"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-vomiting-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-vomiting-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-vomiting-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-vomiting-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-myalgia-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-myalgia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-myalgia-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-myalgia-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-malaise-any-grade",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-malaise-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Malaise"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-malaise-grade-3-plus",
+      "field": "analysisSet",
+      "value": "safety",
+      "basis": "quoted",
+      "quote": "Hematologic and nonhematologic adverse events (AEs) with an Incidence of ≥ 10% in either arm: safety population"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-malaise-grade-3-plus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Malaise"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-anticancer-therapy",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "Overall, 54% of patients in the eribulin arm and 57% of patients in the TPC arm received anti-cancer therapy after study completion."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-radiotherapy",
+      "field": "endpointCode",
+      "value": "radiotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Radiotherapy was received by 29% of patients in the eribulin arm and 31% of patients in the TPC arm."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-surgery",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "In the eribulin arm, 3% of patients underwent surgery after completing the study compared with 5% of patients in the TPC arm."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-egfr-inhibitor",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "Similar proportions of patients in each arm received EGFR-inhibitor therapy (16% in the eribulin arm, 16% in the TPC arm)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-vinorelbine",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "vinorelbine (17% of eribulin patients and 14% of TPC patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-gemcitabine",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "gemcitabine (15% of eribulin patients and 16% of TPC patients)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-post-study-docetaxel",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "docetaxel (16% of eribulin patients and 9% of TPC patients)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-tpc-vinorelbine-allocation",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "vinorelbine, 72 (27%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-tpc-gemcitabine-allocation",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "gemcitabine, 85 (32%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-tpc-docetaxel-allocation",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "docetaxel, 66 (24%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-28911085-tpc-pemetrexed-allocation",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "pemetrexed, 47 (17%)"
+    }
+  ]
+}

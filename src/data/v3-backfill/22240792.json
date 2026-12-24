@@ -1,0 +1,640 @@
+{
+  "pmid": "22240792",
+  "pmcid": "PMC3273357",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-disease-progression-count",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "inferred",
+      "quote": "experienced disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-deaths-during-follow-up",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "patients, respectively died"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-median-table",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "[Col: ITT population]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-median-table",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up period of 32 months (range 1–64 months)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-median-table",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "Progression-free survival was defined as the interval from the time of enrolment to the date of first documented disease progression or patient's death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-median-table",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Progression-free survival (months) (95% CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-median-table",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "[Col: ITT population]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-median-table",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up period of 32 months (range 1–64 months)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-median-table",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "Overall survival is considered the time interval from the date of enrolment until the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-median-table",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median overall survival (months) (95% CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-response-duration-median",
+      "field": "endpointCode",
+      "value": "dor",
+      "basis": "quoted",
+      "quote": "Response duration (months) (95% CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-orr-table",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "[Col: ITT population]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-orr-table",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response rate (%) (95% CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dcr-table",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "[Col: ITT population]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dcr-table",
+      "field": "endpointCode",
+      "value": "dcr",
+      "basis": "quoted",
+      "quote": "Disease control rate (%) (95% CI)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-hazard-ratio",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up period of 32 months (range 1–64 months)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-hazard-ratio",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "Progression-free survival was defined as the interval from the time of enrolment to the date of first documented disease progression or patient's death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-pfs-hazard-ratio",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-hazard-ratio",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "After a median follow-up period of 32 months (range 1–64 months)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-hazard-ratio",
+      "field": "timeOrigin",
+      "value": "registration",
+      "basis": "quoted",
+      "quote": "Overall survival is considered the time interval from the date of enrolment until the date of death from any cause."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-os-hazard-ratio",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "mOS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-complete-responses",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "complete responses (CRs)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-partial-responses",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "partial responses (PRs)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-stable-disease-first-evaluation",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "experienced stabilisation of disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-progressive-disease-first-evaluation",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "had progression of their disease at the first efficacy evaluation"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22240792-r0-resections-liver-limited",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Stratification factors were age (⩽65 years vs >65 years), extent of metastatic disease (liver limited vs other) and prior adjuvant chemotherapy (yes vs no)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-median-treatment-period",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "median treatment period"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-treatment-delays-per-course",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Treatment delays"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-treatment-delay-duration",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "median duration of delay"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-delay-haematologic-toxicity",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "reasons of delay were haematologic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-delay-non-haematologic-toxicity",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "non-haematologic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-delay-combined-toxicity",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "combined"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dose-reduction-per-course",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "Dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dose-reduction-haematologic",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "reasons for dose reduction were haematologic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dose-reduction-non-haematologic",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "non-haematologic"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-dose-reduction-both-toxicities",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "or both"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "Treatment was discontinued"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-rdi-irinotecan",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "delivered relative dose intensity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-rdi-fluoropyrimidine",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "delivered relative dose intensity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-rdi-bevacizumab",
+      "field": "endpointCode",
+      "value": "relative-dose-intensity",
+      "basis": "quoted",
+      "quote": "delivered relative dose intensity"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-any-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Any"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-any-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "Grade-3/4"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-neutropenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-neutropenia-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-febrile-neutropenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-febrile-neutropenia-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-anaemia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-anaemia-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Anaemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-thrombocytopenia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Thrombocytopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-thrombocytopenia-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Thrombocytopenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-alopecia-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-alopecia-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Alopecia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-diarrhoea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-diarrhoea-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Diarrhoea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-nausea-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-nausea-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-mucositis-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Mucositis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-mucositis-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Mucositis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-hand-foot-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hand–foot skin reaction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-hand-foot-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hand–foot skin reaction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-fatigue-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-fatigue-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-hypertension-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-hypertension-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-bleeding-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-bleeding-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Bleeding"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-perforation-any-grade",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Perforation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-safety-perforation-grade-3-4",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Perforation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-large-bowel-perforation-count",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "large bowel perforation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-deaths-febrile-neutropenia-diarrhoea",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "quoted",
+      "quote": "Three additional deaths"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-death-within-60-days",
+      "field": "endpointCode",
+      "value": "early-death",
+      "basis": "inferred",
+      "quote": "death rates within the first 60 days of treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-bevacizumab-serious-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Bevacizumab-related serious adverse events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-second-line-any-table",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "Second-line treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-second-line-lohp-table",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "LOHP-based"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-second-line-irinotecan-table",
+      "field": "endpointCode",
+      "value": "subsequent-anticancer-therapy",
+      "basis": "inferred",
+      "quote": "Irinotecan-based"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-second-line-bevacizumab-table",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "quoted",
+      "quote": "Bevacizumab"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22240792-second-line-cetuximab-table",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "quoted",
+      "quote": "Cetuximab"
+    }
+  ]
+}

@@ -1,0 +1,788 @@
+{
+  "pmid": "26889973",
+  "pmcid": "PMC4800294",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-resp-overall",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Response was defined as evidence of tumour regression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-resp-stable-mixed",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "stable disease if there was no change in tumour size"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-resp-progression",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "progressive disease in the case of tumour growth"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-resp-mutation-fraction-le5",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "we saw a 34% response rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-failure-count",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "inferred",
+      "quote": "had experienced treatment failure at the time of analysis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-overall",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18.8,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time from the date of metastatic diagnosis was 24.4 months (range 0.03–69.9 months) and the median follow-up time from the date of EGFR TKI treatment initiation was 18.8 months (range 0–43.7 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-overall",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-overall",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "The median TTF on EGFR TKI was 13.2 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-response",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-response",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "TTF was 17.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-stable-mixed",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-stable-mixed",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "TTF was 17.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-progression",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-ttf-median-progression",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "TTF was 17.3 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-1y",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18.8,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time from the date of metastatic diagnosis was 24.4 months (range 0.03–69.9 months) and the median follow-up time from the date of EGFR TKI treatment initiation was 18.8 months (range 0–43.7 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-1y",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-1y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival from EGFR TKI initiation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-2y",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18.8,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "The median follow-up time from the date of metastatic diagnosis was 24.4 months (range 0.03–69.9 months) and the median follow-up time from the date of EGFR TKI treatment initiation was 18.8 months (range 0–43.7 months)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-2y",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-2y",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival from EGFR TKI initiation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-median-first-line",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-median-first-line",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Median survival for patients who received EGFR TKI in the first-line setting was 21.0 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-median-second-line",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-median-second-line",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "26.0 months (95% CI=12.5–NA; P=0.86) for those receiving EGFR TKI as second-line therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-os-median-untreated",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "Median survival in those untreated was 3.6 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-second-line-chemo",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Second-line chemotherapy | 50 (20%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-platinum-doublet",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Platinum-based doublet | 38 (15%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-second-line-mean-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Mean number of cycles of second-line chemotherapy | 4 cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-third-line-chemo",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Third line chemotherapy | 15 (6%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-fourth-line-chemo",
+      "field": "endpointCode",
+      "value": "chemotherapy-receipt",
+      "basis": "inferred",
+      "quote": "Fourth line chemotherapy | 1 (0.3%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t1-another-tki",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "Another EGFR TKI or TKI trial | 15 (6%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-post-tki-no-systemic",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "most (32%) did not receive any additional systemic therapy after EGFR TKI failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-post-tki-subsequent-therapy",
+      "field": "endpointCode",
+      "value": "subsequent-systemic-therapy",
+      "basis": "inferred",
+      "quote": "Twenty-one percent received subsequent therapy after progression on EGFR TKI therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-post-tki-platinum-median-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "platinum-based doublet chemotherapy for a median of four cycles (range 1–6)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-second-line-chemo-response",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "had a response (defined as any tumour regression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-second-line-chemo-sd",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "another 40% had stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-second-line-chemo-pd",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "28% progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-third-line-median-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "Median duration of third-line therapy was 3.5 cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-third-line-response-count",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "two of 15 achieved response"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-third-line-sd-count",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "inferred",
+      "quote": "six had stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-third-line-pd-count",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "inferred",
+      "quote": "three progressed"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r1-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r1-multi",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r2-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r2-multi",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r3-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r3-multi",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r4-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r5-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r6-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r7-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t2-r8-univ",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "inferred",
+      "quote": "Best response (response vs mixed/stable vs progression)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-ttf-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-ttf-multi",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-os-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r1-os-multi",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-ttf-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-ttf-multi",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-os-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r2-os-multi",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-os-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r3-os-multi",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-ttf-multi",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-ttf-multi",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r4-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r5-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r5-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r5-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r5-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r6-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r6-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r6-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r6-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r7-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r7-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r7-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r7-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r8-ttf-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "TTF was calculated from the start of EGFR TKI treatment until the EGFR TKI treatment stoppage date or the date of death if the patient died on treatment."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r8-ttf-univ",
+      "field": "endpointCode",
+      "value": "ttf",
+      "basis": "quoted",
+      "quote": "Time to treatment failure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r8-os-univ",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "OS was calculated from the start of EGFR TKI treatment until the date of death or censored at the last follow-up date."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26889973-t3-r8-os-univ",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "Overall survival"
+    }
+  ]
+}

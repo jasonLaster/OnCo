@@ -1,0 +1,328 @@
+{
+  "pmid": "22694829",
+  "pmcid": "PMC3426458",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-severe-study-drug-related-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Study drug-related adverse events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "discontinuation of study drug due to adverse events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-pd-discontinuation",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "quoted",
+      "quote": "Disease progression was the most common reason for discontinuation of study drug"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-hrql-ipilimumab-moderate-impairment",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "fatigue, sleep disturbance, and appetite loss"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-os-age-under65-combo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-os-age-65plus-combo",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-os-age-under65-alone",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-os-age-65plus-alone",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "quoted",
+      "quote": "overall survival"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-fatigue-under65",
+      "field": "endpointCode",
+      "value": "qlq-c30-fatigue",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-fatigue-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-fatigue-65plus",
+      "field": "endpointCode",
+      "value": "qlq-c30-fatigue",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-fatigue-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-nausea-vomiting-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Nausea/vomiting"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-nausea-vomiting-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-nausea-vomiting-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Nausea/vomiting"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-nausea-vomiting-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-pain-under65",
+      "field": "endpointCode",
+      "value": "qlq-c30-pain",
+      "basis": "inferred",
+      "quote": "Pain"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-pain-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-pain-65plus",
+      "field": "endpointCode",
+      "value": "qlq-c30-pain",
+      "basis": "inferred",
+      "quote": "Pain"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-pain-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-dyspnea-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Dyspnea"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-dyspnea-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-dyspnea-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Dyspnea"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-dyspnea-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-sleep-disturbance-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Sleep disturbance"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-sleep-disturbance-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-sleep-disturbance-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Sleep disturbance"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-sleep-disturbance-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-appetite-loss-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Appetite loss"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-appetite-loss-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-appetite-loss-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Appetite loss"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-appetite-loss-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-constipation-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-constipation-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-constipation-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-constipation-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-diarrhea-under65",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-diarrhea-under65",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-22694829-t2-diarrhea-65plus",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-22694829-t2-diarrhea-65plus",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "post hoc subgroup analysis of EORTC QLQ-C30 data by age (<65 years versus ≥65 years)"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "pmid": "26588217",
+  "pmcid": "PMC4654480",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-sevoflurane-administered",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "quoted",
+      "quote": "sevoflurane was administered to 2% of regional and 99% of general anesthesia patients (relative risk, 0.02; 98.75% CI, 0.001 to 0.1)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-postoperative-nausea-any-time",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Secondary outcomes] Nausea (any time) | [Col: PPA group (N = 121)] 48 (40) | [Col: GA group (N = 126)] 75 (60) | [Col: Mean difference or relative risk (Regional–General) 95% CI] 0.67 (0.51, 0.87) | [Col: P Value**] 0.0018"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-postoperative-nausea-recovery-room",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Secondary outcomes] Recovery room | [Col: PPA group (N = 121)] 16 (13) | [Col: GA group (N = 126)] 33 (26) | [Col: Mean difference or relative risk (Regional–General) 95% CI] 0.50 (0.29, 0.87) | [Col: P Value**] 0.011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-postoperative-emesis-any-time",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Secondary outcomes] Emesis (any time) | [Col: PPA group (N = 121)] 27 (22) | [Col: GA group (N = 126)] 51 (40) | [Col: Mean difference or relative risk (Regional–General) 95% CI] 0.55 (0.37, 0.82) | [Col: P Value**] 0.0021"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-postoperative-emesis-recovery-room",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "[Col: Secondary outcomes] Recovery room | [Col: PPA group (N = 121)] 4 (3) | [Col: GA group (N = 126)] 16 (13) | [Col: Mean difference or relative risk (Regional–General) 95% CI] 0.26 (0.09, 0.76) | [Col: P Value**] 0.0068"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-serious-adverse-events",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "No serious adverse events or deaths occurred in either group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "quoted",
+      "quote": "No serious adverse events or deaths occurred in either group."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26588217-horner-syndrome",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Three patients in the PPA group developed a Horner’s syndrome soon after the block, but this had resolved by the first postoperative morning."
+    }
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "pmid": "30412222",
+  "pmcid": "PMC6247664",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dfs-hazard-ratio",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "Patients were stratified by UISS high-risk groups, ECOG PS (<2 versus 2), and assigned (1 : 1) to receive sunitinib (oral, 50 mg/day; n = 304) or placebo (n = 306)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dfs-hazard-ratio",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "quoted",
+      "quote": "disease-free survival (DFS)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dfs-median",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "inferred",
+      "quote": "Patients were stratified by UISS high-risk groups, ECOG PS (<2 versus 2), and assigned (1 : 1) to receive sunitinib (oral, 50 mg/day; n = 304) or placebo (n = 306)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dfs-median",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "quoted",
+      "quote": "median DFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-mean-treatment-duration",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "Mean duration of treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-sunitinib-treatment-8-months",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "maintained treatment for ≥8 months"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-sunitinib-treatment-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "completing the full 1-year treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-sunitinib-median-daily-dose",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "The median daily dose of sunitinib"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-any-grade-incidence",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "treatment-emergent AEs ... diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-any-grade-incidence",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "palmar-plantar erythrodysesthesia (PPE)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-any-grade-incidence",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dose-reduction-due-to-ae",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "AEs were the most frequent reason for dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dose-interruption-due-to-ae",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "AEs were the most frequent reason for dose reduction or dose interruption"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dose-reduction-median-prose",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "first dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-dose-interruption-median-prose",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "first dose interruption"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-serious-aes",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "serious AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-first-interruption-mean",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Time to first dose interruption"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-first-interruption-median",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Time to first dose interruption"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-first-reduction-mean",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "Time to first dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-first-reduction-median",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "Time to first dose reduction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-interruption-length-mean",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Length of time of dose interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-interruption-length-median",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Length of time of dose interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-reduced-dose-length-mean",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "Length of time of reduced doses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-reduced-dose-length-median",
+      "field": "endpointCode",
+      "value": "ae-dose-reduction",
+      "basis": "inferred",
+      "quote": "Length of time of reduced doses"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-dose-delay-length-mean",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Length of time of dose delays"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-t1-dose-delay-length-median",
+      "field": "endpointCode",
+      "value": "ae-dose-interruption",
+      "basis": "inferred",
+      "quote": "Length of time of dose delays"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-cycle-1-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuations due to treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-cycle-3-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuations due to treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-cycle-6-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuations due to treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-cycle-9-ae-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinuations due to treatment-emergent AEs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-median-time-to-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "treatment discontinuation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-discontinuation-aes-grade-1-2",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "AEs leading to permanent discontinuation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-discontinuation-aes-resolved",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "resolved or were resolving"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-key-ae-onset-summary",
+      "field": "timeOrigin",
+      "value": "start-of-treatment",
+      "basis": "quoted",
+      "quote": "after start of sunitinib treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-key-ae-onset-summary",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Key AEs (any grade)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-key-ae-resolution-summary",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "Key AEs (any grade)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-onset-count",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-resolved",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-onset-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-resolution-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-onset-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-resolution-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-onset-count",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-resolved",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-onset-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-resolution-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-onset-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-fatigue-resolution-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-onset-count",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-resolved",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-onset-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-resolution-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-onset-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-hypertension-resolution-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-onset-count",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-resolved",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-onset-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-resolution-mean",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-onset-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-ppe-resolution-median",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "PPE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-grade-5-unrelated-events",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "grade 5 events with fatal outcome unrelated to study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-all-cause-deaths",
+      "field": "endpointCode",
+      "value": "all-cause-mortality",
+      "basis": "inferred",
+      "quote": "deaths were reported over the treatment and follow-up periods"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-disease-under-study-deaths",
+      "field": "endpointCode",
+      "value": "cancer-mortality",
+      "basis": "inferred",
+      "quote": "cause of death was reported as disease under study"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-treatment-related-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "No deaths were attributed to study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-on-study-deaths-sunitinib",
+      "field": "endpointCode",
+      "value": "cancer-mortality",
+      "basis": "inferred",
+      "quote": "cause of death was reported as disease under study"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-pro-completion-rate",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "PRO completion rate"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-global-health-status-difference",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 mean scores over time: Global Health Status/Quality of Life domain (S-TRAC)—intent-to-treat population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-global-health-status-difference",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "global health status/QoL"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-other-pro-scales-significance",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "other EORTC scales"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-pro-clinically-meaningful",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Change from baseline over time for diarrhea and loss of appetite (S-TRAC)—intent-to-treat population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-pro-clinically-meaningful",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "PRO scores for diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-appetite-loss-pro-clinically-meaningful",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Change from baseline over time for diarrhea and loss of appetite (S-TRAC)—intent-to-treat population."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-appetite-loss-pro-clinically-meaningful",
+      "field": "endpointCode",
+      "value": "quality-of-life",
+      "basis": "inferred",
+      "quote": "PRO scores for ... loss of appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-diarrhea-permanent-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "permanently discontinued due to an AE of diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-appetite-loss-permanent-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "no patients permanently discontinued due to the AE of loss of appetite"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-30412222-sunitinib-discontinuation-ae-or-refusal",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "permanently discontinued due to AE or patient refusal"
+    }
+  ]
+}

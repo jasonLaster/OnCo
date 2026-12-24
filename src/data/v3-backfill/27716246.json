@@ -1,0 +1,32 @@
+{
+  "pmid": "27716246",
+  "pmcid": "PMC5053088",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-27716246-safety-no-serious-adverse-events",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "quoted",
+      "quote": "there were no serious adverse events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27716246-safety-no-myalgia-muscle-weakness",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "no complaints of myalgia or muscle weakness"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-27716246-gpt-after-q10",
+      "field": "endpointCode",
+      "value": "organ-function",
+      "basis": "inferred",
+      "quote": "the level of GPT was significantly decreased after the coenzyme Q10 supplementation"
+    }
+  ]
+}

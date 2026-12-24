@@ -1,0 +1,584 @@
+{
+  "pmid": "23404211",
+  "pmcid": "PMC4210660",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-overall-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "progression-free survival (PFS)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Progression-free survival was based on the intent-to-treat analysis, according to the randomized treatment group and stratification."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up was 18 months at the time of this analysis (cutoff date 15 December 2011)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "Median PFS per local investigator assessment"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-23404211-asian-pfs",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Post hoc analyses of the data from Asian patients (who selected Asian as their race at randomization) and non-Asian patients included in BOLERO-2 are reported herein."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Progression-free survival was based on the intent-to-treat analysis, according to the randomized treatment group and stratification."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up was 18 months at the time of this analysis (cutoff date 15 December 2011)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS per investigator assessment"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-23404211-non-asian-pfs",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Post hoc analyses of the data from Asian patients (who selected Asian as their race at randomization) and non-Asian patients included in BOLERO-2 are reported herein."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-japanese-pfs-hr",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "Progression-free survival was based on the intent-to-treat analysis, according to the randomized treatment group and stratification."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-japanese-pfs-hr",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Data from 18-months’ median follow-up."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-japanese-pfs-hr",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "defined as the time from randomization to the first documentation of disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-japanese-pfs-hr",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "inferred",
+      "quote": "Median follow-up was 18 months at the time of this analysis (cutoff date 15 December 2011)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-japanese-pfs-hr",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "quoted",
+      "quote": "median PFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-progression-free-on-treatment",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-progression-free-on-treatment",
+      "field": "endpointCode",
+      "value": "pfs",
+      "basis": "inferred",
+      "quote": "were progression free and remained on treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-disease-progression",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-disease-progression",
+      "field": "endpointCode",
+      "value": "clinical-progression",
+      "basis": "quoted",
+      "quote": "had disease progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-treatment-exposure-median",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "Duration of exposure to study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-treatment-exposure-median",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "quoted",
+      "quote": "Duration of exposure to study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-eve-dose-reduction-interruption",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EVE dose reductions or interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-eve-dose-reduction-interruption",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EVE dose reductions or interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-exe-dose-reduction-interruption-with-eve",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EXE dose reductions or interruptions while receiving EVE + EXE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-exe-dose-reduction-interruption-with-eve",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EXE dose reductions or interruptions while receiving EVE + EXE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-exe-dose-reduction-interruption-with-pbo",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EXE dose reductions or interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-exe-dose-reduction-interruption-with-pbo",
+      "field": "endpointCode",
+      "value": "dose-reduction",
+      "basis": "inferred",
+      "quote": "EXE dose reductions or interruptions"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-ongoing-treatment",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-ongoing-treatment",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "ongoing with study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-ongoing-treatment",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-ongoing-treatment",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "inferred",
+      "quote": "ongoing with study treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "discontinued EVE + EXE treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "discontinued EVE + EXE and PBO + EXE treatment"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-stable-disease",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "Stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-progressive-disease",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "Progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-unknown-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "quoted",
+      "quote": "Unknown"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-cbr",
+      "field": "endpointCode",
+      "value": "cbr",
+      "basis": "quoted",
+      "quote": "CBR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-partial-response",
+      "field": "endpointCode",
+      "value": "pr",
+      "basis": "quoted",
+      "quote": "39 PRs"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-stable-disease",
+      "field": "endpointCode",
+      "value": "sd",
+      "basis": "quoted",
+      "quote": "Stable disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-progressive-disease",
+      "field": "endpointCode",
+      "value": "pd",
+      "basis": "quoted",
+      "quote": "Progressive disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-unknown-response",
+      "field": "endpointCode",
+      "value": "none",
+      "basis": "quoted",
+      "quote": "Unknown"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-orr",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-cbr",
+      "field": "endpointCode",
+      "value": "cbr",
+      "basis": "quoted",
+      "quote": "CBR"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade1-2-dysgeusia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade 1 and 2 dysgeusia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade1-2-dysgeusia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade 1 and 2 dysgeusia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade1-2-nasopharyngitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "nasopharyngitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade1-2-nasopharyngitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "nasopharyngitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-any-grade-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-any-grade-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "Pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade 3 and 4 pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "grade 3 and 4 pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-any-grade-hot-flushes",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hot flushes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-any-grade-hot-flushes",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hot flushes"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-stomatitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-stomatitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "stomatitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-increased-ast",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "increased AST levels"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-increased-ast",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "increased AST levels"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-hyperglycemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "hyperglycemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-hyperglycemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "hyperglycemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-grade3-4-dyspnea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "dyspnea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-non-asian-grade3-4-dyspnea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "quoted",
+      "quote": "dyspnea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-qol-ttd",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "Median follow-up was 18 months at the time of this analysis (cutoff date 15 December 2011)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-qol-ttd",
+      "field": "dataCut",
+      "value": "2011-12-15",
+      "basis": "quoted",
+      "quote": "cutoff date 15 December 2011"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-23404211-asian-qol-ttd",
+      "field": "endpointCode",
+      "value": "qlq-c30-global-health",
+      "basis": "quoted",
+      "quote": "EORTC QLQ-C30 GHS"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-23404211-asian-qol-ttd",
+      "field": "prespecified",
+      "value": false,
+      "basis": "quoted",
+      "quote": "Post hoc analyses of the data from Asian patients (who selected Asian as their race at randomization) and non-Asian patients included in BOLERO-2 are reported herein."
+    }
+  ]
+}

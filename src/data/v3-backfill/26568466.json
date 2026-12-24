@@ -1,0 +1,216 @@
+{
+  "pmid": "26568466",
+  "pmcid": "PMC4662721",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-discontinuation-all",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "quoted",
+      "quote": "All 132 patients discontinued decitabine treatment (Fig. 1)."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-discontinuation-withdrawal-lack-efficacy",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "patient withdrawal from the study due to economic reasons/lack of efficacy [n = 48 (36.4%)]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-discontinuation-ae-treatment",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "quoted",
+      "quote": "AEs [n = 23 (17.4%)]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-discontinuation-progression",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "quoted",
+      "quote": "disease progression [n = 22 (16.7%)]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-exposure-median-cycles",
+      "field": "endpointCode",
+      "value": "treatment-duration",
+      "basis": "inferred",
+      "quote": "median number of treatment cycles"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-concomitant-gcsf",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "granulocyte-colony stimulating factor [G-CSF, 108 (80.6%)]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-concomitant-antiinfectives",
+      "field": "endpointCode",
+      "value": "treatment-received",
+      "basis": "inferred",
+      "quote": "anti-infectives [124 (92.5%)]"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-cr-overall-by-arm",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-cr-overall-by-arm",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "quoted",
+      "quote": "CR, n (%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-mcr-overall-by-arm",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-mcr-overall-by-arm",
+      "field": "endpointCode",
+      "value": "cr",
+      "basis": "inferred",
+      "quote": "mCR, n (%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-ra",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-ra",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, % (95% CI)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26568466-orr-subgroup-ra",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Pre-specified subgroup analyses were performed for the primary efficacy endpoint."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-rars",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-rars",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, % (95% CI)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26568466-orr-subgroup-rars",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Pre-specified subgroup analyses were performed for the primary efficacy endpoint."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-raebt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-raebt",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, % (95% CI)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26568466-orr-subgroup-raebt",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Pre-specified subgroup analyses were performed for the primary efficacy endpoint."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-cmml",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-cmml",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, % (95% CI)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26568466-orr-subgroup-cmml",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Pre-specified subgroup analyses were performed for the primary efficacy endpoint."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-ipss-high",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "ITT analysis set included all patients who received at least 1 dose of decitabine"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-26568466-orr-subgroup-ipss-high",
+      "field": "endpointCode",
+      "value": "orr",
+      "basis": "quoted",
+      "quote": "ORR, % (95% CI)"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-26568466-orr-subgroup-ipss-high",
+      "field": "prespecified",
+      "value": true,
+      "basis": "quoted",
+      "quote": "Pre-specified subgroup analyses were performed for the primary efficacy endpoint."
+    }
+  ]
+}

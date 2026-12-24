@@ -414,7 +414,8 @@ export function buildTrialSpecsIndex(opts: {
         s.diseaseGates?.operability?.requirement === "operable-or-unresectable"
           ? s.diseaseGates.operability.requirement
           : undefined;
-      const gatePath = payload.gate?.reversalTriggers?.[0]?.condition?.path;
+      const gateCondition = payload.gate?.reversalTriggers?.[0]?.condition;
+      const gatePath = gateCondition?.kind === "protocol" ? gateCondition.path : undefined;
       const gateClaims = payload.gate?.claimIds?.length;
 
       entries.push({
@@ -426,7 +427,7 @@ export function buildTrialSpecsIndex(opts: {
         cancers,
         ...(meta?.phase ? { phase: meta.phase } : {}),
         ...(meta?.status ? { status: meta.status } : {}),
-        ak: s.authorityKind,
+        ak: s.authorityKind ?? "",
         gs: s.gateStrength,
         w: payload.wave,
         ...(s.fitness?.ageMin !== undefined ? { amin: s.fitness.ageMin } : {}),

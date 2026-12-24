@@ -4,7 +4,7 @@ import {
   type Composition, type CompositionInput, type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
 } from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
-import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { isReasoningEligibleResult, numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { decisionGateFor } from "./decision-gate";
@@ -201,10 +201,17 @@ export class ArgumentGraph {
   readonly consumers: ArgumentData["consumers"];
   readonly inputs: ModelInput[];
 
+  readonly results: Map<string, CitedResult>;
   cancerParents: ReadonlyMap<string, string>;
   private paperResultsReader?: PaperResultsV3Reader;
 
-  constructor(data: ArgumentData, readonly results: Map<string, CitedResult>, options: ArgumentGraphOptions = {}) {
+  constructor(data: ArgumentData, results: Map<string, CitedResult>, options: ArgumentGraphOptions = {}) {
+    // Strictly exclude display-only ("quoted"), "inferred", and "rejected" results from the reasoning graph
+    // so they can never feed evidence grades, clinical verdicts, decision gates, refuters, or Lean exports.
+    this.results = new Map<string, CitedResult>();
+    for (const [id, cited] of results) {
+      if (isReasoningEligibleResult(cited.result)) this.results.set(id, cited);
+    }
     this.cancerParents = options.cancerParents ?? new Map();
     this.paperResultsReader = options.paperResults;
     this.inputs = data.inputs ?? [];
@@ -215,7 +222,7 @@ export class ArgumentGraph {
     const gated = data.claims.filter(c => c.decisionGates?.length);
     if (gated.length) {
       const specs = this.protocolSpecs ?? gateSpecs(gated, data.cohorts);
-      const schema = decisionGateFor({ claims: this.claims, results, specs });
+      const schema = decisionGateFor({ claims: this.claims, results: this.results, specs });
       for (const claim of gated) for (const gate of claim.decisionGates!) {
         const checked = schema.safeParse(gate);
         if (!checked.success) throw new Error(`Claim ${claim.id}, decision gate ${gate.id}: ${checked.error.message}`);

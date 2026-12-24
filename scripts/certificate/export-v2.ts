@@ -1,6 +1,7 @@
 /** onco-cert-input-v2 exporter (CONTRACT-v2.md). Reads the kernel; changes nothing. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { argumentData, argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { isReasoningEligibleResult } from "../../src/lib/paper-result";
 import { ArgumentGraph } from "../../src/lib/reasoning/argument";
 import { optionSituations } from "../../src/lib/reasoning/decision";
 import type { DecisionModel } from "../../src/lib/reasoning/decision-schema";
@@ -15,7 +16,14 @@ const checkId = (s: string, what: string) => {
   return s;
 };
 const lines = (g: ArgumentGraph, id: string, direction: "supports" | "disputes") =>
-  sorted((g.claims.get(id)?.evidence ?? []).flatMap(l => (l.result && l.direction === direction ? [checkId(l.result, "result")] : [])));
+  sorted((g.claims.get(id)?.evidence ?? []).flatMap(l => {
+    if (!l.result || l.direction !== direction) return [];
+    const cited = g.results.get(l.result);
+    if (cited && !isReasoningEligibleResult(cited.result)) {
+      throw new Error(`refusing to export non-checked result ${l.result} (trust=${String(cited.result.trust)})`);
+    }
+    return cited ? [checkId(l.result, "result")] : [];
+  }));
 
 export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: ArgumentGraph) {
   if (!Number.isInteger(lock.seq) || lock.seq < 0) throw new Error(`invalid edition.seq: ${lock.seq}`);
@@ -113,6 +121,7 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: Ar
 function cutOrder(g: ArgumentGraph) {
   const prior = new Map<string, string>();
   for (const [id, { result }] of g.results) {
+    if (!isReasoningEligibleResult(result)) continue;
     if ("endpoint" in result && "supersedes" in result && typeof result.supersedes === "string") {
       prior.set(id, result.supersedes);
     }

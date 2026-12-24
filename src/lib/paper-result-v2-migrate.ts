@@ -995,7 +995,7 @@ export function statisticOf(r: PaperResult): string {
  */
 export const ANNOTATION_FIELDS = new Set([
   "id", "cohort", "supersedes", "timeOrigin", "endpointType", "endpointDefinition", "biomarkerRole", "statedSignificance",
-  "hazards", "maturity", "multiplicity", "missingData", "groupAscertainment", "contextHeader",
+  "hazards", "maturity", "multiplicity", "missingData", "groupAscertainment", "contextHeader", "trust",
 ]);
 
 /** A result with every number, every quoted text and every annotation taken out: what it is about, not what it found. */

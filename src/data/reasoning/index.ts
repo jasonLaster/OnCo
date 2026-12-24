@@ -2,6 +2,7 @@ import { z } from "zod";
 import { convexEdition } from "@/lib/convex-edition";
 import { paperResults } from "@/data/paper-results";
 import { paperResultIdsV2 } from "@/data/paper-result-ids-v2";
+import { isReasoningEligibleResult } from "@/lib/paper-result";
 import { isContentId } from "@/lib/paper-result-v2";
 import { graph } from "@/lib/graph";
 import {
@@ -90,6 +91,7 @@ export function citableResults(): Map<string, CitedResult> {
     const rids = ids[pmid];
     if (rids?.length !== results.length) throw new Error(`Version 2 ids of ${pmid} do not match its results`);
     results.forEach((result, i) => {
+      if (!isReasoningEligibleResult(result)) return;
       const rid = rids[i];
       if (isContentId(rid)) return;
       if (out.has(rid)) throw new Error(`Result id ${rid} is used by ${out.get(rid)!.pmid} and ${pmid}`);

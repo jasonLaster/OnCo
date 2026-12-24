@@ -3360,8 +3360,37 @@ details.fold[open] > summary svg {
   border-bottom: 1px solid var(--hair);
 }
 
+.entity-result-card.is-quoted {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--rust-hair);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--rust-bg) 35%, var(--surface));
+}
+
 .entity-result-card:last-child {
   border-bottom: 0;
+}
+
+.entity-result-card.is-quoted:last-child {
+  border-bottom: 1px solid var(--rust-hair);
+}
+
+.quoted-results-disclaimer {
+  margin-bottom: 14px;
+}
+
+.quoted-result-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quoted-result-note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .quote-actions {

@@ -27,12 +27,25 @@ function Passage({ source, title }: { source: Fields; title: string }) {
   );
 }
 function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) {
+  const isQuoted = text(b.trust) === "quoted";
   const conflict = object(b.sourceConflict);
   const estimate = formatPaperResultEstimate(b);
   // The estimate line already names the endpoint, time point, analysis, subgroup and assessment.
   const subgroup = estimate ? "" : text(object(b.subgroup).definition) || text(b.subgroup);
   return (
     <>
+      {isQuoted && (
+        <div className="warn quoted-result-disclaimer" role="note" data-testid="quoted-result-disclaimer">
+          <strong className="line">
+            <TriangleAlert size={16} />
+            Quoted result (display-only)
+          </strong>
+          <p>
+            Shown with verbatim source quote for reference only; excluded from evidence grades, clinical verdicts, trial
+            eligibility, and Lean certificates.
+          </p>
+        </div>
+      )}
       <p>
         {[
           text(b.population),
@@ -109,6 +122,11 @@ export function EvidenceCard({
             </span>
           )}
           {b?.kind && <span className="meta">{label(text(b.kind))}</span>}
+          {paper && text(b?.trust) === "quoted" && (
+            <span className="signal-pill" data-testid="quoted-result-badge">
+              Quoted · display-only
+            </span>
+          )}
           {paper && paperId ? (
             <a href={buildHash("entity", paperId)}>Paper {row.group && "· PMID " + row.group} →</a>
           ) : (

@@ -20,6 +20,8 @@ import type {
 import { humanize } from "../claimView";
 import {
   BENEFIT_VERDICT_LABELS,
+  OPTION_EXCLUSIONS_HEADING,
+  OPTION_EXCLUSIONS_NOTE,
   TOLERABILITY_STANDING_LABELS,
   evaluateCardAgainstFilters,
   evaluateCardDoubts,
@@ -28,6 +30,7 @@ import {
   formatClaimCiteLabel,
   formatClinicalLabel,
   formatPricedInBenefitNote,
+  selectCardDecidingExclusions,
 } from "./decisionReportModel";
 import { claimHref } from "./links";
 import { parseTrustTier, TRUST_META } from "./trust";
@@ -205,6 +208,7 @@ function CardDrillDown({
     () => (tolerability ? tolerabilityItemsInOrder(tolerability) : []),
     [tolerability],
   );
+  const decidingExclusions = useMemo(() => selectCardDecidingExclusions(card), [card]);
   const forClaims = card.claims.filter(c => c.role === "for");
   const againstClaims = card.claims.filter(c => c.role === "against");
   const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
@@ -392,6 +396,60 @@ function CardDrillDown({
           </div>
           <p>{card.watchFor.text}</p>
         </section>
+      )}
+
+      {decidingExclusions.items.length > 0 && (
+        <details className="dr-fold dr-excl-fold" open data-testid="option-exclusions-section">
+          <summary>
+            <span>{OPTION_EXCLUSIONS_HEADING}</span>
+            <span className="dr-fold-counts">
+              {decidingExclusions.totalCheckedExclusions > decidingExclusions.items.length
+                ? `Top ${decidingExclusions.items.length} of ${decidingExclusions.totalCheckedExclusions} checked exclusions`
+                : `${decidingExclusions.items.length} checked ${decidingExclusions.items.length === 1 ? "exclusion" : "exclusions"}`}
+            </span>
+          </summary>
+          <div className="dr-fold-body">
+            <p className="dr-excl-note">{OPTION_EXCLUSIONS_NOTE}</p>
+            <ul className="dr-excl-list">
+              {decidingExclusions.items.map(excl => {
+                const src = formatDoubtSource(excl.source);
+                return (
+                  <li
+                    key={excl.ruleId}
+                    className="dr-excl-item"
+                    data-rule-id={excl.ruleId}
+                    data-trial-id={excl.trialId}
+                  >
+                    <div className="dr-excl-item-head">
+                      <strong>{excl.trialLabel}</strong>
+                      <span
+                        className="dr-trust-pill is-checked"
+                        title={TRUST_META.checked.title}
+                      >
+                        checked
+                      </span>
+                      {excl.reachLabel && (
+                        <span className="dr-excl-reach">{excl.reachLabel}</span>
+                      )}
+                      {src && (
+                        src.url ? (
+                          <a href={src.url} target="_blank" rel="noreferrer" className="dr-set-aside-src">
+                            {src.label} <ArrowUpRight size={11} />
+                          </a>
+                        ) : (
+                          <span className="dr-set-aside-src">{src.label}</span>
+                        )
+                      )}
+                    </div>
+                    <blockquote className="dr-excl-quote" data-testid="option-exclusion-quote">
+                      {excl.quote}
+                    </blockquote>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
       )}
 
       <details className="dr-fold" open>
@@ -821,6 +879,14 @@ export function DecisionReport({
     return out;
   }, [report.cards, report.questions, answers, report.situation]);
 
+  const exclusionsByOption = useMemo(() => {
+    const out = new Map<string, ReturnType<typeof selectCardDecidingExclusions>>();
+    for (const card of report.cards) {
+      out.set(card.optionId, selectCardDecidingExclusions(card));
+    }
+    return out;
+  }, [report.cards]);
+
   const activeCards = useMemo(() => {
     if (!activeFilterCount) return report.cards;
     return report.cards.filter(c => eligibilityByOption.get(c.optionId) !== "ineligible");
@@ -1053,6 +1119,7 @@ export function DecisionReport({
                 const elig = eligibilityByOption.get(card.optionId);
                 const setAsideCount = doubtsByOption.get(card.optionId)?.setAsideDoubts.length ?? 0;
                 const caveatCount = trialCaveatsByOption.get(card.optionId)?.length ?? 0;
+                const exclCount = exclusionsByOption.get(card.optionId)?.totalCheckedExclusions ?? 0;
                 const cardTol = tolerabilityByOption.get(card.optionId);
                 const content = (
                   <>
@@ -1074,6 +1141,11 @@ export function DecisionReport({
                         {caveatCount > 0 && (
                           <span className="dr-caveat-tag">
                             {caveatCount} {caveatCount === 1 ? "trial caveat" : "trial caveats"}
+                          </span>
+                        )}
+                        {exclCount > 0 && (
+                          <span className="dr-excl-tag">
+                            {exclCount} {exclCount === 1 ? "trial exclusion" : "trial exclusions"}
                           </span>
                         )}
                         {setAsideCount > 0 && (

@@ -12,6 +12,7 @@ import type {
   DoubtScopeAtom,
   DoubtScopeCriterion,
   DoubtScopeRule,
+  DoubtScopeSource,
   Json,
   Row,
   SafetyProfileCategory,
@@ -1112,6 +1113,93 @@ export function evaluateCardTrialCaveats(
   }
 
   return [...byRuleId.values()];
+}
+
+export const OPTION_EXCLUSIONS_HEADING = "Would this trial have included you?";
+export const OPTION_EXCLUSIONS_NOTE =
+  "This is who the trial studied. It does not decide whether the treatment is right for you.";
+export const MAX_OPTION_DECIDING_EXCLUSIONS = 5;
+
+export type OptionExclusionItem = {
+  ruleId: string;
+  trialId: string;
+  trialLabel: string;
+  /** Exact verbatim source sentence from the checked registry/paper rule (never modified). */
+  quote: string;
+  reachLabel?: string;
+  source: DoubtScopeSource;
+};
+
+export type OptionExclusionsSummary = {
+  items: OptionExclusionItem[];
+  totalCheckedExclusions: number;
+};
+
+const BOILERPLATE_EXCLUSION_RE =
+  /\b(?:currently participating in|interventional clinical (?:study|trial)|investigational (?:compound|agent|drug|device|product)|hypersensitivity to|live vaccine|informed consent|unable to comply|willing to comply)\b/i;
+
+function hasStructuredClinicalAtom(criterion: DoubtScopeCriterion): boolean {
+  if ("atom" in criterion) {
+    return criterion.atom === "treatment" || criterion.atom === "number" || criterion.atom === "dimension";
+  }
+  if ("not" in criterion) return hasStructuredClinicalAtom(criterion.not);
+  if ("all" in criterion) return criterion.all.some(hasStructuredClinicalAtom);
+  if ("any" in criterion) return criterion.any.some(hasStructuredClinicalAtom);
+  return hasStructuredClinicalAtom(criterion.unless.rule) || hasStructuredClinicalAtom(criterion.unless.except);
+}
+
+/**
+ * Selects up to 5 deciding trial exclusions for an option card strictly from `checked` rules.
+ * Non-checked rules (`quoted`, `inferred`, `rejected`), rules with non-empty `lost`, non-exclusion
+ * rules (`required`, `permitted`), and rules lacking a verbatim source quote are strictly excluded.
+ * Source sentences are preserved character-for-character verbatim.
+ */
+export function selectCardDecidingExclusions(
+  card: DecisionCardRow,
+  maxItems: number = MAX_OPTION_DECIDING_EXCLUSIONS,
+): OptionExclusionsSummary {
+  const seenRuleIds = new Set<string>();
+  const seenQuotes = new Set<string>();
+  const candidates: Array<{ item: OptionExclusionItem; score: number; index: number }> = [];
+
+  for (const [index, rule] of (card.trialRules ?? []).entries()) {
+    if (rule.trust !== "checked") continue;
+    if (rule.lost && rule.lost.length > 0) continue;
+    if (rule.statedAs !== "excluded") continue;
+    if (!("quote" in rule.source) || typeof rule.source.quote !== "string" || !rule.source.quote.trim()) {
+      continue;
+    }
+    if (seenRuleIds.has(rule.id) || seenQuotes.has(rule.source.quote)) continue;
+    seenRuleIds.add(rule.id);
+    seenQuotes.add(rule.source.quote);
+
+    let score = 0;
+    if (rule.reach.kind !== "all") score += 20;
+    if (BOILERPLATE_EXCLUSION_RE.test(rule.source.quote)) score += 10;
+    if (hasStructuredClinicalAtom(rule.criterion)) score -= 2;
+
+    const trialId = rule.subject.id;
+    candidates.push({
+      score,
+      index,
+      item: {
+        ruleId: rule.id,
+        trialId,
+        trialLabel: formatTrialLabel(trialId),
+        quote: rule.source.quote,
+        ...(rule.reach.kind !== "all" ? { reachLabel: rule.reach.text } : {}),
+        source: rule.source,
+      },
+    });
+  }
+
+  candidates.sort((a, b) => a.score - b.score || a.index - b.index);
+  const limit = Math.max(0, Math.min(maxItems, MAX_OPTION_DECIDING_EXCLUSIONS));
+
+  return {
+    items: candidates.slice(0, limit).map(c => c.item),
+    totalCheckedExclusions: candidates.length,
+  };
 }
 
 const CLIENT_TOLERABILITY_RANK: Record<TolerabilityStanding, number> = {

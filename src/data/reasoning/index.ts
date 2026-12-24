@@ -14,6 +14,7 @@ import {
   EnrolmentEnvelopeSchema,
   ModelInputSchema,
   ResultBindingSchema,
+  trialRulesFrom,
   type CitedResult,
   type ClaimInput,
   type ModelInputInput,
@@ -143,5 +144,8 @@ let cached: ArgumentGraph | undefined;
  * records), so that a colorectal trial cited for a colon claim is broader, not different, for every caller.
  */
 export function argumentGraph(): ArgumentGraph {
-  return (cached ??= new ArgumentGraph(argumentData, citableResults(), { cancerParents: cancerParentsFrom(graph().kind("cancer")) }));
+  return (cached ??= new ArgumentGraph(argumentData, citableResults(), {
+    cancerParents: cancerParentsFrom(graph().kind("cancer")),
+    trialRules: trialRulesFrom(graph().kind("trial")),
+  }));
 }

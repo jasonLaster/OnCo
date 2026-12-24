@@ -3,6 +3,7 @@ import { z } from "zod";
 import { EVIDENCE_TIERS, KINDS, MACHINE_FAMILIES, PROTOCOL_ACTORS, PROTOCOL_DOMAINS, PROTOCOL_PLACES, STATUSES, TARGET_DISTRIBUTIONS, TARGET_ROLES, TARGET_SPECIFICITIES } from "./kinds";
 import { DATE_PRECISIONS, YEAR_EVENT_GROUPS } from "./year-groups";
 import { ChemicalPropertyObservationSchema, ConjugateCompositionSchema, MechanismEvidenceSchema, RegulatoryClaimSchema, TrialCohortObservationSchema, TrialFacilitySchema } from "./scoped-evidence";
+import { RuleSchema } from "./reasoning/criterion";
 
 export { KINDS, STATUSES, REL_FIELDS, KIND_META, PHASE_ORDER, routeFor, phaseLabel, normalisePhaseLabel, TARGET_ROLES, TARGET_ROLE_LABEL, EVIDENCE_TIERS, EVIDENCE_TIER_LABEL, TARGET_SPECIFICITIES, TARGET_SPECIFICITY_LABEL, TARGET_DISTRIBUTIONS, TARGET_DISTRIBUTION_LABEL, PROTOCOL_DOMAINS, PROTOCOL_DOMAIN_LABEL, PROTOCOL_ACTORS, PROTOCOL_ACTOR_LABEL, PROTOCOL_PLACES, PROTOCOL_PLACE_LABEL } from "./kinds";
 export type { Kind, Status, RelField, TargetRole, EvidenceTier, TargetSpecificity, TargetDistribution, ProtocolDomain, ProtocolActor, ProtocolPlace } from "./kinds";
@@ -594,6 +595,8 @@ export const TrialSchema = Base.extend({
   registrations: z.array(StudyRegistrationSchema).min(1).optional(),
   /** Structured eligibility criteria and population scope, as stated in the publication or protocol. */
   eligibility: StudyEligibilitySchema.optional(),
+  /** Checked trial entry rules (`RuleSchema`) for advisory Q2 trial caveats. */
+  entryRules: z.array(RuleSchema).optional(),
 });
 
 export const PairingSchema = Base.extend({

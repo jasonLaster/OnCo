@@ -1,6 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
-import { ArgumentGraph } from "./argument";
+import { convexEditionBase } from "@/lib/convex-edition";
+import { POOL_BUNDLE_FORMAT } from "@/lib/pool-bundle";
+import { EntitySchema } from "@/lib/schema";
+import { ArgumentGraph, trialRulesFrom } from "./argument";
 import { RuleSchema, type Rule } from "./criterion";
 import { compileDecisionReport } from "./decision-report-schema";
 import type { Situation } from "./situation";
@@ -196,5 +202,57 @@ describe("Q2 trial entry-rule caveats", () => {
     const compiled = compileDecisionReport(g, model, "her2-residual");
     const hpCard = compiled.cards.find(c => c.optionId === "opt-her2-hp-continuation")!;
     expect(hpCard.trialRules?.map(r => r.id)).toEqual(["aphinity-reg-12"]);
+  });
+
+  it("automatically loads persisted trial entryRules through argumentGraph() and compileDecisionReport without manual options.trialRules", async () => {
+    const base = convexEditionBase();
+    expect(base).toBeTruthy();
+    const aphinity = base!.entities.find(e => e.id === "aphinity" && e.kind === "trial");
+    expect(aphinity).toBeTruthy();
+
+    const persistedTrial = EntitySchema.parse({
+      ...aphinity,
+      entryRules: [
+        APHINITY_NODE_NEG_RULE,
+        { ...APHINITY_NODE_NEG_RULE, id: "aphinity-quoted-ignored", trust: "quoted" },
+        { ...APHINITY_NODE_NEG_RULE, id: "aphinity-rejected-ignored", trust: "rejected" },
+      ],
+    });
+    expect(persistedTrial.kind).toBe("trial");
+    if (persistedTrial.kind === "trial") {
+      expect(persistedTrial.entryRules).toHaveLength(3);
+      expect(trialRulesFrom([persistedTrial]).get("aphinity")?.map(r => r.id)).toEqual([
+        "aphinity-reg-12",
+        "aphinity-quoted-ignored",
+      ]);
+    }
+
+    const dir = mkdtempSync(join(tmpdir(), "onco-trial-rules-"));
+    const bundlePath = join(dir, "trial-rules.json");
+    const prevOverlay = process.env.ONCO_POOL_OVERLAY;
+    try {
+      writeFileSync(
+        bundlePath,
+        JSON.stringify({
+          format: POOL_BUNDLE_FORMAT,
+          pool: "test-trial-rules",
+          wave: "test",
+          entities: [persistedTrial],
+        }),
+      );
+      process.env.ONCO_POOL_OVERLAY = bundlePath;
+      vi.resetModules();
+      const freshReasoning = await import("@/data/reasoning");
+      const freshGraph = freshReasoning.argumentGraph();
+      const freshModel = freshReasoning.decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
+      const compiled = compileDecisionReport(freshGraph, freshModel, "her2-residual");
+      const hpCard = compiled.cards.find(c => c.optionId === "opt-her2-hp-continuation")!;
+      expect(hpCard.trialRules?.map(r => r.id)).toEqual(["aphinity-reg-12"]);
+    } finally {
+      if (prevOverlay === undefined) delete process.env.ONCO_POOL_OVERLAY;
+      else process.env.ONCO_POOL_OVERLAY = prevOverlay;
+      vi.resetModules();
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

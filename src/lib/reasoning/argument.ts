@@ -99,6 +99,17 @@ export function cancerParentsFrom(cancers: Iterable<{ id: string; parent?: strin
   return out;
 }
 
+/** Trial entry rules map from corpus trial records, keeping non-rejected trial rules keyed by trial id. */
+export function trialRulesFrom(trials: Iterable<{ id: string; entryRules?: readonly Rule[] }>): Map<string, Rule[]> {
+  const out = new Map<string, Rule[]>();
+  for (const t of trials) {
+    if (!t.entryRules?.length) continue;
+    const kept = t.entryRules.filter(r => r.subject.kind === "trial" && r.trust !== "rejected");
+    if (kept.length) out.set(t.id, kept);
+  }
+  return out;
+}
+
 /** Points between arms in the share given subsequent therapy at which an overall-survival comparison carries a doubt. */
 export const CROSSOVER_IMBALANCE_PP = 15;
 /** A result endpoint about treatment given after the randomized one: subsequent therapy, crossover, after recurrence. */

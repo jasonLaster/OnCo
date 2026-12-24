@@ -447,7 +447,8 @@ export async function promoteRows(plan: Promotion, stager: RpcClient, promoter: 
     if (!staged.ok) throw Error(`Refused while staging: ${JSON.stringify((staged as { refused?: unknown }).refused ?? staged).slice(0, 800)} (changeset key ${changeset}: ${await record()}; no evidence rows applied by this bundle)`);
     // The pointer is part of what the plan was read on: an administrator's rollback since then is not promoted over.
     await confirmBasis(promoter, basis, "promote the bundle").catch(fail("Not promoted"));
-    const promoted = await promote(promoter, changeset);
+    // Keep each promote mutation within Convex's per-transaction read/write limits for bundles with large entity bodies.
+    const promoted = await promote(promoter, changeset, 250);
     if (promoted.blockedBy) throw Error(`Promotion blocked by ${JSON.stringify(promoted.blockedBy)}: the bundle is waiting, not conflicted (changeset key ${changeset}: the record is sealed; no evidence rows applied by this bundle yet). Retry the promote command for this key after that promotion finishes.`);
     // Not ok is the server's conflict (the sequence moved, or a head did): no row was applied, and the conflicted record remains.
     if (!promoted.ok) throw Error(`Promotion conflicted: ${JSON.stringify(promoted).slice(0, 500)} (changeset key ${changeset}: the record is conflicted; no evidence rows applied by this bundle)`);

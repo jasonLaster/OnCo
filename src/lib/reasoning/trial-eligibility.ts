@@ -639,8 +639,20 @@ export function projectChartToPatient(
       } else if (fact.unit === "mm" && MARGIN_CLEARANCE_QUANTITIES.has(fact.quantity)) {
         const marginKey = JSON.stringify(["marginClearanceMm", "mm"]);
         const existing = facts[marginKey];
-        if (!existing || !("min" in existing) || (point.max !== undefined && (existing.max === undefined || point.max < existing.max))) {
-          recordFact(facts, factQuotes, marginKey, point, quote);
+        const existingMax = existing && "max" in existing ? existing.max : undefined;
+        const nextMax = "max" in point ? point.max : undefined;
+        const existingStrict = existing && !("values" in existing) && existing.min === undefined;
+        const nextStrict = !("values" in point) && point.min === undefined;
+        const narrower =
+          !existing ||
+          (nextMax !== undefined &&
+            (existingMax === undefined ||
+              nextMax < existingMax ||
+              (nextMax === existingMax && nextStrict && !existingStrict)));
+        if (narrower) {
+          facts[marginKey] = point;
+          if (quote) factQuotes[marginKey] = quote;
+          else delete factQuotes[marginKey];
         }
       }
     } else if (fact.kind === "window" && typeof fact.value === "number" && fact.from && fact.to && fact.unit) {
@@ -863,7 +875,7 @@ const KNOWN_TRIAL_LABELS: Record<string, string> = {
   "keynote-407": "KEYNOTE-407",
   "keynote-426": "KEYNOTE-426",
   reflect: "REFLECT",
-  "sso-astro-asco-dcis-margin": "SSO/ASTRO/ASCO DCIS Margin Guideline (NICE NG101 1.4.4)",
+  "sso-astro-asco-dcis-margin": "SSO/ASTRO/ASCO DCIS Margin Guideline",
   therap: "TheraP",
 };
 
@@ -971,8 +983,12 @@ export function describeTrialCaveatReason(
       const range = formatNumericRange(atom, atom.unit);
       const stated = formatNumericFact(fact, atom.unit);
       if (atom.quantity === "marginClearanceMm" && rule.id === DCIS_WBI_MARGIN_RULE.id && stated) {
+        const under = fact.min === undefined && fact.max !== undefined ? `under ${fact.max} mm` : stated;
+        const onInk = fact.min === 0 && fact.max === 0;
         parts.push(
-          `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard (distinct from invasive cancer's 1 mm / no-ink-on-tumor guidance); the stated margin clearance is ${stated}, so discuss re-excision weighing residual calcifications, extent of DCIS near the margin, anatomic boundary, and cosmesis.`,
+          onInk
+            ? "DCIS at the cut edge (0 mm, tumour on ink) fails the 2 mm DCIS margin standard; NICE NG101 1.4.3 offers further surgery (re-excision or mastectomy) rather than treating whole-breast irradiation as settled clear-margin therapy."
+            : `DCIS treated with breast-conserving surgery and whole-breast irradiation uses a 2 mm margin standard (distinct from invasive cancer's 1 mm / no-ink-on-tumor guidance); the stated margin clearance is ${under}, so discuss re-excision weighing residual calcifications, extent of DCIS near the margin, anatomic boundary, and cosmesis.`,
         );
         continue;
       }

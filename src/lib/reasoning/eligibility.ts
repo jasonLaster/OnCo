@@ -117,6 +117,7 @@ export function excludesPostSurgeryPrimaryBreast(branch: SituationLite, patient:
     extraKeys.length === 0 ||
     extraKeys.every(k => k === "tumourToNippleDistance" || k === "nippleMargin" || k === "conservationWithRt");
   if (!isPrimarySurgeryChoice) return false;
+  if (Array.isArray(patient.breastProcedure) && patient.breastProcedure.includes("planning")) return false;
   const phase = patient.phase;
   if (Array.isArray(phase) && phase.length > 0 && phase.every(v => POST_SURGERY_PHASES.has(v))) return true;
   const proc = patient.breastProcedure;
@@ -302,8 +303,8 @@ const LOCAL_PHASES = ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary
 const SPREAD_PHASES = ["metastatic-first-line", "metastatic-later-line", "metastatic-maintenance"];
 const RESECTED_PHASES = ["adjuvant-after-primary-surgery", "extended-adjuvant"];
 
-/** Families whose stage IV means distant spread. Elsewhere it can be local: head and neck IVA, cervical IVA. */
-const STAGE_IV_IS_SPREAD = ["breast-cancer", "nsclc", "sclc", "prostate", "colorectal"];
+/** Families whose local-only care-setting rules check stage/spread. Stage IV means distant spread in all except prostate (AJCC stage IVA prostate is N1 M0 regional nodes). */
+const CARE_SETTING_FAMILIES = ["breast-cancer", "nsclc", "sclc", "prostate", "colorectal"];
 
 /** Diagnoses that themselves state spread, or (prostate) that the first local treatment choice is behind the patient. */
 const SPREAD_DIAGNOSES = [
@@ -317,7 +318,7 @@ const LOCAL_SETTINGS: Readonly<Record<string, readonly string[]>> = {
   penileSetting: ["superficial", "invasive-glans", "extensive", "cn0-low", "cn0-intermediate", "cn0-high", "mobile", "bulky-mobile"],
   salivarySetting: ["resectable", "high-risk", "close", "resected-acc"],
   vulvarSetting: ["early-groin-staging", "node-positive-after-groin-surgery"],
-  tgctSetting: ["stage-i", "stage-iia-iib"],
+  tgctSetting: ["stage-i"],
   mccSetting: ["completely-resected"],
   csccSetting: ["resectable-before-surgery", "high-risk-resected-irradiated"],
   thymicSetting: ["resected-ii-iii"],
@@ -351,7 +352,7 @@ const writtenWithin = (b: SituationLite, settings: Readonly<Record<string, reado
   Object.entries(settings).some(([d, values]) => statedWithin(b[d], values));
 
 export type CareSettingConflict = {
-  dimension: "phase" | "clinicalStage" | "prostateDiseaseState" | "cancer";
+  dimension: "phase" | "clinicalStage" | "prostateDiseaseState" | "cancer" | "breastProcedure";
   /** What the branch is written for, in that dimension's own values. */
   claim: readonly string[];
   result: readonly string[];
@@ -373,7 +374,14 @@ export type CareSettingConflict = {
  */
 export function careSettingConflict(branch: SituationLite, patient: SituationLite, parents?: ReadonlyMap<string, string>): CareSettingConflict | undefined {
   if (branch.phase && !statedWithin(branch.phase, LOCAL_PHASES)) return;
-  const family = STAGE_IV_IS_SPREAD.find(f => inFamily(branch.cancer, f, parents));
+  if (excludesPostSurgeryPrimaryBreast(branch, patient)) {
+    const proc = patient.breastProcedure;
+    if (Array.isArray(proc) && proc.length > 0 && proc.every(v => COMPLETED_BREAST_PROCEDURES.has(v))) {
+      return { dimension: "breastProcedure", claim: ["planning"], result: proc };
+    }
+    return { dimension: "phase", claim: ["neoadjuvant"], result: (patient.phase ?? []) as readonly string[] };
+  }
+  const family = CARE_SETTING_FAMILIES.find(f => inFamily(branch.cancer, f, parents));
 
   // Written before the first local treatment is chosen, or while it is.
   const beforeSurgery = !branch.phase && (writtenWithin(branch, BEFORE_SURGERY_SETTINGS)
@@ -388,7 +396,8 @@ export function careSettingConflict(branch: SituationLite, patient: SituationLit
 
   if (localOnly) {
     if (statedWithin(patient.phase, SPREAD_PHASES)) return { dimension: "phase", claim: LOCAL_PHASES, result: patient.phase };
-    if (family && statedWithin(patient.clinicalStage, ["IV"])) return { dimension: "clinicalStage", claim: ["I", "II", "III"], result: patient.clinicalStage };
+    // AJCC stage IVA prostate is N1 M0 (regional nodes only); metastatic phase, mHSPC and mCRPC still close localised options below.
+    if (family && family !== "prostate" && statedWithin(patient.clinicalStage, ["IV"])) return { dimension: "clinicalStage", claim: ["I", "II", "III"], result: patient.clinicalStage };
     // Hormone-sensitive metastatic and castration-resistant disease are both past the choice of a first local treatment.
     if (family === "prostate" && Array.isArray(patient.prostateDiseaseState) && patient.prostateDiseaseState.length) {
       return { dimension: "prostateDiseaseState", claim: [], result: patient.prostateDiseaseState };
@@ -474,7 +483,6 @@ function branchEligibilityLite(
     if (patient.cancer !== rule.cancer && (hasAncestor(rule.cancer, patient.cancer, cancerParents)
       || !hasAncestor(patient.cancer, rule.cancer, cancerParents))) continue;
     if (excludesSubtype(rule, patient.cancer, cancerParents, patient.analExtent)) continue;
-    if (excludesPostSurgeryPrimaryBreast(rule, patient)) continue;
 
     const implied = normalizeLite(rule, cancerParents);
     if (careSettingConflict(rule, patient, cancerParents)) continue;

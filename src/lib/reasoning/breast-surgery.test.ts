@@ -66,5 +66,18 @@ describe("breast surgery choice", () => {
     const invWbi = evaluateDecision(graph, model, invasiveBcs, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
     expect(invWbi.trialCaveats).toEqual([]);
     expect(invWbi.argumentsAgainst.map(a => a.claim)).not.toContain("bsurg-margin");
+
+    // DCIS with "<2 mm" upper-bound-only margin triggers the caveat, and mastectomy does NOT fire the conservation DCIS caveat.
+    const underTwoFacts = {
+      facts: { [JSON.stringify(["marginClearanceMm", "mm"])]: { max: 2 } },
+      factQuotes: { [JSON.stringify(["marginClearanceMm", "mm"])]: "Radial margin <2 mm." },
+    };
+    const underTwoWbi = evaluateDecision(graph, model, dcisBcs, { patientFacts: underTwoFacts }).find(o => o.id === "whole-breast")!;
+    expect(underTwoWbi.trialCaveats.map(c => c.ruleId)).toEqual(["sso-astro-asco-dcis-margin-2mm"]);
+    expect(underTwoWbi.trialCaveats[0]!.reason).toContain("under 2 mm");
+
+    const dcisMastectomy: Situation = { cancer: "ductal-carcinoma-in-situ", breastProcedure: ["mastectomy"], breastRtField: ["whole-breast"] };
+    const mastWbi = evaluateDecision(graph, model, dcisMastectomy, { patientFacts: closeMarginFacts }).find(o => o.id === "whole-breast")!;
+    expect(mastWbi.trialCaveats).toEqual([]);
   });
 });

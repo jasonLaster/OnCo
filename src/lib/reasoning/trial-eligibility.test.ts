@@ -463,4 +463,27 @@ test("chart-skin: DCIS 1 mm anterior margin clearance projects marginClearanceMm
     facts: [{ ...chartSkin.facts[0]!, value: 2, quote: "Anterior clearance 2 mm, no ink on DCIS." }],
   };
   expect(evaluateTrialRules("sso-astro-asco-dcis-margin", [DCIS_WBI_MARGIN_RULE], projectChartToPatient(wideMarginChart, parents)).caveats).toEqual([]);
+
+  // Multiple margin facts: "<1 mm" followed by "5 mm" keeps "<1 mm" and its quote; "5 mm" followed by "1 mm" keeps "1 mm" and replaces the quote.
+  const underOneThenFive = projectChartToPatient({
+    ...chartSkin,
+    id: "chart-skin-under1-then-5",
+    facts: [
+      { id: "m1", kind: "number", quantity: "radial-margin-clearance", value: 1, qualifier: "less-than", unit: "mm", quote: "Radial margin <1 mm.", status: "live" },
+      { id: "m2", kind: "number", quantity: "superior-margin-clearance", value: 5, unit: "mm", quote: "Superior margin 5 mm.", status: "live" },
+    ],
+  }, parents);
+  expect(underOneThenFive.facts[JSON.stringify(["marginClearanceMm", "mm"])]).toEqual({ max: 1 });
+  expect(underOneThenFive.factQuotes?.[JSON.stringify(["marginClearanceMm", "mm"])]).toBe("Radial margin <1 mm.");
+
+  const fiveThenOne = projectChartToPatient({
+    ...chartSkin,
+    id: "chart-skin-5-then-1",
+    facts: [
+      { id: "m1", kind: "number", quantity: "superior-margin-clearance", value: 5, unit: "mm", quote: "Superior margin 5 mm.", status: "live" },
+      { id: "m2", kind: "number", quantity: "anterior-margin-clearance", value: 1, unit: "mm", quote: "Anterior margin 1 mm.", status: "live" },
+    ],
+  }, parents);
+  expect(fiveThenOne.facts[JSON.stringify(["marginClearanceMm", "mm"])]).toEqual({ min: 1, max: 1 });
+  expect(fiveThenOne.factQuotes?.[JSON.stringify(["marginClearanceMm", "mm"])]).toBe("Anterior margin 1 mm.");
 });

@@ -31,11 +31,13 @@ describe("breast surgery and contralateral prevention", () => {
   });
 
   it("rules out primary mastectomy and conservation surgery choices after surgery while preserving pre-surgery planning", () => {
-    // Pre-surgery planning (omitted phase/breastProcedure, or explicit planning/neoadjuvant) still applies.
+    // Pre-surgery planning (omitted phase/breastProcedure, or explicit planning/neoadjuvant — including post-neoadjuvant awaiting surgery) still applies.
     expect(status("ssm", {})).toBe("applies");
     expect(status("ssm", { breastProcedure: ["planning"] })).toBe("applies");
     expect(status("ssm", { phase: ["neoadjuvant"] })).toBe("applies");
+    expect(status("ssm", { phase: ["post-neoadjuvant"], breastProcedure: ["planning"] })).toBe("applies");
     expect(status("bct", { conservationWithRt: ["feasible"] })).toBe("applies");
+    expect(status("bct", { phase: ["post-neoadjuvant"], breastProcedure: ["planning"], conservationWithRt: ["feasible"] })).toBe("applies");
 
     // Post-surgery phases (adjuvant-io-rechallenge, vaccine-checkpoint-translation, residual-forecast) rule out primary surgery options.
     for (const phase of ["post-neoadjuvant", "adjuvant-after-primary-surgery", "extended-adjuvant"] as const) {

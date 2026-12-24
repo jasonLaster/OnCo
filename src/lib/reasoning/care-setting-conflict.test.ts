@@ -74,8 +74,13 @@ describe("a branch written for a point in care the patient is past", () => {
     // After neoadjuvant treatment but before surgery, and a further operation being planned after a first.
     expect(open("breast-surgery-decision", { cancer: "breast-cancer", phase: ["post-neoadjuvant"], breastProcedure: ["planning"] })).toContain("mastectomy");
     expect(open("breast-surgery-decision", { cancer: "breast-cancer", phase: ["adjuvant-after-primary-surgery"], breastProcedure: ["planning"] })).toContain("mastectomy");
-    // Stage IV is not distant spread in head and neck cancer.
+    // Stage IV is not distant spread in head and neck cancer or prostate cancer (AJCC IVA prostate is N1 M0 regional nodes).
     const hn: Situation = { cancer: "hpv-positive-oropharyngeal-cancer", hnsccPathway: ["definitive-radiotherapy"], hnsccCisplatinFitness: ["eligible"], clinicalStage: ["IV"] };
     expect(open("hnscc-treatment-decision", hn)).toContain("hn-radiotherapy-cisplatin");
+    const prostateIva: Situation = { cancer: "prostate", prostateCpg: ["4"], radicalTreatment: ["considering"], clinicalStage: ["IV"] };
+    expect(open("prostate-localised-decision", prostateIva).length).toBeGreaterThan(0);
+    // Stage IIA/IIB testicular cancer involves nodal spread, so a metastatic phase does not close IIA/IIB options.
+    const tgctIia: Situation = { cancer: "seminoma", tgctSetting: ["stage-iia-iib"], phase: ["metastatic-first-line"] };
+    expect(open("testicular-gct-decision", tgctIia)).toContain("tgct-carboplatin-node-radiotherapy");
   });
 });

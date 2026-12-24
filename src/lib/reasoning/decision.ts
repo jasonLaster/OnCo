@@ -1,6 +1,6 @@
 import type { DecisionModel, DecisionOption } from "./decision-schema";
 import { interventionKey, lineInClass, type PriorLine } from "./intervention";
-import { excludesPostSurgeryPrimaryBreast, excludesSubtype } from "./subtype-exclusions";
+import { excludesSubtype } from "./subtype-exclusions";
 import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
@@ -227,7 +227,6 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
     const cancer = cancerRelation(b.cancer, patient.cancer, cancerParents);
     if (cancer !== "match" && cancer !== "narrower") continue;
     if (excludesSubtype(b, patient.cancer, cancerParents, patient.analExtent)) continue;
-    if (excludesPostSurgeryPrimaryBreast(b, patient)) continue;
     const open: Dimension[] = [];
     let contradicted = Boolean(careSettingConflict(b, patient, cancerParents));
     // A branch binds on what it writes and on what that implies (`normalizeSituation`).
@@ -387,11 +386,7 @@ export function evaluateDecision(
         ? b.cancer === "localised-anal-cancer" && patient.analExtent
           ? [{ dimension: "analExtent", kind: "differs", claim: DIMENSIONS.analExtent.filter(v => v !== "metastatic"), result: patient.analExtent } satisfies DimensionGap]
           : [{ dimension: "cancer", kind: "differs", claim: [b.cancer], result: [patient.cancer] } satisfies DimensionGap]
-        : excludesPostSurgeryPrimaryBreast(b, patient)
-          ? patient.breastProcedure?.length && patient.breastProcedure.every(v => v === "conservation" || v === "mastectomy")
-            ? [{ dimension: "breastProcedure", kind: "differs", claim: ["planning"], result: patient.breastProcedure } satisfies DimensionGap]
-            : [{ dimension: "phase", kind: "differs", claim: ["neoadjuvant"], result: patient.phase ?? [] } satisfies DimensionGap]
-          : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
+        : situationGaps(b, patient, graph.cancerParents).filter(g => g.kind !== "narrower")).sort((a, b) => a.length - b.length)[0] ?? [];
 
     // Ruled out only by a point in care the branch does not write: say which stated fact did it.
     if (situational.eligibility === "ineligible" && !eligibilityGaps.some(g => g.kind === "differs")) {
@@ -416,8 +411,25 @@ export function evaluateDecision(
     // surface the 2 mm DCIS guideline caveat and re-excision discussion claims rather than treating WBI as settled
     // clear-margin invasive therapy.
     const dcisMarginCaveats: TrialCaveat[] = [];
-    if (model.id === "breast-surgery-decision" && opt.id === "whole-breast" && patient.cancer === "ductal-carcinoma-in-situ") {
-      const marginEval = evaluateTrialRules("sso-astro-asco-dcis-margin", [DCIS_WBI_MARGIN_RULE], doubtPatient);
+    if (
+      model.id === "breast-surgery-decision" &&
+      opt.id === "whole-breast" &&
+      patient.cancer === "ductal-carcinoma-in-situ" &&
+      patient.breastProcedure?.includes("conservation")
+    ) {
+      const marginKey = JSON.stringify(["marginClearanceMm", "mm"]);
+      const marginFact = doubtPatient.facts[marginKey];
+      const dcisRule =
+        marginFact && !("values" in marginFact) && marginFact.min === undefined && marginFact.max === 2
+          ? {
+              ...DCIS_WBI_MARGIN_RULE,
+              criterion: {
+                ...(DCIS_WBI_MARGIN_RULE.criterion as Extract<typeof DCIS_WBI_MARGIN_RULE.criterion, { atom: "number" }>),
+                minExclusive: true,
+              },
+            }
+          : DCIS_WBI_MARGIN_RULE;
+      const marginEval = evaluateTrialRules("sso-astro-asco-dcis-margin", [dcisRule], doubtPatient);
       if (marginEval.caveats.length > 0) {
         dcisMarginCaveats.push(...marginEval.caveats);
         const existingAgainst = new Set(argumentsAgainst.map(a => a.claim));

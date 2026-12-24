@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { DecisionCardRow, DecisionReportRow, DoubtScopeRule } from "../api";
+import type { ClaimRow, DecisionCardRow, DecisionReportRow, DoubtScopeRule, Json, Row } from "../api";
 import { DecisionReport } from "./DecisionReport";
 import {
   BENEFIT_VERDICT_LABELS,
@@ -11,9 +12,12 @@ import {
   OPTION_EXCLUSIONS_HEADING,
   OPTION_EXCLUSIONS_NOTE,
   TOLERABILITY_STANDING_LABELS,
+  buildClientDecisionReport,
   formatBenefitOutcomeCaveat,
+  formatCardApplicability,
   formatEvidenceFoundation,
   formatPricedInBenefitNote,
+  isRawApplicabilityCode,
   parseCompareOptionIds,
   serializeCompareOptionIds,
 } from "./decisionReportModel";
@@ -486,5 +490,249 @@ describe("DecisionReport side-by-side option comparator (EXP-OPTION-COMPARE)", (
     expect(source).not.toMatch(/\buseMutation\b/);
     expect(source).not.toMatch(/\buseAction\b/);
     expect(source).not.toMatch(/\bfetch\s*\(/);
+  });
+
+  it("formats live raw appliesTo rule strings into plain language identically on single card and comparison view, and omits unformattable raw codes", () => {
+    const rawHer2Rule =
+      "breast-cancer; receptorStatus=her2-positive; phase=post-neoadjuvant; pathologicResponse=rcb-i|rcb-ii|rcb-iii|residual-class-not-stated; residualNodes=ypn-positive; neoadjuvantHer2Therapy=single|dual";
+    expect(isRawApplicabilityCode(rawHer2Rule)).toBe(true);
+
+    const report = makeFixtureReport();
+    const cardA: DecisionCardRow = {
+      ...report.cards[0]!,
+      branches: [
+        {
+          cancer: "breast-cancer",
+          receptorStatus: ["her2-positive"],
+          phase: ["post-neoadjuvant"],
+          pathologicResponse: ["rcb-i", "rcb-ii", "rcb-iii", "residual-class-not-stated"],
+          residualNodes: ["ypn-positive"],
+          neoadjuvantHer2Therapy: ["single", "dual"],
+        },
+      ],
+      appliesTo: [rawHer2Rule],
+    };
+    const cardB: DecisionCardRow = {
+      ...report.cards[1]!,
+      branches: [],
+      appliesTo: ["ovarian-cancer; brcaStatus=brca-mutated|brca-wildtype"],
+    };
+    const patchedReport: DecisionReportRow = {
+      ...report,
+      cards: [cardA, cardB, report.cards[2]!],
+    };
+
+    const linesA = formatCardApplicability(cardA);
+    expect(linesA).toHaveLength(1);
+    expect(linesA[0]).toContain("HER2 positive");
+    expect(linesA[0]).toContain("Residual lymph nodes: ypN+");
+    expect(linesA[0]).not.toMatch(/[=|]/);
+    expect(linesA[0]).not.toContain("receptorStatus");
+    expect(linesA[0]).not.toContain("pathologicResponse");
+
+    // When branches are absent, raw rule strings are omitted rather than leaked
+    expect(formatCardApplicability(cardB)).toEqual([]);
+
+    // Compare view renders plain language with zero raw codes
+    const compareHtml = renderToStaticMarkup(
+      <DecisionReport
+        report={patchedReport}
+        compareParam={`${cardA.optionId},${cardB.optionId}`}
+      />,
+    );
+    const compareText = compareHtml.replace(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi, " ").replace(/<[^>]+>/g, " ");
+    expect(compareText).toContain(linesA[0]!);
+    expect(compareText).not.toContain("receptorStatus=");
+    expect(compareText).not.toContain("rcb-i|rcb-ii");
+    expect(compareText).not.toContain("brcaStatus=");
+
+    // Single option card drill-down renders the exact same plain-language line
+    const singleHtml = renderToStaticMarkup(
+      <DecisionReport report={patchedReport} selectedOptionId={cardA.optionId} />,
+    );
+    expect(singleHtml).toContain(linesA[0]!);
+    expect(singleHtml).not.toContain("receptorStatus=");
+    expect(singleHtml).not.toContain("rcb-i|rcb-ii");
+  });
+
+  it("all-decisions regression: renders comparison view across all 77 decisions and 837 options with zero raw internal '=' or '|' code strings", () => {
+    const repoRoot = resolve(fileURLToPath(new URL("../../../../", import.meta.url)));
+    const lockPath = resolve(repoRoot, "convex-edition.lock.json");
+    if (!existsSync(lockPath)) return;
+    const lock = JSON.parse(readFileSync(lockPath, "utf8")) as { manifestSha256?: string };
+    const graphPath = lock.manifestSha256
+      ? resolve(repoRoot, ".convex-edition", lock.manifestSha256, "graph.json")
+      : "";
+    if (!graphPath || !existsSync(graphPath)) return;
+
+    const rawGraph = JSON.parse(readFileSync(graphPath, "utf8")) as {
+      slices: Array<
+        [
+          string,
+          {
+            decisions?: Array<{
+              id: string;
+              title: string;
+              situation?: Record<string, unknown>;
+              options?: Array<Record<string, unknown>>;
+            }>;
+            claims?: Array<{
+              id: string;
+              statement?: string;
+              kind?: string;
+            }>;
+            defeaters?: Array<{
+              id: string;
+              target?: string;
+              kind?: string;
+              statement?: string;
+              status?: string;
+            }>;
+          },
+        ]
+      >;
+    };
+
+    // Simulates the exact raw `describeSituation(b)` format stored in live Convex `explorerDecisions`
+    const serializeRawBranch = (b: Record<string, string | string[]>): string => {
+      const parts: string[] = [];
+      if (typeof b.cancer === "string") parts.push(b.cancer);
+      for (const [k, v] of Object.entries(b)) {
+        if (k === "cancer") continue;
+        parts.push(`${k}=${Array.isArray(v) ? v.join("|") : v}`);
+      }
+      return parts.join("; ");
+    };
+
+    const rawCodeRe =
+      /(?<![A-Za-z0-9_])(?!(?:[pPnNrR]|HR|OR|RR|CI|SD|SE|IQR)=)[a-zA-Z0-9_-]{2,}=[a-zA-Z0-9_-]+|[a-z0-9-]+\|[a-z0-9-]+/;
+    const strictApplicabilityRe = /[=|]/;
+
+    const stripQuotesAndTags = (html: string): string =>
+      html
+        .replace(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/\s+/g, " ");
+
+    const extractSection = (html: string, testId: string): string => {
+      const re = new RegExp(`<section[^>]*data-testid="${testId}"[^>]*>([\\s\\S]*?)<\\/section>`, "i");
+      const m = html.match(re);
+      return m ? m[1]! : "";
+    };
+
+    const sectionIds = [
+      "compare-dim-applicability",
+      "compare-dim-benefit",
+      "compare-dim-tolerability",
+      "compare-dim-evidence",
+      "compare-dim-exclusions",
+      "compare-dim-doubts",
+    ] as const;
+
+    let decisionsChecked = 0;
+    let optionsChecked = 0;
+    const leaks: Array<{ decisionId: string; section: string; match: string; snippet: string }> = [];
+
+    for (const [sliceId, sliceData] of rawGraph.slices) {
+      const decisions = sliceData.decisions ?? [];
+      if (!decisions.length) continue;
+
+      const defeatersByClaim = new Map<string, Array<{ id: string; kind: string; statement: string; status: string }>>();
+      for (const d of sliceData.defeaters ?? []) {
+        if (!d.target || !d.id) continue;
+        const list = defeatersByClaim.get(d.target) ?? [];
+        list.push({
+          id: d.id,
+          kind: d.kind ?? "undermining",
+          statement: d.statement ?? "",
+          status: d.status ?? "open",
+        });
+        defeatersByClaim.set(d.target, list);
+      }
+
+      const sliceClaims: ClaimRow[] = (sliceData.claims ?? []).map(c => ({
+        claimId: c.id,
+        statement: c.statement ?? "",
+        claimKind: c.kind ?? "effect",
+        defeaters: defeatersByClaim.get(c.id) ?? [],
+      })) as unknown as ClaimRow[];
+
+      for (const dec of decisions) {
+        const decisionRow: Row = {
+          id: dec.id,
+          kind: "decision-model",
+          body: dec as unknown as Record<string, Json>,
+        } as unknown as Row;
+        const report = buildClientDecisionReport(decisionRow, sliceId, sliceClaims);
+        expect(report, `Failed to build report for ${dec.id}`).not.toBeNull();
+        if (!report) continue;
+
+        decisionsChecked++;
+        // Inject raw Convex `describeSituation` strings onto every card to guard against live regression
+        const liveLikeReport: DecisionReportRow = {
+          ...report,
+          cards: report.cards.map(card => ({
+            ...card,
+            appliesTo: card.branches.length > 0 ? card.branches.map(serializeRawBranch) : card.appliesTo,
+          })),
+        };
+        optionsChecked += liveLikeReport.cards.length;
+
+        // Verify formatCardApplicability on every option (including 1-option decisions if any)
+        for (const card of liveLikeReport.cards) {
+          const formatted = formatCardApplicability(card);
+          for (const line of formatted) {
+            if (strictApplicabilityRe.test(line)) {
+              leaks.push({
+                decisionId: dec.id,
+                section: "formatCardApplicability",
+                match: line.match(strictApplicabilityRe)?.[0] ?? "",
+                snippet: line.slice(0, 140),
+              });
+            }
+          }
+        }
+
+        if (liveLikeReport.cards.length < 2) continue;
+
+        // Pair every option in the decision so all 837 options render through DecisionReportCompare
+        const pairs: Array<[string, string]> = [];
+        for (let i = 0; i < liveLikeReport.cards.length; i += 2) {
+          const a = liveLikeReport.cards[i]!;
+          const b = liveLikeReport.cards[i + 1] ?? liveLikeReport.cards[0]!;
+          if (a.optionId !== b.optionId) pairs.push([a.optionId, b.optionId]);
+        }
+
+        for (const [optA, optB] of pairs) {
+          const html = renderToStaticMarkup(
+            <DecisionReport report={liveLikeReport} compareParam={`${optA},${optB}`} />,
+          );
+          for (const secId of sectionIds) {
+            const secHtml = extractSection(html, secId);
+            const secText = stripQuotesAndTags(secHtml);
+            const re = secId === "compare-dim-applicability" ? strictApplicabilityRe : rawCodeRe;
+            const m = secText.match(re);
+            if (m) {
+              const idx = m.index ?? 0;
+              leaks.push({
+                decisionId: dec.id,
+                section: secId,
+                match: m[0],
+                snippet: secText.slice(Math.max(0, idx - 40), idx + 80),
+              });
+            }
+          }
+        }
+      }
+    }
+
+    expect(decisionsChecked).toBeGreaterThanOrEqual(77);
+    expect(optionsChecked).toBeGreaterThanOrEqual(837);
+    expect(leaks, `Raw internal code leaks found: ${JSON.stringify(leaks.slice(0, 10), null, 2)}`).toEqual([]);
   });
 });

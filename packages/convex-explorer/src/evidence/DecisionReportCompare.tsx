@@ -22,6 +22,7 @@ import {
   evaluateCardTolerability,
   explainCardIneligibility,
   formatBenefitOutcomeCaveat,
+  formatCardApplicability,
   formatClaimCiteLabel,
   formatClinicalLabel,
   formatEvidenceFoundation,
@@ -155,6 +156,7 @@ export function DecisionReportCompare({
         eligibility === "ineligible"
           ? explainCardIneligibility(card, report.questions, answers, report.situation)
           : [];
+      const applicabilityLines = formatCardApplicability(card);
       const benefitCaveat = formatBenefitOutcomeCaveat(card);
       const tolerability = evaluateCardTolerability(card, report.questions, answers, report.situation);
       const tolerabilityItems = tolerability ? tolerabilityItemsInOrder(tolerability) : [];
@@ -172,6 +174,7 @@ export function DecisionReportCompare({
         card,
         eligibility,
         ineligibilityReasons,
+        applicabilityLines,
         benefitCaveat,
         tolerability,
         tolerabilityItems,
@@ -341,7 +344,7 @@ export function DecisionReportCompare({
       <section className="dr-cmp-dim" data-testid="compare-dim-applicability">
         <h3 className="dr-cmp-dim-title">1. Applicability</h3>
         <div className="dr-cmp-grid">
-          {evaluated.map(({ card, eligibility, ineligibilityReasons }) => (
+          {evaluated.map(({ card, eligibility, ineligibilityReasons, applicabilityLines }) => (
             <div key={card.optionId} className="dr-cmp-cell" data-option-id={card.optionId}>
               <div className="dr-cmp-cell-opt">{card.shortName}</div>
               <div className="dr-cmp-badge-row">
@@ -360,9 +363,9 @@ export function DecisionReportCompare({
                   ))}
                 </ul>
               )}
-              {card.appliesTo.length > 0 && (
+              {applicabilityLines.length > 0 && (
                 <ul className="dr-cmp-list">
-                  {card.appliesTo.slice(0, 3).map((line, idx) => (
+                  {applicabilityLines.slice(0, 3).map((line, idx) => (
                     <li key={idx}>{line}</li>
                   ))}
                 </ul>

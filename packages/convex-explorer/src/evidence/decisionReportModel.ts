@@ -592,6 +592,8 @@ const CLINICAL_PHRASES: [RegExp, string | ((m: string) => string)][] = [
   [/\bng122\b/gi, "NG122"],
   [/\bt[\s-]*dm1\b/gi, "T-DM1"],
   [/\bt[\s-]*dxd\b/gi, "T-DXd"],
+  [/\bypn[\s-]+positive\b/gi, "ypN+"],
+  [/\bypn[\s-]*0\b/gi, "ypN0"],
   [/\b(iia|iib|iiia|iiib|iiic|iv|iii|ii)\b/gi, m => m.toUpperCase()],
 ];
 
@@ -634,14 +636,65 @@ function normalizeBranches(raw: Json | undefined): Record<string, string | strin
     .filter(b => Object.keys(b).length > 0);
 }
 
+function formatApplicabilityDimension(dim: string): string {
+  const known = DOUBT_DIMENSION_LABELS[dim];
+  if (known) return known.charAt(0).toUpperCase() + known.slice(1);
+  return formatClinicalLabel(dim);
+}
+
 function describeBranch(b: Record<string, string | string[]>): string {
-  return Object.entries(b)
+  const dims = Object.entries(b)
     .filter(([k]) => k !== "cancer")
     .map(
       ([k, v]) =>
-        `${formatClinicalLabel(k)}: ${Array.isArray(v) ? v.map(x => formatClinicalLabel(x, false)).join(", ") : formatClinicalLabel(v, false)}`,
-    )
-    .join(" · ");
+        `${formatApplicabilityDimension(k)}: ${Array.isArray(v) ? v.map(x => formatClinicalLabel(x, false)).join(", ") : formatClinicalLabel(v, false)}`,
+    );
+  if (dims.length > 0) return dims.join(" · ");
+  const cancer = b.cancer;
+  if (typeof cancer === "string" && cancer.trim()) return formatClinicalLabel(cancer);
+  if (Array.isArray(cancer) && cancer.length > 0) {
+    return cancer.map(x => formatClinicalLabel(x, false)).join(", ");
+  }
+  return "";
+}
+
+const RAW_APPLICABILITY_CODE_RE = /[a-zA-Z0-9_-]+=[a-zA-Z0-9_-]+|[a-z0-9-]+\|[a-z0-9-]+/;
+const RAW_APPLICABILITY_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)+$/;
+
+/**
+ * Detects raw internal rule strings (e.g. `breast-cancer; receptorStatus=her2-positive; ...`
+ * or bare kebab-case slugs like `breast-cancer`) that must never be shown verbatim to patients.
+ */
+export function isRawApplicabilityCode(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed) return true;
+  if (RAW_APPLICABILITY_CODE_RE.test(trimmed)) return true;
+  if (RAW_APPLICABILITY_SLUG_RE.test(trimmed)) return true;
+  return false;
+}
+
+/**
+ * Returns plain-language applicability lines for an option card, used identically by both the
+ * single option card drill-down and the side-by-side comparison view (screen & print).
+ * Prefers clean human-written `appliesTo` lines when none contain raw internal rule syntax;
+ * otherwise formats `card.branches` into plain clinical language and omits any unformattable
+ * raw rule string.
+ */
+export function formatCardApplicability(
+  card: Pick<DecisionCardRow, "appliesTo" | "branches">,
+): string[] {
+  const rawAppliesTo = (card.appliesTo ?? []).map(s => s.trim()).filter(Boolean);
+  if (rawAppliesTo.length > 0 && rawAppliesTo.every(line => !isRawApplicabilityCode(line))) {
+    return [...new Set(rawAppliesTo)];
+  }
+  const fromBranches = (card.branches ?? [])
+    .map(describeBranch)
+    .map(s => s.trim())
+    .filter(s => Boolean(s) && !RAW_APPLICABILITY_CODE_RE.test(s));
+  if (fromBranches.length > 0) {
+    return [...new Set(fromBranches)];
+  }
+  return [...new Set(rawAppliesTo.filter(line => !isRawApplicabilityCode(line)))];
 }
 
 function deriveDistinguishingQuestions(

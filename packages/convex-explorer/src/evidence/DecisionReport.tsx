@@ -34,6 +34,7 @@ import {
   evaluateCardTrialCaveats,
   explainCardIneligibility,
   formatBenefitOutcomeCaveat,
+  formatCardApplicability,
   formatClaimCiteLabel,
   formatClinicalLabel,
   formatEvidenceFoundation,
@@ -225,6 +226,7 @@ function CardDrillDown({
   );
   const decidingExclusions = useMemo(() => selectCardDecidingExclusions(card), [card]);
   const foundation = useMemo(() => formatEvidenceFoundation(card), [card]);
+  const applicabilityLines = useMemo(() => formatCardApplicability(card), [card]);
   const forClaims = card.claims.filter(c => c.role === "for");
   const againstClaims = card.claims.filter(c => c.role === "against");
   const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
@@ -398,22 +400,24 @@ function CardDrillDown({
         </section>
       )}
 
-      {card.appliesTo.length > 0 && (
+      {(applicabilityLines.length > 0 || card.requiresPrior.length > 0) && (
         <div className="dr-elig-box">
           <small>Who this option applies to</small>
-          <ul>
-            {card.appliesTo.slice(0, 2).map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
-          {card.appliesTo.length > 2 && (
+          {applicabilityLines.length > 0 && (
+            <ul>
+              {applicabilityLines.slice(0, 2).map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+          )}
+          {applicabilityLines.length > 2 && (
             <details className="dr-elig-more">
               <summary>
-                Show {card.appliesTo.length - 2} more matching{" "}
-                {card.appliesTo.length - 2 === 1 ? "combination" : "combinations"}
+                Show {applicabilityLines.length - 2} more matching{" "}
+                {applicabilityLines.length - 2 === 1 ? "combination" : "combinations"}
               </summary>
               <ul>
-                {card.appliesTo.slice(2).map((line, i) => (
+                {applicabilityLines.slice(2).map((line, i) => (
                   <li key={i + 2}>{line}</li>
                 ))}
               </ul>

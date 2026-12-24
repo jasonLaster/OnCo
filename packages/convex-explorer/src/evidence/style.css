@@ -7329,9 +7329,113 @@ html.is-resizing-panes * {
 .ts-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   padding: 4px 8px 24px;
   font-size: 13px;
+}
+
+.ts-unified-head {
+  padding: 0;
+}
+
+.ts-group-kicker {
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+.ts-pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ts-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--prose);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ts-pill:hover {
+  background: var(--stone);
+  border-color: var(--hair);
+}
+
+.ts-pill.is-active {
+  background: var(--tint);
+  border-color: var(--tint-hair);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.ts-select.is-active {
+  border-color: var(--tint-hair);
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ts-micro-hint {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ts-collapsible {
+  border-top: 1px solid var(--hair-soft);
+  padding-top: 8px;
+}
+
+.ts-collapsible-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  user-select: none;
+}
+
+.ts-collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ts-collapsible-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 640;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dim);
+}
+
+.ts-collapsible-chev {
+  color: var(--muted);
+  transition: transform 150ms ease;
+  flex-shrink: 0;
+}
+
+.ts-collapsible[open] > .ts-collapsible-summary .ts-collapsible-chev {
+  transform: rotate(180deg);
+}
+
+.ts-collapsible-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
 }
 
 .ts-side-head {

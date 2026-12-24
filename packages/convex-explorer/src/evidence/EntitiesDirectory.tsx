@@ -50,11 +50,24 @@ import {
   type QuickSliceOption,
   type SidebarTab,
 } from "./entityModel";
-import { entitiesHref, entityHref, filterClaimsHref, trialsHref } from "./links";
+import { entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { canonicalConvexQuery, normalizeSearchText } from "./landingSearch";
 import { useSsrFallback } from "./ssr";
 import { AppPanes, PaneEmpty } from "./AppPanes";
-import { TrialViewSwitch } from "./TrialViewSwitch";
+import {
+  TrialSpecSafetyList,
+  UnifiedTrialFilters,
+  buildTrialSpecChips,
+  useTrialSpecsIndex,
+} from "./TrialSpecsExplorer";
+import {
+  TRIAL_SPEC_ONLY_PARAM_KEYS,
+  filterAndCountTrialSpecs,
+  hasProtocolSpecFilter,
+  parseTrialSpecsParams,
+  trialSpecParamsToRecord,
+  type TrialSpecIndexPayload,
+} from "./trialSpecsModel";
 import { InfiniteListFooter, useInfiniteList } from "./useInfiniteList";
 import { EntityDossier } from "./EntityDossier";
 
@@ -100,6 +113,7 @@ export function entityDirectoryQueryArgs(activeKind: string, state: EntitiesQuer
   if (isPayloads) {
     return {
       isPayloads: true as const,
+      trialSpecMode: false as const,
       effectiveKind,
       activeSort,
       payloadArgs: {
@@ -110,9 +124,21 @@ export function entityDirectoryQueryArgs(activeKind: string, state: EntitiesQuer
       listArgs: "skip" as const,
     };
   }
+  const trialSpecMode = effectiveKind === "trial" && Boolean(state.trialSpec && hasProtocolSpecFilter(state.trialSpec));
+  if (trialSpecMode) {
+    return {
+      isPayloads: false as const,
+      trialSpecMode: true as const,
+      effectiveKind,
+      activeSort,
+      payloadArgs: "skip" as const,
+      listArgs: "skip" as const,
+    };
+  }
   const canonicalQ = hasSearch ? canonicalConvexQuery(state.q) : "";
   return {
     isPayloads: false as const,
+    trialSpecMode: false as const,
     effectiveKind,
     activeSort,
     payloadArgs: "skip" as const,
@@ -150,6 +176,7 @@ export function entityListParams(state: EntitiesQueryState): Record<string, stri
     status: state.status || undefined,
     tag: state.tag || undefined,
     class: state.payloadClass || undefined,
+    ...(state.trialSpec ? trialSpecParamsToRecord(state.trialSpec) : {}),
     sidebar: state.sidebar,
   };
 }
@@ -816,6 +843,8 @@ export interface EntitiesDirectoryProps {
   entityId?: string;
   state: EntitiesQueryState;
   onNavigate: (dest: string, replace?: boolean) => void;
+  /** Optional preloaded static trial-specs index (for SSR / tests). */
+  initialTrialSpecsIndex?: TrialSpecIndexPayload | null;
 }
 
 type EntityPage = { items: Entity[]; mode: string; continueCursor?: string | null; isDone?: boolean };
@@ -824,9 +853,17 @@ const entityItems = (page: EntityPage) => page.items;
 const entityKey = (entity: Entity) => entity.entityId;
 const entityCursor = (page: EntityPage) => (page.mode === "browse" && !page.isDone ? page.continueCursor || null : null);
 
-export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onNavigate }: EntitiesDirectoryProps) {
+export function EntitiesDirectory({
+  stats,
+  activeKind,
+  entityId = "",
+  state,
+  onNavigate,
+  initialTrialSpecsIndex,
+}: EntitiesDirectoryProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [draftQ, setDraftQ] = useState(state.q);
+  const [trialSpecVisibleCount, setTrialSpecVisibleCount] = useState(50);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -841,8 +878,32 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
 
   const countMap = useMemo(() => new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count])), [stats]);
   const hasSearch = Boolean(state.q.trim());
-  const { isPayloads, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(activeKind, state);
+  const { isPayloads, trialSpecMode, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(
+    activeKind,
+    state,
+  );
   const config = kindDirectoryConfig(effectiveKind);
+
+  const isTrialKind = effectiveKind === "trial";
+  const { index: trialSpecsIndex, error: trialSpecsError } = useTrialSpecsIndex(isTrialKind, initialTrialSpecsIndex);
+  const trialSpecState = useMemo(() => {
+    const base = state.trialSpec ?? parseTrialSpecsParams(new URLSearchParams());
+    return {
+      ...base,
+      q: state.q,
+      phase: state.phase,
+      status: state.status,
+    };
+  }, [state.trialSpec, state.q, state.phase, state.status]);
+  const trialSpecResult = useMemo(() => {
+    if (!isTrialKind || !trialSpecsIndex) return null;
+    return filterAndCountTrialSpecs(trialSpecsIndex.entries, trialSpecState, trialSpecsIndex.cancerLabels);
+  }, [isTrialKind, trialSpecsIndex, trialSpecState]);
+
+  const trialSpecFilterKey = JSON.stringify(trialSpecState);
+  useEffect(() => {
+    setTrialSpecVisibleCount(50);
+  }, [trialSpecFilterKey]);
 
   const livePayloadData = useQuery(api.searchEntities, payloadArgs);
   const payloadData = useSsrFallback(livePayloadData, "searchEntities", payloadArgs);
@@ -866,38 +927,57 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
   const activeKindTotal = effectiveKind && !isPayloads ? countMap.get(effectiveKind) : stats?.totalEntities;
 
   const updateDirectory = (
-    changes: Partial<{
-      kind: string;
-      q: string;
-      sort: string;
-      full: string;
-      results: string;
-      conflicts: string;
-      phase: string;
-      paperType: string;
-      status: string;
-      tag: string;
-      class: string;
-      sidebar: SidebarTab;
-      cursor: string;
-    }>,
+    changes: Record<string, string | undefined> & {
+      kind?: string;
+      sidebar?: SidebarTab;
+    },
     replace = false,
   ) => {
     const nextKind = changes.kind !== undefined ? changes.kind : activeKind;
     const kindChanged = changes.kind !== undefined && changes.kind !== activeKind;
 
-    const params = {
+    const currentSpecParams = state.trialSpec ? trialSpecParamsToRecord(state.trialSpec) : {};
+    const nextSpecParams: Record<string, string | undefined> = {};
+    let setsProtocolSpecParam = false;
+    for (const key of TRIAL_SPEC_ONLY_PARAM_KEYS) {
+      const val = key in changes ? changes[key] : kindChanged ? undefined : currentSpecParams[key];
+      nextSpecParams[key] = val;
+      if (key in changes && val) setsProtocolSpecParam = true;
+    }
+
+    const params: Record<string, string | undefined> = {
       q: "q" in changes ? changes.q : state.q || undefined,
       sort: "sort" in changes ? changes.sort : kindChanged ? undefined : state.sort,
-      full: "full" in changes ? changes.full : kindChanged ? undefined : state.fullText ? "1" : undefined,
-      results: "results" in changes ? changes.results : kindChanged ? undefined : state.hasResults ? "1" : undefined,
+      full:
+        "full" in changes
+          ? changes.full
+          : kindChanged || setsProtocolSpecParam
+            ? undefined
+            : state.fullText
+              ? "1"
+              : undefined,
+      results:
+        "results" in changes
+          ? changes.results
+          : kindChanged || setsProtocolSpecParam
+            ? undefined
+            : state.hasResults
+              ? "1"
+              : undefined,
       conflicts:
-        "conflicts" in changes ? changes.conflicts : kindChanged ? undefined : state.conflicts ? "1" : undefined,
+        "conflicts" in changes
+          ? changes.conflicts
+          : kindChanged || setsProtocolSpecParam
+            ? undefined
+            : state.conflicts
+              ? "1"
+              : undefined,
       phase: "phase" in changes ? changes.phase : kindChanged ? undefined : state.phase || undefined,
       paperType: "paperType" in changes ? changes.paperType : kindChanged ? undefined : state.paperType || undefined,
       status: "status" in changes ? changes.status : kindChanged ? undefined : state.status || undefined,
       tag: "tag" in changes ? changes.tag : kindChanged ? undefined : state.tag || undefined,
       class: "class" in changes ? changes.class : kindChanged ? undefined : state.payloadClass || undefined,
+      ...nextSpecParams,
       sidebar: "sidebar" in changes ? changes.sidebar : kindChanged ? undefined : state.sidebar,
       cursor: "cursor" in changes ? changes.cursor : undefined,
     };
@@ -912,7 +992,9 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
     onNavigate(dest, replace);
   };
 
-  const resetAllFilters = () =>
+  const resetAllFilters = () => {
+    const clearSpec: Record<string, undefined> = {};
+    for (const k of TRIAL_SPEC_ONLY_PARAM_KEYS) clearSpec[k] = undefined;
     updateDirectory({
       q: undefined,
       full: undefined,
@@ -923,8 +1005,26 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
       status: undefined,
       tag: undefined,
       class: undefined,
+      ...clearSpec,
       cursor: undefined,
     });
+  };
+
+  const toggleTrialEvidence = (key: "results" | "full" | "conflicts") => {
+    const isCurrentlyOn =
+      (key === "results" && state.hasResults) ||
+      (key === "full" && state.fullText) ||
+      (key === "conflicts" && state.conflicts);
+    const clearSpec: Record<string, undefined> = {};
+    if (!isCurrentlyOn) {
+      for (const k of TRIAL_SPEC_ONLY_PARAM_KEYS) clearSpec[k] = undefined;
+    }
+    updateDirectory({
+      ...clearSpec,
+      [key]: isCurrentlyOn ? undefined : "1",
+      cursor: undefined,
+    });
+  };
 
   const activeFilterCount = countActiveEntityFilters(state, effectiveKind);
 
@@ -1014,11 +1114,21 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
       onClear: () => updateDirectory({ conflicts: undefined, cursor: undefined }),
     });
   }
+  if (isTrialKind) {
+    activeChips.push(
+      ...buildTrialSpecChips(trialSpecState, trialSpecsIndex?.cancerLabels ?? {}, changes =>
+        updateDirectory({ ...changes, cursor: undefined }),
+      ),
+    );
+  }
 
   const kindName = effectiveKind ? kindLabel(effectiveKind, true).toLowerCase() : "records";
   const listParams = entityListParams(state);
-  const countText =
-    firstPage === undefined
+  const countText = trialSpecMode
+    ? trialSpecResult && trialSpecsIndex
+      ? `${count(trialSpecResult.items.length)} of ${count(trialSpecsIndex.totalTrialsInCorpus)}`
+      : "Loading…"
+    : firstPage === undefined
       ? "Loading…"
       : hasSearch
         ? `${count(items.length)} ${items.length === 1 ? "match" : "matches"}`
@@ -1046,7 +1156,23 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
 
   const kindFiltersTitle = effectiveKind ? `${kindLabel(effectiveKind, true)} filters` : "Entity filters";
 
-  const kindFilters = (
+  const kindFilters = isTrialKind ? (
+    <UnifiedTrialFilters
+      specState={trialSpecState}
+      evidence={{
+        hasResults: state.hasResults,
+        fullText: state.fullText,
+        conflicts: state.conflicts,
+      }}
+      index={trialSpecsIndex}
+      result={trialSpecResult}
+      specMode={trialSpecMode}
+      activeFilterCount={activeFilterCount}
+      onUpdateSpec={changes => updateDirectory({ ...changes, cursor: undefined }, true)}
+      onToggleEvidence={toggleTrialEvidence}
+      onReset={resetAllFilters}
+    />
+  ) : (
     <div className="pane-sidebar-filters" aria-label={`Filter ${kindName}`} role="group">
       <div className="ent-filters-head">
         <h2>{kindFiltersTitle}</h2>
@@ -1204,16 +1330,6 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
               </div>
             </div>
           )}
-
-          {effectiveKind === "trial" && (
-            <div className="ent-filters-callout">
-              <div className="ent-filters-callout-title">Protocol eligibility limits</div>
-              <p>Filter by stated age, ECOG, kidney CrCl, heart LVEF, CNS, or biomarkers.</p>
-              <a href={trialsHref()} className="u-link">
-                Open Protocol specs <ArrowRight size={12} aria-hidden="true" />
-              </a>
-            </div>
-          )}
         </>
       ) : (
         <div className="ent-filters-empty">
@@ -1249,11 +1365,6 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
     />
   ) : (
     <>
-      {effectiveKind === "trial" && (
-        <div className="trial-view-bar">
-          <TrialViewSwitch view="records" />
-        </div>
-      )}
       <div className="pane-list-head" role="search" aria-label="Filter and sort entities">
         <div className="pane-list-title">
           <KindIcon kind={effectiveKind || "trial"} size={16} className="ent-head-icon" />
@@ -1261,29 +1372,32 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
           <span className="pane-list-count" aria-live="polite">
             {countText}
           </span>
-          <select
-            aria-label="Sort entities"
-            className="pane-list-sort"
-            value={hasSearch && !state.sort ? "" : activeSort}
-            onChange={e =>
-              updateDirectory({
-                sort: e.target.value || undefined,
-                cursor: undefined,
-              })
-            }
-          >
-            {hasSearch && <option value="">Relevance</option>}
-            {config.sortOptions.map(opt => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+          {!trialSpecMode && (
+            <select
+              aria-label="Sort entities"
+              className="pane-list-sort"
+              value={hasSearch && !state.sort ? "" : activeSort}
+              onChange={e =>
+                updateDirectory({
+                  sort: e.target.value || undefined,
+                  cursor: undefined,
+                })
+              }
+            >
+              {hasSearch && <option value="">Relevance</option>}
+              {config.sortOptions.map(opt => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
         <label className="search-wrap pane-search">
           <Search size={14} aria-hidden="true" />
           <input
             type="search"
+            data-search-input="true"
             aria-label={`Search ${activeMeta ? activeMeta.plural.toLowerCase() : "entities"}`}
             placeholder={config.searchPlaceholder}
             value={draftQ}
@@ -1325,7 +1439,7 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
             </kbd>
           )}
         </label>
-        {hasSearch && effectiveKind && (
+        {hasSearch && effectiveKind && !trialSpecMode && (
           <button
             type="button"
             className="text-action pane-cross-search"
@@ -1346,7 +1460,29 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
         )}
       </div>
 
-      {firstPage === undefined ? (
+      {trialSpecMode ? (
+        trialSpecsError ? (
+          <div className="empty" role="alert">
+            <p>Could not load the trial specs index ({trialSpecsError}).</p>
+          </div>
+        ) : !trialSpecsIndex || !trialSpecResult ? (
+          <div className="loading" role="status">
+            Loading audited trial protocol specs…
+          </div>
+        ) : (
+          <TrialSpecSafetyList
+            index={trialSpecsIndex}
+            result={trialSpecResult}
+            state={trialSpecState}
+            selectedId={entityId || undefined}
+            visibleCount={trialSpecVisibleCount}
+            onLoadMore={() => setTrialSpecVisibleCount(n => n + 50)}
+            onUpdate={changes => updateDirectory({ ...changes, cursor: undefined }, true)}
+            onReset={resetAllFilters}
+            rowHref={entry => entityHref(entry.id, "trial", listParams)}
+          />
+        )
+      ) : firstPage === undefined ? (
         <div className="loading" role="status">
           Reading {kindName}…
         </div>

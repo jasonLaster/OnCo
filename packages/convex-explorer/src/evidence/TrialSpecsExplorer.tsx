@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
-import { ArrowLeft, ExternalLink, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, RotateCcw, Search, ShieldAlert, X } from "lucide-react";
 import { api, type Json } from "../api";
 import { count } from "../format";
 import { AppPanes, PaneEmpty } from "./AppPanes";
-import { EntityKindMobileNav, EntityKindNav } from "./EntitiesDirectory";
-import { parseSidebarTab, type SidebarTab } from "./entityModel";
-import { TrialViewSwitch } from "./TrialViewSwitch";
+import { EntityKindMobileNav, EntityKindNav, KindIcon } from "./EntitiesDirectory";
+import {
+  PHASE_OPTIONS,
+  STATUS_OPTIONS_BY_KIND,
+  parseSidebarTab,
+  phaseDisplay,
+  type SidebarTab,
+} from "./entityModel";
 import { entitiesHref, entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import {
@@ -14,7 +19,10 @@ import {
   DIMENSION_LABELS,
   PASSAGE_TOPIC_LABELS,
   STATUS_LABELS,
+  TRIAL_SPEC_ONLY_PARAM_KEYS,
   buildTrialSpecFeedbackUrl,
+  countActiveEligibilityFilters,
+  countActiveProtocolDesignFilters,
   countActiveTrialFilters,
   filterAndCountTrialSpecs,
   formatHeldPaperValue,
@@ -24,6 +32,7 @@ import {
   formatStatedEcog,
   formatStatedLvef,
   formatStatedOperability,
+  formatTrialPhase,
   hasAnyTrialFilter,
   parseTrialSpecsParams,
   type EvaluatedTrialEntry,
@@ -64,7 +73,7 @@ function loadHeldPaperIndex(): Promise<HeldPaperIndexPayload> {
   return inflightHeldPaper;
 }
 
-function loadTrialSpecsIndex(): Promise<TrialSpecIndexPayload> {
+export function loadTrialSpecsIndex(): Promise<TrialSpecIndexPayload> {
   if (cachedIndex) return Promise.resolve(cachedIndex);
   if (!inflightIndex) {
     inflightIndex = fetch(INDEX_URL)
@@ -84,60 +93,211 @@ function loadTrialSpecsIndex(): Promise<TrialSpecIndexPayload> {
   return inflightIndex;
 }
 
-function TrialFilters({
-  state,
+export function useTrialSpecsIndex(enabled: boolean, initialIndex?: TrialSpecIndexPayload | null) {
+  const [index, setIndex] = useState<TrialSpecIndexPayload | null>(initialIndex ?? cachedIndex);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialIndex) {
+      setIndex(initialIndex);
+      return;
+    }
+    if (!enabled || index) return;
+    let cancelled = false;
+    loadTrialSpecsIndex()
+      .then(data => {
+        if (!cancelled) setIndex(data);
+      })
+      .catch(err => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load trial specs index.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, initialIndex, index]);
+
+  return { index, error };
+}
+
+export interface UnifiedTrialFiltersProps {
+  specState: TrialSpecsFilterState;
+  evidence?: {
+    hasResults: boolean;
+    fullText: boolean;
+    conflicts: boolean;
+  };
+  index: TrialSpecIndexPayload | null;
+  result: TrialSpecsFilterResult | null;
+  specMode: boolean;
+  activeFilterCount: number;
+  onUpdateSpec: (changes: Record<string, string | undefined>) => void;
+  onToggleEvidence: (key: "results" | "full" | "conflicts") => void;
+  onReset: () => void;
+}
+
+const DEFAULT_CRCL_THRESHOLDS = [30, 40, 50, 60] as const;
+const DEFAULT_LVEF_THRESHOLDS = [40, 45, 50] as const;
+
+const DEFAULT_CNS_OPTIONS = [
+  { value: "excluded", label: "Brain / CNS metastases excluded" },
+  { value: "lepto-excluded", label: "Leptomeningeal disease excluded" },
+  { value: "lepto-allowed", label: "Leptomeningeal disease allowed" },
+  { value: "has-passage", label: "Has conditional CNS registry passage" },
+] as const;
+
+const DEFAULT_HEPATIC_OPTIONS = [
+  { value: "A", label: "Child-Pugh A" },
+  { value: "B", label: "Child-Pugh B" },
+] as const;
+
+const DEFAULT_PULMONARY_OPTIONS = [
+  { value: "excluded", label: "Prior ILD / pneumonitis excluded" },
+  { value: "excluded-if-active", label: "Active ILD / pneumonitis excluded" },
+] as const;
+
+const DEFAULT_OPERABILITY_OPTIONS = [
+  { value: "unresectable", label: "Unresectable" },
+  { value: "operable-or-unresectable", label: "Operable or unresectable" },
+  { value: "has-passage", label: "Has surgery registry passage" },
+] as const;
+
+const DEFAULT_AUTHORITY_OPTIONS = [
+  { value: "randomized-protocol", label: "Randomized trial" },
+  { value: "single-arm-protocol", label: "Single-arm trial" },
+  { value: "observational-cohort", label: "Observational study" },
+] as const;
+
+const DEFAULT_PASSAGE_OPTIONS = [
+  { value: "schedule", label: "Dosing schedule" },
+  { value: "cns", label: "Brain / CNS metastases" },
+  { value: "surgery", label: "Surgery / operability" },
+  { value: "testing", label: "Biomarker testing" },
+] as const;
+
+/** Unified Trials Filters tab: Core trial filters (Phase, Outcome/Status, Evidence, Cancer, Spec) + Eligibility limits section. */
+export function UnifiedTrialFilters({
+  specState,
+  evidence,
   index,
   result,
-  onUpdate,
+  specMode,
+  activeFilterCount,
+  onUpdateSpec,
+  onToggleEvidence,
   onReset,
-}: {
-  state: TrialSpecsFilterState;
-  index: TrialSpecIndexPayload;
-  result: TrialSpecsFilterResult;
-  onUpdate: (changes: Record<string, string | undefined>) => void;
-  onReset: () => void;
-}) {
-  const anyFilter = hasAnyTrialFilter(state);
-  const { facets } = result;
+}: UnifiedTrialFiltersProps) {
+  const facets = result?.facets ?? null;
+  const eligibilityCount = countActiveEligibilityFilters(specState);
+  const designCount = countActiveProtocolDesignFilters(specState);
+  const statusOptions = STATUS_OPTIONS_BY_KIND.trial ?? [];
+  const statusCountMap = useMemo(
+    () => new Map((facets?.statuses ?? []).map(s => [s.value, s.count])),
+    [facets?.statuses],
+  );
+  const hasAnyEvidence = Boolean(evidence && (evidence.hasResults || evidence.fullText || evidence.conflicts));
 
   return (
-    <div className="ts-sidebar">
-      <div className="ts-side-head">
-        <h2>Filter trial specs</h2>
-        {anyFilter && (
+    <div className="ts-sidebar ts-unified-sidebar" aria-label="Filter trials" role="group">
+      <div className="ent-filters-head ts-unified-head">
+        <h2>Trials filters</h2>
+        {activeFilterCount > 0 && (
           <button type="button" className="text-action ts-reset-btn" onClick={onReset}>
-            <RotateCcw size={13} aria-hidden="true" />
-            Reset
+            <RotateCcw size={12} aria-hidden="true" />
+            Reset ({activeFilterCount})
           </button>
         )}
       </div>
 
       <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-search">
-          Search
-        </label>
-        <div className="ts-search-wrap">
-          <Search size={14} aria-hidden="true" className="ts-search-ico" />
-          <input
-            id="ts-search"
-            type="search"
-            data-search-input="true"
-            className="ts-input ts-input-search"
-            placeholder="Trial, NCT ID, cancer, marker…"
-            value={state.q}
-            onChange={e => onUpdate({ q: e.target.value || undefined })}
-          />
-          {state.q && (
-            <button
-              type="button"
-              className="ts-clear-x"
-              aria-label="Clear search"
-              onClick={() => onUpdate({ q: undefined })}
-            >
-              <X size={13} />
-            </button>
-          )}
+        <div className="ent-sidebar-group-label ts-group-kicker">Phase</div>
+        <div className="ts-pill-wrap" role="group" aria-label="Phase">
+          <button
+            type="button"
+            className={"ts-pill" + (!specState.phase ? " is-active" : "")}
+            aria-pressed={!specState.phase}
+            onClick={() => onUpdateSpec({ phase: undefined })}
+          >
+            All
+          </button>
+          {PHASE_OPTIONS.map(opt => {
+            const active = specState.phase === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                className={"ts-pill" + (active ? " is-active" : "")}
+                aria-pressed={active}
+                onClick={() => onUpdateSpec({ phase: active ? undefined : opt.value })}
+              >
+                {opt.shortLabel ?? opt.label}
+              </button>
+            );
+          })}
         </div>
+      </div>
+
+      <div className="ts-filter-group">
+        <label className="ts-label" htmlFor="ts-status">
+          Outcome or status
+        </label>
+        <select
+          id="ts-status"
+          aria-label="Filter by outcome or status"
+          className={"ts-select" + (specState.status ? " is-active" : "")}
+          value={specState.status}
+          onChange={e => onUpdateSpec({ status: e.target.value || undefined })}
+        >
+          <option value="">All outcomes &amp; statuses</option>
+          {statusOptions.map(o => {
+            const n = statusCountMap.get(o.value);
+            return (
+              <option key={o.value} value={o.value}>
+                {o.label}
+                {n != null ? ` (${count(n)})` : ""}
+              </option>
+            );
+          })}
+          {(facets?.statuses ?? [])
+            .filter(s => !statusOptions.some(o => o.value === s.value))
+            .map(s => (
+              <option key={s.value} value={s.value}>
+                {s.label} ({count(s.count)})
+              </option>
+            ))}
+        </select>
+      </div>
+
+      <div className="ts-filter-group">
+        <div className="ent-sidebar-group-label ts-group-kicker">Evidence</div>
+        <div className="ts-pill-wrap" role="group" aria-label="Evidence coverage filters">
+          <button
+            type="button"
+            className={"ts-pill" + (evidence?.hasResults ? " is-active" : "")}
+            aria-pressed={Boolean(evidence?.hasResults)}
+            onClick={() => onToggleEvidence("results")}
+          >
+            Has results
+          </button>
+          <button
+            type="button"
+            className={"ts-pill" + (evidence?.fullText ? " is-active" : "")}
+            aria-pressed={Boolean(evidence?.fullText)}
+            onClick={() => onToggleEvidence("full")}
+          >
+            Full text
+          </button>
+          <button
+            type="button"
+            className={"ts-pill" + (evidence?.conflicts ? " is-active" : "")}
+            aria-pressed={Boolean(evidence?.conflicts)}
+            onClick={() => onToggleEvidence("conflicts")}
+          >
+            Conflicts
+          </button>
+        </div>
+        {specMode && !hasAnyEvidence && (
+          <div className="ts-micro-hint">Selecting an evidence toggle clears protocol limits.</div>
+        )}
       </div>
 
       <div className="ts-filter-group">
@@ -146,12 +306,12 @@ function TrialFilters({
         </label>
         <select
           id="ts-cancer"
-          className="ts-select"
-          value={state.cancer}
-          onChange={e => onUpdate({ cancer: e.target.value || undefined })}
+          className={"ts-select" + (specState.cancer ? " is-active" : "")}
+          value={specState.cancer}
+          onChange={e => onUpdateSpec({ cancer: e.target.value || undefined })}
         >
-          <option value="">All cancers ({count(result.items.length)})</option>
-          {facets.cancers.map(c => (
+          <option value="">All cancers{result ? ` (${count(result.items.length)})` : ""}</option>
+          {(facets?.cancers ?? []).map(c => (
             <option key={c.value} value={c.value}>
               {c.label} ({count(c.count)})
             </option>
@@ -161,326 +321,626 @@ function TrialFilters({
 
       <div className="ts-filter-group">
         <label className="ts-label" htmlFor="ts-spec-status">
-          Spec availability
+          Protocol spec
         </label>
         <select
           id="ts-spec-status"
-          className="ts-select"
-          value={state.specStatus}
-          onChange={e => onUpdate({ spec: e.target.value || undefined })}
+          className={"ts-select" + (specState.specStatus ? " is-active" : "")}
+          value={specState.specStatus}
+          onChange={e => onUpdateSpec({ spec: e.target.value || undefined })}
         >
-          <option value="">All corpus trials ({count(index.totalTrialsInCorpus)})</option>
-          <option value="audited">Audited spec ({count(index.releasableCount)})</option>
-          <option value="no-spec">No audited spec ({count(index.noSpecCount + index.unlandableCount)})</option>
+          <option value="">All trials{index ? ` (${count(index.totalTrialsInCorpus)})` : ""}</option>
+          <option value="audited">Audited spec{index ? ` (${count(index.releasableCount)})` : ""}</option>
+          <option value="no-spec">
+            No audited spec{index ? ` (${count(index.noSpecCount + index.unlandableCount)})` : ""}
+          </option>
         </select>
       </div>
 
-      <div className="ts-filter-section">Stated protocol limits</div>
-
-      <div className="ts-filter-row-2">
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-age">
-            Age (years)
-          </label>
-          <input
-            id="ts-age"
-            type="number"
-            min={0}
-            max={120}
-            inputMode="numeric"
-            className="ts-input"
-            placeholder="e.g. 68"
-            value={state.age ?? ""}
-            onChange={e => onUpdate({ age: e.target.value || undefined })}
-          />
-        </div>
-
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-ecog">
-            ECOG status
-          </label>
-          <select
-            id="ts-ecog"
-            className="ts-select"
-            value={state.ecog ?? ""}
-            onChange={e => onUpdate({ ecog: e.target.value || undefined })}
-          >
-            <option value="">Any</option>
-            {[0, 1, 2, 3, 4].map(val => {
-              const bucket = facets.ecog.find(x => x.value === val);
-              return (
-                <option key={val} value={String(val)}>
-                  {val}
-                  {bucket ? ` (${count(bucket.count)})` : ""}
-                </option>
-              );
-            })}
-          </select>
-        </div>
-      </div>
-
-      <div className="ts-filter-row-2">
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-crcl">
-            Kidney CrCl (mL/min)
-          </label>
-          <input
-            id="ts-crcl"
-            type="number"
-            min={1}
-            max={300}
-            inputMode="numeric"
-            className="ts-input"
-            placeholder="e.g. 45"
-            value={state.crcl ?? ""}
-            onChange={e => onUpdate({ crcl: e.target.value || undefined })}
-          />
-          <div className="ts-preset-row">
-            {facets.crclThresholds.map(t => (
-              <button
-                key={t.value}
-                type="button"
-                className={"ts-preset" + (state.crcl === t.value ? " is-active" : "")}
-                onClick={() => onUpdate({ crcl: state.crcl === t.value ? undefined : String(t.value) })}
-              >
-                {t.value} ({t.count})
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-lvef">
-            Heart LVEF (%)
-          </label>
-          <input
-            id="ts-lvef"
-            type="number"
-            min={1}
-            max={100}
-            inputMode="numeric"
-            className="ts-input"
-            placeholder="e.g. 50"
-            value={state.lvef ?? ""}
-            onChange={e => onUpdate({ lvef: e.target.value || undefined })}
-          />
-          <div className="ts-preset-row">
-            {facets.lvefThresholds.map(t => (
-              <button
-                key={t.value}
-                type="button"
-                className={"ts-preset" + (state.lvef === t.value ? " is-active" : "")}
-                onClick={() => onUpdate({ lvef: state.lvef === t.value ? undefined : String(t.value) })}
-              >
-                {t.value}% ({t.count})
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-cns">
-          Brain / CNS metastases
-        </label>
-        <select
-          id="ts-cns"
-          className="ts-select"
-          value={state.cns}
-          onChange={e => onUpdate({ cns: e.target.value || undefined })}
-        >
-          <option value="">Any</option>
-          {facets.cns.map(c => (
-            <option key={c.value} value={c.value}>
-              {c.label} ({count(c.count)})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="ts-filter-row-2">
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-hepatic">
-            Liver (Child-Pugh)
-          </label>
-          <select
-            id="ts-hepatic"
-            className="ts-select"
-            value={state.hepatic}
-            onChange={e => onUpdate({ hepatic: e.target.value || undefined })}
-          >
-            <option value="">Any</option>
-            {facets.hepatic.map(h => (
-              <option key={h.value} value={h.value}>
-                {h.label} ({count(h.count)})
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-pulmonary">
-            Lung (prior ILD)
-          </label>
-          <select
-            id="ts-pulmonary"
-            className="ts-select"
-            value={state.pulmonary}
-            onChange={e => onUpdate({ pulmonary: e.target.value || undefined })}
-          >
-            <option value="">Any</option>
-            {facets.pulmonary.map(p => (
-              <option key={p.value} value={p.value}>
-                {p.label} ({count(p.count)})
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-operability">
-          Operability
-        </label>
-        <select
-          id="ts-operability"
-          className="ts-select"
-          value={state.operability}
-          onChange={e => onUpdate({ operability: e.target.value || undefined })}
-        >
-          <option value="">Any</option>
-          {facets.operability.map(o => (
-            <option key={o.value} value={o.value}>
-              {o.label} ({count(o.count)})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-biomarker">
-          Biomarker
-        </label>
-        <input
-          id="ts-biomarker"
-          type="text"
-          list="ts-biomarker-list"
-          className="ts-input"
-          placeholder="e.g. HER2, EGFR, PD-L1"
-          value={state.biomarker}
-          onChange={e => onUpdate({ biomarker: e.target.value || undefined })}
-        />
-        <datalist id="ts-biomarker-list">
-          {facets.biomarkers.map(b => (
-            <option key={b.value} value={b.value}>
-              {b.value} ({b.count})
-            </option>
-          ))}
-        </datalist>
-      </div>
-
-      {result.hasNarrowingFilter && (
-        <label className="ts-checkbox ts-unstated-toggle">
-          <input
-            type="checkbox"
-            checked={state.includeNotStated}
-            onChange={e => onUpdate({ unstated: e.target.checked ? "1" : undefined })}
-          />
-          <span>
-            Also show trials where filtered limits are <strong>Not stated</strong> (
-            {count(state.includeNotStated ? result.notStatedShownCount : result.notStatedHiddenCount)})
+      <details className="ts-collapsible" open data-testid="eligibility-limits-section">
+        <summary className="ts-collapsible-summary">
+          <span className="ts-collapsible-title">
+            <span>Eligibility limits</span>
+            {eligibilityCount > 0 && (
+              <span className="ent-tab-badge" aria-label={`${eligibilityCount} active`}>
+                {eligibilityCount}
+              </span>
+            )}
           </span>
-        </label>
+          <ChevronDown size={13} className="ts-collapsible-chev" aria-hidden="true" />
+        </summary>
+
+        <div className="ts-collapsible-body">
+          <div className="ts-filter-row-2">
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-age">
+                Age (years)
+              </label>
+              <input
+                id="ts-age"
+                type="number"
+                min={0}
+                max={120}
+                inputMode="numeric"
+                className="ts-input"
+                placeholder="e.g. 68"
+                value={specState.age ?? ""}
+                onChange={e => onUpdateSpec({ age: e.target.value || undefined })}
+              />
+            </div>
+
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-ecog">
+                ECOG status
+              </label>
+              <select
+                id="ts-ecog"
+                className={"ts-select" + (specState.ecog !== undefined ? " is-active" : "")}
+                value={specState.ecog ?? ""}
+                onChange={e => onUpdateSpec({ ecog: e.target.value || undefined })}
+              >
+                <option value="">Any</option>
+                {[0, 1, 2, 3, 4].map(val => {
+                  const bucket = facets?.ecog.find(x => x.value === val);
+                  return (
+                    <option key={val} value={String(val)}>
+                      {val}
+                      {bucket ? ` (${count(bucket.count)})` : ""}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          </div>
+
+          <div className="ts-filter-row-2">
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-crcl">
+                Kidney CrCl (mL/min)
+              </label>
+              <input
+                id="ts-crcl"
+                type="number"
+                min={1}
+                max={300}
+                inputMode="numeric"
+                className="ts-input"
+                placeholder="e.g. 45"
+                value={specState.crcl ?? ""}
+                onChange={e => onUpdateSpec({ crcl: e.target.value || undefined })}
+              />
+              <div className="ts-preset-row">
+                {(facets?.crclThresholds ?? DEFAULT_CRCL_THRESHOLDS.map(v => ({ value: v, count: undefined }))).map(
+                  t => (
+                    <button
+                      key={t.value}
+                      type="button"
+                      className={"ts-preset" + (specState.crcl === t.value ? " is-active" : "")}
+                      onClick={() => onUpdateSpec({ crcl: specState.crcl === t.value ? undefined : String(t.value) })}
+                    >
+                      {t.value}
+                      {t.count !== undefined ? ` (${t.count})` : ""}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-lvef">
+                Heart LVEF (%)
+              </label>
+              <input
+                id="ts-lvef"
+                type="number"
+                min={1}
+                max={100}
+                inputMode="numeric"
+                className="ts-input"
+                placeholder="e.g. 50"
+                value={specState.lvef ?? ""}
+                onChange={e => onUpdateSpec({ lvef: e.target.value || undefined })}
+              />
+              <div className="ts-preset-row">
+                {(facets?.lvefThresholds ?? DEFAULT_LVEF_THRESHOLDS.map(v => ({ value: v, count: undefined }))).map(
+                  t => (
+                    <button
+                      key={t.value}
+                      type="button"
+                      className={"ts-preset" + (specState.lvef === t.value ? " is-active" : "")}
+                      onClick={() => onUpdateSpec({ lvef: specState.lvef === t.value ? undefined : String(t.value) })}
+                    >
+                      {t.value}%{t.count !== undefined ? ` (${t.count})` : ""}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="ts-filter-group">
+            <label className="ts-label" htmlFor="ts-cns">
+              Brain / CNS metastases
+            </label>
+            <select
+              id="ts-cns"
+              className={"ts-select" + (specState.cns ? " is-active" : "")}
+              value={specState.cns}
+              onChange={e => onUpdateSpec({ cns: e.target.value || undefined })}
+            >
+              <option value="">Any</option>
+              {(facets?.cns ?? DEFAULT_CNS_OPTIONS.map(o => ({ ...o, count: undefined }))).map(c => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                  {c.count !== undefined ? ` (${count(c.count)})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="ts-filter-row-2">
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-hepatic">
+                Liver (Child-Pugh)
+              </label>
+              <select
+                id="ts-hepatic"
+                className={"ts-select" + (specState.hepatic ? " is-active" : "")}
+                value={specState.hepatic}
+                onChange={e => onUpdateSpec({ hepatic: e.target.value || undefined })}
+              >
+                <option value="">Any</option>
+                {(facets?.hepatic ?? DEFAULT_HEPATIC_OPTIONS.map(o => ({ ...o, count: undefined }))).map(h => (
+                  <option key={h.value} value={h.value}>
+                    {h.label}
+                    {h.count !== undefined ? ` (${count(h.count)})` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="ts-filter-group">
+              <label className="ts-label" htmlFor="ts-pulmonary">
+                Lung (prior ILD)
+              </label>
+              <select
+                id="ts-pulmonary"
+                className={"ts-select" + (specState.pulmonary ? " is-active" : "")}
+                value={specState.pulmonary}
+                onChange={e => onUpdateSpec({ pulmonary: e.target.value || undefined })}
+              >
+                <option value="">Any</option>
+                {(facets?.pulmonary ?? DEFAULT_PULMONARY_OPTIONS.map(o => ({ ...o, count: undefined }))).map(p => (
+                  <option key={p.value} value={p.value}>
+                    {p.label}
+                    {p.count !== undefined ? ` (${count(p.count)})` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="ts-filter-group">
+            <label className="ts-label" htmlFor="ts-operability">
+              Operability
+            </label>
+            <select
+              id="ts-operability"
+              className={"ts-select" + (specState.operability ? " is-active" : "")}
+              value={specState.operability}
+              onChange={e => onUpdateSpec({ operability: e.target.value || undefined })}
+            >
+              <option value="">Any</option>
+              {(facets?.operability ?? DEFAULT_OPERABILITY_OPTIONS.map(o => ({ ...o, count: undefined }))).map(o => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                  {o.count !== undefined ? ` (${count(o.count)})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="ts-filter-group">
+            <label className="ts-label" htmlFor="ts-biomarker">
+              Biomarker
+            </label>
+            <input
+              id="ts-biomarker"
+              type="text"
+              list="ts-biomarker-list"
+              className="ts-input"
+              placeholder="e.g. HER2, EGFR, PD-L1"
+              value={specState.biomarker}
+              onChange={e => onUpdateSpec({ biomarker: e.target.value || undefined })}
+            />
+            <datalist id="ts-biomarker-list">
+              {(facets?.biomarkers ?? []).map(b => (
+                <option key={b.value} value={b.value}>
+                  {b.value} ({b.count})
+                </option>
+              ))}
+            </datalist>
+          </div>
+
+          {result?.hasNarrowingFilter && (
+            <label className="ts-checkbox ts-unstated-toggle">
+              <input
+                type="checkbox"
+                checked={specState.includeNotStated}
+                onChange={e => onUpdateSpec({ unstated: e.target.checked ? "1" : undefined })}
+              />
+              <span>
+                Also show trials where filtered limits are <strong>Not stated</strong> (
+                {count(specState.includeNotStated ? result.notStatedShownCount : result.notStatedHiddenCount)})
+              </span>
+            </label>
+          )}
+        </div>
+      </details>
+
+      <details className="ts-collapsible" open={designCount > 0} data-testid="study-design-section">
+        <summary className="ts-collapsible-summary">
+          <span className="ts-collapsible-title">
+            <span>Study design &amp; passages</span>
+            {designCount > 0 && (
+              <span className="ent-tab-badge" aria-label={`${designCount} active`}>
+                {designCount}
+              </span>
+            )}
+          </span>
+          <ChevronDown size={13} className="ts-collapsible-chev" aria-hidden="true" />
+        </summary>
+
+        <div className="ts-collapsible-body">
+          <div className="ts-filter-group">
+            <label className="ts-label" htmlFor="ts-authority">
+              Study design
+            </label>
+            <select
+              id="ts-authority"
+              className={"ts-select" + (specState.authority ? " is-active" : "")}
+              value={specState.authority}
+              onChange={e => onUpdateSpec({ authority: e.target.value || undefined })}
+            >
+              <option value="">All designs</option>
+              {(facets?.authorities ?? DEFAULT_AUTHORITY_OPTIONS.map(o => ({ ...o, count: undefined }))).map(a => (
+                <option key={a.value} value={a.value}>
+                  {a.label}
+                  {a.count !== undefined ? ` (${count(a.count)})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="ts-filter-group">
+            <label className="ts-label" htmlFor="ts-passage">
+              Registry passage topic
+            </label>
+            <select
+              id="ts-passage"
+              className={"ts-select" + (specState.passage ? " is-active" : "")}
+              value={specState.passage}
+              onChange={e => onUpdateSpec({ passage: e.target.value || undefined })}
+            >
+              <option value="">Any</option>
+              {(facets?.passages ?? DEFAULT_PASSAGE_OPTIONS.map(o => ({ ...o, count: undefined }))).map(p => (
+                <option key={p.value} value={p.value}>
+                  {p.label}
+                  {p.count !== undefined ? ` (${count(p.count)})` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <label className="ts-checkbox">
+            <input
+              type="checkbox"
+              checked={specState.hasGate}
+              onChange={e => onUpdateSpec({ gate: e.target.checked ? "1" : undefined })}
+            />
+            <span>
+              Has decision gate{facets ? ` (${count(facets.gateCount)})` : ""}
+            </span>
+          </label>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+export function buildTrialSpecChips(
+  specState: TrialSpecsFilterState,
+  cancerLabels: Record<string, string>,
+  onUpdate: (changes: Record<string, string | undefined>) => void,
+): { key: string; text: string; onClear: () => void }[] {
+  const chips: { key: string; text: string; onClear: () => void }[] = [];
+  if (specState.cancer) {
+    chips.push({
+      key: "cancer",
+      text: cancerLabels[specState.cancer] ?? specState.cancer,
+      onClear: () => onUpdate({ cancer: undefined }),
+    });
+  }
+  if (specState.specStatus) {
+    chips.push({
+      key: "spec",
+      text: specState.specStatus === "audited" ? "Audited spec" : "No audited spec",
+      onClear: () => onUpdate({ spec: undefined }),
+    });
+  }
+  if (specState.age !== undefined) {
+    chips.push({
+      key: "age",
+      text: `Age ${specState.age} yr`,
+      onClear: () => onUpdate({ age: undefined }),
+    });
+  }
+  if (specState.ecog !== undefined) {
+    chips.push({
+      key: "ecog",
+      text: `ECOG ${specState.ecog}`,
+      onClear: () => onUpdate({ ecog: undefined }),
+    });
+  }
+  if (specState.crcl !== undefined) {
+    chips.push({
+      key: "crcl",
+      text: `CrCl ${specState.crcl} mL/min`,
+      onClear: () => onUpdate({ crcl: undefined }),
+    });
+  }
+  if (specState.lvef !== undefined) {
+    chips.push({
+      key: "lvef",
+      text: `LVEF ${specState.lvef}%`,
+      onClear: () => onUpdate({ lvef: undefined }),
+    });
+  }
+  if (specState.cns) {
+    const labelMap: Record<string, string> = {
+      excluded: "CNS excluded",
+      "lepto-excluded": "Leptomeningeal excluded",
+      "lepto-allowed": "Leptomeningeal allowed",
+      "has-passage": "CNS passage",
+    };
+    chips.push({
+      key: "cns",
+      text: labelMap[specState.cns] ?? specState.cns,
+      onClear: () => onUpdate({ cns: undefined }),
+    });
+  }
+  if (specState.hepatic) {
+    chips.push({
+      key: "hepatic",
+      text: `Child-Pugh ${specState.hepatic}`,
+      onClear: () => onUpdate({ hepatic: undefined }),
+    });
+  }
+  if (specState.pulmonary) {
+    chips.push({
+      key: "pulmonary",
+      text: specState.pulmonary === "excluded" ? "Prior ILD excluded" : "Active ILD excluded",
+      onClear: () => onUpdate({ pulmonary: undefined }),
+    });
+  }
+  if (specState.operability) {
+    const labelMap: Record<string, string> = {
+      unresectable: "Unresectable",
+      "operable-or-unresectable": "Operable or unresectable",
+      "has-passage": "Surgery passage",
+    };
+    chips.push({
+      key: "operability",
+      text: labelMap[specState.operability] ?? specState.operability,
+      onClear: () => onUpdate({ operability: undefined }),
+    });
+  }
+  if (specState.biomarker.trim()) {
+    chips.push({
+      key: "biomarker",
+      text: `Biomarker: ${specState.biomarker.trim()}`,
+      onClear: () => onUpdate({ biomarker: undefined }),
+    });
+  }
+  if (specState.authority) {
+    chips.push({
+      key: "authority",
+      text: AUTHORITY_LABELS[specState.authority] ?? specState.authority,
+      onClear: () => onUpdate({ authority: undefined }),
+    });
+  }
+  if (specState.passage) {
+    chips.push({
+      key: "passage",
+      text: `Passage: ${PASSAGE_TOPIC_LABELS[specState.passage]}`,
+      onClear: () => onUpdate({ passage: undefined }),
+    });
+  }
+  if (specState.hasGate) {
+    chips.push({
+      key: "gate",
+      text: "Has decision gate",
+      onClear: () => onUpdate({ gate: undefined }),
+    });
+  }
+  return chips;
+}
+
+export function TrialSpecSafetyList({
+  index,
+  result,
+  state,
+  selectedId,
+  visibleCount,
+  onLoadMore,
+  onUpdate,
+  onReset,
+  rowHref,
+}: {
+  index: TrialSpecIndexPayload;
+  result: TrialSpecsFilterResult;
+  state: TrialSpecsFilterState;
+  selectedId?: string;
+  visibleCount: number;
+  onLoadMore: () => void;
+  onUpdate: (changes: Record<string, string | undefined>) => void;
+  onReset: () => void;
+  rowHref: (entry: TrialSpecIndexEntry) => string;
+}) {
+  const visibleItems: EvaluatedTrialEntry[] = result.items.slice(0, visibleCount);
+  const hasMore = visibleItems.length < result.items.length;
+
+  return (
+    <div className="ts-list-wrap">
+      <div className="ts-advice-banner" role="note" data-testid="trial-specs-disclaimer">
+        <ShieldAlert size={15} aria-hidden="true" className="ts-banner-ico" />
+        <div>
+          <strong>Reference filter of registry-stated protocol limits — not eligibility advice.</strong> A trial with no
+          stated limit is marked “Not stated”, never shown as eligible. Narrowing filters keep trials whose value was
+          withheld so they are not silently hidden. Checked by a second model, not by a clinician.
+        </div>
+      </div>
+
+      <div className="ts-list-head">
+        <div className="ts-list-counts" data-testid="trial-specs-counts">
+          <strong>{count(result.items.length)}</strong> of {count(index.totalTrialsInCorpus)} corpus trials
+          {result.hasNarrowingFilter ? (
+            <span className="ts-count-breakdown">
+              {" "}
+              ({count(result.matchedCount)} match stated limits
+              {result.withheldCount > 0 && ` · ${count(result.withheldCount)} kept — value withheld`}
+              {state.includeNotStated &&
+                result.notStatedShownCount > 0 &&
+                ` · ${count(result.notStatedShownCount)} not stated`}
+              {result.noSpecExcludedByFilterCount > 0 &&
+                ` · ${count(result.noSpecExcludedByFilterCount)} no audited spec excluded`}
+              )
+            </span>
+          ) : hasAnyTrialFilter(state) ? (
+            <span className="ts-count-breakdown">
+              {" "}
+              ({count(result.matchedCount)} audited specs
+              {result.noSpecShownCount > 0 && ` · ${count(result.noSpecShownCount)} no audited spec`})
+            </span>
+          ) : (
+            <span className="ts-count-breakdown">
+              {" "}
+              ({count(index.releasableCount)} audited specs · {count(index.noSpecCount + index.unlandableCount)} no
+              audited spec)
+            </span>
+          )}
+        </div>
+        {result.hasNarrowingFilter && !state.includeNotStated && result.notStatedHiddenCount > 0 && (
+          <div className="ts-unstated-note">
+            {count(result.notStatedHiddenCount)} trials do not state a limit for an active filter (“Not stated”).{" "}
+            <button type="button" className="text-action" onClick={() => onUpdate({ unstated: "1" })}>
+              Show them as “Not stated”
+            </button>
+          </div>
+        )}
+      </div>
+
+      {visibleItems.length === 0 ? (
+        <div className="ts-empty-list" role="status">
+          <p>
+            No trials match
+            {state.q.trim() ? ` “${state.q.trim()}”` : " these filters"}
+            {state.q.trim() && countActiveTrialFilters(state) > 1 ? " with the current filters" : ""}.
+          </p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 8 }}>
+            {state.q.trim() && countActiveTrialFilters(state) > 1 && (
+              <button type="button" className="text-action" onClick={() => onUpdate({ q: undefined })}>
+                Clear search
+              </button>
+            )}
+            {hasAnyTrialFilter(state) && (
+              <button type="button" className="text-action" onClick={onReset}>
+                Clear all filters
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <ul className="ts-list" data-testid="trial-specs-list">
+          {visibleItems.map(({ entry, matchKind, withheldDims, notStatedDims }) => {
+            const selected = entry.id === selectedId;
+            return (
+              <li key={entry.id} className="ts-row">
+                <a
+                  href={rowHref(entry)}
+                  className={"ts-row-link" + (selected ? " is-selected" : "")}
+                  aria-current={selected ? "true" : undefined}
+                >
+                  <div className="ts-row-top">
+                    <span className="ts-row-label">{entry.label}</span>
+                    {entry.nct && <span className="ts-row-nct">{entry.nct}</span>}
+                  </div>
+                  {entry.name !== entry.label && <div className="ts-row-name">{entry.name}</div>}
+                  <div className="ts-row-meta">
+                    {[
+                      entry.ak ? (AUTHORITY_LABELS[entry.ak] ?? entry.ak) : null,
+                      entry.phase ? formatTrialPhase(entry.phase) : null,
+                      entry.status ? (STATUS_LABELS[entry.status] ?? entry.status) : null,
+                      ...entry.cancers.slice(0, 2).map(c => index.cancerLabels[c] ?? c),
+                    ]
+                      .filter((part): part is string => Boolean(part))
+                      .map((part, idx) => (
+                        <span key={`${part}-${idx}`}>{idx > 0 ? `· ${part}` : part}</span>
+                      ))}
+                  </div>
+                  {entry.ss ? (
+                    <div className="ts-row-limits">
+                      <span>No audited spec available</span>
+                    </div>
+                  ) : (
+                    <div className="ts-row-limits">
+                      <span>Age: {formatStatedAge(entry)}</span>
+                      <span>ECOG: {formatStatedEcog(entry)}</span>
+                      <span>CrCl: {formatStatedCrCl(entry)}</span>
+                      {entry.lvef !== undefined && <span>LVEF: {formatStatedLvef(entry)}</span>}
+                    </div>
+                  )}
+                  {(matchKind === "withheld" ||
+                    matchKind === "not-stated" ||
+                    matchKind === "no-spec" ||
+                    entry.hg ||
+                    entry.hv) && (
+                    <div className="ts-row-badges">
+                      {matchKind === "no-spec" && (
+                        <span className="ts-badge is-nospec" data-testid="no-spec-badge">
+                          No audited spec
+                        </span>
+                      )}
+                      {matchKind === "withheld" && (
+                        <span className="ts-badge is-withheld" data-testid="withheld-badge">
+                          Withheld ({withheldDims.map(d => DIMENSION_LABELS[d]).join(", ")}) — check registry
+                        </span>
+                      )}
+                      {matchKind === "not-stated" && (
+                        <span className="ts-badge is-unstated" data-testid="not-stated-badge">
+                          Not stated ({notStatedDims.map(d => DIMENSION_LABELS[d]).join(", ")})
+                        </span>
+                      )}
+                      {entry.hg && <span className="ts-badge is-gate">Decision gate</span>}
+                      {entry.hv ? (
+                        <span className="ts-badge is-preview">+{entry.hv} held paper preview</span>
+                      ) : null}
+                    </div>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       )}
 
-      <div className="ts-filter-section">Study design & passages</div>
-
-      <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-authority">
-          Study design
-        </label>
-        <select
-          id="ts-authority"
-          className="ts-select"
-          value={state.authority}
-          onChange={e => onUpdate({ authority: e.target.value || undefined })}
-        >
-          <option value="">All designs</option>
-          {facets.authorities.map(a => (
-            <option key={a.value} value={a.value}>
-              {a.label} ({count(a.count)})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="ts-filter-row-2">
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-phase">
-            Phase
-          </label>
-          <select
-            id="ts-phase"
-            className="ts-select"
-            value={state.phase}
-            onChange={e => onUpdate({ phase: e.target.value || undefined })}
-          >
-            <option value="">Any</option>
-            {facets.phases.map(p => (
-              <option key={p.value} value={p.value}>
-                {p.label} ({count(p.count)})
-              </option>
-            ))}
-          </select>
+      {hasMore && (
+        <div className="ts-load-more">
+          <button type="button" className="text-action" onClick={onLoadMore}>
+            Show more ({count(result.items.length - visibleItems.length)} remaining)
+          </button>
         </div>
-
-        <div className="ts-filter-group">
-          <label className="ts-label" htmlFor="ts-status">
-            Status
-          </label>
-          <select
-            id="ts-status"
-            className="ts-select"
-            value={state.status}
-            onChange={e => onUpdate({ status: e.target.value || undefined })}
-          >
-            <option value="">Any</option>
-            {facets.statuses.map(s => (
-              <option key={s.value} value={s.value}>
-                {s.label} ({count(s.count)})
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="ts-filter-group">
-        <label className="ts-label" htmlFor="ts-passage">
-          Registry passage topic
-        </label>
-        <select
-          id="ts-passage"
-          className="ts-select"
-          value={state.passage}
-          onChange={e => onUpdate({ passage: e.target.value || undefined })}
-        >
-          <option value="">Any</option>
-          {facets.passages.map(p => (
-            <option key={p.value} value={p.value}>
-              {p.label} ({count(p.count)})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <label className="ts-checkbox">
-        <input
-          type="checkbox"
-          checked={state.hasGate}
-          onChange={e => onUpdate({ gate: e.target.checked ? "1" : undefined })}
-        />
-        <span>Has decision gate ({count(facets.gateCount)})</span>
-      </label>
+      )}
     </div>
   );
 }
@@ -881,29 +1341,9 @@ export function TrialSpecsExplorer({
   initialIndex?: TrialSpecIndexPayload | null;
   initialHeldPaper?: HeldPaperIndexPayload | null;
 }) {
-  const [index, setIndex] = useState<TrialSpecIndexPayload | null>(initialIndex ?? cachedIndex);
-  const [error, setError] = useState<string | null>(null);
+  const { index, error } = useTrialSpecsIndex(true, initialIndex);
   const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-
-  useEffect(() => {
-    if (initialIndex) {
-      setIndex(initialIndex);
-      return;
-    }
-    if (index) return;
-    let cancelled = false;
-    loadTrialSpecsIndex()
-      .then(data => {
-        if (!cancelled) setIndex(data);
-      })
-      .catch(err => {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load trial specs index.");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [initialIndex, index]);
 
   const state = useMemo(() => parseTrialSpecsParams(params), [params]);
 
@@ -927,6 +1367,18 @@ export function TrialSpecsExplorer({
   const updateFilters = (changes: Record<string, string | undefined>) => {
     const next = { ...currentParamsObj, ...changes };
     onNavigate(trialsHref(trialId, next), true);
+  };
+
+  const toggleEvidenceFromTrials = (key: "results" | "full" | "conflicts") => {
+    const next: Record<string, string | undefined> = {
+      q: state.q || undefined,
+      phase: state.phase || undefined,
+      status: state.status || undefined,
+      sidebar: params.get("sidebar") ?? undefined,
+      [key]: "1",
+    };
+    for (const k of TRIAL_SPEC_ONLY_PARAM_KEYS) delete next[k];
+    onNavigate(entitiesHref("trial", next), false);
   };
 
   const resetFilters = () => {
@@ -960,18 +1412,41 @@ export function TrialSpecsExplorer({
     );
   }
 
-  const visibleItems: EvaluatedTrialEntry[] = result.items.slice(0, visibleCount);
-  const hasMore = visibleItems.length < result.items.length;
+  const activeChips: { key: string; text: string; onClear: () => void }[] = [];
+  if (state.phase) {
+    activeChips.push({
+      key: "phase",
+      text: phaseDisplay(state.phase),
+      onClear: () => updateFilters({ phase: undefined }),
+    });
+  }
+  if (state.status) {
+    activeChips.push({
+      key: "status",
+      text: `Status: ${STATUS_LABELS[state.status] ?? state.status}`,
+      onClear: () => updateFilters({ status: undefined }),
+    });
+  }
+  activeChips.push(...buildTrialSpecChips(state, index.cancerLabels, updateFilters));
 
   const sidebarNode = (
-    <TrialFilters state={state} index={index} result={result} onUpdate={updateFilters} onReset={resetFilters} />
+    <UnifiedTrialFilters
+      specState={state}
+      index={index}
+      result={result}
+      specMode={true}
+      activeFilterCount={activeFilterCount}
+      onUpdateSpec={updateFilters}
+      onToggleEvidence={toggleEvidenceFromTrials}
+      onReset={resetFilters}
+    />
   );
 
   const mobileNavNode = (
     <EntityKindMobileNav
       stats={null}
       activeKind="trial"
-      kindSubtitle={`${count(result.items.length)} specs`}
+      kindSubtitle={`${count(result.items.length)}`}
       mobileOpen={mobileFiltersOpen}
       onToggleMobile={() => setMobileFiltersOpen(v => !v)}
       onSelectKind={() => setMobileFiltersOpen(false)}
@@ -984,169 +1459,64 @@ export function TrialSpecsExplorer({
   );
 
   const listNode = (
-    <div className="ts-list-wrap">
-      <div className="trial-view-bar">
-        <TrialViewSwitch view="specs" />
-      </div>
-      <div className="ts-advice-banner" role="note" data-testid="trial-specs-disclaimer">
-        <ShieldAlert size={15} aria-hidden="true" className="ts-banner-ico" />
-        <div>
-          <strong>Reference filter of registry-stated protocol limits — not eligibility advice.</strong> A trial with no
-          stated limit is marked “Not stated”, never shown as eligible. Narrowing filters keep trials whose value was
-          withheld so they are not silently hidden. Checked by a second model, not by a clinician.
+    <>
+      <div className="pane-list-head" role="search" aria-label="Filter and search trials">
+        <div className="pane-list-title">
+          <KindIcon kind="trial" size={16} className="ent-head-icon" />
+          <h1>Trials</h1>
+          <span className="pane-list-count" aria-live="polite">
+            {count(result.items.length)} of {count(index.totalTrialsInCorpus)}
+          </span>
         </div>
-      </div>
-
-      <div className="ts-list-head">
-        <div className="ts-list-counts" data-testid="trial-specs-counts">
-          <strong>{count(result.items.length)}</strong> of {count(index.totalTrialsInCorpus)} corpus trials
-          {result.hasNarrowingFilter ? (
-            <span className="ts-count-breakdown">
-              {" "}
-              ({count(result.matchedCount)} match stated limits
-              {result.withheldCount > 0 && ` · ${count(result.withheldCount)} kept — value withheld`}
-              {state.includeNotStated &&
-                result.notStatedShownCount > 0 &&
-                ` · ${count(result.notStatedShownCount)} not stated`}
-              {result.noSpecExcludedByFilterCount > 0 &&
-                ` · ${count(result.noSpecExcludedByFilterCount)} no audited spec excluded`}
-              )
-            </span>
-          ) : hasAnyTrialFilter(state) ? (
-            <span className="ts-count-breakdown">
-              {" "}
-              ({count(result.matchedCount)} audited specs
-              {result.noSpecShownCount > 0 && ` · ${count(result.noSpecShownCount)} no audited spec`})
-            </span>
-          ) : (
-            <span className="ts-count-breakdown">
-              {" "}
-              ({count(index.releasableCount)} audited specs · {count(index.noSpecCount + index.unlandableCount)} no
-              audited spec)
-            </span>
-          )}
-        </div>
-        {result.hasNarrowingFilter && !state.includeNotStated && result.notStatedHiddenCount > 0 && (
-          <div className="ts-unstated-note">
-            {count(result.notStatedHiddenCount)} trials do not state a limit for an active filter (“Not stated”).{" "}
-            <button type="button" className="text-action" onClick={() => updateFilters({ unstated: "1" })}>
-              Show them as “Not stated”
+        <label className="search-wrap pane-search">
+          <Search size={14} aria-hidden="true" />
+          <input
+            type="search"
+            data-search-input="true"
+            aria-label="Search trials"
+            placeholder="Search trials by name, acronym, NCT ID, cancer, or biomarker…"
+            value={state.q}
+            onChange={e => updateFilters({ q: e.target.value || undefined })}
+          />
+          {state.q ? (
+            <button
+              type="button"
+              className="icon-clear"
+              aria-label="Clear search"
+              onClick={() => updateFilters({ q: undefined })}
+            >
+              <X size={14} />
             </button>
+          ) : (
+            <kbd className="ent-kbd" aria-hidden="true">
+              /
+            </kbd>
+          )}
+        </label>
+        {activeChips.length > 0 && (
+          <div className="active-strip" aria-label="Active filters">
+            {activeChips.map(chip => (
+              <button key={chip.key} type="button" className="chip" onClick={chip.onClear}>
+                {chip.text}
+                <X size={12} aria-hidden="true" />
+              </button>
+            ))}
           </div>
         )}
       </div>
 
-      {visibleItems.length === 0 ? (
-        <div className="ts-empty-list" role="status">
-          <p>
-            No audited trial specs match
-            {state.q.trim() ? ` “${state.q.trim()}”` : " these filters"}
-            {state.q.trim() && countActiveTrialFilters(state) > 1 ? " with the current filters" : ""}.
-          </p>
-          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 8 }}>
-            {state.q.trim() && countActiveTrialFilters(state) > 1 && (
-              <button type="button" className="text-action" onClick={() => updateFilters({ q: undefined })}>
-                Clear search
-              </button>
-            )}
-            {hasAnyTrialFilter(state) && (
-              <button type="button" className="text-action" onClick={resetFilters}>
-                Clear all filters
-              </button>
-            )}
-            {state.q.trim() && (
-              <a className="u-link" href={entitiesHref("trial", { q: state.q.trim() })}>
-                Search all trial records
-              </a>
-            )}
-          </div>
-        </div>
-      ) : (
-        <ul className="ts-list" data-testid="trial-specs-list">
-          {visibleItems.map(({ entry, matchKind, withheldDims, notStatedDims }) => {
-            const selected = entry.id === trialId;
-            return (
-              <li key={entry.id} className="ts-row">
-                <a
-                  href={trialsHref(entry.id, currentParamsObj)}
-                  className={"ts-row-link" + (selected ? " is-selected" : "")}
-                  aria-current={selected ? "true" : undefined}
-                >
-                  <div className="ts-row-top">
-                    <span className="ts-row-label">{entry.label}</span>
-                    {entry.nct && <span className="ts-row-nct">{entry.nct}</span>}
-                  </div>
-                  {entry.name !== entry.label && <div className="ts-row-name">{entry.name}</div>}
-                  <div className="ts-row-meta">
-                    {[
-                      entry.ak ? (AUTHORITY_LABELS[entry.ak] ?? entry.ak) : null,
-                      entry.phase ? `Phase ${entry.phase}` : null,
-                      entry.status ? (STATUS_LABELS[entry.status] ?? entry.status) : null,
-                      ...entry.cancers.slice(0, 2).map(c => index.cancerLabels[c] ?? c),
-                    ]
-                      .filter((part): part is string => Boolean(part))
-                      .map((part, idx) => (
-                        <span key={`${part}-${idx}`}>{idx > 0 ? `· ${part}` : part}</span>
-                      ))}
-                  </div>
-                  {entry.ss ? (
-                    <div className="ts-row-limits">
-                      <span>No audited spec available</span>
-                    </div>
-                  ) : (
-                    <div className="ts-row-limits">
-                      <span>Age: {formatStatedAge(entry)}</span>
-                      <span>ECOG: {formatStatedEcog(entry)}</span>
-                      <span>CrCl: {formatStatedCrCl(entry)}</span>
-                      {entry.lvef !== undefined && <span>LVEF: {formatStatedLvef(entry)}</span>}
-                    </div>
-                  )}
-                  {(matchKind === "withheld" ||
-                    matchKind === "not-stated" ||
-                    matchKind === "no-spec" ||
-                    entry.hg ||
-                    entry.hv) && (
-                    <div className="ts-row-badges">
-                      {matchKind === "no-spec" && (
-                        <span className="ts-badge is-nospec" data-testid="no-spec-badge">
-                          No audited spec
-                        </span>
-                      )}
-                      {matchKind === "withheld" && (
-                        <span className="ts-badge is-withheld" data-testid="withheld-badge">
-                          Withheld ({withheldDims.map(d => DIMENSION_LABELS[d]).join(", ")}) — check registry
-                        </span>
-                      )}
-                      {matchKind === "not-stated" && (
-                        <span className="ts-badge is-unstated" data-testid="not-stated-badge">
-                          Not stated ({notStatedDims.map(d => DIMENSION_LABELS[d]).join(", ")})
-                        </span>
-                      )}
-                      {entry.hg && <span className="ts-badge is-gate">Decision gate</span>}
-                      {entry.hv ? (
-                        <span className="ts-badge is-preview">+{entry.hv} held paper preview</span>
-                      ) : null}
-                    </div>
-                  )}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      {hasMore && (
-        <div className="ts-load-more">
-          <button
-            type="button"
-            className="text-action"
-            onClick={() => setVisibleCount(n => n + PAGE_STEP)}
-          >
-            Show more ({count(result.items.length - visibleItems.length)} remaining)
-          </button>
-        </div>
-      )}
-    </div>
+      <TrialSpecSafetyList
+        index={index}
+        result={result}
+        state={state}
+        selectedId={trialId}
+        visibleCount={visibleCount}
+        onLoadMore={() => setVisibleCount(n => n + PAGE_STEP)}
+        onUpdate={updateFilters}
+        onReset={resetFilters}
+        rowHref={entry => trialsHref(entry.id, currentParamsObj)}
+      />
+    </>
   );
 
   const detailNode = selectedEntry ? (
@@ -1159,7 +1529,7 @@ export function TrialSpecsExplorer({
   ) : trialId ? (
     <PaneEmpty title="Trial spec not found">
       <code>{trialId}</code> does not have an audited protocol spec in this index.{" "}
-      <a href={entityHref(trialId, "trial")}>Open trial dossier</a> · <a href={backHref}>All trial specs</a>
+      <a href={entityHref(trialId, "trial")}>Open trial dossier</a> · <a href={backHref}>All trials</a>
     </PaneEmpty>
   ) : (
     <PaneEmpty title="Select a trial">
@@ -1170,9 +1540,9 @@ export function TrialSpecsExplorer({
 
   return (
     <AppPanes
-      sidebarLabel="Trial spec filters"
-      listLabel="Audited trial specs"
-      detailLabel="Selected trial spec"
+      sidebarLabel="Trial filters and entity types"
+      listLabel="Trials directory"
+      detailLabel="Selected trial"
       hasDetail={Boolean(trialId)}
       detailKey={trialId}
       sidebar={
@@ -1180,7 +1550,7 @@ export function TrialSpecsExplorer({
         <EntityKindNav
           stats={null}
           activeKind="trial"
-          kindSubtitle="Protocol specs"
+          kindSubtitle={count(index.totalTrialsInCorpus)}
           filters={sidebarNode}
           sidebarTab={sidebarTab}
           onSidebarTabChange={handleSidebarTabChange}

@@ -1,5 +1,10 @@
 import type { ClaimFacets, ClaimSearchArgs, Entity, Fields, Json, Sort } from "../api";
 import { label, object, text } from "../format";
+import {
+  countActiveProtocolSpecOnlyFilters,
+  parseTrialSpecsParams,
+  type TrialSpecsFilterState,
+} from "./trialSpecsModel";
 
 export interface EntityKindMeta {
   kind: string;
@@ -676,6 +681,7 @@ export interface EntitiesQueryState {
   status: string;
   tag: string;
   payloadClass: string;
+  trialSpec?: TrialSpecsFilterState;
   sidebar?: SidebarTab;
   cursor: string;
   tab: string;
@@ -684,15 +690,18 @@ export interface EntitiesQueryState {
 
 export function countActiveEntityFilters(state: EntitiesQueryState, kind: string): number {
   if (kind === "payloads") return state.payloadClass ? 1 : 0;
-  return (
+  const base =
     (state.fullText ? 1 : 0) +
     (state.hasResults ? 1 : 0) +
     (state.conflicts ? 1 : 0) +
     (state.phase ? 1 : 0) +
     (state.paperType ? 1 : 0) +
     (state.status ? 1 : 0) +
-    (state.tag ? 1 : 0)
-  );
+    (state.tag ? 1 : 0);
+  if (kind === "trial" && state.trialSpec) {
+    return base + countActiveProtocolSpecOnlyFilters(state.trialSpec);
+  }
+  return base;
 }
 
 export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState {
@@ -719,6 +728,7 @@ export function parseEntitiesParams(params: URLSearchParams): EntitiesQueryState
     status: params.get("status") ?? "",
     tag: params.get("tag") ?? "",
     payloadClass,
+    trialSpec: parseTrialSpecsParams(params),
     sidebar: parseSidebarTab(params.get("sidebar")),
     cursor: params.get("cursor") ?? "",
     tab: params.get("tab") ?? "",

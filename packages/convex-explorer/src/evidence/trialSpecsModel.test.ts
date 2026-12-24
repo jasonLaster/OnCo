@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  STATUS_LABELS,
   buildTrialSpecFeedbackUrl,
+  countActiveEligibilityFilters,
+  countActiveProtocolSpecOnlyFilters,
   evaluateTrialSpecEntry,
   filterAndCountTrialSpecs,
   formatStatedAge,
   formatStatedCrCl,
   formatStatedEcog,
+  formatTrialPhase,
+  hasProtocolSpecFilter,
   parseTrialSpecsParams,
   type TrialSpecIndexEntry,
 } from "./trialSpecsModel";
@@ -237,5 +242,24 @@ describe("trialSpecsModel clinical safety and filtering", () => {
       CANCER_LABELS,
     );
     expect(bmRes.items.map(i => i.entry.id)).toEqual(["combo-mentioning-keynote", "keynote-522"]);
+  });
+
+  it("distinguishes shared core filters from protocol-spec filters and formats phases/statuses consistently", () => {
+    const coreOnly = parseTrialSpecsParams(new URLSearchParams("q=KEYNOTE&phase=3&status=positive"));
+    expect(hasProtocolSpecFilter(coreOnly)).toBe(false);
+    expect(countActiveEligibilityFilters(coreOnly)).toBe(0);
+    expect(countActiveProtocolSpecOnlyFilters(coreOnly)).toBe(0);
+
+    const withEligibility = parseTrialSpecsParams(new URLSearchParams("phase=3&ecog=1&crcl=45&cancer=nsclc"));
+    expect(hasProtocolSpecFilter(withEligibility)).toBe(true);
+    expect(countActiveEligibilityFilters(withEligibility)).toBe(2);
+    expect(countActiveProtocolSpecOnlyFilters(withEligibility)).toBe(3);
+
+    expect(formatTrialPhase("3")).toBe("Phase 3");
+    expect(formatTrialPhase("platform")).toBe("Platform trial");
+    expect(formatTrialPhase("observational")).toBe("Observational");
+    expect(STATUS_LABELS.positive).toBe("Positive");
+    expect(STATUS_LABELS.negative).toBe("Negative");
+    expect(STATUS_LABELS.mixed).toBe("Mixed");
   });
 });

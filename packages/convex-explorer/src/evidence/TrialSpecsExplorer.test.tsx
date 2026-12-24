@@ -8,6 +8,8 @@ vi.mock("convex/react", () => ({
   useQuery: (...args: unknown[]) => mockUseQuery(...args),
 }));
 
+import { EntitiesDirectory, entityDirectoryQueryArgs } from "./EntitiesDirectory";
+import { countActiveEntityFilters, parseEntitiesParams } from "./entityModel";
 import { TrialSpecsExplorer } from "./TrialSpecsExplorer";
 
 const FIXTURE_INDEX: TrialSpecIndexPayload = {
@@ -228,19 +230,33 @@ describe("TrialSpecsExplorer", () => {
   });
 });
 
-describe("Trials inside Entities", () => {
-  it("shows the specs as a view of the Trials entity kind, without a count query", () => {
+describe("Trials inside Entities (unified Filters tab over one list)", () => {
+  it("renders ONE unified Filters tab with core + eligibility filters, no TrialViewSwitch, and 0 Convex browse reads on /trials", () => {
     mockUseQuery.mockReset();
     const html = renderToStaticMarkup(
       <TrialSpecsExplorer params={new URLSearchParams()} initialIndex={FIXTURE_INDEX} onNavigate={() => {}} />,
     );
     expect(html).toContain('aria-label="Browse by entity kind"');
-    expect(html).toContain('aria-label="Trial views"');
-    expect(html).toContain('href="/entities/trials"');
+    expect(html).not.toContain('aria-label="Trial views"');
+    expect(html).not.toContain("Open Protocol specs");
     expect(html).toContain('role="tablist"');
     expect(html).toContain('id="ent-tab-filters"');
     expect(html).toContain('id="ent-tab-types"');
-    expect(mockUseQuery.mock.calls.filter(([ref]) => ref === api.overview)).toHaveLength(0);
+    // Core trial filters + Eligibility limits section inside the same Filters tab
+    expect(html).toContain("Trials filters");
+    expect(html).toContain("Phase");
+    expect(html).toContain("Outcome or status");
+    expect(html).toContain("Has results");
+    expect(html).toContain("Full text");
+    expect(html).toContain("Conflicts");
+    expect(html).toContain('data-testid="eligibility-limits-section"');
+    expect(html).toContain("Eligibility limits");
+    expect(html).toContain("Age (years)");
+    expect(html).toContain("ECOG status");
+    expect(html).toContain("Kidney CrCl");
+    expect(html).toContain("Heart LVEF");
+    expect(html).toContain("Brain / CNS metastases");
+    expect(mockUseQuery).not.toHaveBeenCalled();
   });
 
   it("supports URL-backed sidebar=types and active filter count badge without Convex queries", () => {
@@ -268,7 +284,7 @@ describe("Trials inside Entities", () => {
     expect(mockUseQuery).not.toHaveBeenCalled();
   });
 
-  it("shows a helpful empty state with the query and link to all trial records when search has no matches", () => {
+  it("shows a helpful empty state with the query and reset button when search has no matches", () => {
     mockUseQuery.mockReset();
     const html = renderToStaticMarkup(
       <TrialSpecsExplorer
@@ -279,7 +295,46 @@ describe("Trials inside Entities", () => {
     );
     expect(html).toContain("NONEXISTENT-999");
     expect(html).toContain("Clear all filters");
-    expect(html).toContain('href="/entities/trials?q=NONEXISTENT-999"');
     expect(mockUseQuery).not.toHaveBeenCalled();
+  });
+
+  it("unifies /entities/trials with Eligibility limits in the same Filters tab and skips Convex browse reads when eligibility filters are active", () => {
+    mockUseQuery.mockReset();
+    mockUseQuery.mockReturnValue(undefined);
+
+    const params = new URLSearchParams("phase=3&ecog=1&unstated=1");
+    const state = parseEntitiesParams(params);
+    expect(countActiveEntityFilters(state, "trial")).toBe(2);
+
+    const queryArgs = entityDirectoryQueryArgs("trial", state);
+    expect(queryArgs.trialSpecMode).toBe(true);
+    expect(queryArgs.listArgs).toBe("skip");
+
+    const html = renderToStaticMarkup(
+      <EntitiesDirectory
+        stats={null}
+        activeKind="trial"
+        state={state}
+        onNavigate={() => {}}
+        initialTrialSpecsIndex={FIXTURE_INDEX}
+      />,
+    );
+
+    // Every Convex useQuery call on /entities/trials with eligibility filter active must pass "skip"
+    for (const call of mockUseQuery.mock.calls) {
+      expect(call[1]).toBe("skip");
+    }
+
+    // Unified UI: no split switcher, no link card, safety disclaimer + trust labels + unified row link
+    expect(html).not.toContain('aria-label="Trial views"');
+    expect(html).not.toContain("Open Protocol specs");
+    expect(html).toContain('data-testid="eligibility-limits-section"');
+    expect(html).toContain('data-testid="trial-specs-disclaimer"');
+    expect(html).toContain("not eligibility advice");
+    expect(html).toContain("Checked by a second model, not by a clinician.");
+    expect(html).toContain("IMpower110");
+    expect(html).toContain("Decision gate");
+    expect(html).toContain("+1 held paper preview");
+    expect(html).toContain('href="/entities/trials/impower110?phase=3&amp;ecog=1&amp;unstated=1"');
   });
 });

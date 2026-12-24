@@ -276,10 +276,12 @@ export async function renderEvidenceSsr(opts: {
             record("searchEntities", payloadArgs, res);
             if (res !== undefined) fetchedPrimary = true;
           })
-        : query("explorer:searchEntities", listArgs).then(res => {
-            record("searchEntities", listArgs, res);
-            if (res !== undefined) fetchedPrimary = true;
-          });
+        : listArgs === "skip"
+          ? Promise.resolve()
+          : query("explorer:searchEntities", listArgs).then(res => {
+              record("searchEntities", listArgs, res);
+              if (res !== undefined) fetchedPrimary = true;
+            });
 
       const [overview] = await Promise.all([query<OverviewData>("explorer:overview", {}), primaryPromise]);
       record("overview", {}, overview);

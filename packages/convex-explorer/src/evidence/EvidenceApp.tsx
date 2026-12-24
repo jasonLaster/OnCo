@@ -191,8 +191,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       document.title = "Reasoning Graph · OnCo Evidence";
     } else if (route.view === "trials") {
       document.title = route.trialId
-        ? `${route.trialId} · Trial Specs · OnCo`
-        : "Trial Protocol Specs · OnCo Entities";
+        ? `${route.trialId} · Trials · OnCo Entities`
+        : "Trials · OnCo Entities";
     } else if (route.view === "entities") {
       if (!route.entityId) {
         document.title = route.entityKind ? `${kindLabel(route.entityKind, true)} · OnCo Entities` : "Entities · OnCo";

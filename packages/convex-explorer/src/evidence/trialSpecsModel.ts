@@ -203,10 +203,16 @@ export const AUTHORITY_LABELS: Record<string, string> = {
 };
 
 export const STATUS_LABELS: Record<string, string> = {
+  positive: "Positive",
+  negative: "Negative",
+  mixed: "Mixed",
   recruiting: "Recruiting",
+  active: "Active",
   "active-not-recruiting": "Active, not recruiting",
   "active_not_recruiting": "Active, not recruiting",
   completed: "Completed",
+  planned: "Planned",
+  historic: "Historic",
   "not-yet-recruiting": "Not yet recruiting",
   "not_yet_recruiting": "Not yet recruiting",
   terminated: "Terminated",
@@ -214,6 +220,102 @@ export const STATUS_LABELS: Record<string, string> = {
   suspended: "Suspended",
   unknown: "Unknown status",
 };
+
+export function formatTrialPhase(phase: string): string {
+  if (phase === "platform") return "Platform trial";
+  if (phase === "observational") return "Observational";
+  if (phase === "not-applicable") return "Not applicable";
+  return `Phase ${phase}`;
+}
+
+export const TRIAL_SPEC_ONLY_PARAM_KEYS = [
+  "cancer",
+  "spec",
+  "age",
+  "ecog",
+  "crcl",
+  "lvef",
+  "cns",
+  "hepatic",
+  "pulmonary",
+  "operability",
+  "biomarker",
+  "authority",
+  "passage",
+  "gate",
+  "unstated",
+] as const;
+
+export function trialSpecParamsToRecord(state: TrialSpecsFilterState): Record<string, string | undefined> {
+  return {
+    cancer: state.cancer || undefined,
+    spec: state.specStatus || undefined,
+    age: state.age !== undefined ? String(state.age) : undefined,
+    ecog: state.ecog !== undefined ? String(state.ecog) : undefined,
+    crcl: state.crcl !== undefined ? String(state.crcl) : undefined,
+    lvef: state.lvef !== undefined ? String(state.lvef) : undefined,
+    cns: state.cns || undefined,
+    hepatic: state.hepatic || undefined,
+    pulmonary: state.pulmonary || undefined,
+    operability: state.operability || undefined,
+    biomarker: state.biomarker.trim() || undefined,
+    authority: state.authority || undefined,
+    passage: state.passage || undefined,
+    gate: state.hasGate ? "1" : undefined,
+    unstated: state.includeNotStated ? "1" : undefined,
+  };
+}
+
+/** True when any eligibility-limit or protocol-spec-only filter is active (beyond shared q/phase/status). */
+export function hasProtocolSpecFilter(state: TrialSpecsFilterState): boolean {
+  return (
+    state.cancer !== "" ||
+    state.specStatus !== "" ||
+    state.age !== undefined ||
+    state.ecog !== undefined ||
+    state.crcl !== undefined ||
+    state.lvef !== undefined ||
+    state.cns !== "" ||
+    state.hepatic !== "" ||
+    state.pulmonary !== "" ||
+    state.operability !== "" ||
+    state.biomarker.trim() !== "" ||
+    state.authority !== "" ||
+    state.passage !== "" ||
+    state.hasGate ||
+    state.includeNotStated
+  );
+}
+
+/** Count of active eligibility-limit filters (age, ECOG, organ function, CNS, operability, biomarkers). */
+export function countActiveEligibilityFilters(state: TrialSpecsFilterState): number {
+  return (
+    (state.age !== undefined ? 1 : 0) +
+    (state.ecog !== undefined ? 1 : 0) +
+    (state.crcl !== undefined ? 1 : 0) +
+    (state.lvef !== undefined ? 1 : 0) +
+    (state.cns !== "" ? 1 : 0) +
+    (state.hepatic !== "" ? 1 : 0) +
+    (state.pulmonary !== "" ? 1 : 0) +
+    (state.operability !== "" ? 1 : 0) +
+    (state.biomarker.trim() !== "" ? 1 : 0)
+  );
+}
+
+/** Count of active study design & registry passage filters. */
+export function countActiveProtocolDesignFilters(state: TrialSpecsFilterState): number {
+  return (state.authority !== "" ? 1 : 0) + (state.passage !== "" ? 1 : 0) + (state.hasGate ? 1 : 0);
+}
+
+/** Count of active protocol-spec-only filters (excluding q, phase, status which are counted separately). */
+export function countActiveProtocolSpecOnlyFilters(state: TrialSpecsFilterState): number {
+  return (
+    (state.cancer !== "" ? 1 : 0) +
+    (state.specStatus !== "" ? 1 : 0) +
+    countActiveEligibilityFilters(state) +
+    countActiveProtocolDesignFilters(state)
+  );
+}
 
 function parseOptionalNumber(raw: string | null, min: number, max: number): number | undefined {
   if (!raw || !raw.trim()) return undefined;
@@ -740,7 +842,7 @@ export function filterAndCountTrialSpecs(
       ].filter(x => x.count > 0),
       biomarkers: sortBuckets(biomarkerCounts, k => k, 40),
       authorities: sortBuckets(authorityCounts, k => AUTHORITY_LABELS[k] ?? k, 10),
-      phases: sortBuckets(phaseCounts, k => `Phase ${k}`, 12),
+      phases: sortBuckets(phaseCounts, k => formatTrialPhase(k), 12),
       statuses: sortBuckets(statusCounts, k => STATUS_LABELS[k] ?? k, 12),
       passages: (["schedule", "cns", "surgery", "testing"] as PassageTopic[])
         .map(t => ({ value: t, label: PASSAGE_TOPIC_LABELS[t], count: passageCounts.get(t) ?? 0 }))

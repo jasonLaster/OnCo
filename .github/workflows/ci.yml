@@ -185,8 +185,10 @@ jobs:
       - run: echo "ONCO_BUILD_EVAL=$(cat reasoning-eval.json)" >> "$GITHUB_ENV"
       - run: npm run build
         # Next runs the same TypeScript project again during the static export.
+        # Bound static export workers to 2 on the 16 GiB runner so main + workers never spill into swap.
         env:
           NODE_OPTIONS: --max-old-space-size=10240
+          NEXT_BUILD_WORKERS: 2
       - uses: ./.github/actions/eval-receipts
         if: always()
         continue-on-error: true

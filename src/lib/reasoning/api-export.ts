@@ -589,6 +589,8 @@ export type ReasoningApiOptions = {
   timeline?: boolean;
   /** Hash the graph and every claim's proof bundle into `proof`. Defaults on for the corpus build and off for a graph handed in. */
   proofs?: boolean;
+  /** Precomputed proof header (used by `scripts/build-reasoning-api.ts` to avoid building all claim proof bundles twice). */
+  proof?: ApiProof;
 };
 
 /**
@@ -620,7 +622,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     return { id, decision: data.decisions?.[0]?.id, cancers: [...new Set(rows.map(c => c.cancer))].sort(), claims: rows.length, tiers: t };
   });
 
-  const proof = (options.proofs ?? !graph) ? exportProof(g, !graph) : undefined;
+  const proof = options.proof ?? ((options.proofs ?? !graph) ? exportProof(g, !graph) : undefined);
 
   const index: ApiIndex = {
     version: REASONING_API_VERSION,

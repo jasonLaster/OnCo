@@ -33,10 +33,17 @@ def validate_extension(base, ext):
     record(ext["grades"], claims)
     record(ext["cases"], options)
     tiers = ("untested", "very-low", "low", "moderate", "high")
+    kinds = ("effect", "prognosis", "rate", "safety", "absence", "practice", "translation")
+    safety_trusts = ("checked", "quoted", "inferred", "rejected")
     for cid, g in ext["grades"].items():
-        record(g, ["start", "steps", "effect", "withoutSearch"])
+        record(g, ["start", "steps", "effect", "withoutSearch", "kind", "safetyProfile"])
         need(g["start"] in tiers and g["withoutSearch"] in tiers and type(g["effect"]) is bool, cid)
+        need(g["kind"] in kinds and g["effect"] == (g["kind"] == "effect"), cid)
         need(all(natural(x) for x in array(g["steps"])), cid)
+        sp = g["safetyProfile"]
+        if sp is not None:
+            record(sp, ["trust", "lostCount"])
+            need(sp["trust"] in safety_trusts and natural(sp["lostCount"]), cid)
     cited = {o["id"]: set(o["argumentsFor"]) for o in base["options"]}
     for o in base["options"]:
         case = ext["cases"][o["id"]]

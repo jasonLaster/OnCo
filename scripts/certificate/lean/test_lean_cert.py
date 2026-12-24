@@ -313,6 +313,32 @@ class TestReceiptIsolation(unittest.TestCase):
             )
             self.assertEqual(r_restore.returncode, 0, r_restore.stdout + r_restore.stderr)
 
+    def test_v2_checked_safety_planted_errors(self) -> None:
+        fixture = LEAN_DIR / "fixture-v2.json"
+        base = json.loads(fixture.read_text(encoding="utf-8"))
+        run_sh = str(LEAN_DIR / "run.sh")
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {**os.environ, "ONCO_RECEIPTS_DIR": str(Path(tmp) / "receipts")}
+            # Baseline fixture with checked safety claim in against must certify in Lean.
+            r_ok = subprocess.run(["/bin/bash", run_sh, str(fixture)], env=env, capture_output=True, text=True, check=False)
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+
+            # Planted errors: mutating safety trust, lostCount, or kind must fail r9_support in Lean.
+            for label, mutate in (
+                ("quoted-trust", lambda d: d["derivation"]["grades"]["fx-surgery-tox"]["safetyProfile"].update(trust="quoted")),
+                ("nonzero-lost", lambda d: d["derivation"]["grades"]["fx-surgery-tox"]["safetyProfile"].update(lostCount=1)),
+                ("non-safety-kind", lambda d: d["derivation"]["grades"]["fx-surgery-tox"].update(kind="rate")),
+                ("missing-profile", lambda d: d["derivation"]["grades"]["fx-surgery-tox"].update(safetyProfile=None)),
+            ):
+                with self.subTest(case=label):
+                    mut = copy.deepcopy(base)
+                    mutate(mut)
+                    p = Path(tmp) / f"bad-{label}.json"
+                    p.write_text(json.dumps(mut), encoding="utf-8")
+                    r = subprocess.run(["/bin/bash", run_sh, str(p)], env=env, capture_output=True, text=True, check=False)
+                    self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                    self.assertIn("r9_support", r.stdout + r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

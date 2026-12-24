@@ -568,6 +568,33 @@ class TestCheckerRules(unittest.TestCase):
                 {"supportedOnAnyBranch": True, "premiseClosure": ["c1", "c2"]},
             )
 
+    def test_r9_checked_safety_claim_rules_and_planted_errors(self) -> None:
+        fixture = Path(__file__).resolve().parent.parent / "lean" / "fixture-v2.json"
+        base = json.loads(fixture.read_text(encoding="utf-8"))
+        # Baseline with a high-tier checked safety claim in against certifies.
+        self.assertTrue(check.check_document(copy.deepcopy(base)).certified)
+
+        # Planted errors: mutating safety trust, lostCount, kind, or removing safetyProfile must trigger R9.
+        for label, mutate in (
+            ("quoted-trust", lambda d: d["derivation"]["grades"]["fx-surgery-tox"]["safetyProfile"].update(trust="quoted")),
+            ("nonzero-lost", lambda d: d["derivation"]["grades"]["fx-surgery-tox"]["safetyProfile"].update(lostCount=1)),
+            ("non-safety-kind", lambda d: d["derivation"]["grades"]["fx-surgery-tox"].update(kind="rate")),
+            ("missing-profile", lambda d: d["derivation"]["grades"]["fx-surgery-tox"].update(safetyProfile=None)),
+        ):
+            with self.subTest(case=label):
+                mut = copy.deepcopy(base)
+                mutate(mut)
+                res = check.check_document(mut)
+                self.assertFalse(res.certified)
+                self.assertEqual([v.rule for v in res.violations], ["R9"])
+
+        # Shape check: effect boolean must agree with kind == "effect".
+        bad_shape = copy.deepcopy(base)
+        bad_shape["derivation"]["grades"]["fx-surgery-os"]["effect"] = False
+        res_shape = check.check_document(bad_shape)
+        self.assertFalse(res_shape.certified)
+        self.assertEqual([v.rule for v in res_shape.violations], ["SHAPE"])
+
 
 if __name__ == "__main__":
     unittest.main()

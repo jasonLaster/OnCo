@@ -33,13 +33,17 @@ import {
 } from "../src/lib/reasoning/proof-v2";
 import { argumentGraph } from "../src/data/reasoning";
 import { corpusLineageContext } from "../src/lib/reasoning/lineage-export";
-import { buildAllProofBundles, buildProofManifest, canonicalJson, claimProofRoots, crossCheckManifest, merkleRoot, proofLeaves, sha256Hex, verifyProofBundle, type ProofBundle, type ProofManifest } from "../src/lib/reasoning/proof";
+import { buildAllProofBundles, buildProofManifest, canonicalJson, claimProofRoots, crossCheckManifest, merkleRoot, proofLeaves, sha256Hex, verifyProofBundle, type ProofBundle, type ProofBundles, type ProofManifest } from "../src/lib/reasoning/proof";
 
-function writeV1(out: string, check: boolean) {
+export function writeV1(
+  out: string,
+  check: boolean,
+  prebuilt?: { g: ArgumentGraph; ctx: ReturnType<typeof corpusLineageContext>; bundles: ProofBundles },
+): ProofManifest {
   const t0 = Date.now();
-  const g = argumentGraph();
-  const ctx = corpusLineageContext(g);
-  const bundles = buildAllProofBundles(g, ctx);
+  const g = prebuilt?.g ?? argumentGraph();
+  const ctx = prebuilt?.ctx ?? corpusLineageContext(g);
+  const bundles = prebuilt?.bundles ?? buildAllProofBundles(g, ctx);
   const all = [...bundles.claims, ...bundles.options, ...bundles.inputs, ...bundles.toolCards];
 
   const failed: string[] = [];
@@ -96,6 +100,7 @@ function writeV1(out: string, check: boolean) {
   console.log(`graphSha256 ${manifest.graphSha256}`);
   console.log(`merkleRoot  ${manifest.merkleRoot}`);
   console.log(`claimsMerkleRoot ${manifest.claimsMerkleRoot}`);
+  return manifest;
 }
 
 export type ProofApiV2 = {

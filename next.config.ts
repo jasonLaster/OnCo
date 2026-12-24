@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
+const buildWorkers = Number(process.env.NEXT_BUILD_WORKERS);
+
 const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
+  ...(Number.isInteger(buildWorkers) && buildWorkers > 0 ? { experimental: { cpus: buildWorkers } } : {}),
   turbopack: {
     resolveAlias: {
       "@/data/i18n/ar": { browser: "./.convex-edition/client/i18n-ar.js" },

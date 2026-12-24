@@ -26,8 +26,12 @@ class Pipeline(unittest.TestCase):
         mutations = [
             ("R7", lambda d: d["grades"]["fx-surgery-os"].update(steps=[0])),
             ("R8", lambda d: d["grades"]["fx-surgery-os"].update(withoutSearch="low")),
-            ("R9", lambda d: d["grades"]["fx-surgery-os"].update(effect=False)),
+            ("R9", lambda d: d["grades"]["fx-surgery-os"].update(effect=False, kind="rate")),
             ("R9", lambda d: d["cases"]["fx-opt-surgery"].update(against=["fx-chemo-os"])),
+            ("R9", lambda d: d["grades"]["fx-surgery-tox"]["safetyProfile"].update(trust="quoted")),
+            ("R9", lambda d: d["grades"]["fx-surgery-tox"]["safetyProfile"].update(lostCount=1)),
+            ("R9", lambda d: d["grades"]["fx-surgery-tox"].update(kind="rate")),
+            ("R9", lambda d: d["grades"]["fx-surgery-tox"].update(safetyProfile=None)),
             ("R9", lambda d: d["cases"]["fx-opt-chemo"]["branches"][1].update(open=1)),
             ("R9", lambda d: d["cases"]["fx-opt-chemo"]["branches"][0].update(open=0)),
             ("R9", lambda d: d["cases"]["fx-opt-surgery"]["branches"][0].update(eligibility="undetermined")),

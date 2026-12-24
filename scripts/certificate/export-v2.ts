@@ -96,9 +96,17 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: Ar
     branches: optionSituations(o).map((s, index) => ({ index, verdict: at(s).options.find(x => x.id === o.id)!.verdict })),
   })).sort(byId);
   const grades = Object.fromEntries(claims.map(({ id }) => {
+    const c = g.claims.get(id)!;
     const { start, ledger } = g.gradeClaim(id);
-    return [id, { start, steps: ledger.map(e => e.steps), withoutSearch: stripped.gradeClaim(id).tier,
-      effect: g.claims.get(id)!.kind === "effect" }];
+    const sp = c.safetyProfile;
+    return [id, {
+      start,
+      steps: ledger.map(e => e.steps),
+      withoutSearch: stripped.gradeClaim(id).tier,
+      effect: c.kind === "effect",
+      kind: c.kind,
+      safetyProfile: sp ? { trust: sp.trust, lostCount: sp.lost.length } : null,
+    }];
   }));
   const cases = Object.fromEntries(model.options.map(o => [o.id, {
     against: sorted(o.argumentsAgainst.map(a => a.claim)),

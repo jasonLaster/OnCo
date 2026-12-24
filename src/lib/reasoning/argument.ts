@@ -203,6 +203,19 @@ function gateSpecs(claims: Claim[], cohorts: Cohort[]) {
   return specs;
 }
 
+/**
+ * A `Map` of results already verified against `isReasoningEligibleResult`.
+ * Reused in O(1) by derived graphs (`derive()`, `Variant`, etc.) unless mutated with an ineligible result.
+ */
+class EligibleResultMap extends Map<string, CitedResult> {
+  clean = true;
+
+  override set(key: string, value: CitedResult): this {
+    if (!isReasoningEligibleResult(value.result)) this.clean = false;
+    return super.set(key, value);
+  }
+}
+
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
   private readonly protocolSpecs?: ReadonlyMap<string, ProtocolSpec>;
@@ -223,9 +236,14 @@ export class ArgumentGraph {
   constructor(data: ArgumentData, results: Map<string, CitedResult>, options: ArgumentGraphOptions = {}) {
     // Strictly exclude display-only ("quoted"), "inferred", and "rejected" results from the reasoning graph
     // so they can never feed evidence grades, clinical verdicts, decision gates, refuters, or Lean exports.
-    this.results = new Map<string, CitedResult>();
-    for (const [id, cited] of results) {
-      if (isReasoningEligibleResult(cited.result)) this.results.set(id, cited);
+    if (results instanceof EligibleResultMap && results.clean) {
+      this.results = results;
+    } else {
+      const filtered = new EligibleResultMap();
+      for (const [id, cited] of results) {
+        if (isReasoningEligibleResult(cited.result)) filtered.set(id, cited);
+      }
+      this.results = filtered;
     }
     this.cancerParents = options.cancerParents ?? new Map();
     this.paperResultsReader = options.paperResults;

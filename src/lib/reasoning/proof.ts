@@ -302,6 +302,15 @@ export function buildProofBundle(g: ArgumentGraph, target: ProofTarget, ctx: Lin
   const textSha256 = outputTextSha256(g, target, ctx);
   if (!textSha256) throw new Error(`proof: ${target.kind} ${proofOutputId(target)} does not exist`);
   const trace = traceLineage(g, target, { context: ctx });
+  return buildProofBundleFromTrace(g, target, trace, textSha256);
+}
+
+function buildProofBundleFromTrace(
+  g: ArgumentGraph,
+  target: ProofTarget,
+  trace: ReturnType<typeof traceLineage>,
+  textSha256: string,
+): ProofBundle {
   const nodes = walkLineage(trace.root);
 
   const claims = uniqueSorted(nodes.filter(n => isKind(n, "claim")).map(n => {
@@ -435,7 +444,7 @@ export function verifyProofBundle(bundle: ProofBundle, g: ArgumentGraph, ctx: Li
   if (text) {
     const trace = traceLineage(g, target, { context: ctx });
     for (const b of trace.summary.broken) err("broken-lineage", `${b.code} at ${b.at}: ${b.detail}`);
-    const rebuilt = buildProofBundle(g, target, ctx);
+    const rebuilt = buildProofBundleFromTrace(g, target, trace, text);
     const diff = <T>(name: string, a: T[], b: T[], key: (x: T) => string) => {
       const ka = new Map(a.map(x => [key(x), canonicalJson(x)])), kb = new Map(b.map(x => [key(x), canonicalJson(x)]));
       const missing = [...kb.keys()].filter(k => !ka.has(k)), extra = [...ka.keys()].filter(k => !kb.has(k));

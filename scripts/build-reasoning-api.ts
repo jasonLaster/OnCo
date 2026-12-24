@@ -11,18 +11,34 @@
  *   npx tsx scripts/build-reasoning-api.ts               the reasoning API, then the proof API
  *   npx tsx scripts/build-reasoning-api.ts --no-proofs   the reasoning API alone, for a quick local rebuild
  */
-import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { argumentGraph } from "../src/data/reasoning";
 import { buildReasoningApi, reasoningApiFiles } from "../src/lib/reasoning/api-export";
-import { crossCheckManifest, type ProofManifest } from "../src/lib/reasoning/proof";
+import { corpusLineageContext } from "../src/lib/reasoning/lineage-export";
+import { buildAllProofBundles, claimsRootOf, computeGraphSha256, crossCheckManifest } from "../src/lib/reasoning/proof";
+import { writeV1 } from "./build-proof-api";
 
 const out = join(process.cwd(), "public", "api", "v1", "reasoning");
 if (!process.argv.includes("--no-clean")) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const api = buildReasoningApi();
+const withProofs = !process.argv.includes("--no-proofs");
+let prebuiltProofs: { g: ReturnType<typeof argumentGraph>; ctx: ReturnType<typeof corpusLineageContext>; bundles: ReturnType<typeof buildAllProofBundles> } | undefined;
+let proofHeader: { graphSha256: string; claimsMerkleRoot: string; claims: number } | undefined;
+if (withProofs) {
+  const g = argumentGraph();
+  const ctx = corpusLineageContext(g);
+  const bundles = buildAllProofBundles(g, ctx);
+  prebuiltProofs = { g, ctx, bundles };
+  proofHeader = {
+    graphSha256: computeGraphSha256(g),
+    claimsMerkleRoot: claimsRootOf(bundles.claims.map(b => [b.output.id, b.merkleRoot])),
+    claims: g.claims.size,
+  };
+}
+
+const api = buildReasoningApi(undefined, proofHeader ? { proof: proofHeader } : {});
 const sizes: Record<string, number> = {};
 for (const f of reasoningApiFiles(api)) {
   const path = join(out, f.path);
@@ -41,17 +57,10 @@ console.log(
   `decisions ${decisionBytes.length} files, largest ${kb(Math.max(...decisionBytes))}`,
 );
 
-if (!process.argv.includes("--no-proofs")) {
-  // Its own process through tsx, so the proof script runs exactly as it does on its own.
-  const tsx = createRequire(__filename).resolve("tsx/cli");
-  const proofs = spawnSync(process.execPath, [tsx, join(__dirname, "build-proof-api.ts")], { stdio: "inherit", env: process.env });
-  if (proofs.status !== 0) {
-    console.error(`reasoning api: the proof API failed (exit ${proofs.status ?? proofs.signal}); public/api/v1/reasoning/proofs/ is not complete`);
-    process.exit(proofs.status || 1);
-  }
+if (withProofs && prebuiltProofs) {
+  const manifest = writeV1(join(out, "proofs"), false, prebuiltProofs);
   // The index this script wrote and the manifest the proof script wrote must name the same graph and claims root:
   // /reasoning/ prints the first, a verifier downloads the second.
-  const manifest = JSON.parse(readFileSync(join(out, "proofs", "manifest.json"), "utf8")) as ProofManifest;
   const drift = crossCheckManifest(manifest, api.index);
   if (drift.length) {
     console.error(`reasoning api: index.json and proofs/manifest.json disagree:\n  ${drift.join("\n  ")}`);

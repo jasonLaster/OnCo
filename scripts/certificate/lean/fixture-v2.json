@@ -73,6 +73,15 @@
       "defeaters": [],
       "refuters": [],
       "kernelStatus": null
+    },
+    {
+      "id": "fx-surgery-tox",
+      "tier": "high",
+      "premises": [],
+      "disputes": [],
+      "defeaters": [],
+      "refuters": [],
+      "kernelStatus": null
     }
   ],
   "supports": {},
@@ -125,7 +134,9 @@
         "steps": [
           1
         ],
-        "effect": true
+        "effect": true,
+        "kind": "effect",
+        "safetyProfile": null
       },
       "fx-surgery-design": {
         "start": "high",
@@ -133,7 +144,9 @@
         "steps": [
           0
         ],
-        "effect": true
+        "effect": true,
+        "kind": "effect",
+        "safetyProfile": null
       },
       "fx-surgery-mechanism": {
         "start": "untested",
@@ -141,7 +154,9 @@
         "steps": [
           0
         ],
-        "effect": true
+        "effect": true,
+        "kind": "effect",
+        "safetyProfile": null
       },
       "fx-targeted-pfs": {
         "start": "low",
@@ -149,7 +164,9 @@
         "steps": [
           0
         ],
-        "effect": true
+        "effect": true,
+        "kind": "effect",
+        "safetyProfile": null
       },
       "fx-chemo-os": {
         "start": "moderate",
@@ -157,12 +174,29 @@
         "steps": [
           0
         ],
-        "effect": true
+        "effect": true,
+        "kind": "effect",
+        "safetyProfile": null
+      },
+      "fx-surgery-tox": {
+        "start": "high",
+        "withoutSearch": "high",
+        "steps": [
+          0
+        ],
+        "effect": false,
+        "kind": "safety",
+        "safetyProfile": {
+          "trust": "checked",
+          "lostCount": 0
+        }
       }
     },
     "cases": {
       "fx-opt-surgery": {
-        "against": [],
+        "against": [
+          "fx-surgery-tox"
+        ],
         "branches": [
           {
             "eligibility": "applies",

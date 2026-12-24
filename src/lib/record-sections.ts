@@ -85,9 +85,27 @@ export const NEIGHBOUR_CAP = 48;
 
 const cap = (n: number) => Math.min(n, NEIGHBOUR_CAP);
 const forCancerCount = (g: G, c: Cancer, k: Kind) => g.forCancer(c.id).get(k)?.length ?? 0;
-const prevalenceRows = (g: G, c: Cancer) => { let n = 0; for (const t of g.kind("target")) for (const r of t.prevalence) if (r.cancerId === c.id) n++; return n; };
+const prevalenceIndexCache = new WeakMap<G, Map<string, number>>();
+const prevalenceRows = (g: G, c: Cancer) => {
+  let idx = prevalenceIndexCache.get(g);
+  if (!idx) {
+    idx = new Map();
+    for (const t of g.kind("target")) for (const r of t.prevalence) idx.set(r.cancerId, (idx.get(r.cancerId) ?? 0) + 1);
+    prevalenceIndexCache.set(g, idx);
+  }
+  return idx.get(c.id) ?? 0;
+};
 const keyPaperCount = (g: G, c: Cancer) => new Set([...(g.incoming(c.id).get("paper") ?? []).map((p) => p.id), ...c.keyPapers]).size;
-const children = (g: G, c: Cancer) => g.kind("cancer").filter((x) => x.parent === c.id).length;
+const childrenIndexCache = new WeakMap<G, Map<string, number>>();
+const children = (g: G, c: Cancer) => {
+  let idx = childrenIndexCache.get(g);
+  if (!idx) {
+    idx = new Map();
+    for (const x of g.kind("cancer")) if (x.parent) idx.set(x.parent, (idx.get(x.parent) ?? 0) + 1);
+    childrenIndexCache.set(g, idx);
+  }
+  return idx.get(c.id) ?? 0;
+};
 const pluralise = (n: number, one: string, many = `${one}s`) => (n === 1 ? one : many);
 /** The family roll-up count a section's card shows: what the subtypes hold and this record does not (src/lib/cancer-rollup.ts). */
 const rolled = (g: G, c: Cancer, k: RollupKind, one: string): SectionCount => { const n = familyRollup(c, k, g).total; return { n, label: `${pluralise(n, one)} in the subtypes` }; };
@@ -233,10 +251,16 @@ export function placementOf(def: SectionDef, est: SectionEstimate): Placement {
   return est.kb > INLINE_MAX_KB || est.rows > INLINE_MAX_ROWS ? "page" : "inline";
 }
 
+const sectionPlanCache = new WeakMap<G, Map<string, SectionPlan[]>>();
+
 /** The plan for one cancer: every section in story order with its estimate, placement and addresses. */
 export function sectionPlan(c: Cancer, g: G = graph()): SectionPlan[] {
+  let byCancer = sectionPlanCache.get(g);
+  if (!byCancer) sectionPlanCache.set(g, (byCancer = new Map()));
+  const cached = byCancer.get(c.id);
+  if (cached) return cached;
   const hub = routeFor(c);
-  return SECTIONS.map((def) => {
+  const plan = SECTIONS.map((def) => {
     const estimate = def.estimate(c, g);
     const placement = placementOf(def, estimate);
     const route = sectionRoute(c.id, def.id);
@@ -246,6 +270,8 @@ export function sectionPlan(c: Cancer, g: G = graph()): SectionPlan[] {
       pages: def.pages.filter((p) => p.when(c, g)).map((p) => ({ slug: p.slug, title: p.title, route: `${hub}${p.slug}/` })),
     };
   });
+  byCancer.set(c.id, plan);
+  return plan;
 }
 
 export function planFor(c: Cancer, id: SectionId, g: G = graph()): SectionPlan {

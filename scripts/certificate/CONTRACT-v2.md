@@ -17,19 +17,31 @@ included in an edition summary.
   without claim searches or challenge blocks, keeping evidence, premises and defeaters.
   This checks the joint removal of recorded searches on this edition. It makes no universal
   assertion about hypothetical searches or every subset of searches.
-- `effect` records whether the claim is an effect claim.
+- `effect` records whether the claim is an effect claim (must agree with `kind == "effect"`).
+- `kind` records the raw claim kind (`effect`, `prognosis`, `rate`, `safety`, `absence`,
+  `practice`, or `translation`).
+- `safetyProfile` is either `null` or `{ trust, lostCount }`, carrying the raw trust tier
+  (`checked`, `quoted`, `inferred`, or `rejected`) and the number of `lost` fields on a
+  claim's tolerability profile. Both checkers independently determine whether a claim is a
+  checked safety claim (`kind == "safety"`, `safetyProfile != null`, `trust == "checked"`,
+  and `lostCount == 0`).
 
 ## Option checks
 
-`cases` maps each option id to its `against` claim ids and a `branches` array aligned by
-index with the original verdicts. Each branch supplies eligibility, the open defeater count
-(`open`), dominance edges and head-to-head comparisons for that situation.
+`cases` maps each option id to its full `against` claim ids (including safety claims) and a
+`branches` array aligned by index with the original verdicts. Each branch supplies eligibility,
+the open defeater count (`open`), dominance edges and head-to-head comparisons for that
+situation.
 
 - **R9** checks both directions of supported. Eligibility must be applies, the strongest
   argument for and strongest effect argument for must each be at least moderate, the
-  strongest opposing argument must be strictly weaker, the open count must be zero and
-  the supporting closure must contain no contradicted claim. Untested and missing arguments
-  rank below very low. Other verdicts are checked only for absence of support.
+  strongest opposing benefit argument must be strictly weaker, the open count must be zero and
+  the supporting closure must contain no contradicted claim. Checked safety claims
+  (`kind == "safety"` with `safetyProfile.trust == "checked"` and `lostCount == 0`) are
+  evaluated on the orthogonal tolerability axis and do not count against benefit in R9;
+  `quoted`, `inferred`, `rejected`, unprofiled, and non-safety claims in `against` still count
+  against benefit. Untested and missing arguments rank below very low. Other verdicts are
+  checked only for absence of support.
 - **R10** checks every `dominance` edge [winner, loser] against an unordered pair in
   `comparisons` [a, b, claim ids] in that situation. At least one witness must be an effect
   claim. Each listed claim must be cited by one of the two options. The kernel identifies

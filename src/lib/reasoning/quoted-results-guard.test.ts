@@ -215,10 +215,15 @@ describe("quoted (display-only) PaperResult safety guards", () => {
     expect(gradeClaim(g, "claim-quoted-only").tier).toBe("untested");
 
     // Defense in depth: even if a caller manually injects a quoted result into g.results after construction,
-    // computeGrade must still refuse to grade it.
+    // computeGrade must still refuse to grade it, and any derived graph must re-filter and strip it.
     const gMutated = new ArgumentGraph(BASE_DATA, new Map());
     gMutated.results.set("pilot-quoted-hr", { pmid: "28106903", result: QUOTED_HR });
     expect(gradeClaim(gMutated, "claim-quoted-only").tier).toBe("untested");
+    const gDerived = new ArgumentGraph(BASE_DATA, gMutated.results);
+    expect(gDerived.results.has("pilot-quoted-hr")).toBe(false);
+    // Clean eligible result maps are reused directly in O(1) without copying.
+    const gReused = new ArgumentGraph(BASE_DATA, g.results);
+    expect(gReused.results).toBe(g.results);
   });
 
   it("prevents quoted results from feeding clinical verdicts, refuters, or trial headlines", () => {

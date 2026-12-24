@@ -252,8 +252,11 @@ def emit(d, sha, ext=None):
     if ext is not None:
         def ledger(c):
             g = ext["grades"][c["id"]]
-            return "{ start := %s, steps := %s, withoutSearch := %s, effect := %s }" % (
-                TIERS[g["start"]], llist(map(str, g["steps"])), TIERS[g["withoutSearch"]], str(g["effect"]).lower())
+            sp = g["safetyProfile"]
+            sp_lean = "none" if sp is None else "some { trust := .%s, lostCount := %d }" % (sp["trust"], sp["lostCount"])
+            return "{ start := %s, steps := %s, withoutSearch := %s, effect := %s, kind := .%s, safetyProfile := %s }" % (
+                TIERS[g["start"]], llist(map(str, g["steps"])), TIERS[g["withoutSearch"]],
+                str(g["effect"]).lower(), g["kind"], sp_lean)
 
         def context(b):
             edges = llist("(%d, %d)" % (idx[x], idx[y]) for x, y in b["dominance"])

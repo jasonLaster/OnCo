@@ -1102,16 +1102,21 @@ def check_derivation(doc, ext, facts):
             yield Violation(rule="R7", reason=f"ledger mismatch {cid}")
         if g["withoutSearch"] != c["tier"]:
             yield Violation(rule="R8", reason=f"search affected grade {cid}")
+    def is_checked_safety(g):
+        sp = g["safetyProfile"]
+        return g["kind"] == "safety" and sp is not None and sp["trust"] == "checked" and sp["lostCount"] == 0
+
     for o in doc["options"]:
         case = ext["cases"][o["id"]]
         roots = o["argumentsFor"]
+        benefit_against = [k for k in case["against"] if not is_checked_safety(grades[k])]
         def best(ids):
             return min((rank(claims[k]["tier"]) for k in ids), default=4)
         veto = any(facts[k]["contradicted"] for k in compute_premise_closure(roots, claims))
         for branch, b in zip(o["branches"], case["branches"]):
             supported = (b["eligibility"] == "applies" and not b["open"] and not veto
                          and best(k for k in roots if grades[k]["effect"]) <= 1
-                         and best(roots) < best(case["against"]))
+                         and best(roots) < best(benefit_against))
             if supported != (branch["verdict"] == "supported"):
                 yield Violation(rule="R9", reason=f"{o['id']} branch {branch['index']}")
             witnessed = {frozenset((x, y)) for x, y, ids in b["comparisons"] if any(grades[i]["effect"] for i in ids)}

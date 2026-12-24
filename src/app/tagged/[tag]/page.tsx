@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
-import { allTags, NO_DESCRIPTION, relatedTags, tagFile } from "@/lib/tags";
+import { allTags, NO_DESCRIPTION, relatedTags, tagFile, tagIndex } from "@/lib/tags";
 import { KIND_META, type Kind } from "@/lib/kinds";
 import { KIND_PAGE } from "@/lib/static-tables";
 import { pageTagRows, TAG_COLUMNS, TAG_FACETS, TAG_SORT, tagBrowser, tagTableId } from "@/lib/tables/tagged";
@@ -17,9 +17,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
   const { tag } = await params;
-  const b = tagBrowser(tag);
-  if (!b) return {};
-  const { entry } = b;
+  const entry = tagIndex().get(tag);
+  if (!entry) return {};
   return pageMeta({ title: `Tagged ${entry.tag}`, description: `${entry.count.toLocaleString("en-GB")} OnCo records tagged ${entry.tag}: ${kindSummary(entry.kinds)}. ${entry.description === NO_DESCRIPTION ? "" : entry.description + " "}Filter by kind, cancer, phase and year.`.trim(), path: `/tagged/${entry.slug}/` });
 }
 

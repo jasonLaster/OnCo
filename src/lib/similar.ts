@@ -8,6 +8,8 @@
  * are excluded because they already appear under "Connected". Server-side only (imports the corpus);
  * scripts/build-similar.ts writes the result to public/api/v1/similar.json.
  */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { graph } from "./graph";
 import { publicTags } from "./tags";
 import { routeFor, type Kind } from "./kinds";
@@ -25,6 +27,28 @@ const HUB = 250;
 let cache: Map<string, Similar[]> | undefined;
 const recordCache = new Map<string, Similar[]>();
 let index: ReturnType<typeof buildIndex> | undefined;
+let precomputedExport: Record<string, Similar[]> | null | undefined;
+
+/**
+ * During `next build` static export workers (`NEXT_IS_EXPORT_WORKER === "true"`), `npm run build:api` has already
+ * written `public/api/v1/similar.json`. Reusing it avoids building a ~400 MB similarity index and recomputing
+ * Jaccard scores across all 28k+ records inside every export worker.
+ */
+function exportSimilarTable(): Record<string, Similar[]> | null {
+  if (precomputedExport !== undefined) return precomputedExport;
+  if (process.env.NEXT_IS_EXPORT_WORKER !== "true") {
+    precomputedExport = null;
+    return null;
+  }
+  const file = join(process.cwd(), "public", "api", "v1", "similar.json");
+  if (!existsSync(file)) {
+    precomputedExport = null;
+    return null;
+  }
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { similar?: Record<string, Similar[]> };
+  precomputedExport = parsed.similar ?? null;
+  return precomputedExport;
+}
 
 function buildIndex() {
   const g = graph();
@@ -62,6 +86,8 @@ export function similarAll(): Map<string, Similar[]> {
 
 /** A page needs only its own matches; the export explicitly requests the whole corpus. */
 export function similarFor(id: string): Similar[] {
+  const precomputed = exportSimilarTable();
+  if (precomputed) return precomputed[id] ?? [];
   const hit = recordCache.get(id);
   if (hit) return hit;
   const { g, sets, tagSets, tagLists, byTag, w, total } = similarityIndex();

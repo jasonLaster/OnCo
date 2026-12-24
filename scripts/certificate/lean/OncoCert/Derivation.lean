@@ -1,11 +1,32 @@
 import OncoCert.Core
 namespace OncoCert
 
+inductive ClaimKind where
+  | effect | prognosis | rate | safety | absence | practice | translation
+  deriving DecidableEq, Repr
+
+inductive SafetyTrust where
+  | checked | quoted | inferred | rejected
+  deriving DecidableEq, Repr
+
+structure SafetyProfile where
+  trust : SafetyTrust
+  lostCount : Nat
+  deriving DecidableEq, Repr
+
 structure Ledger where
   start : Option Grade
   steps : List Nat
   withoutSearch : Option Grade
   effect : Bool
+  kind : ClaimKind
+  safetyProfile : Option SafetyProfile
+
+def isCheckedSafety (g : Ledger) : Bool :=
+  g.kind == .safety &&
+  match g.safetyProfile with
+  | some sp => sp.trust == .checked && sp.lostCount == 0
+  | none => false
 
 structure Context where
   applies : Bool
@@ -42,13 +63,15 @@ def bestRank (m : Model) (ids : List Nat) : Nat :=
 
 def checkSupport (m : Model) (d : Derivation) : Bool :=
   let effects := (m.claims.zip d.grades).filterMap fun (c,g) => if g.effect then some c.id else none
+  let checkedSafety := (m.claims.zip d.grades).filterMap fun (c,g) => if isCheckedSafety g then some c.id else none
   m.options.length == d.cases.length &&
   (m.options.zip d.cases).all fun (o,k) =>
     let strength := bestRank m o.argumentsFor
     let comparative := bestRank m (o.argumentsFor.filter effects.contains)
+    let benefitAgainst := k.against.filter fun id => !checkedSafety.contains id
     let cited := m.closure o.argumentsFor
     let clean := m.claims.all fun c => !cited.contains c.id || !contradictedB m c
-    let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m k.against)
+    let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m benefitAgainst)
     o.branches.length == k.contexts.length &&
     (o.branches.zip k.contexts).all fun (b,x) =>
       decide (b.verdict = .supported) == (x.applies && x.openCount == 0 && wins && clean)

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { BookOpen, HelpCircle, X } from "lucide-react";
 
@@ -23,6 +23,8 @@ export interface ClinicalTermDefinition {
   category: "eligibility" | "endpoint";
   plain: string;
   inContext: string;
+  sourceLabel: string;
+  sourceUrl: string;
 }
 
 export const CLINICAL_TERM_DISCLAIMER =
@@ -35,9 +37,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "ECOG performance status",
     category: "eligibility",
     plain:
-      "A 0 to 5 scale describing how daily activities and mobility are affected. 0 means fully active as before illness; 1 means light work and everyday tasks are manageable; 2 means able to care for yourself and up for more than half the day, though unable to work.",
+      "A 0 to 5 scale describing a patient's ability to care for themselves, daily activity, and physical ability. 0 means fully active without restriction; 1 means restricted in strenuous activity but able to do light or sedentary work; 2 means able to care for yourself and up more than half of waking hours, though unable to work.",
     inContext:
-      "Trials list a maximum ECOG score (often 0 to 1, or 0 to 2) to describe the general fitness level of people they enrolled.",
+      "Clinical trials use this scale to define the patient population studied, guide enrollment, and track changes in functioning during treatment.",
+    sourceLabel: "ECOG-ACRIN Performance Status Scale",
+    sourceUrl: "https://ecog-acrin.org/resources/ecog-performance-status/",
   },
   crcl: {
     id: "crcl",
@@ -45,9 +49,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Creatinine clearance (kidney function)",
     category: "eligibility",
     plain:
-      "An estimate of how well the kidneys filter waste from the blood, measured in millilitres per minute (mL/min). Higher numbers indicate stronger kidney filtration.",
+      "A test or calculation, reported in milliliters per minute (mL/min), that estimates how well the kidneys' filtering units clear the waste product creatinine from the blood.",
     inContext:
-      "Trials set a minimum CrCl threshold (for example 45 or 60 mL/min) when a medicine is cleared through the kidneys or can strain them.",
+      "It estimates the glomerular filtration rate (GFR); lower clearance indicates reduced kidney filtering, and normal ranges vary by sex, age, and lab.",
+    sourceLabel: "MedlinePlus Medical Encyclopedia",
+    sourceUrl: "https://medlineplus.gov/ency/article/003611.htm",
   },
   lvef: {
     id: "lvef",
@@ -55,9 +61,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Left ventricular ejection fraction (heart pumping function)",
     category: "eligibility",
     plain:
-      "The percentage of blood the heart's main pumping chamber pushes out with each beat, usually measured on an echocardiogram or MUGA scan. A typical resting value is about 50% to 70%.",
+      "The percentage of blood in the heart's lower left chamber (the left ventricle) that is pumped out with each heartbeat, commonly measured by echocardiography (echo) or another heart imaging test.",
     inContext:
-      "Trials list a minimum LVEF percentage (often 50% or 55%) when a treatment can affect heart muscle strength.",
+      "It measures how well the heart pumps, helps identify heart failure, and guides treatment decisions.",
+    sourceLabel: "NHLBI (NIH): Heart Failure Diagnosis",
+    sourceUrl: "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
   },
   "child-pugh": {
     id: "child-pugh",
@@ -65,29 +73,34 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Child-Pugh liver function score",
     category: "eligibility",
     plain:
-      "A class A, B, or C grouping based on blood tests and clinical signs that summarises how well the liver is working. Class A reflects well-compensated liver function; classes B and C reflect increasing impairment.",
+      "A scoring system (also called Child-Turcotte-Pugh) that assesses cirrhosis severity using three blood tests (bilirubin, albumin, and clotting time/INR) and two clinical findings (ascites and encephalopathy).",
     inContext:
-      "Trials often restrict entry to Child-Pugh class A (or selected class B) because the liver processes many cancer medicines.",
+      "Points across the five measures are summed into Class A (5 to 6 points), Class B (7 to 9 points), or Class C (10 to 15 points), from lowest to highest severity.",
+    sourceLabel: "U.S. Department of Veterans Affairs: Child-Turcotte-Pugh Calculator",
+    sourceUrl: "https://www.hepatitis.va.gov/cirrhosis/background/child-pugh-calculator.asp",
   },
   cns: {
     id: "cns",
     shortLabel: "CNS",
     fullName: "Central nervous system (brain and spinal cord)",
     category: "eligibility",
-    plain:
-      "Refers to the brain, spinal cord, and the fluid and lining around them (leptomeninges).",
+    plain: "The brain and spinal cord (abbreviated CNS).",
     inContext:
-      "Trial rules often distinguish between treated, stable brain metastases and untreated or active brain involvement.",
+      "In oncology records, CNS refers specifically to the brain and spinal cord.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/central-nervous-system",
   },
   ild: {
     id: "ild",
     shortLabel: "ILD",
-    fullName: "Interstitial lung disease (or pneumonitis)",
+    fullName: "Interstitial lung disease",
     category: "eligibility",
     plain:
-      "Inflammation or scarring of the lung tissue that can make breathing harder.",
+      "A large group of diseases that inflame or scar the lungs, making it hard to get enough oxygen.",
     inContext:
-      "Some cancer medicines carry a known risk of lung inflammation, so trials may exclude people with a history of ILD or steroid-treated pneumonitis.",
+      "Scarring of the lungs is called pulmonary fibrosis; causes vary and can include exposures, autoimmune diseases, or unknown causes.",
+    sourceLabel: "MedlinePlus: Interstitial Lung Diseases",
+    sourceUrl: "https://medlineplus.gov/interstitiallungdiseases.html",
   },
   hr: {
     id: "hr",
@@ -95,9 +108,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Hazard ratio",
     category: "endpoint",
     plain:
-      "Compares how quickly an event (such as cancer returning or death) happened in one study group versus another over time. An HR below 1.0 means events happened at a lower rate in the tested group; 1.0 means no difference; above 1.0 means a higher rate.",
+      "A measure of how often a particular event happens in one group compared to another group over time. An HR of 1.0 means no difference between the groups; a value below or above 1.0 means survival or event rates differed between the groups.",
     inContext:
-      "Read an HR alongside the 95% confidence interval and the actual time difference, because a ratio alone does not show how large the absolute difference is.",
+      "In cancer clinical trials, hazard ratios are commonly used to compare survival at any point in time between a treatment group and a control group.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hazard-ratio",
   },
   os: {
     id: "os",
@@ -105,9 +120,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Overall survival",
     category: "endpoint",
     plain:
-      "How long people lived from the start of a study or treatment, regardless of the cause of death. Median OS is the midpoint of the group: half of the people counted lived longer than that figure, and some lived much longer.",
+      "The length of time from either the date of diagnosis or the start of treatment for a disease, such as cancer, that patients are still alive.",
     inContext:
-      "OS is the most direct measure of whether a treatment lengthens life, though it can take years of follow-up to measure.",
+      "In a clinical trial, measuring overall survival is one way to see how well a new treatment works.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/overall-survival",
   },
   pfs: {
     id: "pfs",
@@ -115,9 +132,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Progression-free survival",
     category: "endpoint",
     plain:
-      "How long people lived after starting treatment without their cancer visibly growing or spreading on scans. Median PFS is the middle value of the group: half lived without progression for longer.",
+      "The length of time during and after treatment of a disease, such as cancer, that a patient lives with the disease without it getting worse.",
     inContext:
-      "PFS reads out earlier than overall survival, though a longer PFS does not always translate into living longer overall.",
+      "In a clinical trial, measuring progression-free survival is one way to see how well a new treatment works.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/progression-free-survival",
   },
   orr: {
     id: "orr",
@@ -125,9 +144,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Objective response rate",
     category: "endpoint",
     plain:
-      "The percentage of people in a study whose tumour shrank by a predefined amount (partial response) or disappeared on scans (complete response) after treatment.",
+      "The percentage of people in a study or treatment group who have a partial response (a decrease in tumor size or amount of cancer) or a complete response (disappearance of all signs of cancer) within a set period of time.",
     inContext:
-      "ORR shows whether a treatment can shrink cancer, though it does not by itself tell you how long a response lasts or whether it extends life.",
+      "In a clinical trial, measuring the objective response rate is one way to see how well a new treatment works.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/objective-response-rate",
   },
   pcr: {
     id: "pcr",
@@ -135,9 +156,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "Pathological complete response",
     category: "endpoint",
     plain:
-      "When tissue removed at surgery after pre-surgery (neoadjuvant) treatment shows no remaining invasive cancer cells under the microscope.",
+      "The lack of all signs of cancer in tissue samples removed during surgery or biopsy after anticancer treatment, checked by a pathologist under a microscope.",
     inContext:
-      "A higher pCR rate is often associated with lower recurrence risk, and teams still look at longer-term outcomes such as event-free and overall survival.",
+      "Knowing whether there is a pathologic complete response may help show how well treatment is working or whether the cancer may come back.",
+    sourceLabel: "NCI Dictionary of Cancer Terms",
+    sourceUrl: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pathologic-complete-response",
   },
   "ci-95": {
     id: "ci-95",
@@ -145,9 +168,11 @@ export const CLINICAL_TERMS: Record<ClinicalTermId, ClinicalTermDefinition> = {
     fullName: "95% confidence interval",
     category: "endpoint",
     plain:
-      "The range of values consistent with the study's data. A narrower range means a more precise estimate; a wider range means more statistical uncertainty.",
+      "A range of values, calculated from study data, that is used to estimate where the true value in the broader population lies. A narrower interval reflects a more precise estimate.",
     inContext:
-      "For a hazard ratio, if the 95% CI stays entirely below 1.0, the difference is statistically unlikely to be due to chance alone; if it crosses 1.0, the result is consistent with no difference.",
+      "95% is the standard confidence level: if an experiment were repeated many times, 95% of such intervals would contain the true population value. Larger studies generally produce narrower intervals.",
+    sourceLabel: "Dorey (2010), Clin Orthop Relat Res (NIH PMC)",
+    sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2947664/",
   },
 };
 
@@ -187,6 +212,50 @@ export function detectClinicalTermIds(text: string): ClinicalTermId[] {
   if (/\bCNS\b/.test(text)) push("cns");
   if (/\bILD\b/.test(text) || /pneumonitis/i.test(text)) push("ild");
   return found;
+}
+
+export function ClinicalTermPopoverBody({
+  def,
+  headingId,
+  bodyId,
+  closeButton,
+}: {
+  def: ClinicalTermDefinition;
+  headingId: string;
+  bodyId: string;
+  closeButton?: ReactNode;
+}) {
+  return (
+    <>
+      <div className="term-tip-head">
+        <div className="term-tip-title-wrap">
+          <span className="term-tip-code">{def.shortLabel}</span>
+          <strong id={headingId} className="term-tip-name">
+            {def.fullName}
+          </strong>
+        </div>
+        {closeButton}
+      </div>
+      <div id={bodyId} className="term-tip-body">
+        <p className="term-tip-plain">{def.plain}</p>
+        <p className="term-tip-context">{def.inContext}</p>
+      </div>
+      <p className="term-tip-source">
+        <span>Source: </span>
+        <a
+          href={def.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="term-source-link"
+          data-testid={`term-tip-source-${def.id}`}
+        >
+          {def.sourceLabel}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      </p>
+      <p className="term-tip-disclaimer">{CLINICAL_TERM_DISCLAIMER}</p>
+    </>
+  );
 }
 
 /**
@@ -238,28 +307,22 @@ export function ClinicalTermTip({
           data-testid={`term-tip-popover-${term}`}
           onClick={e => e.stopPropagation()}
         >
-          <div className="term-tip-head">
-            <div className="term-tip-title-wrap">
-              <span className="term-tip-code">{def.shortLabel}</span>
-              <strong id={headingId} className="term-tip-name">
-                {def.fullName}
-              </strong>
-            </div>
-            <Popover.Close asChild>
-              <button
-                type="button"
-                className="term-tip-close"
-                aria-label={`Close ${def.shortLabel} explanation`}
-              >
-                <X size={13} aria-hidden="true" />
-              </button>
-            </Popover.Close>
-          </div>
-          <div id={bodyId} className="term-tip-body">
-            <p className="term-tip-plain">{def.plain}</p>
-            <p className="term-tip-context">{def.inContext}</p>
-          </div>
-          <p className="term-tip-disclaimer">{CLINICAL_TERM_DISCLAIMER}</p>
+          <ClinicalTermPopoverBody
+            def={def}
+            headingId={headingId}
+            bodyId={bodyId}
+            closeButton={
+              <Popover.Close asChild>
+                <button
+                  type="button"
+                  className="term-tip-close"
+                  aria-label={`Close ${def.shortLabel} explanation`}
+                >
+                  <X size={13} aria-hidden="true" />
+                </button>
+              </Popover.Close>
+            }
+          />
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
@@ -377,6 +440,19 @@ export function ClinicalTermsGuideDialog({
                 <strong className="term-guide-fullname">{def.fullName}</strong>
                 <p className="trust-legend-plain">{def.plain}</p>
                 <p className="trust-legend-usage">{def.inContext}</p>
+                <p className="term-guide-source">
+                  <span>Source: </span>
+                  <a
+                    href={def.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="term-source-link"
+                    data-testid={`term-guide-source-${def.id}`}
+                  >
+                    {def.sourceLabel}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </p>
               </dd>
             </div>
           ))}

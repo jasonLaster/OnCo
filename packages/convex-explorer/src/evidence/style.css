@@ -9052,6 +9052,32 @@ button.trust-pill:not(.v3-chip):not(.dr-trust-pill):not(.sg-flag).is-withheld {
   color: var(--dim);
 }
 
+.term-tip-source,
+.term-guide-source {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--dim);
+  overflow-wrap: break-word;
+}
+
+.term-source-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.term-source-link:hover {
+  color: var(--blue-hover);
+}
+
+.term-source-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .term-tip-disclaimer {
   margin: 9px 0 0;
   padding-top: 8px;

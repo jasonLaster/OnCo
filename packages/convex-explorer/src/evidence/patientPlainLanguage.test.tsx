@@ -6,6 +6,7 @@ import {
   CLINICAL_TERMS,
   CLINICAL_TERM_DISCLAIMER,
   CLINICAL_TERM_ORDER,
+  ClinicalTermPopoverBody,
   ClinicalTermTip,
   ClinicalTermsGuideButton,
   ClinicalTermsGuideDialog,
@@ -162,6 +163,36 @@ describe("Plain-language clinical & eligibility terms", () => {
       );
     }
     expect(CLINICAL_TERM_DISCLAIMER).toMatch(/not medical advice/i);
+  });
+
+  it("cites a verified primary https source for every clinical term and renders it in both popover and dialog", () => {
+    const allTermIds = Object.keys(CLINICAL_TERMS) as ClinicalTermId[];
+    expect(allTermIds.length).toBeGreaterThanOrEqual(REQUIRED_TERMS.length);
+
+    const dialogHtml = renderToStaticMarkup(<ClinicalTermsGuideDialog open={true} onClose={() => {}} />);
+
+    for (const id of allTermIds) {
+      const def = CLINICAL_TERMS[id];
+      expect(def.sourceLabel.trim().length, `${id} sourceLabel`).toBeGreaterThan(3);
+      expect(def.sourceUrl, `${id} sourceUrl`).toMatch(/^https:\/\/[^\s]+$/);
+      expect(def.sourceUrl, `${id} no placeholder`).not.toMatch(/example\.com|todo|placeholder/i);
+
+      // Full dialog renders clickable primary source link with safe rel/target
+      expect(dialogHtml).toContain(`data-testid="term-guide-source-${id}"`);
+      expect(dialogHtml).toContain(`href="${def.sourceUrl}"`);
+      expect(dialogHtml).toContain(def.sourceLabel);
+
+      // Individual term popover body renders clickable primary source link with safe rel/target
+      const popHtml = renderToStaticMarkup(
+        <ClinicalTermPopoverBody def={def} headingId={`h-${id}`} bodyId={`b-${id}`} />,
+      );
+      expect(popHtml).toContain(`data-testid="term-tip-source-${id}"`);
+      expect(popHtml).toContain(`href="${def.sourceUrl}"`);
+      expect(popHtml).toContain('target="_blank"');
+      expect(popHtml).toContain('rel="noopener noreferrer"');
+      expect(popHtml).toContain("Source: ");
+      expect(popHtml).toContain(def.sourceLabel);
+    }
   });
 
   it("detects clinical and eligibility shorthand in interface labels", () => {

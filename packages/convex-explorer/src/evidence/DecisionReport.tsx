@@ -31,6 +31,7 @@ import {
 } from "./decisionReportModel";
 import { claimHref } from "./links";
 import { parseTrustTier, TRUST_META } from "./trust";
+import { TrustPill } from "./TrustLegend";
 import "./decisionReport.css";
 
 export interface DecisionReportProps {
@@ -557,17 +558,17 @@ function CardDrillDown({
                   {scopeTrust && (
                     <>
                       {" "}
-                      <span
+                      <TrustPill
+                        tier={scopeTrust}
+                        label={scopeTrust}
                         className={"dr-trust-pill is-" + scopeTrust}
-                        data-testid="open-defeater-trust"
+                        testId="open-defeater-trust"
                         title={
                           scopeTrust === "checked"
                             ? TRUST_META.checked.title
-                            : `Scope rule is ${scopeTrust} — remains open because only checked rules can set aside an objection.`
+                            : `Scope rule is ${scopeTrust}; remains open because only checked rules can set aside an objection.`
                         }
-                      >
-                        {scopeTrust}
-                      </span>
+                      />
                     </>
                   )}
                 </p>
@@ -592,13 +593,13 @@ function CardDrillDown({
                 <div key={d.id} className="dr-set-aside-row" data-doubt-id={d.id} data-rule-id={d.ruleId}>
                   <p className="dr-defeater-row">
                     <strong>{humanize(d.kind)}:</strong> {d.statement}{" "}
-                    <span
+                    <TrustPill
+                      tier="checked"
+                      label="checked"
                       className="dr-trust-pill is-checked"
-                      data-testid="set-aside-trust"
+                      testId="set-aside-trust"
                       title={TRUST_META.checked.title}
-                    >
-                      checked
-                    </span>
+                    />
                   </p>
                   <p className="dr-set-aside-reason">
                     {d.reason}

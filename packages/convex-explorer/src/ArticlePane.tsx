@@ -7,6 +7,8 @@ import { formatPaperResultEstimate, label, object, text } from "./format";
 import { mergeNotes } from "./claimView";
 import { matchPassage, type Match } from "./passageMatch";
 import { buildHash, setParams } from "./router";
+import { parseTrustLabel } from "./evidence/trust";
+import { TrustPill } from "./evidence/TrustLegend";
 
 const where = (match: Match) =>
   (match.approximate ? "Possible match in " : "Matched in ") +
@@ -27,6 +29,7 @@ function Callout({
   counterpart?: Annotation;
 }) {
   const { item, claim, source, conflict } = active;
+  const trustTier = parseTrustLabel(item.body?.trust);
   const estimate = item.body && formatPaperResultEstimate(item.body);
   const note = text(object(item.body?.sourceConflict).note);
   const href = text(source.url);
@@ -35,6 +38,7 @@ function Callout({
     <aside className="article-note" aria-label="OnCo evidence">
       <div className="line">
         <span className="badge">{label(claim.claimKind)}</span>
+        {trustTier && <TrustPill tier={trustTier} testId="article-pane-trust-badge" />}
         {!conflict && item.direction && (
           <span className={"badge " + (item.direction === "disputes" ? "badge-conflict" : "badge-sage")}>
             {label(item.direction)}

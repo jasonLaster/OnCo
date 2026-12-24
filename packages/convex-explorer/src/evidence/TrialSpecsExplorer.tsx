@@ -15,6 +15,7 @@ import {
 import { entitiesHref, entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import { useReaderFeedback } from "./ReaderFeedback";
+import { TrustLegendButton } from "./TrustLegend";
 import {
   AUTHORITY_LABELS,
   DIMENSION_LABELS,
@@ -1283,7 +1284,8 @@ function TrialSpecInspector({
             <div className="ts-withheld-note" role="note">
               <strong>Withheld fields on this trial:</strong>{" "}
               {entry.wh.map(d => DIMENSION_LABELS[d]).join(", ")}. Some values were withheld pending audit or shown only
-              as verbatim registry passages below; check the registry record directly.
+              as verbatim registry passages below; check the registry record directly.{" "}
+              <TrustLegendButton tier="withheld" />
             </div>
           )}
 

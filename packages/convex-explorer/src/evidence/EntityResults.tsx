@@ -12,6 +12,7 @@ import type { Annotation } from "../annotations";
 import { safeExternalHref } from "./entityModel";
 import { useSsrFallback } from "./ssr";
 import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
+import { TrustLegendButton, TrustPill } from "./TrustLegend";
 
 function resultTrustTier(body: Fields | null | undefined) {
   return parseTrustTier(body?.trust);
@@ -61,18 +62,18 @@ function PaperResultEditorialCard({
       className={"entity-result-card" + (displayOnly ? " is-quoted" : "")}
       data-trust={trustTier ?? "checked"}
     >
-      {trustMeta && (
+      {trustMeta && trustTier && (
         <div
           className="quoted-result-strip"
           data-testid={trustTier === "quoted" ? "quoted-result-badge" : "result-trust-badge"}
         >
-          <span
-            className={"sg-flag is-warn quoted-result-badge"}
+          <TrustPill
+            tier={trustTier}
+            className="sg-flag is-warn quoted-result-badge"
             title={trustMeta.title}
-          >
-            {trustMeta.badge}
-          </span>
+          />
           <span className="quoted-result-note">{trustMeta.displayOnlyNote}</span>
+          <TrustLegendButton tier={trustTier} compact />
         </div>
       )}
       {isSafetyTable ? (

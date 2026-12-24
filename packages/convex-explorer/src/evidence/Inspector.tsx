@@ -50,6 +50,7 @@ import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
 import { RefutationPreviewSection } from "./RefutationPreviewSection";
 import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
+import { TrustLegendButton, TrustPill } from "./TrustLegend";
 import {
   claimHref,
   decisionHref,
@@ -235,12 +236,15 @@ function EvidenceFinding({
 
   return (
     <div className="evidence-finding" data-trust={trustTier ?? undefined}>
-      {trustMeta && (
+      {trustMeta && trustTier && (
         <div className="quoted-result-strip" data-testid="finding-trust-badge">
-          <span className={"v3-chip is-" + trustMeta.chipTone} title={trustMeta.title}>
-            {trustMeta.badge}
-          </span>
+          <TrustPill
+            tier={trustTier}
+            className={"v3-chip is-" + trustMeta.chipTone}
+            title={trustMeta.title}
+          />
           <span className="quoted-result-note">{trustMeta.displayOnlyNote}</span>
+          <TrustLegendButton tier={trustTier} compact />
         </div>
       )}
       <FindingEstimate item={item} showPopulation={showPopulation} />
@@ -437,14 +441,15 @@ function DefeaterBlock({ defeaters }: { defeaters: ClaimDefeater[] }) {
           <span>
             {isDesign ? "Design limitation" : defeaterStatus(d.status)} · {defeaterKind(d.kind)}
           </span>
-          {scopeMeta && (
-            <span
+          {scopeMeta && scopeTrust && (
+            <TrustPill
+              tier={scopeTrust}
+              prefix="Scope:"
+              label={scopeMeta.pill}
               className={"v3-chip is-" + scopeMeta.chipTone}
-              data-testid="defeater-scope-trust"
+              testId="defeater-scope-trust"
               title={`Scope rule trust: ${scopeMeta.title}`}
-            >
-              Scope: {scopeMeta.pill}
-            </span>
+            />
           )}
         </div>
         <p>{d.statement}</p>

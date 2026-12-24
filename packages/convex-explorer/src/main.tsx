@@ -34,6 +34,7 @@ import { Ingest } from "./Ingest";
 import { Evals } from "./Evals";
 import { Editions, RevisionDrawer } from "./Editions";
 import { Design } from "./Design";
+import { TrustLegendProvider } from "./evidence/TrustLegend";
 
 const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const evalUrl = import.meta.env.VITE_EVAL_CONVEX_URL || url;
@@ -274,7 +275,7 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
     return () => window.removeEventListener("keydown", shortcut);
   }, [route.page, route.id]);
   return (
-    <>
+    <TrustLegendProvider>
       <Header page={route.page} />
       <main className="shell">
         <ConvexProvider client={route.page === "evals" ? evalClient : client}>
@@ -283,7 +284,7 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
           </QueryBoundary>
         </ConvexProvider>
       </main>
-    </>
+    </TrustLegendProvider>
   );
 }
 const root = createRoot(document.getElementById("root")!);

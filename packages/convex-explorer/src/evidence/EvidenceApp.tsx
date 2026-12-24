@@ -18,6 +18,7 @@ import { AppPanes, PaneEmpty } from "./AppPanes";
 import { useInfiniteList, useListScrollMemory } from "./useInfiniteList";
 import { SiteFooter } from "./SiteFooter";
 import { ReaderFeedbackProvider, useReaderFeedback, type ReaderFeedbackDraft } from "./ReaderFeedback";
+import { TrustLegendProvider } from "./TrustLegend";
 import {
   buildEvidenceUrl,
   parseEvidenceParams,
@@ -370,8 +371,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   };
 
   return (
-    <ReaderFeedbackProvider>
-      <div onClick={onNavClick} className={appLayout ? "is-app-layout" : undefined}>
+    <TrustLegendProvider>
+      <ReaderFeedbackProvider>
+        <div onClick={onNavClick} className={appLayout ? "is-app-layout" : undefined}>
       <header>
         <nav className={"bar" + (appLayout ? " is-app" : wideBar ? " is-wide" : "")} aria-label="Primary">
           <a href="/" className="brand">
@@ -558,6 +560,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
       {route.view !== "graph" && !appLayout && <SiteFooter />}
       </div>
-    </ReaderFeedbackProvider>
+      </ReaderFeedbackProvider>
+    </TrustLegendProvider>
   );
 }

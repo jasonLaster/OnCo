@@ -53,6 +53,8 @@ import {
 } from "./transfer";
 import { buildHash, buildUrl, setParams } from "./router";
 import { HistoryButton, Raw, Skeleton } from "./ui";
+import { isDisplayOnlyTrust, parseTrustLabel, TRUST_LABEL_META } from "./evidence/trust";
+import { TrustLegendButton, TrustPill } from "./evidence/TrustLegend";
 import {
   ArticleIcon,
   ChevronDownIcon,
@@ -380,6 +382,8 @@ function EvidenceRow({
   badge?: ReactNode;
 }) {
   const ev = item.body;
+  const trustTier = parseTrustLabel(ev?.trust);
+  const displayOnlyMeta = isDisplayOnlyTrust(trustTier) ? TRUST_LABEL_META[trustTier] : null;
   const evSource = ev ? object(ev.source) : {};
   const evConflict = ev ? object(ev.sourceConflict) : {};
   const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
@@ -389,8 +393,22 @@ function EvidenceRow({
   const overlap = item.overlapNote && !shownNotes.has(noteKey(item.overlapNote)) ? item.overlapNote : "";
   if (overlap) shownNotes.add(noteKey(overlap));
   return (
-    <div className={"evidence-item" + (item.direction === "disputes" ? " is-disputes" : "")}>
+    <div
+      className={"evidence-item" + (item.direction === "disputes" ? " is-disputes" : "")}
+      data-trust={trustTier ?? undefined}
+    >
       {badge && <p className="study-line">{badge}</p>}
+      {trustTier && (
+        <div className="claim-trust-strip">
+          <TrustPill tier={trustTier} testId="claim-evidence-trust-badge" />
+          {displayOnlyMeta && (
+            <span className="claim-trust-note" data-testid="claim-evidence-trust-note">
+              {displayOnlyMeta.displayOnlyNote}
+            </span>
+          )}
+          <TrustLegendButton tier={trustTier} compact />
+        </div>
+      )}
       {ev && <EstimateBlock body={ev} population={showPopulation ? text(ev.population) : undefined} />}
       <Notes notes={notes} />
       {overlap && (
@@ -502,11 +520,23 @@ function DefeaterList({ defeaters }: { defeaters: ClaimDefeater[] }) {
     <>
       {defeaters.map(d => {
         const design = d.status === "open" && isDesignDefeater(d);
+        const scopeTrust = d.appliesWhen ? parseTrustLabel(d.appliesWhen.trust) : null;
         return (
           <div key={d.id} className={"note-block defeater-row " + (design ? "design" : d.status)} title={label(d.kind)}>
             <span className="note-label">
               {design ? "Design limitation" : defeaterStatus(d.status)}
               <span className="defeater-kind"> · {defeaterKind(d.kind)}</span>
+              {scopeTrust && (
+                <>
+                  {" "}
+                  <TrustPill
+                    tier={scopeTrust}
+                    prefix="Scope:"
+                    label={TRUST_LABEL_META[scopeTrust].pill}
+                    testId="claim-defeater-scope-trust"
+                  />
+                </>
+              )}
             </span>
             {d.statement}
           </div>
@@ -920,6 +950,10 @@ export function ClaimCard({
       <div className="card-top">
         <div className="badge-row">
           <span className="badge">{label(row.claimKind)}</span>
+          {(() => {
+            const claimTrust = parseTrustLabel(b?.trust);
+            return claimTrust ? <TrustPill tier={claimTrust} testId="claim-trust-badge" /> : null;
+          })()}
           {row.inDecision &&
             row.decisions.map(dec => (
               <a
@@ -1623,6 +1657,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       <div className="claims-heading">
         <h1>Claims viewer</h1>
         <span className="explorer-status">{count(stats.totalClaims)} structured claims</span>
+        <TrustLegendButton label="What do trust labels mean?" />
         <a className="ask-link" href={buildUrl("ask", "", { q: q.trim() || undefined })}>
           <SparkleIcon />
           Ask a clinical question

@@ -4,7 +4,8 @@ import { api, type Fields, type Row, type Evidence } from "./api";
 import { formatPaperResultEstimate, label, object, text } from "./format";
 import { buildHash, setParams } from "./router";
 import { Empty, FieldList, Heading, HistoryButton, Raw, SearchBox, Skeleton, Tag } from "./ui";
-import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./evidence/trust";
+import { isDisplayOnlyTrust, parseTrustLabel, TRUST_LABEL_META } from "./evidence/trust";
+import { TrustLegendButton, TrustPill } from "./evidence/TrustLegend";
 
 function Passage({ source, title }: { source: Fields; title: string }) {
   const url = text(source.url);
@@ -28,24 +29,28 @@ function Passage({ source, title }: { source: Fields; title: string }) {
   );
 }
 function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) {
-  const trustTier = parseTrustTier(b.trust);
-  const trustMeta = isDisplayOnlyTrust(trustTier) ? TRUST_META[trustTier] : null;
+  const trustTier = parseTrustLabel(b.trust);
+  const trustMeta = isDisplayOnlyTrust(trustTier) ? TRUST_LABEL_META[trustTier] : null;
   const conflict = object(b.sourceConflict);
   const estimate = formatPaperResultEstimate(b);
   // The estimate line already names the endpoint, time point, analysis, subgroup and assessment.
   const subgroup = estimate ? "" : text(object(b.subgroup).definition) || text(b.subgroup);
   return (
     <>
-      {trustMeta && (
+      {trustMeta && trustTier && (
         <div
           className="warn quoted-result-disclaimer"
           role="note"
+          data-trust={trustTier}
           data-testid={trustTier === "quoted" ? "quoted-result-disclaimer" : "result-trust-disclaimer"}
         >
-          <strong className="line">
-            <TriangleAlert size={16} />
-            {trustTier === "quoted" ? "Quoted result (display-only)" : trustMeta.badge}
-          </strong>
+          <div className="spread">
+            <strong className="line">
+              <TriangleAlert size={16} />
+              {trustTier === "quoted" ? "Quoted result (display-only)" : trustMeta.badge}
+            </strong>
+            <TrustLegendButton tier={trustTier} />
+          </div>
           <p>{trustMeta.displayOnlyNote}</p>
         </div>
       )}
@@ -126,18 +131,25 @@ export function EvidenceCard({
           )}
           {b?.kind && <span className="meta">{label(text(b.kind))}</span>}
           {(() => {
-            if (!paper) return null;
-            const trustTier = parseTrustTier(b?.trust);
-            if (!isDisplayOnlyTrust(trustTier)) return null;
-            const meta = TRUST_META[trustTier];
+            const trustTier = parseTrustLabel(b?.trust);
+            const scopeTrust = parseTrustLabel(object(b?.appliesWhen).trust);
             return (
-              <span
-                className="signal-pill"
-                data-testid={trustTier === "quoted" ? "quoted-result-badge" : "result-trust-badge"}
-                title={meta.title}
-              >
-                {meta.badge}
-              </span>
+              <>
+                {trustTier && (
+                  <TrustPill
+                    tier={trustTier}
+                    testId={trustTier === "quoted" ? "quoted-result-badge" : "result-trust-badge"}
+                  />
+                )}
+                {scopeTrust && (
+                  <TrustPill
+                    tier={scopeTrust}
+                    prefix="Scope:"
+                    label={TRUST_LABEL_META[scopeTrust].pill}
+                    testId="evidence-scope-trust-badge"
+                  />
+                )}
+              </>
             );
           })()}
           {paper && paperId ? (
@@ -176,7 +188,10 @@ export function Conflicts({ params }: { params: URLSearchParams }) {
   const data = useQuery(api.searchEvidence, { q: q.trim(), kind, hasConflict: only || undefined, limit: 80 });
   return (
     <>
-      <Heading>Source conflicts & evidence</Heading>
+      <div className="spread">
+        <Heading>Source conflicts & evidence</Heading>
+        <TrustLegendButton label="What do trust labels mean?" />
+      </div>
       <div className="line panel pad filters">
         <SearchBox
           placeholder="Search evidence, populations, endpoints or PMID"

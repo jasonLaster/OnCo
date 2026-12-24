@@ -6,6 +6,7 @@ import type { Annotation } from "../annotations";
 import { matchPassage, type Match } from "../passageMatch";
 import { label, text } from "../format";
 import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
+import { TrustPill } from "./TrustLegend";
 
 const cache = new Map<string, Promise<Article | null>>();
 
@@ -150,16 +151,15 @@ export function ArticleContent({
           <span>
             {active.conflict ? "Conflicting passage" : "Cited passage"}
             {locationLabel ? ` · ${locationLabel}` : ""}
-            {activeTrustMeta && (
+            {activeTrustMeta && activeTrust && (
               <>
                 {" "}
-                <span
+                <TrustPill
+                  tier={activeTrust}
                   className={"v3-chip is-" + activeTrustMeta.chipTone}
-                  data-testid="article-trust-badge"
+                  testId="article-trust-badge"
                   title={activeTrustMeta.title}
-                >
-                  {activeTrustMeta.badge}
-                </span>
+                />
               </>
             )}
           </span>

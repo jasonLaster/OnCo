@@ -60,11 +60,12 @@ export function claimHref(opts: {
   });
 }
 
-/** Canonical URL to inspect a clinical decision model (optionally tracing a claim). */
-export function decisionHref(sliceId: string, decisionId?: string, claimId?: string): string {
+/** Canonical URL to inspect a clinical decision model (optionally tracing a claim or preserving a filter query). */
+export function decisionHref(sliceId: string, decisionId?: string, claimId?: string, q?: string): string {
   return evidencePath("decisions", sliceId, {
     decision: decisionId || undefined,
     claim: claimId || undefined,
+    q: q || undefined,
   });
 }
 

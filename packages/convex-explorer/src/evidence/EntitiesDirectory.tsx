@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "convex/react";
 import {
   Activity,
@@ -51,6 +51,7 @@ import {
   type SidebarTab,
 } from "./entityModel";
 import { entitiesHref, entityHref, filterClaimsHref, trialsHref } from "./links";
+import { canonicalConvexQuery, normalizeSearchText } from "./landingSearch";
 import { useSsrFallback } from "./ssr";
 import { AppPanes, PaneEmpty } from "./AppPanes";
 import { TrialViewSwitch } from "./TrialViewSwitch";
@@ -109,13 +110,14 @@ export function entityDirectoryQueryArgs(activeKind: string, state: EntitiesQuer
       listArgs: "skip" as const,
     };
   }
+  const canonicalQ = hasSearch ? canonicalConvexQuery(state.q) : "";
   return {
     isPayloads: false as const,
     effectiveKind,
     activeSort,
     payloadArgs: "skip" as const,
     listArgs: {
-      q: state.q.trim() || undefined,
+      q: canonicalQ || undefined,
       kind: effectiveKind || undefined,
       hasFullText: state.fullText ? true : undefined,
       hasResults: state.hasResults ? true : undefined,
@@ -278,11 +280,12 @@ export function PayloadsLensView({
     });
   }
 
-  const q = filter.trim().toLowerCase();
+  const qNorm = normalizeSearchText(filter);
   const visible = rows.filter(r => {
     if (!matchesPayloadClass(r.payloadClass, classFilter)) return false;
-    if (!q) return true;
-    return [r.label, r.payloadClass, r.term?.tldr ?? "", r.exampleDrugs.join(" ")].join(" ").toLowerCase().includes(q);
+    if (!qNorm) return true;
+    const hay = normalizeSearchText([r.label, r.payloadClass, r.term?.tldr ?? "", r.exampleDrugs.join(" ")].join(" "));
+    return hay.includes(qNorm);
   });
 
   const hasFilter = Boolean(filter.trim() || classFilter);
@@ -324,12 +327,13 @@ export function PayloadsLensView({
             <Search size={15} aria-hidden="true" />
             <input
               type="search"
+              data-search-input="true"
               aria-label="Filter ADC payloads"
               placeholder="Filter payloads by name, class, or ADC…"
               value={filter}
               onChange={e => setFilter(e.target.value)}
             />
-            {filter && (
+            {filter ? (
               <button
                 type="button"
                 className="icon-clear"
@@ -338,6 +342,10 @@ export function PayloadsLensView({
               >
                 <X size={14} />
               </button>
+            ) : (
+              <kbd className="ent-kbd" aria-hidden="true">
+                /
+              </kbd>
             )}
           </label>
         </div>
@@ -372,7 +380,22 @@ export function PayloadsLensView({
         </div>
       ) : !visible.length ? (
         <div className="empty" role="status">
-          No matching payload families.
+          <p>
+            No payload families match
+            {filter.trim() ? ` “${filter.trim()}”` : " these filters"}.
+          </p>
+          {hasFilter && (
+            <button
+              type="button"
+              className="text-action"
+              onClick={() => {
+                setFilter("");
+                setClassFilter("");
+              }}
+            >
+              Reset filters
+            </button>
+          )}
         </div>
       ) : (
         <div className="ledger ent-ledger" role="list">
@@ -803,6 +826,18 @@ const entityCursor = (page: EntityPage) => (page.mode === "browse" && !page.isDo
 
 export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onNavigate }: EntitiesDirectoryProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [draftQ, setDraftQ] = useState(state.q);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setDraftQ(state.q);
+  }, [state.q]);
+
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, []);
 
   const countMap = useMemo(() => new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count])), [stats]);
   const hasSearch = Boolean(state.q.trim());
@@ -1251,15 +1286,36 @@ export function EntitiesDirectory({ stats, activeKind, entityId = "", state, onN
             type="search"
             aria-label={`Search ${activeMeta ? activeMeta.plural.toLowerCase() : "entities"}`}
             placeholder={config.searchPlaceholder}
-            value={state.q}
-            onChange={e => updateDirectory({ q: e.target.value || undefined, cursor: undefined }, true)}
+            value={draftQ}
+            onChange={e => {
+              const next = e.target.value;
+              setDraftQ(next);
+              if (debounceRef.current) clearTimeout(debounceRef.current);
+              if (!next.trim()) {
+                updateDirectory({ q: undefined, cursor: undefined }, true);
+                return;
+              }
+              debounceRef.current = setTimeout(() => {
+                updateDirectory({ q: next || undefined, cursor: undefined }, true);
+              }, 180);
+            }}
+            onKeyDown={e => {
+              if (e.key === "Enter") {
+                if (debounceRef.current) clearTimeout(debounceRef.current);
+                updateDirectory({ q: draftQ || undefined, cursor: undefined }, true);
+              }
+            }}
           />
-          {state.q ? (
+          {draftQ ? (
             <button
               type="button"
               className="icon-clear"
               aria-label="Clear search"
-              onClick={() => updateDirectory({ q: undefined, cursor: undefined }, true)}
+              onClick={() => {
+                if (debounceRef.current) clearTimeout(debounceRef.current);
+                setDraftQ("");
+                updateDirectory({ q: undefined, cursor: undefined }, true);
+              }}
             >
               <X size={14} />
             </button>

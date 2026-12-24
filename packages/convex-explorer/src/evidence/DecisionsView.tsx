@@ -1,12 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { api, type ClaimRow, type DecisionReportRow, type Row, type Slice, type Stats } from "../api";
+import { humanize } from "../claimView";
 import { count, text } from "../format";
 import { extractDecisionCitations } from "../sliceGraph";
 import { DecisionCard, parseDecisionModel } from "./Cards";
 import { DecisionReport } from "./DecisionReport";
 import { buildClientDecisionReport } from "./decisionReportModel";
+import { scoreFuzzyMatch } from "./landingSearch";
 import { claimHref, decisionHref, graphHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { AppPanes } from "./AppPanes";
@@ -16,6 +18,8 @@ export interface DecisionsViewProps {
   sliceId: string;
   decisionId: string;
   traceClaimId: string;
+  initialQ?: string;
+  onQueryChange?: (q: string) => void;
 }
 
 const PRIMARY_DECISION_BY_SLICE: Record<string, string> = {
@@ -65,6 +69,8 @@ export function DecisionsContent({
   loading,
   decisionId,
   traceClaimId,
+  initialQ = "",
+  onQueryChange,
   hasDetail = false,
 }: {
   slices: Slice[];
@@ -75,24 +81,41 @@ export function DecisionsContent({
   loading: boolean;
   decisionId: string;
   traceClaimId: string;
+  initialQ?: string;
+  onQueryChange?: (q: string) => void;
   /** A slice was named in the URL: on narrow screens the report replaces the list. */
   hasDetail?: boolean;
 }) {
   const totalDecisions = useMemo(() => slices.reduce((n, s) => n + s.decisions, 0), [slices]);
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(initialQ);
+  useEffect(() => {
+    setFilter(initialQ);
+  }, [initialQ]);
+  const updateFilter = (next: string) => {
+    setFilter(next);
+    onQueryChange?.(next);
+  };
   const [show, setShow] = useState<DecisionShow>("all");
   const [order, setOrder] = useState<DecisionOrder>("decisions");
   const [viewMode, setViewMode] = useState<"report" | "evidence" | "model">(traceClaimId ? "model" : "report");
   const [selectedOptionByDec, setSelectedOptionByDec] = useState<Record<string, string | null>>({});
 
-  const visibleSlices = sortDecisionSlices(
-    slices.filter(
-      s =>
-        (s.title + " " + s.id).toLowerCase().includes(filter.trim().toLowerCase()) &&
-        (show === "all" || (show === "several" ? s.decisions > 1 : s.decisions === 1)),
-    ),
-    order,
-  );
+  const trimmedFilter = filter.trim();
+  const visibleSlices = useMemo(() => {
+    const filtered = slices.filter(s => {
+      if (show === "several" && s.decisions <= 1) return false;
+      if (show === "single" && s.decisions !== 1) return false;
+      if (!trimmedFilter) return true;
+      return (
+        scoreFuzzyMatch(trimmedFilter, {
+          title: s.title,
+          id: s.id,
+          aliases: [humanize(s.id)],
+        }) > 0
+      );
+    });
+    return sortDecisionSlices(filtered, order);
+  }, [slices, show, trimmedFilter, order]);
   const severalCount = slices.filter(s => s.decisions > 1).length;
 
   const rows = decisionRows ?? [];
@@ -216,12 +239,16 @@ export function DecisionsContent({
             aria-label="Filter clinical decisions"
             placeholder="Find a clinical decision…"
             value={filter}
-            onChange={e => setFilter(e.target.value)}
+            onChange={e => updateFilter(e.target.value)}
           />
-          {filter && (
-            <button type="button" className="icon-clear" aria-label="Clear filter" onClick={() => setFilter("")}>
+          {filter ? (
+            <button type="button" className="icon-clear" aria-label="Clear filter" onClick={() => updateFilter("")}>
               <X size={13} />
             </button>
+          ) : (
+            <kbd className="ent-kbd" aria-hidden="true">
+              /
+            </kbd>
           )}
         </label>
       </div>
@@ -232,7 +259,7 @@ export function DecisionsContent({
           return (
             <article key={s.id} role="listitem" className="plist-item">
               <a
-                href={decisionHref(s.id)}
+                href={decisionHref(s.id, undefined, undefined, trimmedFilter || undefined)}
                 className={"plist-row" + (isSelected ? " is-selected" : "")}
                 aria-current={isSelected ? "true" : undefined}
               >
@@ -251,7 +278,26 @@ export function DecisionsContent({
             </article>
           );
         })}
-        {!visibleSlices.length && <p className="note pane-note">No matching clinical decisions.</p>}
+        {!visibleSlices.length && (
+          <div className="empty" role="status">
+            <p>
+              No clinical decisions match
+              {trimmedFilter ? ` “${trimmedFilter}”` : " these filters"}.
+            </p>
+            {(trimmedFilter || show !== "all") && (
+              <button
+                type="button"
+                className="text-action"
+                onClick={() => {
+                  updateFilter("");
+                  setShow("all");
+                }}
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </>
   );
@@ -422,7 +468,14 @@ export function DecisionsContent({
   );
 }
 
-export function DecisionsView({ stats, sliceId, decisionId, traceClaimId }: DecisionsViewProps) {
+export function DecisionsView({
+  stats,
+  sliceId,
+  decisionId,
+  traceClaimId,
+  initialQ = "",
+  onQueryChange,
+}: DecisionsViewProps) {
   const slices = [...stats.slices]
     .filter(s => s.decisions > 0)
     .sort((a, b) => b.decisions - a.decisions || b.claims - a.claims || a.id.localeCompare(b.id));
@@ -463,6 +516,8 @@ export function DecisionsView({ stats, sliceId, decisionId, traceClaimId }: Deci
       loading={Boolean(activeSlice) && data === undefined && serverReport === undefined}
       decisionId={decisionId}
       traceClaimId={traceClaimId}
+      initialQ={initialQ}
+      onQueryChange={onQueryChange}
       hasDetail={Boolean(sliceId)}
     />
   );

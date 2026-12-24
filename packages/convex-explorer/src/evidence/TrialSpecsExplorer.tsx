@@ -7,7 +7,7 @@ import { AppPanes, PaneEmpty } from "./AppPanes";
 import { EntityKindMobileNav, EntityKindNav } from "./EntitiesDirectory";
 import { parseSidebarTab, type SidebarTab } from "./entityModel";
 import { TrialViewSwitch } from "./TrialViewSwitch";
-import { entityHref, trialsHref } from "./links";
+import { entitiesHref, entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import {
   AUTHORITY_LABELS,
@@ -1038,12 +1038,28 @@ export function TrialSpecsExplorer({
 
       {visibleItems.length === 0 ? (
         <div className="ts-empty-list" role="status">
-          <p>No audited trial specs match these filters.</p>
-          {hasAnyTrialFilter(state) && (
-            <button type="button" className="text-action" onClick={resetFilters}>
-              Clear all filters
-            </button>
-          )}
+          <p>
+            No audited trial specs match
+            {state.q.trim() ? ` “${state.q.trim()}”` : " these filters"}
+            {state.q.trim() && countActiveTrialFilters(state) > 1 ? " with the current filters" : ""}.
+          </p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 8 }}>
+            {state.q.trim() && countActiveTrialFilters(state) > 1 && (
+              <button type="button" className="text-action" onClick={() => updateFilters({ q: undefined })}>
+                Clear search
+              </button>
+            )}
+            {hasAnyTrialFilter(state) && (
+              <button type="button" className="text-action" onClick={resetFilters}>
+                Clear all filters
+              </button>
+            )}
+            {state.q.trim() && (
+              <a className="u-link" href={entitiesHref("trial", { q: state.q.trim() })}>
+                Search all trial records
+              </a>
+            )}
+          </div>
         </div>
       ) : (
         <ul className="ts-list" data-testid="trial-specs-list">

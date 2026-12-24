@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ClaimFacets, ClaimRow, Stats } from "../api";
 import { count } from "../format";
@@ -383,6 +383,19 @@ export function ClaimsListHead({
   onUpdate: Update;
 }) {
   const setFilter = filterSetter(onUpdate);
+  const [draftQ, setDraftQ] = useState(state.q);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setDraftQ(state.q);
+  }, [state.q]);
+
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, []);
+
   return (
     <div className="pane-list-head" role="search" aria-label="Filter claims">
       <div className="pane-list-title">
@@ -398,18 +411,43 @@ export function ClaimsListHead({
           type="search"
           aria-label="Search claims, trials, drugs or biomarkers"
           placeholder="Search claims, trials, drugs…"
-          value={state.q}
-          onChange={e => setFilter({ q: e.target.value })}
+          value={draftQ}
+          onChange={e => {
+            const next = e.target.value;
+            setDraftQ(next);
+            if (debounceRef.current) clearTimeout(debounceRef.current);
+            if (!next.trim()) {
+              setFilter({ q: undefined });
+              return;
+            }
+            debounceRef.current = setTimeout(() => {
+              setFilter({ q: next || undefined });
+            }, 180);
+          }}
+          onKeyDown={e => {
+            if (e.key === "Enter") {
+              if (debounceRef.current) clearTimeout(debounceRef.current);
+              setFilter({ q: draftQ || undefined });
+            }
+          }}
         />
-        {state.q && (
+        {draftQ ? (
           <button
             type="button"
             className="icon-clear"
             aria-label="Clear search"
-            onClick={() => setFilter({ q: undefined })}
+            onClick={() => {
+              if (debounceRef.current) clearTimeout(debounceRef.current);
+              setDraftQ("");
+              setFilter({ q: undefined });
+            }}
           >
             <X size={14} />
           </button>
+        ) : (
+          <kbd className="ent-kbd" aria-hidden="true">
+            /
+          </kbd>
         )}
       </label>
       <ActiveChips facets={facets} state={state} setFilter={setFilter} />
@@ -442,7 +480,10 @@ export function LedgerList({
   if (!items.length) {
     return (
       <div className="empty" role="status">
-        <p>No claims match these filters.</p>
+        <p>
+          No claims match
+          {state.q.trim() ? ` “${state.q.trim()}” with these filters.` : " these filters."}
+        </p>
         <button
           type="button"
           className="text-action"

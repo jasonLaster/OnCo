@@ -405,20 +405,27 @@ export const searchEntities = query({
     if (text) {
       // Check exact entityId / PMID / NCT direct hit first so exact IDs always surface at #1
       const exactHits = [];
-      const byId = await ctx.db.query("explorerEntities").withIndex("by_entity_id", idx => idx.eq("entityId", text)).unique();
-      if (byId && (!kind || byId.kind === kind) && matchesExtra(byId)) {
-        exactHits.push(byId);
+      const slugCandidate = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      const idCandidates = new Set([text]);
+      if (slugCandidate && slugCandidate !== text) idCandidates.add(slugCandidate);
+      for (const candidateId of idCandidates) {
+        const byId = await ctx.db.query("explorerEntities").withIndex("by_entity_id", idx => idx.eq("entityId", candidateId)).unique();
+        if (byId && !exactHits.some(x => x.entityId === byId.entityId) && (!kind || byId.kind === kind) && matchesExtra(byId)) {
+          exactHits.push(byId);
+        }
       }
-      if (/^\d{6,9}$/.test(text)) {
-        const byPmid = await ctx.db.query("explorerEntities").withIndex("by_pmid", idx => idx.eq("pmid", text)).take(3);
+      const pmidMatch = text.match(/^(?:pmid[:\s-]*)?(\d{6,9})$/i);
+      if (pmidMatch) {
+        const byPmid = await ctx.db.query("explorerEntities").withIndex("by_pmid", idx => idx.eq("pmid", pmidMatch[1])).take(3);
         for (const hit of byPmid) {
           if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind) && matchesExtra(hit)) {
             exactHits.push(hit);
           }
         }
       }
-      if (/^NCT\d{6,10}$/i.test(text)) {
-        const byNct = await ctx.db.query("explorerEntities").withIndex("by_nct", idx => idx.eq("nctId", text.toUpperCase())).take(3);
+      const nctMatch = text.match(/^NCT[\s-]?(\d{6,10})$/i);
+      if (nctMatch) {
+        const byNct = await ctx.db.query("explorerEntities").withIndex("by_nct", idx => idx.eq("nctId", `NCT${nctMatch[1]}`)).take(3);
         for (const hit of byNct) {
           if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind) && matchesExtra(hit)) {
             exactHits.push(hit);
@@ -426,32 +433,41 @@ export const searchEntities = query({
         }
       }
 
-      // Then records whose whole name is the query, ignoring case. The full-text ranking buries them under records
-      // that repeat the words. The name index finds the name as typed or with a leading capital however many names
-      // share its words; only fall back to the broader name search when by_name finds no matching record, so exact-name
-      // lookups (including daily search-health sweeps) do not read 64 extra entity documents per query.
+      // Then records whose whole name is the query, ignoring case and punctuation (e.g. "keynote 522" -> "KEYNOTE-522").
+      // The full-text ranking buries them under records that repeat the words. The name index finds the name as typed or
+      // with a leading capital however many names share its words; only fall back to the broader name search when neither
+      // direct ID lookup nor by_name already found an exact match, so exact lookups do not read 64 extra entity documents.
+      const compactName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
       const wanted = text.toLowerCase();
-      const named = [];
-      for (const spelling of new Set([text, text.charAt(0).toUpperCase() + text.slice(1)])) {
-        named.push(...(await ctx.db.query("explorerEntities").withIndex("by_name", idx => idx.eq("name", spelling)).take(8)));
-      }
-      const isExactNameHit = hit =>
-        hit.name.trim().toLowerCase() === wanted && (!kind || hit.kind === kind) && matchesExtra(hit);
-      if (!named.some(isExactNameHit)) {
-        named.push(
-          ...(await ctx.db
-            .query("explorerEntities")
-            .withSearchIndex("search_names", sq => {
-              const builder = sq.search("name", text);
-              return kind ? builder.eq("kind", kind) : builder;
-            })
-            .take(NAME_CANDIDATES)),
-        );
-      }
-      // Most connected record first when several share the name.
-      for (const hit of named.sort((a, b) => b.edgeCount - a.edgeCount)) {
-        if (!isExactNameHit(hit)) continue;
-        if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
+      const wantedCompact = compactName(text);
+      const isExactNameHit = hit => {
+        const nameLower = hit.name.trim().toLowerCase();
+        const matchesName =
+          nameLower === wanted || (wantedCompact.length >= 3 && compactName(hit.name) === wantedCompact);
+        return matchesName && (!kind || hit.kind === kind) && matchesExtra(hit);
+      };
+      const directIdentifierHit = Boolean((pmidMatch || nctMatch) && exactHits.length > 0);
+      if (!directIdentifierHit) {
+        const named = [];
+        for (const spelling of new Set([text, text.charAt(0).toUpperCase() + text.slice(1)])) {
+          named.push(...(await ctx.db.query("explorerEntities").withIndex("by_name", idx => idx.eq("name", spelling)).take(8)));
+        }
+        if (!exactHits.some(isExactNameHit) && !named.some(isExactNameHit)) {
+          named.push(
+            ...(await ctx.db
+              .query("explorerEntities")
+              .withSearchIndex("search_names", sq => {
+                const builder = sq.search("name", text);
+                return kind ? builder.eq("kind", kind) : builder;
+              })
+              .take(NAME_CANDIDATES)),
+          );
+        }
+        // Most connected record first when several share the name.
+        for (const hit of named.sort((a, b) => b.edgeCount - a.edgeCount)) {
+          if (!isExactNameHit(hit)) continue;
+          if (!exactHits.some(x => x.entityId === hit.entityId)) exactHits.push(hit);
+        }
       }
 
       const hasPostFilter = Boolean(onlyConflicts || hasResults || phase || paperType || status || cleanTag);

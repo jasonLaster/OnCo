@@ -172,16 +172,32 @@ const CONVEX_QUERY_CANONICAL: Record<string, string> = {
   keytruda: "pembrolizumab",
   pembro: "pembrolizumab",
   opdivo: "nivolumab",
+  nivo: "nivolumab",
   tecentriq: "atezolizumab",
+  atezo: "atezolizumab",
   imfinzi: "durvalumab",
+  durva: "durvalumab",
   lynparza: "olaparib",
   tagrisso: "osimertinib",
   xeloda: "capecitabine",
+  herceptin: "trastuzumab",
+  avastin: "bevacizumab",
+  yervoy: "ipilimumab",
+  ibrance: "palbociclib",
+  kisqali: "ribociclib",
+  verzenio: "abemaciclib",
+  padcev: "enfortumab vedotin",
 };
 
 export function canonicalConvexQuery(rawQuery: string): string {
-  const norm = normalizeSearchText(rawQuery);
-  return CONVEX_QUERY_CANONICAL[norm] ?? rawQuery.trim();
+  const trimmed = rawQuery.trim();
+  if (!trimmed) return "";
+  const pmidMatch = trimmed.match(/^pmid[:\s-]+(\d{6,9})$/i);
+  if (pmidMatch) return pmidMatch[1]!;
+  const nctMatch = trimmed.match(/^nct[\s-]+(\d{4,10})$/i);
+  if (nctMatch) return `NCT${nctMatch[1]!}`;
+  const norm = normalizeSearchText(trimmed);
+  return CONVEX_QUERY_CANONICAL[norm] ?? trimmed;
 }
 
 export function expandQueryVariants(rawQuery: string): string[] {
@@ -411,7 +427,9 @@ export function scoreFuzzyMatch(rawQuery: string, candidate: FuzzyCandidateText)
   const primaryQuery = variants[0]!;
   const compactQ = compactSearchId(rawQuery);
   const titleNorm = normalizeSearchText(candidate.title);
+  const titleCompact = compactSearchId(candidate.title);
   const titleStripped = normalizeSearchText(candidate.title.replace(/\([^)]*\)/g, " "));
+  const titleStrippedCompact = titleStripped ? compactSearchId(titleStripped) : "";
   const titleTokens = titleNorm ? titleNorm.split(" ") : [];
   const idNorm = candidate.id ? normalizeSearchText(candidate.id) : "";
   const idCompact = candidate.id ? compactSearchId(candidate.id) : "";
@@ -457,8 +475,12 @@ export function scoreFuzzyMatch(rawQuery: string, candidate: FuzzyCandidateText)
       sc = Math.max(sc, 1000 - aliasPenalty);
     }
 
-    // 2. Exact title match (full or without parenthetical)
-    if (titleNorm === qNorm || (titleStripped && titleStripped === qNorm)) {
+    // 2. Exact title match (full, without parenthetical, or compact punctuation-folded e.g. "keynote522" -> "KEYNOTE-522")
+    if (
+      titleNorm === qNorm ||
+      (titleStripped && titleStripped === qNorm) ||
+      (qCompact.length >= 3 && (titleCompact === qCompact || (titleStrippedCompact && titleStrippedCompact === qCompact)))
+    ) {
       sc = Math.max(sc, 975 - aliasPenalty);
     }
 
@@ -681,7 +703,11 @@ export function buildPrefetchEntityIdBatches(stats: Stats | null): {
 
 export function isDirectIdentifierQuery(rawQuery: string): boolean {
   const trimmed = rawQuery.trim();
-  return /^\d{6,9}$/.test(trimmed) || /^NCT\d{4,10}$/i.test(trimmed) || /^10\.\d{4,9}\//.test(trimmed);
+  return (
+    /^(?:pmid[:\s-]*)?\d{6,9}$/i.test(trimmed) ||
+    /^NCT[\s-]?\d{4,10}$/i.test(trimmed) ||
+    /^10\.\d{4,9}\//.test(trimmed)
+  );
 }
 
 export function entityAuthorityScore(e: Pick<Entity, "edgeCount" | "resultCount">): number {

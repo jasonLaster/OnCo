@@ -267,4 +267,19 @@ describe("Trials inside Entities", () => {
     expect(typesHtml).toContain('id="ent-panel-filters" role="tabpanel" aria-labelledby="ent-tab-filters" class="ent-sidebar-panel" hidden=""');
     expect(mockUseQuery).not.toHaveBeenCalled();
   });
+
+  it("shows a helpful empty state with the query and link to all trial records when search has no matches", () => {
+    mockUseQuery.mockReset();
+    const html = renderToStaticMarkup(
+      <TrialSpecsExplorer
+        params={new URLSearchParams("q=NONEXISTENT-999")}
+        initialIndex={FIXTURE_INDEX}
+        onNavigate={() => {}}
+      />,
+    );
+    expect(html).toContain("NONEXISTENT-999");
+    expect(html).toContain("Clear all filters");
+    expect(html).toContain('href="/entities/trials?q=NONEXISTENT-999"');
+    expect(mockUseQuery).not.toHaveBeenCalled();
+  });
 });

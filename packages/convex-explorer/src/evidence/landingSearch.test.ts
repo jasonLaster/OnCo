@@ -160,14 +160,21 @@ const SAMPLE_SLICES: Slice[] = [
 ];
 
 describe("landingSearch fuzzy matching & normalization", () => {
-  it("normalizes British spellings, punctuation, and brand aliases", () => {
+  it("normalizes British spellings, punctuation, brand aliases, and prefixed PMID/NCT identifiers", () => {
     expect(normalizeSearchText("Oesophageal Leukaemia (Randomised)")).toBe("esophageal leukemia randomized");
     expect(canonicalConvexQuery("Enhertu")).toBe("trastuzumab deruxtecan");
+    expect(canonicalConvexQuery("T-DXd")).toBe("trastuzumab deruxtecan");
+    expect(canonicalConvexQuery("tdxd")).toBe("trastuzumab deruxtecan");
     expect(canonicalConvexQuery("Keytruda")).toBe("pembrolizumab");
     expect(canonicalConvexQuery("Trodelvy")).toBe("sacituzumab govitecan");
+    expect(canonicalConvexQuery("PMID 28564564")).toBe("28564564");
+    expect(canonicalConvexQuery("NCT 02972840")).toBe("NCT02972840");
     expect(isDirectIdentifierQuery("28564564")).toBe(true);
+    expect(isDirectIdentifierQuery("PMID 28564564")).toBe(true);
     expect(isDirectIdentifierQuery("NCT02954874")).toBe(true);
+    expect(isDirectIdentifierQuery("NCT 02954874")).toBe(true);
     expect(isDirectIdentifierQuery("triple negative")).toBe(false);
+    expect(scoreFuzzyMatch("keynote522", { title: "KEYNOTE-522", id: "nct03036488" })).toBeGreaterThanOrEqual(975);
   });
 
   it("handles typos via bounded Damerau-Levenshtein distance and fuzzy token scoring", () => {

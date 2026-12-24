@@ -24,6 +24,7 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
+import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
 import { useTheme } from "../useTheme";
 
@@ -215,9 +216,10 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
           Boolean(target.closest?.(".combo-content")) ||
           target.isContentEditable);
       if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const search = document.querySelector<HTMLInputElement>(
+        const candidates = document.querySelectorAll<HTMLInputElement>(
           'input[data-search-input="true"], input[type="search"]',
         );
+        const search = Array.from(candidates).find(el => !el.closest("[hidden]") && el.offsetParent !== null) ?? candidates[0];
         if (search) {
           e.preventDefault();
           search.focus();
@@ -426,6 +428,18 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               sliceId={route.sliceId}
               decisionId={url.searchParams.get("decision") ?? ""}
               traceClaimId={url.searchParams.get("claim") ?? ""}
+              initialQ={url.searchParams.get("q") ?? ""}
+              onQueryChange={q =>
+                go(
+                  decisionHref(
+                    route.sliceId,
+                    url.searchParams.get("decision") || undefined,
+                    url.searchParams.get("claim") || undefined,
+                    q.trim() || undefined,
+                  ),
+                  true,
+                )
+              }
             />
           )
         ) : route.view === "graph" ? (

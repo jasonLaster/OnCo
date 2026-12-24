@@ -76,7 +76,7 @@ import {
   type SearchBadge,
   type SearchBadgeIcon,
 } from "./landingSearch";
-import { entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
 const evalsCatalogQuery = makeFunctionReference<"query", Record<string, never>, EvalSuiteSummary[]>("evals:catalog");
@@ -149,7 +149,7 @@ const GRAPH_QUICK_LINKS: readonly { label: string; href: string }[] = [
   { label: "Translation assumptions", href: filterClaimsHref({ focus: "transfer" }) },
 ];
 
-function useDebounced(value: string, ms = 110): string {
+function useDebounced(value: string, ms = 180): string {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
     const id = setTimeout(() => setDebounced(value), ms);
@@ -228,7 +228,7 @@ function EntitySearchBox({
 
   const rawQuery = q.trim();
   const deferredQuery = useDeferredValue(rawQuery);
-  const debounced = useDebounced(rawQuery, 110);
+  const debounced = useDebounced(rawQuery, 180);
   const activeQuery = debounced.length >= 2 ? debounced : "";
   const convexQ = activeQuery ? canonicalConvexQuery(activeQuery) : "";
   const isExactId = activeQuery ? isDirectIdentifierQuery(activeQuery) : false;
@@ -486,7 +486,9 @@ function EntitySearchBox({
             {hits.length === 0 && livePending ? (
               <div className="land-dropdown-status">Searching knowledge graph…</div>
             ) : hits.length === 0 ? (
-              <div className="land-dropdown-status">No entities matched “{rawQuery}”.</div>
+              <div className="land-dropdown-status">
+                No entities matched “{rawQuery}”. Try a trial acronym, drug generic name, NCT ID, or PMID.
+              </div>
             ) : (
               <>
                 <div className="land-dropdown-bar">
@@ -592,7 +594,7 @@ function ArgumentGraphSearchBox({
 
   const rawQuery = q.trim();
   const deferredQuery = useDeferredValue(rawQuery);
-  const debounced = useDebounced(rawQuery, 110);
+  const debounced = useDebounced(rawQuery, 180);
   const activeQuery = debounced.length >= 2 ? debounced : "";
   const convexQ = activeQuery ? canonicalConvexQuery(activeQuery) : "";
 
@@ -703,7 +705,7 @@ function ArgumentGraphSearchBox({
   const seeAllHref =
     scope === "decisions"
       ? rawQuery
-        ? filterClaimsHref({ q: rawQuery, focus: "decisions" })
+        ? decisionHref("", undefined, undefined, rawQuery)
         : "/decisions"
       : filterClaimsHref({ q: rawQuery });
   const footerIndex = hits.length;

@@ -9,6 +9,7 @@
  *     (either a held paper-quoted model value or a withheld/omitted registry passage). Those trials
  *     are retained as `"withheld"` and carry `withheldDims` so the UI badges them clearly.
  */
+import { compactSearchId, expandQueryVariants, normalizeSearchText } from "./landingSearch";
 
 export type TrialSpecIndexDimension =
   | "age"
@@ -395,11 +396,102 @@ function checkOperability(entry: TrialSpecIndexEntry, op: OperabilityFilter): Di
 }
 
 function checkBiomarker(entry: TrialSpecIndexEntry, biomarker: string): DimCheck {
-  const needle = biomarker.trim().toLowerCase();
-  if (!needle) return "pass";
-  if (entry.bm?.some(([marker]) => marker.toLowerCase().includes(needle))) return "pass";
+  const needleNorm = normalizeSearchText(biomarker);
+  const needleCompact = compactSearchId(biomarker);
+  if (!needleNorm && !needleCompact) return "pass";
+  if (
+    entry.bm?.some(([marker]) => {
+      const mNorm = normalizeSearchText(marker);
+      if (needleNorm && mNorm.includes(needleNorm)) return true;
+      return Boolean(needleCompact && compactSearchId(marker).includes(needleCompact));
+    })
+  ) {
+    return "pass";
+  }
   if (hasWithheld(entry, "biomarker")) return "withheld";
   return entry.bm?.length ? "fail" : "not-stated";
+}
+
+function trialQueryMatchScore(
+  entry: TrialSpecIndexEntry,
+  rawQuery: string,
+  cancerLabels: Record<string, string>,
+): number {
+  const trimmed = rawQuery.trim();
+  if (!trimmed) return 1;
+  const variants = expandQueryVariants(trimmed);
+  const qCompact = compactSearchId(trimmed);
+  if (variants.length === 0 && !qCompact) return 1;
+
+  const labelNorm = normalizeSearchText(entry.label);
+  const labelCompact = compactSearchId(entry.label);
+  const idCompact = compactSearchId(entry.id);
+  const nctCompact = entry.nct ? compactSearchId(entry.nct) : "";
+  const pmidCompact = entry.pmid ? compactSearchId(entry.pmid) : "";
+  const nameNorm = normalizeSearchText(entry.name);
+
+  // Direct identifier / exact trial acronym match (punctuation- and case-insensitive)
+  if (qCompact.length >= 2) {
+    if (
+      idCompact === qCompact ||
+      labelCompact === qCompact ||
+      (nctCompact && nctCompact === qCompact) ||
+      (pmidCompact && pmidCompact === qCompact)
+    ) {
+      return 1000;
+    }
+    if (
+      qCompact.length >= 3 &&
+      (labelCompact.startsWith(qCompact) || idCompact.startsWith(qCompact) || (nctCompact && nctCompact.startsWith(qCompact)))
+    ) {
+      return 850;
+    }
+  }
+
+  const haystackNorm = normalizeSearchText(
+    [
+      entry.label,
+      entry.name,
+      entry.id,
+      entry.nct ?? "",
+      entry.pmid ?? "",
+      ...entry.cancers.map(c => cancerLabels[c] ?? c),
+      ...(entry.bm?.map(([m]) => m) ?? []),
+      ...(entry.st ?? []),
+    ].join(" "),
+  );
+  const haystackCompact = compactSearchId(haystackNorm);
+
+  let best = 0;
+  for (let vi = 0; vi < variants.length; vi++) {
+    const vNorm = variants[vi]!;
+    const vCompact = compactSearchId(vNorm);
+    const penalty = vi === 0 ? 0 : 15;
+    if (labelNorm === vNorm) {
+      best = Math.max(best, 980 - penalty);
+      continue;
+    }
+    if (labelNorm.includes(vNorm)) {
+      best = Math.max(best, 800 - penalty);
+      continue;
+    }
+    if (nameNorm.includes(vNorm)) {
+      best = Math.max(best, 650 - penalty);
+      continue;
+    }
+    if (vCompact.length >= 4 && haystackCompact.includes(vCompact)) {
+      best = Math.max(best, 600 - penalty);
+      continue;
+    }
+    const tokens = vNorm.split(" ").filter(Boolean);
+    if (
+      tokens.length > 0 &&
+      tokens.every(tok => haystackNorm.includes(tok) || (tok.length >= 4 && haystackCompact.includes(tok)))
+    ) {
+      best = Math.max(best, 480 - penalty);
+    }
+  }
+  return best;
 }
 
 function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterState, cancerLabels: Record<string, string>): boolean {
@@ -412,23 +504,8 @@ function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterStat
   if (state.passage && !entry.pt?.includes(state.passage)) return false;
   if (state.hasGate && !entry.hg) return false;
 
-  const q = state.q.trim().toLowerCase();
-  if (q) {
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const haystack = [
-      entry.label,
-      entry.name,
-      entry.id,
-      entry.nct ?? "",
-      ...entry.cancers.map(c => cancerLabels[c] ?? c),
-      ...(entry.bm?.map(([m]) => m) ?? []),
-      ...(entry.st ?? []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    for (const tok of tokens) {
-      if (!haystack.includes(tok)) return false;
-    }
+  if (state.q.trim()) {
+    return trialQueryMatchScore(entry, state.q, cancerLabels) > 0;
   }
   return true;
 }
@@ -607,8 +684,21 @@ export function filterAndCountTrialSpecs(
       .slice(0, limit)
       .map(([value, count]) => ({ value, label: labelFn(value), count }));
 
+  const sortByQueryRelevance = (bucket: EvaluatedTrialEntry[]) => {
+    if (!state.q.trim() || bucket.length <= 1) return bucket;
+    return bucket
+      .map((item, idx) => ({ item, idx, score: trialQueryMatchScore(item.entry, state.q, cancerLabels) }))
+      .sort((a, b) => b.score - a.score || a.idx - b.idx)
+      .map(x => x.item);
+  };
+
   return {
-    items: [...matched, ...withheld, ...notStated, ...noSpec],
+    items: [
+      ...sortByQueryRelevance(matched),
+      ...sortByQueryRelevance(withheld),
+      ...sortByQueryRelevance(notStated),
+      ...sortByQueryRelevance(noSpec),
+    ],
     matchedCount: matched.length,
     withheldCount: withheld.length,
     notStatedShownCount: notStated.length,

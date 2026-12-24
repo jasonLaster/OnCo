@@ -199,4 +199,43 @@ describe("trialSpecsModel clinical safety and filtering", () => {
     expect(fb).toContain("enrolled.medianAge");
     expect(fb).toContain("2.87%25+P1");
   });
+
+  it("matches punctuation/case/acronym variants and ranks exact trial matches first without breaking bucket order", () => {
+    const searchPool: TrialSpecIndexEntry[] = [
+      {
+        ...sampleEntries[0]!,
+        id: "combo-mentioning-keynote",
+        nct: "NCT09999901",
+        label: "OTHER-1",
+        name: "Follow-up after KEYNOTE-522 regimen in early breast cancer",
+        bm: [["PD-L1", "required-positive"]],
+      },
+      {
+        ...sampleEntries[0]!,
+        id: "keynote-522",
+        nct: "NCT03036488",
+        pmid: "32101663",
+        label: "KEYNOTE-522",
+        name: "Pembrolizumab plus chemotherapy in early triple-negative breast cancer",
+        bm: [["PD-L1", "stratified"]],
+      },
+    ];
+
+    for (const q of ["KEYNOTE-522", "keynote 522", "keynote522", "NCT 03036488", "32101663"]) {
+      const res = filterAndCountTrialSpecs(
+        searchPool,
+        parseTrialSpecsParams(new URLSearchParams({ q })),
+        CANCER_LABELS,
+      );
+      expect(res.items[0]?.entry.id).toBe("keynote-522");
+    }
+
+    // Biomarker filter normalizes hyphens/case (pdl1 -> PD-L1)
+    const bmRes = filterAndCountTrialSpecs(
+      searchPool,
+      parseTrialSpecsParams(new URLSearchParams("biomarker=pdl1")),
+      CANCER_LABELS,
+    );
+    expect(bmRes.items.map(i => i.entry.id)).toEqual(["combo-mentioning-keynote", "keynote-522"]);
+  });
 });

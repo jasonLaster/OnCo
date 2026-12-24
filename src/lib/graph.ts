@@ -1,4 +1,5 @@
-import { convexEdition } from "./convex-edition";
+import { convexEdition, convexParsedEntities } from "./convex-edition";
+import { deepFreeze, shouldFreezeSharedCorpus } from "./freeze";
 import { EntitySchema, KINDS, REL_FIELDS, type Entity, type Kind, type RelField } from "./schema";
 
 export type Backlink = { from: Entity; via: RelField | "pairing" | "roadmap" | "history" | "pipeline" | "standardOfCare" | "pathway-node" | "investors" | "acquiredBy" | "parent" | "upgrades" | "composition-delivery" | "payload-component" | "payload-class" | "payload-target" | "released-species" | "chemical-species" | "chemical-conjugate" | "regulatory-use" };
@@ -12,18 +13,23 @@ class Graph {
   private neighboursCache = new Map<string, Map<Kind, Entity[]>>();
   private forCancerCache = new Map<string, Map<Kind, Entity[]>>();
 
-  constructor(inputs: unknown[]) {
-    const parsed: Entity[] = [];
-    const errors: string[] = [];
-    for (const raw of inputs) {
-      const r = EntitySchema.safeParse(raw);
-      if (r.success) parsed.push(r.data);
-      else {
-        const name = (raw as { id?: string })?.id ?? "<no id>";
-        errors.push(`${name}: ${r.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
+  constructor(inputs: unknown[], preValidated = false) {
+    let parsed: Entity[];
+    if (preValidated) {
+      parsed = inputs as Entity[];
+    } else {
+      parsed = [];
+      const errors: string[] = [];
+      for (const raw of inputs) {
+        const r = EntitySchema.safeParse(raw);
+        if (r.success) parsed.push(r.data);
+        else {
+          const name = (raw as { id?: string })?.id ?? "<no id>";
+          errors.push(`${name}: ${r.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
+        }
       }
+      if (errors.length) throw new Error(`Invalid entities:\n${errors.join("\n")}`);
     }
-    if (errors.length) throw new Error(`Invalid entities:\n${errors.join("\n")}`);
 
     this.entities = parsed;
     this.byId = new Map();
@@ -182,11 +188,20 @@ export function outgoing(e: Entity): Array<[string, Backlink["via"]]> {
 let cached: Graph | undefined;
 export function graph(): Graph {
   if (!cached) {
-    const edition = convexEdition();
-    if (!edition) {
-      throw new Error("Convex edition is unavailable. Run: bun run convex:materialize");
+    const preValidated = convexParsedEntities();
+    if (preValidated) {
+      cached = new Graph(preValidated, true);
+    } else {
+      const edition = convexEdition();
+      if (!edition) {
+        throw new Error("Convex edition is unavailable. Run: bun run convex:materialize");
+      }
+      cached = new Graph(edition.entities);
     }
-    cached = new Graph(edition.entities);
+    if (shouldFreezeSharedCorpus()) {
+      deepFreeze(cached.entities);
+      for (const list of cached.byKind.values()) Object.freeze(list);
+    }
   }
   return cached;
 }

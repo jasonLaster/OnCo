@@ -3,10 +3,15 @@
  * src/data/paper-results-v2.ts so that a reader that needs only ids, the reasoning graph's `citableResults()` and the
  * Convex rekey, loads neither the review files nor the corpus graph.
  */
-import { paperResults } from "@/data/paper-results";
+import { convexEdition } from "@/lib/convex-edition";
 import { resultIds } from "@/lib/paper-result-v2-migrate";
 
 let ids: Readonly<Record<string, readonly string[]>> | undefined;
+
+/** Seed the cached v2 ids from a verified prebuilt reasoning snapshot. */
+export function seedPaperResultIdsV2(precomputed: Readonly<Record<string, readonly string[]>>): void {
+  if (!ids) ids = precomputed;
+}
 
 /**
  * Every paper's version 2 result ids, in the order of its version 1 results: a result's name when it has one, its
@@ -16,8 +21,10 @@ let ids: Readonly<Record<string, readonly string[]>> | undefined;
  */
 export function paperResultIdsV2(): Readonly<Record<string, readonly string[]>> {
   if (!ids) {
+    const edition = convexEdition();
+    if (!edition) throw new Error("Convex edition is unavailable. Run: bun run convex:materialize");
     const out: Record<string, readonly string[]> = {};
-    for (const [pmid, rs] of Object.entries(paperResults)) {
+    for (const [pmid, rs] of Object.entries(edition.paperResults)) {
       try {
         out[pmid] = resultIds(rs);
       } catch (e) {

@@ -1,7 +1,10 @@
+import { join } from "node:path";
 import { z } from "zod";
-import { convexEdition } from "@/lib/convex-edition";
-import { paperResults } from "@/data/paper-results";
-import { paperResultIdsV2 } from "@/data/paper-result-ids-v2";
+import { convexEdition, readLock } from "@/lib/convex-edition";
+import { convexRoot } from "@/lib/convex-root";
+import { readReasoningSnapshot } from "@/lib/corpus-snapshot";
+import { deepFreeze, shouldFreezeSharedCorpus } from "@/lib/freeze";
+import { paperResultIdsV2, seedPaperResultIdsV2 } from "@/data/paper-result-ids-v2";
 import { isReasoningEligibleResult } from "@/lib/paper-result";
 import { isContentId } from "@/lib/paper-result-v2";
 import { graph } from "@/lib/graph";
@@ -56,15 +59,33 @@ function requireEdition() {
   return edition;
 }
 
-const edition = requireEdition();
+function loadReasoningSnapshot() {
+  try {
+    const root = convexRoot();
+    const lock = readLock(root);
+    const dir = join(root, ".convex-edition", lock.manifestSha256);
+    return readReasoningSnapshot(root, dir, lock);
+  } catch {
+    return undefined;
+  }
+}
 
-export const cohortProtocols = edition.graph.cohortProtocols;
+const reasoningSnap = loadReasoningSnapshot();
+if (reasoningSnap) {
+  seedPaperResultIdsV2(reasoningSnap.paperResultIdsV2);
+}
 
-const selectedSlices = applyTranslationWaves(
-  edition.graph.slices as unknown as readonly NamedSlice[],
-  TRANSLATION_WAVES,
-  TRANSLATION_REVISIONS,
-) as readonly NamedSlice[];
+const edition = reasoningSnap ? undefined : requireEdition();
+
+export const cohortProtocols = reasoningSnap ? reasoningSnap.cohortProtocols : edition!.graph.cohortProtocols;
+
+const selectedSlices: readonly NamedSlice[] = reasoningSnap
+  ? (reasoningSnap.selectedSlices as readonly NamedSlice[])
+  : (applyTranslationWaves(
+      edition!.graph.slices as unknown as readonly NamedSlice[],
+      TRANSLATION_WAVES,
+      TRANSLATION_REVISIONS,
+    ) as readonly NamedSlice[]);
 export { selectedSlices as namedSlices };
 const slices = selectedSlices.map(([, slice]) => slice);
 
@@ -86,9 +107,13 @@ export const reasoningSlices: readonly { slice: string; decisionIds: readonly st
  * the version 2 result with its id carries the same values.
  */
 export function citableResults(): Map<string, CitedResult> {
+  if (reasoningSnap) {
+    return new Map(reasoningSnap.citableResults);
+  }
   const out = new Map<string, CitedResult>();
   const ids = paperResultIdsV2();
-  for (const [pmid, results] of Object.entries(paperResults)) {
+  const pr = requireEdition().paperResults;
+  for (const [pmid, results] of Object.entries(pr)) {
     const rids = ids[pmid];
     if (rids?.length !== results.length) throw new Error(`Version 2 ids of ${pmid} do not match its results`);
     results.forEach((result, i) => {
@@ -115,15 +140,24 @@ function protocolCohorts() {
   return cohorts;
 }
 
-export const argumentData = {
-  claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
-  defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
-  // The schema checks each binding. Read them as unknown so the inferred union of slice types cannot narrow them first.
-  bindings: z.array(ResultBindingSchema).parse(slices.flatMap((s): readonly unknown[] => s.bindings)),
-  cohorts: protocolCohorts(),
-  consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
-  inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
-};
+export const argumentData = reasoningSnap
+  ? (reasoningSnap.argumentData as {
+      claims: z.infer<typeof ClaimSchema>[];
+      defeaters: z.infer<typeof DefeaterSchema>[];
+      bindings: z.infer<typeof ResultBindingSchema>[];
+      cohorts: z.infer<typeof CohortSchema>[];
+      consumers: z.infer<typeof ConsumerSchema>[];
+      inputs: z.infer<typeof ModelInputSchema>[];
+    })
+  : {
+      claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
+      defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
+      // The schema checks each binding. Read them as unknown so the inferred union of slice types cannot narrow them first.
+      bindings: z.array(ResultBindingSchema).parse(slices.flatMap((s): readonly unknown[] => s.bindings)),
+      cohorts: protocolCohorts(),
+      consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
+      inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
+    };
 
 // Edition 53 reuses the transplant trial arm for the entire consolidation option.
 // Its nbl-consolidation argument cites NCI PDQ for radiation alongside transplant.
@@ -138,7 +172,14 @@ function completeConsolidation(model: DecisionModelInput): DecisionModelInput {
   }) };
 }
 
-export const decisionModels: DecisionModel[] = z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf).map(completeConsolidation));
+export const decisionModels: DecisionModel[] = reasoningSnap
+  ? (reasoningSnap.decisionModels as DecisionModel[])
+  : z.array(DecisionModelSchema).parse(slices.flatMap(decisionsOf).map(completeConsolidation));
+
+if (shouldFreezeSharedCorpus()) {
+  deepFreeze(argumentData);
+  deepFreeze(decisionModels);
+}
 
 let cached: ArgumentGraph | undefined;
 /**

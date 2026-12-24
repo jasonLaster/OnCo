@@ -13,6 +13,8 @@ import { assertLocalCorpusScriptAllowed } from "./local-worker-guard";
 
 async function main() {
   assertLocalCorpusScriptAllowed("tsx scripts/validate.ts");
+  // Full JSON + Zod validation must run unconditionally in `npm run validate`.
+  process.env.ONCO_CORPUS_SNAPSHOT = "0";
   const [{ graph }, { makeCtx, nameFindings, roleFindings }] = await Promise.all([
     import("../src/lib/graph"),
     import("./link-sense-audit"),

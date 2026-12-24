@@ -40,6 +40,7 @@
     "mirror:drain": "bun run packages/convex-mirror/src/mirror.ts drain",
     "mirror:verify": "bun run packages/convex-mirror/src/mirror.ts verify",
     "convex:materialize": "tsx packages/convex-mirror/src/edition-cutover.ts materialize && tsx packages/convex-mirror/src/site-materialize.ts materialize",
+    "convex:snapshot": "tsx scripts/build-corpus-snapshot.ts",
     "build:api": "npm run convex:materialize && tsx scripts/build-api-all.ts",
     "validate": "npm run convex:materialize && tsx scripts/validate.ts",
     "test": "vitest run",

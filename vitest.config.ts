@@ -3,11 +3,17 @@ import path from "node:path";
 import { evalReporter } from "./scripts/evals/reporter";
 import { ciVitestTelemetryReporter } from "./scripts/ci-vitest-telemetry";
 import { prepareLocalVitestRun } from "./scripts/vitest-local-guard";
+import { classifyVitestPools, ROOT_TEST_EXCLUDE, ROOT_TEST_INCLUDE } from "./scripts/vitest-pools";
 
 // Broad/heavy runs on the laptop go to Modal, and concurrent local runs share a global worker cap:
 // see scripts/vitest-local-guard.ts and scripts/local-worker-guard.ts.
 const localRun = prepareLocalVitestRun();
-export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname, "src") } }, test: {
+const forceIsolate = process.env.ONCO_VITEST_ISOLATE === "1";
+const pools = forceIsolate ? null : classifyVitestPools(__dirname);
+
+export default defineConfig({
+  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  test: {
     ...(localRun.maxWorkers ? { maxWorkers: localRun.maxWorkers } : {}),
     fsModuleCache: true,
     reporters: [
@@ -21,5 +27,31 @@ export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname, "
     execArgv: ["--max-semi-space-size=128"],
     // The machine is shared and often loaded; whole-corpus tests need more than the 5 s default.
     // convex-mirror runs as a package under Bun in CI, including its cutover tests.
-    exclude: ["packages/convex-mirror/**"],
-    testTimeout: 30_000, include: ["src/**/*.test.ts", "scripts/**/*.test.ts", "packages/*/src/**/*.test.ts"] } });
+    exclude: [...ROOT_TEST_EXCLUDE],
+    testTimeout: 30_000,
+    ...(pools
+      ? {
+          projects: [
+            {
+              extends: true,
+              test: {
+                name: "shared",
+                isolate: false,
+                include: pools.shared,
+              },
+            },
+            {
+              extends: true,
+              test: {
+                name: "isolated",
+                isolate: true,
+                include: pools.isolated,
+              },
+            },
+          ],
+        }
+      : {
+          include: [...ROOT_TEST_INCLUDE],
+        }),
+  },
+});

@@ -6,6 +6,8 @@ import { convexRoot } from "./convex-root";
 import type { Entity } from "./schema";
 import type { PaperResult } from "./paper-result";
 import { applyPoolBundles, loadPoolBundles, poolOverlayPaths } from "./pool-bundle";
+import { deepFreeze, shouldFreezeSharedCorpus } from "./freeze";
+import { readParsedEntitiesSnapshot } from "./corpus-snapshot";
 
 export const EDITION_FILES = ["entities.json", "paper-results.json", "graph.json"] as const;
 export type EditionLock = {
@@ -105,10 +107,32 @@ export function loadEdition(dir: string, lock: EditionLock): Edition {
 }
 
 let cached: Edition | undefined;
+let cachedParsedEntities: Entity[] | undefined;
 let overlaid: { key: string; edition: Edition } | undefined;
 export function resetEditionCache() {
   cached = undefined;
+  cachedParsedEntities = undefined;
   overlaid = undefined;
+}
+/** Pre-validated entities from a verified V8 snapshot, without loading raw JSON. Returns undefined when overlay is active or snapshot is absent/disabled. */
+export function convexParsedEntities(): Entity[] | undefined {
+  if (process.env.ONCO_CONTENT_SOURCE === "git") return undefined;
+  if (poolOverlayPaths().length > 0) return undefined;
+  if (!cachedParsedEntities) {
+    try {
+      const root = convexRoot();
+      const lock = readLock(root);
+      const dir = join(root, ".convex-edition", lock.manifestSha256);
+      const snap = readParsedEntitiesSnapshot(root, dir, lock);
+      if (snap) {
+        cachedParsedEntities = snap.parsedEntities;
+        if (shouldFreezeSharedCorpus()) deepFreeze(cachedParsedEntities);
+      }
+    } catch {
+      return undefined;
+    }
+  }
+  return cachedParsedEntities;
 }
 /** The SHA-256-verified edition alone, never overlaid. */
 export function convexEditionBase(): Edition | undefined {
@@ -121,6 +145,7 @@ export function convexEditionBase(): Edition | undefined {
       throw Error(`Missing Convex edition cache at ${dir}. Run: bun run convex:materialize`);
     }
     cached = loadEdition(dir, lock);
+    if (shouldFreezeSharedCorpus()) deepFreeze(cached);
   }
   return cached;
 }

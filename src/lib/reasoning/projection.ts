@@ -1,9 +1,9 @@
-import type { ArgumentGraph, Claim, Defeater } from "./argument";
+import type { ArgumentGraph, Claim, Defeater, SafetyProfile } from "./argument";
 import { trusted, type Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKey } from "./intervention";
 import { resolutionStandings, whatIfResolved } from "./reasoner";
-import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget, SetAsideDoubt, TrialCaveat } from "./reasoner";
+import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget, SetAsideDoubt, TolerabilityAssessment, TrialCaveat } from "./reasoner";
 import type { ClaimKindName, DefeaterKindName, GradeDomainName, ReasoningTier } from "./reasoning-labels";
 import { REASONING_TIERS } from "./reasoning-labels";
 import { describeSituation, situationBranches, type Situation } from "./situation";
@@ -77,6 +77,8 @@ export type ClaimProjection = {
   supersededByCuts: SupersededCut[];
   /** True when every supporting result is such an earlier cut: the claim rests only on replaced figures. */
   supersededOnly: boolean;
+  /** Optional Q4 safety profile when present on a `kind: "safety"` claim. */
+  safetyProfile?: SafetyProfile;
 };
 
 type GraphCache = {
@@ -148,6 +150,7 @@ export function projectClaim(g: ArgumentGraph, claimId: string): ClaimProjection
     citedPmids: uniq(c.evidence.flatMap(l => (l.result && g.results.get(l.result) ? [g.results.get(l.result)!.pmid] : []))),
     premises: c.premises,
     ...supersededCutsOf(g, c),
+    ...(c.safetyProfile ? { safetyProfile: c.safetyProfile } : {}),
   };
   cache.claims.set(claimId, p);
   return p;
@@ -180,6 +183,7 @@ export type OptionProjection = {
   conflictsWith: string[];
   eligibility: OptionComparison["eligibility"];
   missingDimensions: string[];
+  benefitVerdict?: OptionComparison["benefitVerdict"];
   verdict: OptionComparison["verdict"];
   strongestFor: GradeTier;
   strongestAgainst: GradeTier;
@@ -193,6 +197,8 @@ export type OptionProjection = {
   trialRules?: Rule[];
   /** Q2 advisory trial entry-rule caveats pre-evaluated at the model situation. */
   trialCaveats?: TrialCaveat[];
+  /** Q4 orthogonal tolerability and safety assessment when safety profiles are present. */
+  tolerability?: TolerabilityAssessment;
   dominatedBy: string[];
 };
 
@@ -261,7 +267,7 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
       id: o.id, label: o.label, branches, appliesTo: branches.map(b => describeSituation(b)),
       intervention: src.intervention.map(interventionKey), drugs: interventionDrugs(src.intervention),
       requiresPrior: src.requiresPrior, conflictsWith: src.conflictsWith,
-      eligibility: o.eligibility, missingDimensions: o.missingDimensions, verdict: o.verdict,
+      eligibility: o.eligibility, missingDimensions: o.missingDimensions, benefitVerdict: o.benefitVerdict, verdict: o.verdict,
       strongestFor: o.strongestFor, strongestAgainst: o.strongestAgainst, independentCohorts: o.independentCohorts,
       argumentsFor, argumentsAgainst, uncertainties: o.uncertainties,
       openDefeaters: o.openDefeaters.map(id => {
@@ -271,6 +277,7 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
       ...(o.setAsideDoubts.length ? { setAsideDoubts: o.setAsideDoubts } : {}),
       ...(trialRules.length ? { trialRules } : {}),
       ...(o.trialCaveats.length ? { trialCaveats: o.trialCaveats } : {}),
+      ...(o.tolerability.standing !== "unmeasured" || o.tolerability.quotedClaims.length ? { tolerability: o.tolerability } : {}),
       dominatedBy: o.dominatedBy,
     };
   });

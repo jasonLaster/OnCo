@@ -1,11 +1,12 @@
 import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
-import { armsOf, compositionParts } from "./argument-schema";
+import { armsOf, compositionParts, standingForSafetyCategory, type SafetyPricedInBenefit, type SafetyProfile, type SafetyProfileCategory, type SafetyProfileSource } from "./argument-schema";
+import { evaluateRule, type Criterion, type Rule, type Trust } from "./criterion";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
 import { cancerRelation, dimensionRelation, normalizeSituation, situationDimensions, within, type Dimension, type DimensionGap, type Situation } from "./situation";
-import type { SetAsideDoubt, TrialCaveat } from "./trial-eligibility";
+import { situationToPatient, type SetAsideDoubt, type TrialCaveat } from "./trial-eligibility";
 export type { SetAsideDoubt, TrialCaveat } from "./trial-eligibility";
 
 /**
@@ -412,6 +413,171 @@ export type ArgumentTransferability =
   | { claim: string; kind: "bridged"; assumptions: (AssumptionRef & { status: AssumptionStatus; failsTo: Assumption["failsTo"] })[] }
   | { claim: string; kind: "unbridged"; gaps: (Dimension | "cancer")[]; missingClaim?: true };
 
+export const TOLERABILITY_STANDINGS = [
+  "elevated-patient-risk",
+  "severe-organ-risk",
+  "burden-limiting",
+  "manageable",
+  "favorable",
+  "unmeasured",
+] as const;
+export type TolerabilityStanding = (typeof TOLERABILITY_STANDINGS)[number];
+
+export const TOLERABILITY_RANK: Record<TolerabilityStanding, number> = {
+  "elevated-patient-risk": 0,
+  "severe-organ-risk": 1,
+  "burden-limiting": 2,
+  manageable: 3,
+  favorable: 4,
+  unmeasured: 5,
+};
+
+export type TolerabilityPricedInBenefit = SafetyPricedInBenefit | "not-applicable";
+
+const PRICED_IN_RANK: Record<TolerabilityPricedInBenefit, number> = {
+  "not-priced-patient-risk": 0,
+  "not-priced-late-or-fatal-vs-surrogate": 1,
+  "not-priced-per-protocol": 2,
+  "priced-in-itt": 3,
+  "not-applicable": 4,
+};
+
+export type TolerabilityClaimSummary = {
+  claimId: string;
+  statement: string;
+  summary: string;
+  tier: GradeTier;
+  category: SafetyProfileCategory;
+  standing: Exclude<TolerabilityStanding, "elevated-patient-risk" | "unmeasured">;
+  pricedInBenefit: SafetyPricedInBenefit;
+  trust: Trust;
+  discontinuationRate?: string | null;
+  doseReductionRate?: string | null;
+  elevatedRiskWhen?: Criterion | null;
+  patientRiskMet?: boolean;
+  source?: SafetyProfileSource;
+};
+
+export type TolerabilityAssessment = {
+  standing: TolerabilityStanding;
+  pricedInBenefit: TolerabilityPricedInBenefit;
+  /** Checked safety claims grouped by clinical category; drives `standing` and benefit separation. */
+  claims: {
+    favorable: TolerabilityClaimSummary[];
+    manageable: TolerabilityClaimSummary[];
+    tolerability: TolerabilityClaimSummary[];
+    severeHarm: TolerabilityClaimSummary[];
+  };
+  /** Display-only `quoted` safety profiles; never alter `standing` or benefit `verdict`. */
+  quotedClaims: TolerabilityClaimSummary[];
+  /** Claim ids whose `checked` `elevatedRiskWhen` criterion positively evaluated to `"met"` for this patient. */
+  patientRiskWitnesses: string[];
+};
+
+/**
+ * Strict Q4 trust gate: ONLY `kind: "safety"` claims with `safetyProfile.trust === "checked"` and empty `lost`
+ * separate from benefit contestation and drive `tolerability.standing`. Any other safety claim (including `quoted`,
+ * `inferred`, `rejected`, or unclassified) keeps current contesting behaviour.
+ */
+export function isCheckedSafetyClaim(claim: Claim | undefined): boolean {
+  return Boolean(
+    claim &&
+    claim.kind === "safety" &&
+    claim.safetyProfile &&
+    claim.safetyProfile.trust === "checked" &&
+    claim.safetyProfile.lost.length === 0,
+  );
+}
+
+function evaluateSafetyElevatedRisk(
+  claimId: string,
+  profile: SafetyProfile,
+  patient: ReturnType<typeof situationToPatient>,
+): boolean {
+  if (!profile.elevatedRiskWhen || profile.trust !== "checked" || profile.lost.length > 0) return false;
+  const syntheticRule: Rule = {
+    id: `safety-${claimId}`,
+    subject: { kind: "option-limit", id: claimId },
+    statedAs: "required",
+    criterion: profile.elevatedRiskWhen,
+    reach: { kind: "all" },
+    source: { kind: "authored-judgement", note: `Safety elevatedRiskWhen for ${claimId}` },
+    trust: "checked",
+    lost: [],
+  };
+  return evaluateRule(syntheticRule, patient).verdict === "met";
+}
+
+export function assessOptionTolerability(
+  g: ArgumentGraph,
+  against: readonly GradedArgument[],
+  patient: Situation,
+  context: EvaluationContext = {},
+): TolerabilityAssessment {
+  const claims: TolerabilityAssessment["claims"] = {
+    favorable: [],
+    manageable: [],
+    tolerability: [],
+    severeHarm: [],
+  };
+  const quotedClaims: TolerabilityClaimSummary[] = [];
+  const patientRiskWitnesses: string[] = [];
+  let standing: TolerabilityStanding = "unmeasured";
+  let pricedInBenefit: TolerabilityPricedInBenefit = "not-applicable";
+
+  const evalPatient = situationToPatient(patient, g.cancerParents, context.patientFacts);
+
+  for (const arg of against) {
+    const claim = g.claims.get(arg.claim);
+    if (!claim || claim.kind !== "safety" || !claim.safetyProfile) continue;
+    const profile = claim.safetyProfile;
+    const claimStanding = profile.tolerabilityStanding ?? standingForSafetyCategory(profile.category);
+    const baseSummary: TolerabilityClaimSummary = {
+      claimId: claim.id,
+      statement: claim.statement,
+      summary: arg.summary,
+      tier: arg.tier,
+      category: profile.category,
+      standing: claimStanding,
+      pricedInBenefit: profile.pricedInBenefit,
+      trust: profile.trust,
+      ...(profile.discontinuationRate !== undefined ? { discontinuationRate: profile.discontinuationRate } : {}),
+      ...(profile.doseReductionRate !== undefined ? { doseReductionRate: profile.doseReductionRate } : {}),
+      ...(profile.elevatedRiskWhen !== undefined ? { elevatedRiskWhen: profile.elevatedRiskWhen } : {}),
+      ...(profile.source ? { source: profile.source } : {}),
+    };
+
+    if (profile.trust === "quoted") {
+      quotedClaims.push(baseSummary);
+      continue;
+    }
+
+    if (!isCheckedSafetyClaim(claim)) continue;
+
+    const patientRiskMet = evaluateSafetyElevatedRisk(claim.id, profile, evalPatient);
+    const entry: TolerabilityClaimSummary = patientRiskMet ? { ...baseSummary, patientRiskMet: true } : baseSummary;
+
+    if (claimStanding === "favorable") claims.favorable.push(entry);
+    else if (claimStanding === "manageable") claims.manageable.push(entry);
+    else if (claimStanding === "burden-limiting") claims.tolerability.push(entry);
+    else claims.severeHarm.push(entry);
+
+    if (TOLERABILITY_RANK[claimStanding] < TOLERABILITY_RANK[standing]) {
+      standing = claimStanding;
+    }
+    if (PRICED_IN_RANK[profile.pricedInBenefit] < PRICED_IN_RANK[pricedInBenefit]) {
+      pricedInBenefit = profile.pricedInBenefit;
+    }
+    if (patientRiskMet) {
+      patientRiskWitnesses.push(claim.id);
+      standing = "elevated-patient-risk";
+      pricedInBenefit = "not-priced-patient-risk";
+    }
+  }
+
+  return { standing, pricedInBenefit, claims, quotedClaims, patientRiskWitnesses };
+}
+
 export type OptionComparison = {
   id: string;
   label: string;
@@ -439,6 +605,8 @@ export type OptionComparison = {
   setAsideDoubts: SetAsideDoubt[];
   /** Q2 advisory trial entry-rule caveats from failed `checked` rules on linked trials. Never removes the option. */
   trialCaveats: TrialCaveat[];
+  /** Q4 orthogonal tolerability and safety standing from `checked` safety profiles (never double-counted into benefit). */
+  tolerability: TolerabilityAssessment;
   uncertainties: OptionEvaluation["uncertainties"];
   /**
    * ineligible: something the patient's situation states rules out every branch of `appliesTo`. undetermined: what
@@ -447,6 +615,11 @@ export type OptionComparison = {
    * moderate, no stated defeater is open, and no claim it argues from is contradicted by a result the claim does not
    * name: a single-arm response rate is not randomized comparative support. uncertain: anything else.
    */
+  /**
+   * Q4 benefit evidence verdict (`supported` | `uncertain` | `contested`), computed without `checked` safety
+   * claims contesting benefit, independent of whether the umbrella model situation left eligibility undetermined.
+   */
+  benefitVerdict: "contested" | "supported" | "uncertain";
   verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
   /**
    * Eligible options compared head to head with this one (`OptionPair`) whose case is stronger on every count: more
@@ -637,14 +810,19 @@ export function pairFavours(a: DecisionOption, b: DecisionOption, claims: readon
  * measured less often with one option is a trade-off, not a reason for the other to outrank it on the certainty of its
  * own case.
  */
+const HIGH_RISK_TOLERABILITY = new Set<TolerabilityStanding>(["severe-organ-risk", "elevated-patient-risk"]);
+
 export function dominates(
-  winner: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
-  loser: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
+  winner: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties"> & { tolerability?: Pick<TolerabilityAssessment, "standing"> },
+  loser: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties"> & { tolerability?: Pick<TolerabilityAssessment, "standing"> },
   pair: Pick<OptionPair, "favours" | "safetyFavours">,
 ): boolean {
   const favours = pair.favours ?? [];
+  const winnerHighRisk = winner.tolerability ? HIGH_RISK_TOLERABILITY.has(winner.tolerability.standing) : false;
+  const loserHighRisk = loser.tolerability ? HIGH_RISK_TOLERABILITY.has(loser.tolerability.standing) : false;
   return !favours.includes(loser.id)
     && (favours.includes(winner.id) || !(pair.safetyFavours ?? []).includes(loser.id))
+    && (!winnerHighRisk || loserHighRisk || favours.includes(winner.id))
     && tierIndex(winner.strongestFor) < tierIndex(loser.strongestFor)
     && tierIndex(winner.strongestAgainst) >= tierIndex(loser.strongestAgainst)
     && winner.openDefeaters.length <= loser.openDefeaters.length
@@ -709,19 +887,26 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
   const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
     const forArgs = graded(o.argumentsFor);
     const against = graded(o.argumentsAgainst);
+    const tolerability = assessOptionTolerability(g, against, patient, context);
+    const againstBenefit = against.filter(a => !isCheckedSafetyClaim(g.claims.get(a.claim)));
     const strongestFor = strongest(forArgs);
-    const strongestAgainst = strongest(against);
+    const strongestAgainst = strongest(againstBenefit);
     const strongestComparative = strongest(forArgs.filter(a => g.claims.get(a.claim)?.kind === "effect"));
+    const benefitVerdict: OptionComparison["benefitVerdict"] =
+      againstBenefit.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor)
+        ? "contested"
+        : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 && !contradictedArgument(g, o)
+          ? "supported"
+          : "uncertain";
     const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
       : o.eligibility === "undetermined" ? "undetermined"
-        : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
-          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 && !contradictedArgument(g, o) ? "supported" : "uncertain";
+        : benefitVerdict;
     return {
       id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
       transferability: { for: forArgs.map(advisory), against: against.map(advisory) },
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
-      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, trialCaveats: o.trialCaveats, uncertainties: o.uncertainties, verdict, dominatedBy: [],
+      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, trialCaveats: o.trialCaveats, tolerability, uncertainties: o.uncertainties, benefitVerdict, verdict, dominatedBy: [],
     };
   });
   const pairs = optionPairs(g, model, patient);

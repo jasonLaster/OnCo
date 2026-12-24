@@ -24,7 +24,7 @@ import { convexEdition, readLock } from "../../../src/lib/convex-edition";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
-import { compileDecisionReport } from "../../../src/lib/reasoning/decision-report-schema";
+import { compileDecisionReport, type CompiledOptionCard } from "../../../src/lib/reasoning/decision-report-schema";
 import { verifyDecisionNarrative } from "../../../src/lib/reasoning/decision-report-verify";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
@@ -110,6 +110,54 @@ const MEMBER_KEY: Record<CollectionName, (m: Record<string, string>) => [key: st
   bindings: m => [m.result, m.result],
   consumers: m => [`${m.tool}#${m.card}`, ""],
 };
+
+export type ExplorerDecisionCardDoc = {
+  cardKey: string;
+  decisionId: string;
+  optionId: string;
+  sliceId: string;
+  label: string;
+  shortName: string;
+  tier: string;
+  tierDisplay: string;
+  studyLabel: string;
+  comparisonLabel: string;
+  searchText: string;
+  sha256: string;
+  payloadJson: string;
+};
+
+/** Build one `explorerDecisionCards` document from a compiled card (additive Q4 benefit + tolerability inside `payloadJson`). */
+export function buildExplorerDecisionCardDoc(card: CompiledOptionCard): ExplorerDecisionCardDoc {
+  const cardJson = JSON.stringify(card);
+  const cardBase = {
+    cardKey: card.cardKey,
+    decisionId: card.decisionId,
+    optionId: card.optionId,
+    sliceId: card.sliceId,
+    label: card.label,
+    shortName: card.shortName,
+    tier: card.tier,
+    tierDisplay: card.tierDisplay,
+    studyLabel: card.studyLabel,
+    comparisonLabel: card.comparisonLabel,
+    searchText: cleanText(
+      [
+        card.cardKey,
+        card.shortName,
+        card.label,
+        card.studyLabel,
+        card.comparisonLabel,
+        card.cardSummary.text,
+        ...card.intervention,
+        ...card.claims.map(c => c.id),
+      ],
+      3000,
+    ),
+    payloadJson: cardJson,
+  };
+  return { ...cardBase, sha256: sha256Hex(canonical(cardBase)) };
+}
 
 export type ExplorerEdge = {
   toId: string;
@@ -2381,34 +2429,7 @@ export async function buildCorpusInMemory() {
     decisionDocs.push({ ...decDocBase, sha256: sha256Hex(canonical(decDocBase)) });
 
     for (const card of cards) {
-      const cardJson = JSON.stringify(card);
-      const cardBase = {
-        cardKey: card.cardKey,
-        decisionId: card.decisionId,
-        optionId: card.optionId,
-        sliceId: card.sliceId,
-        label: card.label,
-        shortName: card.shortName,
-        tier: card.tier,
-        tierDisplay: card.tierDisplay,
-        studyLabel: card.studyLabel,
-        comparisonLabel: card.comparisonLabel,
-        searchText: cleanText(
-          [
-            card.cardKey,
-            card.shortName,
-            card.label,
-            card.studyLabel,
-            card.comparisonLabel,
-            card.cardSummary.text,
-            ...card.intervention,
-            ...card.claims.map(c => c.id),
-          ],
-          3000,
-        ),
-        payloadJson: cardJson,
-      };
-      decisionCardDocs.push({ ...cardBase, sha256: sha256Hex(canonical(cardBase)) });
+      decisionCardDocs.push(buildExplorerDecisionCardDoc(card));
     }
   }
 
@@ -2868,34 +2889,7 @@ async function loadDecisionReportDocs() {
     decisionDocs.push({ ...decDocBase, sha256: sha256Hex(canonical(decDocBase)) });
 
     for (const card of cards) {
-      const cardJson = JSON.stringify(card);
-      const cardBase = {
-        cardKey: card.cardKey,
-        decisionId: card.decisionId,
-        optionId: card.optionId,
-        sliceId: card.sliceId,
-        label: card.label,
-        shortName: card.shortName,
-        tier: card.tier,
-        tierDisplay: card.tierDisplay,
-        studyLabel: card.studyLabel,
-        comparisonLabel: card.comparisonLabel,
-        searchText: cleanText(
-          [
-            card.cardKey,
-            card.shortName,
-            card.label,
-            card.studyLabel,
-            card.comparisonLabel,
-            card.cardSummary.text,
-            ...card.intervention,
-            ...card.claims.map(c => c.id),
-          ],
-          3000,
-        ),
-        payloadJson: cardJson,
-      };
-      decisionCardDocs.push({ ...cardBase, sha256: sha256Hex(canonical(cardBase)) });
+      decisionCardDocs.push(buildExplorerDecisionCardDoc(card));
     }
   }
 

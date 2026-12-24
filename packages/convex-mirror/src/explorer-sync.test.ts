@@ -1355,4 +1355,134 @@ describe("Explorer claim facets and read model", () => {
     expect(multiWord.items.map((i: { claimId: string }) => i.claimId)).toEqual(["c-7"]);
     expect(searchedTerms.map(s => s.term)).toEqual(["datopotamab", "datopotamab", "datopotamab"]);
   });
+
+  test("Q4 persisted safetyProfile on ClaimSchema flows through GRAPH_SCHEMAS.claim into explorerDecisionCards automatically", async () => {
+    const { GRAPH_SCHEMAS } = await import("../convex/graphSchema.js");
+    const { ArgumentGraph, ClaimSchema, CohortSchema, ResultBindingSchema } = await import("../../../src/lib/reasoning/argument");
+    const { DecisionModelSchema } = await import("../../../src/lib/reasoning/decision");
+    const { compileDecisionReport } = await import("../../../src/lib/reasoning/decision-report-schema");
+    const { buildExplorerDecisionCardDoc } = await import("./explorer-sync");
+
+    const results = new Map([
+      [
+        "res-eff",
+        {
+          pmid: "38825627",
+          result: {
+            id: "res-eff",
+            kind: "comparative-effect",
+            trialName: "DESTINY-Breast03",
+            endpoint: "overall-survival",
+            measure: "hazard-ratio",
+            estimate: 0.73,
+            ci: [0.56, 0.94],
+            arm: "T-DXd",
+            referenceGroup: "T-DM1",
+            cohort: "coh-db03",
+            randomized: true,
+            source: { section: "results", text: "Overall survival favored T-DXd." },
+          },
+        },
+      ],
+      [
+        "res-saf",
+        {
+          pmid: "38825627",
+          result: {
+            id: "res-saf",
+            kind: "adverse-event",
+            trialName: "DESTINY-Breast03",
+            endpoint: "adverse-event",
+            arm: "T-DXd",
+            referenceGroup: "T-DM1",
+            cohort: "coh-db03",
+            randomized: true,
+            source: { section: "results", text: "Drug-related ILD occurred in 16.7% with T-DXd and 3.4% with T-DM1." },
+          },
+        },
+      ],
+    ]) as unknown as ConstructorParameters<typeof ArgumentGraph>[1];
+
+    const effectClaim = ClaimSchema.parse({
+      id: "claim-tdxd-os",
+      statement: "T-DXd improved overall survival versus T-DM1.",
+      kind: "effect",
+      situation: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+      outcome: { endpoint: "overall-survival" },
+      intervention: ["trastuzumab-deruxtecan"],
+      comparator: ["trastuzumab-emtansine"],
+      evidence: [{ result: "res-eff", direction: "supports", inference: "randomized-comparison" }],
+    });
+
+    const safetyClaim = GRAPH_SCHEMAS.claim.parse({
+      id: "claim-tdxd-ild",
+      statement: "Drug-related ILD occurred in 16.7% with T-DXd and 3.4% with T-DM1.",
+      kind: "safety",
+      situation: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+      outcome: { endpoint: "adverse-event" },
+      intervention: ["trastuzumab-deruxtecan"],
+      comparator: ["trastuzumab-emtansine"],
+      evidence: [{ result: "res-saf", direction: "supports", inference: "randomized-comparison" }],
+      safetyProfile: {
+        category: "severe-organ-risk",
+        tolerabilityStanding: "severe-organ-risk",
+        pricedInBenefit: "priced-in-itt",
+        discontinuationRate: "18%",
+        trust: "checked",
+        lost: [],
+      },
+    });
+
+    const model = DecisionModelSchema.parse({
+      id: "test-her2-decision",
+      title: "Metastatic HER2-positive breast cancer",
+      situation: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+      options: [
+        {
+          id: "opt-tdxd",
+          label: "Trastuzumab deruxtecan (T-DXd)",
+          appliesTo: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+          intervention: ["trastuzumab-deruxtecan"],
+          argumentsFor: [{ claim: "claim-tdxd-os", summary: "Improved overall survival versus T-DM1." }],
+          argumentsAgainst: [{ claim: "claim-tdxd-ild", summary: "Higher rate of ILD (16.7% vs 3.4%)." }],
+        },
+      ],
+    });
+
+    const g = new ArgumentGraph(
+      {
+        claims: [effectClaim, safetyClaim],
+        defeaters: [],
+        bindings: [
+          ResultBindingSchema.parse({
+            result: "res-eff",
+            population: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+            endpoint: "overall-survival",
+            intervention: ["trastuzumab-deruxtecan"],
+            comparator: ["trastuzumab-emtansine"],
+          }),
+          ResultBindingSchema.parse({
+            result: "res-saf",
+            population: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+            endpoint: "adverse-event",
+            intervention: ["trastuzumab-deruxtecan"],
+            comparator: ["trastuzumab-emtansine"],
+          }),
+        ],
+        cohorts: [CohortSchema.parse({ id: "coh-db03", trial: "destiny-breast03", description: "DESTINY-Breast03" })],
+        consumers: [],
+      },
+      results,
+    );
+
+    const compiled = compileDecisionReport(g, model, "metastatic-her2");
+    const doc = buildExplorerDecisionCardDoc(compiled.cards[0]!);
+    const payload = JSON.parse(doc.payloadJson) as (typeof compiled.cards)[number];
+
+    expect(payload.benefitVerdict).toBe("supported");
+    expect(payload.tolerability?.standing).toBe("severe-organ-risk");
+    expect(payload.tolerability?.pricedInBenefit).toBe("priced-in-itt");
+    expect(payload.tolerability?.claims.severeHarm[0]?.discontinuationRate).toBe("18%");
+    expect(payload.claims.find(c => c.id === "claim-tdxd-ild")?.safetyProfile?.trust).toBe("checked");
+  });
 });

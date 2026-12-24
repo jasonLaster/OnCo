@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
+import type { ArgumentGraph, Claim, EvidenceLine, SafetyProfile } from "./argument";
 import type { Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import type { CompileConfig } from "./decision-compiler";
 import { projectClaim, projectModelOverview, type ArgumentProjection, type OptionProjection } from "./projection";
-import type { GradeTier, OptionPair, SetAsideDoubt, TrialCaveat } from "./reasoner";
+import type { GradeTier, OptionComparison, OptionPair, SetAsideDoubt, TolerabilityAssessment, TrialCaveat } from "./reasoner";
 import { cancerAncestors, type Situation } from "./situation";
 
 const kebabId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids must be kebab-case");
@@ -90,6 +90,8 @@ export interface CompiledCardClaim {
   openDoubts: number;
   citedPmids: string[];
   ongoingTrials: string[];
+  /** Optional Q4 tolerability and safety profile on `kind: "safety"` claims. */
+  safetyProfile?: SafetyProfile;
 }
 
 export interface CompiledCardQuote {
@@ -113,6 +115,10 @@ export interface CompiledOptionCard {
   tier: GradeTier;
   tierDisplay: TierDisplayKind;
   tierRule: "strongest-argument-for";
+  /** Q4 orthogonal benefit verdict (computed without `checked` safety claims contesting benefit). */
+  benefitVerdict?: OptionComparison["verdict"];
+  /** Q4 orthogonal tolerability and safety standing compiled into the card payload (zero extra reads). */
+  tolerability?: TolerabilityAssessment;
   cardSummary: CitedParagraph;
   detailNarrative: CitedParagraph;
   watchFor?: CitedParagraph;
@@ -482,6 +488,7 @@ function buildCompiledCard(
       openDoubts: a.openDoubts,
       citedPmids: proj?.citedPmids ?? [],
       ongoingTrials: proj?.ongoingTrials ?? [],
+      ...(proj?.safetyProfile ? { safetyProfile: proj.safetyProfile } : {}),
     };
   };
 
@@ -541,6 +548,8 @@ function buildCompiledCard(
     tier: opt.strongestFor,
     tierDisplay,
     tierRule: "strongest-argument-for",
+    benefitVerdict: opt.benefitVerdict ?? opt.verdict,
+    ...(opt.tolerability ? { tolerability: opt.tolerability } : {}),
     cardSummary: authored?.cardSummary ?? {
       text: clipLabel(compiledSummaryText, 240),
       claims: (forClaimIds.length ? forClaimIds : allClaimIds).slice(0, 4),

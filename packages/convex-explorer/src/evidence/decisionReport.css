@@ -917,6 +917,185 @@
   color: var(--dr-ok);
 }
 
+.dr-trust-pill.is-quoted {
+  background: var(--dr-warn-bg);
+  color: var(--dr-warn);
+}
+
+.dr-ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.dr-rating-box {
+  border: 1px solid var(--dr-hair);
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: var(--dr-stone);
+}
+
+.dr-rating-box > small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dr-dim);
+  margin-bottom: 6px;
+}
+
+.dr-tol-box.is-severe-organ-risk,
+.dr-tol-box.is-elevated-patient-risk {
+  border-color: #d97a7a;
+  background: #fdf3f3;
+}
+
+.dr-tol-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dr-ink-soft);
+  margin: 6px 0 0;
+}
+
+.dr-benefit-badge,
+.dr-tol-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.35;
+  border: 1px solid var(--dr-hair);
+}
+
+.dr-benefit-badge.is-supported {
+  background: var(--dr-ok-bg);
+  color: var(--dr-ok);
+  border-color: transparent;
+}
+
+.dr-benefit-badge.is-uncertain,
+.dr-benefit-badge.is-undetermined {
+  background: var(--dr-stone);
+  color: var(--dr-ink-soft);
+}
+
+.dr-benefit-badge.is-contested {
+  background: var(--dr-warn-bg);
+  color: var(--dr-warn);
+  border-color: var(--dr-warn-hair);
+}
+
+.dr-benefit-badge.is-ineligible {
+  background: var(--dr-stone);
+  color: var(--dr-dim);
+}
+
+.dr-tol-badge.is-favorable,
+.dr-tol-badge.is-manageable {
+  background: var(--dr-ok-bg);
+  color: var(--dr-ok);
+  border-color: transparent;
+}
+
+.dr-tol-badge.is-burden-limiting,
+.dr-tol-badge.is-quoted {
+  background: var(--dr-warn-bg);
+  color: var(--dr-warn);
+  border-color: var(--dr-warn-hair);
+}
+
+.dr-tol-badge.is-severe-organ-risk,
+.dr-tol-badge.is-elevated-patient-risk {
+  background: #fbe4e4;
+  color: #9e1c1c;
+  border-color: #d97a7a;
+  font-weight: 700;
+}
+
+.dr-severe-risk-callout {
+  border: 1px solid #d97a7a;
+  border-left: 4px solid #b42318;
+  background: #fdf3f3;
+  border-radius: 0 8px 8px 0;
+  padding: 11px 14px;
+  margin: 0 0 14px;
+}
+
+.dr-severe-risk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9e1c1c;
+  margin-bottom: 6px;
+}
+
+.dr-severe-risk-item p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--dr-ink);
+}
+
+.dr-severe-risk-item + .dr-severe-risk-item {
+  margin-top: 8px;
+}
+
+.dr-tol-row {
+  padding: 9px 11px;
+  margin: 0 0 8px;
+  border-radius: 8px;
+  background: var(--dr-stone);
+  border: 1px solid var(--dr-hair-soft);
+}
+
+.dr-tol-row.is-severe-organ-risk,
+.dr-tol-row.is-elevated-patient-risk {
+  border-left: 3px solid #b42318;
+}
+
+.dr-tol-row:last-child {
+  margin-bottom: 0;
+}
+
+.dr-tol-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.dr-tol-statement {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--dr-ink);
+}
+
+.dr-tol-rates {
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.45;
+  margin: 5px 0 0;
+  color: var(--dr-ink-soft);
+}
+
+.dr-tol-priced {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+  color: var(--dr-dim);
+}
+
 .dr-caveat-reason {
   font-size: 13px;
   line-height: 1.5;
@@ -995,6 +1174,9 @@
 }
 
 @media (max-width: 600px) {
+  .dr-ratings-grid {
+    grid-template-columns: 1fr;
+  }
   .dr-comp-row {
     grid-template-columns: minmax(70px, 1fr) 64px minmax(70px, 1fr);
     font-size: 11.5px;

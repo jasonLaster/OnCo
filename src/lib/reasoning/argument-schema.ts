@@ -1,7 +1,7 @@
 import { AgeConditionalSchema } from "./age-conditional";
 import { z } from "zod";
 import { TIME_ORIGINS, type PaperResult } from "../paper-result";
-import { RuleSchema } from "./criterion";
+import { CriterionSchema, RuleSchema, TrustSchema } from "./criterion";
 import type { AuthorityKind, GateStrength } from "./protocol-spec";
 import { INFERENCES } from "./inferences";
 import { InterventionSchema } from "./intervention";
@@ -434,6 +434,66 @@ export const DecisionGateSchema = z.strictObject({
 });
 export type DecisionGate = z.infer<typeof DecisionGateSchema>;
 
+export const SAFETY_PROFILE_CATEGORIES = [
+  "favorable-comparable",
+  "uncomfortable-manageable",
+  "burden-limiting",
+  "severe-organ-risk",
+] as const;
+export type SafetyProfileCategory = (typeof SAFETY_PROFILE_CATEGORIES)[number];
+
+export const SAFETY_PROFILE_STANDINGS = [
+  "favorable",
+  "manageable",
+  "burden-limiting",
+  "severe-organ-risk",
+] as const;
+export type SafetyProfileStanding = (typeof SAFETY_PROFILE_STANDINGS)[number];
+
+export const SAFETY_PRICED_IN_BENEFIT = [
+  "priced-in-itt",
+  "not-priced-per-protocol",
+  "not-priced-late-or-fatal-vs-surrogate",
+  "not-priced-patient-risk",
+] as const;
+export type SafetyPricedInBenefit = (typeof SAFETY_PRICED_IN_BENEFIT)[number];
+
+export function standingForSafetyCategory(category: SafetyProfileCategory): SafetyProfileStanding {
+  switch (category) {
+    case "favorable-comparable": return "favorable";
+    case "uncomfortable-manageable": return "manageable";
+    case "burden-limiting": return "burden-limiting";
+    case "severe-organ-risk": return "severe-organ-risk";
+  }
+}
+
+export const SafetyProfileSourceSchema = z.strictObject({
+  ref: z.string().trim().min(1),
+  url: z.string().url().optional(),
+  quote: z.string().refine(s => s.trim().length > 0),
+  quoteSha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export type SafetyProfileSource = z.infer<typeof SafetyProfileSourceSchema>;
+
+/**
+ * Q4 structured tolerability and safety classification for a `kind: "safety"` claim.
+ * Only `trust === "checked"` with empty `lost` separates the claim from benefit contestation and drives
+ * the orthogonal `tolerability` standing. `quoted`, `inferred`, and `rejected` profiles keep current contesting behavior.
+ */
+export const SafetyProfileSchema = z.strictObject({
+  category: z.enum(SAFETY_PROFILE_CATEGORIES),
+  tolerabilityStanding: z.enum(SAFETY_PROFILE_STANDINGS).optional(),
+  pricedInBenefit: z.enum(SAFETY_PRICED_IN_BENEFIT),
+  discontinuationRate: z.string().trim().min(1).nullable().optional(),
+  doseReductionRate: z.string().trim().min(1).nullable().optional(),
+  /** Optional FROZEN.md CriterionSchema for patient-specific incremental risk not priced into trial ITT. */
+  elevatedRiskWhen: CriterionSchema.nullable().optional(),
+  trust: TrustSchema,
+  lost: z.array(z.string().refine(s => s.trim().length > 0)).default([]),
+  source: SafetyProfileSourceSchema.optional(),
+}).refine(p => p.trust !== "checked" || p.lost.length === 0, "A checked safety profile must have empty lost");
+export type SafetyProfile = z.infer<typeof SafetyProfileSchema>;
+
 export const ClaimSchema = z.strictObject({
   id,
   /** The proposition, in one sentence. Every number in it must come from a cited result or a premise. */
@@ -467,8 +527,14 @@ export const ClaimSchema = z.strictObject({
    * so a claim that has none parses exactly as it did before the field existed.
    */
   challenge: ChallengeSchema.optional(),
+  /**
+   * Optional Q4 tolerability and safety profile for `kind: "safety"` claims. Without a `checked` profile,
+   * the claim keeps current contesting behavior.
+   */
+  safetyProfile: SafetyProfileSchema.optional(),
 }).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it")
-  .refine(c => c.assumption === undefined || c.assumptions === undefined, "A claim states its assumption as a sentence or typed, not both");
+  .refine(c => c.assumption === undefined || c.assumptions === undefined, "A claim states its assumption as a sentence or typed, not both")
+  .refine(c => c.safetyProfile === undefined || c.kind === "safety", "Only safety claims may carry a safetyProfile");
 export type Claim = z.infer<typeof ClaimSchema>;
 export type ClaimInput = z.input<typeof ClaimSchema>;
 

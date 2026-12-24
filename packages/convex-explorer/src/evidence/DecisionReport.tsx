@@ -9,17 +9,25 @@ import {
   Sparkles,
 } from "lucide-react";
 import type {
+  BenefitVerdict,
   DecisionCardClaim,
   DecisionCardRow,
   DecisionReportRow,
+  TolerabilityAssessmentRow,
+  TolerabilityClaimSummaryRow,
+  TolerabilityStanding,
 } from "../api";
 import { humanize } from "../claimView";
 import {
+  BENEFIT_VERDICT_LABELS,
+  TOLERABILITY_STANDING_LABELS,
   evaluateCardAgainstFilters,
   evaluateCardDoubts,
+  evaluateCardTolerability,
   evaluateCardTrialCaveats,
   formatClaimCiteLabel,
   formatClinicalLabel,
+  formatPricedInBenefitNote,
 } from "./decisionReportModel";
 import { claimHref } from "./links";
 import "./decisionReport.css";
@@ -65,6 +73,36 @@ const TIER_LABELS: Record<DecisionCardClaim["tierDisplay"], string> = {
 
 function TierBadge({ tier }: { tier: DecisionCardClaim["tierDisplay"] }) {
   return <span className={"dr-tier is-" + tier}>{TIER_LABELS[tier] || humanize(tier)}</span>;
+}
+
+function BenefitBadge({ verdict }: { verdict: BenefitVerdict }) {
+  return (
+    <span className={"dr-benefit-badge is-" + verdict}>
+      Benefit: {BENEFIT_VERDICT_LABELS[verdict]}
+    </span>
+  );
+}
+
+function TolerabilityBadge({ standing, hasQuotedOnly }: { standing: TolerabilityStanding; hasQuotedOnly?: boolean }) {
+  if (standing === "unmeasured" && hasQuotedOnly) {
+    return <span className="dr-tol-badge is-quoted">Safety profile quoted</span>;
+  }
+  if (standing === "unmeasured") return null;
+  return (
+    <span className={"dr-tol-badge is-" + standing}>
+      Tolerability: {TOLERABILITY_STANDING_LABELS[standing]}
+    </span>
+  );
+}
+
+function tolerabilityItemsInOrder(t: TolerabilityAssessmentRow): TolerabilityClaimSummaryRow[] {
+  return [
+    ...t.claims.severeHarm,
+    ...t.claims.tolerability,
+    ...t.claims.manageable,
+    ...t.claims.favorable,
+    ...t.quotedClaims,
+  ];
 }
 
 function ClaimCiteChips({
@@ -155,6 +193,14 @@ function CardDrillDown({
     () => evaluateCardTrialCaveats(card, report.questions, answers, report.situation),
     [card, report.questions, answers, report.situation],
   );
+  const tolerability = useMemo(
+    () => evaluateCardTolerability(card, report.questions, answers, report.situation),
+    [card, report.questions, answers, report.situation],
+  );
+  const tolerabilityItems = useMemo(
+    () => (tolerability ? tolerabilityItemsInOrder(tolerability) : []),
+    [tolerability],
+  );
   const forClaims = card.claims.filter(c => c.role === "for");
   const againstClaims = card.claims.filter(c => c.role === "against");
   const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
@@ -226,10 +272,11 @@ function CardDrillDown({
 
       <p className="dr-prose">{card.detailNarrative.text}</p>
 
-      <div className="dr-tier-banner">
-        <div>
-          <small>Compiled standing</small>
+      <div className={tolerability ? "dr-ratings-grid" : "dr-tier-banner"}>
+        <div className="dr-rating-box">
+          <small>Benefit</small>
           <div className="dr-tier-banner-val">
+            {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
             <TierBadge tier={card.tierDisplay} />
             <strong>
               {card.tierDisplay === "guideline"
@@ -239,12 +286,62 @@ function CardDrillDown({
                   : `${TIER_LABELS[card.tierDisplay]} certainty`}
             </strong>
           </div>
+          {!tolerability && (
+            <div className="dr-tier-rule">
+              <small>Rule</small>
+              <span>{humanize(card.tierRule)}</span>
+            </div>
+          )}
         </div>
-        <div className="dr-tier-rule">
-          <small>Rule</small>
-          <span>{humanize(card.tierRule)}</span>
-        </div>
+        {tolerability && (
+          <div className={"dr-rating-box dr-tol-box is-" + (tolerability.standing === "unmeasured" && tolerability.quotedClaims.length ? "quoted" : tolerability.standing)}>
+            <small>Tolerability and safety</small>
+            <div className="dr-tier-banner-val">
+              <TolerabilityBadge
+                standing={tolerability.standing}
+                hasQuotedOnly={tolerability.standing === "unmeasured" && tolerability.quotedClaims.length > 0}
+              />
+              <span className={"dr-trust-pill " + (tolerability.standing !== "unmeasured" ? "is-checked" : "is-quoted")}>
+                {tolerability.standing !== "unmeasured" ? "checked" : "quoted"}
+              </span>
+            </div>
+            {tolerability.standing !== "unmeasured" && formatPricedInBenefitNote(tolerability.pricedInBenefit) && (
+              <p className="dr-tol-note">{formatPricedInBenefitNote(tolerability.pricedInBenefit)}</p>
+            )}
+            {tolerability.standing === "unmeasured" && tolerability.quotedClaims.length > 0 && (
+              <p className="dr-tol-note">
+                Safety profile is quoted only and continues to contest benefit until verified against the full source quote.
+              </p>
+            )}
+          </div>
+        )}
       </div>
+
+      {tolerability && (tolerability.standing === "severe-organ-risk" || tolerability.standing === "elevated-patient-risk") && (
+        <section className="dr-severe-risk-callout" aria-label="Severe organ or patient-specific safety risk">
+          <div className="dr-severe-risk-head">
+            <ShieldAlert size={15} />
+            <span>
+              {tolerability.standing === "elevated-patient-risk"
+                ? "Elevated patient-specific safety risk"
+                : "Severe organ risk"}
+            </span>
+            <span className="dr-trust-pill is-checked">checked</span>
+          </div>
+          {tolerability.claims.severeHarm.map((item, idx) => (
+            <div key={idx} className="dr-severe-risk-item">
+              <p>{item.statement}</p>
+              {(item.discontinuationRate || item.doseReductionRate) && (
+                <p className="dr-tol-rates">
+                  {item.discontinuationRate ? `Treatment stopped: ${item.discontinuationRate}` : ""}
+                  {item.discontinuationRate && item.doseReductionRate ? ". " : ""}
+                  {item.doseReductionRate ? `Dose reduced: ${item.doseReductionRate}` : ""}
+                </p>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
 
       {card.appliesTo.length > 0 && (
         <div className="dr-elig-box">
@@ -344,6 +441,48 @@ function CardDrillDown({
                 {t.nctId} <ArrowUpRight size={12} />
               </a>
             ))}
+          </div>
+        </details>
+      )}
+
+      {tolerability && tolerabilityItems.length > 0 && (
+        <details className="dr-fold dr-tol-fold" open>
+          <summary>
+            <span>Tolerability and safety profile ({tolerabilityItems.length})</span>
+          </summary>
+          <div className="dr-fold-body">
+            {tolerabilityItems.map((item, idx) => {
+              const pricedNote = formatPricedInBenefitNote(item.pricedInBenefit);
+              return (
+                <div key={idx} className={"dr-tol-row is-" + (item.trust === "checked" ? item.standing : "quoted")}>
+                  <div className="dr-tol-row-head">
+                    <span className={"dr-tol-badge is-" + (item.trust === "checked" ? item.standing : "quoted")}>
+                      {TOLERABILITY_STANDING_LABELS[item.standing]}
+                    </span>
+                    <span className={"dr-trust-pill is-" + item.trust}>{item.trust}</span>
+                    {item.patientRiskMet && (
+                      <span className="dr-tol-badge is-elevated-patient-risk">Matches stated patient risk</span>
+                    )}
+                  </div>
+                  <p className="dr-tol-statement">{item.statement}</p>
+                  {(item.discontinuationRate || item.doseReductionRate) && (
+                    <p className="dr-tol-rates">
+                      {item.discontinuationRate ? `Treatment stopped: ${item.discontinuationRate}` : ""}
+                      {item.discontinuationRate && item.doseReductionRate ? ". " : ""}
+                      {item.doseReductionRate ? `Dose reduced: ${item.doseReductionRate}` : ""}
+                    </p>
+                  )}
+                  {item.trust === "checked" && pricedNote && (
+                    <p className="dr-tol-priced">{pricedNote}</p>
+                  )}
+                  {item.trust === "quoted" && (
+                    <p className="dr-tol-priced">
+                      Quoted safety profile only: continues to contest benefit until verified against the full source quote.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </details>
       )}
@@ -601,6 +740,14 @@ export function DecisionReport({
     return out;
   }, [report.cards, report.questions, answers, report.situation]);
 
+  const tolerabilityByOption = useMemo(() => {
+    const out = new Map<string, ReturnType<typeof evaluateCardTolerability>>();
+    for (const card of report.cards) {
+      out.set(card.optionId, evaluateCardTolerability(card, report.questions, answers, report.situation));
+    }
+    return out;
+  }, [report.cards, report.questions, answers, report.situation]);
+
   const activeCards = useMemo(() => {
     if (!activeFilterCount) return report.cards;
     return report.cards.filter(c => eligibilityByOption.get(c.optionId) !== "ineligible");
@@ -814,6 +961,7 @@ export function DecisionReport({
                 const elig = eligibilityByOption.get(card.optionId);
                 const setAsideCount = doubtsByOption.get(card.optionId)?.setAsideDoubts.length ?? 0;
                 const caveatCount = trialCaveatsByOption.get(card.optionId)?.length ?? 0;
+                const cardTol = tolerabilityByOption.get(card.optionId);
                 const content = (
                   <>
                     <div className="dr-opt-main">
@@ -821,6 +969,13 @@ export function DecisionReport({
                         <span className="dr-opt-name">{card.shortName}</span>
                         <span className="dr-opt-study">· {card.studyLabel}</span>
                         <TierBadge tier={card.tierDisplay} />
+                        {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+                        {cardTol && (
+                          <TolerabilityBadge
+                            standing={cardTol.standing}
+                            hasQuotedOnly={cardTol.standing === "unmeasured" && cardTol.quotedClaims.length > 0}
+                          />
+                        )}
                         {activeFilterCount > 0 && elig === "undetermined" && (
                           <span className="dr-elig-tag">May apply</span>
                         )}

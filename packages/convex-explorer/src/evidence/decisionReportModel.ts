@@ -1,4 +1,5 @@
 import type {
+  BenefitVerdict,
   ClaimRow,
   DecisionCardClaim,
   DecisionCardQuote,
@@ -13,7 +14,12 @@ import type {
   DoubtScopeRule,
   Json,
   Row,
+  SafetyProfileCategory,
   SetAsideDoubtRow,
+  TolerabilityAssessmentRow,
+  TolerabilityClaimSummaryRow,
+  TolerabilityPricedInBenefit,
+  TolerabilityStanding,
   TrialCaveatRow,
 } from "../api";
 import { humanize, isDesignDefeater } from "../claimView";
@@ -1106,6 +1112,173 @@ export function evaluateCardTrialCaveats(
   }
 
   return [...byRuleId.values()];
+}
+
+const CLIENT_TOLERABILITY_RANK: Record<TolerabilityStanding, number> = {
+  "elevated-patient-risk": 0,
+  "severe-organ-risk": 1,
+  "burden-limiting": 2,
+  manageable: 3,
+  favorable: 4,
+  unmeasured: 5,
+};
+
+const CLIENT_PRICED_IN_RANK: Record<TolerabilityPricedInBenefit, number> = {
+  "not-priced-patient-risk": 0,
+  "not-priced-late-or-fatal-vs-surrogate": 1,
+  "not-priced-per-protocol": 2,
+  "priced-in-itt": 3,
+  "not-applicable": 4,
+};
+
+function clientStandingForCategory(
+  category: SafetyProfileCategory,
+): Exclude<TolerabilityStanding, "elevated-patient-risk" | "unmeasured"> {
+  switch (category) {
+    case "favorable-comparable":
+      return "favorable";
+    case "uncomfortable-manageable":
+      return "manageable";
+    case "burden-limiting":
+      return "burden-limiting";
+    case "severe-organ-risk":
+      return "severe-organ-risk";
+  }
+}
+
+export const BENEFIT_VERDICT_LABELS: Record<BenefitVerdict, string> = {
+  supported: "Supported",
+  uncertain: "Uncertain",
+  contested: "Contested",
+  undetermined: "Undetermined",
+  ineligible: "Not applicable",
+};
+
+export const TOLERABILITY_STANDING_LABELS: Record<TolerabilityStanding, string> = {
+  "elevated-patient-risk": "Elevated patient risk",
+  "severe-organ-risk": "Severe organ risk",
+  "burden-limiting": "Burden-limiting",
+  manageable: "Manageable",
+  favorable: "Favorable",
+  unmeasured: "Unmeasured",
+};
+
+export function formatPricedInBenefitNote(pricedIn: TolerabilityPricedInBenefit): string | null {
+  switch (pricedIn) {
+    case "priced-in-itt":
+      return "Trial efficacy already includes participants who reduced dose or stopped early.";
+    case "not-priced-patient-risk":
+      return "Patient-specific risk is not priced into trial-average benefit.";
+    case "not-priced-per-protocol":
+      return "Trial efficacy assumes treatment delivery and may not fully capture early stopping.";
+    case "not-priced-late-or-fatal-vs-surrogate":
+      return "Late or fatal organ risk is not captured in a surrogate benefit endpoint.";
+    case "not-applicable":
+      return null;
+  }
+}
+
+/**
+ * Q4 orthogonal tolerability evaluation for a decision card under the active situation filters.
+ * Strictly respects the `checked`-only rule: only `trust === "checked"` with empty `lost` drives
+ * `standing` and `elevatedRiskWhen` checks. `quoted` profiles are returned separately for display
+ * with a `quoted` trust pill and never alter benefit verdicts or `checked` standing.
+ */
+export function evaluateCardTolerability(
+  card: DecisionCardRow,
+  questions: DecisionSituationQuestion[],
+  answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+): TolerabilityAssessmentRow | null {
+  const facts = buildClientFacts(questions, answers, reportSituation);
+
+  const base = card.tolerability;
+  const allChecked: TolerabilityClaimSummaryRow[] = base
+    ? [
+        ...base.claims.severeHarm,
+        ...base.claims.tolerability,
+        ...base.claims.manageable,
+        ...base.claims.favorable,
+      ]
+    : [];
+  const quotedClaims: TolerabilityClaimSummaryRow[] = base ? [...base.quotedClaims] : [];
+
+  if (!base) {
+    for (const c of card.claims) {
+      if (c.role !== "against" || c.kind !== "safety" || !c.safetyProfile) continue;
+      const p = c.safetyProfile;
+      const standing = p.tolerabilityStanding ?? clientStandingForCategory(p.category);
+      const item: TolerabilityClaimSummaryRow = {
+        claimId: c.id,
+        statement: c.statement,
+        summary: c.summary,
+        tier: c.tier,
+        category: p.category,
+        standing,
+        pricedInBenefit: p.pricedInBenefit,
+        trust: p.trust,
+        ...(p.discontinuationRate !== undefined ? { discontinuationRate: p.discontinuationRate } : {}),
+        ...(p.doseReductionRate !== undefined ? { doseReductionRate: p.doseReductionRate } : {}),
+        ...(p.elevatedRiskWhen !== undefined ? { elevatedRiskWhen: p.elevatedRiskWhen } : {}),
+        ...(p.source ? { source: p.source } : {}),
+      };
+      if (p.trust === "quoted") {
+        quotedClaims.push(item);
+      } else if (p.trust === "checked" && !(p.lost && p.lost.length > 0)) {
+        allChecked.push(item);
+      }
+    }
+  }
+
+  if (!allChecked.length && !quotedClaims.length) return null;
+
+  const claims: TolerabilityAssessmentRow["claims"] = {
+    favorable: [],
+    manageable: [],
+    tolerability: [],
+    severeHarm: [],
+  };
+  const patientRiskWitnesses = new Set<string>(base?.patientRiskWitnesses ?? []);
+  let standing: TolerabilityStanding = "unmeasured";
+  let pricedInBenefit: TolerabilityPricedInBenefit = "not-applicable";
+
+  for (const item of allChecked) {
+    let met = Boolean(item.patientRiskMet);
+    if (!met && item.trust === "checked" && item.elevatedRiskWhen) {
+      const res = evaluateScopeCriterion(item.elevatedRiskWhen, facts);
+      if (res.verdict === "met") met = true;
+    }
+    const nextItem: TolerabilityClaimSummaryRow = met ? { ...item, patientRiskMet: true } : item;
+    if (nextItem.standing === "favorable") claims.favorable.push(nextItem);
+    else if (nextItem.standing === "manageable") claims.manageable.push(nextItem);
+    else if (nextItem.standing === "burden-limiting") claims.tolerability.push(nextItem);
+    else claims.severeHarm.push(nextItem);
+
+    if (CLIENT_TOLERABILITY_RANK[nextItem.standing] < CLIENT_TOLERABILITY_RANK[standing]) {
+      standing = nextItem.standing;
+    }
+    if (CLIENT_PRICED_IN_RANK[nextItem.pricedInBenefit] < CLIENT_PRICED_IN_RANK[pricedInBenefit]) {
+      pricedInBenefit = nextItem.pricedInBenefit;
+    }
+    if (met) {
+      patientRiskWitnesses.add(nextItem.claimId);
+      standing = "elevated-patient-risk";
+      pricedInBenefit = "not-priced-patient-risk";
+    }
+  }
+
+  if (patientRiskWitnesses.size > 0) {
+    standing = "elevated-patient-risk";
+    pricedInBenefit = "not-priced-patient-risk";
+  }
+
+  return {
+    standing,
+    pricedInBenefit,
+    claims,
+    quotedClaims,
+    patientRiskWitnesses: [...patientRiskWitnesses],
+  };
 }
 
 function inferClaimTierDisplay(claim: ClaimRow | undefined): DecisionCardClaim["tierDisplay"] {

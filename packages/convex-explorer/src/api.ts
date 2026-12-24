@@ -554,6 +554,78 @@ export type DecisionComparatorEntry = {
   claimIds: string[];
 };
 
+export type SafetyProfileCategory =
+  | "favorable-comparable"
+  | "uncomfortable-manageable"
+  | "burden-limiting"
+  | "severe-organ-risk";
+
+export type SafetyPricedInBenefit =
+  | "priced-in-itt"
+  | "not-priced-per-protocol"
+  | "not-priced-late-or-fatal-vs-surrogate"
+  | "not-priced-patient-risk";
+
+export type TolerabilityStanding =
+  | "elevated-patient-risk"
+  | "severe-organ-risk"
+  | "burden-limiting"
+  | "manageable"
+  | "favorable"
+  | "unmeasured";
+
+export type TolerabilityPricedInBenefit = SafetyPricedInBenefit | "not-applicable";
+
+export type SafetyProfileSourceRow = {
+  ref: string;
+  url?: string;
+  quote: string;
+  quoteSha256: string;
+};
+
+export type SafetyProfileRow = {
+  category: SafetyProfileCategory;
+  tolerabilityStanding?: Exclude<TolerabilityStanding, "elevated-patient-risk" | "unmeasured">;
+  pricedInBenefit: SafetyPricedInBenefit;
+  discontinuationRate?: string | null;
+  doseReductionRate?: string | null;
+  elevatedRiskWhen?: DoubtScopeCriterion | null;
+  trust: "checked" | "quoted" | "inferred" | "rejected";
+  lost?: string[];
+  source?: SafetyProfileSourceRow;
+};
+
+export type TolerabilityClaimSummaryRow = {
+  claimId: string;
+  statement: string;
+  summary: string;
+  tier: string;
+  category: SafetyProfileCategory;
+  standing: Exclude<TolerabilityStanding, "elevated-patient-risk" | "unmeasured">;
+  pricedInBenefit: SafetyPricedInBenefit;
+  trust: "checked" | "quoted" | "inferred" | "rejected";
+  discontinuationRate?: string | null;
+  doseReductionRate?: string | null;
+  elevatedRiskWhen?: DoubtScopeCriterion | null;
+  patientRiskMet?: boolean;
+  source?: SafetyProfileSourceRow;
+};
+
+export type TolerabilityAssessmentRow = {
+  standing: TolerabilityStanding;
+  pricedInBenefit: TolerabilityPricedInBenefit;
+  claims: {
+    favorable: TolerabilityClaimSummaryRow[];
+    manageable: TolerabilityClaimSummaryRow[];
+    tolerability: TolerabilityClaimSummaryRow[];
+    severeHarm: TolerabilityClaimSummaryRow[];
+  };
+  quotedClaims: TolerabilityClaimSummaryRow[];
+  patientRiskWitnesses: string[];
+};
+
+export type BenefitVerdict = "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
+
 export type DecisionCardClaim = {
   id: string;
   role: "for" | "against" | "uncertain";
@@ -566,6 +638,7 @@ export type DecisionCardClaim = {
   openDoubts: number;
   citedPmids: string[];
   ongoingTrials: string[];
+  safetyProfile?: SafetyProfileRow;
 };
 
 export type DecisionCardQuote = {
@@ -589,6 +662,8 @@ export type DecisionCardRow = {
   tier: string;
   tierDisplay: DecisionCardClaim["tierDisplay"];
   tierRule: string;
+  benefitVerdict?: BenefitVerdict;
+  tolerability?: TolerabilityAssessmentRow;
   cardSummary: DecisionReportParagraph;
   detailNarrative: DecisionReportParagraph;
   watchFor?: DecisionReportParagraph;

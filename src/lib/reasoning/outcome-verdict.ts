@@ -96,9 +96,37 @@ export function detectWorseSurvival(
   g: ArgumentGraph,
   optionInterventions: readonly InterventionItem[],
   againstBenefit: readonly { claim: string; tier: OutcomeTier }[],
+  forArgs: readonly { claim: string; tier: OutcomeTier }[] = [],
 ): SurvivalGuardResult {
   const optKeys = new Set(optionInterventions.map(interventionKey));
   const optKeyStr = keySet(optionInterventions);
+
+  // Collect cohorts where a FOR overall-survival randomized comparison established longer overall survival
+  // (e.g. CheckMate 9DW: OS HR 0.79 overall despite a 6-month crossing-curves early-mortality slice).
+  const longerOsResults: string[] = [];
+  for (const fa of forArgs) {
+    const fc = g.claims.get(fa.claim);
+    if (!fc || fc.kind !== "effect" || !fc.outcome?.endpoint || !SURVIVAL_GUARD_ENDPOINTS.has(fc.outcome.endpoint)) continue;
+    for (const fl of fc.evidence) {
+      if (fl.direction !== "supports" || fl.inference !== "randomized-comparison" || !fl.result) continue;
+      const fr = g.results.get(fl.result)?.result as
+        | { kind?: string; measure?: string; estimate?: number; confidenceInterval?: { lower?: number; upper?: number } }
+        | undefined;
+      if (
+        fr &&
+        fr.kind === "relative-effect" &&
+        fr.measure &&
+        RATIO_MEASURES.has(fr.measure) &&
+        typeof fr.estimate === "number" &&
+        fr.estimate < 1 &&
+        fr.confidenceInterval &&
+        typeof fr.confidenceInterval.upper === "number" &&
+        fr.confidenceInterval.upper < 1
+      ) {
+        longerOsResults.push(fl.result);
+      }
+    }
+  }
 
   for (const arg of againstBenefit) {
     const claim = g.claims.get(arg.claim);
@@ -143,6 +171,12 @@ export function detectWorseSurvival(
         continue;
       }
       if (r.estimate > 1 && r.confidenceInterval.lower >= 1) {
+        // Do not fire "survival was shorter" for a crossing-curves early-mortality slice of a trial
+        // whose overall-survival comparison in the same cohort established longer overall survival.
+        const isEarlySliceOfLongerOs =
+          longerOsResults.some(rid => g.shareCohort(rid, line.result!)) &&
+          (/\bearly\b|first\s+\d+\s+months|crossing/i.test(claim.statement) || /-early\b/i.test(claim.id));
+        if (isEarlySliceOfLongerOs) continue;
         return {
           triggered: true,
           claimId: claim.id,
@@ -354,7 +388,8 @@ export function computeOptionBenefitVerdict(params: {
       blockingDefeaters.push(did);
       continue;
     }
-    const targetClaim = graph.claims.get(def.target.claim);
+    const targetClaimId = "claim" in def.target ? def.target.claim : undefined;
+    const targetClaim = targetClaimId ? graph.claims.get(targetClaimId) : undefined;
     const cls = classifyNote(def, targetClaim);
     noteClassifications.push(cls);
 
@@ -364,14 +399,17 @@ export function computeOptionBenefitVerdict(params: {
 
     if (cls.blocksWhenOpen === "always") {
       blockingDefeaters.push(did);
-    } else if (cls.blocksWhenOpen === "on-for" && forClaimScope.has(def.target.claim)) {
+    } else if (
+      cls.blocksWhenOpen === "on-for" &&
+      (!targetClaimId || forClaimScope.has(targetClaimId))
+    ) {
       blockingDefeaters.push(did);
     }
     // population-scope with appliesWhen already set-aside when not-met; when open without appliesWhen
     // it sets scope rather than blocking within-scope support.
   }
 
-  const survivalGuard = detectWorseSurvival(graph, optionInterventions, againstBenefit);
+  const survivalGuard = detectWorseSurvival(graph, optionInterventions, againstBenefit, forArgs);
   const outcomeGrades = computeOptionOutcomeGrades(
     graph,
     forArgs,

@@ -190,9 +190,23 @@ function isAgreeingSameTrialSubgroup(
     return false;
   }
 
+  const sharesTrial = (a: string, b: string): boolean => {
+    if (g.shareCohort(a, b)) return true;
+    const ra = g.results.get(a), rb = g.results.get(b);
+    if (!ra || !rb) return false;
+    if (ra.pmid === rb.pmid) return true;
+    const ca = (ra.result as { cohort?: string }).cohort;
+    const cb = (rb.result as { cohort?: string }).cohort;
+    if (!ca || !cb) return false;
+    const trialsOf = (c: string) =>
+      new Set(g.cohortChain(c).map(id => g.cohorts.get(id)?.trial).filter((t): t is string => Boolean(t)));
+    const ta = trialsOf(ca), tb = trialsOf(cb);
+    return [...ta].some(t => tb.has(t));
+  };
+
   const sameTrialWhole = primary
     .filter(w => w.direction === "supports" && RANDOMIZED.has(w.inference) && w.result && w.result !== line.result)
-    .filter(w => g.shareCohort(w.result!, line.result!) || g.possibleOverlap(w.result!, line.result!))
+    .filter(w => sharesTrial(w.result!, line.result!))
     .map(w => ({ id: w.result!, r: g.results.get(w.result!)?.result as typeof sub }))
     .filter(
       x =>

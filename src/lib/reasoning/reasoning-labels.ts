@@ -86,11 +86,11 @@ export type EligibilityStatus = (typeof ELIGIBILITY_STATUSES)[number];
 export const ELIGIBILITY_LABEL: Record<EligibilityStatus, string> = { applies: "Applies", undetermined: "Needs testing", ineligible: "Does not apply" };
 
 /** reasoner.ts `OptionComparison["verdict"]`. */
-export const OPTION_VERDICTS = ["supported", "uncertain", "contested", "undetermined", "ineligible"] as const;
+export const OPTION_VERDICTS = ["supported", "uncertain", "contested", "not-supported", "undetermined", "ineligible"] as const;
 export type OptionVerdict = (typeof OPTION_VERDICTS)[number];
 
 export const VERDICT_LABEL: Record<OptionVerdict, string> = {
-  supported: "Supported", uncertain: "Uncertain", contested: "Contested", undetermined: "Depends on the person", ineligible: "Not eligible",
+  supported: "Supported", uncertain: "Uncertain", contested: "Contested", "not-supported": "Not supported", undetermined: "Depends on the person", ineligible: "Not eligible",
 };
 
 /**

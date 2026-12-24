@@ -515,26 +515,106 @@ function checkBiomarker(entry: TrialSpecIndexEntry, biomarker: string): DimCheck
   return entry.bm?.length ? "fail" : "not-stated";
 }
 
-function trialQueryMatchScore(
-  entry: TrialSpecIndexEntry,
-  rawQuery: string,
-  cancerLabels: Record<string, string>,
-): number {
+type ParsedTrialQueryVariant = {
+  norm: string;
+  compact: string;
+  tokens: string[];
+};
+
+type ParsedTrialQuery = {
+  qCompact: string;
+  variants: ParsedTrialQueryVariant[];
+};
+
+type NormalizedTrialSearchEntry = {
+  labelNorm: string;
+  /** Stored only when `entry.name !== entry.label` to avoid duplicating identical strings. */
+  nameNorm?: string;
+  haystackNorm: string;
+  haystackCompact: string;
+};
+
+const normalizedEntryCacheByLabels = new WeakMap<
+  Record<string, string>,
+  WeakMap<TrialSpecIndexEntry, NormalizedTrialSearchEntry>
+>();
+
+function compactFromNormalized(norm: string): string {
+  return norm.replace(/[^a-z0-9]+/g, "");
+}
+
+function parseTrialQuery(rawQuery: string): ParsedTrialQuery | null {
   const trimmed = rawQuery.trim();
-  if (!trimmed) return 1;
-  const variants = expandQueryVariants(trimmed);
+  if (!trimmed) return null;
+  const rawVariants = expandQueryVariants(trimmed);
   const qCompact = compactSearchId(trimmed);
-  if (variants.length === 0 && !qCompact) return 1;
+  if (rawVariants.length === 0 && !qCompact) return null;
+  const variants: ParsedTrialQueryVariant[] = rawVariants.map(vNorm => ({
+    norm: vNorm,
+    compact: compactFromNormalized(vNorm),
+    tokens: vNorm.split(" ").filter(Boolean),
+  }));
+  return { qCompact, variants };
+}
+
+function getNormalizedTrialSearchEntry(
+  entry: TrialSpecIndexEntry,
+  cancerLabels: Record<string, string>,
+): NormalizedTrialSearchEntry {
+  let byEntry = normalizedEntryCacheByLabels.get(cancerLabels);
+  if (!byEntry) {
+    byEntry = new WeakMap();
+    normalizedEntryCacheByLabels.set(cancerLabels, byEntry);
+  }
+  const cached = byEntry.get(entry);
+  if (cached) return cached;
 
   const labelNorm = normalizeSearchText(entry.label);
-  const labelCompact = compactSearchId(entry.label);
-  const idCompact = compactSearchId(entry.id);
-  const nctCompact = entry.nct ? compactSearchId(entry.nct) : "";
-  const pmidCompact = entry.pmid ? compactSearchId(entry.pmid) : "";
-  const nameNorm = normalizeSearchText(entry.name);
+  const sameLabelAndName = entry.name === entry.label;
+  const nameNorm = sameLabelAndName ? undefined : normalizeSearchText(entry.name);
 
-  // Direct identifier / exact trial acronym match (punctuation- and case-insensitive)
-  if (qCompact.length >= 2) {
+  const parts: string[] = [entry.label];
+  if (!sameLabelAndName) parts.push(entry.name);
+  parts.push(entry.id);
+  if (entry.nct) parts.push(entry.nct);
+  if (entry.pmid) parts.push(entry.pmid);
+  for (const c of entry.cancers) parts.push(cancerLabels[c] ?? c);
+  if (entry.bm) {
+    for (const [m] of entry.bm) parts.push(m);
+  }
+  if (entry.st) {
+    for (const s of entry.st) parts.push(s);
+  }
+
+  const haystackNorm = normalizeSearchText(parts.join(" "));
+  const haystackCompact = compactFromNormalized(haystackNorm);
+
+  const normalized: NormalizedTrialSearchEntry =
+    nameNorm !== undefined
+      ? { labelNorm, nameNorm, haystackNorm, haystackCompact }
+      : { labelNorm, haystackNorm, haystackCompact };
+
+  byEntry.set(entry, normalized);
+  return normalized;
+}
+
+function scoreTrialWithParsedQuery(
+  entry: TrialSpecIndexEntry,
+  query: ParsedTrialQuery,
+  cancerLabels: Record<string, string>,
+): number {
+  const norm = getNormalizedTrialSearchEntry(entry, cancerLabels);
+  const { qCompact, variants } = query;
+  const { labelNorm, haystackNorm, haystackCompact } = norm;
+  const nameNorm = norm.nameNorm ?? labelNorm;
+
+  // Direct identifier / exact trial acronym match (punctuation- and case-insensitive).
+  // Fast pre-check: every identifier compact form is a substring of haystackCompact.
+  if (qCompact.length >= 2 && haystackCompact.includes(qCompact)) {
+    const labelCompact = compactFromNormalized(labelNorm);
+    const idCompact = compactSearchId(entry.id);
+    const nctCompact = entry.nct ? compactSearchId(entry.nct) : "";
+    const pmidCompact = entry.pmid ? compactSearchId(entry.pmid) : "";
     if (
       idCompact === qCompact ||
       labelCompact === qCompact ||
@@ -551,24 +631,11 @@ function trialQueryMatchScore(
     }
   }
 
-  const haystackNorm = normalizeSearchText(
-    [
-      entry.label,
-      entry.name,
-      entry.id,
-      entry.nct ?? "",
-      entry.pmid ?? "",
-      ...entry.cancers.map(c => cancerLabels[c] ?? c),
-      ...(entry.bm?.map(([m]) => m) ?? []),
-      ...(entry.st ?? []),
-    ].join(" "),
-  );
-  const haystackCompact = compactSearchId(haystackNorm);
-
   let best = 0;
   for (let vi = 0; vi < variants.length; vi++) {
-    const vNorm = variants[vi]!;
-    const vCompact = compactSearchId(vNorm);
+    const variant = variants[vi]!;
+    const vNorm = variant.norm;
+    const vCompact = variant.compact;
     const penalty = vi === 0 ? 0 : 15;
     if (labelNorm === vNorm) {
       best = Math.max(best, 980 - penalty);
@@ -578,7 +645,7 @@ function trialQueryMatchScore(
       best = Math.max(best, 800 - penalty);
       continue;
     }
-    if (nameNorm.includes(vNorm)) {
+    if (nameNorm !== labelNorm && nameNorm.includes(vNorm)) {
       best = Math.max(best, 650 - penalty);
       continue;
     }
@@ -586,7 +653,7 @@ function trialQueryMatchScore(
       best = Math.max(best, 600 - penalty);
       continue;
     }
-    const tokens = vNorm.split(" ").filter(Boolean);
+    const tokens = variant.tokens;
     if (
       tokens.length > 0 &&
       tokens.every(tok => haystackNorm.includes(tok) || (tok.length >= 4 && haystackCompact.includes(tok)))
@@ -597,7 +664,17 @@ function trialQueryMatchScore(
   return best;
 }
 
-function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterState, cancerLabels: Record<string, string>): boolean {
+export function trialQueryMatchScore(
+  entry: TrialSpecIndexEntry,
+  rawQuery: string,
+  cancerLabels: Record<string, string>,
+): number {
+  const parsed = parseTrialQuery(rawQuery);
+  if (!parsed) return 1;
+  return scoreTrialWithParsedQuery(entry, parsed, cancerLabels);
+}
+
+function matchesNonQueryMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterState): boolean {
   if (state.specStatus === "audited" && entry.ss) return false;
   if (state.specStatus === "no-spec" && !entry.ss) return false;
   if (state.cancer && !entry.cancers.includes(state.cancer)) return false;
@@ -606,35 +683,37 @@ function matchesMetadata(entry: TrialSpecIndexEntry, state: TrialSpecsFilterStat
   if (state.status && entry.status !== state.status) return false;
   if (state.passage && !entry.pt?.includes(state.passage)) return false;
   if (state.hasGate && !entry.hg) return false;
-
-  if (state.q.trim()) {
-    return trialQueryMatchScore(entry, state.q, cancerLabels) > 0;
-  }
   return true;
 }
 
-/**
- * Evaluate a single trial entry against all active filters.
- * Returns `null` if excluded; otherwise returns the entry with its `matchKind` (`matched`, `withheld`, or `not-stated`).
- */
-export function evaluateTrialSpecEntry(
+function evaluateTrialSpecEntryInternal(
   entry: TrialSpecIndexEntry,
   state: TrialSpecsFilterState,
   cancerLabels: Record<string, string>,
-): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean; excludedNoSpec: boolean } {
-  if (!matchesMetadata(entry, state, cancerLabels)) {
-    return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false };
+  parsedQuery: ParsedTrialQuery | null,
+): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean; excludedNoSpec: boolean; queryScore: number } {
+  if (!matchesNonQueryMetadata(entry, state)) {
+    return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false, queryScore: 0 };
+  }
+
+  let queryScore = 1;
+  if (parsedQuery) {
+    queryScore = scoreTrialWithParsedQuery(entry, parsedQuery, cancerLabels);
+    if (queryScore <= 0) {
+      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false, queryScore: 0 };
+    }
   }
 
   // Trials without an audited spec NEVER match stated-limit narrowing filters (safety invariant).
   if (entry.ss) {
     if (hasActiveNarrowingFilter(state)) {
-      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: true };
+      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: true, queryScore };
     }
     return {
       evaluated: { entry, matchKind: "no-spec", withheldDims: [], notStatedDims: [] },
       hiddenNotStated: false,
       excludedNoSpec: false,
+      queryScore,
     };
   }
 
@@ -654,7 +733,7 @@ export function evaluateTrialSpecEntry(
 
   for (const [dim, outcome] of checks) {
     if (outcome === "fail") {
-      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false };
+      return { evaluated: null, hiddenNotStated: false, excludedNoSpec: false, queryScore };
     }
     if (outcome === "withheld") withheldDims.push(dim);
     else if (outcome === "not-stated") notStatedDims.push(dim);
@@ -662,7 +741,7 @@ export function evaluateTrialSpecEntry(
 
   // If any active narrowing filter was not stated (and not withheld), only include when user opted in.
   if (notStatedDims.length > 0 && withheldDims.length === 0 && !state.includeNotStated) {
-    return { evaluated: null, hiddenNotStated: true, excludedNoSpec: false };
+    return { evaluated: null, hiddenNotStated: true, excludedNoSpec: false, queryScore };
   }
   if (notStatedDims.length > 0 && withheldDims.length > 0 && !state.includeNotStated) {
     // Still retain because at least one narrowing dimension was withheld — never hide a trial due to a withheld value.
@@ -670,6 +749,7 @@ export function evaluateTrialSpecEntry(
       evaluated: { entry, matchKind: "withheld", withheldDims, notStatedDims },
       hiddenNotStated: false,
       excludedNoSpec: false,
+      queryScore,
     };
   }
 
@@ -680,7 +760,26 @@ export function evaluateTrialSpecEntry(
     evaluated: { entry, matchKind, withheldDims, notStatedDims },
     hiddenNotStated: false,
     excludedNoSpec: false,
+    queryScore,
   };
+}
+
+/**
+ * Evaluate a single trial entry against all active filters.
+ * Returns `null` if excluded; otherwise returns the entry with its `matchKind` (`matched`, `withheld`, or `not-stated`).
+ */
+export function evaluateTrialSpecEntry(
+  entry: TrialSpecIndexEntry,
+  state: TrialSpecsFilterState,
+  cancerLabels: Record<string, string>,
+): { evaluated: EvaluatedTrialEntry | null; hiddenNotStated: boolean; excludedNoSpec: boolean } {
+  const { evaluated, hiddenNotStated, excludedNoSpec } = evaluateTrialSpecEntryInternal(
+    entry,
+    state,
+    cancerLabels,
+    parseTrialQuery(state.q),
+  );
+  return { evaluated, hiddenNotStated, excludedNoSpec };
 }
 
 export function filterAndCountTrialSpecs(
@@ -688,12 +787,15 @@ export function filterAndCountTrialSpecs(
   state: TrialSpecsFilterState,
   cancerLabels: Record<string, string>,
 ): TrialSpecsFilterResult {
-  const matched: EvaluatedTrialEntry[] = [];
-  const withheld: EvaluatedTrialEntry[] = [];
-  const notStated: EvaluatedTrialEntry[] = [];
-  const noSpec: EvaluatedTrialEntry[] = [];
+  type ScoredBucketItem = { item: EvaluatedTrialEntry; idx: number; score: number };
+  const matched: ScoredBucketItem[] = [];
+  const withheld: ScoredBucketItem[] = [];
+  const notStated: ScoredBucketItem[] = [];
+  const noSpec: ScoredBucketItem[] = [];
   let notStatedHiddenCount = 0;
   let noSpecExcludedByFilterCount = 0;
+
+  const parsedQuery = parseTrialQuery(state.q);
 
   // Compute facets across the metadata-filtered base (or full corpus when no metadata filters) so counts are intuitive.
   const cancerCounts = new Map<string, number>();
@@ -721,7 +823,12 @@ export function filterAndCountTrialSpecs(
   let gateCount = 0;
 
   for (const entry of entries) {
-    const { evaluated, hiddenNotStated, excludedNoSpec } = evaluateTrialSpecEntry(entry, state, cancerLabels);
+    const { evaluated, hiddenNotStated, excludedNoSpec, queryScore } = evaluateTrialSpecEntryInternal(
+      entry,
+      state,
+      cancerLabels,
+      parsedQuery,
+    );
     if (excludedNoSpec) {
       noSpecExcludedByFilterCount++;
       continue;
@@ -732,10 +839,10 @@ export function filterAndCountTrialSpecs(
     }
     if (!evaluated) continue;
 
-    if (evaluated.matchKind === "matched") matched.push(evaluated);
-    else if (evaluated.matchKind === "withheld") withheld.push(evaluated);
-    else if (evaluated.matchKind === "no-spec") noSpec.push(evaluated);
-    else notStated.push(evaluated);
+    if (evaluated.matchKind === "matched") matched.push({ item: evaluated, idx: matched.length, score: queryScore });
+    else if (evaluated.matchKind === "withheld") withheld.push({ item: evaluated, idx: withheld.length, score: queryScore });
+    else if (evaluated.matchKind === "no-spec") noSpec.push({ item: evaluated, idx: noSpec.length, score: queryScore });
+    else notStated.push({ item: evaluated, idx: notStated.length, score: queryScore });
 
     // Accumulate facet counts from surviving rows
     for (const c of entry.cancers) cancerCounts.set(c, (cancerCounts.get(c) ?? 0) + 1);
@@ -787,12 +894,9 @@ export function filterAndCountTrialSpecs(
       .slice(0, limit)
       .map(([value, count]) => ({ value, label: labelFn(value), count }));
 
-  const sortByQueryRelevance = (bucket: EvaluatedTrialEntry[]) => {
-    if (!state.q.trim() || bucket.length <= 1) return bucket;
-    return bucket
-      .map((item, idx) => ({ item, idx, score: trialQueryMatchScore(item.entry, state.q, cancerLabels) }))
-      .sort((a, b) => b.score - a.score || a.idx - b.idx)
-      .map(x => x.item);
+  const sortByQueryRelevance = (bucket: ScoredBucketItem[]): EvaluatedTrialEntry[] => {
+    if (!parsedQuery || bucket.length <= 1) return bucket.map(x => x.item);
+    return bucket.sort((a, b) => b.score - a.score || a.idx - b.idx).map(x => x.item);
   };
 
   return {

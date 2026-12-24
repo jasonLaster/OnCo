@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { compactSearchId, expandQueryVariants, normalizeSearchText } from "./landingSearch";
 import {
   STATUS_LABELS,
   buildTrialSpecFeedbackDraft,
@@ -12,7 +15,9 @@ import {
   formatTrialPhase,
   hasProtocolSpecFilter,
   parseTrialSpecsParams,
+  trialQueryMatchScore,
   type TrialSpecIndexEntry,
+  type TrialSpecIndexPayload,
 } from "./trialSpecsModel";
 
 const CANCER_LABELS = {
@@ -266,4 +271,174 @@ describe("trialSpecsModel clinical safety and filtering", () => {
     expect(STATUS_LABELS.negative).toBe("Negative");
     expect(STATUS_LABELS.mixed).toBe("Mixed");
   });
+
+  it("isolates lazy normalized cache across distinct cancerLabels maps and distinct label/name fields", () => {
+    const entry: TrialSpecIndexEntry = {
+      ...sampleEntries[0]!,
+      id: "custom-label-diff",
+      label: "ALPHA-1",
+      name: "Distinct protocol title mentioning pembrolizumab",
+      cancers: ["rare-code"],
+    };
+
+    const labelsA = { "rare-code": "Melanoma" };
+    const labelsB = { "rare-code": "Glioblastoma" };
+
+    expect(trialQueryMatchScore(entry, "pembrolizumab", labelsA)).toBe(650);
+    expect(trialQueryMatchScore(entry, "melanoma", labelsA)).toBeGreaterThan(0);
+    expect(trialQueryMatchScore(entry, "glioblastoma", labelsA)).toBe(0);
+    expect(trialQueryMatchScore(entry, "glioblastoma", labelsB)).toBeGreaterThan(0);
+    expect(trialQueryMatchScore(entry, "melanoma", labelsB)).toBe(0);
+  });
+
+  it("matches the uncached reference scorer identically across all 7,287 corpus entries for a broad query set", () => {
+    const referenceTrialQueryMatchScore = (
+      entry: TrialSpecIndexEntry,
+      rawQuery: string,
+      cancerLabels: Record<string, string>,
+    ): number => {
+      const trimmed = rawQuery.trim();
+      if (!trimmed) return 1;
+      const variants = expandQueryVariants(trimmed);
+      const qCompact = compactSearchId(trimmed);
+      if (variants.length === 0 && !qCompact) return 1;
+
+      const labelNorm = normalizeSearchText(entry.label);
+      const labelCompact = compactSearchId(entry.label);
+      const idCompact = compactSearchId(entry.id);
+      const nctCompact = entry.nct ? compactSearchId(entry.nct) : "";
+      const pmidCompact = entry.pmid ? compactSearchId(entry.pmid) : "";
+      const nameNorm = normalizeSearchText(entry.name);
+
+      if (qCompact.length >= 2) {
+        if (
+          idCompact === qCompact ||
+          labelCompact === qCompact ||
+          (nctCompact && nctCompact === qCompact) ||
+          (pmidCompact && pmidCompact === qCompact)
+        ) {
+          return 1000;
+        }
+        if (
+          qCompact.length >= 3 &&
+          (labelCompact.startsWith(qCompact) ||
+            idCompact.startsWith(qCompact) ||
+            (nctCompact && nctCompact.startsWith(qCompact)))
+        ) {
+          return 850;
+        }
+      }
+
+      const haystackNorm = normalizeSearchText(
+        [
+          entry.label,
+          entry.name,
+          entry.id,
+          entry.nct ?? "",
+          entry.pmid ?? "",
+          ...entry.cancers.map(c => cancerLabels[c] ?? c),
+          ...(entry.bm?.map(([m]) => m) ?? []),
+          ...(entry.st ?? []),
+        ].join(" "),
+      );
+      const haystackCompact = compactSearchId(haystackNorm);
+
+      let best = 0;
+      for (let vi = 0; vi < variants.length; vi++) {
+        const vNorm = variants[vi]!;
+        const vCompact = compactSearchId(vNorm);
+        const penalty = vi === 0 ? 0 : 15;
+        if (labelNorm === vNorm) {
+          best = Math.max(best, 980 - penalty);
+          continue;
+        }
+        if (labelNorm.includes(vNorm)) {
+          best = Math.max(best, 800 - penalty);
+          continue;
+        }
+        if (nameNorm.includes(vNorm)) {
+          best = Math.max(best, 650 - penalty);
+          continue;
+        }
+        if (vCompact.length >= 4 && haystackCompact.includes(vCompact)) {
+          best = Math.max(best, 600 - penalty);
+          continue;
+        }
+        const tokens = vNorm.split(" ").filter(Boolean);
+        if (
+          tokens.length > 0 &&
+          tokens.every(tok => haystackNorm.includes(tok) || (tok.length >= 4 && haystackCompact.includes(tok)))
+        ) {
+          best = Math.max(best, 480 - penalty);
+        }
+      }
+      return best;
+    };
+
+    const indexPath = resolve(import.meta.dirname, "../../public/data/trial-specs-index.json");
+    const payload = JSON.parse(readFileSync(indexPath, "utf8")) as TrialSpecIndexPayload;
+    expect(payload.entries.length).toBeGreaterThan(7000);
+
+    const queries = [
+      // Report's six + empty
+      "",
+      "breast",
+      "pembrolizumab",
+      "nsclc",
+      "her2",
+      "tnbc",
+      "nct02954874",
+      // Whitespace / punctuation-only
+      "   ",
+      "---",
+      // Multi-word
+      "triple negative breast cancer",
+      "egfr exon 19",
+      // Synonyms / brand names / British spelling
+      "keytruda",
+      "enhertu",
+      "pd-l1",
+      "tumour",
+      // Punctuation / case / IDs
+      "KEYNOTE-522",
+      "keynote522",
+      "NCT 02954874",
+      "32101663",
+    ];
+
+    for (const q of queries) {
+      const state = parseTrialSpecsParams(new URLSearchParams(q ? { q } : {}));
+      const actual = filterAndCountTrialSpecs(payload.entries, state, payload.cancerLabels);
+
+      // Verify exact score parity on every entry and exact ranked IDs
+      const expectedScored: { id: string; score: number; idx: number; bucket: number }[] = [];
+      for (let idx = 0; idx < payload.entries.length; idx++) {
+        const entry = payload.entries[idx]!;
+        const refScore = referenceTrialQueryMatchScore(entry, q, payload.cancerLabels);
+        const optScore = trialQueryMatchScore(entry, q, payload.cancerLabels);
+        if (optScore !== refScore) {
+          expect(optScore, `score mismatch for q=${JSON.stringify(q)} id=${entry.id}`).toBe(refScore);
+        }
+        if (!q.trim() || refScore > 0) {
+          expectedScored.push({
+            id: entry.id,
+            score: refScore,
+            idx,
+            bucket: entry.ss ? 3 : 0,
+          });
+        }
+      }
+
+      if (q.trim()) {
+        expectedScored.sort((a, b) => a.bucket - b.bucket || b.score - a.score || a.idx - b.idx);
+      } else {
+        expectedScored.sort((a, b) => a.bucket - b.bucket || a.idx - b.idx);
+      }
+
+      expect(actual.items.map(i => i.entry.id), `order/match mismatch for q=${JSON.stringify(q)}`).toEqual(
+        expectedScored.map(e => e.id),
+      );
+      expect(actual.matchedCount + actual.noSpecShownCount).toBe(expectedScored.length);
+    }
+  }, 20_000);
 });

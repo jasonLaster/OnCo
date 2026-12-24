@@ -116,7 +116,15 @@ const PHASE3_WITHOUT_NCT = new Set(["abc-02", "bilcap", "cadance-304", "circulat
   "start-a", "fast-trial",
   // Pre-registration era phase 3 trials (1980s-1990s): EORTC/MRC 3 vs 4 BEP (1995-1998), GETUG T93BP (1993-1998),
   // INT-0133 osteosarcoma (1993-1997), Intergroup 0099 nasopharyngeal (1989-1995), and UKCCCR ACT I anal cancer (1987-1994).
-  "eortc-mrc-bep-three-versus-four", "getug-t93bp", "int-0133", "intergroup-0099", "ukcccr-act-i"]);
+  "eortc-mrc-bep-three-versus-four", "getug-t93bp", "int-0133", "intergroup-0099", "ukcccr-act-i",
+  // Non-NCT, pooled, review, or secondary-analysis trial-pmid records whose parent trial already holds the NCT:
+  // FFCD 0301 (trial-pmid-20947887, recruited 2003-2006) has no ClinicalTrials.gov entry; trial-pmid-20820870 is a
+  // genomic secondary analysis of pre-registration EORTC 26951 (above); trial-pmid-23252768 pools two BF-200 ALA
+  // phase 3 trials (no single NCT); trial-pmid-24002601 is a review of subcutaneous rituximab/trastuzumab trials.
+  // The remaining five are secondary/subgroup or duplicate-ingest records whose primary NCT is already held by
+  // another trial record (nct00316927, mpact/NCT00844649, nct00689936/FIRST, nct00004205/BIG 1-98, extreme/NCT00122460).
+  "trial-pmid-20947887", "trial-pmid-20820870", "trial-pmid-23252768", "trial-pmid-24002601",
+  "trial-pmid-21285990", "trial-pmid-26802160", "trial-pmid-28106903", "trial-pmid-17912636", "trial-pmid-20335368"]);
 
 /** Standard-of-care rows whose approach is surgery or observation, with no product to reference. */
 const SOC_ROWS_WITHOUT_REFS = new Set(["cholangiocarcinoma: Resectable", "dlbcl: Frontline", "endometrial: Early", "neuroendocrine: Localised", "ovarian: Platinum-sensitive relapse"]);

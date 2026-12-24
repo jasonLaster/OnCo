@@ -146,14 +146,6 @@ describe("Convex isolation", () => {
                 expect(ref).toBe("evals.detail");
               } else if (name === "Ingest.tsx") {
                 expect(["ingest.summary", "ingest.list"]).toContain(ref);
-              } else if (name === "evidence/LandingPage.tsx") {
-                expect(fn).toBe("useQuery");
-                if (ref?.startsWith("api.")) {
-                  subscriptions.add(ref.slice(4));
-                } else {
-                  expect(ref).toBe("evalsCatalogQuery");
-                  expect(source).toContain('("evals:catalog")');
-                }
               } else {
                 expect(ref).toMatch(/^api\.\w+$/);
                 subscriptions.add(ref!.slice(4));

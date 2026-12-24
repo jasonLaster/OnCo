@@ -317,7 +317,12 @@ export function buildPipelineRows(
               label: `automated check suites (${count(evalSummary.totalTests)} verified cases)`,
             },
           ]
-        : [],
+        : [
+            {
+              value: "Live suites",
+              label: "patient charts, reasoning & safety checks updated on /evals",
+            },
+          ],
       links: [
         { label: "Top-line comparisons", href: "/evals" },
         { label: "All clinical evals", href: "/evals?type=all" },

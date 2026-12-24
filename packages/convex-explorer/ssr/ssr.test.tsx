@@ -310,12 +310,18 @@ describe("SSR handler & renderer", () => {
     expect(payloadsDir.html).toContain("ADC payloads");
     expect(payloadsDir.html).toContain("DXd (deruxtecan)");
 
+    const homeQueries: string[] = [];
     const home = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/",
       template: TEMPLATE,
       convexUrl: "https://expert-gazelle-103.convex.cloud",
-      queryFn,
+      queryFn: async (path) => {
+        homeQueries.push(path);
+        return queryFn(path);
+      },
     });
+    expect(homeQueries).toEqual(["explorer:overview"]);
+    expect(homeQueries).not.toContain("evals:catalog");
     expect(home.status).toBe(200);
     expect(home.html).toContain("<title>OnCo · Total information dominance on cancer</title>");
     expect(home.html).toContain('rel="canonical" href="https://onco.jlast.io/"');
@@ -326,6 +332,8 @@ describe("SSR handler & renderer", () => {
     expect(home.html).toContain("direct claims");
     expect(home.html).toContain("everything knowable in oncology");
     expect(home.html).toContain("From papers to decisions.");
+    expect(home.html).toContain("Live suites");
+    expect(home.html).not.toContain("Live from Convex");
     expect(home.html).toContain("7,139");
     expect(home.html).toContain("/entities/papers?full=1");
     expect(home.html).toContain('href="/evals"');

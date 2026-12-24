@@ -123,12 +123,8 @@ export async function renderEvidenceSsr(opts: {
 
   try {
     if (route.view === "home") {
-      const [overview, evalCatalog] = await Promise.all([
-        query<OverviewData>("explorer:overview", {}),
-        query("evals:catalog", {}),
-      ]);
+      const overview = await query<OverviewData>("explorer:overview", {});
       record("overview", {}, overview);
-      record("evals:catalog", {}, evalCatalog);
       if (overview?.stats) fetchedPrimary = true;
       meta = {
         title: "OnCo · Total information dominance on cancer",

@@ -9,7 +9,6 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useQuery } from "convex/react";
-import { makeFunctionReference } from "convex/server";
 import {
   Activity,
   AlertTriangle,
@@ -62,7 +61,6 @@ import {
   WALKTHROUGH_ENDPOINTS,
   buildEntityGrid,
   buildPipelineRows,
-  type EvalSuiteSummary,
 } from "./landingModel";
 import {
   buildPrefetchEntityIdBatches,
@@ -76,9 +74,6 @@ import {
   type SearchBadgeIcon,
 } from "./landingSearch";
 import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
-import { useSsrFallback } from "./ssr";
-
-const evalsCatalogQuery = makeFunctionReference<"query", Record<string, never>, EvalSuiteSummary[]>("evals:catalog");
 
 const KIND_ICONS: Record<string, LucideIcon> = {
   cancer: Microscope,
@@ -1001,14 +996,9 @@ export function LandingPage({
   onNavigate: (to: string) => void;
 }) {
   const stats = overview?.stats ?? null;
-  const liveEvals = useQuery(evalsCatalogQuery, {});
-  const evalCatalog = useSsrFallback(liveEvals, "evals:catalog", {});
 
   const entityGrid = useMemo(() => buildEntityGrid(stats), [stats]);
-  const pipelineRows = useMemo(
-    () => buildPipelineRows(stats, null, evalCatalog),
-    [stats, evalCatalog],
-  );
+  const pipelineRows = useMemo(() => buildPipelineRows(stats), [stats]);
 
   const publishedSeq = overview?.tip.published ?? stats?.editionSeq ?? null;
   const problemCounts = useMemo(() => {

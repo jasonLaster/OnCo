@@ -224,6 +224,29 @@ describe("Explorer read-budget & route-contract guardrails", () => {
         expect(argText).toContain('"skip"');
       }
     });
+
+    it("never subscribes to or prefetches evals:catalog on Landing (/) or / SSR", () => {
+      const html = renderToStaticMarkup(<LandingPage overview={SAMPLE_OVERVIEW} onNavigate={() => {}} />);
+
+      // Every useQuery call on initial LandingPage mount must be skipped (0 live Convex reads on /).
+      expect(mockUseQuery.mock.calls.length).toBeGreaterThan(0);
+      for (const [, args] of mockUseQuery.mock.calls) {
+        expect(args).toBe("skip");
+      }
+
+      // Evals pipeline row stays informative and linked to /evals without showing a loading placeholder.
+      expect(html).toContain('href="/evals"');
+      expect(html).toContain("Live suites");
+      expect(html).not.toContain("Live from Convex");
+
+      // Static source guardrails: neither LandingPage.tsx nor ssr/render.tsx may reference evals:catalog.
+      const landingSource = readRel("./LandingPage.tsx");
+      expect(landingSource).not.toContain("evals:catalog");
+      expect(landingSource).not.toContain("evalsCatalogQuery");
+
+      const ssrSource = readRel("../../ssr/render.tsx");
+      expect(ssrSource).not.toContain("evals:catalog");
+    });
   });
 
   describe("/entities/trials & /trials zero-extra-read guardrails", () => {

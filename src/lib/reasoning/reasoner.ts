@@ -2,7 +2,8 @@ import { isReasoningEligibleResult, type PaperResult } from "@/lib/paper-result"
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { armsOf, compositionParts, standingForSafetyCategory, type SafetyPricedInBenefit, type SafetyProfile, type SafetyProfileCategory, type SafetyProfileSource } from "./argument-schema";
 import { evaluateRule, type Criterion, type Rule, type Trust } from "./criterion";
-import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
+import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type RuledOutReason } from "./decision";
+export type { RuledOutReason } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
 import { cancerRelation, dimensionRelation, normalizeSituation, situationDimensions, within, type Dimension, type DimensionGap, type Situation } from "./situation";
@@ -587,6 +588,8 @@ export type OptionComparison = {
   eligibility: OptionEvaluation["eligibility"];
   missingDimensions: MissingDimension[];
   eligibilityGaps: DimensionGap[];
+  /** Clear, traceable reasons why this option was ruled out when `eligibility === "ineligible"` (empty otherwise). */
+  ruledOutReasons: RuledOutReason[];
   for: GradedArgument[];
   against: GradedArgument[];
   /** Advisory only, in the order of the arguments on each side. Never used to score an option. */
@@ -904,7 +907,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       : o.eligibility === "undetermined" ? "undetermined"
         : benefitVerdict;
     return {
-      id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
+      id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps, ruledOutReasons: o.ruledOutReasons,
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
       transferability: { for: forArgs.map(advisory), against: against.map(advisory) },
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),

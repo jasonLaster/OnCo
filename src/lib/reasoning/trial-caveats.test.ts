@@ -90,14 +90,34 @@ function graphWithTrialRules(rules: readonly Rule[]): ArgumentGraph {
 }
 
 describe("Q2 trial entry-rule caveats", () => {
-  it("surfaces APHINITY aphinity-reg-12 as a caveat on ypN0 without removing opt-her2-hp-continuation", () => {
+  it("does not fire APHINITY aphinity-reg-12 on post-neoadjuvant ypN0, but fires on primary-surgery or baseline cN0 without removing the option", () => {
     const model = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
     const baseGraph = argumentGraph();
     const withRules = graphWithTrialRules([APHINITY_NODE_NEG_RULE]);
 
-    const ypn0Patient: Situation = { ...model.situation, residualNodes: ["ypn0"] };
-    const before = baseGraph.compareOptions(model, ypn0Patient);
-    const after = withRules.compareOptions(model, ypn0Patient);
+    // Post-neoadjuvant ypN0 (node-positive at diagnosis, e.g. cN1 -> ypN0, or unstated baseline nodes)
+    // must NOT trigger APHINITY's primary-surgery node-negative exclusion.
+    const ypn0BaselinePos: Situation = {
+      ...model.situation,
+      phase: ["post-neoadjuvant"],
+      baselineNodalStatus: ["cN1"],
+      residualNodes: ["ypn0"],
+      axillaryNodes: ["none"],
+    };
+    expect(withRules.compareOptions(model, ypn0BaselinePos).options.find(o => o.id === "opt-her2-hp-continuation")!.trialCaveats).toEqual([]);
+
+    const ypn0UnstatedBaseline: Situation = { ...model.situation, phase: ["post-neoadjuvant"], residualNodes: ["ypn0"] };
+    expect(withRules.compareOptions(model, ypn0UnstatedBaseline).options.find(o => o.id === "opt-her2-hp-continuation")!.trialCaveats).toEqual([]);
+
+    // Baseline node-negative at diagnosis (cN0) DOES fire aphinity-reg-12 without removing the option
+    const cn0Patient: Situation = {
+      ...model.situation,
+      phase: ["post-neoadjuvant"],
+      baselineNodalStatus: ["cN0"],
+      residualNodes: ["ypn0"],
+    };
+    const before = baseGraph.compareOptions(model, cn0Patient);
+    const after = withRules.compareOptions(model, cn0Patient);
 
     const optBefore = before.options.find(o => o.id === "opt-her2-hp-continuation")!;
     const optAfter = after.options.find(o => o.id === "opt-her2-hp-continuation")!;
@@ -122,14 +142,135 @@ describe("Q2 trial entry-rule caveats", () => {
     expect(caveat.reason).toContain("node-negative");
     expect(caveat.reason).not.toMatch(/[\u2013\u2014]/);
     expect(caveat.reason).not.toContain("axillaryNodes");
+    expect(caveat.reason).not.toContain("baselineNodalStatus");
     expect(caveat.reason).not.toContain("aphinity-reg-12");
 
-    // Node-positive or unknown residualNodes does not fire the caveat
+    // Primary-surgery node-negative (pN0) also fires aphinity-reg-12 cleanly
+    const primarySurgeryNodeNeg: Situation = {
+      ...model.situation,
+      phase: ["adjuvant-after-primary-surgery"],
+      axillaryNodes: ["none"],
+    };
+    const primaryRes = withRules.compareOptions(model, primarySurgeryNodeNeg).options.find(o => o.id === "opt-her2-hp-continuation")!;
+    expect(primaryRes.trialCaveats.map(c => c.ruleId)).toEqual(["aphinity-reg-12"]);
+    expect(primaryRes.trialCaveats[0]!.reason).toBe("Trial excluded node-negative disease; the stated situation is node-negative.");
+
+    // Node-positive or unknown nodes does not fire the caveat
     const ypnPos = withRules.compareOptions(model, { ...model.situation, residualNodes: ["ypn-positive"] });
     expect(ypnPos.options.find(o => o.id === "opt-her2-hp-continuation")!.trialCaveats).toEqual([]);
 
     const unknownNodes = withRules.compareOptions(model, model.situation);
     expect(unknownNodes.options.find(o => o.id === "opt-her2-hp-continuation")!.trialCaveats).toEqual([]);
+  });
+
+  it("splits combined KEYNOTE-024/189 CNS rule into NCT02142738 (untreated) and NCT02578680 (known active) with distinct provenance", () => {
+    const model = decisionModels.find(m => m.id === "metastatic-nsclc-1l-decision")!;
+    const g = argumentGraph();
+
+    const activeUntreated: Situation = {
+      ...model.situation,
+      phase: ["metastatic-first-line"],
+      driverAlteration: ["no-egfr-alk"],
+      pdl1TumourCells: ["50-or-more"],
+      cnsMetastasisStatus: ["active-untreated"],
+    };
+    const resUntreated = g.compareOptions(model, activeUntreated);
+    const kn024Opt = resUntreated.options.find(o => o.id === "opt-mnsclc-pembrolizumab")!;
+    const kn189Opt = resUntreated.options.find(o => o.id === "opt-mnsclc-keynote-189")!;
+
+    const kn024Cns = kn024Opt.trialCaveats.find(c => c.ruleId === "keynote-024-reg-19");
+    expect(kn024Cns).toBeDefined();
+    expect(kn024Cns!.trialId).toBe("keynote-024");
+    expect(kn024Cns!.trialLabel).toBe("KEYNOTE-024");
+    expect(kn024Cns!.source.kind === "registry" ? kn024Cns!.source.ref : "").toBe("NCT02142738");
+    expect(kn024Cns!.source.kind === "registry" ? kn024Cns!.source.quote : "").toBe(
+      "* Has untreated central nervous system (CNS) metastases and/or carcinomatous meningitis",
+    );
+    expect(kn024Opt.trialCaveats.some(c => c.ruleId === "keynote-189-reg-20" || c.ruleId === "keynote-024-189-reg-19")).toBe(false);
+
+    const kn189Cns = kn189Opt.trialCaveats.find(c => c.ruleId === "keynote-189-reg-20");
+    expect(kn189Cns).toBeDefined();
+    expect(kn189Cns!.trialId).toBe("keynote-189");
+    expect(kn189Cns!.trialLabel).toBe("KEYNOTE-189");
+    expect(kn189Cns!.source.kind === "registry" ? kn189Cns!.source.ref : "").toBe("NCT02578680");
+    expect(kn189Cns!.source.kind === "registry" ? kn189Cns!.source.quote : "").toBe(
+      "* Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis.",
+    );
+    expect(kn189Opt.trialCaveats.some(c => c.ruleId === "keynote-024-reg-19" || c.ruleId === "keynote-024-189-reg-19")).toBe(false);
+
+    // Treated-but-progressing ("active-progressing") triggers KEYNOTE-189 ("known active") but NOT KEYNOTE-024 ("untreated")
+    const activeProgressing = g.compareOptions(model, { ...activeUntreated, cnsMetastasisStatus: ["active-progressing"] });
+    expect(activeProgressing.options.find(o => o.id === "opt-mnsclc-keynote-189")!.trialCaveats.some(c => c.ruleId === "keynote-189-reg-20")).toBe(true);
+    expect(activeProgressing.options.find(o => o.id === "opt-mnsclc-pembrolizumab")!.trialCaveats.some(c => c.ruleId === "keynote-024-reg-19")).toBe(false);
+
+    // Stable treated CNS metastases trigger neither rule
+    const stableTreated = g.compareOptions(model, { ...activeUntreated, cnsMetastasisStatus: ["stable-treated"] });
+    expect(stableTreated.options.find(o => o.id === "opt-mnsclc-pembrolizumab")!.trialCaveats.some(c => c.ruleId === "keynote-024-reg-19")).toBe(false);
+    expect(stableTreated.options.find(o => o.id === "opt-mnsclc-keynote-189")!.trialCaveats.some(c => c.ruleId === "keynote-189-reg-20")).toBe(false);
+
+    // Compiled cards also carry only their own trial's CNS rule
+    const compiled = compileDecisionReport(g, model, "metastatic-nsclc");
+    const card024 = compiled.cards.find(c => c.optionId === "opt-mnsclc-pembrolizumab")!;
+    const card189 = compiled.cards.find(c => c.optionId === "opt-mnsclc-keynote-189")!;
+    expect(card024.trialRules?.some(r => r.id === "keynote-024-reg-19")).toBe(true);
+    expect(card024.trialRules?.some(r => r.id === "keynote-189-reg-20" || r.id === "keynote-024-189-reg-19")).toBe(false);
+    expect(card189.trialRules?.some(r => r.id === "keynote-189-reg-20")).toBe(true);
+    expect(card189.trialRules?.some(r => r.id === "keynote-024-reg-19" || r.id === "keynote-024-189-reg-19")).toBe(false);
+  });
+
+  it("surfaces traceable ruledOutReasons on HIMALAYA (hcc-stride) for recent variceal bleed and VP4 thrombosis", async () => {
+    const { projectChartToPatient } = await import("./trial-eligibility");
+    const model = decisionModels.find(m => m.id === "hcc-treatment-decision")!;
+    const g = argumentGraph();
+
+    const hccChart = {
+      id: "hcc-bleeding-unit",
+      situation: {
+        cancer: "hcc",
+        hccSetting: ["unresectable-first-line"],
+        childPugh: ["a"],
+        performanceStatus: ["0-1"],
+        hccVarices: ["recent-variceal-bleed"],
+        hccGiBleeding: ["over-28-days-to-six-months"],
+        varicesBleedingRisk: ["untreated-high-risk-or-recent-bleed"],
+      } satisfies Situation,
+      facts: [
+        {
+          id: "f7",
+          kind: "text" as const,
+          schemaGap: "hcc-portal-vein-thrombosis-vp4",
+          value: "Main portal vein tumor thrombosis (VP4)",
+          quote: "Final multiphasic CT addendum upgrades this to main portal vein tumor thrombosis (VP4).",
+          status: "live" as const,
+        },
+        {
+          id: "f10",
+          kind: "dimension" as const,
+          dimension: "hccGiBleeding",
+          values: ["over-28-days-to-six-months"],
+          quote: "Hospitalized four months ago for bleeding esophageal varices treated acutely.",
+          status: "live" as const,
+        },
+      ],
+    };
+
+    const pt = projectChartToPatient(hccChart, g.cancerParents);
+    const cmp = g.compareOptions(model, hccChart.situation, { patientFacts: pt });
+    const stride = cmp.options.find(o => o.id === "hcc-stride")!;
+    expect(stride.eligibility).toBe("ineligible");
+    expect(stride.ruledOutReasons.length).toBeGreaterThanOrEqual(3);
+    expect(stride.ruledOutReasons.some(r => r.kind === "situation-mismatch" && r.dimension === "hccGiBleeding")).toBe(true);
+    expect(stride.ruledOutReasons.some(r => r.kind === "trial-entry-rule" && r.ruleId === "himalaya-reg-8")).toBe(true);
+    expect(stride.ruledOutReasons.some(r => r.kind === "trial-entry-rule" && r.ruleId === "himalaya-reg-9")).toBe(true);
+    const vp4Reason = stride.ruledOutReasons.find(r => r.ruleId === "himalaya-reg-8")!;
+    expect(vp4Reason.trialLabel).toBe("HIMALAYA");
+    expect(vp4Reason.source?.kind === "registry" ? vp4Reason.source.ref : "").toBe("NCT03298451");
+    expect(vp4Reason.chartQuotes).toContain("Final multiphasic CT addendum upgrades this to main portal vein tumor thrombosis (VP4).");
+
+    // Applying options carry empty ruledOutReasons
+    const lenvatinib = cmp.options.find(o => o.id === "hcc-lenvatinib")!;
+    expect(lenvatinib.eligibility).toBe("applies");
+    expect(lenvatinib.ruledOutReasons).toEqual([]);
   });
 
   it("surfaces ECOG 0 to 1 caveats on metastatic-nsclc-1l-decision for ECOG 2 without removing options", () => {
@@ -168,23 +309,28 @@ describe("Q2 trial entry-rule caveats", () => {
 
   it("never fires quoted, inferred, rejected, permitted, or unmatched non-all reach rules as caveats", () => {
     const model = decisionModels.find(m => m.id === "her2-residual-adjuvant-decision")!;
-    const ypn0Patient: Situation = { ...model.situation, residualNodes: ["ypn0"] };
+    const cn0Patient: Situation = { ...model.situation, phase: ["post-neoadjuvant"], baselineNodalStatus: ["cN0"] };
 
     const nonConstrainingRules: Rule[] = [
       { ...APHINITY_NODE_NEG_RULE, id: "aphinity-quoted", trust: "quoted" },
       { ...APHINITY_NODE_NEG_RULE, id: "aphinity-inferred", trust: "inferred" },
       { ...APHINITY_NODE_NEG_RULE, id: "aphinity-rejected", trust: "rejected" },
       { ...APHINITY_NODE_NEG_RULE, id: "aphinity-permitted", statedAs: "permitted" },
-      { ...APHINITY_NODE_NEG_RULE, id: "aphinity-cohort-reach", reach: { kind: "cohort", text: "Cohort B" } },
+      {
+        ...APHINITY_NODE_NEG_RULE,
+        id: "aphinity-cohort-reach",
+        criterion: { not: { atom: "dimension", dimension: "baselineNodalStatus", values: ["cN0"] } },
+        reach: { kind: "cohort", text: "Cohort B" },
+      },
     ];
 
     const g = graphWithTrialRules(nonConstrainingRules);
-    const cmp = g.compareOptions(model, ypn0Patient);
+    const cmp = g.compareOptions(model, cn0Patient);
     const opt = cmp.options.find(o => o.id === "opt-her2-hp-continuation")!;
     expect(opt.trialCaveats).toEqual([]);
 
     // When cohort reach matches explicitly, the checked cohort rule does fire
-    const matchedReach = g.compareOptions(model, ypn0Patient, {
+    const matchedReach = g.compareOptions(model, cn0Patient, {
       patientFacts: { facts: {}, reach: { cohort: "Cohort B" } },
     });
     const optMatched = matchedReach.options.find(o => o.id === "opt-her2-hp-continuation")!;

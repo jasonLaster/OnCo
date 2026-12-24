@@ -7,6 +7,7 @@ import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparis
 import type { ClaimKindName, DefeaterKindName, GradeDomainName, ReasoningTier } from "./reasoning-labels";
 import { REASONING_TIERS } from "./reasoning-labels";
 import { describeSituation, situationBranches, type Situation } from "./situation";
+import { resolveCohortTrialIds } from "./trial-eligibility";
 import { trialsOfResult } from "./trial-outcomes";
 
 /**
@@ -253,7 +254,25 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
     for (const a of [...argumentsFor, ...argumentsAgainst]) tiers[a.tier]++;
     const trialRules: Rule[] = [];
     if (g.trialRules.size > 0) {
-      const linkedTrials = uniq(argumentsFor.flatMap(a => (g.claims.has(a.claim) ? projectClaim(g, a.claim).trials : []))).sort();
+      const linkedTrialSet = new Set<string>();
+      for (const a of argumentsFor) {
+        const claim = g.claims.get(a.claim);
+        if (!claim) continue;
+        for (const t of projectClaim(g, a.claim).trials) linkedTrialSet.add(t);
+        for (const line of claim.evidence) {
+          if (!line.result) continue;
+          const cohort = (g.results.get(line.result)?.result as { cohort?: string } | undefined)?.cohort;
+          if (!cohort) continue;
+          const chain = g.cohortChain(cohort);
+          for (const cId of chain) {
+            const tId = g.cohorts.get(cId)?.trial;
+            if (tId) {
+              for (const resolvedId of resolveCohortTrialIds(chain, tId)) linkedTrialSet.add(resolvedId);
+            }
+          }
+        }
+      }
+      const linkedTrials = [...linkedTrialSet].sort();
       const seenRuleIds = new Set<string>();
       for (const trialId of linkedTrials) {
         for (const r of g.trialRulesFor(trialId)) {

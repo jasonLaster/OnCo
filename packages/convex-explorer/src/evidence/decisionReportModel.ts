@@ -742,21 +742,28 @@ export function evaluateCardAgainstFilters(
 const DOUBT_DIMENSION_LABELS: Record<string, string> = {
   adjuvantImmunotherapy: "adjuvant immunotherapy",
   axillaryNodes: "axillary lymph nodes",
+  baselineNodalStatus: "baseline nodal status",
   boneSarcomaSetting: "bone sarcoma setting",
+  childPugh: "Child-Pugh liver function",
   clinicalStage: "clinical stage",
   cllLine: "CLL treatment line",
   cllPriorTargeted: "prior targeted therapy",
   cupCourse: "disease course",
   gallbladderT: "gallbladder tumour stage",
   gtnSetting: "gestational trophoblastic neoplasia risk group",
+  hccGiBleeding: "GI bleeding history",
+  hccSetting: "HCC treatment setting",
+  hccVarices: "esophageal varices status",
   mesoCheckpointHistory: "prior checkpoint therapy",
   neoadjuvantHer2Therapy: "neoadjuvant HER2 therapy",
   neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
   osteosarcomaMtpGroup: "osteosarcoma treatment group",
   penileSetting: "penile cancer setting",
   performanceStatus: "performance status",
+  phase: "treatment phase",
   residualNodes: "residual lymph nodes",
   thymicHistology: "thymic tumour histology",
+  varicesBleedingRisk: "variceal bleeding risk",
 };
 
 const QUANTITY_LABELS: Record<string, string> = {
@@ -779,19 +786,19 @@ const KNOWN_TRIAL_LABELS: Record<string, string> = {
   "checkmate-9la": "CheckMate 9LA",
   "checkmate-227": "CheckMate 227",
   "destiny-breast05": "DESTINY-Breast05",
+  himalaya: "HIMALAYA",
+  imbrave150: "IMbrave150",
+  "keynote-024": "KEYNOTE-024",
   "keynote-024-189": "KEYNOTE-024 / KEYNOTE-189",
+  "keynote-189": "KEYNOTE-189",
   "keynote-407": "KEYNOTE-407",
+  reflect: "REFLECT",
 };
 
 const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
   "0-1": [0, 1],
   "2": [2, 2],
   "3-4": [3, 4],
-};
-
-const RESIDUAL_NODES_TO_AXILLARY: Record<string, readonly string[]> = {
-  ypn0: ["none"],
-  "ypn-positive": ["1-3", "4-or-more"],
 };
 
 function formatTrialLabel(trialId: string): string {
@@ -863,21 +870,8 @@ function buildClientFacts(
     }
   }
 
-  if (dimensions.residualNodes?.length && !dimensions.axillaryNodes) {
-    const mapped = new Set<string>();
-    let allMapped = true;
-    for (const v of dimensions.residualNodes) {
-      const targets = RESIDUAL_NODES_TO_AXILLARY[v];
-      if (!targets) {
-        allMapped = false;
-        break;
-      }
-      for (const t of targets) mapped.add(t);
-    }
-    if (allMapped && mapped.size > 0) {
-      dimensions.axillaryNodes = [...mapped];
-    }
-  }
+  // Post-neoadjuvant `residualNodes` (ypN0 / ypN+) is intentionally not collapsed into primary-surgery
+  // `axillaryNodes`: a baseline node-positive tumor clearing to ypN0 is not node-negative at diagnosis.
 
   return { dimensions, numbers };
 }
@@ -996,12 +990,22 @@ function formatTrialCaveatExplanation(
   facts: ClientFacts,
 ): string {
   const parts: string[] = [];
+  const hasPrimaryNodeNegWitness = atoms.some(
+    a => a.atom === "dimension" && a.dimension === "axillaryNodes" && a.values.length === 1 && a.values[0] === "none",
+  );
   for (const atom of atoms) {
     if (atom.atom === "dimension") {
       const vals = facts.dimensions[atom.dimension];
       if (!vals?.length) continue;
       if (atom.dimension === "axillaryNodes" && atom.values.length === 1 && atom.values[0] === "none" && vals.includes("none")) {
         parts.push("Trial excluded node-negative disease; the stated situation is node-negative.");
+        continue;
+      }
+      if (atom.dimension === "baselineNodalStatus" && atom.values.length === 1 && atom.values[0] === "cN0" && vals.includes("cN0")) {
+        parts.push("Trial excluded node-negative disease at diagnosis; the stated baseline nodal status is cN0.");
+        continue;
+      }
+      if (hasPrimaryNodeNegWitness && atom.dimension === "phase" && atom.values.includes("post-neoadjuvant") && !vals.includes("post-neoadjuvant")) {
         continue;
       }
       const dim = formatDoubtDimension(atom.dimension);
@@ -1113,6 +1117,72 @@ export function evaluateCardTrialCaveats(
   }
 
   return [...byRuleId.values()];
+}
+
+export type CardIneligibilityReason = {
+  kind: "situation-mismatch" | "trial-entry-rule";
+  reason: string;
+  trialLabel?: string;
+  quote?: string;
+};
+
+/**
+ * Explain why an option card was ruled out (`ineligible`) under the active situation filters,
+ * surfacing the minimum set of contradicting situation dimensions plus any failing checked trial caveats.
+ */
+export function explainCardIneligibility(
+  card: DecisionCardRow,
+  questions: DecisionSituationQuestion[],
+  answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+): CardIneligibilityReason[] {
+  const activeDims: Record<string, string[]> = {};
+  for (const q of questions) {
+    const val = answers[q.id];
+    if (!val || val === q.unknownValue) continue;
+    const opt = q.options.find(o => o.value === val);
+    if (!opt?.set) continue;
+    for (const [dim, vals] of Object.entries(opt.set)) {
+      activeDims[dim] = vals;
+    }
+  }
+
+  let bestMismatches: Array<{ dim: string; allowed: string[]; chosen: string[] }> | null = null;
+  for (const branch of card.branches) {
+    const mismatches: Array<{ dim: string; allowed: string[]; chosen: string[] }> = [];
+    for (const [dim, allowed] of Object.entries(branch)) {
+      if (dim === "cancer" || !Array.isArray(allowed)) continue;
+      const chosen = activeDims[dim];
+      if (!chosen?.length) continue;
+      if (!chosen.some(v => allowed.includes(v))) {
+        mismatches.push({ dim, allowed, chosen });
+      }
+    }
+    if (mismatches.length === 0) return [];
+    if (!bestMismatches || mismatches.length < bestMismatches.length) {
+      bestMismatches = mismatches;
+    }
+  }
+
+  const reasons: CardIneligibilityReason[] = [];
+  for (const m of bestMismatches ?? []) {
+    const dimLabel = formatDoubtDimension(m.dim);
+    reasons.push({
+      kind: "situation-mismatch",
+      reason: `Option requires ${dimLabel} to be ${formatDoubtValues(m.allowed)}; the stated situation is ${formatDoubtValues(m.chosen)}.`,
+    });
+  }
+
+  for (const caveat of evaluateCardTrialCaveats(card, questions, answers, reportSituation)) {
+    reasons.push({
+      kind: "trial-entry-rule",
+      reason: caveat.reason,
+      trialLabel: caveat.trialLabel,
+      ...("quote" in caveat.source ? { quote: caveat.source.quote } : {}),
+    });
+  }
+
+  return reasons;
 }
 
 export const OPTION_EXCLUSIONS_HEADING = "Would this trial have included you?";

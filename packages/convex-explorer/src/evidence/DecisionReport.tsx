@@ -28,6 +28,7 @@ import {
   evaluateCardDoubts,
   evaluateCardTolerability,
   evaluateCardTrialCaveats,
+  explainCardIneligibility,
   formatClaimCiteLabel,
   formatClinicalLabel,
   formatEvidenceFoundation,
@@ -913,6 +914,16 @@ export function DecisionReport({
     return report.cards.filter(c => eligibilityByOption.get(c.optionId) !== "ineligible");
   }, [report.cards, activeFilterCount, eligibilityByOption]);
 
+  const ruledOutCards = useMemo(() => {
+    if (!activeFilterCount) return [];
+    return report.cards
+      .filter(c => eligibilityByOption.get(c.optionId) === "ineligible")
+      .map(card => ({
+        card,
+        reasons: explainCardIneligibility(card, report.questions, answers, report.situation),
+      }));
+  }, [report.cards, report.questions, report.situation, answers, activeFilterCount, eligibilityByOption]);
+
   const activeOptionSet = useMemo(() => new Set(activeCards.map(c => c.optionId)), [activeCards]);
   const selectedCard = selectedOptionId ? cardById.get(selectedOptionId) ?? null : null;
 
@@ -1220,6 +1231,34 @@ export function DecisionReport({
             </div>
           </Fragment>
         ))
+      )}
+
+      {ruledOutCards.length > 0 && (
+        <details className="dr-ruled-out" data-testid="ruled-out-options">
+          <summary>
+            Ruled out for this situation ({ruledOutCards.length}{" "}
+            {ruledOutCards.length === 1 ? "option" : "options"})
+          </summary>
+          <ul className="dr-ruled-out-list">
+            {ruledOutCards.map(({ card, reasons }) => (
+              <li key={card.optionId} className="dr-ruled-out-item">
+                <strong>{card.shortName}</strong>
+                {card.studyLabel ? <span> · {card.studyLabel}</span> : null}
+                {reasons.length > 0 && (
+                  <ul>
+                    {reasons.map((r, idx) => (
+                      <li key={idx}>
+                        {r.trialLabel ? <span>{r.trialLabel}: </span> : null}
+                        {r.reason}
+                        {r.quote ? <small> (“{r.quote}”)</small> : null}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       {/* Visit conversation prompt */}

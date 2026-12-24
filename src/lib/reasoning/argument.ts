@@ -6,6 +6,7 @@ import {
 import { effectTimeText } from "@/lib/effect-time";
 import { isReasoningEligibleResult, numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { Rule } from "./criterion";
+import { normalizeTrialRule } from "./trial-eligibility";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { decisionGateFor } from "./decision-gate";
@@ -102,10 +103,19 @@ export function cancerParentsFrom(cancers: Iterable<{ id: string; parent?: strin
 /** Trial entry rules map from corpus trial records, keeping non-rejected trial rules keyed by trial id. */
 export function trialRulesFrom(trials: Iterable<{ id: string; entryRules?: readonly Rule[] }>): Map<string, Rule[]> {
   const out = new Map<string, Rule[]>();
+  const append = (trialId: string, rule: Rule) => {
+    const list = out.get(trialId);
+    if (list) list.push(rule);
+    else out.set(trialId, [rule]);
+  };
   for (const t of trials) {
     if (!t.entryRules?.length) continue;
-    const kept = t.entryRules.filter(r => r.subject.kind === "trial" && r.trust !== "rejected");
-    if (kept.length) out.set(t.id, kept);
+    for (const raw of t.entryRules) {
+      if (raw.subject.kind !== "trial" || raw.trust === "rejected") continue;
+      for (const normalized of normalizeTrialRule(raw)) {
+        append(normalized.subject.id, normalized);
+      }
+    }
   }
   return out;
 }
@@ -254,11 +264,13 @@ export class ArgumentGraph {
       this.trialRules = options.trialRules;
     } else {
       const byTrial = new Map<string, Rule[]>();
-      for (const r of options.trialRules) {
-        if (r.subject.kind !== "trial") continue;
-        const list = byTrial.get(r.subject.id);
-        if (list) list.push(r);
-        else byTrial.set(r.subject.id, [r]);
+      for (const raw of options.trialRules) {
+        if (raw.subject.kind !== "trial") continue;
+        for (const r of normalizeTrialRule(raw)) {
+          const list = byTrial.get(r.subject.id);
+          if (list) list.push(r);
+          else byTrial.set(r.subject.id, [r]);
+        }
       }
       this.trialRules = byTrial;
     }

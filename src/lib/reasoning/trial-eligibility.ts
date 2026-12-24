@@ -28,7 +28,7 @@ import {
   type Verdict,
 } from "./criterion";
 import { drugClassesOf, type PriorLine } from "./intervention";
-import { normalizeSituation, type AtomicValues, type Situation } from "./situation";
+import { cancerRelation, normalizeSituation, type AtomicValues, type DimensionGap, type Situation } from "./situation";
 
 export type ChartFact = {
   id?: string;
@@ -133,10 +133,159 @@ const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
   "3-4": [3, 4],
 };
 
-const RESIDUAL_NODES_TO_AXILLARY: Record<string, readonly string[]> = {
-  ypn0: ["none"],
-  "ypn-positive": ["1-3", "4-or-more"],
+const HCC_GI_BLEED_WITHIN_12_MONTHS = new Set([
+  "within-28-days",
+  "over-28-days-to-six-months",
+  "over-six-to-twelve-months",
+]);
+
+const HCC_VARICES_HIGH_RISK_OR_RECENT = new Set([
+  "recent-variceal-bleed",
+  "untreated-high-risk",
+]);
+
+const IMBRAVE150_VARICES_FINDING =
+  "untreated-or-incompletely-treated-esophageal-and-or-gastric-varices-with-bleeding-or-high-risk-for-bleeding";
+
+const INVESTIGATIONAL_AGENT_RE = /\b(?:investigational|experimental|placebo|blinded|study drug|clinical trial)\b/i;
+
+/**
+ * Verified registry CNS metastasis rules split from the legacy combined `keynote-024-189` trial entity:
+ * - KEYNOTE-024 (NCT02142738) excludes "untreated" CNS metastases and/or carcinomatous meningitis.
+ * - KEYNOTE-189 (NCT02578680) excludes "known active" CNS metastases and/or carcinomatous meningitis.
+ */
+export const KEYNOTE_024_CNS_RULE: Rule = {
+  id: "keynote-024-reg-19",
+  subject: { kind: "trial", id: "keynote-024" },
+  statedAs: "excluded",
+  criterion: {
+    not: {
+      any: [
+        { atom: "finding", finding: "untreated-cns-metastases", values: ["yes"] },
+        { atom: "finding", finding: "carcinomatous-meningitis", values: ["yes"] },
+      ],
+    },
+  },
+  reach: { kind: "all" },
+  source: {
+    kind: "registry",
+    ref: "NCT02142738",
+    path: "waves/wave01/in/keynote-024-189.json",
+    quote: "* Has untreated central nervous system (CNS) metastases and/or carcinomatous meningitis",
+    quoteSha256: "18c9a82dc2ddf6a7c92712b4ef165ae90f2d8172a8d76b19c609c8e76da2727a",
+  },
+  trust: "checked",
+  lost: [],
 };
+
+export const KEYNOTE_189_CNS_RULE: Rule = {
+  id: "keynote-189-reg-20",
+  subject: { kind: "trial", id: "keynote-189" },
+  statedAs: "excluded",
+  criterion: {
+    not: {
+      any: [
+        { atom: "finding", finding: "known-active-cns-metastases", values: ["yes"] },
+        { atom: "finding", finding: "carcinomatous-meningitis", values: ["yes"] },
+      ],
+    },
+  },
+  reach: { kind: "all" },
+  source: {
+    kind: "registry",
+    ref: "NCT02578680",
+    path: "clinicaltrials.gov/v2/studies/NCT02578680",
+    quote: "* Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis.",
+    quoteSha256: "d8e58ec7eb8a8ee60e6875d1b6704655f6eb60b7ce4df5a81a9284f6ea8e30cd",
+  },
+  trust: "checked",
+  lost: [],
+};
+
+function isSimpleAphinityNodeNegCriterion(criterion: Rule["criterion"]): boolean {
+  return (
+    "not" in criterion &&
+    "atom" in criterion.not &&
+    criterion.not.atom === "dimension" &&
+    criterion.not.dimension === "axillaryNodes" &&
+    criterion.not.values.length === 1 &&
+    criterion.not.values[0] === "none"
+  );
+}
+
+/**
+ * Normalize legacy persisted trial rules whose corpus encoding conflated distinct trials or
+ * clinical time points:
+ * 1. Split combined `keynote-024-189-reg-19` into separate verified KEYNOTE-024 (NCT02142738,
+ *    "untreated") and KEYNOTE-189 (NCT02578680, "known active") rules.
+ * 2. Guard APHINITY `aphinity-reg-12` ("* Any node-negative tumor", NCT01358877, primary-surgery
+ *    adjuvant trial) so post-neoadjuvant `ypN0` (after neoadjuvant therapy for baseline cN1/cN2-3
+ *    disease) does not trigger a false node-negative-at-diagnosis caveat, while still catching
+ *    primary-surgery node-negative tumors and baseline `cN0` disease.
+ */
+export function normalizeTrialRule(rule: Rule): Rule[] {
+  if (
+    rule.id === "keynote-024-189-reg-19" &&
+    rule.subject.kind === "trial" &&
+    rule.subject.id === "keynote-024-189" &&
+    rule.trust === "checked" &&
+    !rule.lost.length
+  ) {
+    return [KEYNOTE_024_CNS_RULE, KEYNOTE_189_CNS_RULE];
+  }
+  if (
+    rule.id === "aphinity-reg-12" &&
+    rule.subject.kind === "trial" &&
+    rule.subject.id === "aphinity" &&
+    isSimpleAphinityNodeNegCriterion(rule.criterion)
+  ) {
+    return [
+      {
+        ...rule,
+        criterion: {
+          not: {
+            any: [
+              {
+                all: [
+                  { atom: "dimension", dimension: "axillaryNodes", values: ["none"] },
+                  { not: { atom: "dimension", dimension: "phase", values: ["post-neoadjuvant"] } },
+                ],
+              },
+              { atom: "dimension", dimension: "baselineNodalStatus", values: ["cN0"] },
+            ],
+          },
+        },
+      },
+    ];
+  }
+  return [rule];
+}
+
+/**
+ * Resolve the trial rule key(s) for a cohort chain whose owning trial entity may combine two
+ * distinct trials (e.g., `keynote-024-189` owns both `keynote-024-itt` and `keynote-189-itt`).
+ * Keeps the legacy `keynote-024-189` key for shared unsplit rules (e.g., ECOG 0-1) alongside
+ * the cohort's specific subtrial key (`keynote-024` or `keynote-189`).
+ */
+export function resolveCohortTrialIds(cohortIds: readonly string[], trialId: string): string[] {
+  if (trialId !== "keynote-024-189") return [trialId];
+  const out = new Set<string>([trialId]);
+  for (const cid of cohortIds) {
+    const lc = cid.toLowerCase();
+    if (lc === "keynote-024-itt" || /^keynote-?024\b/.test(lc)) out.add("keynote-024");
+    if (lc === "keynote-189-itt" || /^keynote-?189\b/.test(lc) || /\bkn189\b/.test(lc)) out.add("keynote-189");
+  }
+  return [...out];
+}
+
+function isRccCancer(cancer: string, cancerParents?: ReadonlyMap<string, string>): boolean {
+  const rel = cancerRelation("rcc", cancer, cancerParents);
+  return rel === "match" || rel === "narrower";
+}
+
+function isNonInvestigationalSystemicTreatment(rawAgent: string, expandedAgents: readonly string[]): boolean {
+  return expandedAgents.includes("systemic-anticancer-therapy") && !INVESTIGATIONAL_AGENT_RE.test(rawAgent);
+}
 
 const CONTEXT_ATOM_KEYS: Readonly<Record<string, readonly [string, string]>> = {
   ageYears: ["ageYears", "years"],
@@ -155,6 +304,7 @@ const CONTEXT_ATOM_KEYS: Readonly<Record<string, readonly [string, string]>> = {
 const AUDITED_SCHEMA_GAP_FINDINGS: Readonly<Record<string, readonly { finding: string; values: string[] }[]>> = {
   "hcc-portal-vein-thrombosis-vp4": [
     { finding: "main-portal-branch-portal-vein-invasion-vp4", values: ["yes"] },
+    { finding: "main-portal-vein-tumor-thrombosis", values: ["yes"] },
   ],
 };
 
@@ -201,40 +351,62 @@ export function situationToPatient(
     }
   }
 
-  if (norm.residualNodes?.length && !facts.axillaryNodes) {
-    const mapped = new Set<string>();
-    let allMapped = true;
-    for (const v of norm.residualNodes) {
-      const targets = RESIDUAL_NODES_TO_AXILLARY[v];
-      if (!targets) {
-        allMapped = false;
-        break;
-      }
-      for (const t of targets) mapped.add(t);
-    }
-    if (allMapped && mapped.size > 0) {
-      facts.axillaryNodes = { values: [...mapped] };
-    }
-  }
+  // Post-neoadjuvant `residualNodes` (ypN0 / ypN+) is intentionally NOT mapped to primary-surgery
+  // `axillaryNodes`: a tumor that was node-positive at diagnosis (e.g. cN1) and cleared to ypN0
+  // after neoadjuvant therapy is not a node-negative tumor at diagnosis.
 
-  // Clinically exact situation-dimension -> finding/number bridges (never merging treated vs untreated)
+  // Clinically exact situation-dimension -> finding/number bridges (never merging treated vs untreated
+  // or active vs stable CNS metastases).
   if (norm.cnsMetastasisStatus?.length === 1) {
     const status = norm.cnsMetastasisStatus[0];
     if (status === "active-untreated") {
       facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("known-active-cns-metastases")] = { values: ["yes"] };
       facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["yes"] };
       facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["yes"] };
       facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
+    } else if (status === "active-progressing") {
+      facts["finding:" + canonicalFinding("known-active-cns-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
+    } else if (status === "leptomeningeal") {
+      facts["finding:" + canonicalFinding("carcinomatous-meningitis")] = { values: ["yes"] };
+      facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
     } else if (status === "none") {
       facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("known-active-cns-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("carcinomatous-meningitis")] = { values: ["no"] };
       facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["no"] };
       facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["no"] };
       facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["no"] };
     } else if (status === "stable-treated") {
       facts["finding:" + canonicalFinding("untreated-cns-metastases")] = { values: ["no"] };
+      facts["finding:" + canonicalFinding("known-active-cns-metastases")] = { values: ["no"] };
       facts["finding:" + canonicalFinding("untreated-brain-metastases")] = { values: ["no"] };
       facts["finding:" + canonicalFinding("brain-metastases")] = { values: ["yes"] };
       facts["finding:" + canonicalFinding("cns-metastases")] = { values: ["yes"] };
+    }
+  }
+
+  if (norm.hccGiBleeding?.length) {
+    if (norm.hccGiBleeding.every(v => HCC_GI_BLEED_WITHIN_12_MONTHS.has(v))) {
+      facts["finding:" + canonicalFinding("gi-bleed-within-12-months")] = { values: ["yes"] };
+    } else if (norm.hccGiBleeding.every(v => v === "none-within-year")) {
+      facts["finding:" + canonicalFinding("gi-bleed-within-12-months")] = { values: ["no"] };
+    }
+  }
+
+  if (norm.hccVarices?.length) {
+    if (norm.hccVarices.every(v => HCC_VARICES_HIGH_RISK_OR_RECENT.has(v))) {
+      facts["finding:" + canonicalFinding(IMBRAVE150_VARICES_FINDING)] = { values: ["yes"] };
+    } else if (norm.hccVarices.every(v => v === "screened-and-managed")) {
+      facts["finding:" + canonicalFinding(IMBRAVE150_VARICES_FINDING)] = { values: ["no"] };
+    }
+  } else if (norm.varicesBleedingRisk?.length === 1) {
+    if (norm.varicesBleedingRisk[0] === "untreated-high-risk-or-recent-bleed") {
+      facts["finding:" + canonicalFinding(IMBRAVE150_VARICES_FINDING)] = { values: ["yes"] };
+    } else if (norm.varicesBleedingRisk[0] === "screened-and-managed") {
+      facts["finding:" + canonicalFinding(IMBRAVE150_VARICES_FINDING)] = { values: ["no"] };
     }
   }
 
@@ -272,11 +444,17 @@ export function situationToPatient(
   }
 
   if (priorLines?.length) {
+    const inRcc = isRccCancer(norm.cancer, cancerParents);
     for (const line of priorLines) {
       const agents = new Set<string>();
       if (line.drug) {
-        for (const a of expandChartTreatmentAgents(line.drug)) agents.add(a);
+        const expanded = expandChartTreatmentAgents(line.drug);
+        for (const a of expanded) agents.add(a);
         for (const cls of drugClassesOf(line.drug)) agents.add(canonicalTreatment(cls));
+        if (inRcc && isNonInvestigationalSystemicTreatment(line.drug, expanded)) {
+          agents.add("non-investigational-systemic-anticancer-therapy-for-rcc");
+          agents.add("systemic-therapy-for-rcc");
+        }
       }
       if (line.drugClass) {
         agents.add(canonicalTreatment(line.drugClass));
@@ -334,9 +512,22 @@ export function projectChartToPatient(
         factQuotes[JSON.stringify(["whoPerformanceStatus", "score"])] = quote;
       }
       if (fact.dimension === "cnsMetastasisStatus" && quote) {
-        for (const f of ["untreated-cns-metastases", "untreated-brain-metastases", "brain-metastases", "cns-metastases"]) {
+        for (const f of [
+          "untreated-cns-metastases",
+          "known-active-cns-metastases",
+          "carcinomatous-meningitis",
+          "untreated-brain-metastases",
+          "brain-metastases",
+          "cns-metastases",
+        ]) {
           factQuotes["finding:" + canonicalFinding(f)] = quote;
         }
+      }
+      if (fact.dimension === "hccGiBleeding" && quote) {
+        factQuotes["finding:" + canonicalFinding("gi-bleed-within-12-months")] = quote;
+      }
+      if ((fact.dimension === "hccVarices" || fact.dimension === "varicesBleedingRisk") && quote) {
+        factQuotes["finding:" + canonicalFinding(IMBRAVE150_VARICES_FINDING)] = quote;
       }
       if (fact.dimension === "childPugh" && quote) {
         factQuotes[JSON.stringify(["childPughScore", "score"])] = quote;
@@ -401,6 +592,9 @@ export function projectChartToPatient(
 
       if (isGiven) {
         const agents = expandChartTreatmentAgents(fact.agent);
+        if (isRccCancer(chart.situation.cancer, cancerParents) && isNonInvestigationalSystemicTreatment(fact.agent, agents)) {
+          agents.push("non-investigational-systemic-anticancer-therapy-for-rcc", "systemic-therapy-for-rcc");
+        }
         for (const agent of agents) {
           for (const settings of settingVariants) {
             const key = JSON.stringify([agent, settings, undefined, undefined, undefined, undefined]);
@@ -532,21 +726,28 @@ export function evaluateDoubtAppliesWhen(
 const DIMENSION_LABELS: Record<string, string> = {
   adjuvantImmunotherapy: "adjuvant immunotherapy",
   axillaryNodes: "axillary lymph nodes",
+  baselineNodalStatus: "baseline nodal status",
   boneSarcomaSetting: "bone sarcoma setting",
+  childPugh: "Child-Pugh liver function",
   clinicalStage: "clinical stage",
   cllLine: "CLL treatment line",
   cllPriorTargeted: "prior targeted therapy",
   cupCourse: "disease course",
   gallbladderT: "gallbladder tumour stage",
   gtnSetting: "gestational trophoblastic neoplasia risk group",
+  hccGiBleeding: "GI bleeding history",
+  hccSetting: "HCC treatment setting",
+  hccVarices: "esophageal varices status",
   mesoCheckpointHistory: "prior checkpoint therapy",
   neoadjuvantHer2Therapy: "neoadjuvant HER2 therapy",
   neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
   osteosarcomaMtpGroup: "osteosarcoma treatment group",
   penileSetting: "penile cancer setting",
   performanceStatus: "performance status",
+  phase: "treatment phase",
   residualNodes: "residual lymph nodes",
   thymicHistology: "thymic tumour histology",
+  varicesBleedingRisk: "variceal bleeding risk",
 };
 
 const QUANTITY_LABELS: Record<string, string> = {
@@ -571,9 +772,14 @@ const KNOWN_TRIAL_LABELS: Record<string, string> = {
   "checkmate-227": "CheckMate 227",
   "cll13-gaia": "CLL13/GAIA",
   "destiny-breast05": "DESTINY-Breast05",
+  himalaya: "HIMALAYA",
+  imbrave150: "IMbrave150",
+  "keynote-024": "KEYNOTE-024",
   "keynote-024-189": "KEYNOTE-024 / KEYNOTE-189",
+  "keynote-189": "KEYNOTE-189",
   "keynote-407": "KEYNOTE-407",
   "keynote-426": "KEYNOTE-426",
+  reflect: "REFLECT",
 };
 
 /** Format a corpus trial id for patient-facing display without raw internal slugs. */
@@ -650,11 +856,21 @@ export function describeTrialCaveatReason(
   patient: Patient,
 ): string {
   const parts: string[] = [];
+  const hasPrimaryNodeNegWitness = witness.atoms.some(
+    a => a.atom === "dimension" && a.dimension === "axillaryNodes" && a.values.length === 1 && a.values[0] === "none",
+  );
   for (const atom of witness.atoms) {
     const fact = lookupPatientFact(patient, atom);
     if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
       if (atom.dimension === "axillaryNodes" && atom.values.length === 1 && atom.values[0] === "none" && fact.values.includes("none")) {
         parts.push("Trial excluded node-negative disease; the stated situation is node-negative.");
+        continue;
+      }
+      if (atom.dimension === "baselineNodalStatus" && atom.values.length === 1 && atom.values[0] === "cN0" && fact.values.includes("cN0")) {
+        parts.push("Trial excluded node-negative disease at diagnosis; the stated baseline nodal status is cN0.");
+        continue;
+      }
+      if (hasPrimaryNodeNegWitness && atom.dimension === "phase" && atom.values.includes("post-neoadjuvant") && !fact.values.includes("post-neoadjuvant")) {
         continue;
       }
       const dim = formatDimensionName(atom.dimension);
@@ -694,16 +910,38 @@ export function describeTrialCaveatReason(
         parts.push(`Trial required time from ${fromLabel} to ${toLabel} of ${range}; the stated interval is ${stated}.`);
       }
     } else if (atom.atom === "treatment" && fact) {
-      const agent = humanizeToken(atom.agentOrClass);
+      const rawSlug = atom.agentOrClass.toLowerCase();
+      const agent =
+        rawSlug === "non-investigational-systemic-anticancer-therapy-for-rcc"
+          ? "systemic anticancer therapy for RCC"
+          : humanizeToken(atom.agentOrClass);
+      const phrase = /\b(?:therapy|treatment)\b/i.test(agent) ? agent : `${agent} treatment`;
       if (rule.statedAs === "excluded") {
-        parts.push(`Trial excluded prior ${agent} treatment matching the stated history.`);
+        parts.push(`Trial excluded prior ${phrase} matching the stated history.`);
       } else {
-        parts.push(`Trial required prior ${agent} treatment not matched by the stated history.`);
+        parts.push(`Trial required prior ${phrase} not matched by the stated history.`);
       }
     }
   }
   if (parts.length > 0) return [...new Set(parts)].join(" ");
   return "The stated clinical situation falls outside a checked entry criterion for this trial.";
+}
+
+/**
+ * Plain-language patient-facing explanation of why a situation dimension mismatch ruled an option out.
+ * Uses no raw camelCase slugs or em/en dashes.
+ */
+export function describeEligibilityGapReason(gap: DimensionGap): string {
+  const dim = gap.dimension === "cancer" ? "cancer type" : formatDimensionName(gap.dimension);
+  const expected = Array.isArray(gap.claim) ? formatValueList(gap.claim) : "";
+  const stated = Array.isArray(gap.result) ? formatValueList(gap.result) : "";
+  if (expected && stated) {
+    return `Option requires ${dim} to be ${expected}; the stated situation is ${stated}.`;
+  }
+  if (expected) {
+    return `Option requires ${dim} to be ${expected}.`;
+  }
+  return `Option does not apply to the stated ${dim}.`;
 }
 
 /**

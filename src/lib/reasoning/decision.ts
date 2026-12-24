@@ -10,13 +10,15 @@ import {
 export * from "./decision-schema";
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
-import type { Patient } from "./criterion";
+import type { Patient, Source } from "./criterion";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
 import {
+  describeEligibilityGapReason,
   describeSetAsideReason,
   evaluateDoubtAppliesWhen,
   evaluateTrialRules,
+  resolveCohortTrialIds,
   situationToPatient,
   type SetAsideDoubt,
   type TrialCaveat,
@@ -69,6 +71,26 @@ export type Eligibility = "applies" | "ineligible" | "undetermined";
  */
 export type MissingDimension = Dimension | "cancer";
 
+/**
+ * Structured, traceable reason why an option was ruled out (`eligibility === "ineligible"`).
+ * Combines situation/population mismatches, failed criteria/contraindications, and any failed
+ * checked trial entry rules on the linked trial(s), preserving verbatim chart quotes and registry
+ * provenance when available.
+ */
+export type RuledOutReason = {
+  kind: "situation-mismatch" | "criterion" | "trial-entry-rule";
+  reason: string;
+  dimension?: Dimension | "cancer";
+  expected?: string[];
+  stated?: string[];
+  criterionKind?: OptionEvaluation["criteria"][number]["kind"];
+  ruleId?: string;
+  trialId?: string;
+  trialLabel?: string;
+  source?: Source;
+  chartQuotes?: string[];
+};
+
 export type OptionEvaluation = {
   id: string;
   label: string;
@@ -91,6 +113,8 @@ export type OptionEvaluation = {
   situationEligibility: Eligibility;
   /** Minimum set of dimension gaps preventing `patient` from matching any eligibility branch of `appliesTo`. */
   eligibilityGaps: DimensionGap[];
+  /** Clear, traceable reasons why this option was ruled out when `eligibility === "ineligible"` (empty otherwise). */
+  ruledOutReasons: RuledOutReason[];
   argumentsFor: { claim: string; summary: string; openDoubts: number; acceptedDoubts: number; independentCohorts: number }[];
   argumentsAgainst: { claim: string; summary: string; openDoubts: number; acceptedDoubts: number; independentCohorts: number }[];
   uncertainties: { claim: string; statement: string; ongoingTrials: string[] }[];
@@ -434,9 +458,14 @@ export function evaluateDecision(
           if (!line.result) continue;
           const cohort = (graph.results.get(line.result)?.result as { cohort?: string } | undefined)?.cohort;
           if (!cohort) continue;
-          for (const cId of graph.cohortChain(cohort)) {
+          const chain = graph.cohortChain(cohort);
+          for (const cId of chain) {
             const tId = graph.cohorts.get(cId)?.trial;
-            if (tId) linkedTrialIds.add(tId);
+            if (tId) {
+              for (const resolvedId of resolveCohortTrialIds(chain, tId)) {
+                linkedTrialIds.add(resolvedId);
+              }
+            }
           }
         }
       }
@@ -453,6 +482,41 @@ export function evaluateDecision(
       }
     }
 
+    const ruledOutReasons: RuledOutReason[] = [];
+    if (eligibility === "ineligible") {
+      for (const gap of eligibilityGaps) {
+        if (gap.kind !== "differs") continue;
+        const quote = gap.dimension !== "cancer" ? doubtPatient.factQuotes?.[gap.dimension] : undefined;
+        ruledOutReasons.push({
+          kind: "situation-mismatch",
+          dimension: gap.dimension,
+          ...(Array.isArray(gap.claim) ? { expected: [...gap.claim] } : {}),
+          ...(Array.isArray(gap.result) ? { stated: [...gap.result] } : {}),
+          reason: describeEligibilityGapReason(gap),
+          ...(quote ? { chartQuotes: [quote] } : {}),
+        });
+      }
+      for (const c of criteria) {
+        if (c.eligibility !== "ineligible") continue;
+        ruledOutReasons.push({
+          kind: "criterion",
+          criterionKind: c.kind,
+          reason: c.detail,
+        });
+      }
+      for (const caveat of trialCaveats) {
+        ruledOutReasons.push({
+          kind: "trial-entry-rule",
+          ruleId: caveat.ruleId,
+          trialId: caveat.trialId,
+          trialLabel: caveat.trialLabel,
+          reason: caveat.reason,
+          source: caveat.source,
+          ...(caveat.chartQuotes?.length ? { chartQuotes: caveat.chartQuotes } : {}),
+        });
+      }
+    }
+
     return {
       id: opt.id,
       label: opt.label,
@@ -462,6 +526,7 @@ export function evaluateDecision(
       criteria,
       situationEligibility: situational.eligibility,
       eligibilityGaps,
+      ruledOutReasons,
       argumentsFor: summarize(argumentsFor),
       argumentsAgainst: summarize(argumentsAgainst),
       uncertainties,

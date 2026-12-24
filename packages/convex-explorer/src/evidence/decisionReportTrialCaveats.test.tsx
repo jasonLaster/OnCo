@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { DecisionCardRow, DecisionReportRow, DoubtScopeRule } from "../api";
 import { DecisionReport } from "./DecisionReport";
-import { evaluateCardTrialCaveats } from "./decisionReportModel";
+import { evaluateCardTrialCaveats, explainCardIneligibility } from "./decisionReportModel";
 
 const APHINITY_RULE: DoubtScopeRule = {
   id: "aphinity-reg-12",
@@ -10,9 +10,15 @@ const APHINITY_RULE: DoubtScopeRule = {
   statedAs: "excluded",
   criterion: {
     not: {
-      atom: "dimension",
-      dimension: "axillaryNodes",
-      values: ["none"],
+      any: [
+        {
+          all: [
+            { atom: "dimension", dimension: "axillaryNodes", values: ["none"] },
+            { not: { atom: "dimension", dimension: "phase", values: ["post-neoadjuvant"] } },
+          ],
+        },
+        { atom: "dimension", dimension: "baselineNodalStatus", values: ["cN0"] },
+      ],
     },
   },
   reach: { kind: "all" },
@@ -108,7 +114,7 @@ function makeHer2Report(card: DecisionCardRow): DecisionReportRow {
     cancer: "breast-cancer",
     title: "Residual HER2-positive breast cancer",
     questionTitle: "Which adjuvant therapy fits residual invasive HER2-positive breast cancer?",
-    situation: { cancer: "breast-cancer", receptorStatus: ["her2-positive"] },
+    situation: { cancer: "breast-cancer", receptorStatus: ["her2-positive"], phase: ["post-neoadjuvant"] },
     situationText: "HER2-positive breast cancer",
     cancerParents: {},
     narrativeStatus: "authored",
@@ -145,6 +151,14 @@ function makeHer2Report(card: DecisionCardRow): DecisionReportRow {
           { value: "ypn-positive", label: "Node-positive (ypN+)", set: { residualNodes: ["ypn-positive"] } },
         ],
       },
+      {
+        id: "baselineNodalStatus",
+        label: "Lymph nodes at diagnosis",
+        options: [
+          { value: "cN0", label: "Node-negative at diagnosis (cN0)", set: { baselineNodalStatus: ["cN0"] } },
+          { value: "cN1", label: "Node-positive at diagnosis (cN1)", set: { baselineNodalStatus: ["cN1"] } },
+        ],
+      },
     ],
     visitPrompt: "How do nodal status and trial entry criteria shape my options?",
     toolQuestions: [],
@@ -167,12 +181,19 @@ describe("Explorer Q2 trial entry-rule caveats", () => {
     ]);
     const report = makeHer2Report(card);
 
-    const ypn0Caveats = evaluateCardTrialCaveats(card, report.questions, { residualNodes: "ypn0" }, report.situation);
-    expect(ypn0Caveats).toHaveLength(1);
-    expect(ypn0Caveats[0]!.ruleId).toBe("aphinity-reg-12");
-    expect(ypn0Caveats[0]!.trust).toBe("checked");
-    expect(ypn0Caveats[0]!.trialLabel).toBe("APHINITY");
-    expect(ypn0Caveats[0]!.reason).toContain("node-negative");
+    // Post-neoadjuvant ypN0 alone (or cN1 -> ypN0) must NOT fire APHINITY's node-negative-at-diagnosis rule
+    expect(evaluateCardTrialCaveats(card, report.questions, { residualNodes: "ypn0" }, report.situation)).toEqual([]);
+    expect(
+      evaluateCardTrialCaveats(card, report.questions, { residualNodes: "ypn0", baselineNodalStatus: "cN1" }, report.situation),
+    ).toEqual([]);
+
+    // Baseline node-negative at diagnosis (cN0) fires aphinity-reg-12 cleanly without removing the option
+    const cn0Caveats = evaluateCardTrialCaveats(card, report.questions, { baselineNodalStatus: "cN0" }, report.situation);
+    expect(cn0Caveats).toHaveLength(1);
+    expect(cn0Caveats[0]!.ruleId).toBe("aphinity-reg-12");
+    expect(cn0Caveats[0]!.trust).toBe("checked");
+    expect(cn0Caveats[0]!.trialLabel).toBe("APHINITY");
+    expect(cn0Caveats[0]!.reason).toContain("node-negative");
 
     const ypnPosCaveats = evaluateCardTrialCaveats(card, report.questions, { residualNodes: "ypn-positive" }, report.situation);
     expect(ypnPosCaveats).toEqual([]);
@@ -206,7 +227,7 @@ describe("Explorer Q2 trial entry-rule caveats", () => {
     const report = makeHer2Report(makeHer2Card());
 
     const listHtml = renderToStaticMarkup(
-      <DecisionReport report={report} situationAnswers={{ residualNodes: "ypn0" }} />,
+      <DecisionReport report={report} situationAnswers={{ baselineNodalStatus: "cN0" }} />,
     );
     expect(listHtml).toContain("Continue trastuzumab + pertuzumab");
     expect(listHtml).toContain("1 trial caveat");
@@ -215,20 +236,63 @@ describe("Explorer Q2 trial entry-rule caveats", () => {
       <DecisionReport
         report={report}
         selectedOptionId="opt-her2-hp-continuation"
-        situationAnswers={{ residualNodes: "ypn0" }}
+        situationAnswers={{ baselineNodalStatus: "cN0" }}
       />,
     );
     expect(cardHtml).toContain("Trial entry caveats (1)");
     expect(cardHtml).toContain("APHINITY");
     expect(cardHtml).toContain("checked");
     expect(cardHtml).toContain("NCT01358877");
-    expect(cardHtml).toContain("Trial excluded node-negative disease; the stated situation is node-negative.");
+    expect(cardHtml).toContain("Trial excluded node-negative disease at diagnosis; the stated baseline nodal status is cN0.");
     expect(cardHtml).toContain("* Any node-negative tumor");
 
     const visibleText = cardHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     expect(visibleText).not.toContain("aphinity-reg-12");
     expect(visibleText).not.toContain("axillaryNodes");
+    expect(visibleText).not.toContain("baselineNodalStatus");
     expect(visibleText).not.toContain("opt-her2-hp-continuation");
     expect(visibleText).not.toMatch(/[\u2013\u2014]/);
+  });
+
+  it("explains why ruled-out options were excluded when situation filters contradict them", () => {
+    const strideCard: DecisionCardRow = {
+      ...makeHer2Card([]),
+      cardKey: "hcc-treatment-decision/hcc-stride",
+      decisionId: "hcc-treatment-decision",
+      optionId: "hcc-stride",
+      sliceId: "hcc-treatment",
+      label: "STRIDE with a single dose of tremelimumab and regular durvalumab",
+      shortName: "Tremelimumab + durvalumab (STRIDE)",
+      studyLabel: "HIMALAYA",
+      branches: [{ cancer: "hcc", hccGiBleeding: ["none-within-year"] }],
+    };
+    const report: DecisionReportRow = {
+      ...makeHer2Report(strideCard),
+      decisionId: "hcc-treatment-decision",
+      sliceId: "hcc-treatment",
+      cancer: "hcc",
+      situation: { cancer: "hcc" },
+      optionGroups: [{ id: "1l", label: "First-line", options: ["hcc-stride"] }],
+      questions: [
+        {
+          id: "hccGiBleeding",
+          label: "Recent GI bleeding",
+          options: [
+            { value: "recent", label: "1 to 6 months ago", set: { hccGiBleeding: ["over-28-days-to-six-months"] } },
+            { value: "none", label: "None in past year", set: { hccGiBleeding: ["none-within-year"] } },
+          ],
+        },
+      ],
+    };
+
+    const reasons = explainCardIneligibility(strideCard, report.questions, { hccGiBleeding: "recent" }, report.situation);
+    expect(reasons).toHaveLength(1);
+    expect(reasons[0]!.reason).toContain("GI bleeding history");
+    expect(reasons[0]!.reason).toContain("none within year");
+
+    const html = renderToStaticMarkup(<DecisionReport report={report} situationAnswers={{ hccGiBleeding: "recent" }} />);
+    expect(html).toContain("Ruled out for this situation (1 option)");
+    expect(html).toContain("Tremelimumab + durvalumab (STRIDE)");
+    expect(html).toContain("GI bleeding history");
   });
 });

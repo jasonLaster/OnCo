@@ -7,7 +7,7 @@ import { DIMENSIONS, DIMENSION_META, normalizeSituation, situationDimensions, ca
   CANCER_PARENTS, SituationSchema, type Dimension, type Situation } from "../../../src/lib/reasoning/situation";
 import { evaluateRule, factKey, loadRules, lookupPatientFact, RuleSchema, type Criterion, type Patient, type Rule } from "../../../src/lib/reasoning/criterion";
 import { registryRules, tps } from "../../../src/lib/reasoning/criterion.fixtures";
-import { evaluateDoubtAppliesWhen, evaluateTrialRules, projectChartToPatient, scaleBoundsToIntegers,
+import { evaluateDoubtAppliesWhen, evaluateTrialRules, normalizeTrialRule, projectChartToPatient, resolveCohortTrialIds, scaleBoundsToIntegers,
   type ChartRecord } from "../../../src/lib/reasoning/trial-eligibility";
 
 const parents = argumentGraph().cancerParents;
@@ -173,7 +173,7 @@ type P1EvalBundle = {
 
 function p1Eval(bundlePath: string, outPath?: string) {
   const bundle = JSON.parse(readFileSync(bundlePath, "utf8")) as P1EvalBundle;
-  const allRules = bundle.rules.map(r => RuleSchema.parse(r));
+  const allRules = bundle.rules.flatMap(r => normalizeTrialRule(RuleSchema.parse(r)));
   const loadedRules = loadRules(allRules);
   const rulesByTrial = new Map<string, Rule[]>();
   for (const r of allRules) {
@@ -190,14 +190,22 @@ function p1Eval(bundlePath: string, outPath?: string) {
     if (row.trialId) p6ByResult.set(row.result, row.trialId);
   }
 
-  function rootTrials(cohortId: string | undefined, seen = new Set<string>()): string[] {
+  function cohortChainIds(cohortId: string | undefined, seen = new Set<string>()): string[] {
     if (!cohortId || seen.has(cohortId)) return [];
     const c = cohortsById.get(cohortId);
     if (!c) return [];
-    if (c.trial) return [c.trial];
     seen.add(cohortId);
     const parentIds = typeof c.containedIn === "string" ? [c.containedIn] : (c.containedIn ?? []);
-    return parentIds.flatMap(pid => rootTrials(pid, seen));
+    return [cohortId, ...parentIds.flatMap(pid => cohortChainIds(pid, seen))];
+  }
+  function rootTrials(cohortId: string | undefined): string[] {
+    const chain = cohortChainIds(cohortId);
+    const out = new Set<string>();
+    for (const cid of chain) {
+      const t = cohortsById.get(cid)?.trial;
+      if (t) for (const resolved of resolveCohortTrialIds(chain, t)) out.add(resolved);
+    }
+    return [...out];
   }
   function claimClosure(ids: string[]): Set<string> {
     const out = new Set<string>();

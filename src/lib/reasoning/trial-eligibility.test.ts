@@ -250,3 +250,109 @@ test("projects treatments, one-sided windows, audited schemaGaps, and chart quot
   ]);
   expect(ev.caveats[2]!.chartQuotes).toEqual(["Two untreated metastases."]);
 });
+
+test("CLEAR clear-reg-9 catches prior adjuvant pembrolizumab in RCC and ignores non-RCC or investigational placebo", () => {
+  const clearRule: Rule = {
+    id: "clear-reg-9",
+    subject: { kind: "trial", id: "clear" },
+    statedAs: "excluded",
+    criterion: {
+      all: [
+        {
+          not: {
+            any: [
+              {
+                atom: "treatment",
+                agentOrClass: "non-investigational-systemic-anticancer-therapy-for-rcc",
+                settings: ["prior"],
+              },
+              { atom: "treatment", agentOrClass: "anti-vegf-therapy", settings: ["prior"] },
+            ],
+          },
+        },
+        {
+          unless: {
+            rule: {
+              not: {
+                atom: "treatment",
+                agentOrClass: "systemic-investigational-anticancer-agent",
+                settings: ["prior"],
+              },
+            },
+            except: {
+              all: [
+                {
+                  atom: "treatment",
+                  agentOrClass: "investigational-anticancer-agent",
+                  settings: ["prior", "adjuvant"],
+                },
+                {
+                  atom: "text",
+                  text: "the investigator can provide evidence of participant's randomization to placebo arm.",
+                },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    reach: { kind: "all" },
+    source: {
+      kind: "registry",
+      ref: "NCT02811861",
+      path: "waves/wave01/in/clear.json",
+      quote:
+        "1. Participants who have received any systemic anticancer therapy for RCC, including anti-vascular endothelial growth factor (VEGF) therapy, or any systemic investigational anticancer agent. Prior adjuvant treatment with an investigational anticancer agent is not allowed unless the investigator can provide evidence of participant's randomization to placebo arm.",
+      quoteSha256: "4ce2afc2fd0fb38655c356ad04dcca16dd3cc1a3e233b81667ec01bf729284e7",
+    },
+    trust: "checked",
+    lost: [],
+  };
+
+  const rccChart: ChartRecord = {
+    id: "rcc-relapse-test",
+    situation: { cancer: "clear-cell-rcc", clinicalStage: ["IV"], phase: ["metastatic-first-line"] },
+    facts: [
+      {
+        id: "f4",
+        kind: "treatment",
+        agent: "pembrolizumab",
+        setting: "adjuvant",
+        statusTreatment: "given",
+        quote: "Completed one year of adjuvant pembrolizumab.",
+        status: "live",
+      },
+    ],
+  };
+
+  const rccEval = evaluateTrialRules("clear", [clearRule], projectChartToPatient(rccChart, parents));
+  expect(rccEval.caveats.map(c => c.ruleId)).toEqual(["clear-reg-9"]);
+  expect(rccEval.caveats[0]!.reason).toBe("Trial excluded prior systemic anticancer therapy for RCC matching the stated history.");
+  expect(rccEval.caveats[0]!.chartQuotes).toEqual(["Completed one year of adjuvant pembrolizumab."]);
+
+  // Non-RCC cancer does not project RCC-specific systemic therapy
+  const lungChart: ChartRecord = {
+    ...rccChart,
+    id: "lung-non-rcc",
+    situation: { cancer: "lung-adenocarcinoma", clinicalStage: ["IV"] },
+  };
+  expect(evaluateTrialRules("clear", [clearRule], projectChartToPatient(lungChart, parents)).caveats).toEqual([]);
+
+  // Investigational / placebo-blinded adjuvant agent does not falsely trigger non-investigational branch
+  const investigationalRcc: ChartRecord = {
+    ...rccChart,
+    id: "rcc-investigational",
+    facts: [
+      {
+        id: "f4",
+        kind: "treatment",
+        agent: "investigational adjuvant pembrolizumab vs placebo",
+        setting: "adjuvant",
+        statusTreatment: "given",
+        quote: "Randomized in blinded adjuvant clinical trial.",
+        status: "live",
+      },
+    ],
+  };
+  expect(evaluateTrialRules("clear", [clearRule], projectChartToPatient(investigationalRcc, parents)).caveats).toEqual([]);
+});

@@ -10,6 +10,12 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ROOT_TEST_EXCLUDE, ROOT_TEST_INCLUDE } from "./vitest-pools";
+
+const NAMED_VITEST_ARRAYS: Record<string, readonly string[]> = {
+  ROOT_TEST_INCLUDE,
+  ROOT_TEST_EXCLUDE,
+};
 
 const SCAN_ROOTS = ["src", "scripts", "packages"] as const;
 const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "out", ".convex-edition", ".git"]);
@@ -55,11 +61,15 @@ export function globToRegExp(glob: string): RegExp {
   return new RegExp(re);
 }
 
-/** Extract string array literals for a named property (e.g. `include` or `exclude`) from vitest.config.ts. */
+/** Extract string array literals (and known spreads from vitest-pools.ts) for `include`/`exclude` in vitest.config.ts. */
 export function parseVitestArrayProp(configSource: string, prop: "include" | "exclude"): string[] {
   const match = new RegExp(`\\b${prop}\\s*:\\s*\\[([^\\]]*)\\]`, "s").exec(configSource);
   if (!match) return [];
   const items: string[] = [];
+  for (const spreadMatch of match[1].matchAll(/\.\.\.\s*([A-Za-z0-9_]+)/g)) {
+    const resolved = NAMED_VITEST_ARRAYS[spreadMatch[1]];
+    if (resolved) items.push(...resolved);
+  }
   for (const strMatch of match[1].matchAll(/["']([^"']+)["']/g)) {
     items.push(strMatch[1]);
   }

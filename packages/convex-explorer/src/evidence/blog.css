@@ -315,6 +315,7 @@
 .blog-table-wrap {
   margin: 22px 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--hair);
   border-radius: 8px;
   background: var(--surface);
@@ -335,6 +336,11 @@
   vertical-align: top;
 }
 
+.blog-prose td code,
+.blog-prose th code {
+  overflow-wrap: anywhere;
+}
+
 .blog-prose thead th {
   font-size: 12px;
   font-weight: 650;
@@ -348,6 +354,18 @@
   border-bottom: 0;
 }
 
+.blog-prose table:has(th:nth-child(5)) {
+  min-width: 640px;
+}
+
+.blog-prose table:has(th:nth-child(6)) {
+  min-width: 480px;
+}
+
+.blog-prose table:has(th:nth-child(7)) {
+  min-width: 600px;
+}
+
 .blog-prose table:has(th:nth-child(7)) th:nth-child(2),
 .blog-prose table:has(th:nth-child(7)) td:nth-child(2) {
   min-width: 280px;
@@ -356,6 +374,44 @@
 .blog-prose table:has(th:nth-child(7)) th:nth-child(n + 4),
 .blog-prose table:has(th:nth-child(7)) td:nth-child(n + 4) {
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .blog-prose th,
+  .blog-prose td {
+    padding: 8px 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .blog-prose thead th {
+    font-size: 11px;
+  }
+
+  .blog-prose table:has(th:nth-child(3)) {
+    min-width: 460px;
+  }
+
+  .blog-prose table:has(th:nth-child(4)) {
+    min-width: 520px;
+  }
+
+  .blog-prose table:has(th:nth-child(5)) {
+    min-width: 660px;
+  }
+
+  .blog-prose table:has(th:nth-child(6)) {
+    min-width: 440px;
+  }
+
+  .blog-prose table:has(th:nth-child(7)) {
+    min-width: 560px;
+  }
+
+  .blog-prose table:has(th:nth-child(7)) th:nth-child(2),
+  .blog-prose table:has(th:nth-child(7)) td:nth-child(2) {
+    min-width: 220px;
+  }
 }
 
 /* KaTeX math display overflow and sizing */

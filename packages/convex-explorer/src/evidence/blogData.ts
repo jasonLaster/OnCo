@@ -1,4 +1,5 @@
 import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
+import { DEVELOPING_GUIDELINES_FOR_CLAIMS_BODY } from "./blogPosts/developingGuidelinesForClaims";
 import { NOVOGAIA_GAIA_ID_BODY } from "./blogPosts/novogaiaGaiaId";
 import { REASONING_FOUNDATIONS_EDITIONS_73_BODY } from "./blogPosts/reasoningFoundationsAndEditions73";
 import { SCHEMA_V3_LEAN_FOLLOWUP_BODY } from "./blogPosts/schemaV3LeanFollowup";
@@ -26,6 +27,17 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "developing-guidelines-for-claims",
+    title: "Developing guidelines for claims",
+    summary:
+      "A draft guide for expert review on what makes an OnCo claim useful in a clinical conversation: a source-fidelity gate, four graded questions across 35 Edition 76 examples, where three AI graders disagreed, and open questions for clinicians, statisticians, and patient advocates.",
+    source: "OnCo",
+    date: "2026-12-24",
+    href: "/blog/developing-guidelines-for-claims",
+    kind: "Draft guide",
+    body: DEVELOPING_GUIDELINES_FOR_CLAIMS_BODY,
+  },
   {
     slug: "checked-trial-rules-safety-profiles-and-edition-73",
     title: "Toward formal oncology, part 3: initial signs of life",

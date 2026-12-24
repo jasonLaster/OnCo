@@ -1,0 +1,996 @@
+{
+  "pmid": "29129443",
+  "pmcid": "PMC5789803",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "entries": [
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-hr-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-hr-itt",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 50.3,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "At a median follow-up time of 50·3 months (IQR 32.9–68.0)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-hr-itt",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS was defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-hr-itt",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "OS was defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-median-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-median-itt",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS was defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-median-itt",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The estimated median OS on Arm A has not been reached"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-deaths-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-deaths-itt",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS was defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-deaths-itt",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "475 survival events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-median-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-median-itt",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Disease-free survival (DFS) was defined as the time from randomisation to an event defined as disease recurrence, new primary of lung cancer, second primary, or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-median-itt",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "The estimated median DFS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-hr-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-hr-itt",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "Disease-free survival (DFS) was defined as the time from randomisation to an event defined as disease recurrence, new primary of lung cancer, second primary, or death, whichever occurred first."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-hr-itt",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "The estimated DFS hazard ratio (B/A)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-events-itt",
+      "field": "analysisSet",
+      "value": "intention-to-treat",
+      "basis": "quoted",
+      "quote": "All 1501 patients are included in the OS and DFS analyses, which were done on an intent to treat basis."
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-dfs-events-itt",
+      "field": "endpointCode",
+      "value": "dfs",
+      "basis": "inferred",
+      "quote": "A total of 724 patients have experienced a recurrence or death (DFS event)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-followup-vinorelbine",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 54.3,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "median follow-up by chemotherapy choice at 54·3 months (IQR 34.7–71.5) on vinorelbine"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-29129443-followup-vinorelbine",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomisation was stratified based on planned chemotherapy backbone"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-followup-docetaxel",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 60.3,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "60·3 months (IQR 41.2–76.0) on docetaxel"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-29129443-followup-docetaxel",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomisation was stratified based on planned chemotherapy backbone"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-followup-gemcitabine",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 57,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "57·0 months (IQR 36.4–71.4) on gemcitabine"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-29129443-followup-gemcitabine",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomisation was stratified based on planned chemotherapy backbone"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-followup-pemetrexed",
+      "field": "followUp",
+      "value": {
+        "statistic": "median",
+        "value": 40.6,
+        "unit": "months"
+      },
+      "basis": "quoted",
+      "quote": "only 40·6 months (IQR 29.3–52.9) on pemetrexed"
+    },
+    {
+      "target": "subgroupFamily",
+      "id": "pmid-29129443-followup-pemetrexed",
+      "field": "stratificationFactor",
+      "value": true,
+      "basis": "quoted",
+      "quote": "The randomisation was stratified based on planned chemotherapy backbone"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-treatment-completion",
+      "field": "endpointCode",
+      "value": "treatment-completion",
+      "basis": "inferred",
+      "quote": "completed therapy per protocol"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-ae-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "ae-discontinuation",
+      "basis": "inferred",
+      "quote": "discontinued therapy for adverse events"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-pd-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "pd-discontinuation",
+      "basis": "inferred",
+      "quote": "came off trial for early progression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-patient-withdrawal",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "patient decision to withdraw"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-other-treatment-discontinuation",
+      "field": "endpointCode",
+      "value": "treatment-discontinuation",
+      "basis": "inferred",
+      "quote": "other issues such as alternative therapy, and other complicating disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrences-total",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "A total of 607 recurrences were reported"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrences-biopsied",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "56·5% (342/605) of them were biopsied"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-lung",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "lung (n=299, 37%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-liver",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "inferred",
+      "quote": "liver (n=40, 5%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-cns",
+      "field": "endpointCode",
+      "value": "cns-recurrence",
+      "basis": "inferred",
+      "quote": "central nervous system (n=122, 15%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-subcutaneous-node",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "subcutaneous and lymph node (n=126, 16%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-skeletal",
+      "field": "endpointCode",
+      "value": "distant-metastasis",
+      "basis": "inferred",
+      "quote": "skeletal (n=113, 14%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-other",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "other sites (n=110, 14%)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-recurrence-unknown",
+      "field": "endpointCode",
+      "value": "recurrence",
+      "basis": "inferred",
+      "quote": "unknown site (n=1)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-median-discussion",
+      "field": "timeOrigin",
+      "value": "randomization",
+      "basis": "quoted",
+      "quote": "OS was defined as the time from randomisation to death from any cause"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-os-median-discussion",
+      "field": "endpointCode",
+      "value": "os",
+      "basis": "inferred",
+      "quote": "The median overall survival of E1505"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-prose-worst-grade-3-5",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "overall worst grade (ie all grade 3/4/5 toxicities)"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-prose-hypertension-grade-3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "hypertension (8%(N=60) versus 30%(N=219))"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-prose-neutropenia-grade-3-5",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "neutropenia (33%(N=241) versus 37%(N=275))"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-deaths-on-treatment",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "deaths while on treatment per arm"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-treatment-related-deaths",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "were considered at least possibly related to therapy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t2-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t2-fatigue",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t2-creatinine-increased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Creatinine increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t2-neutrophil-count-decreased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutrophil count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t2-worst-degree",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "WORST DEGREE"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r01-hearing-impaired",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hearing impaired"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r02-tinnitus",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Tinnitus"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r03-anemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r04-febrile-neutropenia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Febrile neutropenia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r05-myocardial-infarction",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myocardial infarction"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r06-death-nos",
+      "field": "endpointCode",
+      "value": "ae-death",
+      "basis": "inferred",
+      "quote": "Death NOS"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r07-fatigue",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Fatigue"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r08-non-cardiac-chest-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Non-cardiac chest pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r09-rash-maculo-papular",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Rash maculo-papular"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r10-abdominal-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Abdominal pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r11-colitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Colitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r12-constipation",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Constipation"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r13-diarrhea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Diarrhea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r14-mucositis-oral",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Mucositis oral"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r15-nausea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nausea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r16-vomiting",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vomiting"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r17-anaphylaxis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anaphylaxis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r18-bronchial-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Bronchial infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r19-catheter-related-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Catheter related infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r20-enterocolitis-infectious",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Enterocolitis infectious"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r21-lung-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Lung infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r22-sepsis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Sepsis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r23-tooth-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Tooth infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r24-upper-respiratory-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Upper respiratory infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r25-urinary-tract-infection",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Urinary tract infection"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r26-infections-other",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Infections and infestations - Other"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r27-vascular-access-complication",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Vascular access complication"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r28-creatinine-increased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Creatinine increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r29-inr-increased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "INR increased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r30-lymphocyte-count-decreased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Lymphocyte count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r31-neutrophil-count-decreased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Neutrophil count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r32-platelet-count-decreased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Platelet count decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r33-white-blood-cell-decreased",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "White blood cell decreased"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r34-anorexia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Anorexia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r35-dehydration",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dehydration"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r36-hyperglycemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hyperglycemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r37-hyperkalemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hyperkalemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r38-hypoalbuminemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypoalbuminemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r39-hypocalcemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypocalcemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r40-hypokalemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypokalemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r41-hypomagnesemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypomagnesemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r42-hyponatremia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hyponatremia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r43-hypophosphatemia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypophosphatemia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r44-arthralgia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Arthralgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r45-back-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Back pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r46-bone-pain",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Bone pain"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r47-generalized-muscle-weakness",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Generalized muscle weakness"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r48-myalgia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Myalgia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r49-ataxia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Ataxia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r50-dizziness",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dizziness"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r51-headache",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Headache"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r52-peripheral-sensory-neuropathy",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Peripheral sensory neuropathy"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r53-seizure",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Seizure"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r54-syncope",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Syncope"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r55-nervous-system-other",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Nervous system disorders - Other"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r56-confusion",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Confusion"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r57-depression",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Depression"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r58-cough",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Cough"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r59-dyspnea",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Dyspnea"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r60-epistaxis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Epistaxis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r61-hypoxia",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypoxia"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r62-pneumonitis",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Pneumonitis"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r63-acute-kidney-injury",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Acute kidney injury"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r64-chronic-kidney-disease",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Chronic kidney disease"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r65-proteinuria",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Proteinuria"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r66-hypertension",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypertension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r67-hypotension",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Hypotension"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r68-thromboembolic-event",
+      "field": "endpointCode",
+      "value": "adverse-event-term",
+      "basis": "inferred",
+      "quote": "Thromboembolic event"
+    },
+    {
+      "target": "analysis",
+      "id": "pmid-29129443-t3-r70-worst-degree",
+      "field": "endpointCode",
+      "value": "adverse-events",
+      "basis": "inferred",
+      "quote": "WORST DEGREE"
+    }
+  ]
+}

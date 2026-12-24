@@ -122,4 +122,48 @@ describe("readout watch", () => {
     const c = await scan(selection, a.state, "c", network({ repeat: true, paper: "initial" }).net);
     expect(c.report.stale[0].source).toBe("registry/" + nct);
   });
+
+  it("handles empty Europe PMC DOIs, unverified vernacular hits, PubMed book records and deleted PMIDs", async () => {
+    const record = {
+      hasResults: false,
+      protocolSection: {
+        identificationModule: { nctId: nct, acronym: "STORM" },
+        statusModule: { overallStatus: "ACTIVE_NOT_RECRUITING", lastUpdatePostDateStruct: { date: "2026-01-01" } },
+        designModule: { studyType: "INTERVENTIONAL" },
+        armsInterventionsModule: { interventions: [{ type: "DRUG", name: "Test therapy" }] },
+        conditionsModule: { conditions: ["Test condition"] },
+      },
+    };
+    const { net } = fakeNet(url => {
+      const { pathname, searchParams } = new URL(url);
+      if (pathname.endsWith("/studies")) return Response.json({ studies: [record] });
+      if (pathname.endsWith(nct)) return Response.json(record);
+      if (pathname.endsWith("/search")) return Response.json({
+        hitCount: 3,
+        resultList: {
+          result: [
+            { pmid: "11", doi: "", title: nct + " label record" },
+            { pmid: "12", doi: "10.0/del", title: nct + " deleted abstract" },
+            { pmid: "13", doi: "10.0/ger", title: "[Translated title without acronym]" },
+          ],
+        },
+      });
+      if (pathname.endsWith("esearch.fcgi")) return Response.json({
+        esearchresult: { count: "0", retstart: "0", idlist: [] },
+      });
+      if (pathname.endsWith("efetch.fcgi") && searchParams.get("id") === "11,12") return new Response(
+        "<PubmedArticleSet><PubmedBookArticle><BookDocument><PMID>11</PMID>" +
+        "<Book><BookTitle>IQWiG Assessment</BookTitle></Book></BookDocument></PubmedBookArticle></PubmedArticleSet>");
+      if (pathname.endsWith("esummary.fcgi") && searchParams.get("id") === "12") return Response.json({
+        result: { uids: ["12"], "12": { uid: "12", error: "cannot get document summary" } },
+      });
+      throw new Error("Unexpected request " + url);
+    });
+    const out = await scan(selection, emptyState(), "a", net);
+    expect(out.report.stale).toEqual([]);
+    expect(Object.keys(out.state.publications["europe-pmc/" + nct]).sort()).toEqual(["11", "12"]);
+    expect(out.state.publications["europe-pmc/" + nct]["11"].doi).toBeUndefined();
+    expect(out.state.notices["11"]).toEqual([]);
+    expect(out.state.notices["12"]).toEqual([]);
+  });
 });

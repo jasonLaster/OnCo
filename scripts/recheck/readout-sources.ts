@@ -68,7 +68,7 @@ export type Paper = { pmid: string; doi?: string; title?: string; abstractHash?:
 const epmc = z.object({
   hitCount: z.number().int().nonnegative(), nextCursorMark: text.optional(),
   resultList: z.object({ result: z.array(z.object({
-    pmid, doi: text.optional(), title: text, abstractText: z.string().optional(),
+    pmid, doi: z.string().optional(), title: text, abstractText: z.string().optional(),
   })) }),
 });
 export async function europePmc(net: Net, nct: string, study?: Study, name?: string): Promise<Paper[]> {
@@ -82,6 +82,7 @@ export async function europePmc(net: Net, nct: string, study?: Study, name?: str
   const query = "(" + terms.join(" OR ") + ") AND SRC:MED";
   const rows = new Map<string, Paper>();
   const seen = new Set<string>();
+  const processed = new Set<string>();
   let cursor = "*", expected: number | undefined;
   for (;;) {
     if (seen.has(cursor)) throw new Error("Repeated Europe PMC cursor");
@@ -91,14 +92,18 @@ export async function europePmc(net: Net, nct: string, study?: Study, name?: str
     expected ??= page.hitCount;
     if (expected !== page.hitCount) throw new Error("Europe PMC count changed during pagination");
     for (const r of page.resultList.result) {
+      processed.add(r.pmid);
       const exact = new RegExp("\\b" + nct + "\\b", "i").test(r.title + " " + (r.abstractText ?? ""));
+      // Europe PMC can match vernacular/non-English titles or indexed fields absent from the English title/abstract.
+      // Skip unverified hits rather than failing the entire trial poll.
       if (!exact && (terms.length === 1 || !acronym || !r.title.toLowerCase().includes(acronym.toLowerCase())))
-        throw new Error("Europe PMC returned a paper without the requested NCT or acronym");
-      rows.set(r.pmid, { pmid: r.pmid, doi: r.doi?.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").toLowerCase(), title: r.title,
+        continue;
+      const normalizedDoi = r.doi?.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").toLowerCase() || undefined;
+      rows.set(r.pmid, { pmid: r.pmid, doi: normalizedDoi, title: r.title,
         abstractHash: r.abstractText ? sha256(r.abstractText) : undefined, match: exact ? "mention" : "acronym" });
     }
-    if (rows.size === expected) return [...rows.values()];
-    if (!page.nextCursorMark || !page.resultList.result.length || rows.size > expected) throw new Error("Incomplete Europe PMC page");
+    if (processed.size === expected) return [...rows.values()];
+    if (!page.nextCursorMark || !page.resultList.result.length || processed.size > expected) throw new Error("Incomplete Europe PMC page");
     cursor = page.nextCursorMark;
   }
 }
@@ -143,6 +148,29 @@ export async function articleNotices(net: Net, batch: string[]) {
       }));
       found.set(id, parsePubMedNotices({ result: { [id]: { pubtype, references } } }));
     }
+    // NCBI Bookshelf records (e.g. IQWiG assessments, drug labels) are returned as PubmedBookArticle > BookDocument.
+    for (const item of dom.window.document.querySelectorAll("PubmedBookArticle > BookDocument")) {
+      const id = item.querySelector(":scope > PMID")?.textContent;
+      const hasTitle = !!(item.querySelector("ArticleTitle") || item.querySelector("Book > BookTitle"));
+      if (!id || !batch.includes(id) || found.has(id) || !hasTitle)
+        throw new Error("Unexpected PubMed book citation");
+      const pubtype = [...item.querySelectorAll("PublicationType")].map(x => x.textContent ?? "");
+      found.set(id, parsePubMedNotices({ result: { [id]: { pubtype, references: [] } } }));
+    }
   } finally { dom.window.close(); }
+  // Confirm any PMIDs omitted from a non-empty efetch response: PubMed omits deleted/de-indexed PMIDs
+  // (e.g. conference abstracts still indexed by Europe PMC) and reports "cannot get document summary" in esummary.
+  const missing = batch.filter(id => !found.has(id));
+  if (found.size > 0 && missing.length > 0) {
+    try {
+      const sumParams = new URLSearchParams({ db: "pubmed", retmode: "json", tool: "onco_recheck", id: missing.join(",") });
+      const sumBody = await json(net, "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?" + sumParams) as {
+        result?: Record<string, { error?: string }>;
+      };
+      for (const id of missing) {
+        if (sumBody.result?.[id]?.error === "cannot get document summary") found.set(id, []);
+      }
+    } catch { /* leave missing PMIDs stale if confirmation fails */ }
+  }
   return found;
 }

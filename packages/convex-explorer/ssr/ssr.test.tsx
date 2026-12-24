@@ -165,10 +165,45 @@ describe("SSR handler & renderer", () => {
     for (const ua of [
       "compatible; GPTBot/1.4",
       "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+      "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "perplexitybot/1.0",
     ]) {
       const res = { statusCode: 0, setHeader: () => {}, end: () => {} };
       await handler({ url: "/api/ssr?__ssr_path=/claims", headers: { "user-agent": ua } } as never, res as never);
       expect(res.statusCode).toBe(429);
+    }
+  });
+
+  it("allows Perplexity-User and normal browser user agents through with HTTP 200", async () => {
+    const g = globalThis as Record<string, unknown>;
+    const prevHtml = g.__ONCO_EVIDENCE_HTML__;
+    g.__ONCO_EVIDENCE_HTML__ = TEMPLATE;
+    try {
+      for (const ua of [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      ]) {
+        let body = "";
+        const res = {
+          statusCode: 0,
+          setHeader: () => {},
+          end: (chunk?: string) => {
+            body = chunk ?? "";
+          },
+        };
+        await handler(
+          {
+            url: "/api/ssr?__ssr_path=/trials",
+            headers: { host: "onco.jlast.io", "x-forwarded-proto": "https", "user-agent": ua },
+          } as never,
+          res as never,
+        );
+        expect(res.statusCode).toBe(200);
+        expect(body).toContain("Trial Protocol Specs");
+      }
+    } finally {
+      if (prevHtml === undefined) delete g.__ONCO_EVIDENCE_HTML__;
+      else g.__ONCO_EVIDENCE_HTML__ = prevHtml;
     }
   });
 

@@ -712,9 +712,41 @@ export type DecisionReportRow = {
   cards: DecisionCardRow[];
 };
 
+export type ReaderFeedbackCategory =
+  | "wrong-figure"
+  | "missing-source"
+  | "eligibility-edge-case"
+  | "confusing-wording"
+  | "other";
+
+export type SubmitFeedbackArgs = {
+  category: ReaderFeedbackCategory;
+  note: string;
+  clientKey?: string;
+  website?: string;
+  pageUrl?: string;
+  surface?: string;
+  recordKind?: string;
+  recordId?: string;
+  recordLabel?: string;
+  nctId?: string;
+  pmid?: string;
+  fieldPath?: string;
+  trustTier?: string;
+  displayedValue?: string;
+  quote?: string;
+};
+
+export type SubmitFeedbackResult =
+  | { ok: true; accepted: boolean; id?: string }
+  | { ok: false; code: "validation" | "rate_limited"; error: string; retryAfterSec?: number };
+
 export const api = {
   getArticle: makeFunctionReference<"action", { pmid?: string; pmcid?: string; url?: string }, Article | null>(
     "articles:getArticle",
+  ),
+  submitFeedback: makeFunctionReference<"mutation", SubmitFeedbackArgs, SubmitFeedbackResult>(
+    "explorer:submitFeedback",
   ),
   overview: makeFunctionReference<"query", Record<string, never>, OverviewData>("explorer:overview"),
   searchEntities: makeFunctionReference<

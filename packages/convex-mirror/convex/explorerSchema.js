@@ -66,6 +66,21 @@ export const claimFacetFields = {
   compositionsJson: v.optional(v.string()),
 };
 
+export const readerFeedbackCategory = v.union(
+  v.literal("wrong-figure"),
+  v.literal("missing-source"),
+  v.literal("eligibility-edge-case"),
+  v.literal("confusing-wording"),
+  v.literal("other"),
+);
+
+export const readerFeedbackStatus = v.union(
+  v.literal("new"),
+  v.literal("triaged"),
+  v.literal("resolved"),
+  v.literal("dismissed"),
+);
+
 export const trialSpecFields = {
   trialId: v.string(),
   nctId: v.optional(v.string()),
@@ -333,4 +348,29 @@ export const explorerTables = {
     .index("by_trial_id", ["trialId"])
     .index("by_nct_id", ["nctId"])
     .index("by_wave", ["wave"]),
+
+  // Private in-app reader feedback (write-only public mutation; operator-only internal queries/mutations).
+  // Never stores contact info (name/email/phone), IP addresses, or user-agent strings.
+  readerFeedback: defineTable({
+    createdAt: v.number(),
+    status: readerFeedbackStatus,
+    clientBucket: v.string(),
+    category: readerFeedbackCategory,
+    note: v.string(),
+    pageUrl: v.optional(v.string()),
+    surface: v.optional(v.string()),
+    recordKind: v.optional(v.string()),
+    recordId: v.optional(v.string()),
+    recordLabel: v.optional(v.string()),
+    nctId: v.optional(v.string()),
+    pmid: v.optional(v.string()),
+    fieldPath: v.optional(v.string()),
+    trustTier: v.optional(v.string()),
+    displayedValue: v.optional(v.string()),
+    quote: v.optional(v.string()),
+    triageNote: v.optional(v.string()),
+  })
+    .index("by_createdAt", ["createdAt"])
+    .index("by_clientBucket_createdAt", ["clientBucket", "createdAt"])
+    .index("by_status_createdAt", ["status", "createdAt"]),
 };

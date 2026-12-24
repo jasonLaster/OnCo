@@ -1,6 +1,6 @@
 import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { useQuery } from "convex/react";
-import { Check, Copy, Moon, Sun } from "lucide-react";
+import { Check, Copy, MessageSquareWarning, Moon, Sun } from "lucide-react";
 import { api, type ClaimRow, type ClaimSearchArgs } from "../api";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
@@ -17,6 +17,7 @@ import { ClaimsListHead, ClaimsMobileNav, ClaimsSidebar, LedgerList } from "./Le
 import { AppPanes, PaneEmpty } from "./AppPanes";
 import { useInfiniteList, useListScrollMemory } from "./useInfiniteList";
 import { SiteFooter } from "./SiteFooter";
+import { ReaderFeedbackProvider, useReaderFeedback, type ReaderFeedbackDraft } from "./ReaderFeedback";
 import {
   buildEvidenceUrl,
   parseEvidenceParams,
@@ -46,6 +47,23 @@ function Copier({ value }: { value: string }) {
     >
       {copied ? <Check size={15} /> : <Copy size={15} />}
       {copied ? "Copied" : "Copy link"}
+    </button>
+  );
+}
+
+function HeaderFeedbackButton({ draft }: { draft: ReaderFeedbackDraft }) {
+  const { openFeedback } = useReaderFeedback();
+  return (
+    <button
+      type="button"
+      className="feedback-bar-btn"
+      data-testid="header-feedback-btn"
+      aria-label="Give feedback"
+      title="Report an issue or give feedback"
+      onClick={() => openFeedback(draft)}
+    >
+      <MessageSquareWarning size={15} aria-hidden="true" />
+      <span className="feedback-bar-label">Give feedback</span>
     </button>
   );
 }
@@ -337,8 +355,23 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     />
   );
 
+  const headerFeedbackDraft: ReaderFeedbackDraft = {
+    surface: route.view,
+    pageUrl: `${url.pathname}${url.search}`,
+    ...(route.view === "trials" && route.trialId
+      ? { recordKind: "Trial", recordId: route.trialId, defaultCategory: "eligibility-edge-case" as const }
+      : route.view === "entities" && route.entityId
+        ? { recordKind: route.entityKind || "Entity", recordId: route.entityId }
+        : route.view === "claims" && selectedRow
+          ? { recordKind: "Claim", recordId: selectedRow.claimId, recordLabel: selectedRow.statement.slice(0, 140) }
+          : route.view === "decisions" && (url.searchParams.get("decision") || route.sliceId)
+            ? { recordKind: "Decision", recordId: url.searchParams.get("decision") || route.sliceId || undefined }
+            : { defaultCategory: "other" as const }),
+  };
+
   return (
-    <div onClick={onNavClick} className={appLayout ? "is-app-layout" : undefined}>
+    <ReaderFeedbackProvider>
+      <div onClick={onNavClick} className={appLayout ? "is-app-layout" : undefined}>
       <header>
         <nav className={"bar" + (appLayout ? " is-app" : wideBar ? " is-wide" : "")} aria-label="Primary">
           <a href="/" className="brand">
@@ -395,6 +428,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
+            <HeaderFeedbackButton draft={headerFeedbackDraft} />
             <Copier value={url.href} />
           </div>
         </nav>
@@ -523,6 +557,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       </main>
 
       {route.view !== "graph" && !appLayout && <SiteFooter />}
-    </div>
+      </div>
+    </ReaderFeedbackProvider>
   );
 }

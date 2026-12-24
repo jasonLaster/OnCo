@@ -1,11 +1,13 @@
+import type { ReaderFeedbackDraft } from "./ReaderFeedback";
+
 /**
- * Shared types, lazy static-asset loaders, formatters, and zero-write GitHub feedback URL helper
+ * Shared types, lazy static-asset loaders, formatters, and in-app feedback draft helper
  * for Phase 2 research-prototype surfaces (Claims refutation preview & Paper/Entity backfill).
  *
  * Hard invariants:
  *  - Zero extra Convex reads: fetches only static CDN JSON under `/data/...`.
  *  - Display & feedback only: never alters claim verdicts, grades, filter counts, or Lean/reasoning inputs.
- *  - Feedback links carry zero auth secrets and truncate values/quotes to 300 chars.
+ *  - Feedback drafts carry zero auth secrets and truncate values/quotes to 300 chars.
  */
 
 export type PrototypeFeedbackTier =
@@ -22,7 +24,7 @@ export const PAPER_BACKFILL_AUDITED_TIER: PrototypeFeedbackTier = "Audited";
 export const PAPER_BACKFILL_INFERRED_TIER: PrototypeFeedbackTier =
   "Inferred, no verbatim quote — feedback wanted";
 
-export function buildPrototypeFeedbackUrl(opts: {
+export function buildPrototypeFeedbackDraft(opts: {
   category: "Refutation preview" | "Paper backfill";
   subjectLabel: string;
   subjectId: string;
@@ -31,27 +33,20 @@ export function buildPrototypeFeedbackUrl(opts: {
   pmid?: string | null;
   value?: string;
   quote?: string;
-}): string {
-  const title = `[${opts.category} feedback] ${opts.subjectLabel} · ${opts.path}`;
-  const lines = [
-    `Subject: \`${opts.subjectId}\``,
-    opts.pmid ? `PMID: ${opts.pmid} (https://pubmed.ncbi.nlm.nih.gov/${opts.pmid}/)` : null,
-    `Field / path: \`${opts.path}\``,
-    `Trust tier: ${opts.tier}`,
-    opts.value ? `Displayed value: ${opts.value.slice(0, 300)}` : null,
-    opts.quote ? `Source quote: "${opts.quote.slice(0, 300)}"` : null,
-    "",
-    "What looks wrong or missing?",
-    "- ",
-  ].filter((l): l is string => l !== null);
-
-  const label = opts.category === "Refutation preview" ? "refutation-preview-feedback" : "paper-backfill-feedback";
-  const qs = new URLSearchParams({
-    title,
-    body: lines.join("\n"),
-    labels: label,
-  });
-  return `https://github.com/jasonLaster/OnCo/issues/new?${qs.toString()}`;
+}): ReaderFeedbackDraft {
+  const isRefutation = opts.category === "Refutation preview";
+  return {
+    surface: isRefutation ? "refutation-preview" : "paper-backfill",
+    recordKind: isRefutation ? "Claim" : "Paper",
+    recordId: opts.subjectId,
+    recordLabel: opts.subjectLabel,
+    pmid: opts.pmid || undefined,
+    fieldPath: opts.path,
+    trustTier: opts.tier,
+    displayedValue: opts.value ? opts.value.slice(0, 300) : undefined,
+    quote: opts.quote ? opts.quote.slice(0, 300) : undefined,
+    defaultCategory: isRefutation ? "wrong-figure" : "missing-source",
+  };
 }
 
 /* -------------------------------------------------------------------------- */

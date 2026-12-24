@@ -50,9 +50,9 @@ const imports = new Set([
 ]);
 
 describe("Convex isolation", () => {
-  it.skipIf(!convex)("references only public explorer queries and the read-only article action", () => {
+  it.skipIf(!convex)("references only public explorer queries, the read-only article action, and write-only feedback mutation", () => {
     const api = explorerApi!;
-    expect(Object.keys(api).sort()).toEqual([...expected, "getArticle"].sort());
+    expect(Object.keys(api).sort()).toEqual([...expected, "getArticle", "submitFeedback"].sort());
     for (const ref of Object.keys(api) as (keyof typeof api)[])
       expect(convex!.getFunctionName(api[ref])).toBe(
         ref === "getArticle" ? "articles:getArticle" : "explorer:" + ref,
@@ -94,6 +94,10 @@ describe("Convex isolation", () => {
                     ? "parseClaimQueryRef"
                     : "evalInspectRunResultsRef",
               );
+            } else if (fn === "useMutation") {
+              // Only the private, write-only reader feedback modal may invoke a Convex mutation.
+              expect(name).toBe("evidence/ReaderFeedback.tsx");
+              expect(node.arguments[0]?.getText(file)).toBe("api.submitFeedback");
             } else if (fn === "fetch" && name === "evidence/TrialSpecsExplorer.tsx") {
               // Static same-origin JSON indexes bundled under public/data/ (zero Convex read cost).
               expect(["INDEX_URL", "HELD_PAPER_URL"]).toContain(node.arguments[0]?.getText(file));

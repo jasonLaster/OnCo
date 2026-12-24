@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   backfillFieldLabel,
-  buildPrototypeFeedbackUrl,
+  buildPrototypeFeedbackDraft,
   formatBackfillValue,
   loadPaperBackfillForPmid,
   PAPER_BACKFILL_AUDITED_TIER,
@@ -11,6 +11,7 @@ import {
   type CompactBackfillEntry,
   type PaperBackfillRecord,
 } from "./prototypeFeedback";
+import { useReaderFeedback } from "./ReaderFeedback";
 
 const INITIAL_VISIBLE_ROWS = 12;
 
@@ -68,6 +69,7 @@ export function PaperBackfillSection({
   initialRecord?: PaperBackfillRecord | null;
 }) {
   const [record, setRecord] = useState<PaperBackfillRecord | null>(initialRecord ?? null);
+  const { openFeedback } = useReaderFeedback();
   const [showAllQuoted, setShowAllQuoted] = useState(false);
   const [showAllBaseline, setShowAllBaseline] = useState(false);
   const [showAllInferred, setShowAllInferred] = useState(false);
@@ -140,7 +142,7 @@ export function PaperBackfillSection({
               const isAudited = entry.a === 1;
               const tier = isAudited ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
               const path = entry.id ? `${entry.f}@${entry.id}` : entry.f;
-              const feedbackUrl = buildPrototypeFeedbackUrl({
+              const feedbackDraft = buildPrototypeFeedbackDraft({
                 category: "Paper backfill",
                 subjectLabel,
                 subjectId,
@@ -180,9 +182,14 @@ export function PaperBackfillSection({
                     >
                       {PAPER_BACKFILL_QUOTED_TIER}
                     </span>
-                    <a href={feedbackUrl} target="_blank" rel="noreferrer" className="ts-feedback-link">
+                    <button
+                      type="button"
+                      className="ts-feedback-link"
+                      data-feedback-trigger="paper-backfill-quoted"
+                      onClick={() => openFeedback(feedbackDraft)}
+                    >
                       Feedback
-                    </a>
+                    </button>
                   </div>
                   {quote && (
                     <div className="v3-family p2-quote-line">
@@ -251,7 +258,7 @@ export function PaperBackfillSection({
                   const varLabel = entry.lvl && entry.var ? `${entry.var}: ${entry.lvl}` : entry.var || "Baseline";
                   const isAudited = entry.a === 1;
                   const tier = isAudited ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
-                  const feedbackUrl = buildPrototypeFeedbackUrl({
+                  const feedbackDraft = buildPrototypeFeedbackDraft({
                     category: "Paper backfill",
                     subjectLabel,
                     subjectId,
@@ -287,9 +294,14 @@ export function PaperBackfillSection({
                         </a>
                       </td>
                       <td>
-                        <a href={feedbackUrl} target="_blank" rel="noreferrer" className="ts-feedback-link">
+                        <button
+                          type="button"
+                          className="ts-feedback-link"
+                          data-feedback-trigger="paper-backfill-baseline"
+                          onClick={() => openFeedback(feedbackDraft)}
+                        >
                           Feedback
-                        </a>
+                        </button>
                       </td>
                     </tr>
                   );
@@ -330,7 +342,7 @@ export function PaperBackfillSection({
             <ul className="ts-held-list">
               {visibleInferred.map(({ entry, formatted, quote, count: groupCount }, idx) => {
                 const path = entry.id ? `inferred:${entry.f}@${entry.id}` : `inferred:${entry.f}`;
-                const feedbackUrl = buildPrototypeFeedbackUrl({
+                const feedbackDraft = buildPrototypeFeedbackDraft({
                   category: "Paper backfill",
                   subjectLabel,
                   subjectId,
@@ -356,9 +368,14 @@ export function PaperBackfillSection({
                       >
                         {PAPER_BACKFILL_INFERRED_TIER}
                       </span>
-                      <a href={feedbackUrl} target="_blank" rel="noreferrer" className="ts-feedback-link">
+                      <button
+                        type="button"
+                        className="ts-feedback-link"
+                        data-feedback-trigger="paper-backfill-inferred"
+                        onClick={() => openFeedback(feedbackDraft)}
+                      >
                         Feedback
-                      </a>
+                      </button>
                     </div>
                     {quote && (
                       <div className="v3-family p2-quote-line">

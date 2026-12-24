@@ -14,13 +14,14 @@ import {
 } from "./entityModel";
 import { entitiesHref, entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
+import { useReaderFeedback } from "./ReaderFeedback";
 import {
   AUTHORITY_LABELS,
   DIMENSION_LABELS,
   PASSAGE_TOPIC_LABELS,
   STATUS_LABELS,
   TRIAL_SPEC_ONLY_PARAM_KEYS,
-  buildTrialSpecFeedbackUrl,
+  buildTrialSpecFeedbackDraft,
   countActiveEligibilityFilters,
   countActiveProtocolDesignFilters,
   countActiveTrialFilters,
@@ -961,6 +962,7 @@ function HeldPaperPreviewSection({
 }) {
   const [heldPayload, setHeldPayload] = useState<HeldPaperIndexPayload | null>(initialHeldPaper ?? cachedHeldPaper);
   const [loadFailed, setLoadFailed] = useState(false);
+  const { openFeedback } = useReaderFeedback();
 
   useEffect(() => {
     if (initialHeldPaper) {
@@ -1007,22 +1009,26 @@ function HeldPaperPreviewSection({
                 <div className="ts-held-item-top">
                   <strong>{specFieldLabel(item.path)}</strong>: <span>{formatted}</span>
                   <span className="ts-badge is-preview">Failed audit bar (2.87% P1) — research preview</span>
-                  <a
-                    href={buildTrialSpecFeedbackUrl({
-                      trialId: entry.id,
-                      studyLabel: entry.label,
-                      nctId: entry.nct,
-                      path: item.path,
-                      tier: "Failed audit bar (2.87% P1) — research preview",
-                      value: formatted,
-                      quote: item.quote,
-                    })}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
                     className="ts-feedback-link"
+                    data-feedback-trigger="trial-spec-held"
+                    onClick={() =>
+                      openFeedback(
+                        buildTrialSpecFeedbackDraft({
+                          trialId: entry.id,
+                          studyLabel: entry.label,
+                          nctId: entry.nct,
+                          path: item.path,
+                          tier: "Failed audit bar (2.87% P1) — research preview",
+                          value: formatted,
+                          quote: item.quote,
+                        }),
+                      )
+                    }
                   >
                     Feedback
-                  </a>
+                  </button>
                 </div>
                 {item.quote && (
                   <div className="v3-family">
@@ -1058,6 +1064,7 @@ function TrialSpecInspector({
 }) {
   const isNoSpec = Boolean(entry.ss);
   const spec = useQuery(api.getTrialSpec, isNoSpec ? "skip" : { trialId: entry.id });
+  const { openFeedback } = useReaderFeedback();
 
   return (
     <div className="ts-inspector" data-testid="trial-spec-inspector">
@@ -1090,6 +1097,24 @@ function TrialSpecInspector({
               PMID {entry.pmid} <ExternalLink size={12} aria-hidden="true" />
             </a>
           )}
+          <button
+            type="button"
+            className="ts-feedback-link"
+            data-feedback-trigger="trial-spec-header"
+            onClick={() =>
+              openFeedback(
+                buildTrialSpecFeedbackDraft({
+                  trialId: entry.id,
+                  studyLabel: entry.label,
+                  nctId: entry.nct,
+                  path: "spec",
+                  tier: isNoSpec ? "No audited spec" : "Audited",
+                }),
+              )
+            }
+          >
+            Report an issue
+          </button>
         </div>
       </div>
 
@@ -1123,21 +1148,25 @@ function TrialSpecInspector({
         <section className="u-card ts-fallback-card" data-testid="trial-spec-no-spec">
           <div className="ts-held-item-top">
             <span className="ts-badge is-nospec">No audited spec</span>
-            <a
-              href={buildTrialSpecFeedbackUrl({
-                trialId: entry.id,
-                studyLabel: entry.label,
-                nctId: entry.nct,
-                path: "spec",
-                tier: "No audited spec",
-                value: entry.ss,
-              })}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
               className="ts-feedback-link"
+              data-feedback-trigger="trial-spec-no-spec"
+              onClick={() =>
+                openFeedback(
+                  buildTrialSpecFeedbackDraft({
+                    trialId: entry.id,
+                    studyLabel: entry.label,
+                    nctId: entry.nct,
+                    path: "spec",
+                    tier: "No audited spec",
+                    value: entry.ss,
+                  }),
+                )
+              }
             >
               Feedback
-            </a>
+            </button>
           </div>
           <p>
             <strong>No audited spec available</strong> for this trial (
@@ -1266,20 +1295,24 @@ function TrialSpecInspector({
             <section className="u-card ts-fallback-card" data-testid="trial-spec-not-synced">
               <div className="ts-held-item-top">
                 <span className="v3-chip is-decided">Audited</span>
-                <a
-                  href={buildTrialSpecFeedbackUrl({
-                    trialId: entry.id,
-                    studyLabel: entry.label,
-                    nctId: entry.nct,
-                    path: "spec",
-                    tier: "Audited",
-                  })}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
                   className="ts-feedback-link"
+                  data-feedback-trigger="trial-spec-not-synced"
+                  onClick={() =>
+                    openFeedback(
+                      buildTrialSpecFeedbackDraft({
+                        trialId: entry.id,
+                        studyLabel: entry.label,
+                        nctId: entry.nct,
+                        path: "spec",
+                        tier: "Audited",
+                      }),
+                    )
+                  }
                 >
                   Feedback
-                </a>
+                </button>
               </div>
               <p>
                 <strong>Full spec not yet synced</strong> to the live database for this trial. The summary above

@@ -10,6 +10,7 @@
  *     are retained as `"withheld"` and carry `withheldDims` so the UI badges them clearly.
  */
 import { compactSearchId, expandQueryVariants, normalizeSearchText } from "./landingSearch";
+import type { ReaderFeedbackDraft } from "./ReaderFeedback";
 
 export type TrialSpecIndexDimension =
   | "age"
@@ -893,8 +894,8 @@ export function formatStatedOperability(entry: TrialSpecIndexEntry): string {
 }
 
 
-/** Pre-filled public feedback link for a single trial-spec value, passage, or missing spec. */
-export function buildTrialSpecFeedbackUrl(opts: {
+/** Pre-filled in-app feedback draft for a single trial-spec value, passage, or missing spec. */
+export function buildTrialSpecFeedbackDraft(opts: {
   trialId: string;
   studyLabel?: string;
   nctId?: string | null;
@@ -902,25 +903,19 @@ export function buildTrialSpecFeedbackUrl(opts: {
   tier: TrialSpecTier;
   value?: string;
   quote?: string;
-}): string {
-  const title = `[Trial spec feedback] ${opts.studyLabel || opts.trialId} · ${opts.path}`;
-  const lines = [
-    `Trial ID: \`${opts.trialId}\``,
-    opts.nctId ? `NCT ID: ${opts.nctId}` : null,
-    `Field / path: \`${opts.path}\``,
-    `Trust tier: ${opts.tier}`,
-    opts.value ? `Displayed value: ${opts.value.slice(0, 300)}` : null,
-    opts.quote ? `Source quote: "${opts.quote.slice(0, 300)}"` : null,
-    "",
-    "What looks wrong or missing?",
-    "- ",
-  ].filter((l): l is string => l !== null);
-  const qs = new URLSearchParams({
-    title,
-    body: lines.join("\n"),
-    labels: "trial-spec-feedback",
-  });
-  return `https://github.com/jasonLaster/OnCo/issues/new?${qs.toString()}`;
+}): ReaderFeedbackDraft {
+  return {
+    surface: "trial-spec",
+    recordKind: "Trial",
+    recordId: opts.trialId,
+    recordLabel: opts.studyLabel || opts.trialId,
+    nctId: opts.nctId || undefined,
+    fieldPath: opts.path,
+    trustTier: opts.tier,
+    displayedValue: opts.value ? opts.value.slice(0, 300) : undefined,
+    quote: opts.quote ? opts.quote.slice(0, 300) : undefined,
+    defaultCategory: "eligibility-edge-case",
+  };
 }
 
 /** Compact readable formatter for held paper-quoted preview values (display only). */

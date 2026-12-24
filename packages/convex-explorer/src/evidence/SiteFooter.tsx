@@ -1,4 +1,5 @@
 import { entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { useReaderFeedback } from "./ReaderFeedback";
 
 interface FooterColumn {
   heading: string;
@@ -89,6 +90,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
 ];
 
 export function SiteFooter() {
+  const { openFeedback } = useReaderFeedback();
   return (
     <footer className="site-footer" aria-label="Site directory">
       <div className="site-footer-inner">
@@ -137,6 +139,13 @@ export function SiteFooter() {
             <a href="/graph">Graph</a>
             <a href="/evals">Evals</a>
             <a href="/docs">Docs</a>
+            <button
+              type="button"
+              className="site-footer-feedback-btn"
+              onClick={() => openFeedback({ surface: "footer", defaultCategory: "other" })}
+            >
+              Give feedback
+            </button>
             <a href="https://github.com/judegomila/OnCo" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

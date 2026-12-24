@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   STATUS_LABELS,
-  buildTrialSpecFeedbackUrl,
+  buildTrialSpecFeedbackDraft,
   countActiveEligibilityFilters,
   countActiveProtocolSpecOnlyFilters,
   evaluateTrialSpecEntry,
@@ -167,7 +167,7 @@ describe("trialSpecsModel clinical safety and filtering", () => {
     ]);
   });
 
-  it("includes no-spec trials unfiltered, excludes them from narrowing filters, and builds pre-filled feedback URLs", () => {
+  it("includes no-spec trials unfiltered, excludes them from narrowing filters, and builds pre-filled feedback drafts", () => {
     const noSpecEntry: TrialSpecIndexEntry = {
       id: "t-nospec",
       nct: "NCT00000099",
@@ -191,7 +191,7 @@ describe("trialSpecsModel clinical safety and filtering", () => {
     expect(narrowed.noSpecExcludedByFilterCount).toBe(1);
     expect(narrowed.items.some(i => i.entry.id === "t-nospec")).toBe(false);
 
-    const fb = buildTrialSpecFeedbackUrl({
+    const fb = buildTrialSpecFeedbackDraft({
       trialId: "impower110",
       studyLabel: "IMpower110",
       nctId: "NCT02409342",
@@ -199,10 +199,14 @@ describe("trialSpecsModel clinical safety and filtering", () => {
       tier: "Failed audit bar (2.87% P1) — research preview",
       value: "64",
     });
-    expect(fb).toContain("https://github.com/jasonLaster/OnCo/issues/new?");
-    expect(fb).toContain("impower110");
-    expect(fb).toContain("enrolled.medianAge");
-    expect(fb).toContain("2.87%25+P1");
+    expect(fb.surface).toBe("trial-spec");
+    expect(fb.recordKind).toBe("Trial");
+    expect(fb.recordId).toBe("impower110");
+    expect(fb.recordLabel).toBe("IMpower110");
+    expect(fb.nctId).toBe("NCT02409342");
+    expect(fb.fieldPath).toBe("enrolled.medianAge");
+    expect(fb.trustTier).toContain("2.87% P1");
+    expect(fb.displayedValue).toBe("64");
   });
 
   it("matches punctuation/case/acronym variants and ranks exact trial matches first without breaking bucket order", () => {

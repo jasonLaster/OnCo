@@ -1,6 +1,7 @@
 import type { Fields, Json, ResultFacets, TrialSpecRecord, TrialSpecValue } from "../api";
 import { passageSectionLine } from "./passageSection";
-import { buildTrialSpecFeedbackUrl } from "./trialSpecsModel";
+import { buildTrialSpecFeedbackDraft } from "./trialSpecsModel";
+import { useReaderFeedback } from "./ReaderFeedback";
 import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
@@ -508,6 +509,7 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
 
   const authority = SPEC_AUTHORITY_LABELS[trialSpec.authorityKind] ?? trialSpec.authorityKind;
   const gateLabel = SPEC_GATE_LABELS[trialSpec.gateStrength] ?? trialSpec.gateStrength;
+  const { openFeedback } = useReaderFeedback();
   const renderedValues = (trialSpec.values ?? [])
     .map(item => ({ item, formatted: formatSpecValue(item.path, item.value, trialSpec.spec) }))
     .filter((entry): entry is { item: TrialSpecValue; formatted: string } => entry.formatted !== null);
@@ -546,22 +548,26 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                   </span>{" "}
                   <Chip chip={fillMethodChip(item.fillMethod)} />
                   {shouldShowSectionChip(item) && <span className="v3-chip is-plain">{item.section}</span>}{" "}
-                  <a
-                    href={buildTrialSpecFeedbackUrl({
-                      trialId: trialSpec.trialId,
-                      studyLabel: trialSpec.studyLabel,
-                      nctId: trialSpec.nctId,
-                      path: item.path,
-                      tier: "Audited",
-                      value: formatted,
-                      quote: item.quote,
-                    })}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
                     className="ts-feedback-link"
+                    data-feedback-trigger="trial-spec-value"
+                    onClick={() =>
+                      openFeedback(
+                        buildTrialSpecFeedbackDraft({
+                          trialId: trialSpec.trialId,
+                          studyLabel: trialSpec.studyLabel,
+                          nctId: trialSpec.nctId,
+                          path: item.path,
+                          tier: "Audited",
+                          value: formatted,
+                          quote: item.quote,
+                        }),
+                      )
+                    }
                   >
                     Feedback
-                  </a>
+                  </button>
                 </div>
                 {item.quote && (
                   <div className="v3-family">
@@ -596,21 +602,25 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                     >
                       Verbatim passage
                     </span>
-                    <a
-                      href={buildTrialSpecFeedbackUrl({
-                        trialId: trialSpec.trialId,
-                        studyLabel: trialSpec.studyLabel,
-                        nctId: trialSpec.nctId,
-                        path: `passage:${p.topic}`,
-                        tier: "Verbatim passage",
-                        quote: p.text,
-                      })}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
                       className="ts-feedback-link"
+                      data-feedback-trigger="trial-spec-passage"
+                      onClick={() =>
+                        openFeedback(
+                          buildTrialSpecFeedbackDraft({
+                            trialId: trialSpec.trialId,
+                            studyLabel: trialSpec.studyLabel,
+                            nctId: trialSpec.nctId,
+                            path: `passage:${p.topic}`,
+                            tier: "Verbatim passage",
+                            quote: p.text,
+                          }),
+                        )
+                      }
                     >
                       Feedback
-                    </a>
+                    </button>
                   </div>
                   {secLine && <div className="v3-passage-meta">{secLine}</div>}
                   {p.leadIns.length > 0 && (

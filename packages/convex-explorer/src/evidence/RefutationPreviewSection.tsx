@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
-  buildPrototypeFeedbackUrl,
+  buildPrototypeFeedbackDraft,
   loadRefutationPreview,
   REFUTATION_PREVIEW_TIER,
   type RefutationClaimPreview,
   type RefutationTier,
 } from "./prototypeFeedback";
+import { useReaderFeedback } from "./ReaderFeedback";
 
 const TIER_SCOPE_LABEL: Record<RefutationTier, string> = {
   scoped: "Scoped mismatch",
@@ -32,6 +33,7 @@ export function RefutationPreviewSection({
   initialPreview?: RefutationClaimPreview | null;
 }) {
   const [preview, setPreview] = useState<RefutationClaimPreview | null>(initialPreview ?? null);
+  const { openFeedback } = useReaderFeedback();
 
   useEffect(() => {
     if (initialPreview !== undefined) {
@@ -72,7 +74,7 @@ export function RefutationPreviewSection({
       <ul className="ts-held-list">
         {preview.rows.map(row => {
           const pubmedUrl = `https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`;
-          const feedbackUrl = buildPrototypeFeedbackUrl({
+          const feedbackDraft = buildPrototypeFeedbackDraft({
             category: "Refutation preview",
             subjectLabel: claimId,
             subjectId: claimId,
@@ -95,14 +97,14 @@ export function RefutationPreviewSection({
                 >
                   {REFUTATION_PREVIEW_TIER}
                 </span>
-                <a
-                  href={feedbackUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
                   className="ts-feedback-link"
+                  data-feedback-trigger="refutation-preview"
+                  onClick={() => openFeedback(feedbackDraft)}
                 >
                   Feedback
-                </a>
+                </button>
               </div>
               <p className="p2-gap-text">{row.gap}</p>
             </li>

@@ -9,7 +9,7 @@ vi.mock("convex/react", () => ({
 import { RefutationPreviewSection } from "./RefutationPreviewSection";
 import { PaperBackfillSection } from "./PaperBackfillSection";
 import {
-  buildPrototypeFeedbackUrl,
+  buildPrototypeFeedbackDraft,
   formatBackfillValue,
   PAPER_BACKFILL_AUDITED_TIER,
   PAPER_BACKFILL_INFERRED_TIER,
@@ -50,7 +50,8 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
     expect(html).toContain("PMID 38513188");
     expect(html).toContain("https://pubmed.ncbi.nlm.nih.gov/38513188/");
     expect(html).toContain("never alter claim standing, grades, or filter counts");
-    expect(html).toContain("https://github.com/jasonLaster/OnCo/issues/new?");
+    expect(html).not.toContain("github.com/jasonLaster/OnCo/issues/new");
+    expect(html).toContain('data-feedback-trigger="refutation-preview"');
     expect(html).toContain("Feedback");
   });
 
@@ -112,12 +113,15 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
     expect(html).toContain("23/42 (54.8%)");
     expect(html).toContain("never feeds reasoning or Lean");
     expect(html).toContain("https://europepmc.org/article/PMC/PMC2376965");
-    expect(html).toContain("https://github.com/jasonLaster/OnCo/issues/new?");
+    expect(html).not.toContain("github.com/jasonLaster/OnCo/issues/new");
+    expect(html).toContain('data-feedback-trigger="paper-backfill-quoted"');
+    expect(html).toContain('data-feedback-trigger="paper-backfill-baseline"');
+    expect(html).toContain('data-feedback-trigger="paper-backfill-inferred"');
   });
 
   it("truncates long feedback values and quotes to 300 chars and includes zero auth secrets", () => {
     const longText = "x".repeat(500);
-    const url = buildPrototypeFeedbackUrl({
+    const draft = buildPrototypeFeedbackDraft({
       category: "Paper backfill",
       subjectLabel: "PMID 12966422",
       subjectId: "paper-12966422",
@@ -127,12 +131,12 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
       value: longText,
       quote: longText,
     });
-    const parsed = new URL(url);
-    const body = parsed.searchParams.get("body") ?? "";
-    expect(body).toContain(`Displayed value: ${"x".repeat(300)}`);
-    expect(body).not.toContain("x".repeat(301));
-    expect(body).toContain(`Source quote: "${"x".repeat(300)}"`);
-    expect(url).not.toMatch(/token|secret|key=/i);
+    expect(draft.surface).toBe("paper-backfill");
+    expect(draft.recordId).toBe("paper-12966422");
+    expect(draft.pmid).toBe("12966422");
+    expect(draft.displayedValue).toBe("x".repeat(300));
+    expect(draft.quote).toBe("x".repeat(300));
+    expect(JSON.stringify(draft)).not.toMatch(/token|secret|key=/i);
   });
 
   it("formats structured backfill values and computes deterministic PMID buckets", () => {

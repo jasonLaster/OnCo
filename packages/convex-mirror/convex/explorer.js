@@ -1,14 +1,24 @@
 import {
   internalMutationGeneric as internalMutation,
   internalQueryGeneric as internalQuery,
+  mutationGeneric as mutation,
   queryGeneric as query,
 } from "convex/server";
 import { v } from "convex/values";
 import { sequence } from "./changesets.js";
-import { RESULT_FACET_NAMES, claimFacetFields, conflictFields, resultFacetFields, trialSpecFields } from "./explorerSchema.js";
+import {
+  RESULT_FACET_NAMES,
+  claimFacetFields,
+  conflictFields,
+  readerFeedbackCategory,
+  readerFeedbackStatus,
+  resultFacetFields,
+  trialSpecFields,
+} from "./explorerSchema.js";
 import { activeSurfacedTargets, buildBackfillProvenance, MAX_PROVENANCE_ROWS } from "./lib/backfillProvenance.js";
 import { pick } from "./lib/canonical.js";
 import { candidateWindow, describesLiveHead, joinFacets } from "./lib/facets.js";
+import { FIELD_LIMITS, handleSubmitFeedback } from "./lib/readerFeedback.js";
 
 const conflictSummary = doc => pick(doc, ["conflictKind", "conflictAffectsEstimate"]);
 const facetSummary = doc => pick(doc, RESULT_FACET_NAMES);
@@ -2976,5 +2986,86 @@ export const setStats = internalMutation({
     if (existing) await ctx.db.patch(existing._id, doc);
     else await ctx.db.insert("explorerStats", doc);
     return { ok: true };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// Private in-app reader feedback
+// - Public write-only mutation (`submitFeedback`): server-validated, honeypot,
+//   bounded-index rate-limited. Never exposes or lists stored feedback.
+// - Operator-only `listFeedback` (internalQuery), `deleteFeedback` &
+//   `setFeedbackStatus` (internalMutation).
+// ---------------------------------------------------------------------------
+
+export const submitFeedback = mutation({
+  args: {
+    category: readerFeedbackCategory,
+    note: v.string(),
+    clientKey: v.optional(v.string()),
+    website: v.optional(v.string()),
+    pageUrl: v.optional(v.string()),
+    surface: v.optional(v.string()),
+    recordKind: v.optional(v.string()),
+    recordId: v.optional(v.string()),
+    recordLabel: v.optional(v.string()),
+    nctId: v.optional(v.string()),
+    pmid: v.optional(v.string()),
+    fieldPath: v.optional(v.string()),
+    trustTier: v.optional(v.string()),
+    displayedValue: v.optional(v.string()),
+    quote: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => handleSubmitFeedback(ctx, args),
+});
+
+export const listFeedback = internalQuery({
+  args: {
+    limit: v.optional(v.number()),
+    status: v.optional(readerFeedbackStatus),
+  },
+  handler: async (ctx, args) => {
+    const limit = Math.max(1, Math.min(200, Math.floor(args.limit ?? 50)));
+    const rows = args.status
+      ? await ctx.db
+          .query("readerFeedback")
+          .withIndex("by_status_createdAt", q => q.eq("status", args.status))
+          .order("desc")
+          .take(limit)
+      : await ctx.db
+          .query("readerFeedback")
+          .withIndex("by_createdAt")
+          .order("desc")
+          .take(limit);
+    return { count: rows.length, items: rows };
+  },
+});
+
+export const setFeedbackStatus = internalMutation({
+  args: {
+    id: v.id("readerFeedback"),
+    status: readerFeedbackStatus,
+    triageNote: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db.get(args.id);
+    if (!existing) return { ok: false, error: "not_found" };
+    const patch = { status: args.status };
+    if (args.triageNote !== undefined) {
+      patch.triageNote = args.triageNote.trim().slice(0, FIELD_LIMITS.triageNote);
+    }
+    await ctx.db.patch(args.id, patch);
+    return { ok: true, id: args.id, status: args.status };
+  },
+});
+
+export const deleteFeedback = internalMutation({
+  args: {
+    id: v.id("readerFeedback"),
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db.get(args.id);
+    if (!existing) return { ok: false, deleted: false };
+    await ctx.db.delete(args.id);
+    return { ok: true, deleted: true, id: args.id };
   },
 });

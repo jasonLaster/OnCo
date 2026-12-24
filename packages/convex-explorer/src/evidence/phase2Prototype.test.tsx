@@ -25,7 +25,7 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
     mockUseQuery.mockReset();
   });
 
-  it("renders RefutationPreviewSection with exact 8.3% P1 tier badge, PubMed source link, Feedback link, and 0 Convex calls", () => {
+  it("renders RefutationPreviewSection with exact 33.0% P1 tier badge, PubMed source link, Feedback link, and 0 Convex calls", () => {
     const preview: RefutationClaimPreview = {
       negation: "Abemaciclib + fulvestrant does not improve PFS vs fulvestrant.",
       rows: [
@@ -47,6 +47,7 @@ describe("Phase 2 research-prototype UI (zero extra Convex reads)", () => {
 
     expect(mockUseQuery).not.toHaveBeenCalled();
     expect(html).toContain(REFUTATION_PREVIEW_TIER);
+    expect(html).toContain("33.0% serious errors, 33/100, in the 24 Dec");
     expect(html).toContain("PMID 38513188");
     expect(html).toContain("https://pubmed.ncbi.nlm.nih.gov/38513188/");
     expect(html).toContain("never alter claim standing, grades, or filter counts");

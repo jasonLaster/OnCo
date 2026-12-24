@@ -6,7 +6,7 @@ import {
 } from "./build-refutation-preview";
 
 describe("buildRefutationPreviewPayload", () => {
-  it("strictly excludes Audit 1–3 serious (P1) rows and drops empty claims", () => {
+  it("strictly excludes Audits 1–3 and Bet 4 serious (P1) rows and drops empty claims", () => {
     const fixture: RefutationSourceRecord[] = [
       {
         claim: "npc-gem2012-os-hr",
@@ -45,6 +45,19 @@ describe("buildRefutationPreviewPayload", () => {
         },
       },
       {
+        claim: "all-e1910-rfs",
+        challenge: {
+          negation: "Blinatumomab + consolidation chemotherapy does not improve RFS.",
+          setAside: [
+            {
+              pmid: "33651090", // Bet 4 fresh audit serious P1 (B4-017) — only row on this claim
+              tier: "scoped",
+              gap: "Paediatric first relapse substituting blinatumomab for chemotherapy.",
+            },
+          ],
+        },
+      },
+      {
         claim: "mhrpos-switch-pfs",
         challenge: {
           negation: "Abemaciclib + fulvestrant does not improve PFS.",
@@ -73,26 +86,32 @@ describe("buildRefutationPreviewPayload", () => {
       generatedAt: "2026-12-23T00:00:00.000Z",
     });
 
-    expect(payload.totalSourceRows).toBe(7);
-    expect(payload.excludedP1Count).toBe(3);
+    expect(payload.totalSourceRows).toBe(8);
+    expect(payload.excludedP1Count).toBe(4);
     expect(payload.totalRows).toBe(3);
     expect(payload.claimCount).toBe(2);
     expect(payload.tierCounts).toEqual({ scoped: 1, insufficient: 1, indirect: 1 });
 
-    // Claim whose only row was audit-rejected must not appear in byClaim
+    // Claims whose only rows were audit-rejected must not appear in byClaim
     expect(payload.byClaim["siii-dose-os"]).toBeUndefined();
+    expect(payload.byClaim["all-e1910-rfs"]).toBeUndefined();
 
     // Audit-rejected PMIDs must never appear under npc-gem2012-os-hr
     expect(payload.byClaim["npc-gem2012-os-hr"]?.rows.map(r => r.pmid)).toEqual(["99999901"]);
 
     // Surviving rows sorted deterministically by PMID and deduped
     expect(payload.byClaim["mhrpos-switch-pfs"]?.rows.map(r => r.pmid)).toEqual(["38513188", "40294349"]);
-    expect(payload.auditSummary.p1RateLabel).toBe("8.3% P1");
+    expect(payload.auditSummary.auditRound).toBe("Bet 4 fresh audit (2026-12-24)");
+    expect(payload.auditSummary.seriousCount).toBe(33);
+    expect(payload.auditSummary.sampleSize).toBe(100);
+    expect(payload.auditSummary.p1RateLabel).toBe("33.0% P1");
   });
 
-  it("covers all 13 Audit 1–3 serious P1 exclusions", () => {
-    expect(REFUTATION_AUDIT_P1_EXCLUSIONS).toHaveLength(13);
+  it("covers all 46 Audits 1–3 and Bet 4 serious P1 exclusions", () => {
+    expect(REFUTATION_AUDIT_P1_EXCLUSIONS).toHaveLength(46);
     const audit3 = REFUTATION_AUDIT_P1_EXCLUSIONS.filter(e => e.audit === "audit-3");
+    const bet4 = REFUTATION_AUDIT_P1_EXCLUSIONS.filter(e => e.audit === "bet4-fresh-100");
     expect(audit3).toHaveLength(5);
+    expect(bet4).toHaveLength(33);
   });
 });

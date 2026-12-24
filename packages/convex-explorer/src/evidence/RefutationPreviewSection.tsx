@@ -61,8 +61,9 @@ export function RefutationPreviewSection({
 
       <div className="ts-held-disclaimer" role="note">
         <strong>Research preview — display &amp; feedback only:</strong> Candidate counter-evidence papers from
-        automated refutation search. This pipeline failed the 2% audit bar (8.3% serious errors in Audit 3; all
-        audit-rejected P1 rows are excluded here). These rows never alter claim standing, grades, or filter counts.
+        automated refutation search. This pipeline failed the 2% audit bar (33.0% serious errors, 33/100, in the 24 Dec
+        fresh audit; all audit-rejected P1 rows are excluded here). These rows never alter claim standing, grades, or
+        filter counts.
       </div>
 
       {preview.negation && (
@@ -93,7 +94,7 @@ export function RefutationPreviewSection({
                 <span className="v3-chip is-plain">{TIER_SCOPE_LABEL[row.tier]}</span>
                 <span
                   className="ts-badge is-preview p2-tier-badge"
-                  title="Automated refutation-search candidate; failed 2% audit bar (8.3% P1)"
+                  title="Automated refutation-search candidate; failed 2% audit bar (33.0% P1, 33/100 in 24 Dec fresh audit)"
                 >
                   {REFUTATION_PREVIEW_TIER}
                 </span>

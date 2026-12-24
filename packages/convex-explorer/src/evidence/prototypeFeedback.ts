@@ -11,13 +11,13 @@ import type { ReaderFeedbackDraft } from "./ReaderFeedback";
  */
 
 export type PrototypeFeedbackTier =
-  | "Failed audit bar (8.3% P1) — research preview, feedback wanted"
+  | "Failed audit bar (33.0% P1) — research preview, feedback wanted"
   | "Audited"
   | "Quoted from paper"
   | "Inferred, no verbatim quote — feedback wanted";
 
 export const REFUTATION_PREVIEW_TIER: PrototypeFeedbackTier =
-  "Failed audit bar (8.3% P1) — research preview, feedback wanted";
+  "Failed audit bar (33.0% P1) — research preview, feedback wanted";
 
 export const PAPER_BACKFILL_QUOTED_TIER: PrototypeFeedbackTier = "Quoted from paper";
 export const PAPER_BACKFILL_AUDITED_TIER: PrototypeFeedbackTier = "Audited";

@@ -1,6 +1,7 @@
 import { paperResults } from "@/data/paper-results";
 import { argumentData, namedSlices } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
+import { isReasoningEligibleResult } from "@/lib/paper-result";
 import { auditYield, type PaperMeta, type YieldInputs, type YieldReport } from "./ingestion-yield";
 
 /** The yield auditor's inputs, read from the real corpus and the argument slices. */
@@ -17,8 +18,16 @@ export function corpusYieldInputs(): YieldInputs {
       trials: p.trials ?? [], registrations: regs, degree: incoming, hasCaveats: (p.caveats?.length ?? 0) > 0,
     });
   }
+  // Display-only `trust: "quoted"` rows are excluded from `argumentGraph()` (see `citableResults()` and
+  // `quoted-results-guard.test.ts`), so they cannot carry argument-graph defeaters, bindings, or supersession edges.
+  // Measure argument-graph yield over reasoning-eligible results only.
+  const eligibleResults: YieldInputs["paperResults"] = {};
+  for (const [pmid, rows] of Object.entries(paperResults)) {
+    const eligible = rows.filter(isReasoningEligibleResult);
+    if (eligible.length > 0) eligibleResults[pmid] = eligible;
+  }
   return {
-    paperResults,
+    paperResults: eligibleResults,
     papers,
     claims: argumentData.claims,
     bindings: argumentData.bindings,

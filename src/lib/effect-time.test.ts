@@ -189,6 +189,8 @@ describe("the rest of the corpus", () => {
   // The inventory predates the later timed cohorts. Pin the direction and unit
   // for every additional row, including each sensitivity analysis censoring year.
   const laterPeriods = {
+    "24091623": Array(9).fill({ until: { value: 2.75, unit: "years" } }),
+    "27890936": Array(3).fill({ at: { value: 6, unit: "months" } }),
     "29106448": [years(1)],
     "29615082": [{ until: { value: 18, unit: "months" } }],
     "36649570": [0, 1, 2, 3, 4, 5, 6, 7].map(i => i === 6

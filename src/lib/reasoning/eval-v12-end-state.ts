@@ -227,6 +227,13 @@ const PRINTED_COUNT_CONFLICTS = [
   { pmid: "42060621", id: "p313-t1-nat-education-level-intermediate-school", group: "Non-Saudi", count: 407, denominator: 1925, percent: 18.5 },
   // Table 2 prints 619 (37.2%) in a nurse column headed N = 1320.
   { pmid: "41284371", id: "p341-ge-identify-specialty", group: "Nurses", count: 619, denominator: 1320, percent: 37.2 },
+  // PMC4477786 Table 2 (ADT+RT, n=205) swaps % between Other cancer/Other (17% vs 21%) and Pneumonia/Unknown (9% vs 5%).
+  { pmid: "25691677", id: "pmid-25691677-t2-other-cancer-deaths", group: "ADT+RT", count: 44, denominator: 205, percent: 17 },
+  { pmid: "25691677", id: "pmid-25691677-t2-other-deaths", group: "ADT+RT", count: 34, denominator: 205, percent: 21 },
+  { pmid: "25691677", id: "pmid-25691677-t2-pneumonia-deaths", group: "ADT+RT", count: 11, denominator: 205, percent: 9 },
+  { pmid: "25691677", id: "pmid-25691677-t2-unknown-deaths", group: "ADT+RT", count: 18, denominator: 205, percent: 5 },
+  // PMC6247708 Table 4 (Training cohort pCR, n=11) swaps % between T3 (10, printed 9%) and T4 (1, printed 91%).
+  { pmid: "30458734", id: "pmid-30458734-t4-c0-pretreatment-t-stage-t4-training", group: "Training cohort / pCR", count: 1, denominator: 11, percent: 91 },
 ] as const;
 
 function printedConflict(pmid: string, id: string, result: PaperResult, group: string, count: number, denominator: number, percent: number): boolean {

@@ -1,3 +1,4 @@
+import { DiscountFigure } from "./blogPosts/DiscountFigure";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -390,6 +391,38 @@ function nodeText(node: ReactNode): string {
   return "";
 }
 
+// Keep the component identity stable when scrolling updates the active outline link.
+// Remounting a native details element would discard its open state.
+function BlogCodeBlock({ children }: { children?: ReactNode }) {
+  const child = Array.isArray(children) ? children[0] : children;
+  if (
+    child &&
+    typeof child === "object" &&
+    "props" in child &&
+    typeof (child as { props?: { className?: string } }).props?.className === "string"
+  ) {
+    const cls = (child as { props: { className: string } }).props.className;
+    if (cls === "language-disclosure") {
+      const [title, ...lines] = nodeText(child).trim().split("\n");
+      return (
+        <details className="blog-disclosure">
+          <summary>{title}</summary>
+          <Markdown>{lines.join("\n")}</Markdown>
+        </details>
+      );
+    }
+    if (cls.startsWith("language-diagram:discount-")) {
+      return <DiscountFigure name={cls.slice("language-diagram:discount-".length)} />;
+    }
+    if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
+    if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
+    if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
+    if (cls === "language-diagram:note-to-caveat") return <NoteToCaveatDiagram />;
+    if (cls === "language-diagram:two-percent-bar") return <TwoPercentBarDiagram />;
+  }
+  return <pre>{children}</pre>;
+}
+
 function BlogArticle({ post }: { post: BlogPost }) {
   const body = post.body ?? "";
   const outline = extractOutline(body);
@@ -518,23 +551,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
                     {title && <span className="blog-figcaption">{title}</span>}
                   </span>
                 ),
-                pre: ({ children }) => {
-                  const child = Array.isArray(children) ? children[0] : children;
-                  if (
-                    child &&
-                    typeof child === "object" &&
-                    "props" in child &&
-                    typeof (child as { props?: { className?: string } }).props?.className === "string"
-                  ) {
-                    const cls = (child as { props: { className: string } }).props.className;
-                    if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
-                    if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
-                    if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
-                    if (cls === "language-diagram:note-to-caveat") return <NoteToCaveatDiagram />;
-                    if (cls === "language-diagram:two-percent-bar") return <TwoPercentBarDiagram />;
-                  }
-                  return <pre>{children}</pre>;
-                },
+                pre: BlogCodeBlock,
               }}
             >
               {body}

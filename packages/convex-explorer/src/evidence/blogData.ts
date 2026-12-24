@@ -1,3 +1,4 @@
+import { DISCOUNTING_BODY } from "./blogPosts/discounting";
 import { CLAUDE_CONJECTURE_LEAN_BODY } from "./blogPosts/claudeConjectureLean";
 import { DEVELOPING_GUIDELINES_FOR_CLAIMS_BODY } from "./blogPosts/developingGuidelinesForClaims";
 import { NOVOGAIA_GAIA_ID_BODY } from "./blogPosts/novogaiaGaiaId";
@@ -27,6 +28,16 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  {
+    slug: "discounting-evidence",
+    title: "Does OnCo discount evidence too much?",
+    summary: "A small subgroup can lower confidence in a whole trial. A delay in progression can hide shorter survival. An AI review of Edition 76 asks how to fix both mistakes.",
+    source: "OnCo",
+    date: "2026-12-24",
+    href: "/blog/discounting-evidence",
+    kind: "Evidence review",
+    body: DISCOUNTING_BODY,
+  },
   {
     slug: "developing-guidelines-for-claims",
     title: "Developing guidelines for claims",

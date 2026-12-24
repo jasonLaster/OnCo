@@ -229,6 +229,29 @@ function isAgreeingSameTrialSubgroup(
   });
 }
 
+/**
+ * Whether `later` is a newer data cut of everything `earlier`'s report says about one endpoint in one population. The
+ * `supersedes` link joins single estimates, so an interim report's hazard ratio is linked to the final one while its
+ * median or landmark rate may not be. Both were read at the same cut: once the final report's tested ratio replaces the
+ * interim ratio, the interim's other figures are no longer the claim's best reading. It needs a ratio with an interval
+ * (a later median alone tests nothing), the same cohort and endpoint, and a recorded link between the two reports.
+ * It answers immaturity only, never an interval that crosses no effect, and never moves a disputing line.
+ */
+function replacesReport(g: ArgumentGraph, later: string, earlier: string): boolean {
+  type Cut = { kind?: string; cohort?: string; confidenceInterval?: unknown };
+  const cut = (id: string) => g.results.get(id)?.result as Cut | undefined;
+  const a = cut(earlier), b = cut(later), endpoint = g.endpointOf(earlier);
+  const report = g.results.get(earlier)?.pmid;
+  if (!a?.cohort || a.cohort !== b?.cohort || !endpoint || endpoint !== g.endpointOf(later)) return false;
+  if (!report || b.kind !== "relative-effect" || !b.confidenceInterval) return false;
+  const seen = new Set<string>([later]);
+  for (let id = g.supersedes(later); id && !seen.has(id); id = g.supersedes(id)) {
+    if (g.results.get(id)?.pmid === report) return true;
+    seen.add(id);
+  }
+  return false;
+}
+
 /** A route to a tier before the premise floor: a body of evidence at one design level, or the claim's premises. */
 type Candidate = { index: number; start: number; basis: ClaimGrade["basis"]; primary: string[]; ledger: GradeEntry[] };
 
@@ -371,6 +394,7 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   // A copy of a result (same people, kind, endpoint and figures, under another id) is the same estimate as the original.
   const estimateKey = (rid: string) => { const r = g.results.get(rid)?.result as { cohort?: string; kind?: string } | undefined; return r ? `${r.cohort}|${r.kind}|${g.endpointOf(rid)}|${resultEstimateNumbers(r as PaperResult).join(",")}` : rid; };
   const direct = (l: EvidenceLine) => !g.lineGaps(claim, l).some(gp => gp.population && !gp.advisory);
+  const onlyImmature = (l: EvidenceLine) => doubtsOn(l.result!).filter(d => IMPRECISION.has(doubtSuffix(d))).every(d => doubtSuffix(d) === "immature");
   // The reason names the lines and the doubts; the domain beside it (risk of bias, imprecision) names the concern.
   const judge = (domain: GradeDomain, pick: (d: Doubt) => boolean) => {
     const concerned = judged.filter(l => doubtsOn(l.result!).some(pick));
@@ -379,6 +403,7 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
     const answers = (y: EvidenceLine) => !isModelBased(g.results.get(y.result!)?.result)
       && (!familyBound || endpointFamily(g.endpointOf(y.result!)) === family)
       && ((domain === "risk-of-bias" && direct(y)) || concerned.every(x => !g.shareCohort(x.result!, y.result!)
+        || (domain === "imprecision" && onlyImmature(x) && replacesReport(g, y.result!, x.result!))
         || concerned.some(z => estimateKey(z.result!) === estimateKey(x.result!) && laterCut(y.result!, z.result!))));
     if (clean.some(answers)) return;
     const all = concerned.flatMap(l => doubtsOn(l.result!).filter(pick));

@@ -913,6 +913,11 @@ export class ArgumentGraph {
     return this.laterCut.get(resultId);
   }
 
+  /** The id this result names in `supersedes`: the previous data cut of the same estimate. */
+  supersedes(resultId: string): string | undefined {
+    return clinical(this.results.get(resultId)?.result)?.supersedes;
+  }
+
   private defeaterIndex?: { size: number; byClaim: Map<string, number[]>; byResult: Map<string, number[]> };
   private defeatersOnClaim = new WeakMap<Claim, Defeater[]>();
 

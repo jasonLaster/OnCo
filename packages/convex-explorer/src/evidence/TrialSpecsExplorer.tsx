@@ -16,6 +16,8 @@ import { entitiesHref, entityHref, trialsHref } from "./links";
 import { formatSpecValue, specFieldLabel, TrialSpecSection } from "./V3Facets";
 import { useReaderFeedback } from "./ReaderFeedback";
 import { TrustLegendButton } from "./TrustLegend";
+import { ClinicalTermTip, ClinicalTermsGuideButton } from "./ClinicalTerms";
+import { PrintVisitFooter, PrintVisitHeader, PrintVisitSummaryButton } from "./VisitSummaryPrint";
 import {
   AUTHORITY_LABELS,
   DIMENSION_LABELS,
@@ -372,9 +374,12 @@ export function UnifiedTrialFilters({
             </div>
 
             <div className="ts-filter-group">
-              <label className="ts-label" htmlFor="ts-ecog">
-                ECOG status
-              </label>
+              <div className="ts-label-row">
+                <label className="ts-label" htmlFor="ts-ecog">
+                  ECOG status
+                </label>
+                <ClinicalTermTip term="ecog" />
+              </div>
               <select
                 id="ts-ecog"
                 className={"ts-select" + (specState.ecog !== undefined ? " is-active" : "")}
@@ -397,9 +402,12 @@ export function UnifiedTrialFilters({
 
           <div className="ts-filter-row-2">
             <div className="ts-filter-group">
-              <label className="ts-label" htmlFor="ts-crcl">
-                Kidney CrCl (mL/min)
-              </label>
+              <div className="ts-label-row">
+                <label className="ts-label" htmlFor="ts-crcl">
+                  Kidney CrCl (mL/min)
+                </label>
+                <ClinicalTermTip term="crcl" />
+              </div>
               <input
                 id="ts-crcl"
                 type="number"
@@ -429,9 +437,12 @@ export function UnifiedTrialFilters({
             </div>
 
             <div className="ts-filter-group">
-              <label className="ts-label" htmlFor="ts-lvef">
-                Heart LVEF (%)
-              </label>
+              <div className="ts-label-row">
+                <label className="ts-label" htmlFor="ts-lvef">
+                  Heart LVEF (%)
+                </label>
+                <ClinicalTermTip term="lvef" />
+              </div>
               <input
                 id="ts-lvef"
                 type="number"
@@ -461,9 +472,12 @@ export function UnifiedTrialFilters({
           </div>
 
           <div className="ts-filter-group">
-            <label className="ts-label" htmlFor="ts-cns">
-              Brain / CNS metastases
-            </label>
+            <div className="ts-label-row">
+              <label className="ts-label" htmlFor="ts-cns">
+                Brain / CNS metastases
+              </label>
+              <ClinicalTermTip term="cns" />
+            </div>
             <select
               id="ts-cns"
               className={"ts-select" + (specState.cns ? " is-active" : "")}
@@ -482,9 +496,12 @@ export function UnifiedTrialFilters({
 
           <div className="ts-filter-row-2">
             <div className="ts-filter-group">
-              <label className="ts-label" htmlFor="ts-hepatic">
-                Liver (Child-Pugh)
-              </label>
+              <div className="ts-label-row">
+                <label className="ts-label" htmlFor="ts-hepatic">
+                  Liver (Child-Pugh)
+                </label>
+                <ClinicalTermTip term="child-pugh" />
+              </div>
               <select
                 id="ts-hepatic"
                 className={"ts-select" + (specState.hepatic ? " is-active" : "")}
@@ -502,9 +519,12 @@ export function UnifiedTrialFilters({
             </div>
 
             <div className="ts-filter-group">
-              <label className="ts-label" htmlFor="ts-pulmonary">
-                Lung (prior ILD)
-              </label>
+              <div className="ts-label-row">
+                <label className="ts-label" htmlFor="ts-pulmonary">
+                  Lung (prior ILD)
+                </label>
+                <ClinicalTermTip term="ild" />
+              </div>
               <select
                 id="ts-pulmonary"
                 className={"ts-select" + (specState.pulmonary ? " is-active" : "")}
@@ -1057,18 +1077,22 @@ function TrialSpecInspector({
   cancerLabels,
   backHref,
   initialHeldPaper,
+  generatedAt,
 }: {
   entry: TrialSpecIndexEntry;
   cancerLabels: Record<string, string>;
   backHref: string;
   initialHeldPaper?: HeldPaperIndexPayload | null;
+  generatedAt?: string;
 }) {
   const isNoSpec = Boolean(entry.ss);
   const spec = useQuery(api.getTrialSpec, isNoSpec ? "skip" : { trialId: entry.id });
   const { openFeedback } = useReaderFeedback();
+  const editionLabel = generatedAt ? `Trial specs index ${generatedAt}` : undefined;
 
   return (
     <div className="ts-inspector" data-testid="trial-spec-inspector">
+      <PrintVisitHeader surfaceLabel="Clinical trial eligibility summary" editionLabel={editionLabel} />
       <div className="ts-inspector-nav">
         <a href={backHref} className="u-link ts-back-link">
           <ArrowLeft size={14} aria-hidden="true" />
@@ -1098,6 +1122,8 @@ function TrialSpecInspector({
               PMID {entry.pmid} <ExternalLink size={12} aria-hidden="true" />
             </a>
           )}
+          <ClinicalTermsGuideButton category="eligibility" />
+          <PrintVisitSummaryButton />
           <button
             type="button"
             className="ts-feedback-link"
@@ -1229,25 +1255,33 @@ function TrialSpecInspector({
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">ECOG max</span>
+              <span className="ts-cell-k">
+                ECOG max <ClinicalTermTip term="ecog" />
+              </span>
               <span className={"ts-cell-v" + (entry.ecog === undefined ? " is-unstated" : "")}>
                 {formatStatedEcog(entry)}
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">Kidney (CrCl)</span>
+              <span className="ts-cell-k">
+                Kidney (CrCl) <ClinicalTermTip term="crcl" />
+              </span>
               <span className={"ts-cell-v" + (entry.crcl === undefined ? " is-unstated" : "")}>
                 {formatStatedCrCl(entry)}
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">Heart (LVEF)</span>
+              <span className="ts-cell-k">
+                Heart (LVEF) <ClinicalTermTip term="lvef" />
+              </span>
               <span className={"ts-cell-v" + (entry.lvef === undefined ? " is-unstated" : "")}>
                 {formatStatedLvef(entry)}
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">Brain / CNS</span>
+              <span className="ts-cell-k">
+                Brain / CNS <ClinicalTermTip term="cns" />
+              </span>
               <span
                 className={"ts-cell-v" + (!entry.cns && !entry.lepto && !entry.pt?.includes("cns") ? " is-unstated" : "")}
               >
@@ -1261,13 +1295,17 @@ function TrialSpecInspector({
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">Liver (Child-Pugh)</span>
+              <span className="ts-cell-k">
+                Liver (Child-Pugh) <ClinicalTermTip term="child-pugh" />
+              </span>
               <span className={"ts-cell-v" + (!entry.cp ? " is-unstated" : "")}>
                 {entry.cp ? `Child-Pugh ${entry.cp}` : "Not stated"}
               </span>
             </div>
             <div className="ts-summary-cell">
-              <span className="ts-cell-k">Lung (prior ILD)</span>
+              <span className="ts-cell-k">
+                Lung (prior ILD) <ClinicalTermTip term="ild" />
+              </span>
               <span className={"ts-cell-v" + (!entry.ild ? " is-unstated" : "")}>
                 {entry.ild === "excluded"
                   ? "Excluded"
@@ -1366,6 +1404,7 @@ function TrialSpecInspector({
       )}
 
       <HeldPaperPreviewSection entry={entry} initialHeldPaper={initialHeldPaper} />
+      <PrintVisitFooter pagePath={`/trials/${entry.id}`} editionLabel={editionLabel} />
     </div>
   );
 }
@@ -1567,6 +1606,7 @@ export function TrialSpecsExplorer({
       cancerLabels={index.cancerLabels}
       backHref={backHref}
       initialHeldPaper={initialHeldPaper}
+      generatedAt={index.generatedAt}
     />
   ) : trialId ? (
     <PaneEmpty title="Trial spec not found">

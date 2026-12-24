@@ -2,6 +2,7 @@ import type { Fields, Json, ResultFacets, TrialSpecRecord, TrialSpecValue } from
 import { passageSectionLine } from "./passageSection";
 import { buildTrialSpecFeedbackDraft } from "./trialSpecsModel";
 import { useReaderFeedback } from "./ReaderFeedback";
+import { ClinicalTermTip, type ClinicalTermId } from "./ClinicalTerms";
 import { endpointFacet, protocolSummariesOf, subgroupFacet, subgroupTimingFacet, timeOriginFacet, type FacetChip } from "./model";
 
 function Chip({ chip }: { chip: FacetChip }) {
@@ -165,6 +166,17 @@ const SPEC_GATE_LABELS: Record<string, string> = {
   "label-indication": "Label indication",
   "safety-contraindication": "Safety contraindication",
   "consensus-recommendation": "Consensus recommendation",
+};
+
+const SPEC_FIELD_TERM: Partial<Record<string, ClinicalTermId>> = {
+  "fitness.ecogMax": "ecog",
+  "enrolled.ecog2Percent": "ecog",
+  "renal.minCrCl": "crcl",
+  "cardiac.lvefMin": "lvef",
+  "hepatic.childPugh": "child-pugh",
+  "cns.policy": "cns",
+  "enrolled.cnsPercent": "cns",
+  "pulmonary.priorIldPneumonitis": "ild",
 };
 
 const SPEC_FIELD_LABELS: Record<string, string> = {
@@ -536,10 +548,13 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
 
         {renderedValues.length > 0 ? (
           <ul className="v3-rules" data-testid="trial-spec-values">
-            {renderedValues.map(({ item, formatted }, idx) => (
+            {renderedValues.map(({ item, formatted }, idx) => {
+              const termId = SPEC_FIELD_TERM[item.path];
+              return (
               <li key={`${item.path}-${idx}`} data-trust="checked">
                 <div>
-                  <strong>{specFieldLabel(item.path)}</strong>: {formatted}{" "}
+                  <strong>{specFieldLabel(item.path)}</strong>
+                  {termId ? <>{" "}<ClinicalTermTip term={termId} /></> : null}: {formatted}{" "}
                   <span
                     className="v3-chip is-decided"
                     title="Checked: passed 2% second-model audit bar (not clinician-reviewed)"
@@ -582,7 +597,8 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
                   </div>
                 )}
               </li>
-            ))}
+              );
+            })}
           </ul>
         ) : passages.length === 0 ? (
           <p className="u-card-meta">No protocol values are available to display.</p>

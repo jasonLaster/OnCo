@@ -20,6 +20,7 @@ import type {
   Fields,
 } from "../api";
 import { annotation, annotationsFor, evidenceFor, preferred, type Annotation } from "../annotations";
+import { ClinicalTermTip, detectClinicalTermIds } from "./ClinicalTerms";
 import {
   assumptionStatus,
   assumptionStatusLabel,
@@ -572,7 +573,7 @@ function CompositionSection({
             {v.ciRange && (
               <tr>
                 <td>
-                  <strong>Range</strong> · across ratio 95% CI
+                  <strong>Range</strong> · across ratio 95% CI <ClinicalTermTip term="ci-95" />
                 </td>
                 <td>
                   {percent(v.ciRange[0])}–{percent(v.ciRange[1])}
@@ -774,7 +775,15 @@ function ContextTab({
         )}
         {row.endpoint && (
           <>
-            <dt>Endpoint</dt>
+            <dt>
+              Endpoint
+              {detectClinicalTermIds(`${row.endpoint} ${optionLabel(facets?.endpoints, row.endpoint)}`).map(termId => (
+                <Fragment key={termId}>
+                  {" "}
+                  <ClinicalTermTip term={termId} />
+                </Fragment>
+              ))}
+            </dt>
             <dd>{filterLink("endpoint", row.endpoint, optionLabel(facets?.endpoints, row.endpoint))}</dd>
           </>
         )}

@@ -8893,3 +8893,432 @@ button.trust-pill:not(.v3-chip):not(.dr-trust-pill):not(.sg-flag).is-withheld {
     border-right: 0;
   }
 }
+
+/* ============================================================================
+ * Plain-language clinical & eligibility term popovers + guide
+ * ============================================================================ */
+
+.ts-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ts-label-row .ts-label {
+  margin-bottom: 0;
+}
+
+.term-tip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.term-tip-trigger.is-icon {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.term-tip-trigger.is-labeled {
+  padding: 2px 7px;
+}
+
+.term-tip-trigger:hover,
+.term-tip-trigger[data-state="open"] {
+  background: var(--tint);
+  border-color: var(--tint-hair);
+  color: var(--blue);
+}
+
+.term-tip-trigger:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.term-tip-popover {
+  z-index: 95;
+  width: min(320px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 28px var(--shadow-lg);
+  font-family: var(--sans);
+  overflow-wrap: break-word;
+}
+
+.term-tip-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.term-tip-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.term-tip-code {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--tint-hair);
+  color: var(--blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.term-tip-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.term-tip-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.term-tip-close:hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+.term-tip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.term-tip-plain {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--prose);
+}
+
+.term-tip-context {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+.term-tip-disclaimer {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair-soft);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.clinical-terms-dialog {
+  max-width: 660px;
+}
+
+.clinical-terms-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--hair-soft);
+  background: var(--paper);
+}
+
+.clinical-terms-tab {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clinical-terms-tab:hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+
+.clinical-terms-tab.is-active {
+  background: var(--tint);
+  border-color: var(--tint-hair);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.term-guide-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--tint-hair);
+  color: var(--blue);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.term-guide-fullname {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ============================================================================
+ * Printable visit summary controls & print-only header / footer
+ * ============================================================================ */
+
+.print-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.print-visit-btn:hover {
+  background: var(--tint);
+  border-color: var(--tint-hair);
+  color: var(--blue);
+}
+
+.print-visit-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.print-visit-header,
+.print-visit-footer {
+  display: none;
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --paper: white;
+    --surface: white;
+    --stone: white;
+    --ink: black;
+    --prose: black;
+    --dim: black;
+    --muted: black;
+    --hair: gray;
+    --hair-soft: silver;
+    --tint: white;
+    --tint-hair: gray;
+    --blue: black;
+    --dr-bg: white;
+    --dr-surface: white;
+    --dr-stone: white;
+    --dr-ink: black;
+    --dr-prose: black;
+    --dr-dim: black;
+    --dr-hair: gray;
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  .is-app-layout,
+  main,
+  .app-panes,
+  .app-pane,
+  .app-pane-detail {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide app chrome, navigation, filter sidebars, list panes, drawers, raw JSON toggles, and interactive triggers */
+  .is-app-layout > header,
+  nav.bar,
+  .site-footer,
+  .app-pane-sidebar,
+  .app-pane-list,
+  .pane-handle,
+  .app-pane-mobile-nav,
+  .dossier-bar,
+  .dossier-tabs,
+  .trace-strip,
+  .ts-inspector-nav,
+  .entity-tabs,
+  .entity-rail,
+  .dr-sit-panel,
+  .dr-back,
+  .dr-opt-chev,
+  .dr-cite-row,
+  .dr-ev-claim-link,
+  .dr-sit-reset,
+  .print-visit-btn,
+  .term-tip-trigger,
+  .term-tip-popover,
+  .clinical-terms-trigger,
+  .trust-legend-trigger,
+  .ts-feedback-link,
+  [data-feedback-trigger],
+  .feedback-bar-btn,
+  .copy-btn,
+  .theme-btn,
+  .trust-legend-backdrop,
+  .reader-feedback-backdrop,
+  .eval-trace-dock,
+  details.raw-json {
+    display: none !important;
+  }
+
+  .print-visit-header {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+    border-bottom: 1.5pt solid black;
+    font-family: var(--sans);
+  }
+
+  .print-visit-brand {
+    font-size: 11pt;
+    font-weight: 700;
+    color: black;
+  }
+
+  .print-visit-meta {
+    font-size: 9pt;
+    color: black;
+  }
+
+  .print-visit-footer {
+    display: block !important;
+    margin-top: 18pt;
+    padding-top: 8pt;
+    border-top: 1pt solid gray;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: black;
+    break-inside: avoid;
+  }
+
+  .print-visit-disclaimer {
+    margin: 0 0 3pt;
+    font-weight: 600;
+  }
+
+  .print-visit-source {
+    margin: 0;
+    word-break: break-all;
+  }
+
+  .ts-inspector,
+  .entity-dossier-shell,
+  .dossier-body {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .entity-grid {
+    display: block !important;
+  }
+
+  .trust-pill,
+  .trust-pill-static,
+  .dr-trust-pill,
+  .dr-tier,
+  .dr-benefit-badge,
+  .dr-tol-badge,
+  .dr-pill,
+  .v3-chip,
+  .ts-badge {
+    border: 1px solid currentColor !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ts-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .ts-summary-cell,
+  .u-card,
+  .ts-gate-card,
+  .ts-withheld-note,
+  .dr-verdict,
+  .dr-opt-row,
+  .dr-visit-box,
+  .dr-watch-box,
+  .dr-severe-risk-callout,
+  .dr-caveat-row,
+  .dr-tol-row,
+  .v3-passage {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: black !important;
+    text-decoration: underline;
+  }
+}

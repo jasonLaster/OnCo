@@ -32,6 +32,8 @@ import {
 import { claimHref } from "./links";
 import { parseTrustTier, TRUST_META } from "./trust";
 import { TrustPill } from "./TrustLegend";
+import { ClinicalTermTip, ClinicalTermsGuideButton, detectClinicalTermIds } from "./ClinicalTerms";
+import { PrintVisitFooter, PrintVisitHeader, PrintVisitSummaryButton } from "./VisitSummaryPrint";
 import "./decisionReport.css";
 
 export interface DecisionReportProps {
@@ -243,6 +245,10 @@ function CardDrillDown({
 
   return (
     <div className="dr dr-card-view">
+      <PrintVisitHeader
+        surfaceLabel="Clinical decision option card"
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
       {decisionBackHref ? (
         <a
           className="dr-back"
@@ -266,7 +272,11 @@ function CardDrillDown({
         <span>
           {card.studyLabel} · {card.comparisonLabel}
         </span>
-        <span className="dr-pill">Compiled option card</span>
+        <div className="dr-kicker-actions">
+          <span className="dr-pill">Compiled option card</span>
+          <ClinicalTermsGuideButton category="all" />
+          <PrintVisitSummaryButton />
+        </div>
       </div>
 
       <h1 className="dr-title">{card.shortName}</h1>
@@ -633,6 +643,10 @@ function CardDrillDown({
               : `${card.shortName} sits inside a decision with direct randomized comparisons. Return to the decision report to compare efficacy maturity against toxicity across eligible options.`}
         </p>
       </section>
+      <PrintVisitFooter
+        pagePath={`/decisions/${report.sliceId}?decision=${encodeURIComponent(report.decisionId)}`}
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
     </div>
   );
 }
@@ -661,6 +675,10 @@ function EvidenceLedgerView({
 
   return (
     <div className="dr dr-evidence-view">
+      <PrintVisitHeader
+        surfaceLabel="Evidence standing ledger"
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
       {selectedCard && (
         decisionBackHref ? (
           <a
@@ -684,9 +702,13 @@ function EvidenceLedgerView({
 
       <div className="dr-kicker">
         <span>Evidence standing ledger</span>
-        <span className="dr-pill">
-          {cards.length} {cards.length === 1 ? "card" : "cards"} · {totalClaims} claim bindings
-        </span>
+        <div className="dr-kicker-actions">
+          <span className="dr-pill">
+            {cards.length} {cards.length === 1 ? "card" : "cards"} · {totalClaims} claim bindings
+          </span>
+          <ClinicalTermsGuideButton category="endpoint" />
+          <PrintVisitSummaryButton />
+        </div>
       </div>
 
       <h1 className="dr-title is-compact">
@@ -730,6 +752,10 @@ function EvidenceLedgerView({
           })}
         </section>
       ))}
+      <PrintVisitFooter
+        pagePath={`/decisions/${report.sliceId}?decision=${encodeURIComponent(report.decisionId)}`}
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
     </div>
   );
 }
@@ -862,17 +888,25 @@ export function DecisionReport({
 
   return (
     <div className="dr">
+      <PrintVisitHeader
+        surfaceLabel="Clinical decision report"
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
       <div className="dr-kicker">
         <span>{humanize(report.cancer)} · Decision report</span>
-        <span className="dr-pill">
-          {report.narrativeStatus === "authored" ? (
-            <>
-              <Sparkles size={11} /> Authored + Compiled
-            </>
-          ) : (
-            "Compiled from graph"
-          )}
-        </span>
+        <div className="dr-kicker-actions">
+          <span className="dr-pill">
+            {report.narrativeStatus === "authored" ? (
+              <>
+                <Sparkles size={11} /> Authored + Compiled
+              </>
+            ) : (
+              "Compiled from graph"
+            )}
+          </span>
+          <ClinicalTermsGuideButton category="all" />
+          <PrintVisitSummaryButton />
+        </div>
       </div>
 
       <h1 className="dr-title">{report.questionTitle}</h1>
@@ -904,35 +938,46 @@ export function DecisionReport({
             )}
           </div>
           <div className="dr-sit-rows">
-            {report.questions.slice(0, 3).map(q => (
-              <div key={q.id} className="dr-sit-row">
-                <span className="dr-sit-q">{q.label}</span>
-                <div className="dr-sit-chips" role="group" aria-label={q.label}>
-                  {q.options
-                    .filter(o => o.value !== q.unknownValue)
-                    .slice(0, 5)
-                    .map(opt => {
-                      const pressed = answers[q.id] === opt.value;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          className="dr-sit-chip"
-                          aria-pressed={pressed}
-                          onClick={() => {
-                            const next = { ...answers };
-                            if (pressed) delete next[q.id];
-                            else next[q.id] = opt.value;
-                            setAnswers(next);
-                          }}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
+            {report.questions.slice(0, 3).map(q => {
+              const qTerms = detectClinicalTermIds(q.label);
+              return (
+                <div key={q.id} className="dr-sit-row">
+                  <span className="dr-sit-q">
+                    {q.label}
+                    {qTerms.map(termId => (
+                      <Fragment key={termId}>
+                        {" "}
+                        <ClinicalTermTip term={termId} />
+                      </Fragment>
+                    ))}
+                  </span>
+                  <div className="dr-sit-chips" role="group" aria-label={q.label}>
+                    {q.options
+                      .filter(o => o.value !== q.unknownValue)
+                      .slice(0, 5)
+                      .map(opt => {
+                        const pressed = answers[q.id] === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className="dr-sit-chip"
+                            aria-pressed={pressed}
+                            onClick={() => {
+                              const next = { ...answers };
+                              if (pressed) delete next[q.id];
+                              else next[q.id] = opt.value;
+                              setAnswers(next);
+                            }}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
@@ -1085,6 +1130,10 @@ export function DecisionReport({
         Compiled from cited claims and study results in OnCo’s argument graph
         {report.reviewedOn ? ` · Narrative reviewed ${report.reviewedOn}` : ""}. Certainty tiers grade evidence confidence (GRADE), not effect size. Educational reference only — not medical advice.
       </p>
+      <PrintVisitFooter
+        pagePath={`/decisions/${report.sliceId}?decision=${encodeURIComponent(report.decisionId)}`}
+        editionLabel={report.reviewedOn ? `Narrative reviewed ${report.reviewedOn}` : undefined}
+      />
     </div>
   );
 }

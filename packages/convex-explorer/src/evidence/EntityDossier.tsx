@@ -22,6 +22,8 @@ import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./link
 import { useSsrFallback } from "./ssr";
 import { PaperBackfillSection } from "./PaperBackfillSection";
 import { ProtocolSummarySection, TrialSpecSection } from "./V3Facets";
+import { ClinicalTermTip, ClinicalTermsGuideButton, detectClinicalTermIds } from "./ClinicalTerms";
+import { PrintVisitFooter, PrintVisitHeader, PrintVisitSummaryButton } from "./VisitSummaryPrint";
 
 const EDGE_KIND_ORDER = [
   "trial",
@@ -659,13 +661,35 @@ function TrialOutcomesTab({ outcomes }: { outcomes: Fields[] }) {
             .join(" · ");
           const sourceHref = safeExternalHref(text(o.source));
 
+          const endpointTerms = detectClinicalTermIds(text(o.endpoint));
+          const statTerms = [
+            ...(typeof o.hr === "number" ? (["hr"] as const) : []),
+            ...(ci ? (["ci-95"] as const) : []),
+          ];
+
           return (
             <article key={idx} className="u-card">
               <div className="u-card-top">
                 <span className="u-card-kind">
                   {o.primary ? "Primary endpoint" : "Secondary / exploratory"}
+                  {endpointTerms.map(termId => (
+                    <Fragment key={termId}>
+                      {" "}
+                      <ClinicalTermTip term={termId} />
+                    </Fragment>
+                  ))}
                 </span>
-                {hrLine && <span className="u-role-tag is-supported">{hrLine}</span>}
+                {hrLine && (
+                  <span className="u-role-tag is-supported">
+                    {hrLine}
+                    {statTerms.map(termId => (
+                      <Fragment key={termId}>
+                        {" "}
+                        <ClinicalTermTip term={termId} />
+                      </Fragment>
+                    ))}
+                  </span>
+                )}
               </div>
               <h4 className="u-card-title">{text(o.endpoint)}</h4>
               <div className="outcome-bars">
@@ -1947,6 +1971,12 @@ export function EntityDossierContent({
 
   return (
     <div className="entity-dossier-shell">
+      {e.kind === "trial" && (
+        <PrintVisitHeader
+          surfaceLabel="Clinical trial dossier"
+          editionLabel={stats?.editionSeq ? `Edition ${stats.editionSeq}` : undefined}
+        />
+      )}
       <div className="dossier-bar">
         <div className="dossier-bar-left">
           <a href={entitiesHref(e.kind)} className="back-btn">
@@ -1955,6 +1985,12 @@ export function EntityDossierContent({
           <code className="entity-id-chip" title={e.entityId}>{e.entityId}</code>
         </div>
         <div className="dossier-bar-right">
+          {e.kind === "trial" && (
+            <>
+              <ClinicalTermsGuideButton category="all" />
+              <PrintVisitSummaryButton />
+            </>
+          )}
           <a href={`/graph?node=${encodeURIComponent("entity:" + e.entityId)}`} className="mode-btn">
             Graph <ArrowRight size={13} />
           </a>
@@ -2184,6 +2220,12 @@ export function EntityDossierContent({
           </aside>
         )}
       </div>
+      {e.kind === "trial" && (
+        <PrintVisitFooter
+          pagePath={entityHref(e.entityId, "trial")}
+          editionLabel={stats?.editionSeq ? `Edition ${stats.editionSeq}` : undefined}
+        />
+      )}
     </div>
   );
 }

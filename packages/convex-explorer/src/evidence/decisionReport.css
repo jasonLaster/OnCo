@@ -1194,6 +1194,13 @@
   margin-bottom: 4px;
 }
 
+.dr-kicker-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 @media (max-width: 600px) {
   .dr-ratings-grid {
     grid-template-columns: 1fr;
@@ -1204,5 +1211,35 @@
   }
   .dr-tier-rule {
     text-align: left;
+  }
+}
+
+@media print {
+  .dr {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: black !important;
+    background: white !important;
+  }
+
+  .dr-kicker {
+    margin-bottom: 6pt;
+  }
+
+  .dr-opt-row {
+    border: 1pt solid gray !important;
+    background: white !important;
+    text-decoration: none !important;
+  }
+
+  .dr-verdict,
+  .dr-visit-box,
+  .dr-watch-box,
+  .dr-severe-risk-callout,
+  .dr-comp-diagram,
+  .dr-elig-box {
+    border: 1pt solid gray !important;
+    background: white !important;
   }
 }

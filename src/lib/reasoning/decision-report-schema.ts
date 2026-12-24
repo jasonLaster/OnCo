@@ -115,9 +115,17 @@ export interface CompiledOptionCard {
   comparisonMode: ComparatorEntry["mode"];
   tier: GradeTier;
   tierDisplay: TierDisplayKind;
-  tierRule: "strongest-argument-for";
-  /** Q4 orthogonal benefit verdict (computed without `checked` safety claims contesting benefit). */
+  tierRule: "outcome-split" | "strongest-argument-for";
+  /** Unified benefit verdict (computed via single core verdict function with survival guard and note typing). */
   benefitVerdict?: OptionComparison["verdict"];
+  /** Release 1 Change 1: separate grades for survival, recurrence/progression, response, and function/QoL. */
+  outcomeGrades?: OptionComparison["outcomeGrades"];
+  /** Release 1 Change 1: plain-English outcome-split label (always names the outcome; states survival if similar/not known). */
+  outcomeLabel?: string;
+  /** Release 1 Change 1: survival guard firing details when survival in the same comparison was shorter. */
+  survivalGuard?: OptionComparison["survivalGuard"];
+  /** Release 1 Change 3: true when an open safety-gap-or-signal note is attached (shows "Harm uncertain" beside label). */
+  harmUncertain?: boolean;
   /** Q4 orthogonal tolerability and safety standing compiled into the card payload (zero extra reads). */
   tolerability?: TolerabilityAssessment;
   /** Leave-one-study-out evidence foundation for supported options (study count, size N, certainty, and critical finding). */
@@ -556,8 +564,12 @@ function buildCompiledCard(
     comparisonMode: inferred.mode,
     tier: opt.strongestFor,
     tierDisplay,
-    tierRule: "strongest-argument-for",
+    tierRule: opt.outcomeGrades ? "outcome-split" : "strongest-argument-for",
     benefitVerdict: effectiveVerdict,
+    ...(opt.outcomeGrades ? { outcomeGrades: opt.outcomeGrades } : {}),
+    ...(opt.outcomeLabel ? { outcomeLabel: opt.outcomeLabel } : {}),
+    ...(opt.survivalGuard?.triggered ? { survivalGuard: opt.survivalGuard } : {}),
+    ...(opt.harmUncertain ? { harmUncertain: true } : {}),
     ...(opt.tolerability ? { tolerability: opt.tolerability } : {}),
     ...(evidenceFoundation ? { evidenceFoundation } : {}),
     cardSummary: authored?.cardSummary ?? {

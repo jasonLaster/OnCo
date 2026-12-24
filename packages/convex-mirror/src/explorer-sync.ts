@@ -326,6 +326,7 @@ export type ExplorerClaimDoc = ConflictFields & {
   extrapolatedFrom?: string;
   hasTypedAssumptions?: boolean;
   hasContestedAssumptions?: boolean;
+  gradeTier?: string;
   assumptionsJson?: string;
   compositionsJson?: string;
   rcbDirect: boolean;
@@ -769,9 +770,12 @@ function compositionSummary(g: ArgumentGraph, input: ModelInput): ClaimCompositi
 /** Build typed assumption and worked-composition indices from the live argument graph. */
 export async function buildTransferabilityIndex() {
   const { argumentGraph } = await import("../../../src/data/reasoning/index");
+  const { gradeClaim } = await import("../../../src/lib/reasoning/reasoner");
   const g = argumentGraph();
   const assumptions = new Map<string, ClaimAssumptionSummary[]>();
+  const gradeTiers = new Map<string, string>();
   for (const c of g.claims.values()) {
+    gradeTiers.set(c.id, gradeClaim(g, c.id).tier);
     if (!c.assumptions?.length) continue;
     assumptions.set(c.id, c.assumptions.map(a => {
       const sources = a.from.flatMap(id => {
@@ -796,7 +800,7 @@ export async function buildTransferabilityIndex() {
     const owners = new Set([input.claim, baseline.claim, ...[baseline, ...modifiers].flatMap(m => m.via.map(ref => ref.claim))]);
     for (const id of owners) if (id) compositions.set(id, [...(compositions.get(id) ?? []), summary]);
   }
-  return { assumptions, compositions };
+  return { assumptions, compositions, gradeTiers };
 }
 
 function bridgeLabel(assumptions: ClaimAssumptionSummary[] | undefined) {
@@ -1075,6 +1079,7 @@ export function buildClaimFacetDoc(
   );
   const searchText = tokensPrefix ? `${tokensPrefix} ${freeText}` : freeText;
 
+  const gradeTier = lookups.transferability?.gradeTiers?.get(claimId);
   const hasContestedAssumptions = Boolean(assumptions?.some(a => a.status === "contested"));
   const base = {
     claimKey: `${sliceId}/${claimId}`,
@@ -1111,6 +1116,7 @@ export function buildClaimFacetDoc(
         }
       : {}),
     ...(compositions?.length ? { compositionsJson: JSON.stringify(compositions) } : {}),
+    ...(gradeTier ? { gradeTier } : {}),
     rcbDirect,
     priorityScore,
     paperYearSort,

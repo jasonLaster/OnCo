@@ -463,7 +463,7 @@ export type BoardOptions = SafetyContext & {
 };
 
 const tierIndex = (t: GradeTier): number => (t === "untested" ? GRADE_TIERS.length : GRADE_TIERS.indexOf(t));
-const OPEN: readonly BoardVerdict[] = ["supported", "uncertain", "contested"];
+const OPEN: readonly BoardVerdict[] = ["supported", "uncertain", "contested", "not-supported"];
 const byId = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Whether a prior drug satisfies a required one: the same drug, or one that carries it (T-DM1 carries trastuzumab). */
@@ -813,10 +813,8 @@ function boardFor(
     else if (unmet) verdict = "prerequisite-unmet";
     else if (ev.situationEligibility === "undetermined" || unknownPrior || otherCriteria.some(c => c.eligibility === "undetermined")) verdict = "undetermined";
     else {
-      // The verdict compareOptions gives an eligible option, from the same graded arguments: supported needs a
-      // comparative (effect) claim of moderate certainty or better, so uncontrolled rates alone stay uncertain.
-      verdict = b.against.length && tierIndex(b.strongestAgainst) <= tierIndex(b.strongestFor) ? "contested"
-        : tierIndex(b.strongestFor) <= 1 && tierIndex(b.strongestComparative) <= 1 && b.openDefeaters.length === 0 ? "supported" : "uncertain";
+      // Single core verdict function (Release 1 Change 4): always reuse compareOptions' benefitVerdict.
+      verdict = b.benefitVerdict;
     }
     const open = OPEN.includes(verdict) || verdict === "undetermined";
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];

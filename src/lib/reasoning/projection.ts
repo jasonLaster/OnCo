@@ -186,6 +186,12 @@ export type OptionProjection = {
   missingDimensions: string[];
   benefitVerdict?: OptionComparison["benefitVerdict"];
   verdict: OptionComparison["verdict"];
+  outcomeGrades?: OptionComparison["outcomeGrades"];
+  outcomeLabel?: string;
+  survivalGuard?: OptionComparison["survivalGuard"];
+  harmUncertain?: boolean;
+  safetyGapNotes?: string[];
+  housekeepingNotes?: string[];
   strongestFor: GradeTier;
   strongestAgainst: GradeTier;
   independentCohorts: number;
@@ -287,6 +293,11 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
       intervention: src.intervention.map(interventionKey), drugs: interventionDrugs(src.intervention),
       requiresPrior: src.requiresPrior, conflictsWith: src.conflictsWith,
       eligibility: o.eligibility, missingDimensions: o.missingDimensions, benefitVerdict: o.benefitVerdict, verdict: o.verdict,
+      outcomeGrades: o.outcomeGrades, outcomeLabel: o.outcomeLabel,
+      ...(o.survivalGuard.triggered ? { survivalGuard: o.survivalGuard } : {}),
+      ...(o.harmUncertain ? { harmUncertain: true } : {}),
+      ...(o.safetyGapNotes.length ? { safetyGapNotes: o.safetyGapNotes } : {}),
+      ...(o.housekeepingNotes.length ? { housekeepingNotes: o.housekeepingNotes } : {}),
       strongestFor: o.strongestFor, strongestAgainst: o.strongestAgainst, independentCohorts: o.independentCohorts,
       argumentsFor, argumentsAgainst, uncertainties: o.uncertainties,
       openDefeaters: o.openDefeaters.map(id => {

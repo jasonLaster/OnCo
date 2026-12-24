@@ -1361,9 +1361,17 @@ export const BENEFIT_VERDICT_LABELS: Record<BenefitVerdict, string> = {
   supported: "Supported",
   uncertain: "Uncertain",
   contested: "Contested",
+  "not-supported": "Not supported",
   undetermined: "Undetermined",
   ineligible: "Not applicable",
 };
+
+/**
+ * Mandatory disclosure on any Explorer UI surface displaying Release 1 outcome-split ratings.
+ * No clinician has reviewed these automated ratings.
+ */
+export const CLINICIAN_REVIEW_NOTICE =
+  "Not clinician-reviewed: These outcome-split certainty labels are generated automatically by OnCo's evidence rules and have not been reviewed by a clinician or oncologist.";
 
 export const EVIDENCE_FOUNDATION_HEADING = "What this answer rests on";
 
@@ -1580,8 +1588,14 @@ function inferClaimTierDisplay(claim: ClaimRow | undefined): DecisionCardClaim["
   if (!claim) return "untested";
   if (claim.claimKind === "absence") return "untested";
   const items = claim.evidenceItems ?? [];
+  const allQuotes = items.length > 0 && items.every(ev => Boolean(ev.quoteText) && !ev.body);
+  // Release 1 Change 4: always prefer canonical kernel `gradeTier` from `reasoner.gradeClaim`
+  // so the Explorer fallback path never diverges from the core engine.
+  if (claim.gradeTier) {
+    if (claim.gradeTier === "untested" && allQuotes) return "guideline";
+    return claim.gradeTier;
+  }
   if (!items.length) return "untested";
-  const allQuotes = items.every(ev => Boolean(ev.quoteText) && !ev.body);
   if (allQuotes) return "guideline";
   const hasRandomized = items.some(
     ev => ev.inference === "randomized-comparison" && !claim.isSingleArmDesign,

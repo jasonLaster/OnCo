@@ -62,6 +62,7 @@ export const claimFacetFields = {
   substantiveOpenDefeatersCount: v.optional(v.number()),
   hasTypedAssumptions: v.optional(v.boolean()),
   hasContestedAssumptions: v.optional(v.boolean()),
+  gradeTier: v.optional(v.string()),
   assumptionsJson: v.optional(v.string()),
   compositionsJson: v.optional(v.string()),
 };

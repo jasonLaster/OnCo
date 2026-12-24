@@ -2391,6 +2391,7 @@ export const searchClaims = query({
             d.hasContestedAssumptions !== undefined
               ? Boolean(d.hasContestedAssumptions)
               : summaryArray(d.assumptionsJson).some(a => a && a.status === "contested"),
+          gradeTier: d.gradeTier ?? null,
           assumptions: summaryArray(d.assumptionsJson),
           compositions: summaryArray(d.compositionsJson),
           rcbDirect: Boolean(d.rcbDirect),

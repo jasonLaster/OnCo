@@ -9,6 +9,33 @@ import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./pa
 import { cancerRelation, dimensionRelation, normalizeSituation, situationDimensions, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 import { situationToPatient, type SetAsideDoubt, type TrialCaveat } from "./trial-eligibility";
 export type { SetAsideDoubt, TrialCaveat } from "./trial-eligibility";
+import { classifyNote, type NoteClassification, type NoteType } from "./note-classifier";
+export { classifyNote, NOTE_TYPES, type NoteClassification, type NoteType } from "./note-classifier";
+import {
+  computeOptionBenefitVerdict,
+  type BenefitVerdictValue,
+  type OptionOutcomeGrades,
+  type OutcomeBucket,
+  type OutcomeLine,
+  type OutcomeStatus,
+  type SurvivalGuardResult,
+} from "./outcome-verdict";
+export {
+  computeOptionBenefitVerdict,
+  computeOptionOutcomeGrades,
+  detectWorseSurvival,
+  formatOutcomeLabel,
+  OUTCOME_BUCKETS,
+  OUTCOME_BUCKET_LABELS,
+  outcomeBucketOf,
+  type BenefitVerdictValue,
+  type OptionOutcomeGrades,
+  type OutcomeBucket,
+  type OutcomeLine,
+  type OutcomeStatus,
+  type SurvivalGuardResult,
+  type UnifiedOptionVerdict,
+} from "./outcome-verdict";
 
 /**
  * THE SEMI-FORMAL REASONER.
@@ -105,6 +132,88 @@ const IMPRECISION = new Set(["imprecise", "immature"]);
 const DEFEATER_DOMAIN: Record<Defeater["kind"], GradeDomain> = { undermining: "risk-of-bias", rebutting: "inconsistency", undercutting: "indirectness" };
 
 const gradeCache = new WeakMap<ArgumentGraph, Map<string, ClaimGrade>>();
+const defeaterMapCache = new WeakMap<ArgumentGraph, ReadonlyMap<string, Defeater>>();
+function defeatersById(g: ArgumentGraph): ReadonlyMap<string, Defeater> {
+  let map = defeaterMapCache.get(g);
+  if (!map) {
+    map = new Map(g.defeaters.map(d => [d.id, d]));
+    defeaterMapCache.set(g, map);
+  }
+  return map;
+}
+
+const SUBGROUP_RATIO_MEASURES = new Set(["hazard-ratio", "odds-ratio", "risk-ratio", "relative-risk", "rate-ratio"]);
+
+/**
+ * Release 1 Change 2 (Subgroup rule, Neon's stricter rule from DISCOUNTING.md Section 4):
+ * A disputing `randomized-subgroup` line from the same trial as a supporting `randomized-comparison`
+ * line is an *agreeing* subgroup (not inconsistency) when ALL three hold:
+ *   1. It points the same way as the whole-trial estimate (`(sub < 1) === (whole < 1)`).
+ *   2. Its confidence interval includes the whole-trial estimate (`sub.lower <= whole.estimate <= sub.upper`).
+ *   3. No credible interaction test shows a significant difference (`interactionSignificant`).
+ */
+function isAgreeingSameTrialSubgroup(
+  g: ArgumentGraph,
+  line: EvidenceLine,
+  primary: readonly EvidenceLine[],
+): boolean {
+  if (line.inference !== "randomized-subgroup" || !line.result) return false;
+  const sub = g.results.get(line.result)?.result as
+    | {
+        kind?: string;
+        measure?: string;
+        estimate?: number;
+        endpoint?: string;
+        confidenceInterval?: { lower?: number; upper?: number };
+      }
+    | undefined;
+  if (
+    !sub ||
+    sub.kind !== "relative-effect" ||
+    !sub.measure ||
+    !SUBGROUP_RATIO_MEASURES.has(sub.measure) ||
+    typeof sub.estimate !== "number" ||
+    !sub.confidenceInterval ||
+    typeof sub.confidenceInterval.lower !== "number" ||
+    typeof sub.confidenceInterval.upper !== "number"
+  ) {
+    return false;
+  }
+  // If a credible interaction test shows a difference, it is real disagreement.
+  if (interactionSignificant(sub as PaperResult)) return false;
+  if (
+    g.interactionTestsFor(line.result).some(tid => {
+      const tr = g.results.get(tid)?.result;
+      return tr !== undefined && interactionSignificant(tr);
+    })
+  ) {
+    return false;
+  }
+
+  const sameTrialWhole = primary
+    .filter(w => w.direction === "supports" && RANDOMIZED.has(w.inference) && w.result && w.result !== line.result)
+    .filter(w => g.shareCohort(w.result!, line.result!) || g.possibleOverlap(w.result!, line.result!))
+    .map(w => ({ id: w.result!, r: g.results.get(w.result!)?.result as typeof sub }))
+    .filter(
+      x =>
+        x.r &&
+        x.r.kind === "relative-effect" &&
+        x.r.measure === sub.measure &&
+        typeof x.r.estimate === "number" &&
+        x.r.confidenceInterval !== undefined,
+    );
+  if (!sameTrialWhole.length) return false;
+  const sameEndpoint = sameTrialWhole.filter(x => x.r!.endpoint === sub.endpoint);
+  const candidates = sameEndpoint.length ? sameEndpoint : sameTrialWhole;
+
+  return candidates.some(x => {
+    const wholeEst = x.r!.estimate!;
+    const sameDirection = (sub.estimate! < 1) === (wholeEst < 1);
+    const ciIncludesWhole =
+      sub.confidenceInterval!.lower! <= wholeEst && sub.confidenceInterval!.upper! >= wholeEst;
+    return sameDirection && ciIncludesWhole;
+  });
+}
 
 /** A route to a tier before the premise floor: a body of evidence at one design level, or the claim's premises. */
 type Candidate = { index: number; start: number; basis: ClaimGrade["basis"]; primary: string[]; ledger: GradeEntry[] };
@@ -285,7 +394,20 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   }
 
   // Inconsistency: a disputing line at least as strong as the body of evidence.
-  const disputing = resultLines.filter(l => l.direction === "disputes" && lineStart(g, claim, l) <= start);
+  // Release 1 Change 2: an agreeing subgroup of the same trial is kept visible as a note, never charged as inconsistency.
+  const allDisputing = resultLines.filter(l => l.direction === "disputes" && lineStart(g, claim, l) <= start);
+  const agreeingSubgroups = allDisputing.filter(l => isAgreeingSameTrialSubgroup(g, l, primary));
+  const disputing = allDisputing.filter(l => !agreeingSubgroups.includes(l));
+  if (agreeingSubgroups.length) {
+    ledger.push({
+      domain: "note",
+      steps: 0,
+      basis: agreeingSubgroups.map(l => l.result!),
+      keys: agreeingSubgroups.map(l => `${claim.id}/${l.result}/agreeing-subgroup`),
+      reason: `${agreeingSubgroups.length} subgroup line(s) from the same trial agree with the whole-trial estimate (shown for transparency, no inconsistency downgrade)`,
+      status: "residual",
+    });
+  }
   if (disputing.length) {
     ledger.push({ domain: "inconsistency", steps: 1, basis: disputing.map(l => l.result!), keys: disputing.map(l => `${claim.id}/${l.result}/disputes`), reason: `${disputing.length} disputing line(s) of the same or stronger design`, status: "residual" });
     taken.add("inconsistency");
@@ -397,6 +519,18 @@ function addDefeaterEntries(g: ArgumentGraph, claim: Claim, ledger: GradeEntry[]
     const domain = DEFEATER_DOMAIN[d.kind];
     if (d.status === "resolved") {
       ledger.push({ domain: "note", steps: 0, basis: [d.id], keys: [d.id], reason: `defeater ${d.id} resolved: ${d.resolution?.statement ?? ""}`.trim() });
+      continue;
+    }
+    const cls = classifyNote(d, claim);
+    if (!cls.lowersTargetGrade) {
+      ledger.push({
+        domain: "note",
+        steps: 0,
+        basis: [d.id],
+        keys: [d.id],
+        reason: `[${cls.type}] ${d.id}: ${d.statement}`,
+        status: d.status,
+      });
       continue;
     }
     const steps = taken.has(domain) ? 0 : 1;
@@ -621,11 +755,27 @@ export type OptionComparison = {
    * name: a single-arm response rate is not randomized comparative support. uncertain: anything else.
    */
   /**
-   * Q4 benefit evidence verdict (`supported` | `uncertain` | `contested`), computed without `checked` safety
-   * claims contesting benefit, independent of whether the umbrella model situation left eligibility undetermined.
+   * Benefit evidence verdict (`supported` | `uncertain` | `contested` | `not-supported`), computed via the single
+   * core verdict function with outcome-split grades, survival guard, typed notes, and no ungraded-vs-ungraded contest.
    */
-  benefitVerdict: "contested" | "supported" | "uncertain";
-  verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
+  benefitVerdict: BenefitVerdictValue;
+  verdict: "ineligible" | "undetermined" | BenefitVerdictValue;
+  /** Release 1 Change 1: separate grades for survival, recurrence/progression, response, and function/QoL. */
+  outcomeGrades: OptionOutcomeGrades;
+  /** Release 1 Change 1: plain-English outcome-split label (always names the outcome; states survival if similar/not known). */
+  outcomeLabel: string;
+  /** Release 1 Change 1: survival guard firing details when survival in the same comparison was shorter. */
+  survivalGuard: SurvivalGuardResult;
+  /** Release 1 Change 3: open defeater IDs that actually block support after note-type classification. */
+  blockingDefeaters: string[];
+  /** Release 1 Change 3: true when any open safety-gap-or-signal note is attached (shows "Harm uncertain" beside label). */
+  harmUncertain: boolean;
+  /** Release 1 Change 3: open safety-gap-or-signal note IDs. */
+  safetyGapNotes: string[];
+  /** Release 1 Change 3: open OnCo housekeeping note IDs routed to the correction queue. */
+  housekeepingNotes: string[];
+  /** Release 1 Change 3: deterministic classification of every open note on this option. */
+  noteClassifications: NoteClassification[];
   /**
    * Eligible options compared head to head with this one (`OptionPair`) whose case is stronger on every count: more
    * certain for, no more certain against, no more open. Options no claim compares are never ranked against each other,
@@ -889,6 +1039,8 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
   const advisory = (a: GradedArgument) => argumentTransferability(g, patient, a.claim);
   const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
     args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
+  const modelOptById = new Map(model.options.map(o => [o.id, o]));
+  const defMap = defeatersById(g);
   const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
     const forArgs = graded(o.argumentsFor);
     const against = graded(o.argumentsAgainst);
@@ -897,12 +1049,20 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
     const strongestFor = strongest(forArgs);
     const strongestAgainst = strongest(againstBenefit);
     const strongestComparative = strongest(forArgs.filter(a => g.claims.get(a.claim)?.kind === "effect"));
-    const benefitVerdict: OptionComparison["benefitVerdict"] =
-      againstBenefit.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor)
-        ? "contested"
-        : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 && !contradictedArgument(g, o)
-          ? "supported"
-          : "uncertain";
+    const optDef = modelOptById.get(o.id);
+    const unified = computeOptionBenefitVerdict({
+      graph: g,
+      optionInterventions: optDef?.intervention ?? [],
+      forArgs,
+      againstBenefit,
+      strongestFor,
+      strongestAgainst,
+      strongestComparative,
+      openDefeaters: o.openDefeaters,
+      contradicted: contradictedArgument(g, o),
+      defeatersById: defMap,
+    });
+    const benefitVerdict = unified.benefitVerdict;
     const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
       : o.eligibility === "undetermined" ? "undetermined"
         : benefitVerdict;
@@ -911,7 +1071,17 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
       transferability: { for: forArgs.map(advisory), against: against.map(advisory) },
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
-      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, trialCaveats: o.trialCaveats, tolerability, uncertainties: o.uncertainties, benefitVerdict, verdict, dominatedBy: [],
+      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, trialCaveats: o.trialCaveats, tolerability, uncertainties: o.uncertainties,
+      benefitVerdict, verdict,
+      outcomeGrades: unified.outcomeGrades,
+      outcomeLabel: unified.outcomeLabel,
+      survivalGuard: unified.survivalGuard,
+      blockingDefeaters: unified.blockingDefeaters,
+      harmUncertain: unified.harmUncertain,
+      safetyGapNotes: unified.safetyGapNotes,
+      housekeepingNotes: unified.housekeepingNotes,
+      noteClassifications: unified.noteClassifications,
+      dominatedBy: [],
     };
   });
   const pairs = optionPairs(g, model, patient);
@@ -923,7 +1093,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       return pair !== undefined && dominates(a, b, pair);
     }).map(a => a.id);
   }
-  const VERDICT_ORDER = { supported: 0, uncertain: 1, contested: 2, undetermined: 3, ineligible: 4 } as const;
+  const VERDICT_ORDER = { supported: 0, uncertain: 1, contested: 2, "not-supported": 3, undetermined: 4, ineligible: 5 } as const;
   const ranking = [...options].sort((a, b) =>
     VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict]
     || tierIndex(a.strongestFor) - tierIndex(b.strongestFor)

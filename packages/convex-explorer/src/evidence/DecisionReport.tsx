@@ -23,6 +23,7 @@ import type {
 import { humanize } from "../claimView";
 import {
   BENEFIT_VERDICT_LABELS,
+  CLINICIAN_REVIEW_NOTICE,
   EVIDENCE_FOUNDATION_HEADING,
   MAX_COMPARE_OPTIONS,
   OPTION_EXCLUSIONS_HEADING,
@@ -103,6 +104,32 @@ function BenefitBadge({ verdict }: { verdict: BenefitVerdict }) {
     <span className={"dr-benefit-badge is-" + verdict}>
       Benefit: {BENEFIT_VERDICT_LABELS[verdict]}
     </span>
+  );
+}
+
+function OutcomeGradesList({ card }: { card: DecisionCardRow }) {
+  if (!card.outcomeGrades) return null;
+  const order = ["survival", "progression", "response", "function"] as const;
+  return (
+    <dl className="dr-outcome-lines" data-testid="outcome-grades-list">
+      {order.map(bucket => {
+        const line = card.outcomeGrades![bucket];
+        return (
+          <div key={bucket} className={"dr-outcome-line is-" + line.status}>
+            <dt>{line.label}</dt>
+            <dd>{line.summary}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+function ClinicianReviewBanner() {
+  return (
+    <p className="dr-review-notice" data-testid="clinician-review-notice" role="note">
+      {CLINICIAN_REVIEW_NOTICE}
+    </p>
   );
 }
 
@@ -311,6 +338,16 @@ function CardDrillDown({
           <small>Benefit</small>
           <div className="dr-tier-banner-val">
             {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+            {card.outcomeLabel && (
+              <span className="dr-outcome-label" data-testid="outcome-split-label">
+                {card.outcomeLabel}
+              </span>
+            )}
+            {card.harmUncertain && (
+              <span className="dr-harm-uncertain" data-testid="harm-uncertain-badge">
+                Harm uncertain
+              </span>
+            )}
             {formatBenefitOutcomeCaveat(card) && (
               <span className="dr-benefit-caveat" data-testid="benefit-outcome-caveat">
                 {formatBenefitOutcomeCaveat(card)}
@@ -325,6 +362,8 @@ function CardDrillDown({
                   : `${TIER_LABELS[card.tierDisplay]} certainty`}
             </strong>
           </div>
+          <OutcomeGradesList card={card} />
+          <ClinicianReviewBanner />
           {!tolerability && (
             <div className="dr-tier-rule">
               <small>Rule</small>
@@ -1320,6 +1359,7 @@ export function DecisionReport({
               <h2 className="dr-h2">{group.label}</h2>
               {group.summary && <p className="dr-group-sub">{group.summary}</p>}
             </div>
+            <ClinicianReviewBanner />
             <div className="dr-opt-list">
               {group.cards.map(card => {
                 const href = optionHref ? optionHref(card.optionId) : undefined;
@@ -1338,6 +1378,16 @@ export function DecisionReport({
                         <span className="dr-opt-study">· {card.studyLabel}</span>
                         <TierBadge tier={card.tierDisplay} />
                         {card.benefitVerdict && <BenefitBadge verdict={card.benefitVerdict} />}
+                        {card.outcomeLabel && (
+                          <span className="dr-outcome-label" data-testid="outcome-split-label">
+                            {card.outcomeLabel}
+                          </span>
+                        )}
+                        {card.harmUncertain && (
+                          <span className="dr-harm-uncertain" data-testid="harm-uncertain-badge">
+                            Harm uncertain
+                          </span>
+                        )}
                         {cardBenefitCaveat && (
                           <span className="dr-benefit-caveat" data-testid="benefit-outcome-caveat">
                             {cardBenefitCaveat}

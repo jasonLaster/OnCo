@@ -214,6 +214,8 @@ export type ClaimRow = Row & {
   comparatorDrugs?: string[] | null;
   conflictKind?: string | null;
   conflictAffectsEstimate?: boolean | null;
+  /** Optional (newer editions): canonical kernel GRADE tier from `reasoner.gradeClaim` so fallback UI never diverges. */
+  gradeTier?: "high" | "moderate" | "low" | "very-low" | "untested" | null;
   /** Optional (newer editions): typed transferability assumptions and the composed estimates the claim holds. */
   hasTypedAssumptions?: boolean | null;
   hasContestedAssumptions?: boolean | null;
@@ -624,7 +626,30 @@ export type TolerabilityAssessmentRow = {
   patientRiskWitnesses: string[];
 };
 
-export type BenefitVerdict = "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
+export type BenefitVerdict = "ineligible" | "undetermined" | "contested" | "supported" | "uncertain" | "not-supported";
+
+export type OutcomeBucketRow = "survival" | "progression" | "response" | "function";
+export type OutcomeStatusRow = "benefit" | "similar" | "worse" | "contested" | "not-known";
+export type OutcomeLineRow = {
+  bucket: OutcomeBucketRow;
+  label: string;
+  status: OutcomeStatusRow;
+  tier: "high" | "moderate" | "low" | "very-low" | "untested";
+  forClaims: string[];
+  againstClaims: string[];
+  summary: string;
+};
+export type OptionOutcomeGradesRow = Record<OutcomeBucketRow, OutcomeLineRow>;
+export type SurvivalGuardRow = {
+  triggered: boolean;
+  claimId?: string;
+  resultId?: string;
+  estimate?: number;
+  lower?: number;
+  upper?: number;
+  tier?: string;
+  reason?: string;
+};
 
 export type EvidenceFoundationKind = "single-study" | "joint-studies" | "multi-study";
 
@@ -689,6 +714,10 @@ export type DecisionCardRow = {
   tierDisplay: DecisionCardClaim["tierDisplay"];
   tierRule: string;
   benefitVerdict?: BenefitVerdict;
+  outcomeGrades?: OptionOutcomeGradesRow;
+  outcomeLabel?: string;
+  survivalGuard?: SurvivalGuardRow;
+  harmUncertain?: boolean;
   tolerability?: TolerabilityAssessmentRow;
   evidenceFoundation?: OptionEvidenceFoundationRow;
   cardSummary: DecisionReportParagraph;

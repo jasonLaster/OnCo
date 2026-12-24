@@ -11,9 +11,14 @@ import { ArticleView } from "./ArticleView";
 import type { Annotation } from "../annotations";
 import { safeExternalHref } from "./entityModel";
 import { useSsrFallback } from "./ssr";
+import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
+
+function resultTrustTier(body: Fields | null | undefined) {
+  return parseTrustTier(body?.trust);
+}
 
 function isQuotedResult(body: Fields | null | undefined): boolean {
-  return text(body?.trust) === "quoted";
+  return resultTrustTier(body) === "quoted";
 }
 
 function PaperResultEditorialCard({
@@ -26,7 +31,9 @@ function PaperResultEditorialCard({
   const body = row.body;
   if (!body) return null;
 
-  const isQuoted = isQuotedResult(body);
+  const trustTier = resultTrustTier(body);
+  const displayOnly = isDisplayOnlyTrust(trustTier);
+  const trustMeta = displayOnly ? TRUST_META[trustTier] : null;
   const evSource = object(body.source);
   const evConflict = object(body.sourceConflict);
   const conflictNote = text(evConflict.note);
@@ -50,13 +57,22 @@ function PaperResultEditorialCard({
   const diff = hasConflict && keptText && conflictText ? diffTokens(keptText, conflictText) : null;
 
   return (
-    <article className={"entity-result-card" + (isQuoted ? " is-quoted" : "")} data-trust={isQuoted ? "quoted" : "checked"}>
-      {isQuoted && (
-        <div className="quoted-result-strip" data-testid="quoted-result-badge">
-          <span className="sg-flag is-warn quoted-result-badge">Quoted · display-only</span>
-          <span className="quoted-result-note">
-            Verbatim source quote shown for reference only; excluded from grades, verdicts, eligibility, and Lean certificates.
+    <article
+      className={"entity-result-card" + (displayOnly ? " is-quoted" : "")}
+      data-trust={trustTier ?? "checked"}
+    >
+      {trustMeta && (
+        <div
+          className="quoted-result-strip"
+          data-testid={trustTier === "quoted" ? "quoted-result-badge" : "result-trust-badge"}
+        >
+          <span
+            className={"sg-flag is-warn quoted-result-badge"}
+            title={trustMeta.title}
+          >
+            {trustMeta.badge}
           </span>
+          <span className="quoted-result-note">{trustMeta.displayOnlyNote}</span>
         </div>
       )}
       {isSafetyTable ? (

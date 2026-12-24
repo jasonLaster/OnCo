@@ -80,6 +80,16 @@ export function ProtocolSummarySection({ payload }: { payload: Fields }) {
             <div className="u-card-top">
               <span className="u-card-kind">{s.authority}</span>
               <span className="v3-chip is-plain">{s.gate}</span>
+              {s.sourceCount > 0 && (
+                <span
+                  className="v3-chip is-proposed"
+                  data-testid="protocol-summary-provenance"
+                  data-trust="quoted"
+                  title="Compiled from quoted protocol sources; not individually second-model audited like Trial eligibility specs"
+                >
+                  Source-quoted
+                </span>
+              )}
               {s.consensus && <span className="v3-chip is-plain">Consensus: {s.consensus}</span>}
               {s.supersededBy && (
                 <span className="v3-chip is-warn" title={`Readers apply ${s.supersededBy} in its place`}>
@@ -525,10 +535,13 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
         {renderedValues.length > 0 ? (
           <ul className="v3-rules" data-testid="trial-spec-values">
             {renderedValues.map(({ item, formatted }, idx) => (
-              <li key={`${item.path}-${idx}`}>
+              <li key={`${item.path}-${idx}`} data-trust="checked">
                 <div>
                   <strong>{specFieldLabel(item.path)}</strong>: {formatted}{" "}
-                  <span className="v3-chip is-decided" title="Passed 2% audit bar">
+                  <span
+                    className="v3-chip is-decided"
+                    title="Checked: passed 2% second-model audit bar (not clinician-reviewed)"
+                  >
                     Audited
                   </span>{" "}
                   <Chip chip={fillMethodChip(item.fillMethod)} />
@@ -574,10 +587,13 @@ export function TrialSpecSection({ trialSpec }: { trialSpec?: TrialSpecRecord | 
             {passages.map((p, idx) => {
               const secLine = passageSectionLine(p.section);
               return (
-                <div key={`${p.topic}-${idx}`} className="v3-passage" data-testid="trial-spec-passage">
+                <div key={`${p.topic}-${idx}`} className="v3-passage" data-testid="trial-spec-passage" data-trust="quoted">
                   <div className="v3-passage-head">
                     <strong>{p.heading}</strong>
-                    <span className="v3-chip is-decided" title="Copied directly from ClinicalTrials.gov registry text">
+                    <span
+                      className="v3-chip is-decided"
+                      title="Quoted: copied directly from ClinicalTrials.gov registry text"
+                    >
                       Verbatim passage
                     </span>
                     <a

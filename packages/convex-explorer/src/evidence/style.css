@@ -1458,12 +1458,21 @@ mark.diff-mark.is-conflict {
 }
 
 .defeater-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   font-size: 11.5px;
   font-weight: 680;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--rust);
   margin-bottom: 4px;
+}
+
+.defeater-head .v3-chip {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .defeater-item.is-quiet .defeater-head {

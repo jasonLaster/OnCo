@@ -30,6 +30,7 @@ import {
   formatPricedInBenefitNote,
 } from "./decisionReportModel";
 import { claimHref } from "./links";
+import { parseTrustTier, TRUST_META } from "./trust";
 import "./decisionReport.css";
 
 export interface DecisionReportProps {
@@ -480,6 +481,20 @@ function CardDrillDown({
                       Quoted safety profile only: continues to contest benefit until verified against the full source quote.
                     </p>
                   )}
+                  {item.source && (
+                    <div className="dr-tol-source" data-testid="tolerability-source">
+                      {item.source.quote && (
+                        <blockquote className="dr-caveat-quote">“{item.source.quote}”</blockquote>
+                      )}
+                      {item.source.url ? (
+                        <a href={item.source.url} target="_blank" rel="noreferrer" className="dr-set-aside-src">
+                          {item.source.ref} <ArrowUpRight size={11} />
+                        </a>
+                      ) : item.source.ref ? (
+                        <span className="dr-set-aside-src">{item.source.ref}</span>
+                      ) : null}
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -503,7 +518,12 @@ function CardDrillDown({
                 <div key={c.ruleId} className="dr-caveat-row" data-rule-id={c.ruleId} data-trial-id={c.trialId}>
                   <div className="dr-caveat-head">
                     <strong>{c.trialLabel}</strong>
-                    <span className="dr-trust-pill is-checked">{c.trust}</span>
+                    <span
+                      className={"dr-trust-pill is-" + c.trust}
+                      title={TRUST_META[c.trust]?.title}
+                    >
+                      {c.trust}
+                    </span>
                     {src && (
                       src.url ? (
                         <a href={src.url} target="_blank" rel="noreferrer" className="dr-set-aside-src">
@@ -529,11 +549,30 @@ function CardDrillDown({
             <span>Open objections ({activeOpenDefeaters.length})</span>
           </summary>
           <div className="dr-fold-body">
-            {activeOpenDefeaters.map(d => (
-              <p key={d.id} className="dr-defeater-row">
-                <strong>{humanize(d.kind)}:</strong> {d.statement}
-              </p>
-            ))}
+            {activeOpenDefeaters.map(d => {
+              const scopeTrust = d.appliesWhen ? parseTrustTier(d.appliesWhen.trust) : null;
+              return (
+                <p key={d.id} className="dr-defeater-row">
+                  <strong>{humanize(d.kind)}:</strong> {d.statement}
+                  {scopeTrust && (
+                    <>
+                      {" "}
+                      <span
+                        className={"dr-trust-pill is-" + scopeTrust}
+                        data-testid="open-defeater-trust"
+                        title={
+                          scopeTrust === "checked"
+                            ? TRUST_META.checked.title
+                            : `Scope rule is ${scopeTrust} — remains open because only checked rules can set aside an objection.`
+                        }
+                      >
+                        {scopeTrust}
+                      </span>
+                    </>
+                  )}
+                </p>
+              );
+            })}
           </div>
         </details>
       )}
@@ -552,7 +591,14 @@ function CardDrillDown({
               return (
                 <div key={d.id} className="dr-set-aside-row" data-doubt-id={d.id} data-rule-id={d.ruleId}>
                   <p className="dr-defeater-row">
-                    <strong>{humanize(d.kind)}:</strong> {d.statement}
+                    <strong>{humanize(d.kind)}:</strong> {d.statement}{" "}
+                    <span
+                      className="dr-trust-pill is-checked"
+                      data-testid="set-aside-trust"
+                      title={TRUST_META.checked.title}
+                    >
+                      checked
+                    </span>
                   </p>
                   <p className="dr-set-aside-reason">
                     {d.reason}

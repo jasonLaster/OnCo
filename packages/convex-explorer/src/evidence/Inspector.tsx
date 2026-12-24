@@ -49,6 +49,7 @@ import { count, estimateParts, label, object, text } from "../format";
 import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
 import { RefutationPreviewSection } from "./RefutationPreviewSection";
+import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
 import {
   claimHref,
   decisionHref,
@@ -190,6 +191,8 @@ function EvidenceFinding({
   onOpenPassage: (ann: Annotation) => void;
 }) {
   const body = item.body;
+  const trustTier = parseTrustTier(body?.trust);
+  const trustMeta = isDisplayOnlyTrust(trustTier) ? TRUST_META[trustTier] : null;
   const evSource = body ? object(body.source) : {};
   const evConflict = body ? object(body.sourceConflict) : {};
   const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
@@ -231,7 +234,15 @@ function EvidenceFinding({
   ) : null;
 
   return (
-    <div className="evidence-finding">
+    <div className="evidence-finding" data-trust={trustTier ?? undefined}>
+      {trustMeta && (
+        <div className="quoted-result-strip" data-testid="finding-trust-badge">
+          <span className={"v3-chip is-" + trustMeta.chipTone} title={trustMeta.title}>
+            {trustMeta.badge}
+          </span>
+          <span className="quoted-result-note">{trustMeta.displayOnlyNote}</span>
+        </div>
+      )}
       <FindingEstimate item={item} showPopulation={showPopulation} />
 
       {hasConflict ? (
@@ -418,10 +429,23 @@ function DefeaterBlock({ defeaters }: { defeaters: ClaimDefeater[] }) {
 
   const renderItem = (d: ClaimDefeater, muted: boolean) => {
     const isDesign = d.status === "open" && isDesignDefeater(d);
+    const scopeTrust = d.appliesWhen ? parseTrustTier(d.appliesWhen.trust) : null;
+    const scopeMeta = scopeTrust ? TRUST_META[scopeTrust] : null;
     return (
       <div key={d.id} className={"defeater-item" + (muted ? " is-quiet" : "")}>
         <div className="defeater-head">
-          {isDesign ? "Design limitation" : defeaterStatus(d.status)} · {defeaterKind(d.kind)}
+          <span>
+            {isDesign ? "Design limitation" : defeaterStatus(d.status)} · {defeaterKind(d.kind)}
+          </span>
+          {scopeMeta && (
+            <span
+              className={"v3-chip is-" + scopeMeta.chipTone}
+              data-testid="defeater-scope-trust"
+              title={`Scope rule trust: ${scopeMeta.title}`}
+            >
+              Scope: {scopeMeta.pill}
+            </span>
+          )}
         </div>
         <p>{d.statement}</p>
       </div>

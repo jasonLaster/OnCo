@@ -127,10 +127,18 @@ export function PaperBackfillSection({
               {source.label} <ArrowUpRight size={12} />
             </a>
             .
+            {quotedFields.some(e => e.a !== 1) && (
+              <>
+                {" "}
+                Entries without <strong>Audited</strong> are display-only quoted extractions and have not yet passed
+                independent full-text audit.
+              </>
+            )}
           </p>
           <ul className="p2-entry-list">
             {visibleQuoted.map(({ entry, formatted, quote, count: groupCount }, idx) => {
-              const tier = entry.a === 1 ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
+              const isAudited = entry.a === 1;
+              const tier = isAudited ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
               const path = entry.id ? `${entry.f}@${entry.id}` : entry.f;
               const feedbackUrl = buildPrototypeFeedbackUrl({
                 category: "Paper backfill",
@@ -143,7 +151,12 @@ export function PaperBackfillSection({
                 quote,
               });
               return (
-                <li key={`${path}-${idx}`} className="p2-entry-item" data-testid="paper-backfill-quoted-item">
+                <li
+                  key={`${path}-${idx}`}
+                  className="p2-entry-item"
+                  data-testid="paper-backfill-quoted-item"
+                  data-trust={isAudited ? "checked" : "quoted"}
+                >
                   <div className="ts-held-item-top">
                     <strong>{backfillFieldLabel(entry.f)}</strong>
                     <span className="p2-entry-val">{formatted}</span>
@@ -152,12 +165,19 @@ export function PaperBackfillSection({
                         {groupCount} {entry.t === "s" ? "subgroups" : "analyses"}
                       </span>
                     )}
-                    {entry.a === 1 && (
-                      <span className="v3-chip is-decided" title="Passed independent full-text audit">
+                    {isAudited && (
+                      <span className="v3-chip is-decided" title="Checked: passed independent full-text audit">
                         {PAPER_BACKFILL_AUDITED_TIER}
                       </span>
                     )}
-                    <span className="v3-chip is-decided" title="Supported by verbatim quote from the paper">
+                    <span
+                      className={"v3-chip " + (isAudited ? "is-plain" : "is-proposed")}
+                      title={
+                        isAudited
+                          ? "Supported by verbatim quote from the paper"
+                          : "Quoted from paper (display-only): verbatim quote found, not yet full-text audited"
+                      }
+                    >
                       {PAPER_BACKFILL_QUOTED_TIER}
                     </span>
                     <a href={feedbackUrl} target="_blank" rel="noreferrer" className="ts-feedback-link">
@@ -190,16 +210,25 @@ export function PaperBackfillSection({
         </div>
       )}
 
-      {baselineRows.length > 0 && (
+      {baselineRows.length > 0 && (() => {
+        const allBaselineAudited = baselineRows.every(r => r.a === 1);
+        return (
         <div className="p2-subsection" data-testid="paper-backfill-baseline">
           <div className="p2-subhead">
             <span>Baseline arm table ({baselineRows.length} quoted entries)</span>
-            {baselineRows.every(r => r.a === 1) && (
-              <span className="v3-chip is-decided" title="Passed independent full-text audit">
+            {allBaselineAudited && (
+              <span className="v3-chip is-decided" title="Checked: all baseline rows passed independent full-text audit">
                 {PAPER_BACKFILL_AUDITED_TIER}
               </span>
             )}
-            <span className="v3-chip is-decided" title="Supported by verbatim quote from the paper">
+            <span
+              className={"v3-chip " + (allBaselineAudited ? "is-plain" : "is-proposed")}
+              title={
+                allBaselineAudited
+                  ? "Supported by verbatim quote from the paper"
+                  : "Verbatim quote found; includes rows not yet full-text audited"
+              }
+            >
               {PAPER_BACKFILL_QUOTED_TIER}
             </span>
           </div>
@@ -210,6 +239,7 @@ export function PaperBackfillSection({
                   <th scope="col">Variable</th>
                   <th scope="col">Arm</th>
                   <th scope="col">Value</th>
+                  <th scope="col">Trust</th>
                   <th scope="col">Source</th>
                   <th scope="col">Feedback</th>
                 </tr>
@@ -219,7 +249,8 @@ export function PaperBackfillSection({
                   const formatted = formatBackfillValue("baseline", entry.v);
                   const quote = record.quotes[entry.q] ?? "";
                   const varLabel = entry.lvl && entry.var ? `${entry.var}: ${entry.lvl}` : entry.var || "Baseline";
-                  const tier = entry.a === 1 ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
+                  const isAudited = entry.a === 1;
+                  const tier = isAudited ? PAPER_BACKFILL_AUDITED_TIER : PAPER_BACKFILL_QUOTED_TIER;
                   const feedbackUrl = buildPrototypeFeedbackUrl({
                     category: "Paper backfill",
                     subjectLabel,
@@ -231,13 +262,25 @@ export function PaperBackfillSection({
                     quote,
                   });
                   return (
-                    <tr key={`${varLabel}-${entry.arm ?? ""}-${idx}`}>
+                    <tr key={`${varLabel}-${entry.arm ?? ""}-${idx}`} data-trust={isAudited ? "checked" : "quoted"}>
                       <td>
                         <strong>{varLabel}</strong>
                         {entry.tbl && <span className="v3-family"> · {entry.tbl}</span>}
                       </td>
                       <td>{entry.arm || "—"}</td>
                       <td>{formatted}</td>
+                      <td>
+                        <span
+                          className={"v3-chip " + (isAudited ? "is-decided" : "is-proposed")}
+                          title={
+                            isAudited
+                              ? "Checked: passed independent full-text audit"
+                              : "Quoted: verbatim quote found, not yet full-text audited"
+                          }
+                        >
+                          {isAudited ? "checked" : "quoted"}
+                        </span>
+                      </td>
                       <td>
                         <a href={source.url} target="_blank" rel="noreferrer" className="u-link">
                           {source.label}
@@ -266,7 +309,8 @@ export function PaperBackfillSection({
             </button>
           )}
         </div>
-      )}
+        );
+      })()}
 
       {record.inferred.length > 0 && (
         <details className="fold p2-inferred-fold" data-testid="paper-backfill-inferred">
@@ -297,7 +341,7 @@ export function PaperBackfillSection({
                   quote,
                 });
                 return (
-                  <li key={`${path}-${idx}`} className="ts-held-item" data-testid="paper-backfill-inferred-item">
+                  <li key={`${path}-${idx}`} className="ts-held-item" data-testid="paper-backfill-inferred-item" data-trust="inferred">
                     <div className="ts-held-item-top">
                       <strong>{backfillFieldLabel(entry.f)}</strong>
                       <span className="p2-entry-val">{formatted}</span>

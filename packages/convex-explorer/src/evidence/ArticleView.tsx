@@ -5,6 +5,7 @@ import { api, type Article, type ArticleTable } from "../api";
 import type { Annotation } from "../annotations";
 import { matchPassage, type Match } from "../passageMatch";
 import { label, text } from "../format";
+import { isDisplayOnlyTrust, parseTrustTier, TRUST_META } from "./trust";
 
 const cache = new Map<string, Promise<Article | null>>();
 
@@ -100,6 +101,8 @@ export function ArticleContent({
   const locationLabel = [text(active.source.section) && label(text(active.source.section)), text(active.source.location)]
     .filter(Boolean)
     .join(" · ");
+  const activeTrust = parseTrustTier(active.item.body?.trust);
+  const activeTrustMeta = isDisplayOnlyTrust(activeTrust) ? TRUST_META[activeTrust] : null;
 
   function renderParagraph(p: { id: string; text: string }) {
     if (p.id !== match?.block) return <p key={p.id}>{p.text}</p>;
@@ -147,6 +150,18 @@ export function ArticleContent({
           <span>
             {active.conflict ? "Conflicting passage" : "Cited passage"}
             {locationLabel ? ` · ${locationLabel}` : ""}
+            {activeTrustMeta && (
+              <>
+                {" "}
+                <span
+                  className={"v3-chip is-" + activeTrustMeta.chipTone}
+                  data-testid="article-trust-badge"
+                  title={activeTrustMeta.title}
+                >
+                  {activeTrustMeta.badge}
+                </span>
+              </>
+            )}
           </span>
           {/^https?:\/\//i.test(sourceHref) && (
             <a href={sourceHref} target="_blank" rel="noreferrer">

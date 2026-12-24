@@ -170,6 +170,7 @@ export const MERGED_RECORDS: readonly MergedRecord[] = [
   { retired: "nct02945566", survivor: "star-trec", kind: "trial", merged: "2026-11-21", reason: "One study held twice: the curated STAR-TREC record and a registry ingest of its ClinicalTrials.gov registration, NCT02945566" },
   { retired: "nct06973187", survivor: "cadance-304", kind: "trial", merged: "2026-11-21", reason: "One study held twice: the curated CaDAnCe-304 record and a registry ingest of its registration, NCT06973187 (BGB-16673-304)" },
   { retired: "nct07432399", survivor: "nct06923787", kind: "trial", merged: "2026-11-21", reason: "One study held twice: ClinicalTrials.gov returns NCT06923787 for both numbers and lists NCT07432399 as its alias (PILDI)" },
+  { retired: "nct03168880", survivor: "gupta-carboplatin-tnbc", kind: "trial", merged: "2026-12-23", reason: "One study held twice: ClinicalTrials.gov NCT03168880 lists orgStudyId CTRI/2012/07/002802 (Tata Memorial Hospital, N = 720, start 2010-04), matching Gupta et al., J Clin Oncol 2026 (PMID 41115255). nct03168880 is the ctgov-ingest record with no results; gupta-carboplatin-tnbc is the curated record carrying the published reading and cohort link." },
 ];
 
 /* merge:supplements */

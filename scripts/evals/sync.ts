@@ -270,28 +270,53 @@ export async function main(args: string[]) {
     subsets: recovered.revisions.filter(r => r.files.length < byId.get(r.suite)!.files.length).length,
     versions: recovered.blobs.length, unavailable: recovered.unavailable });
   if (opts["dry-run"]) return;
+  if (!opts.register && !batch.length && !checks.length) return;
   const send = rpc(config!);
   // Only an explicit registration promotes new authoring inputs. An old worktree can
   // upload a measurement without resetting the suite version for all other readers.
   // The catalogue read is about 350 KB and every upload invalidates it, so ask only about suites not seen before.
-  const known = knownSuites(config!.site);
-  const existing = new Set(definitions.every(d => known.ids.has(d.item.id)) && !opts.register
-    ? known.ids : opts.register ? [] : (await query<Catalog>(config!, "catalog", {})).map(s => s.id));
-  const missing = definitions.filter(d => !existing.has(d.item.id));
+  // Ephemeral CI runners (`--queue-only`) lack a local cache; skip the preemptive read and register only on failure.
+  const ensureRegistered = async (force = false) => {
+    const known = knownSuites(config!.site);
+    const existing = new Set(!force && definitions.every(d => known.ids.has(d.item.id)) && !opts.register
+      ? known.ids : opts.register ? [] : (await query<Catalog>(config!, "catalog", {})).map(s => s.id));
+    const missing = definitions.filter(d => !existing.has(d.item.id));
+    let count = 0;
+    if (missing.length) {
+      const { inputs } = await import("./datasets");
+      count = await register(send, missing.map(d => ({ ...d, item: { ...d.item, preview: inputs(d) } })));
+    }
+    known.save(definitions.map(d => d.item.id));
+    return count;
+  };
   let registered = 0;
-  if (missing.length) {
-    const { inputs } = await import("./datasets");
-    registered = await register(send, missing.map(d => ({ ...d, item: { ...d.item, preview: inputs(d) } })));
-  }
-  known.save(definitions.map(d => d.item.id));
+  let checkedRegistration = !opts["queue-only"] || !!opts.register;
+  if (checkedRegistration) registered = await ensureRegistered();
   const updates = batch.length > 50 ? await changed(send, batch) : batch;
-  const result = await save(send, updates);
+  let result: { inserted: number; finished: number; unchanged: number };
+  try {
+    result = await save(send, updates);
+  } catch (error) {
+    if (checkedRegistration) throw error;
+    checkedRegistration = true;
+    registered = await ensureRegistered(true);
+    result = await save(send, updates);
+  }
   result.unchanged += batch.length - updates.length;
   if (recovered) console.log("Archived revisions", await saveSources(send, recovered));
   if (!opts.receipts) for (const { path } of pendingRuns) rmSync(path, { force: true });
   console.log("Convex evaluations", { registered, ...result });
   if (checks.length) {
-    console.log("Convex test history", await saveChecks(send, checks));
+    let testResult: { inserted: number; unchanged: number };
+    try {
+      testResult = await saveChecks(send, checks);
+    } catch (error) {
+      if (checkedRegistration) throw error;
+      checkedRegistration = true;
+      registered = await ensureRegistered(true);
+      testResult = await saveChecks(send, checks);
+    }
+    console.log("Convex test history", testResult);
     if (!opts.receipts) for (const { path } of localTests) rmSync(path, { force: true });
   }
 }

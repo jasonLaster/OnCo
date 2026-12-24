@@ -579,7 +579,7 @@ export const TRIAL_REGISTRY_RESULTS_ABSENT: string[] = [
   "nct02132390",
   "nct02455141",
   "nct02488967",
-  "nct03168880",
+  "gupta-carboplatin-tnbc",
   "nct03351062",
   "nct03562637",
   "nct03671044",

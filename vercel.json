@@ -1085,6 +1085,11 @@
       "source": "/trials/nct07432399/:path*",
       "destination": "/trials/nct06923787/:path*",
       "permanent": true
+    },
+    {
+      "source": "/trials/nct03168880/:path*",
+      "destination": "/trials/gupta-carboplatin-tnbc/:path*",
+      "permanent": true
     }
   ],
   "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_AUTHOR_LOGIN\" = \"github-actions[bot]\" ]; then exit 1; else exit 0; fi"

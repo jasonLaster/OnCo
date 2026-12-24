@@ -96,5 +96,9 @@ GPTBot made 1,970 of the last 2,000 requests to onco.jlast.io (about 115 a minut
 `explorer:searchClaims` read about 98 MB of database I/O in under 8 minutes (about 0.8 GB an hour). On 23 December at
 about 1:05 PM PT, ExaSearchBot made 1,689 of 1,809 requests in 60 minutes, driving 408.6 MB of `explorer:searchClaims`
 and 16.8 MB of `explorer:getEntity` in 22 minutes (about 1.16 GB an hour). The server render now answers GPTBot and
-ExaSearchBot with 429 before reading Convex, and `robots.txt` disallows both. To check who is crawling:
+ExaSearchBot with 429 before reading Convex, and `robots.txt` disallows both. Later on 23 December (2:00 to 4:52 PM PT),
+ExaSearchBot bypassed the user-agent block by rotating proxies on EGIHosting (`172.120.120.0/24`) and Leaseweb USA
+(`45.81.149.0/24`) with spoofed Chrome user agents (initially matching its `t13d1011h2_61a7ad8aa9b6_f9531d972513` JA4
+fingerprint, then falling back to macOS/Linux Chrome on 403). Vercel WAF now denies that JA4 fingerprint, blocks both
+proxy `/24` subnets, and enables Bot Protection (`challenge`) on `onco-explorer`. To check who is crawling:
 `vercel --scope jlasters-projects logs requests --project onco-explorer --since 20m --limit 2000 --json`.

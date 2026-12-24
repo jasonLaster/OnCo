@@ -5,8 +5,8 @@ import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOp
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
 import { cancerRelation, dimensionRelation, normalizeSituation, situationDimensions, within, type Dimension, type DimensionGap, type Situation } from "./situation";
-import type { SetAsideDoubt } from "./trial-eligibility";
-export type { SetAsideDoubt } from "./trial-eligibility";
+import type { SetAsideDoubt, TrialCaveat } from "./trial-eligibility";
+export type { SetAsideDoubt, TrialCaveat } from "./trial-eligibility";
 
 /**
  * THE SEMI-FORMAL REASONER.
@@ -437,6 +437,8 @@ export type OptionComparison = {
   openDefeaters: string[];
   /** Open doubts set aside for this patient/situation because a checked `appliesWhen` rule positively evaluated to `not-met`. */
   setAsideDoubts: SetAsideDoubt[];
+  /** Q2 advisory trial entry-rule caveats from failed `checked` rules on linked trials. Never removes the option. */
+  trialCaveats: TrialCaveat[];
   uncertainties: OptionEvaluation["uncertainties"];
   /**
    * ineligible: something the patient's situation states rules out every branch of `appliesTo`. undetermined: what
@@ -719,7 +721,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
       transferability: { for: forArgs.map(advisory), against: against.map(advisory) },
       independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
-      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, uncertainties: o.uncertainties, verdict, dominatedBy: [],
+      openDefeaters: o.openDefeaters, setAsideDoubts: o.setAsideDoubts, trialCaveats: o.trialCaveats, uncertainties: o.uncertainties, verdict, dominatedBy: [],
     };
   });
   const pairs = optionPairs(g, model, patient);

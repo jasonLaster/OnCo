@@ -14,6 +14,7 @@ import type {
   Json,
   Row,
   SetAsideDoubtRow,
+  TrialCaveatRow,
 } from "../api";
 import { humanize, isDesignDefeater } from "../claimView";
 import { object, text } from "../format";
@@ -733,22 +734,76 @@ export function evaluateCardAgainstFilters(
 
 const DOUBT_DIMENSION_LABELS: Record<string, string> = {
   adjuvantImmunotherapy: "adjuvant immunotherapy",
+  axillaryNodes: "axillary lymph nodes",
   boneSarcomaSetting: "bone sarcoma setting",
+  clinicalStage: "clinical stage",
   cllLine: "CLL treatment line",
   cllPriorTargeted: "prior targeted therapy",
   cupCourse: "disease course",
   gallbladderT: "gallbladder tumour stage",
   gtnSetting: "gestational trophoblastic neoplasia risk group",
   mesoCheckpointHistory: "prior checkpoint therapy",
+  neoadjuvantHer2Therapy: "neoadjuvant HER2 therapy",
   neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
   osteosarcomaMtpGroup: "osteosarcoma treatment group",
   penileSetting: "penile cancer setting",
   performanceStatus: "performance status",
+  residualNodes: "residual lymph nodes",
   thymicHistology: "thymic tumour histology",
 };
 
+const QUANTITY_LABELS: Record<string, string> = {
+  age: "age",
+  ageYears: "age",
+  ecogScore: "ECOG performance status",
+  karnofsky: "Karnofsky performance status",
+  whoPerformanceStatus: "WHO performance status",
+};
+
+const KNOWN_TRIAL_LABELS: Record<string, string> = {
+  aphinity: "APHINITY",
+  alex: "ALEX",
+  crown: "CROWN",
+  flaura: "FLAURA",
+  flaura2: "FLAURA2",
+  katherine: "KATHERINE",
+  mariposa: "MARIPOSA",
+  olympia: "OlympiA",
+  "checkmate-9la": "CheckMate 9LA",
+  "checkmate-227": "CheckMate 227",
+  "destiny-breast05": "DESTINY-Breast05",
+  "keynote-024-189": "KEYNOTE-024 / KEYNOTE-189",
+  "keynote-407": "KEYNOTE-407",
+};
+
+const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
+  "0-1": [0, 1],
+  "2": [2, 2],
+  "3-4": [3, 4],
+};
+
+const RESIDUAL_NODES_TO_AXILLARY: Record<string, readonly string[]> = {
+  ypn0: ["none"],
+  "ypn-positive": ["1-3", "4-or-more"],
+};
+
+function formatTrialLabel(trialId: string): string {
+  const known = KNOWN_TRIAL_LABELS[trialId];
+  if (known) return known;
+  if (/^nct\d+$/i.test(trialId)) return trialId.toUpperCase();
+  if (/^[a-z]+$/.test(trialId) && trialId.length <= 12) return trialId.toUpperCase();
+  return trialId
+    .split("-")
+    .map(w => (/^(nct\d+|\d+|[ivx]+|\d+[a-z]+)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
+
 function formatDoubtDimension(dim: string): string {
   return DOUBT_DIMENSION_LABELS[dim] ?? formatClinicalLabel(dim, false);
+}
+
+function formatQuantityLabel(quantity: string): string {
+  return QUANTITY_LABELS[quantity] ?? formatClinicalLabel(quantity, false);
 }
 
 function formatDoubtValues(values: readonly string[]): string {
@@ -758,17 +813,101 @@ function formatDoubtValues(values: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
 }
 
+type NumericFact = { min?: number; max?: number };
+type ClientFacts = {
+  dimensions: Record<string, string[]>;
+  numbers: Record<string, NumericFact>;
+  reach?: Partial<Record<string, string>>;
+};
+
+function buildClientFacts(
+  questions: DecisionSituationQuestion[],
+  answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+): ClientFacts {
+  const dimensions: Record<string, string[]> = {};
+  if (reportSituation) {
+    for (const [dim, val] of Object.entries(reportSituation)) {
+      if (dim === "cancer") continue;
+      if (Array.isArray(val) && val.length > 0) dimensions[dim] = [...val];
+      else if (typeof val === "string" && val) dimensions[dim] = [val];
+    }
+  }
+  for (const q of questions) {
+    const val = answers[q.id];
+    if (!val || val === q.unknownValue) continue;
+    const opt = q.options.find(o => o.value === val);
+    if (!opt?.set) continue;
+    for (const [dim, vals] of Object.entries(opt.set)) {
+      if (vals.length > 0) dimensions[dim] = [...vals];
+    }
+  }
+
+  const numbers: Record<string, NumericFact> = {};
+  if (dimensions.performanceStatus?.length) {
+    const intervals = dimensions.performanceStatus
+      .map(v => PERFORMANCE_STATUS_TO_ECOG[v])
+      .filter((r): r is readonly [number, number] => r !== undefined);
+    if (intervals.length === dimensions.performanceStatus.length && intervals.length > 0) {
+      const min = Math.min(...intervals.map(r => r[0]));
+      const max = Math.max(...intervals.map(r => r[1]));
+      numbers[JSON.stringify(["ecogScore", "score"])] = { min, max };
+      numbers[JSON.stringify(["whoPerformanceStatus", "score"])] = { min, max };
+    }
+  }
+
+  if (dimensions.residualNodes?.length && !dimensions.axillaryNodes) {
+    const mapped = new Set<string>();
+    let allMapped = true;
+    for (const v of dimensions.residualNodes) {
+      const targets = RESIDUAL_NODES_TO_AXILLARY[v];
+      if (!targets) {
+        allMapped = false;
+        break;
+      }
+      for (const t of targets) mapped.add(t);
+    }
+    if (allMapped && mapped.size > 0) {
+      dimensions.axillaryNodes = [...mapped];
+    }
+  }
+
+  return { dimensions, numbers };
+}
+
 type ScopeVerdict = "met" | "not-met" | "unknown";
 type ScopeEval = { verdict: ScopeVerdict; atoms: DoubtScopeAtom[] };
 
-function evaluateScopeCriterion(c: DoubtScopeCriterion, facts: Record<string, string[]>): ScopeEval {
+function compareNumericAtom(
+  bounds: { min?: number; max?: number; minExclusive?: boolean; maxExclusive?: boolean },
+  fact: NumericFact | undefined,
+): ScopeVerdict {
+  if (!fact || (fact.min === undefined && fact.max === undefined)) return "unknown";
+  const below = (x: number) =>
+    bounds.min !== undefined && (x < bounds.min || (x === bounds.min && Boolean(bounds.minExclusive)));
+  const above = (x: number) =>
+    bounds.max !== undefined && (x > bounds.max || (x === bounds.max && Boolean(bounds.maxExclusive)));
+  const lo = fact.min ?? -Infinity;
+  const hi = fact.max ?? Infinity;
+  return below(hi) || above(lo) ? "not-met" : below(lo) || above(hi) ? "unknown" : "met";
+}
+
+function evaluateScopeCriterion(c: DoubtScopeCriterion, facts: ClientFacts): ScopeEval {
   if ("atom" in c) {
-    if (c.atom !== "dimension") return { verdict: "unknown", atoms: [] };
-    const vals = facts[c.dimension];
-    if (!vals?.length) return { verdict: "unknown", atoms: [] };
-    const matches = vals.filter(v => c.values.includes(v));
-    if (!matches.length) return { verdict: "not-met", atoms: [c] };
-    if (matches.length === vals.length) return { verdict: "met", atoms: [c] };
+    if (c.atom === "text") return { verdict: "unknown", atoms: [] };
+    if (c.atom === "dimension") {
+      const vals = facts.dimensions[c.dimension];
+      if (!vals?.length) return { verdict: "unknown", atoms: [] };
+      const matches = vals.filter(v => c.values.includes(v));
+      if (!matches.length) return { verdict: "not-met", atoms: [c] };
+      if (matches.length === vals.length) return { verdict: "met", atoms: [c] };
+      return { verdict: "unknown", atoms: [] };
+    }
+    if (c.atom === "number") {
+      const fact = facts.numbers[JSON.stringify([c.quantity, c.unit])];
+      const verdict = compareNumericAtom(c, fact);
+      return verdict === "unknown" ? { verdict: "unknown", atoms: [] } : { verdict, atoms: [c] };
+    }
     return { verdict: "unknown", atoms: [] };
   }
   if ("not" in c) {
@@ -789,18 +928,47 @@ function evaluateScopeCriterion(c: DoubtScopeCriterion, facts: Record<string, st
   };
 }
 
-function evaluateDoubtScopeRule(rule: DoubtScopeRule, facts: Record<string, string[]>): ScopeEval {
+function evaluateDoubtScopeRule(rule: DoubtScopeRule, facts: ClientFacts): ScopeEval {
   if (rule.statedAs === "permitted") return { verdict: "unknown", atoms: [] };
   if (rule.trust !== "checked" || rule.lost.length > 0) return { verdict: "unknown", atoms: [] };
-  if (rule.reach.kind !== "all") return { verdict: "unknown", atoms: [] };
+  if (rule.reach.kind !== "all" && facts.reach?.[rule.reach.kind] !== rule.reach.text) {
+    return { verdict: "unknown", atoms: [] };
+  }
   return evaluateScopeCriterion(rule.criterion, facts);
 }
 
-function formatSetAsideExplanation(atoms: readonly DoubtScopeAtom[], facts: Record<string, string[]>): string {
+function formatNumericRangeText(
+  bounds: { min?: number; max?: number; minExclusive?: boolean; maxExclusive?: boolean },
+  unit: string,
+): string {
+  const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
+  if (bounds.min !== undefined && bounds.max !== undefined) {
+    return bounds.min === bounds.max ? `${bounds.min}${unitSuffix}` : `${bounds.min} to ${bounds.max}${unitSuffix}`;
+  }
+  if (bounds.min !== undefined) {
+    return `${bounds.minExclusive ? "above" : "at least"} ${bounds.min}${unitSuffix}`;
+  }
+  if (bounds.max !== undefined) {
+    return `${bounds.maxExclusive ? "below" : "at most"} ${bounds.max}${unitSuffix}`;
+  }
+  return "";
+}
+
+function formatNumericFactText(fact: NumericFact, unit: string): string {
+  const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
+  if (fact.min !== undefined && fact.max !== undefined) {
+    return fact.min === fact.max ? `${fact.min}${unitSuffix}` : `${fact.min} to ${fact.max}${unitSuffix}`;
+  }
+  if (fact.min !== undefined) return `at least ${fact.min}${unitSuffix}`;
+  if (fact.max !== undefined) return `at most ${fact.max}${unitSuffix}`;
+  return "";
+}
+
+function formatSetAsideExplanation(atoms: readonly DoubtScopeAtom[], facts: ClientFacts): string {
   const parts: string[] = [];
   for (const atom of atoms) {
     if (atom.atom !== "dimension") continue;
-    const vals = facts[atom.dimension];
+    const vals = facts.dimensions[atom.dimension];
     if (!vals?.length) continue;
     const dim = formatDoubtDimension(atom.dimension);
     const stated = formatDoubtValues(vals);
@@ -815,6 +983,47 @@ function formatSetAsideExplanation(atoms: readonly DoubtScopeAtom[], facts: Reco
   return "Set aside because the stated situation falls outside the scope of this concern.";
 }
 
+function formatTrialCaveatExplanation(
+  rule: DoubtScopeRule,
+  atoms: readonly DoubtScopeAtom[],
+  facts: ClientFacts,
+): string {
+  const parts: string[] = [];
+  for (const atom of atoms) {
+    if (atom.atom === "dimension") {
+      const vals = facts.dimensions[atom.dimension];
+      if (!vals?.length) continue;
+      if (atom.dimension === "axillaryNodes" && atom.values.length === 1 && atom.values[0] === "none" && vals.includes("none")) {
+        parts.push("Trial excluded node-negative disease; the stated situation is node-negative.");
+        continue;
+      }
+      const dim = formatDoubtDimension(atom.dimension);
+      const stated = formatDoubtValues(vals);
+      const overlaps = vals.some(v => atom.values.includes(v));
+      if (overlaps) {
+        parts.push(`Trial excluded patients when ${dim} is ${stated}; the stated situation is ${stated}.`);
+      } else {
+        parts.push(`Trial required ${dim} to be ${formatDoubtValues(atom.values)}; the stated situation is ${stated}.`);
+      }
+    } else if (atom.atom === "number") {
+      const fact = facts.numbers[JSON.stringify([atom.quantity, atom.unit])];
+      if (!fact) continue;
+      const qty = formatQuantityLabel(atom.quantity);
+      const range = formatNumericRangeText(atom, atom.unit);
+      const stated = formatNumericFactText(fact, atom.unit);
+      if (range && stated) {
+        if (rule.statedAs === "excluded") {
+          parts.push(`Trial excluded ${qty} ${range}; the stated situation is ${stated}.`);
+        } else {
+          parts.push(`Trial required ${qty} ${range}; the stated situation is ${stated}.`);
+        }
+      }
+    }
+  }
+  if (parts.length > 0) return [...new Set(parts)].join(" ");
+  return "The stated clinical situation falls outside a checked entry criterion for this trial.";
+}
+
 /**
  * Q3 doubt-scope evaluation for a decision card under the active situation filters.
  * A doubt moves from `openDefeaters` to `setAsideDoubts` ONLY when its `appliesWhen` rule has
@@ -826,23 +1035,7 @@ export function evaluateCardDoubts(
   answers: Record<string, string>,
   reportSituation?: Record<string, string | string[]>,
 ): { openDefeaters: DecisionCardRow["openDefeaters"]; setAsideDoubts: SetAsideDoubtRow[] } {
-  const facts: Record<string, string[]> = {};
-  if (reportSituation) {
-    for (const [dim, val] of Object.entries(reportSituation)) {
-      if (dim === "cancer") continue;
-      if (Array.isArray(val) && val.length > 0) facts[dim] = [...val];
-      else if (typeof val === "string" && val) facts[dim] = [val];
-    }
-  }
-  for (const q of questions) {
-    const val = answers[q.id];
-    if (!val || val === q.unknownValue) continue;
-    const opt = q.options.find(o => o.value === val);
-    if (!opt?.set) continue;
-    for (const [dim, vals] of Object.entries(opt.set)) {
-      if (vals.length > 0) facts[dim] = [...vals];
-    }
-  }
+  const facts = buildClientFacts(questions, answers, reportSituation);
 
   const setAsideById = new Map<string, SetAsideDoubtRow>();
   for (const d of card.setAsideDoubts ?? []) {
@@ -871,6 +1064,48 @@ export function evaluateCardDoubts(
   }
 
   return { openDefeaters, setAsideDoubts: [...setAsideById.values()] };
+}
+
+/**
+ * Q2 trial entry-rule caveat evaluation for a decision card under the active situation filters.
+ * Only `checked` rules with empty `lost`, `statedAs !== "permitted"`, and matching `reach` may fire
+ * when positively `"not-met"`. Caveats are strictly advisory and never remove the option.
+ */
+export function evaluateCardTrialCaveats(
+  card: DecisionCardRow,
+  questions: DecisionSituationQuestion[],
+  answers: Record<string, string>,
+  reportSituation?: Record<string, string | string[]>,
+): TrialCaveatRow[] {
+  const facts = buildClientFacts(questions, answers, reportSituation);
+  const byRuleId = new Map<string, TrialCaveatRow>();
+
+  for (const existing of card.trialCaveats ?? []) {
+    if (existing.trust === "checked" && existing.statedAs !== "permitted") {
+      byRuleId.set(existing.ruleId, existing);
+    }
+  }
+
+  for (const rule of card.trialRules ?? []) {
+    if (byRuleId.has(rule.id)) continue;
+    const res = evaluateDoubtScopeRule(rule, facts);
+    if (res.verdict === "not-met") {
+      const trialId = rule.subject.id;
+      byRuleId.set(rule.id, {
+        ruleId: rule.id,
+        trialId,
+        trialLabel: formatTrialLabel(trialId),
+        statedAs: rule.statedAs,
+        trust: rule.trust,
+        reason: formatTrialCaveatExplanation(rule, res.atoms, facts),
+        atoms: res.atoms,
+        missing: [],
+        source: rule.source,
+      });
+    }
+  }
+
+  return [...byRuleId.values()];
 }
 
 function inferClaimTierDisplay(claim: ClaimRow | undefined): DecisionCardClaim["tierDisplay"] {

@@ -58,8 +58,12 @@ export type RuleProvenanceResult = {
 export type TrialCaveat = {
   ruleId: string;
   trialId: string;
+  /** Human-readable trial name for patient-facing display (no raw kebab-case slugs). */
+  trialLabel: string;
   statedAs: Rule["statedAs"];
   trust: Trust;
+  /** Plain-language patient-facing explanation of why the checked trial entry rule did not match. */
+  reason: string;
   atoms: Atom[];
   missing: string[];
   source: Source;
@@ -108,6 +112,11 @@ const PERFORMANCE_STATUS_TO_ECOG: Record<string, readonly [number, number]> = {
   "3-4": [3, 4],
 };
 
+const RESIDUAL_NODES_TO_AXILLARY: Record<string, readonly string[]> = {
+  ypn0: ["none"],
+  "ypn-positive": ["1-3", "4-or-more"],
+};
+
 /**
  * Project a clinical `Situation` (and optional extra checked `Patient` facts) into a `Patient` fact map
  * suitable for `evaluateRule` / `evaluateDoubtAppliesWhen`.
@@ -134,6 +143,22 @@ export function situationToPatient(
       const max = Math.max(...intervals.map(r => r[1]));
       facts[JSON.stringify(["ecogScore", "score"])] = { min, max };
       facts[JSON.stringify(["whoPerformanceStatus", "score"])] = { min, max };
+    }
+  }
+
+  if (norm.residualNodes?.length && !facts.axillaryNodes) {
+    const mapped = new Set<string>();
+    let allMapped = true;
+    for (const v of norm.residualNodes) {
+      const targets = RESIDUAL_NODES_TO_AXILLARY[v];
+      if (!targets) {
+        allMapped = false;
+        break;
+      }
+      for (const t of targets) mapped.add(t);
+    }
+    if (allMapped && mapped.size > 0) {
+      facts.axillaryNodes = { values: [...mapped] };
     }
   }
 
@@ -219,8 +244,10 @@ export function evaluateTrialRules(trialId: string, allTrialRules: Rule[], patie
       caveats.push({
         ruleId: rule.id,
         trialId,
+        trialLabel: formatTrialLabel(trialId),
         statedAs: rule.statedAs,
         trust: rule.trust,
+        reason: describeTrialCaveatReason(rule, res.witness, patient),
         atoms: res.witness.atoms,
         missing: res.missing,
         source: rule.source,
@@ -272,19 +299,59 @@ export function evaluateDoubtAppliesWhen(
 
 const DIMENSION_LABELS: Record<string, string> = {
   adjuvantImmunotherapy: "adjuvant immunotherapy",
+  axillaryNodes: "axillary lymph nodes",
   boneSarcomaSetting: "bone sarcoma setting",
+  clinicalStage: "clinical stage",
   cllLine: "CLL treatment line",
   cllPriorTargeted: "prior targeted therapy",
   cupCourse: "disease course",
   gallbladderT: "gallbladder tumour stage",
   gtnSetting: "gestational trophoblastic neoplasia risk group",
   mesoCheckpointHistory: "prior checkpoint therapy",
+  neoadjuvantHer2Therapy: "neoadjuvant HER2 therapy",
   neoadjuvantImmunotherapy: "neoadjuvant immunotherapy",
   osteosarcomaMtpGroup: "osteosarcoma treatment group",
   penileSetting: "penile cancer setting",
   performanceStatus: "performance status",
+  residualNodes: "residual lymph nodes",
   thymicHistology: "thymic tumour histology",
 };
+
+const QUANTITY_LABELS: Record<string, string> = {
+  age: "age",
+  ageYears: "age",
+  ecogScore: "ECOG performance status",
+  karnofsky: "Karnofsky performance status",
+  whoPerformanceStatus: "WHO performance status",
+};
+
+const KNOWN_TRIAL_LABELS: Record<string, string> = {
+  aphinity: "APHINITY",
+  alex: "ALEX",
+  crown: "CROWN",
+  flaura: "FLAURA",
+  flaura2: "FLAURA2",
+  katherine: "KATHERINE",
+  mariposa: "MARIPOSA",
+  olympia: "OlympiA",
+  "checkmate-9la": "CheckMate 9LA",
+  "checkmate-227": "CheckMate 227",
+  "destiny-breast05": "DESTINY-Breast05",
+  "keynote-024-189": "KEYNOTE-024 / KEYNOTE-189",
+  "keynote-407": "KEYNOTE-407",
+};
+
+/** Format a corpus trial id for patient-facing display without raw internal slugs. */
+export function formatTrialLabel(trialId: string): string {
+  const known = KNOWN_TRIAL_LABELS[trialId];
+  if (known) return known;
+  if (/^nct\d+$/i.test(trialId)) return trialId.toUpperCase();
+  if (/^[a-z]+$/.test(trialId) && trialId.length <= 12) return trialId.toUpperCase();
+  return trialId
+    .split("-")
+    .map(w => (/^(nct\d+|\d+|[ivx]+|\d+[a-z]+)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
 
 function humanizeToken(raw: string): string {
   return raw
@@ -299,11 +366,109 @@ function formatDimensionName(dim: string): string {
   return DIMENSION_LABELS[dim] ?? humanizeToken(dim);
 }
 
+function formatQuantityName(quantity: string): string {
+  return QUANTITY_LABELS[quantity] ?? humanizeToken(quantity);
+}
+
 function formatValueList(values: readonly string[]): string {
   const items = values.map(v => humanizeToken(v));
   if (items.length <= 1) return items[0] ?? "";
   if (items.length === 2) return `${items[0]} or ${items[1]}`;
   return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+}
+
+function formatNumericRange(
+  bounds: { min?: number; max?: number; minExclusive?: boolean; maxExclusive?: boolean },
+  unit: string,
+): string {
+  const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
+  if (bounds.min !== undefined && bounds.max !== undefined) {
+    if (bounds.min === bounds.max) return `${bounds.min}${unitSuffix}`;
+    return `${bounds.min} to ${bounds.max}${unitSuffix}`;
+  }
+  if (bounds.min !== undefined) {
+    return `${bounds.minExclusive ? "above" : "at least"} ${bounds.min}${unitSuffix}`;
+  }
+  if (bounds.max !== undefined) {
+    return `${bounds.maxExclusive ? "below" : "at most"} ${bounds.max}${unitSuffix}`;
+  }
+  return "";
+}
+
+function formatNumericFact(fact: { min?: number; max?: number }, unit: string): string {
+  const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
+  if (fact.min !== undefined && fact.max !== undefined) {
+    return fact.min === fact.max ? `${fact.min}${unitSuffix}` : `${fact.min} to ${fact.max}${unitSuffix}`;
+  }
+  if (fact.min !== undefined) return `at least ${fact.min}${unitSuffix}`;
+  if (fact.max !== undefined) return `at most ${fact.max}${unitSuffix}`;
+  return "";
+}
+
+/**
+ * Plain-language patient-facing explanation of why a checked Q2 trial entry rule produced a caveat.
+ * Uses no internal identifiers, camelCase slugs, or em/en dashes.
+ */
+export function describeTrialCaveatReason(
+  rule: Rule,
+  witness: { ruleIds: string[]; atoms: Atom[] },
+  patient: Patient,
+): string {
+  const parts: string[] = [];
+  for (const atom of witness.atoms) {
+    const fact = patient.facts[factKey(atom)];
+    if (atom.atom === "dimension" && fact && "values" in fact && fact.values.length > 0) {
+      if (atom.dimension === "axillaryNodes" && atom.values.length === 1 && atom.values[0] === "none" && fact.values.includes("none")) {
+        parts.push("Trial excluded node-negative disease; the stated situation is node-negative.");
+        continue;
+      }
+      const dim = formatDimensionName(atom.dimension);
+      const patientText = formatValueList(fact.values);
+      const overlaps = fact.values.some(v => atom.values.includes(v));
+      if (overlaps) {
+        parts.push(`Trial excluded patients when ${dim} is ${patientText}; the stated situation is ${patientText}.`);
+      } else {
+        parts.push(`Trial required ${dim} to be ${formatValueList(atom.values)}; the stated situation is ${patientText}.`);
+      }
+    } else if (atom.atom === "number" && fact && !("values" in fact)) {
+      const qty = formatQuantityName(atom.quantity);
+      const range = formatNumericRange(atom, atom.unit);
+      const stated = formatNumericFact(fact, atom.unit);
+      if (range && stated) {
+        if (rule.statedAs === "excluded") {
+          parts.push(`Trial excluded ${qty} ${range}; the stated situation is ${stated}.`);
+        } else {
+          parts.push(`Trial required ${qty} ${range}; the stated situation is ${stated}.`);
+        }
+      }
+    } else if (atom.atom === "finding" && fact && "values" in fact && fact.values.length > 0) {
+      const label = humanizeToken(atom.finding);
+      const patientText = formatValueList(fact.values);
+      const overlaps = fact.values.some(v => atom.values.includes(v));
+      if (overlaps) {
+        parts.push(`Trial excluded patients when ${label} is ${patientText}; the stated finding is ${patientText}.`);
+      } else {
+        parts.push(`Trial required ${label} to be ${formatValueList(atom.values)}; the stated finding is ${patientText}.`);
+      }
+    } else if (atom.atom === "window" && fact && !("values" in fact)) {
+      const fromLabel = humanizeToken(atom.from);
+      const toLabel = humanizeToken(atom.to);
+      const range = formatNumericRange(atom, atom.unit);
+      const stated = formatNumericFact(fact, atom.unit);
+      if (range && stated) {
+        parts.push(`Trial required time from ${fromLabel} to ${toLabel} of ${range}; the stated interval is ${stated}.`);
+      }
+    } else if (atom.atom === "treatment" && fact) {
+      const agent = humanizeToken(atom.agentOrClass);
+      if (rule.statedAs === "excluded") {
+        parts.push(`Trial excluded prior ${agent} treatment matching the stated history.`);
+      } else {
+        parts.push(`Trial required prior ${agent} treatment not matched by the stated history.`);
+      }
+    }
+  }
+  if (parts.length > 0) return [...new Set(parts)].join(" ");
+  return "The stated clinical situation falls outside a checked entry criterion for this trial.";
 }
 
 /**

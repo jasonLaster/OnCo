@@ -17,6 +17,7 @@ import { humanize } from "../claimView";
 import {
   evaluateCardAgainstFilters,
   evaluateCardDoubts,
+  evaluateCardTrialCaveats,
   formatClaimCiteLabel,
   formatClinicalLabel,
 } from "./decisionReportModel";
@@ -148,6 +149,10 @@ function CardDrillDown({
 }) {
   const { openDefeaters: activeOpenDefeaters, setAsideDoubts } = useMemo(
     () => evaluateCardDoubts(card, report.questions, answers, report.situation),
+    [card, report.questions, answers, report.situation],
+  );
+  const trialCaveats = useMemo(
+    () => evaluateCardTrialCaveats(card, report.questions, answers, report.situation),
     [card, report.questions, answers, report.situation],
   );
   const forClaims = card.claims.filter(c => c.role === "for");
@@ -339,6 +344,42 @@ function CardDrillDown({
                 {t.nctId} <ArrowUpRight size={12} />
               </a>
             ))}
+          </div>
+        </details>
+      )}
+
+      {trialCaveats.length > 0 && (
+        <details className="dr-fold dr-caveat-fold" open>
+          <summary>
+            <span>Trial entry caveats ({trialCaveats.length})</span>
+          </summary>
+          <div className="dr-fold-body">
+            <p className="dr-caveat-intro">
+              Advisory check against checked trial entry criteria. These notes show where the stated clinical situation differs from who the supporting trial enrolled, and do not remove this option.
+            </p>
+            {trialCaveats.map(c => {
+              const src = formatDoubtSource(c.source);
+              const quote = "quote" in c.source ? c.source.quote : undefined;
+              return (
+                <div key={c.ruleId} className="dr-caveat-row" data-rule-id={c.ruleId} data-trial-id={c.trialId}>
+                  <div className="dr-caveat-head">
+                    <strong>{c.trialLabel}</strong>
+                    <span className="dr-trust-pill is-checked">{c.trust}</span>
+                    {src && (
+                      src.url ? (
+                        <a href={src.url} target="_blank" rel="noreferrer" className="dr-set-aside-src">
+                          {src.label} <ArrowUpRight size={11} />
+                        </a>
+                      ) : (
+                        <span className="dr-set-aside-src">{src.label}</span>
+                      )
+                    )}
+                  </div>
+                  <p className="dr-caveat-reason">{c.reason}</p>
+                  {quote && <blockquote className="dr-caveat-quote">“{quote}”</blockquote>}
+                </div>
+              );
+            })}
           </div>
         </details>
       )}
@@ -548,6 +589,14 @@ export function DecisionReport({
     const out = new Map<string, ReturnType<typeof evaluateCardDoubts>>();
     for (const card of report.cards) {
       out.set(card.optionId, evaluateCardDoubts(card, report.questions, answers, report.situation));
+    }
+    return out;
+  }, [report.cards, report.questions, answers, report.situation]);
+
+  const trialCaveatsByOption = useMemo(() => {
+    const out = new Map<string, ReturnType<typeof evaluateCardTrialCaveats>>();
+    for (const card of report.cards) {
+      out.set(card.optionId, evaluateCardTrialCaveats(card, report.questions, answers, report.situation));
     }
     return out;
   }, [report.cards, report.questions, answers, report.situation]);
@@ -764,6 +813,7 @@ export function DecisionReport({
                 const href = optionHref ? optionHref(card.optionId) : undefined;
                 const elig = eligibilityByOption.get(card.optionId);
                 const setAsideCount = doubtsByOption.get(card.optionId)?.setAsideDoubts.length ?? 0;
+                const caveatCount = trialCaveatsByOption.get(card.optionId)?.length ?? 0;
                 const content = (
                   <>
                     <div className="dr-opt-main">
@@ -773,6 +823,11 @@ export function DecisionReport({
                         <TierBadge tier={card.tierDisplay} />
                         {activeFilterCount > 0 && elig === "undetermined" && (
                           <span className="dr-elig-tag">May apply</span>
+                        )}
+                        {caveatCount > 0 && (
+                          <span className="dr-caveat-tag">
+                            {caveatCount} {caveatCount === 1 ? "trial caveat" : "trial caveats"}
+                          </span>
                         )}
                         {setAsideCount > 0 && (
                           <span className="dr-set-aside-tag">

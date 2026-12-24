@@ -68,6 +68,18 @@ export type SetAsideDoubtRow = {
   source: DoubtScopeSource;
 };
 
+export type TrialCaveatRow = {
+  ruleId: string;
+  trialId: string;
+  trialLabel: string;
+  statedAs: "required" | "excluded" | "permitted";
+  trust: "checked" | "quoted" | "inferred" | "rejected";
+  reason: string;
+  atoms: DoubtScopeAtom[];
+  missing: string[];
+  source: DoubtScopeSource;
+};
+
 export type ClaimDefeater = {
   id: string;
   kind: string;
@@ -588,6 +600,8 @@ export type DecisionCardRow = {
   claims: DecisionCardClaim[];
   openDefeaters: { id: string; kind: string; statement: string; appliesWhen?: DoubtScopeRule }[];
   setAsideDoubts?: SetAsideDoubtRow[];
+  trialRules?: DoubtScopeRule[];
+  trialCaveats?: TrialCaveatRow[];
   papers: { pmid: string; url: string }[];
   trials: { nctId: string; url: string }[];
   quotes: DecisionCardQuote[];

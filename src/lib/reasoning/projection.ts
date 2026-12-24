@@ -1,9 +1,9 @@
 import type { ArgumentGraph, Claim, Defeater } from "./argument";
-import type { Rule } from "./criterion";
+import { trusted, type Rule } from "./criterion";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKey } from "./intervention";
 import { resolutionStandings, whatIfResolved } from "./reasoner";
-import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget, SetAsideDoubt } from "./reasoner";
+import type { GradeDomain, GradeEntry, GradeTier, GradedArgument, OptionComparison, OptionPair, ResolutionTarget, SetAsideDoubt, TrialCaveat } from "./reasoner";
 import type { ClaimKindName, DefeaterKindName, GradeDomainName, ReasoningTier } from "./reasoning-labels";
 import { REASONING_TIERS } from "./reasoning-labels";
 import { describeSituation, situationBranches, type Situation } from "./situation";
@@ -189,6 +189,10 @@ export type OptionProjection = {
   uncertainties: OptionComparison["uncertainties"];
   openDefeaters: { id: string; kind: string; statement: string; appliesWhen?: Rule }[];
   setAsideDoubts?: SetAsideDoubt[];
+  /** Checked trial entry rules on linked supporting trials for client-side Q2 caveat evaluation. */
+  trialRules?: Rule[];
+  /** Q2 advisory trial entry-rule caveats pre-evaluated at the model situation. */
+  trialCaveats?: TrialCaveat[];
   dominatedBy: string[];
 };
 
@@ -241,6 +245,18 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
     const argumentsFor = o.for.map(a => projectArgument(g, a));
     const argumentsAgainst = o.against.map(a => projectArgument(g, a));
     for (const a of [...argumentsFor, ...argumentsAgainst]) tiers[a.tier]++;
+    const trialRules: Rule[] = [];
+    if (g.trialRules.size > 0) {
+      const linkedTrials = uniq(argumentsFor.flatMap(a => (g.claims.has(a.claim) ? projectClaim(g, a.claim).trials : []))).sort();
+      const seenRuleIds = new Set<string>();
+      for (const trialId of linkedTrials) {
+        for (const r of g.trialRulesFor(trialId)) {
+          if (!trusted(r) || seenRuleIds.has(r.id)) continue;
+          seenRuleIds.add(r.id);
+          trialRules.push(r);
+        }
+      }
+    }
     return {
       id: o.id, label: o.label, branches, appliesTo: branches.map(b => describeSituation(b)),
       intervention: src.intervention.map(interventionKey), drugs: interventionDrugs(src.intervention),
@@ -253,6 +269,8 @@ export function projectModelOverview(g: ArgumentGraph, m: DecisionModel): ModelO
         return { id, kind: d?.kind ?? "", statement: d?.statement ?? "", ...(d?.appliesWhen ? { appliesWhen: d.appliesWhen } : {}) };
       }),
       ...(o.setAsideDoubts.length ? { setAsideDoubts: o.setAsideDoubts } : {}),
+      ...(trialRules.length ? { trialRules } : {}),
+      ...(o.trialCaveats.length ? { trialCaveats: o.trialCaveats } : {}),
       dominatedBy: o.dominatedBy,
     };
   });

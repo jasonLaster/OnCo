@@ -13,7 +13,14 @@ import type { ArgumentGraph } from "./argument";
 import type { Patient } from "./criterion";
 // A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
 import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./patient-safety";
-import { describeSetAsideReason, evaluateDoubtAppliesWhen, situationToPatient, type SetAsideDoubt } from "./trial-eligibility";
+import {
+  describeSetAsideReason,
+  evaluateDoubtAppliesWhen,
+  evaluateTrialRules,
+  situationToPatient,
+  type SetAsideDoubt,
+  type TrialCaveat,
+} from "./trial-eligibility";
 
 export const optionSituations = (o: DecisionOption): Situation[] => situationBranches(o.appliesTo);
 
@@ -90,6 +97,8 @@ export type OptionEvaluation = {
   openDefeaters: string[];
   /** Open doubts set aside for this patient/situation because a checked `appliesWhen` rule positively evaluated to `not-met`. */
   setAsideDoubts: SetAsideDoubt[];
+  /** Q2 advisory trial entry-rule caveats from failed `checked` rules on linked trials. Never removes the option. */
+  trialCaveats: TrialCaveat[];
 };
 
 /**
@@ -414,6 +423,36 @@ export function evaluateDecision(
       return { claim: cid, statement: c?.statement ?? "", ongoingTrials };
     });
 
+    // Q2: evaluate checked trial entry rules on linked supporting trials as advisory caveats only (never remove option).
+    const trialCaveats: TrialCaveat[] = [];
+    if (graph.trialRules.size > 0) {
+      const linkedTrialIds = new Set<string>();
+      for (const a of argumentsFor) {
+        const claim = graph.claims.get(a.claim);
+        if (!claim) continue;
+        for (const line of claim.evidence) {
+          if (!line.result) continue;
+          const cohort = (graph.results.get(line.result)?.result as { cohort?: string } | undefined)?.cohort;
+          if (!cohort) continue;
+          for (const cId of graph.cohortChain(cohort)) {
+            const tId = graph.cohorts.get(cId)?.trial;
+            if (tId) linkedTrialIds.add(tId);
+          }
+        }
+      }
+      const seenRuleIds = new Set<string>();
+      for (const trialId of [...linkedTrialIds].sort()) {
+        const rules = graph.trialRulesFor(trialId);
+        if (!rules.length) continue;
+        const evalRes = evaluateTrialRules(trialId, [...rules], doubtPatient);
+        for (const caveat of evalRes.caveats) {
+          if (seenRuleIds.has(caveat.ruleId)) continue;
+          seenRuleIds.add(caveat.ruleId);
+          trialCaveats.push(caveat);
+        }
+      }
+    }
+
     return {
       id: opt.id,
       label: opt.label,
@@ -428,6 +467,7 @@ export function evaluateDecision(
       uncertainties,
       openDefeaters,
       setAsideDoubts,
+      trialCaveats,
     };
   });
 }

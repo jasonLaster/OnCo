@@ -5,6 +5,7 @@ import {
 } from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
 import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import type { Rule } from "./criterion";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { decisionGateFor } from "./decision-gate";
@@ -87,6 +88,8 @@ export type ArgumentGraphOptions = {
   cancerParents?: ReadonlyMap<string, string>;
   /** The v3 reader for reviewed interaction links. Default: the corpus, read on first use with this graph's cohorts. */
   paperResults?: PaperResultsV3Reader;
+  /** Optional trial entry rules (`RuleSchema`) for advisory Q2 trial caveats, keyed by trial id or as a flat list. */
+  trialRules?: ReadonlyMap<string, readonly Rule[]> | readonly Rule[];
 };
 
 /** The cancer parent map from corpus cancer records. */
@@ -200,6 +203,7 @@ export class ArgumentGraph {
   readonly defeaters: Defeater[];
   readonly consumers: ArgumentData["consumers"];
   readonly inputs: ModelInput[];
+  readonly trialRules: ReadonlyMap<string, readonly Rule[]>;
 
   cancerParents: ReadonlyMap<string, string>;
   private paperResultsReader?: PaperResultsV3Reader;
@@ -208,6 +212,20 @@ export class ArgumentGraph {
     this.cancerParents = options.cancerParents ?? new Map();
     this.paperResultsReader = options.paperResults;
     this.inputs = data.inputs ?? [];
+    if (!options.trialRules) {
+      this.trialRules = new Map();
+    } else if ("get" in options.trialRules) {
+      this.trialRules = options.trialRules;
+    } else {
+      const byTrial = new Map<string, Rule[]>();
+      for (const r of options.trialRules) {
+        if (r.subject.kind !== "trial") continue;
+        const list = byTrial.get(r.subject.id);
+        if (list) list.push(r);
+        else byTrial.set(r.subject.id, [r]);
+      }
+      this.trialRules = byTrial;
+    }
     for (const c of data.claims) this.claims.set(c.id, c);
     this.protocolSpecs = options.protocolSpecs;
     this.wholeTrialAnalysisSets = options.wholeTrialAnalysisSets ?? WHOLE_TRIAL_ANALYSIS_SETS;
@@ -235,8 +253,14 @@ export class ArgumentGraph {
   derive(data: ArgumentData): ArgumentGraph {
     return new ArgumentGraph(data, this.results, {
       wholeTrialAnalysisSets: this.wholeTrialAnalysisSets,
-      protocolSpecs: this.protocolSpecs, cancerParents: this.cancerParents, analysisLinks: this.analysisLinks, paperResults: this.paperResults(),
+      protocolSpecs: this.protocolSpecs, cancerParents: this.cancerParents, analysisLinks: this.analysisLinks,
+      paperResults: this.paperResults(), trialRules: this.trialRules,
     });
+  }
+
+  /** Advisory entry rules attached to a trial id (empty when none are loaded). */
+  trialRulesFor(trialId: string): readonly Rule[] {
+    return this.trialRules.get(trialId) ?? [];
   }
 
   /** The v3 publication reader: created on first use, so building a graph reads no corpus. */
@@ -1038,8 +1062,8 @@ export class ArgumentGraph {
   }
 
   /** A decision model's options side by side for one patient: eligibility, certainty, doubts, dominance. */
-  compareOptions(model: DecisionModel, patient: Situation) {
-    return reasoner.compareOptions(this, model, patient);
+  compareOptions(model: DecisionModel, patient: Situation, context?: EvaluationContext) {
+    return reasoner.compareOptions(this, model, patient, context);
   }
 
   /**

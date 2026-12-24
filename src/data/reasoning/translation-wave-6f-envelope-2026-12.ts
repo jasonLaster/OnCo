@@ -537,7 +537,7 @@ const psccBasketMsiRenal: Bound = {
   quote: {
     label: "ClinicalTrials.gov NCT02721732, eligibility criteria",
     url: "https://clinicaltrials.gov/study/NCT02721732",
-    text: "Serum creatinine OR measured or calculated creatinine clearance (glomerular filtration rate \\[GFR\\] can also be used in place of creatinine or creatinine clearance \\[CrCl\\]) =\\< 1.5 X upper limit of normal (ULN) OR \\>= 60 mL/min for subject with creatinine levels \\> 1.5 X institutional ULN (performed within 28 days of treatment initiation)",
+    text: "Serum creatinine OR measured or calculated creatinine clearance (glomerular filtration rate [GFR] can also be used in place of creatinine or creatinine clearance [CrCl]) =< 1.5 X upper limit of normal (ULN) OR >= 60 mL/min for subject with creatinine levels > 1.5 X institutional ULN (performed within 28 days of treatment initiation)",
     checkedOn: "2026-12-12"
   }
 };

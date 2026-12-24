@@ -12,6 +12,10 @@ import type { Annotation } from "../annotations";
 import { safeExternalHref } from "./entityModel";
 import { useSsrFallback } from "./ssr";
 
+function isQuotedResult(body: Fields | null | undefined): boolean {
+  return text(body?.trust) === "quoted";
+}
+
 function PaperResultEditorialCard({
   row,
   onOpenSource,
@@ -22,6 +26,7 @@ function PaperResultEditorialCard({
   const body = row.body;
   if (!body) return null;
 
+  const isQuoted = isQuotedResult(body);
   const evSource = object(body.source);
   const evConflict = object(body.sourceConflict);
   const conflictNote = text(evConflict.note);
@@ -45,7 +50,15 @@ function PaperResultEditorialCard({
   const diff = hasConflict && keptText && conflictText ? diffTokens(keptText, conflictText) : null;
 
   return (
-    <article className="entity-result-card">
+    <article className={"entity-result-card" + (isQuoted ? " is-quoted" : "")} data-trust={isQuoted ? "quoted" : "checked"}>
+      {isQuoted && (
+        <div className="quoted-result-strip" data-testid="quoted-result-badge">
+          <span className="sg-flag is-warn quoted-result-badge">Quoted · display-only</span>
+          <span className="quoted-result-note">
+            Verbatim source quote shown for reference only; excluded from grades, verdicts, eligibility, and Lean certificates.
+          </span>
+        </div>
+      )}
       {isSafetyTable ? (
         <SafetyTableBlock body={body} />
       ) : (
@@ -160,8 +173,20 @@ export function EntityPaperResultsSection({
     return JSON.stringify(r.body).toLowerCase().includes(term);
   });
 
+  const quotedCount = filtered?.filter(r => isQuotedResult(r.body)).length ?? 0;
+
   return (
     <section className="section-block" aria-label="Extracted paper results">
+      {quotedCount > 0 && (
+        <div className="ts-held-disclaimer quoted-results-disclaimer" role="note" data-testid="quoted-results-disclaimer">
+          <strong>
+            Quoted results (display-only · {quotedCount} {quotedCount === 1 ? "result" : "results"}).
+          </strong>{" "}
+          Shown with verbatim source quotes for reader reference only; audit-rejected P1 items have been removed. These
+          results do <strong>not</strong> feed evidence grades, clinical verdicts, trial eligibility, or Lean
+          certificates.
+        </div>
+      )}
       <div className="controls">
         <div className="filters">
           <label className="search-wrap">

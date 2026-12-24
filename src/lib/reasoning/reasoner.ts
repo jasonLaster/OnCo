@@ -1,4 +1,4 @@
-import type { PaperResult } from "@/lib/paper-result";
+import { isReasoningEligibleResult, type PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Assumption, type AssumptionRef, type AssumptionStatus, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { armsOf, compositionParts, standingForSafetyCategory, type SafetyPricedInBenefit, type SafetyProfile, type SafetyProfileCategory, type SafetyProfileSource } from "./argument-schema";
 import { evaluateRule, type Criterion, type Rule, type Trust } from "./criterion";
@@ -165,7 +165,9 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
   const independentCohorts = g.independentCohorts(claim);
   // A claim that something does not exist measured nothing: never an efficacy tier, whatever it rests on.
   if (claim.kind === "absence") return untested(claim, independentCohorts);
-  const resultLines = claim.evidence.filter(l => l.result && g.results.has(l.result));
+  const resultLines = claim.evidence.filter(
+    l => l.result && g.results.has(l.result) && isReasoningEligibleResult(g.results.get(l.result)?.result),
+  );
   const supporting = resultLines.filter(l => l.direction === "supports");
   const premiseGrades = claim.premises.filter(p => g.claims.has(p)).map(p => gradeClaim(g, p));
   const gradedPremises = premiseGrades.filter(p => p.tier !== "untested");

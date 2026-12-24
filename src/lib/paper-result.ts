@@ -29,8 +29,36 @@ const source = z.strictObject({
   text: label.max(4000),
 }).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
 
+/**
+ * Trust tier for an extracted publication result:
+ * - "checked" (or omitted on audited legacy rows): eligible to feed evidence grades, clinical verdicts, and Lean certificates.
+ * - "quoted": display-only with verbatim quote and visible disclaimer; strictly excluded from grades, verdicts, eligibility, and Lean inputs.
+ * - "inferred" / "rejected": excluded from reasoning and never treated as checked evidence.
+ */
+export const RESULT_TRUST_TIERS = ["checked", "quoted", "inferred", "rejected"] as const;
+export const ResultTrustSchema = z.enum(RESULT_TRUST_TIERS);
+export type ResultTrust = z.infer<typeof ResultTrustSchema>;
+
+/** Resolved trust tier of a paper result; audited legacy rows without an explicit `trust` field default to `"checked"`. */
+export function resultTrustOf(result: { trust?: unknown } | null | undefined): ResultTrust {
+  const t = result?.trust;
+  return t === "checked" || t === "quoted" || t === "inferred" || t === "rejected" ? t : "checked";
+}
+
+/** True only when a result is `"checked"` (or an audited legacy row) and allowed to feed grades, verdicts, and Lean inputs. */
+export function isReasoningEligibleResult(result: { trust?: unknown } | null | undefined): boolean {
+  return resultTrustOf(result) === "checked";
+}
+
+/** True when a result is display-only `"quoted"` and must carry a visible disclaimer and stay out of reasoning sinks. */
+export function isQuotedDisplayOnlyResult(result: { trust?: unknown } | null | undefined): boolean {
+  return resultTrustOf(result) === "quoted";
+}
+
 const quotedSource = {
   source,
+  /** Optional trust tier; `"quoted"` marks display-only results excluded from grades, verdicts, eligibility, and Lean inputs. */
+  trust: ResultTrustSchema.optional(),
   /** A separately checked run of column headings, even when the result itself is in prose. */
   contextHeader: z.strictObject({
     location: label.regex(/^(?:extended\s+data\s+)?table\s+\d+[a-z]?\b/i, "Name the numbered table"),

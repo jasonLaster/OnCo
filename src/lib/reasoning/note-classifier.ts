@@ -25,6 +25,8 @@ export type NoteClassification = {
   reason: string;
   /** Whether this note lowers the target claim's GRADE tier (when open or residual). */
   lowersTargetGrade: boolean;
+  /** Optional GRADE domain override when a doubt specifically concerns imprecision (e.g. untested comparison). */
+  gradeDomain?: "imprecision";
   /** Whether this note blocks an option from being "supported" when open (and in scope). */
   blocksWhenOpen: "always" | "on-for" | "outside-scope" | "never";
   /** Whether this note should surface "Harm uncertain" beside the option label. */
@@ -50,6 +52,9 @@ const SAFETY_GAP_RE =
 
 const POPULATION_SCOPE_RE =
   /\b(drug(?:'s)? label covers|fda label|ema label|authorisations? cover|label (?:limits|covers|restricts|is restricted)|enrolled node-positive disease at earlier stages|stages? [ivx]+(?:\s*(?:to|–|-)\s*[ivx]+)?\s+only|cannot separate those contributions or establish the effect of adding|not a basis for treating the earlier stages on the label)\b/i;
+
+const UNTESTED_COMPARISON_RE =
+  /\b(percentages are printed without a comparison|printed without a (?:formal |statistical )?comparison|not tested for a difference|no (?:formal |statistical )?comparison between|without a statistical comparison)\b/i;
 
 /**
  * Deterministically classify a defeater/note into one of the 7 Release 1 note types.
@@ -148,11 +153,17 @@ export function classifyNote(
   }
 
   // 7. Default: genuine doubt about the estimate itself
+  // When the note records that figures/percentages are printed without a statistical comparison
+  // (or not tested for a difference), it specifically concerns imprecision rather than indirectness.
+  const isUntestedComparison = UNTESTED_COMPARISON_RE.test(text);
   return {
     id,
     type: "doubt-about-estimate",
-    reason: "Doubt about the clinical estimate itself; lowers claim grade and blocks if open on the case for the option",
+    reason: isUntestedComparison
+      ? "Doubt about an untested comparison (percentages/figures printed without a statistical comparison); lowers imprecision and blocks if open on the case for the option"
+      : "Doubt about the clinical estimate itself; lowers claim grade and blocks if open on the case for the option",
     lowersTargetGrade: true,
+    ...(isUntestedComparison ? { gradeDomain: "imprecision" as const } : {}),
     blocksWhenOpen: "on-for",
     flagsHarmUncertain: false,
     housekeeping: false,

@@ -83,6 +83,13 @@ describe("Discounting Fix Release 1 (all 4 changes together)", () => {
     expect(case12.benefitVerdict).toBe("uncertain");
     expect(case12.blockingDefeaters).toContain("kn522-pcr-no-os");
 
+    // Case 11 (cll-ibrutinib-continuous) stays uncertain because its survival claim is an untested 3-year percentage pair
+    const cllOsGrade = gradeClaim(g, "cll-cll17-vo-os");
+    expect(cllOsGrade.tier).toBe("low");
+    const case11 = findOpt("cll-treatment-decision", "cll-ibrutinib-continuous").opt;
+    expect(case11.benefitVerdict).toBe("uncertain");
+    expect(case11.harmUncertain).toBe(true);
+
     // Cases 1-5 are supported
     expect(findOpt("metastatic-her2-decision", "mher2-thp").opt.benefitVerdict).toBe("supported");
     expect(findOpt("nsclc-resected-adjuvant-decision", "opt-nsclc-osimertinib").opt.benefitVerdict).toBe("supported");

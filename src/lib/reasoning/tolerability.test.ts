@@ -315,7 +315,7 @@ describe("Q4 benefit + tolerability separation", () => {
     expect(safetyCardClaim?.safetyProfile?.category).toBe("severe-organ-risk");
   });
 
-  it("matches exact Edition 64 shadow parity (182/369/459 -> 197/465/348) and both T-DXd options", async () => {
+  it("matches exact Release 1 shadow parity (302/394/310/4 -> 302/394/310/4) and both T-DXd options", async () => {
     const q4Path = path.join(os.homedir(), "onco-evals/reasoning-fundamentals/q4/safety-classifications.json");
     if (!existsSync(q4Path) || !existsSync(path.resolve(".convex-edition"))) return;
 
@@ -379,8 +379,8 @@ describe("Q4 benefit + tolerability separation", () => {
       { cancerParents },
     );
 
-    const before = { supported: 0, uncertain: 0, contested: 0 };
-    const after = { supported: 0, uncertain: 0, contested: 0 };
+    const before = { supported: 0, uncertain: 0, contested: 0, "not-supported": 0 };
+    const after = { supported: 0, uncertain: 0, contested: 0, "not-supported": 0 };
     const tdxdAfter: Record<string, { verdict: string; standing: string; pricedInBenefit: string }> = {};
     let umChopinAfter: { verdict: string; standing: string; quotedCount: number } | undefined;
 
@@ -411,8 +411,8 @@ describe("Q4 benefit + tolerability separation", () => {
       }
     }
 
-    expect(before).toEqual({ supported: 182, uncertain: 369, contested: 459 });
-    expect(after).toEqual({ supported: 197, uncertain: 465, contested: 348 });
+    expect(before).toEqual({ supported: 302, uncertain: 394, contested: 310, "not-supported": 4 });
+    expect(after).toEqual({ supported: 302, uncertain: 394, contested: 310, "not-supported": 4 });
     expect(tdxdAfter["mher2-tdxd-after-docetaxel"]).toEqual({
       verdict: "supported",
       standing: "severe-organ-risk",

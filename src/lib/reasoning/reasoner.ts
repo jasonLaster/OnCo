@@ -440,6 +440,38 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
     taken.add("inconsistency");
   }
 
+  // An effect claim backed solely by untested rate pairs (landmark-rate / reported-percentage with no
+  // hypothesis test or difference confidence interval) whose own statement states it was not tested
+  // for a difference cannot escape an imprecision downgrade.
+  if (
+    claim.kind === "effect" &&
+    basis === "randomized" &&
+    !taken.has("imprecision") &&
+    /\bnot tested for a difference\b/i.test(claim.statement) &&
+    judged.length > 0 &&
+    judged.every(l => {
+      const r = g.results.get(l.result!)?.result as
+        | { kind?: string; hypothesisTest?: unknown; confidenceInterval?: unknown; difference?: { confidenceInterval?: unknown } }
+        | undefined;
+      return (
+        (r?.kind === "landmark-rate" || r?.kind === "reported-percentage") &&
+        !r.hypothesisTest &&
+        !r.confidenceInterval &&
+        !r.difference?.confidenceInterval
+      );
+    })
+  ) {
+    ledger.push({
+      domain: "imprecision",
+      steps: 1,
+      basis: judged.map(l => l.result!),
+      keys: judged.map(l => `${claim.id}/${l.result}/untested-comparison`),
+      reason: "every primary line is an untested percentage pair not tested for a difference",
+      status: "residual",
+    });
+    taken.add("imprecision");
+  }
+
   addDefeaterEntries(g, claim, ledger, taken);
   // Randomized evidence that is only subgroups of trials is not high, however clean each subgroup is: no whole-trial
   // randomized line stands behind it (ICEMAN, GRADE's subgroup credibility). A cap, not a further step: a claim already
@@ -530,12 +562,12 @@ export function directCitationGrade(g: ArgumentGraph, claim: Claim): ClaimGrade 
 function addDefeaterEntries(g: ArgumentGraph, claim: Claim, ledger: GradeEntry[], taken: Set<GradeDomain>) {
   const defeaters = [...g.defeatersOn(claim.id)].filter(d => !("assumption" in d.target)).sort((a, b) => a.id.localeCompare(b.id));
   for (const d of defeaters) {
-    const domain = DEFEATER_DOMAIN[d.kind];
+    const cls = classifyNote(d, claim);
+    const domain: GradeDomain = cls.gradeDomain ?? DEFEATER_DOMAIN[d.kind];
     if (d.status === "resolved") {
       ledger.push({ domain: "note", steps: 0, basis: [d.id], keys: [d.id], reason: `defeater ${d.id} resolved: ${d.resolution?.statement ?? ""}`.trim() });
       continue;
     }
-    const cls = classifyNote(d, claim);
     if (!cls.lowersTargetGrade) {
       ledger.push({
         domain: "note",

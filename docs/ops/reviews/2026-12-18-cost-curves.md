@@ -2490,3 +2490,21 @@ search fallbacks. The last completed CI runs on main failed.
 - Live site: 200, build `8f2aac5ec` (fork/main head), overview ok, AI search 0 of 5 fallbacks.
 - Local main is 12 commits behind fork/main, none ahead.
 - Largest opportunity is Convex spend. The manager reported $60 of $70 at 8:40 PM PT, with the Edition 68 cut and a crawler burst still in the window; the loop has not verified it.
+
+## Delta, Thu 24 Dec 2:55 AM PT
+
+| Curve, last full hour (1 AM PT) | Value | Median, previous 24 hours (14 active) | 7 PM PT run |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.026 | 0.053 | 0.015 |
+| Failed jobs $ | 0.000 | 0.017 | 0.000 |
+| CPU used % | 104 | 120 | 149 |
+| Jobs over memory request % | 0 | 0 | 0 |
+| Mean job wall seconds | 48 | 53 | 31 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Hourly check: 0 regressions (all 8 active checks ok; tokens per verified result insufficient with 0 active hours in the last 24). Today's Modal spend so far is $0.03 against the $8 hold / $10 cap.
+- Daily view (trailing 3 days vs 7-day median), still regressed 2+ runs running: failed-job share 41.6% against 29.6%, validate p90 113 s against 34 s, uncached tokens per verified result 5,968 against 3,450, output tokens per verified result 1,570 against 870.
+- Convex spend (`scripts/convex-spend.ts --check`, exit 1) is the largest opportunity: 356 GB, $61 of $70 on-demand limit, sampled pace 0.29 GB/h against 0.07 GB/h safe (projected $95). Top snapshot I/O: `publicExport:page` 174 MB, `changesets:live` 54 MB, `evals:catalog` 16 MB. Publish cut read-backs on 24 Dec PT (Editions 70 to 73): 115.1, 114.5, 126.2, and 120.6 MB (476.4 MB total).
+- Latest CI run on `fork/main` (`51560419413`, `ec0dee71b`) failed (`check` and 7 test shards; `build` cancelled); `Secret scan`, `Deploy Convex`, and `Argument certificate` passed. Remaining 19 CI items are parked per Portfolio Manager instruction.
+- Live site (`onco.jlast.io` and `/ops`): HTTP 200, build `d84cb3fb9` (ancestor of `fork/main` `ec0dee71b`, 0 Explorer changes since), hosted Convex overview ok (Edition 73, 276,415 rows), `searchClaims` and `searchEntities` ok, AI search 0 of 5 fallbacks (2.1–5.5 s).
+- Local `main` (`9a34e1709`) is 13 commits behind `fork/main` (`ec0dee71b`), 0 ahead; asked the continual improvement manager to fast-forward local `main` and pick up this delta.

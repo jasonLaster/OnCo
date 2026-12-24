@@ -31,6 +31,7 @@ def isCheckedSafety (g : Ledger) : Bool :=
 structure Context where
   applies : Bool
   openCount : Nat
+  survivalGuardTriggered : Bool := false
   dominance : List (Nat × Nat)
   comparisons : List (Nat × Nat × List Nat)
 
@@ -74,7 +75,8 @@ def checkSupport (m : Model) (d : Derivation) : Bool :=
     let wins := decide (strength ≥ 3 ∧ comparative ≥ 3 ∧ strength > bestRank m benefitAgainst)
     o.branches.length == k.contexts.length &&
     (o.branches.zip k.contexts).all fun (b,x) =>
-      decide (b.verdict = .supported) == (x.applies && x.openCount == 0 && wins && clean)
+      (decide (b.verdict = .supported) == (x.applies && x.openCount == 0 && !x.survivalGuardTriggered && wins && clean)) &&
+      (!x.applies || !x.survivalGuardTriggered || decide (b.verdict = .notSupported))
 
 def checkDominance (m : Model) (d : Derivation) : Bool :=
   let effects := (m.claims.zip d.grades).filterMap fun (c,g) => if g.effect then some c.id else none

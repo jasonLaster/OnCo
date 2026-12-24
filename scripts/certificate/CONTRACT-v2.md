@@ -33,15 +33,17 @@ included in an edition summary.
 the open defeater count (`open`), dominance edges and head-to-head comparisons for that
 situation.
 
-- **R9** checks both directions of supported. Eligibility must be applies, the strongest
-  argument for and strongest effect argument for must each be at least moderate, the
-  strongest opposing benefit argument must be strictly weaker, the open count must be zero and
-  the supporting closure must contain no contradicted claim. Checked safety claims
+- **R9** checks both directions of supported (plus the survival guard). Eligibility must be
+  applies, the strongest argument for and strongest effect argument for must each be at least
+  moderate, the strongest opposing benefit argument must be strictly weaker, the open count
+  must be zero, the supporting closure must contain no contradicted claim, and
+  `survivalGuardTriggered` must be false. Checked safety claims
   (`kind == "safety"` with `safetyProfile.trust == "checked"` and `lostCount == 0`) are
   evaluated on the orthogonal tolerability axis and do not count against benefit in R9;
   `quoted`, `inferred`, `rejected`, unprofiled, and non-safety claims in `against` still count
-  against benefit. Untested and missing arguments rank below very low. Other verdicts are
-  checked only for absence of support.
+  against benefit. Untested and missing arguments rank below very low. Whenever eligibility is
+  `applies` and `survivalGuardTriggered` is true, the branch verdict must be `not-supported`.
+  Other verdicts are checked only for absence of support.
 - **R10** checks every `dominance` edge [winner, loser] against an unordered pair in
   `comparisons` [a, b, claim ids] in that situation. At least one witness must be an effect
   claim. Each listed claim must be cited by one of the two options. The kernel identifies

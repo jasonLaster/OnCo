@@ -54,7 +54,7 @@ VALID_KERNEL_STATUSES = frozenset(
     }
 )
 VALID_VERDICTS = frozenset(
-    {"supported", "uncertain", "contested", "undetermined", "ineligible"}
+    {"supported", "uncertain", "contested", "not-supported", "undetermined", "ineligible"}
 )
 
 TOP_LEVEL_KEYS = frozenset(
@@ -1114,11 +1114,14 @@ def check_derivation(doc, ext, facts):
             return min((rank(claims[k]["tier"]) for k in ids), default=4)
         veto = any(facts[k]["contradicted"] for k in compute_premise_closure(roots, claims))
         for branch, b in zip(o["branches"], case["branches"]):
-            supported = (b["eligibility"] == "applies" and not b["open"] and not veto
+            sg = bool(b.get("survivalGuardTriggered", False))
+            supported = (b["eligibility"] == "applies" and not b["open"] and not veto and not sg
                          and best(k for k in roots if grades[k]["effect"]) <= 1
                          and best(roots) < best(benefit_against))
             if supported != (branch["verdict"] == "supported"):
                 yield Violation(rule="R9", reason=f"{o['id']} branch {branch['index']}")
+            if b["eligibility"] == "applies" and sg and branch["verdict"] != "not-supported":
+                yield Violation(rule="R9", reason=f"{o['id']} branch {branch['index']} survival guard")
             witnessed = {frozenset((x, y)) for x, y, ids in b["comparisons"] if any(grades[i]["effect"] for i in ids)}
             for x, y in b["dominance"]:
                 if frozenset((x, y)) not in witnessed:

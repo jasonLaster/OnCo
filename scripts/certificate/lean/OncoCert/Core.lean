@@ -26,7 +26,7 @@ inductive Status
   | contradicted | answered | qualified | corroborated | unconfirmed | searched | unchallenged
   deriving DecidableEq, Repr
 
-inductive Verdict | supported | uncertain | contested | undetermined | ineligible
+inductive Verdict | supported | uncertain | contested | notSupported | undetermined | ineligible
   deriving DecidableEq, Repr
 
 structure Defeater where

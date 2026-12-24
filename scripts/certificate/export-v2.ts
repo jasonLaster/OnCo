@@ -115,6 +115,7 @@ export function exportModel(g: ArgumentGraph, model: DecisionModel, stripped: Ar
       const current = options.find(x => x.id === o.id)!;
       return {
         eligibility: current.eligibility, open: current.openDefeaters.length,
+        survivalGuardTriggered: Boolean(current.survivalGuard?.triggered),
         dominance: options.flatMap(x => x.dominatedBy.map(by => [by, x.id])),
         comparisons: pairs.filter(p => p.relation === "head-to-head").map(p => [p.a, p.b, sorted(p.claims)]),
       };

@@ -11,7 +11,15 @@ GAPS = {"population": "population", "endpoint": "endpoint", "comparison": "compa
         "assay": "assay", "same-study": "sameStudy", "design": "design", "analysis": "analysis"}
 RELATIONS = ["opposes", "excludes"]
 STATUSES = ["contradicted", "answered", "qualified", "corroborated", "unconfirmed", "searched", "unchallenged"]
-VERDICTS = ["supported", "uncertain", "contested", "undetermined", "ineligible"]
+VERDICT_LEAN = {
+    "supported": "supported",
+    "uncertain": "uncertain",
+    "contested": "contested",
+    "not-supported": "notSupported",
+    "undetermined": "undetermined",
+    "ineligible": "ineligible",
+}
+VERDICTS = list(VERDICT_LEAN)
 
 
 class Bad(Exception):
@@ -228,7 +236,7 @@ def emit(d, sha, ext=None):
                                            llist(fs), llist(rs), status)
 
     def option(o):
-        bs = llist("{ index := %d, verdict := .%s }" % (b["index"], b["verdict"])
+        bs = llist("{ index := %d, verdict := .%s }" % (b["index"], VERDICT_LEAN[b["verdict"]])
                    for b in sorted(o["branches"], key=lambda b: b["index"]))
         return "{ id := %d, argumentsFor := %s, branches := %s }" % (idx[o["id"]], ids(o["argumentsFor"]), bs)
 
@@ -261,8 +269,9 @@ def emit(d, sha, ext=None):
         def context(b):
             edges = llist("(%d, %d)" % (idx[x], idx[y]) for x, y in b["dominance"])
             pairs = llist("(%d, %d, %s)" % (idx[x], idx[y], ids(cs)) for x, y, cs in b["comparisons"])
-            return "{ applies := %s, openCount := %d, dominance := %s, comparisons := %s }" % (
-                str(b["eligibility"] == "applies").lower(), b["open"], edges, pairs)
+            sg = str(bool(b.get("survivalGuardTriggered", False))).lower()
+            return "{ applies := %s, openCount := %d, survivalGuardTriggered := %s, dominance := %s, comparisons := %s }" % (
+                str(b["eligibility"] == "applies").lower(), b["open"], sg, edges, pairs)
 
         def case(o):
             k = ext["cases"][o["id"]]

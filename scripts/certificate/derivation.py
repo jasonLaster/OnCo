@@ -52,7 +52,15 @@ def validate_extension(base, ext):
         cited[o["id"]].update(case["against"])
         need(len(array(case["branches"])) == len(o["branches"]), o["id"])
         for b in case["branches"]:
-            record(b, ["eligibility", "open", "dominance", "comparisons"])
+            need(isinstance(b, dict), o["id"])
+            b_keys = set(b)
+            need(
+                {"eligibility", "open", "dominance", "comparisons"}.issubset(b_keys)
+                and b_keys.issubset({"eligibility", "open", "dominance", "comparisons", "survivalGuardTriggered"}),
+                o["id"],
+            )
+            if "survivalGuardTriggered" in b:
+                need(type(b["survivalGuardTriggered"]) is bool, o["id"])
             need(b["eligibility"] in ("applies", "ineligible", "undetermined") and natural(b["open"]), o["id"])
             for key, size in (("dominance", 2), ("comparisons", 3)):
                 for pair in array(b[key]):

@@ -1,12 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import { GLOBOCAN } from "./globocan";
 import { CANCER_GEOGRAPHIES, SITE_RATES, geographyCancerIds, geographyFor, geographyJson, geographyRefs, geographyRoute, geographyRows, geographyUrls, siteRatesFor, topCountries } from "./cancer-geography";
 import spike from "@/data/spikes/gallbladder-geography";
 import lymphomaGeoSpike from "@/data/spikes/lymphoma-geography";
-import { CancerGeographySection } from "@/components/CancerGeographySection";
 
 /** Public sources only: IARC, the registries and ministries named, and the two literature hosts. */
 const ALLOWED_DOMAINS = ["gco.iarc.who.int", "gco-api.iarc.fr", "doi.org", "europepmc.org", "ncdirindia.org", "supersalud.gob.cl", "ganjoho.jp",
@@ -133,22 +130,5 @@ describe("cancer geography layer", () => {
     expect(j.regions[0].refs.every((r) => r.name)).toBe(true);
     for (const sex of ["both", "women", "men"]) { expect(j.rates.topTenIncidence[sex].length).toBe(10); expect(j.rates.topTenMortality[sex].length).toBe(10); }
     expect(Object.keys(j.rates.countries).length).toBe(186);
-  });
-});
-
-describe("CancerGeographySection", () => {
-  it("renders the map, the regions, the spotlights, the programmes, the prevention list and the gaps for gallbladder", () => {
-    const html = renderToStaticMarkup(createElement(CancerGeographySection, { c: { id: "gallbladder", name: "Gallbladder cancer" } }));
-    for (const id of ["geography", "geography-regions", "geography-spotlights", "geography-programmes", "geography-prevention", "geography-gaps", "geography-gangetic-belt", "geography-chile-ges", "geography-india", "geography-chile"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("World map of Gallbladder cancer incidence");
-    expect(html).toContain("Kamrup");
-    expect(html).toMatch(/\/cases\/?\?country=BOL/);
-    expect(html).toContain("/api/v1/cancers/gallbladder/geography.json");
-    expect(html).toContain('aria-pressed="true"');
-    expect(html).not.toMatch(/<a(?:\s[^>]*)?>(?:(?!<\/a>)[\s\S])*<a[\s>]/);
-  });
-
-  it("renders nothing for a cancer without a layer", () => {
-    expect(renderToStaticMarkup(createElement(CancerGeographySection, { c: { id: "nsclc", name: "NSCLC" } }))).toBe("");
   });
 });

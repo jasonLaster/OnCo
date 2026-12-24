@@ -1,7 +1,7 @@
-import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/lib/reasoning/workbench-safety-organ";
 import {
   ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
-} from "@/components/ReasoningWorkbenchSafety";
+} from "@/lib/reasoning/workbench-safety";
 import { LABEL_SPECIFIC_SAFETY_RULES } from "./label-specific-safety";
 import { agents } from "@/data/interactions";
 import { decisionModels } from "@/data/reasoning";

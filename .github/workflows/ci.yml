@@ -267,59 +267,9 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
 
-  build:
-    needs: build-eval
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Record runner telemetry
-        continue-on-error: true
-        run: npx tsx scripts/ci-runner-telemetry.ts --job=build --out="$RUNNER_TEMP/ci-telemetry/runner-build.json"
-      - name: Materialize Convex edition and site cache
-        uses: ./.github/actions/materialize
-      - uses: actions/download-artifact@v4
-        with:
-          name: reasoning-eval-${{ github.sha }}
-      - run: echo "ONCO_BUILD_EVAL=$(cat reasoning-eval.json)" >> "$GITHUB_ENV"
-      - run: npm run build
-        # `gates` already runs `npm run typecheck`, so skip Next's duplicate TypeScript pass here:
-        # it saves ~1.5 min and avoids holding ~6 GiB of TS AST memory in the parent process before
-        # static export workers fork. With `NEXT_BUILD_WORKERS: 6`, Workers 0-1 absorb the 28.9k
-        # lightweight `/embed/[id]` pages (~0.7 GiB RSS each) while Workers 2-5 split the heavy routes
-        # evenly across all 4 runner vCPUs (balanced by the `(f-export)` route group). `ONCO_STAGE_API_OUT=1`
-        # stages `public/api/v1` (150k+ files) out of `public/` during `next build` and renames it into
-        # `out/api/v1` in O(1), avoiding copying 150k+ files during `Finalizing page optimization`.
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
-          NEXT_BUILD_WORKERS: 6
-          NEXT_SKIP_TYPECHECK: "1"
-          ONCO_STAGE_API_OUT: "1"
-      - name: Upload CI telemetry
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-telemetry-build-${{ github.sha }}
-          path: ${{ runner.temp }}/ci-telemetry
-          retention-days: 14
-          if-no-files-found: ignore
-          overwrite: true
-      - uses: ./.github/actions/eval-receipts
-        if: always()
-        continue-on-error: true
-        with:
-          site: ${{ vars.ONCO_EVAL_SITE }}
-          token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.ONCO_EVAL_TOKEN || '' }}
-
   # Preserve the existing required status, including when either dependency fails or is cancelled.
   check:
-    needs: [materialize, gates, tests, mirror, build-eval, build]
+    needs: [materialize, gates, tests, mirror, build-eval]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -331,7 +281,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Require validation, tests, freshness and the static build
+      - name: Require validation, tests, mirror and freshness
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATERIALIZE_RESULT: ${{ needs.materialize.result }}
@@ -339,5 +289,4 @@ jobs:
           MIRROR_RESULT: ${{ needs.mirror.result }}
           BUILD_EVAL_RESULT: ${{ needs.build-eval.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
         run: node --experimental-strip-types scripts/ci-check-summary.ts

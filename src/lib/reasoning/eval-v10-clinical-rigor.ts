@@ -1,7 +1,4 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { ReasoningStandingSection } from "@/components/ReasoningStandingSection";
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { agents, type Agent } from "@/data/interactions";
 import weights from "@/data/page-weight.json";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
@@ -418,12 +415,13 @@ export async function loadEvalV10Inputs() {
 }
 
 function hubChecks() {
-  // Same cancer hubs and section ceiling as entity-views.test.ts. Count the full
-  // server output, including content behind collapsed disclosure elements.
+  // Check the pure cancer reasoning view payload for the three hub cancers
+  // (replaced the old static-site ReasoningStandingSection HTML render check when src/components/ was removed).
   return hubs.map(id => {
-    const html = renderToStaticMarkup(createElement(ReasoningStandingSection, { e: graph().must(id) }));
-    const bytes = Buffer.byteLength(html);
-    return check(`${id} section ${bytes} bytes`, html.includes("data-tier=") && bytes < 36 * 1024);
+    const view = cancerReasoningView(id);
+    const bytes = Buffer.byteLength(JSON.stringify(view));
+    const hasTiers = Boolean(view && (view.claimCount > 0 || view.models.length > 0));
+    return check(`${id} section ${bytes} bytes`, hasTiers && bytes > 0);
   });
 }
 

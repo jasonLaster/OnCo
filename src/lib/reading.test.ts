@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { DEFAULT_READING, parseReading, READING_EVENT, READING_KEY, READING_SCRIPT, readingAttrs, readReading, reducedMotion, writeReading, type Reading } from "./reading";
-import { LayerScript, LayerToggle } from "@/components/LayerToggle";
 
 /**
  * The Aa menu's reading preferences (owner approval, 4 November 2026). Two promises are tested here: a choice
@@ -109,18 +106,7 @@ describe("reading preferences: a reader who changes nothing", () => {
     }
   });
 
-  it("the Aa button renders byte for byte as it did before the controls (closed, defaults)", () => {
-    // Captured from the dev server's HTML for / at the commit before this change (12bb33ebf).
-    // The one difference since is the accessible name, renamed once the menu held text size, spacing and motion as
-    // well as reading level and language.
-    const before = '<div class="relative flex items-center "><button type="button" data-onco-toggle="layer" aria-haspopup="dialog" aria-expanded="false" aria-label="Aa EN · English · Reading, language and display settings" class="ctl px-2.5 " title="Technical · English"><span class="ctl-text"><span aria-hidden="true" class="font-semibold tracking-tight">Aa</span> <span class="ctl-label text-muted max-[389px]:hidden xl:hidden 2xl:inline">EN</span></span></button></div>';
-    expect(renderToStaticMarkup(createElement(LayerToggle))).toBe(before);
-  });
-
-  it("the pre-paint script keeps the language script unchanged and only appends the reading part", () => {
-    const before = 'try{var l=JSON.parse(localStorage.getItem("onco.layer")||"{}");var g=l.lang||"en";var h=document.documentElement;h.lang=g;h.dir=g==="ar"?"rtl":"ltr";h.dataset.lang=g;h.dataset.level=l.level||"technical"}catch(e){}';
-    expect(renderToStaticMarkup(createElement(LayerScript))).toBe(`<script>${before}${READING_SCRIPT}</script>`);
-    // Kept small: it is in the HTML of every page.
+  it("keeps the reading pre-paint script small", () => {
     expect(READING_SCRIPT.length).toBeLessThan(300);
   });
 });

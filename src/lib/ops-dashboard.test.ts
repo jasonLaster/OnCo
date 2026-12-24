@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { structureIssues } from "@/test-utils/html-structure";
 import { poolHistory, rankedGaps, scoreboard } from "../../scripts/ops-snapshot";
 import type { LedgerEvent } from "../../scripts/reasoning/ingestion-ledger";
 import policy from "../../packages/convex-mirror/convex/opsPrivacy.json";
-import { OpsDashboardView } from "@/components/OpsDashboard";
-import { headline, isDashboard, loadOps, sortFeedback, tokensByModel, type FeedbackItem, type Loaded, type OpsDashboard } from "./ops-dashboard";
+import { headline, isDashboard, loadOps, sortFeedback, tokensByModel, type FeedbackItem, type OpsDashboard } from "./ops-dashboard";
 
 /**
  * /admin/ops/: the operations dashboard. It is a public page on a static export, so the snapshot it falls back to is
@@ -78,9 +74,6 @@ const FIXTURE: OpsDashboard = {
     ],
   },
 };
-const html = (state: Loaded) => renderToStaticMarkup(createElement(OpsDashboardView, { state }));
-const text = (s: string) => s.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
-
 type Call = { url: string; init?: RequestInit };
 /** A fetch that answers the Convex query and the snapshot as told, and records what was asked. */
 function fakeFetch(live: (() => Response) | "throw", snapshot: (() => Response) | "throw") {
@@ -115,16 +108,6 @@ describe("the snapshot in public/ops-dashboard.json", () => {
       ["a Modal or sandbox id", /\b(sb|ap|fc|ta|in)-[A-Za-z0-9]{10,}\b/],
     ];
     for (const [what, re] of forbidden) expect(re.exec(raw)?.[0], `the snapshot contains ${what}`).toBeUndefined();
-  });
-
-  it("renders the real snapshot cleanly and obeys house style", () => {
-    const rendered = text(html({ data: SNAPSHOT, source: "snapshot", reason: "the live source is not connected yet" }));
-    expect(rendered).toContain("Snapshot. This is the snapshot written");
-    expect(rendered).not.toContain("Illustrative.");
-    expect(rendered).not.toMatch(/[—–]/);
-    expect(rendered).not.toMatch(/\bas of\b/i);
-    expect(rendered).not.toMatch(/\bspikes?\b/i);
-    expect(rendered).not.toMatch(/\b(relentless|dismal|bleak|grim|devastating|hopeless|doomed)\b/i);
   });
 
   it("totals the fixture figures Modal billed and the runner traced", () => {
@@ -201,9 +184,6 @@ describe("continual improvement", () => {
     expect(history.sinkTrends[0]).toMatchObject({ shares: null, sinkPools: 0 });
     expect(JSON.stringify(history)).not.toMatch(/private|--flag/);
     expect(poolHistory(events, [{ branch: "private", est_usd: 0.04 }]).effortBreakdown[0].modalUsdPerVerified).toBe(0.01);
-    const rendered = text(html({ source: "live", data: { ...FIXTURE, ...history } }));
-    expect(rendered).toContain("unavailable");
-    expect(rendered).not.toMatch(/NaN|undefined|Infinity/);
   });
 
   it("counts ranked rows only, distinguishes pinned floors from scores and never passes missing evals", () => {
@@ -228,22 +208,6 @@ describe("continual improvement", () => {
       figuresInRecord: 1, figuresInRows: 1, gaps: { "composition-gap": 1 },
     } });
     expect(failing.suites.find(s => s.suite === "Observational Ask")?.status).toBe("baseline gap");
-  });
-
-  it("renders each bar with an accessible description and matching table cells", () => {
-    const markup = html({ source: "snapshot", data: SNAPSHOT });
-    expect(structureIssues(markup)).toEqual([]);
-    expect(markup).toContain('aria-labelledby="ops-evals"');
-    expect(markup).toContain('aria-labelledby="ops-effort"');
-    for (const row of SNAPSHOT.sinkTrends!) {
-      if (!row.shares) continue;
-      expect(markup).toContain(`role="img" aria-label="${row.wave} context residency. Read file ${row.shares.readFile}%`);
-      for (const value of Object.values(row.shares)) expect(markup).toContain(`>${value}%</td>`);
-    }
-    const empty = text(html({ source: "live", data: FIXTURE }));
-    expect(empty).toContain("No pool measurements are available");
-    expect(empty).toContain("No wave measurements are available");
-    expect(empty).toContain("No eval results are available");
   });
 });
 
@@ -275,7 +239,6 @@ describe("loading", () => {
     expect(state.source).toBe("live");
     expect(state.data).toEqual({ ...live, sinkTrends: SNAPSHOT.sinkTrends, evalScoreboard: SNAPSHOT.evalScoreboard });
     expect(state.supplement).toEqual({ generatedAt: SNAPSHOT.generatedAt, sections: ["sinkTrends", "evalScoreboard"] });
-    expect(text(html(state))).toContain("supplies worker context, eval coverage");
   });
 
   it("keeps live figures if a supplement fails or is illustrative and skips it when live is complete", async () => {
@@ -303,57 +266,6 @@ describe("loading", () => {
   });
 });
 
-describe("the rendered page", () => {
-  const fixture = html({ data: FIXTURE, source: "snapshot", reason: "the live source is not connected yet" });
-  const t = text(fixture);
-
-  it("leads with the latest day against the budget and labels the fixture as illustrative", () => {
-    expect(t).toContain("Illustrative.");
-    expect(t).toMatch(/15 Dec: \$0\.01 estimated from traced jobs against the \$10 daily budget \(0\.1%\)/);
-    expect(t).toContain("4 of the last 5 days went over it.");
-    expect(t.indexOf("Modal compute")).toBeLessThan(t.indexOf("Model tokens"));
-    expect(t.indexOf("Model tokens")).toBeLessThan(t.indexOf("Improvements"));
-  });
-
-  it("draws the chart with a text alternative and the same figures in a table", () => {
-    expect(fixture).toMatch(/<svg[^>]*role="img"[^>]*aria-label="Modal spend per day against a \$10 budget\. 11 Dec: estimated \$86\.74, billed \$19\.16/);
-    expect(t).toContain("The same figures as a table");
-    expect(t).toMatch(/14 Dec \(over\) no traces \$75\.84/);
-    expect(t).toContain("billed with no traced jobs");
-  });
-
-  it("shows the failed-job share, tokens by model, yield, and done items with their measured effect", () => {
-    expect(t).toMatch(/Spent on failed jobs 25% \$102\.51 on 1,557 jobs/);
-    expect(t).toContain("claude-sonnet-5-5");
-    expect(t).toMatch(/Modal spend per verified result \$0\.0058/);
-    expect(t).toContain("Measured No change: a median of 2 Modal runs per pool before and after");
-  });
-
-  it("follows the house style: no em or en dashes, no date stamps, no fatalistic words", () => {
-    expect(t).not.toMatch(/[—–]/);
-    expect(t).not.toMatch(/\bas of\b/i);
-    expect(t).not.toMatch(/\bspikes?\b/i);
-    expect(t).not.toMatch(/\b(relentless|dismal|bleak|grim|devastating|hopeless|doomed)\b/i);
-  });
-
-  it("labels a real snapshot with the time it was written", () => {
-    const s = text(html({ data: { ...FIXTURE, fixture: undefined }, source: "snapshot", reason: "the live source could not be reached" }));
-    expect(s).toContain("Snapshot. This is the snapshot written 16 Dec 2026");
-    expect(s).toContain("shown because the live source could not be reached");
-    expect(s).not.toContain("Illustrative");
-  });
-
-  it("says plainly that nothing could be loaded rather than showing a stale or empty figure", () => {
-    const s = text(html({ data: null, source: "failed", reason: "the live source could not be reached" }));
-    expect(s).toContain("The figures could not be loaded");
-    expect(s).not.toMatch(/\$\d/);
-  });
-
-  it("shows a reading line, and no figures, before the first answer arrives", () => {
-    expect(text(html({ data: null, source: "loading" }))).toContain("Reading the latest figures");
-  });
-});
-
 describe("ordering", () => {
   const item = (id: string, status: FeedbackItem["status"], createdAt: string): FeedbackItem =>
     ({ id, status, createdAt, area: "ingestion", severity: "high", title: id, expectedSaving: null, evidenceRef: null, resolvedBy: null, measuredEffect: null });
@@ -371,17 +283,5 @@ describe("ordering", () => {
     expect(m[0].provider).toBe("codex");
     const sum = (k: "uncached" | "cacheRead" | "output") => FIXTURE.tokens.days.reduce((a, d) => a + d[k], 0);
     expect(m.reduce((a, x) => a + x.cacheRead, 0)).toBe(sum("cacheRead"));
-  });
-});
-
-describe("the page", () => {
-  it("passes no data to the client component, so the figures are not shipped twice in the hydration payload", () => {
-    const src = readFileSync("src/app/admin/ops/page.tsx", "utf8");
-    expect(src).toMatch(/<OpsDashboard \/>/);
-    expect(src).not.toMatch(/readFileSync|ops-dashboard\.json/);
-  });
-
-  it("is linked from /admin/", () => {
-    expect(readFileSync("src/app/admin/page.tsx", "utf8")).toContain('href="/admin/ops/"');
   });
 });

@@ -307,7 +307,7 @@ export function applyMerges(write: boolean): { changes: Change[]; skipped: strin
     rescan(file);
     touched.add(file);
   };
-  const vercel = JSON.parse(readFileSync(VERCEL, "utf8")) as { redirects?: Array<{ source: string; destination: string; permanent: boolean }> };
+  const vercel = existsSync(VERCEL) ? (JSON.parse(readFileSync(VERCEL, "utf8")) as { redirects?: Array<{ source: string; destination: string; permanent: boolean }> }) : { redirects: [] };
   const logos = existsSync(LOGO_INDEX) ? (JSON.parse(readFileSync(LOGO_INDEX, "utf8")) as Record<string, { file: string } & Record<string, unknown>>) : {};
   const logoOps: Array<() => void> = [];
   let vercelChanged = false, logosChanged = false;
@@ -472,7 +472,7 @@ export function applyMerges(write: boolean): { changes: Change[]; skipped: strin
 
   if (write) {
     for (const f of touched) writeFileSync(f, texts.get(f)!);
-    if (vercelChanged) writeFileSync(VERCEL, JSON.stringify(vercel, null, 2) + "\n");
+    if (vercelChanged && existsSync(VERCEL)) writeFileSync(VERCEL, JSON.stringify(vercel, null, 2) + "\n");
     if (logosChanged) { for (const op of logoOps) op(); writeFileSync(LOGO_INDEX, JSON.stringify(logos)); }
   }
   return { changes, skipped };

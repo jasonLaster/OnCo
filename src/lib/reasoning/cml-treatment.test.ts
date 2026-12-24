@@ -1,13 +1,10 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
-import { describe, expect, it, vi } from "vitest";
-import { ReasoningStandingSection } from "@/components/ReasoningStandingSection";
+import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { cmlTreatment } from "@/data/reasoning/cml-treatment";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
 import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
+import { trialReasoningView } from "./entity-views";
 import { interventionDrugs } from "./intervention";
 import { compareOptions } from "./reasoner";
 import { DIMENSIONS, type Situation } from "./situation";
@@ -148,13 +145,12 @@ describe("Chronic-phase CML treatment", () => {
     }
   });
 
-  it("renders the PACE arterial risk and the absence of a control on the trial record", { timeout: 120_000 }, () => {
-    const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-    const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router },
-      createElement(ReasoningStandingSection, { e: graph().must("cml-pace") })));
-    expect(html).toContain("arterial blockages");
-    expect(html).toContain("31%");
-    expect(html).toContain("PACE had no control arm. Its response rate cannot establish benefit over another inhibitor.");
-    expect(html).toContain("slice=cml-treatment");
+  it("records the PACE arterial risk and the absence of a control in the trial reasoning view", () => {
+    const view = trialReasoningView("cml-pace");
+    expect(view).toBeDefined();
+    const serialized = JSON.stringify(view);
+    expect(serialized).toContain("arterial blockages");
+    expect(serialized).toContain("31%");
+    expect(serialized).toContain("PACE had no control arm. Its response rate cannot establish benefit over another inhibitor.");
   });
 });

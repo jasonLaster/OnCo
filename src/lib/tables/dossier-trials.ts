@@ -2,7 +2,7 @@ import { graph } from "@/lib/graph";
 import type { Target, Trial } from "@/lib/schema";
 import { routeFor } from "@/lib/kinds";
 import { STATUS_LABEL, statusClass } from "@/lib/text";
-import type { StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow } from "@/lib/table-types";
 
 /**
  * The trials table of a target dossier (/dossiers/<id>/). PD-1 gathers 648 trials and its page weighed 2.1 MB with

@@ -1,6 +1,6 @@
 import type { Trial } from "@/lib/schema";
 import { phaseLabel, routeFor } from "@/lib/kinds";
-import type { CellObj, StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { CellObj, StaticColumn, StaticRow } from "@/lib/table-types";
 import { countryIndex, trialsIn } from "@/lib/country-pages";
 import { recruitingIn, type Here } from "@/lib/trials-here";
 

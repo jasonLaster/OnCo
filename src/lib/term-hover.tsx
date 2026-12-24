@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { graph } from "./graph";
 import { routeFor, type Kind } from "./kinds";
 import { buildMatcher, findMatches, type Matcher } from "./entity-matcher";
-import { TermHover, type TermHoverRef } from "@/components/TermHover";
+export type TermHoverRef = { id: string; name: string; kind?: Exclude<Kind, "term"> };
+function TermHover({ term, children }: { term: TermHoverRef; children: ReactNode }) {
+  return <span data-term-id={term.id}>{children}</span>;
+}
 
 export type TermRef = { id: string; name: string; tldr: string; route: string; kind: Kind };
 

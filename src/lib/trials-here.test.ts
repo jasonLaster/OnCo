@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { graph } from "./graph";
 import { TRIAL_SITES } from "@/data/trial-sites";
 import { countriesRecruiting, institutionsRecruiting, recruitingAt, recruitingIn, sitesOf } from "./trials-here";
 import { countryIndex, trialsIn } from "./country-pages";
 import { countryTrials, countryTrialRows, COUNTRY_TRIALS_PAGE, HERE_RECRUITING } from "./tables/country-trials";
 import type { Trial } from "./schema";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { CountryTrialsSection, InstitutionTrialsHere } from "@/components/TrialsHere";
 
 /**
  * "Trials recruiting here" is derived, so these hold the derivation to its source: the site file describes the
@@ -75,25 +70,5 @@ describe("the country table", () => {
     const n = recruitingIn("US").length;
     expect(n).toBeGreaterThan(COUNTRY_TRIALS_PAGE);
     expect(rows.slice(0, n).every((r) => (r.here as { v?: string }).v === HERE_RECRUITING)).toBe(true);
-  });
-
-  it("stays inside its markup budget on every country and institution page", () => {
-    // Measured 11 Nov 2026: 17.2 to 18.3 KB for a country (fifteen rows), 13.6 to 13.7 KB for an institution;
-    // budgets are those plus the 15 per cent margin src/app/heavy-pages.test.ts uses. The hydration payload adds
-    // the same rows as JSON, about 8 KB. /countries/us/ had about 58 KB of headroom in src/data/page-weight.json.
-    const kb = (el: ReturnType<typeof createElement>) => Buffer.byteLength(renderToStaticMarkup(el), "utf8") / 1024;
-    for (const { iso2 } of countryIndex()) expect(kb(createElement(CountryTrialsSection, { iso2 })), iso2).toBeLessThan(21);
-    for (const id of institutionsRecruiting()) expect(kb(createElement(InstitutionTrialsHere, { id, name: id })), id).toBeLessThan(16);
-  });
-
-  it("is on every country page, deep dive or automatic", () => {
-    const dir = join(process.cwd(), "src", "app", "countries");
-    const dives = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name));
-    const deep = readFileSync(join(process.cwd(), "src", "components", "CountryDeepDive.tsx"), "utf8");
-    for (const d of dives) {
-      const src = readFileSync(join(dir, d.name, "page.tsx"), "utf8");
-      const ok = src.includes(`<CountryTrialsSection iso2="${d.name.toUpperCase()}"`) || (src.includes("CountryDeepDive") && deep.includes("<CountryTrialsSection iso2={dive.iso2}"));
-      expect(ok, `/countries/${d.name}/ has no Trials recruiting here`).toBe(true);
-    }
   });
 });

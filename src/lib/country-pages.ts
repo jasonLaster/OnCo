@@ -22,14 +22,18 @@ import { regionalApprovals } from "@/data/regional-approvals";
  * its tests run on fixture territories (src/test-utils/country-fixture.ts).
  */
 
-const COUNTRIES_DIR = join(process.cwd(), "src", "app", "countries");
-
-/** Upper-case alpha-2 codes of the hand-written deep dives: the two-letter folders under src/app/countries with a page. */
-export function deepDiveCodes(dir = COUNTRIES_DIR): string[] {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name) && existsSync(join(dir, d.name, "page.tsx")))
-    .map((d) => d.name.toUpperCase()).sort();
+/** Upper-case alpha-2 codes of the hand-written deep dives (derived from COUNTRY_PAGES since src/app/countries/ was removed). */
+export function deepDiveCodes(dir?: string): string[] {
+  if (dir !== undefined) {
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name) && existsSync(join(dir, d.name, "page.tsx")))
+      .map((d) => d.name.toUpperCase()).sort();
+  }
+  return COUNTRY_PAGES
+    .map((p) => /^\/countries\/([a-z]{2})\/$/.exec(p.href)?.[1]?.toUpperCase())
+    .filter((c): c is string => Boolean(c))
+    .sort();
 }
 
 export const countryRoute = (iso2: string) => `/countries/${iso2.toLowerCase()}/`;

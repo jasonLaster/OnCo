@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { verifyProofBundleLite } from "@/components/ProofVerifierLite";
+import { verifyProofBundleLite } from "@/lib/reasoning/proof-verifier-lite";
 import { argumentData, argumentGraph } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";

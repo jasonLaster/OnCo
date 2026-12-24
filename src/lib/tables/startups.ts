@@ -1,9 +1,9 @@
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
-import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/components/EntityBrowser";
+import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/lib/table-types";
 import { logoSrc } from "@/lib/logos";
 import { COMPANY_TYPE_LABEL, fmtUsd, latestRound, STAGE_LABEL, STAGE_ORDER, STAGE_TIP, stageOf, startups, ycBatchLabel, ycBatchSortKey } from "@/lib/startups";
-import type { SortState } from "@/components/filters/ResultsTable";
+import type { SortState } from "@/lib/table-types";
 
 /** The /startups/ browser (1.2 MB of HTML with every startup shipped twice): the page carries the first page, the file the rest. */
 export const STARTUPS_TABLE = "startups";

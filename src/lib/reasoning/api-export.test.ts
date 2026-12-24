@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { graph as corpusGraph } from "@/lib/graph";
-import { EXHAUSTIVE_PROFILE_DIMENSIONS, patientOf, PROFILE_OTHER, profileDimensions } from "@/components/ReasoningWorkbench";
+import { EXHAUSTIVE_PROFILE_DIMENSIONS, patientOf, PROFILE_OTHER, profileDimensions } from "@/lib/reasoning/profile-dimensions";
 import { eligibilityOf } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
 import { gradeClaim, resolutionStandings, whatIfResolved } from "./reasoner";

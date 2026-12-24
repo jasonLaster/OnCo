@@ -11,19 +11,19 @@ import {
 
 describe("ci-check-summary (T4)", () => {
   it("distinguishes timeout from external cancellation and warns at >=80% cap", () => {
-    const timedOutBuild = classifyJobTiming({
-      job: "build",
+    const timedOutJob = classifyJobTiming({
+      job: "gates",
       result: "cancelled",
       limitMin: 30,
       elapsedMin: 29.8,
     });
-    expect(timedOutBuild.timedOut).toBe(true);
-    expect(timedOutBuild.nearTimeout).toBe(true);
-    expect(timedOutBuild.displayStatus).toBe("timed out");
-    expect(formatTimingUsage(timedOutBuild)).toBe("29.8m / 30m (99%)");
+    expect(timedOutJob.timedOut).toBe(true);
+    expect(timedOutJob.nearTimeout).toBe(true);
+    expect(timedOutJob.displayStatus).toBe("timed out");
+    expect(formatTimingUsage(timedOutJob)).toBe("29.8m / 30m (99%)");
 
     const externalCancel = classifyJobTiming({
-      job: "build",
+      job: "gates",
       result: "cancelled",
       limitMin: 30,
       elapsedMin: 4.2,
@@ -42,7 +42,7 @@ describe("ci-check-summary (T4)", () => {
     expect(nearCap.nearTimeout).toBe(true);
     expect(formatTimingUsage(nearCap)).toBe("25.2m / 30m (84%)");
 
-    const annotations = collectAnnotations([timedOutBuild, externalCancel, nearCap]);
+    const annotations = collectAnnotations([timedOutJob, externalCancel, nearCap]);
     expect(annotations).toHaveLength(2);
     expect(annotations[0]).toContain("::error title=CI job timed out::");
     expect(annotations[1]).toContain("::warning title=CI job near timeout::");
@@ -79,7 +79,6 @@ describe("ci-check-summary (T4)", () => {
         mirror: "success",
         "build-eval": "success",
         tests: "success",
-        build: "success",
       },
       apiJobs,
     );
@@ -98,9 +97,8 @@ describe("ci-check-summary (T4)", () => {
         materialize: "success",
         gates: "success",
         mirror: "success",
-        "build-eval": "failure", // not in required list directly; build depends on it
+        "build-eval": "failure", // optional speedup for tests; shards fall back to in-process eval
         tests: "success",
-        build: "success",
       }),
     ).toEqual({ ok: true, failedJobs: [] });
 
@@ -109,9 +107,8 @@ describe("ci-check-summary (T4)", () => {
         materialize: "success",
         gates: "failure",
         mirror: "success",
-        tests: "success",
-        build: "cancelled",
+        tests: "cancelled",
       }),
-    ).toEqual({ ok: false, failedJobs: ["gates", "build"] });
+    ).toEqual({ ok: false, failedJobs: ["gates", "tests"] });
   });
 });

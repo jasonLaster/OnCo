@@ -1,6 +1,6 @@
 import type { Graph } from "./graph";
 import type { Term, Technology } from "./schema";
-import type { TargetSchematicTarget } from "@/components/TargetSchematic";
+import type { TargetSchematicTarget } from "@/lib/table-types";
 import { hasMolecule } from "./structures";
 
 /**

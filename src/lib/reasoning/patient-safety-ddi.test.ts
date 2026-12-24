@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
-import { DDI_LITE } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
+import { DDI_LITE } from "@/lib/reasoning/workbench-safety-ddi";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import type { DecisionModel } from "./decision";

@@ -25,7 +25,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { verifyProofBundleLite } from "../src/components/ProofVerifierLite";
+import { verifyProofBundleLite } from "../src/lib/reasoning/proof-verifier-lite";
 import type { ArgumentGraph } from "../src/lib/reasoning/argument";
 import {
   buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,

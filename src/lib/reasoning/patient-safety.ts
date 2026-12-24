@@ -5,13 +5,13 @@ import {
 } from "./safety-fitness";
 export { CYTOTOXIC, REGIMEN_COMPONENTS, TOPICAL_OPTIONS, isIntensiveRegimen, topicalDrugs } from "./safety-fitness";
 import { organScreen } from "./patient-safety-organ";
-import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
-import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
+import type { OrganGate } from "@/lib/reasoning/workbench-safety-organ";
+import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/lib/reasoning/workbench-safety-ddi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
   atomReviewAlerts, rechallengeAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
-} from "@/components/ReasoningWorkbenchSafety";
+} from "@/lib/reasoning/workbench-safety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
 import type { ArgumentGraph } from "./argument";
 import {

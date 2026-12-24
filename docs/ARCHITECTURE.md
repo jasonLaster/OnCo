@@ -72,16 +72,16 @@ flowchart LR
 2. **Git holds the software and two content pins.** Code, Zod schemas, tests, the interface, documentation,
    `convex-edition.lock.json` (Edition 37) and `convex-site.lock.json` (the 9 site tables), which pin the
    exact inputs a build reads.
-3. **The static site** is a Next.js export (`next.config.ts`: `output: "export"`). Content pages make
-   no database call in the browser. By default, `convex:materialize` fetches the pinned edition and site
-   tables through the credential-free `publicExport` queries into `.convex-edition/`, and the synchronous
-   loaders (`src/lib/convex-edition.ts`, `src/lib/convex-site.ts`) verify every SHA-256 hash offline.
-4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public Convex
-   queries and two public actions (an article reader and a query parser), and it ships no corpus. A hosted deployment serves it at
-   `onco.jlast.io`. See [what is live](#what-is-live).
-5. **One static page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
-   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
-6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/` and
+3. **The Explorer** (`packages/convex-explorer/`) is the live web application, built with Vite and React.
+   It reads only public Convex queries and two public actions (an article reader and a query parser), and it
+   ships no corpus. A hosted deployment serves it at `onco.jlast.io`. See [what is live](#what-is-live).
+   (The legacy static Next.js site in `src/app/`, `src/components/`, `next.config.ts` and root `vercel.json`
+   was removed from this fork on 24 December 2026 by owner decision; `onco.cc` remains upstream's.)
+4. **Local materialization & static API:** `convex:materialize` fetches the pinned edition and site tables
+   through credential-free `publicExport` queries into `.convex-edition/`, and the synchronous loaders
+   (`src/lib/convex-edition.ts`, `src/lib/convex-site.ts`) verify every SHA-256 hash offline. `npm run build:api`
+   generates the JSON/RDF/Ask corpus bundles under `public/api/v1/` for dataset releases and tooling.
+5. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/` and
    the Explorer in `packages/convex-explorer/` run on Bun and TypeScript; the materializers also run on
    Node via `tsx` so CI and Vercel builds require no extra runtime.
 
@@ -105,13 +105,11 @@ The [argument graph](REASONING.md) connects reported results to claims and decis
 A single paper entity can have many result rows. A claim can draw on several results.
 These graphs answer different questions, so their counts stay separate.
 
-The [build scripts](../package.json) run `build:api` before `next build`.
-[build-api.ts](../scripts/build-api.ts) writes the catalogue, per-record files, schema and metadata
-under `public/api/v1/`. [build-reasoning-api.ts](../scripts/build-reasoning-api.ts) writes the graded
-claims and decision models, [build-lineage-api.ts](../scripts/build-lineage-api.ts) the provenance files
-and [build-ask.ts](../scripts/build-ask.ts) the [Ask](ASK.md) index. [Next.js](../next.config.ts) exports
-the pages and assets to `out/`. [vercel.json](../vercel.json) sets caching and cross-origin headers for
-the [static API](ACCESS.md).
+The [API build scripts](../package.json) (`npm run build:api`) run
+[build-api.ts](../scripts/build-api.ts) to write the catalogue, per-record files, schema and metadata
+under `public/api/v1/`, [build-reasoning-api.ts](../scripts/build-reasoning-api.ts) to write the graded
+claims and decision models, [build-lineage-api.ts](../scripts/build-lineage-api.ts) for provenance files,
+and [build-ask.ts](../scripts/build-ask.ts) for the [Ask](ASK.md) index.
 
 The fork deploys continuously from `main` ([Deployment](ops/DEPLOY.md)): Vercel builds the Explorer and
 a workflow deploys the Convex functions. [The classifier](../scripts/change-class.ts) reports product and

@@ -4,8 +4,8 @@
  * the rest agrees with the page by construction. EntityBrowser imports the comparator from here; nothing here
  * touches React or the graph.
  */
-import type { BrowserRow, CellValue, FacetLink, LinkItem, RichText, YearRange } from "@/components/EntityBrowser";
-import type { SortState } from "@/components/filters/ResultsTable";
+import type { BrowserRow, CellValue, FacetLink, LinkItem, RichText, YearRange } from "@/lib/table-types";
+import type { SortState } from "@/lib/table-types";
 
 /** Phase and status values in "what works first" order; unknown values sort last. */
 export const STATUS_ORDER = ["approved", "standard-of-care", "positive", "phase-3", "established", "completed", "recruiting", "active", "phase-2", "emerging", "phase-1", "preclinical", "concept", "planned", "mixed", "historic", "negative", "withdrawn"];

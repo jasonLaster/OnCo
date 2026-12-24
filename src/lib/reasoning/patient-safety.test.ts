@@ -4,7 +4,7 @@ import { graph } from "@/lib/graph";
 import { evaluateDecision, evidenceEligibility, optionSituations, type EvaluationContext } from "./decision";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
 import { agents } from "@/data/interactions";
-import { STRATEGY_COMPONENTS_LITE } from "@/components/ReasoningWorkbenchSafety";
+import { STRATEGY_COMPONENTS_LITE } from "@/lib/reasoning/workbench-safety";
 import {
   ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contextSafetyFindings, contraindicationAlertsFor, CYP3A4_INDUCER_TARGETS,
   CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED, HER2_DIRECTED, ILD_LABELLED, isIntensiveRegimen, LVEF_LABELLED,

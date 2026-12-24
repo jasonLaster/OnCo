@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import { UK_PATHWAYS, ukPathwayCancerIds, ukPathwayFor, ukPathwayJson, ukPathwayRoute, ukPathwayUrls } from "./uk-pathway";
 import gallbladderSpike from "@/data/spikes/gallbladder-uk";
@@ -12,7 +10,6 @@ import prostateSpike from "@/data/spikes/prostate-uk";
 import breastSpike from "@/data/spikes/breast-uk";
 import skinSpike from "@/data/spikes/skin-uk";
 import lymphomaSpike from "@/data/spikes/lymphoma-uk";
-import UkPage, { generateStaticParams } from "@/app/cancers/[id]/uk/page";
 
 const SPIKES = [gallbladderSpike, tnbcSpike, pancreaticSpike, colorectalSpike, lungSpike, prostateSpike, breastSpike, skinSpike, lymphomaSpike];
 
@@ -341,186 +338,11 @@ describe("UK pathway data", () => {
     expect(j.funding[0].refNames.length).toBe(p.funding[0].refs.length);
     expect(j.centres.find((c) => c.institutionName === "Royal Free Hospital, Royal Free London NHS Foundation Trust")).toBeDefined();
   });
-});
 
-describe("/cancers/[id]/uk/ page", () => {
-  it("builds static params only for cancers with a pathway", () => {
-    const ids = generateStaticParams().map((x) => x.id);
-    expect(ids).toEqual(ukPathwayCancerIds());
+  it("maps pathway cancer ids and routes cleanly", () => {
+    const ids = ukPathwayCancerIds();
     expect(ids).toContain("gallbladder");
     expect(ids).not.toContain("glioblastoma");
     expect(ukPathwayRoute("gallbladder", "funding")).toBe("/cancers/gallbladder/uk/#funding");
-  });
-
-  it("renders every section for gallbladder with the standards, centres, decisions and tests", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "gallbladder" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("Faster Diagnosis Standard");
-    expect(html).toContain("TA944");
-    expect(html).toContain("SMC2582");
-    expect(html).toContain("M220.1");
-    expect(html).toContain("Royal Infirmary of Edinburgh");
-    expect(html).toContain("ISRCTN13555554");
-    expect(html).toContain("/api/v1/cancers/gallbladder/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-  });
-
-  it("renders the triple-negative page with the screening caveat, the TA refusal, the SMC split, the R208 test and the UK trials", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "tnbc" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("TA851");
-    expect(html).toContain("TA992");
-    expect(html).toContain("SMC2608");
-    expect(html).toContain("R208");
-    expect(html).toContain("PHOENIX");
-    expect(html).toContain("Western General");
-    expect(html).toContain("Belfast City Hospital");
-    expect(html).toContain("71st birthday");
-    expect(html).toContain("/api/v1/cancers/tnbc/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // The subtype alias renders the same pathway.
-    const alias = await UkPage({ params: Promise.resolve({ id: "tnbc-early" }) });
-    expect(renderToStaticMarkup(createElement(() => alias))).toContain("TA851");
-  });
-
-  it("renders the pancreatic page with the NG12 diabetes rule, the audit's PERT finding, the four NICE positions, the SMC refusals, the hubs and the UK trials", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "pancreatic" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("new-onset diabetes");
-    expect(html).toContain("TA476");
-    expect(html).toContain("TA440");
-    expect(html).toContain("TA750");
-    expect(html).toContain("TA1052");
-    expect(html).toContain("SMC2812");
-    expect(html).toContain("SMC2435");
-    expect(html).toContain("pancreatic enzyme replacement therapy");
-    expect(html).toContain("Ninewells");
-    expect(html).toContain("Castle Hill");
-    expect(html).toContain("ISRCTN62546421");
-    expect(html).toContain("EUROPAC");
-    expect(html).toContain("/api/v1/cancers/pancreatic/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // A resectability subtype alias renders the same pathway.
-    const alias = await UkPage({ params: Promise.resolve({ id: "metastatic-pdac" }) });
-    expect(renderToStaticMarkup(createElement(() => alias))).toContain("TA476");
-  });
-
-  it("renders the colorectal page with the screening ages, the referral threshold, the audit's stoma finding, the NICE reversal and the UK trials", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "colorectal" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("faecal immunochemical test");
-    expect(html).toContain("TA1136");
-    expect(html).toContain("TA307");
-    expect(html).toContain("SMC2820");
-    expect(html).toContain("Lynch syndrome");
-    expect(html).toContain("diverting ileostomy");
-    expect(html).toContain("ISRCTN83842641");
-    expect(html).toContain("Velindre");
-    expect(html).toContain("/api/v1/cancers/colorectal/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // A site subtype alias renders the same pathway.
-    const alias = await UkPage({ params: Promise.resolve({ id: "rectal-cancer" }) });
-    expect(renderToStaticMarkup(createElement(() => alias))).toContain("TA1136");
-  });
-
-  it("renders the lung page with the screening eligibility, the audit's stage shift, the perioperative divergence and the UK trials", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "lung-cancer" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("lung health check");
-    expect(html).toContain("TA1127");
-    expect(html).toContain("TA781");
-    expect(html).toContain("SMC2874");
-    expect(html).toContain("PLCOm2012");
-    expect(html).toContain("M4.14");
-    expect(html).toContain("phase 1 of national lung screening in 2027/28");
-    expect(html).toContain("Royal Papworth");
-    expect(html).toContain("Belfast City Hospital");
-    expect(html).toContain("ISRCTN70247820");
-    expect(html).toContain("/api/v1/cancers/lung-cancer/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // Both branches of the family and a molecular subtype alias render the same pathway.
-    const parent = await UkPage({ params: Promise.resolve({ id: "nsclc" }) });
-    expect(renderToStaticMarkup(createElement(() => parent))).toContain("TA1127");
-    const alias = await UkPage({ params: Promise.resolve({ id: "egfr-mutant-nsclc" }) });
-    expect(renderToStaticMarkup(createElement(() => alias))).toContain("TA1122");
-  });
-
-  it("renders the prostate page with the screening recommendation, the Cambridge groups, the refusals and the UK trials", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "prostate" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("BRCA2");
-    expect(html).toContain("Cambridge Prognostic Group");
-    expect(html).toContain("TA930");
-    expect(html).toContain("TA1130");
-    expect(html).toContain("SMC2940");
-    expect(html).toContain("M218.1");
-    expect(html).toContain("ISRCTN13801649");
-    expect(html).toContain("Velindre");
-    expect(html).toContain("Altnagelvin");
-    expect(html).toContain("/api/v1/cancers/prostate/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // A risk-group alias and a disease-state alias render the same pathway.
-    const lowRisk = await UkPage({ params: Promise.resolve({ id: "prostate-low-risk" }) });
-    expect(renderToStaticMarkup(createElement(() => lowRisk))).toContain("Cambridge Prognostic Group");
-    const mcrpc = await UkPage({ params: Promise.resolve({ id: "prostate-mcrpc" }) });
-    expect(renderToStaticMarkup(createElement(() => mcrpc))).toContain("TA887");
-  });
-
-  it("renders the breast family page with the screening programme, the family history service, both referral routes and the audit", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "breast-cancer" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("Faster Diagnosis Standard");
-    expect(html).toContain("breast symptomatic");
-    expect(html).toContain("R208.1");
-    expect(html).toContain("TA886");
-    expect(html).toContain("TA1089");
-    expect(html).toContain("SMC2518");
-    expect(html).toContain("26 Gy in 5 fractions");
-    expect(html).toContain("Breast Test Wales");
-    expect(html).toContain("ISRCTN81384017");
-    expect(html).toContain("/api/v1/cancers/breast-cancer/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // A receptor subtype alias and a histology alias render the same pathway.
-    const hrPositive = await UkPage({ params: Promise.resolve({ id: "breast-hr-positive" }) });
-    expect(renderToStaticMarkup(createElement(() => hrPositive))).toContain("Faster Diagnosis Standard");
-    const lobular = await UkPage({ params: Promise.resolve({ id: "invasive-lobular-carcinoma" }) });
-    expect(renderToStaticMarkup(createElement(() => lobular))).toContain("R208.1");
-    // The triple-negative page is still its own pathway and is not replaced by the family one.
-    const tnbc = await UkPage({ params: Promise.resolve({ id: "tnbc" }) });
-    expect(renderToStaticMarkup(createElement(() => tnbc))).toContain("TA851");
-  });
-
-  it("renders the skin cancer family page with the counting exclusions, the referral rules, Mohs and the sunbed law", async () => {
-    const el = await UkPage({ params: Promise.resolve({ id: "skin-cancer" }) });
-    const html = renderToStaticMarkup(createElement(() => el));
-    for (const id of ["pathway", "centres", "funding", "tests", "trials", "data", "support", "nations", "gaps"]) expect(html).toContain(`id="${id}"`);
-    expect(html).toContain("Faster Diagnosis Standard");
-    expect(html).toContain("TA489");
-    expect(html).toContain("TA802");
-    expect(html).toContain("SMC2584");
-    expect(html).toContain("M7.1");
-    expect(html).toContain("Mohs");
-    expect(html).toContain("Sunbeds (Regulation) Act 2010");
-    expect(html).toContain("Welsh Institute of Dermatology");
-    expect(html).toContain("Belfast");
-    expect(html).toContain("ISRCTN10511385");
-    expect(html).toContain("/api/v1/cancers/skin-cancer/uk.json");
-    expect(html).not.toMatch(/<a[^>]*>[^<]*<a/);
-    // A keratinocyte alias and the melanoma alias both render the same pathway.
-    const bcc = await UkPage({ params: Promise.resolve({ id: "basal-cell-carcinoma" }) });
-    expect(renderToStaticMarkup(createElement(() => bcc))).toContain("TA489");
-    const mel = await UkPage({ params: Promise.resolve({ id: "melanoma" }) });
-    expect(renderToStaticMarkup(createElement(() => mel))).toContain("weighted 7-point checklist");
-  });
-
-  it("returns not-found for a cancer without a pathway", async () => {
-    await expect(UkPage({ params: Promise.resolve({ id: "glioblastoma" }) })).rejects.toThrow();
   });
 });

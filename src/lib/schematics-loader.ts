@@ -49,7 +49,7 @@ export function useLazySchematic(ref: RefObject<Element | null>, key: string, pi
     });
     return () => { live = false; cancelNear(); cancelSettled(); };
     // `pick` is derived from `key` by every caller.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // intentionally run once per key change
   }, [ref, key]);
   return state?.key === key ? state.mesh : null;
 }

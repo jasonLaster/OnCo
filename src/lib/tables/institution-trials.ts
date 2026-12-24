@@ -1,6 +1,6 @@
 import { graph } from "@/lib/graph";
 import { phaseLabel, routeFor } from "@/lib/kinds";
-import type { CellObj, StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { CellObj, StaticColumn, StaticRow } from "@/lib/table-types";
 import { institutionsRecruiting, recruitingAt, type Here } from "@/lib/trials-here";
 
 /**

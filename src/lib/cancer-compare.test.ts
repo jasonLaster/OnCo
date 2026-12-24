@@ -1,20 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
-import { COMPARE_SETS, compareRoute, compareSetFor, compareUrls, resolveCompare } from "./cancer-compare";
-import ComparedPage, { generateStaticParams } from "@/app/cancers/[id]/compared/page";
+import { COMPARE_SETS, compareSetFor, compareUrls, resolveCompare } from "./cancer-compare";
 
 /**
  * A comparison table quotes records or cited pages and nothing else: every hand cell that names a record field is a
  * substring of that field, every cited source is https, every standard-of-care setting named exists on its record,
  * and the anchor cancer's column is filled for the rows the corpus records.
  */
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font-geist-sans" }), Geist_Mono: () => ({ variable: "font-geist-mono" }) }));
-
-const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-const render = (el: Parameters<typeof renderToStaticMarkup>[0]) => renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, el));
 
 describe("cancer compare sets", () => {
   it("compare real cancer records, anchored on one of them", () => {
@@ -67,21 +59,6 @@ describe("cancer compare sets", () => {
       for (const u of compareUrls(s)) expect(u).toMatch(/^https:\/\//);
       // The molecular rows carry a rate for the anchor from its prevalence rows.
       for (const r of rows.filter((x) => x.def.kind === "prevalence")) expect(r.cells[s.anchorId]?.lines.join(" "), `${s.anchorId}: ${r.def.id}`).toMatch(/%/);
-    }
-  });
-
-  it("renders the compared page with every cancer and row, sources linked", async () => {
-    const params = generateStaticParams();
-    expect(params.map((p) => p.id)).toEqual(COMPARE_SETS.map((s) => s.anchorId));
-    for (const { id } of params) {
-      const s = compareSetFor(id)!;
-      const html = render(await ComparedPage({ params: Promise.resolve({ id }) }));
-      for (const r of s.rows) expect(html).toContain(`id="row-${r.id}"`);
-      // next/link drops the trailing slash when rendered outside the Next runtime, so match either form; external URLs are HTML-escaped.
-      for (const cid of s.ids) expect(html).toMatch(new RegExp(`href="/cancers/${cid}/?"`));
-      for (const u of compareUrls(s)) expect(html).toContain(`href="${u.replace(/&/g, "&amp;")}"`);
-      expect(html).toContain(compareRoute(id).replace(/\/$/, ""));
-      expect(html).not.toMatch(/—/);
     }
   });
 });

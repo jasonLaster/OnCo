@@ -1,9 +1,18 @@
 import { graph } from "@/lib/graph";
 import { phaseLabel, routeFor } from "@/lib/schema";
 import { trialEvidence, evidenceLabel } from "@/lib/evidence";
-import { primaryOutcomeSummary } from "@/components/Pictogram";
+import type { Trial } from "@/lib/schema";
+
+const outcomeNote = (o: Trial["outcomes"][number]) => o.arms.map((a) => a.note).filter(Boolean).join(" · ");
+function primaryOutcomeSummary(t: Trial): string | undefined {
+  const o = t.outcomes.find((x) => x.primary) ?? t.outcomes[0];
+  if (!o) return undefined;
+  const vals = o.arms.filter((a) => a.value !== undefined).map((a) => `${a.value}${o.unit === "%" ? "%" : o.unit ? ` ${o.unit}` : ""}`);
+  const hr = o.hr !== undefined ? `, HR ${o.hr}` : "";
+  return vals.length ? `${o.endpoint}: ${vals.join(" vs ")}${hr}` : `${o.endpoint}: ${outcomeNote(o) || "pending"}`;
+}
 import { STATUS_LABEL, statusClass } from "@/lib/text";
-import type { StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow } from "@/lib/table-types";
 
 /** The /evidence/ table: every trial ranked by evidence strength. The page carries the first page; the file the rest. */
 export const EVIDENCE_TABLE = "evidence";

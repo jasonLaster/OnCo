@@ -1,12 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "./graph";
 import { askHarness } from "./ask-harness";
 import { regionDrugs } from "./ask-compose";
 import { analyseQuestion } from "./ask-intent";
-import { AskReasoningCard } from "@/components/AskReasoningCard";
 import { buildReasoningAskIndex, splitReasoningIndex, type ReasoningCorpus } from "./reasoning/ask-reasoning-build";
 import { realWorldCases } from "./reasoning/eval-real-world";
 import {
@@ -345,39 +342,8 @@ describe("through Ask OnCo's pipeline", () => {
   });
 });
 
-describe("the card as the reader sees it", () => {
-  const html = (q: string, intent?: string) => renderToStaticMarkup(createElement(AskReasoningCard, { card: must(q, intent) }));
-
-  it("shows certainty, the ledger, the head-to-head verdict and the open defeaters", () => {
-    const out = html("T-DXd vs T-DM1 in HER2 breast cancer", "compare");
-    expect(out).toContain("Structured evidence check");
-    expect(out).toContain("Compared head to head");
-    expect(out).toContain("Certainty: low");
-    expect(out).toContain("How the certainty was reached");
-    expect(out).toContain("DESTINY-Breast05");
-    expect(out).toContain("This is not a recommendation");
-  });
-
-  it("says plainly that no comparison exists, and links the registry for a trial still running", () => {
-    const out = html("capecitabine after pembrolizumab in TNBC");
-    expect(out).toContain("No head-to-head comparison");
-    expect(out).toContain("not evidence of a difference between them");
-    expect(out).toContain('href="https://clinicaltrials.gov/study/NCT07869628"');
-    expect(out).toContain('rel="noopener noreferrer"');
-    expect(out).toContain("Not graded");
-    expect(out).toMatch(/Searched: clinicaltrials\.gov on \d{4}-\d{2}-\d{2}/);
-  });
-
-  it("names the newest cut under a trial's claim", () => {
-    const out = html("OlympiA overall survival");
-    expect(out).toContain("Latest cut of OlympiA (2026, PMID 42636977)");
-    expect(out).toContain("Imprecision");
-  });
-});
-
 describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
   const metastaticOnly = (phase?: string[]) => !!phase?.length && phase.every((v) => /metastatic|advanced/.test(v));
-  const html = (card: ReasoningCard) => renderToStaticMarkup(createElement(AskReasoningCard, { card }));
 
   it("1. a metastatic claim never answers a question about early disease, pregnancy or fertility", () => {
     // POSITIVE (Wave 10H) now models endocrine interruption for pregnancy in early HR+ breast cancer — it must never surface a metastatic claim.
@@ -407,9 +373,6 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       expect(c.drugs.includes("olaparib") && c.drugs.includes("capecitabine"), c.id).toBe(false);
       expect(c.phase ?? ["post-neoadjuvant"], c.id).toContain("post-neoadjuvant");
     }
-    const out = html(card);
-    expect(out).toContain("Each option on its own");
-    expect(out).toContain("not a comparison between them");
     // And across every pair of drugs any decision model holds, a card that rests on a comparison has something under it.
     for (const c of index.comparisons.slice(0, 200)) {
       const q = `${index.names[c.drugsA[0]] ?? c.drugsA[0]} versus ${index.names[c.drugsB[0]] ?? c.drugsB[0]}`;
@@ -486,19 +449,8 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       expect(c.supersededNote!, c.id).toMatch(/^Cites the (\d{4} )?report/);
       expect(c.supersededNote!, c.id).toMatch(/PMID \d+/);
     }
-    for (const q of ["ADAURA overall survival", "KATHERINE T-DM1", "CHAARTED overall survival", "T-DXd vs T-DM1 in HER2 breast cancer", "capecitabine after pembrolizumab in TNBC"]) {
-      const card = must(q);
-      const out = html(card);
-      expect(out, q).not.toContain("<code>");
-      for (const c of [...card.claims, ...card.questions]) expect(out.includes(`>${c.id}<`), `${q}: ${c.id}`).toBe(false);
-      const leaked = findLeakedId(out);
-      expect(leaked, `${q}: ${leaked}`).toBeUndefined();
-    }
     const adaura = must("ADAURA overall survival");
     expect(adaura.supersessionNote).toContain("Cites the 2023 report of ADAURA (PMID 37272535), an earlier cut; the latest is the 2026 report (PMID 42732874).");
-    const out = html(adaura);
-    expect(out).toContain('href="/trials/adaura/"');
-    expect(out).toContain('href="https://pubmed.ncbi.nlm.nih.gov/42732874/"');
   });
 
   it("6a. one drug, a cancer and what is asked of the evidence is enough; one drug and a cancer alone is not", () => {
@@ -552,17 +504,12 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       const outcome = current.outcomes?.find((x) => x.trialId === trial);
       expect(outcome?.cuts.map((c) => c.figure), q).toContain(figure);
       expect(outcome?.updatedNote, q).toBeUndefined();
-      expect(html(current), q).toContain(figure);
-      expect(html(current), q).not.toContain("Updated data cut");
 
       const card = staleCard(q);
       const o = card.outcomes?.find((x) => x.trialId === trial);
       expect(o, q).toBeDefined();
       expect(o!.cuts.map((c) => c.figure), q).toContain(figure);
       expect(o!.updatedNote, q).toMatch(/^Updated data cut: OnCo's summary of /);
-      const out = html(card);
-      expect(out, q).toContain(figure);
-      expect(out, q).toContain("Updated data cut");
     }
     expect(staleCard("ADAURA overall survival").outcomes![0].updatedNote).toBe("Updated data cut: OnCo's summary of ADAURA still quotes 0.49 (2023 report), where the latest cut gives overall survival HR 0.52 (95% CI 0.39 to 0.71) in 2026.");
     // Every outcome in the index is the engine's head cut, with what it replaced.

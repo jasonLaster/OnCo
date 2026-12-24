@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runAudit, type Audit, type Finding } from "../../../scripts/audit";
 import { isBlocked, isGone, isUnreachable, type LinkResult, type LinksReport } from "../../../scripts/check-links";
-import type { StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow } from "@/lib/table-types";
 
 /**
  * The tables of /audit/: per-check findings, registry mismatches, proposed patches, broken links and staleness.

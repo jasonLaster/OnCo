@@ -2,23 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createElement, type ReactNode } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { FEEDS, feedStatus } from "./feed-meta";
-import StatusPage from "../app/status/page";
-
-// Keep the actual pages, filesystem readers and table markup; unrelated corpus and live feeds are fixtures.
-vi.mock("@/lib/graph", () => ({ graph: () => ({ entities: [], get: () => undefined }) }));
-vi.mock("../../scripts/audit", () => ({ runAudit: () => ({ staleness: [], total: 0 }) }));
-vi.mock("@/lib/seo", () => ({ pageMeta: (v: unknown) => v }));
-vi.mock("@/components/ui", () => ({
-  Container: ({ children }: { children: ReactNode }) => createElement("main", null, children),
-  PageHeader: ({ title, lede }: { title: string; lede: string }) => createElement("header", null, title, lede),
-  GroupKicker: () => null,
-}));
-vi.mock("next/link", () => ({ default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({}), usePathname: () => "/status/" }));
-vi.mock("next/dynamic", () => ({ default: () => () => null }));
+import { registryDateLabel } from "./registry-dates";
 
 let root: string;
 beforeEach(() => {
@@ -59,12 +44,6 @@ describe.each(["papers", "preprints"] as const)("%s contributing retrieval dates
     fixture(feed, dates);
     const status = feedStatus(FEEDS.find((f) => f.id === feed)!);
     expect(status).toMatchObject({ fetched: oldest, ageDays: age, stale, count: dates.length });
-    const statusHtml = renderToStaticMarkup(createElement(StatusPage));
-    const row = [...statusHtml.matchAll(/<tr[^>]*>[\s\S]*?<\/tr>/g)].find(([html]) => html.includes(`${feed}/index.json`))?.[0];
-    expect(row, "the feed has a row on /status/").toBeTruthy();
-    if (label) expect(row).toContain(label);
-    expect(row).toContain(stale ? ">stale<" : ">fresh<");
-    const cells = [...row!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]*>/g, ""));
-    expect(cells[3]).toBe(age !== undefined ? `${age} d` : "-");
+    if (label && status.fetched) expect(registryDateLabel(status.fetched, status.fetchedThrough ?? status.fetched)).toBe(label);
   });
 });

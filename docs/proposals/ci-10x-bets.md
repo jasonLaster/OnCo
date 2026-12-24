@@ -1,5 +1,7 @@
 # CI bets: telemetry first, then 2x to 10x
 
+> **Update (24 December 2026):** By owner decision ("Let's just delete the old site and build step. It's not needed in the new world"), the legacy static Next.js site (`src/app/`, `src/components/`, `next.config.ts`, root `vercel.json`, `a11y.yml`) and the CI `build` job were deleted on branch `t3/delete-old-static-site`. As a result, **T6** (export cost per route), **Q5** (grouping the 172 country page render tests), **B2** (splitting/skipping the static export), and all static-export tuning items are **dropped / moot**. The remaining CI critical path is `build-eval` and the sharded `tests` suite.
+
 Written 24 December 2026 against `1985f369e4`. Proposal only: nothing here has been built. The audit read existing
 traces, logs and Git history. It started no CI, Modal or Vitest run and made no Convex call.
 
@@ -123,7 +125,7 @@ records its duration or a refusal.
 | T3 | **The 10 to 22-minute evaluation prints one line** | `runReasoningEval` already has `onProgress`. `build-eval` does not use it | Write one JSON row per check | Q3, B5 |
 | T4 | **A timeout is reported as "cancelled"** | All 95 cancelled builds had run the full 30 minutes | Have `check` report `timed out` and time used against the limit. Alert at 80% | Reliability |
 | T5 | **Early failures hide later checks** | 19 typecheck failures skipped lint and freshness | Run each gate even if an earlier one failed | Complete failure lists |
-| T6 | **Export cost per route is unknown** | Next prints page counts only | Log route, worker, page count and milliseconds | B2 |
+| T6 | ~~**Export cost per route is unknown**~~ *(Dropped / moot — 24 Dec: old static site & CI `build` deleted)* | Next prints page counts only | ~~Log route, worker, page count and milliseconds~~ | ~~B2~~ |
 | T7 | **No compiler breakdown** | None of the trace logs has `tsc` diagnostics | Add `--extendedDiagnostics`. Add ESLint `--stats` | B4 |
 | T8 | **Modal test timings stopped on 17 December** | JSON reports exist only for whole-suite shards. `ops-trends` still names `nested-anchors` slowest at 960 s. It now takes 101 s | Write JSON for named-file jobs and stamp the age of each timing | Correct targets, sized timeouts |
 | T9 | **Modal failures lack a cause** | 957 of 1,296 failures since 18 December have neither a failed file nor an error | Classify as assertion, type, data, memory, timeout or infrastructure | Cutting the 36% failed spend |
@@ -156,7 +158,7 @@ Each can be reverted in one commit. "Ready" means it needs no product decision.
 | Q2 | Reuse the evaluation when its inputs are unchanged | It runs on every push | 41 to 54% of pushes skip it with a strict key, 71 to 82% with an import-closure key (replayed) | 1 day | Ready |
 | Q3 | Run evaluation checks in 4 processes | 636 s of checks in one process | About 165 s of checks plus load, near 3x (simulated) | 1 day | Ready after T3 |
 | Q4 | Balance shards by measured time | Slowest shard 500 to 613 s | 296 s ideal, about 1.8x on the test stage (simulated) | Half a day | Ready after T2 |
-| Q5 | Group the 172 country page tests into about 8 files | 1,048 worker-s for 50 s of tests | Saves about 940 worker-s, 10% of the suite | Half a day | Ready |
+| Q5 | ~~Group the 172 country page tests into about 8 files~~ | 1,048 worker-s for 50 s of tests | ~~Saves about 940 worker-s, 10% of the suite~~ | — | **Dropped / moot** (24 Dec: 173 country render tests deleted with old site; data checks preserved in `src/lib/country-dives.test.ts`) |
 | Q6 | Run the unowned tests above | 41 test files and one package's types unchecked | Coverage rises. CI gets slightly slower | 1 day | Ready to report. Require each once green |
 | Q7 | T4, T5, T8 and T11 | See Phase 0 | Truthful results | 1 day | Ready |
 
@@ -212,7 +214,9 @@ Skip a file only if the same file, with byte-identical inputs, has already passe
 - **Kill rule:** one shadow disagreement not explained by a wall-clock assertion stops the rollout. Also stop if the
   mean saving is below 1.5x over 50 pushes.
 
-### B2. Split the static export, and skip it when nothing it reads changed
+### ~~B2. Split the static export, and skip it when nothing it reads changed~~ *(Dropped / moot — 24 Dec 2026)*
+
+> **Dropped / moot (24 December 2026):** The old static Next.js site and the CI `build` job were deleted by owner decision. No static export runs in CI.
 
 - **Baseline:** 20.5 minutes on the newest run (n=1), of which 66,159 pages took 13.7 on 6 workers. The four green runs
   before it took 26 to 28 of the 30 minutes allowed. 95 of 156 started builds in the sample hit that limit.

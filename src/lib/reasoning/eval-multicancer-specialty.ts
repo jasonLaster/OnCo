@@ -8,7 +8,7 @@
  * assay, history, safety challenge or follow-up stays in its question family. Each
  * family has one primary specialty for weighting, even if it crosses models.
  */
-import { safetyAlertsLite, type SafetyAlertLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite, type SafetyAlertLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { evaluateDecision, optionSituations, type Eligibility } from "./decision";

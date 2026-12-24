@@ -1,4 +1,4 @@
-import { safetyAlertsLite, type SafetyOptionLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite, type SafetyOptionLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { COMPILED_DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, isCompiledTool, toolById } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";

@@ -10,8 +10,8 @@
  * Nothing here fetches a source. The JATS verifier runs on a synthetic article, and the care
  * timelines are authored events for no real patient.
  */
-import { verifyProofBundleLite } from "@/components/ProofVerifierLite";
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { verifyProofBundleLite } from "@/lib/reasoning/proof-verifier-lite";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";

@@ -216,11 +216,4 @@ describe("the cap on hovers in one paragraph", () => {
     expect(new Set(capped.map((h) => h.ref.id)).size).toBe(HOVER_CAP);
     expect(hoverHits(text, { max: 4 })).toHaveLength(4);
   });
-
-  it("is paid for by a named class: a hover's markup carries one class, and the stylesheet defines it", () => {
-    const component = readFileSync(join(process.cwd(), "src", "components", "TermHover.tsx"), "utf8");
-    expect(component).toContain('className="term-hover"');
-    expect(component).not.toContain("decoration-dotted");
-    expect(readFileSync(join(process.cwd(), "src", "app", "globals.css"), "utf8")).toMatch(/\.term-hover \{ @apply [^}]*cursor-help[^}]*decoration-dotted[^}]*\}/);
-  });
 });

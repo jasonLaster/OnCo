@@ -5,7 +5,7 @@
  * Every individual generator still runs standalone with its own `npx tsx scripts/<name>.ts` invocation.
  *
  * Dependency order preserved:
- *   1. Pre-steps (parallel, tiny): github-stars.ts, changelog-sync.ts, build-redirect-stubs.ts
+ *   1. Pre-steps (parallel, tiny): github-stars.ts, changelog-sync.ts
  *      (`changelog-sync.ts` must finish before `build-api.ts` feeds and `newsletter.ts`).
  *   2. Clean `public/api/v1/*` once (preserving `rdf/` for incremental Turtle rewrites in `build-triples.ts`).
  *   3. Heavy wave (max 2 concurrent):
@@ -102,7 +102,6 @@ async function main() {
   await Promise.all([
     runTask({ name: "github-stars", script: "github-stars.ts" }),
     runTask({ name: "changelog-sync", script: "changelog-sync.ts" }),
-    runTask({ name: "build-redirect-stubs", script: "build-redirect-stubs.ts" }),
   ]);
 
   // 2. Clean public/api/v1/ once, preserving rdf/ for incremental Turtle rewrites.

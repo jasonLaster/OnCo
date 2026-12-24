@@ -42,12 +42,10 @@ describe("the local Vitest guard", () => {
     expect(mac(["run", ...files])).toMatch(/more than/);
   });
 
-  it("refuses heavy whole-corpus and whole-page render tests on a Mac", () => {
+  it("refuses heavy whole-corpus tests on a Mac", () => {
     expect(mac(["run", "src/lib/reasoning/gates.test.ts"])).toMatch(/heavy corpus\/render test/);
     expect(mac(["run", "./src/lib/reasoning/gates.test.ts"])).toMatch(/heavy corpus\/render test/);
     expect(mac(["run", "/Users/dev/repo/src/lib/reasoning/gates.test.ts"])).toMatch(/heavy corpus\/render test/);
-    expect(mac(["run", "src/app/nested-anchors.test.ts"])).toMatch(/heavy corpus\/render test/);
-    expect(mac(["run", "src/app/record-fold.test.ts"])).toMatch(/heavy corpus\/render test/);
     expect(isHeavyLocalTest("src/lib/reasoning/gates.test.ts")).toBe(true);
     expect(isHeavyLocalTest("scripts/vitest-local-guard.test.ts")).toBe(false);
   });

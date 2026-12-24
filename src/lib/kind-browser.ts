@@ -1,4 +1,4 @@
-import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/components/EntityBrowser";
+import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/lib/table-types";
 import { graph } from "@/lib/graph";
 import { logoSrc } from "@/lib/logos";
 import { portraitSrc } from "@/lib/portraits";

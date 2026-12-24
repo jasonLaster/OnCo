@@ -1,5 +1,5 @@
 import type { Roadmap } from "@/lib/schema";
-import type { StoryStep } from "@/components/RoadmapStory";
+import type { StoryStep } from "@/lib/table-types";
 
 /**
  * A roadmap's steps as the skeleton the story component needs: era, title and status. Each step's summary and cards

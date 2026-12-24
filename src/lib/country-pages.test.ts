@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { GLOBOCAN } from "./globocan";
-import { routeExists, sitemapUrls } from "./sitemap-urls";
+import { sitemapUrls } from "./sitemap-urls";
 import { autoCountry, autoCountryCodes, autoCountryParams, COUNTRY_PAGES, countryIndex, countryPageFor, countryRoute, deepDiveCodes, deepDiveQueue, namesCountry, NO_AUTOMATIC_PAGES, partAnchor } from "./country-pages";
 import { NAV_GROUPS } from "./nav";
 import { siteSearchDocs } from "./search-index";
 import { CTGOV_COUNTRY, ISO3_TO_ISO2, PART_OF } from "@/data/country-codes";
-import { generateStaticParams } from "@/app/countries/[iso]/page";
 
 /**
  * Every GLOBOCAN country has a page: its deep dive where one exists, an automatic page otherwise, or a section of
@@ -20,7 +18,7 @@ import { generateStaticParams } from "@/app/countries/[iso]/page";
  */
 describe("country pages", () => {
   const gloIso2 = Object.keys(GLOBOCAN.countries).filter((k) => k !== "WORLD").map((k) => ISO3_TO_ISO2[k]);
-  const generated = generateStaticParams().map((p) => p.iso);
+  const generated = autoCountryParams().map((p) => p.iso);
   // The automatic pages the route generates; the placeholder it returns when there are none is not a page.
   const params = generated.filter((iso) => iso !== NO_AUTOMATIC_PAGES).map((iso) => iso.toUpperCase());
 
@@ -39,8 +37,6 @@ describe("country pages", () => {
       const route = countryPageFor(c).split("#")[0];
       expect(dives.has(route.slice(11, 13).toUpperCase()) || auto.has(route.slice(11, 13).toUpperCase()), c).toBe(true);
     }
-    // The deep dives found on disk are the folders the sitemap helper sees as literal routes.
-    for (const d of dives) expect(routeExists(`/countries/${d.toLowerCase()}/`), d).toBe(true);
   });
 
   it("lets a deep dive win: no automatic page is generated for a code with its own folder", () => {
@@ -68,7 +64,6 @@ describe("country pages", () => {
     // The placeholder can never be a country: not two letters, no data behind it, no folder, not in the sitemap or search.
     expect(NO_AUTOMATIC_PAGES).not.toMatch(/^[a-z]{2}$/i);
     expect(autoCountry(NO_AUTOMATIC_PAGES)).toBeNull();
-    expect(existsSync(join(process.cwd(), "src", "app", "countries", NO_AUTOMATIC_PAGES))).toBe(false);
     expect(sitemapUrls().filter((u) => u.url.includes(NO_AUTOMATIC_PAGES))).toEqual([]);
     expect(siteSearchDocs().map((d) => d.route)).not.toContain(`/countries/${NO_AUTOMATIC_PAGES}/`);
   });
@@ -93,8 +88,6 @@ describe("country pages", () => {
     const fr = countryIndex().find((r) => r.iso2 === "FR")!;
     expect(fr.deepDive).toBe(true);
     expect(fr.parts?.map((p) => p.iso2).sort()).toEqual(["GF", "GP", "MQ", "RE"]);
-    const page = readFileSync("src/app/countries/fr/page.tsx", "utf8");
-    expect(page).toContain('<CountryParts parent="FR" />');
   });
 
   it("maps every country name in the trial captures to a code", () => {
@@ -134,16 +127,11 @@ describe("country pages", () => {
  * every country added (about 37 KB at 117 countries). These checks keep the menu at one Countries entry and make sure
  * no country page is lost from search when it is not in the menu.
  */
-const APP = join(process.cwd(), "src", "app", "countries");
-const codes = readdirSync(APP, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name) && existsSync(join(APP, d.name, "page.tsx")))
-  .map((d) => `/countries/${d.name}/`);
+const codes = COUNTRY_PAGES.map((c) => c.href);
 
 describe("country deep dives", () => {
-  it("every country page has a line for search, and every line has a page", () => {
+  it("every country page has a unique line for search", () => {
     const listed = new Set(COUNTRY_PAGES.map((c) => c.href));
-    expect(codes.filter((h) => !listed.has(h)), "country pages with no line in src/lib/country-pages.ts").toEqual([]);
-    expect([...listed].filter((h) => !codes.includes(h)), "lines with no page").toEqual([]);
     expect(listed.size, "one line per page").toBe(COUNTRY_PAGES.length);
   });
 

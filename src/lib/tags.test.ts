@@ -4,7 +4,6 @@ import { allTags, NO_DESCRIPTION, publicTags, relatedTags, TAG_DESCRIPTIONS, tag
 import { entityYear, TAG_COLUMNS, TAG_FACETS, taggedRows, tagTables } from "./tables/tagged";
 import { hasVisual } from "./row-visual";
 import { KIND_PAGE } from "./static-tables";
-import { generateStaticParams } from "@/app/(f-export)/tagged/[tag]/page";
 
 /**
  * Every reader-facing tag has a page at /tagged/<slug>/ (src/app/tagged/[tag]/page.tsx). The slug is the URL-safe
@@ -32,11 +31,8 @@ describe("tag slugs round-trip", () => {
     expect(checked).toBeGreaterThan(5000);
   });
 
-  it("the index counts each record once per slug and the static params cover every slug", () => {
-    const params = new Set(generateStaticParams().map((p) => p.tag));
-    expect(params.size).toBe(idx.size);
+  it("the index counts each record once per slug", () => {
     for (const t of idx.values()) {
-      expect(params).toContain(t.slug);
       expect(new Set(t.ids).size).toBe(t.count);
       expect(Object.values(t.kinds).reduce((n, x) => n + x, 0)).toBe(t.count);
       expect(t.variants[0]).toBe(t.tag);

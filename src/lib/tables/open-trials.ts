@@ -2,7 +2,7 @@ import { graph } from "@/lib/graph";
 import type { Trial, TrialParticipation } from "@/lib/schema";
 import { phaseLabel, routeFor } from "@/lib/kinds";
 import { statusClass } from "@/lib/text";
-import type { CellObj, StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { CellObj, StaticColumn, StaticRow } from "@/lib/table-types";
 
 /** The /trials/open/ table: trials a reader could still join, by what the registry says about them. */
 export const OPEN_TRIALS_TABLE = "open-trials";

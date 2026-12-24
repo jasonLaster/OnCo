@@ -1,4 +1,4 @@
-import type { StaticColumn, StaticRow, CellObj } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow, CellObj } from "@/lib/table-types";
 import { modalityHubs, MATURITY_LABEL, type ApprovedRow, type IdeaRow, type ModalityHub, type PaperRow, type Phase3Row, type Ref, type TrialRow } from "@/lib/modalities";
 import { modalityTableId, MODALITY_TABLES, type ModalityTable } from "@/lib/modular-formats";
 import { phaseLabel } from "@/lib/kinds";

@@ -7,11 +7,11 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { canonicalJson, sha256Hex } from "./proof";
-import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/lib/reasoning/workbench-safety-organ";
 import {
   ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
   measuredSafetyFacts,
-} from "@/components/ReasoningWorkbenchSafety";
+} from "@/lib/reasoning/workbench-safety";
 import { interventionKey, strategyAlternatives } from "./intervention";
 import {
   ASSAY_NEGATIVE_VALUES, CYTOTOXIC, PDL1_DIMENSIONS, PLATINUMS, SAFETY_DIMENSIONS,

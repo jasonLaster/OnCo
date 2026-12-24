@@ -1,10 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { describe, expect, it } from "vitest";
 import { IDEA_PICKS } from "@/data/idea-picks";
 import { EN } from "@/lib/i18n/ui";
-import IdeaRankingsPage from "@/app/ideas/rankings/page";
 import { graph } from "./graph";
 import { combinedRank, RANK_PAGE, rankAll, rankView, scoreParts, VIEW_IDS, VIEWS, viewScore, type ScoreParts } from "./idea-rankings";
 
@@ -112,40 +108,5 @@ describe("idea ranking scores", () => {
       expect(EN[`rank.view.${v.id}` as keyof typeof EN]).toBe(v.label);
       expect(EN[`rank.formula.${v.id}` as keyof typeof EN]).toBe(v.formula);
     }
-  });
-});
-
-describe("/ideas/rankings/ page", () => {
-  const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, createElement(IdeaRankingsPage)));
-
-  it("renders the first page of the default view with its links, and the top of every other view", () => {
-    expect(html).toContain("Best bang for buck");
-    expect(html).toContain("Idea rankings");
-    const top = rankView("bang-for-buck", RANK_PAGE).rows;
-    expect(top).toHaveLength(RANK_PAGE);
-    // The other views are on the page too (hidden until picked), so a deep link and a crawler both find them.
-    for (const v of ["most-important", "hardest", "closest-to-reality", "cherry-picked"]) expect(html).toContain(`id="h-${v}"`);
-    expect(html).toContain("Why it is picked");
-    // next/link drops the trailing slash when rendered outside a Next build; the export adds it back.
-    const href = (route: string) => new RegExp(`href="${route.replace(/\/$/, "")}/?"`);
-    for (const r of top.slice(0, 5)) {
-      expect(html).toMatch(href(r.parts.route));
-      for (const c of r.parts.cancers.slice(0, 3)) expect(html).toMatch(href(c.route));
-    }
-    expect(html).toContain("/ideas/rankings/?view=most-important");
-  });
-
-  it("renders no anchor inside another anchor", () => {
-    let open = 0, svg = 0;
-    const nested: string[] = [];
-    for (const m of html.matchAll(/<(\/?)(a|svg)(?=[\s>/])/g)) {
-      if (m[2] === "svg") { svg = Math.max(0, svg + (m[1] ? -1 : 1)); continue; }
-      if (svg > 0) continue;
-      if (m[1]) { open = Math.max(0, open - 1); continue; }
-      if (open > 0) nested.push(html.slice(Math.max(0, m.index - 120), m.index + 80));
-      open++;
-    }
-    expect(nested).toEqual([]);
   });
 });

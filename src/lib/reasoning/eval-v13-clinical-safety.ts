@@ -2,7 +2,7 @@
  * Eval v13. Synthetic histories and public model witnesses only. Exercise the actual
  * decision surfaces. Missing pins and exceptions fail closed, even on a known gap.
  */
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { DECISION_TOOLS } from "@/lib/decision-tools";

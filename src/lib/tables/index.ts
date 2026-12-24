@@ -19,7 +19,7 @@ import { modalityTables } from "./modalities";
 import { tagTables } from "./tagged";
 import { genomeGenes } from "./genome";
 import { GENOME_TABLE } from "@/lib/genome-hub";
-import { dossierData } from "@/components/Dossier";
+import { dossierData } from "@/lib/dossier";
 import { SECTION_PAGE } from "@/lib/static-tables";
 
 /** One paged table: its id, every row, and the size of the page the HTML carries (TABLE_PAGE unless set). */

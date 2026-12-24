@@ -1,8 +1,25 @@
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
 import { pathwayView, type PathwayProduct } from "@/lib/pathway-products";
-import type { StaticColumn, StaticRow } from "@/components/filters/StaticTable";
-import type { PathwaySection } from "@/components/PathwaySections";
+import type { StaticColumn, StaticRow } from "@/lib/table-types";
+export type PathwaySection = {
+  id: string;
+  name: string;
+  route: string;
+  tldr: string;
+  interventions: string[];
+  drugsHref?: string;
+  nodes: Array<{
+    id: string;
+    label: string;
+    href?: string;
+    targetName?: string;
+    targeted: boolean;
+    best?: string;
+    bestHref?: string;
+    products: Array<{ id: string; name: string; route: string; status?: string; modality: string }>;
+  }>;
+};
 
 /**
  * The two lists of /pathway-drugs/ (4 MB of HTML when written): the pathway matrix table and the per-pathway node

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { PRODUCT_CLASS_META, productClass, productLabel, type ProductClass } from "./product-class";
-import { placeholderKind } from "@/components/MoleculeSlot";
+import { placeholderKind } from "@/lib/product-class";
 
 const g = graph();
 const drugs = g.kind("drug");

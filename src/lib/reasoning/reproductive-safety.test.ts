@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "./decision";
 import { interventionKey } from "./intervention";
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { contraindicationAlertsFor, optionDrugs } from "./patient-safety";
 import {
   DAILYMED_SETIDS, EMBRYO_FETAL_TOXIC, FERTILITY_IMPAIRING, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_SECTION, LABEL_NO_FETAL_HARM_STATEMENT,

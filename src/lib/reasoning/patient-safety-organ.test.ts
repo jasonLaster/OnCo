@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
-import { LABEL_ANC_FLOORS, organRulesLite } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
+import { LABEL_ANC_FLOORS, organRulesLite } from "@/lib/reasoning/workbench-safety-organ";
 import { argumentGraph } from "@/data/reasoning";
 import type { DecisionModel } from "./decision";
 import { contraindicationAlertsFor } from "./patient-safety";

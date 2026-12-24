@@ -4,7 +4,7 @@ import { type Entity } from "./schema";
 import { periodEnd } from "./ics";
 import { catalysts, type CatalystKind } from "@/data/catalysts";
 import { calendar, type CalendarKind } from "@/data/calendar";
-import type { CatalystEvent, CatalystRef } from "@/components/CatalystBrowser";
+import type { CatalystEvent, CatalystRef } from "@/lib/table-types";
 
 /** Where the iCalendar feed is written (a route handler under src/app/catalysts/feed.ics/). */
 export const FEED_PATH = "/catalysts/feed.ics";

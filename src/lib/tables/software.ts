@@ -1,7 +1,7 @@
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/schema";
-import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/components/EntityBrowser";
-import type { SortState } from "@/components/filters/ResultsTable";
+import type { BrowserRow, ColDef, FacetDef, FacetLink, LinkItem } from "@/lib/table-types";
+import type { SortState } from "@/lib/table-types";
 import { logoFor } from "@/lib/logos";
 import { softwareProducts } from "@/data/software";
 import { EVIDENCE_ORDER, EVIDENCE_TIP, evidenceKinds, firstTrace, SOFTWARE_CATEGORY_META, SOFTWARE_CATEGORY_ORDER, SOFTWARE_SEGMENT_ORDER, SOFTWARE_SOURCING_META, SOFTWARE_SOURCING_ORDER } from "@/lib/software";

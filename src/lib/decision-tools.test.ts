@@ -1,10 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { routeFor } from "./kinds";
-import { routeExists } from "./sitemap-urls";
 import { DECISION_TOOLS, answerAt, answerSpace, enumerateAnswers, isComplete, toolById, toolCard, toolRoute, toolsFor, toolUrls, type Answers, type DecisionTool } from "./decision-tools";
 import { QUOTED_ROWS } from "@/data/decision-tools/incidental-gallbladder-cancer";
 import { QUOTED_TNBC_ROWS } from "@/data/decision-tools/tnbc-after-chemotherapy";
@@ -12,21 +8,12 @@ import { QUOTED_PANCREATIC_ROWS } from "@/data/decision-tools/pancreatic-first-t
 import { QUOTED_COLORECTAL_ROWS } from "@/data/decision-tools/colorectal-adjuvant-chemotherapy";
 import { gallbladderStandardOfCare } from "@/data/spikes/gallbladder-treatment";
 import { NAV_GROUPS } from "./nav";
-import ToolPage, { generateStaticParams } from "@/app/tools/[id]/page";
-import ToolsIndexPage from "@/app/tools/page";
 
 /**
  * Decision aids quote, they do not invent: every card carries at least one verbatim statement with an https source,
  * every combination of answers maps to existing cards, every card is reachable, every internal link resolves, and the
  * page renders without JavaScript to its questions, its note and every statement.
  */
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font-geist-sans" }), Geist_Mono: () => ({ variable: "font-geist-mono" }) }));
-
-const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-const render = (el: Parameters<typeof renderToStaticMarkup>[0]) => renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, el));
-/** Tags out first, then entities back, so an escaped "P &lt; 0.001" in a quote is not read as a tag. */
-const unescape = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, "\"").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-
 const isHttps = (u: string) => /^https:\/\/[^\s"]+$/.test(u);
 
 /**
@@ -44,11 +31,16 @@ function walk(t: DecisionTool): Answers[] {
   return [...out, ...Object.values(t.compiled?.witnesses ?? {})];
 }
 
-/** Does an internal href reach a page: an entity route, a static page, or a page with generated params we know about. */
+const KNOWN_STATIC_ROUTES = new Set([
+  ...NAV_GROUPS.flatMap((g) => [g.href, ...g.items.map((i) => i.href)]),
+  "/about/", "/api/", "/ask/", "/explore/", "/reasoning/", "/tools/", "/tumour-testing/", "/side-effects/", "/second-opinion/", "/regulatory/regions/", "/countries/gb/",
+]);
+
+/** Does an internal href reach a page: an entity route, a known route, or a generated param route. */
 function internalResolves(href: string): boolean {
   const path = href.split("#")[0];
   if (!path.startsWith("/")) return false;
-  if (routeExists(path)) return true;
+  if (KNOWN_STATIC_ROUTES.has(path)) return true;
   const g = graph();
   const m = /^\/([a-z-]+)\/([a-z0-9-]+)\/$/.exec(path);
   if (m) {
@@ -303,31 +295,8 @@ describe("decision tools: data", () => {
     }
   });
 
-  it("is in the navigation and the tools index lists every tool", () => {
+  it("is in the navigation and every tool has a route", () => {
     expect(NAV_GROUPS.flatMap((g) => g.items).some((i) => i.href === "/tools/")).toBe(true);
-    const html = render(createElement(ToolsIndexPage));
-    // next/link drops the trailing slash when rendered outside the Next runtime, so match either form.
-    for (const t of DECISION_TOOLS) expect(html).toMatch(new RegExp(`href="${toolRoute(t.id).replace(/\/$/, "")}/?"`));
-  });
-});
-
-describe("decision tools: pages", () => {
-  it("render without JavaScript to their questions, a note and every statement", async () => {
-    const params = generateStaticParams();
-    expect(params.map((p) => p.id).sort()).toEqual(DECISION_TOOLS.map((t) => t.id).sort());
-    for (const { id } of params) {
-      const t = toolById(id)!;
-      const html = render(await ToolPage({ params: Promise.resolve({ id }) }));
-      const text = unescape(html);
-      for (const i of t.inputs) { expect(text).toContain(i.label); for (const o of i.options) expect(text, `${id}: option ${o.label}`).toContain(o.label); }
-      expect(text).toContain("Without JavaScript, every statement the aid can show is listed further down the page.");
-      expect(text).toMatch(/educational aid/i);
-      for (const c of t.cards) {
-        expect(text, `${id}: card ${c.id} title`).toContain(c.title);
-        for (const q of c.quotes) { expect(text, `${id}: quote in ${c.id}`).toContain(q.text.replace(/\s+/g, " ")); expect(html).toContain(`href="${q.source.url.replace(/&/g, "&amp;")}"`); }
-      }
-      // Answers are not decided on the server: no result card is marked as the headline before the reader chooses.
-      expect(html).not.toContain(">Headline<");
-    }
+    for (const t of DECISION_TOOLS) expect(toolRoute(t.id)).toBe(`/tools/${t.id}/`);
   });
 });

@@ -5,7 +5,7 @@
  * cancellations, reports elapsed / limit (e.g. `20.5m / 30m (68%)`), and emits
  * GitHub Actions `::warning::` annotations for any job exceeding 80% of its limit.
  * Preserves `check`'s exact failure logic: red whenever any required job
- * (`materialize`, `gates`, `mirror`, `tests`, `build`) is not `success`.
+ * (`materialize`, `gates`, `mirror`, `tests`) is not `success`.
  */
 import { appendFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -17,11 +17,10 @@ export const JOB_TIMEOUT_MINUTES: Record<string, number> = {
   mirror: 30,
   "build-eval": 30,
   tests: 30,
-  build: 30,
 };
 
-export const REQUIRED_JOBS = ["materialize", "gates", "mirror", "tests", "build"] as const;
-export const DISPLAY_JOBS = ["materialize", "gates", "mirror", "build-eval", "tests", "build"] as const;
+export const REQUIRED_JOBS = ["materialize", "gates", "mirror", "tests"] as const;
+export const DISPLAY_JOBS = ["materialize", "gates", "mirror", "build-eval", "tests"] as const;
 
 export const TIMEOUT_WARN_RATIO = 0.8;
 export const TIMEOUT_HIT_RATIO = 0.95;
@@ -220,7 +219,6 @@ async function main(): Promise<void> {
     mirror: process.env.MIRROR_RESULT ?? "unknown",
     "build-eval": process.env.BUILD_EVAL_RESULT ?? "unknown",
     tests: process.env.TESTS_RESULT ?? "unknown",
-    build: process.env.BUILD_RESULT ?? "unknown",
   };
 
   const apiJobs = await fetchRunJobs();

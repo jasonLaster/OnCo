@@ -1,7 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { productClass } from "./product-class";
 import { assayRecord, biomarkerMembers, companyProducts, connectedGroups, membersFor, readoutsMeasuredBy, rowRecord, ruleTechnologies, technologyProducts } from "./members";
@@ -10,7 +7,6 @@ import { TUMOUR_TESTS } from "@/data/tumour-tests";
 import { assays } from "@/data/assays";
 import { READOUT_TEST_RULES } from "@/data/readout-test-technologies";
 import { ASSAY_RECORD } from "@/data/assay-records";
-import { EntityDetail } from "@/components/EntityDetail";
 import type { Biomarker, Company, Technology } from "./schema";
 
 /**
@@ -146,27 +142,4 @@ describe("company and technology products", () => {
     expect(hasProduct(technologyProducts(tech("mrd-testing")).map((i) => i.key), "next-personal")).toBe(true);
     expect(membersFor(tech("mrd-testing"), "products").length).toBe(technologyProducts(tech("mrd-testing")).length);
   });
-});
-
-describe("the rendered ctdna-mrd-positive page", () => {
-  const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-  it("shows each MRD test exactly once and atezolizumab under treatments, not tests", () => {
-    const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, createElement(EntityDetail, { e: bm("ctdna-mrd-positive") })));
-    const section = (id: string) => { const at = html.indexOf(`<section id="${id}"`); expect(at, id).toBeGreaterThan(-1); return html.slice(at, html.indexOf("</section>", at)); };
-    const tests = section("tests");
-    const treatments = section("treatments");
-    // Next renders a Link's href with or without the trailing slash depending on the environment.
-    const count = (s: string, path: string) => (s.match(new RegExp(`href="${path}/?"`, "g")) ?? []).length;
-    // Similar pages explains a match by the links two pages share ("Shares RaDaR, Guardant Reveal"); that names a test
-    // without listing it, so the page-wide count leaves the strip out.
-    const simAt = html.indexOf(`aria-label="Similar pages"`);
-    const listed = simAt === -1 ? html : html.slice(0, simAt) + html.slice(html.indexOf("</section>", simAt));
-    for (const id of ["signatera", "guardant-reveal", "radar-mrd", "oncodetect", "clonoseq"]) {
-      expect(count(tests, `/drugs/${id}`), `${id} in Tests`).toBe(1);
-      expect(count(listed, `/drugs/${id}`), `${id} on the page`).toBe(1);
-    }
-    expect(tests).toContain("NeXT Personal");
-    expect(count(tests, "/drugs/atezolizumab")).toBe(0);
-    expect(count(treatments, "/drugs/atezolizumab")).toBe(1);
-  }, SLOW_MS);
 });

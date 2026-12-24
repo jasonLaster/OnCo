@@ -1,11 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
-import { createElement, type ReactElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
-import RootLayout from "@/app/layout";
-import CheckpointsHub from "@/app/checkpoints/page";
-import ImmunePage from "@/app/checkpoints/immune/page";
-import CellCyclePage from "@/app/checkpoints/cell-cycle/page";
+import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { CHECKPOINT_CLASSES, CHECKPOINT_MEMBERS, IMMUNE_CHECKPOINT_TARGET_IDS, checkpointTargets, checkpointTerms } from "./checkpoint-map";
 import { checkpointRefsFor, checkpointRows, familiesJson, hubJson, hubView } from "@/lib/checkpoints";
@@ -31,11 +24,6 @@ function nestedAnchors(html: string): string[] {
  * budget with clean HTML structure.
  */
 
-// next/font needs the Next compiler; the layout only reads the class-name variables.
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font-geist-sans" }), Geist_Mono: () => ({ variable: "font-geist-mono" }) }));
-
-const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
-const render = (el: ReactElement) => renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, createElement(RootLayout, null, el)));
 const KB = 1024;
 const BUDGET = 600 * KB;
 const banned = (s: string) => /—|–|\bas of\b|\bspike\b/i.test(s);
@@ -155,20 +143,5 @@ describe("checkpoint rows and hubs", () => {
     const members = j.classes.flatMap((c) => c.members);
     expect(members.find((m) => m.id === "pd1")?.approvals.length).toBeGreaterThan(0);
     expect(JSON.stringify(j).length).toBeLessThan(BUDGET);
-  });
-
-  it("renders the three pages inside the root layout under the budget with clean structure", () => {
-    for (const [name, Page] of [["hub", CheckpointsHub], ["immune", ImmunePage], ["cell-cycle", CellCyclePage]] as const) {
-      const html = render(createElement(Page));
-      expect(Buffer.byteLength(html, "utf8"), `${name} markup`).toBeLessThan(BUDGET);
-      expect(nestedAnchors(html), `${name} nested anchors`).toEqual([]);
-      expect(html).toContain("data-checkpoint-");
-    }
-    const immune = render(createElement(ImmunePage));
-    expect(immune).toContain('id="pd1"');
-    expect(immune).toContain("Immune synapse");
-    const cell = render(createElement(CellCyclePage));
-    expect(cell).toContain('id="wee1"');
-    expect(cell).toContain("Cell cycle ring");
   });
 });

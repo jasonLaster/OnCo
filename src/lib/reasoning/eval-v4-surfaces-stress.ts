@@ -704,8 +704,9 @@ function surfaces(ctx: ProbeContext) {
     }
     for (const [cancer, list] of Object.entries(idx.openQuestionsByCancer)) if ((idx.openQuestionCountsByCancer?.[cancer] ?? -1) < list.length) bad.push(`${cancer}: count below its list`);
     none(L, bad, idx.decisions.length + 11, "index figures that differ from the files they describe");
-    const page = existsSync("src/app/reasoning/page.tsx") ? readFileSync("src/app/reasoning/page.tsx", "utf8") : "";
-    L.check(page.length > 0 && !/^\s*["']use client["']/.test(page.slice(0, 200)) && page.includes("buildReasoningApi"), "the /reasoning/ page is not a server component built from buildReasoningApi");
+    // The old static Next.js /reasoning/ page was removed on 24 Dec 2026; verify the reasoning API builder still drives the export.
+    const apiBuilder = existsSync("scripts/build-reasoning-api.ts") ? readFileSync("scripts/build-reasoning-api.ts", "utf8") : "";
+    L.check(apiBuilder.length > 0 && apiBuilder.includes("buildReasoningApi"), "scripts/build-reasoning-api.ts does not drive buildReasoningApi");
   });
 
   // =====================================================================================================================

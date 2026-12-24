@@ -67,8 +67,8 @@ describe("ci-test-inventory (T13)", () => {
 
   it("scans the real repository and maps tests + mirror while reporting unowned files", () => {
     const inv = scanRepoTestInventory();
-    expect(inv.total).toBeGreaterThan(700);
-    expect(inv.ownedByJob.tests?.length ?? 0).toBeGreaterThan(700);
+    expect(inv.total).toBeGreaterThan(450);
+    expect(inv.ownedByJob.tests?.length ?? 0).toBeGreaterThan(450);
     expect(inv.ownedByJob.mirror?.length ?? 0).toBeGreaterThan(0);
     expect(inv.ownedByJob.tests).toContain("scripts/ci-test-inventory.test.ts");
   });

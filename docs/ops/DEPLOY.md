@@ -9,7 +9,7 @@ pushed to upstream `origin/main` and deployed `onco.cc`, which this fork no long
 | Explorer app (`packages/convex-explorer`) | Vercel project `onco-explorer`, served at `onco.jlast.io` | Vercel Git integration on every push to `main` that changes the package, promoted once the Convex deploy for that commit passes | `https://onco.jlast.io/build-id.txt` is the pushed commit or an ancestor with no Explorer change since |
 | Convex functions (`packages/convex-mirror/convex`) | Hosted deployment `expert-gazelle-103` | [Deploy Convex](../../.github/workflows/deploy-convex.yml) on every push to `main` | The workflow run for the commit succeeded |
 | Explorer content (claims, papers, edges) | Hosted deployment `expert-gazelle-103` | By hand, after a wave's audit lands | `explorer:overview` reports the synced commit and edition |
-| Static Next site (`onco.cc`) | Upstream only | Not deployed from the fork | None |
+| Static Next site (`onco.cc`) | Upstream only | Removed from this fork on 24 December 2026 (`src/app/`, `src/components/`, CI `build` job deleted) | None |
 
 ## Explorer app
 

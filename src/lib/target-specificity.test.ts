@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "@/lib/graph";
-import SpecificityExplainer from "@/app/targets/specificity/page";
-import { TargetSpecificityPills } from "@/components/TargetSpecificityPills";
-import { TargetWhereFound } from "@/components/TargetWhereFound";
 import { TARGET_DISTRIBUTION_LABEL, TARGET_DISTRIBUTIONS, TARGET_SPECIFICITIES, TARGET_SPECIFICITY_LABEL, type Target } from "@/lib/schema";
 import { targetSpecificity } from "@/data/target-specificity";
 import { targetExpressionHpa } from "@/data/target-expression-hpa";
@@ -146,39 +141,5 @@ describe("target specificity in the pages", () => {
       expect(b.counts.distribution.find(([v]) => v === TARGET_DISTRIBUTION_LABEL[d])?.[1] ?? 0, d).toBe(n);
     }
     expect(b.counts.tags.find(([v]) => v === TUMOUR_AGNOSTIC_FACET)?.[1]).toBe(targets.filter((t) => t.tumourAgnostic).length);
-  });
-
-  it("the explainer names every class with a count, a browser link and examples, and lists the tumour-agnostic targets", () => {
-    const html = renderToStaticMarkup(createElement(SpecificityExplainer));
-    for (const s of TARGET_SPECIFICITIES) {
-      expect(html).toContain(`data-specificity-class="${s}"`);
-      expect(html).toContain(TARGET_SPECIFICITY_LABEL[s]);
-      // next/link drops the trailing slash before a query in tests: /targets/?x= renders as /targets?x=.
-      expect(html).toMatch(new RegExp(`href="/targets/?\\?specificity=${encodeURIComponent(TARGET_SPECIFICITY_LABEL[s])}"`));
-    }
-    for (const d of TARGET_DISTRIBUTIONS) expect(html).toContain(`data-distribution-class="${d}"`);
-    expect(html).toContain("data-tumour-agnostic-list");
-    for (const id of ["her2", "bcr-abl", "cd19", "pd1"]) expect(html).toMatch(new RegExp(`href="/targets/${id}/?"`));
-    expect(html).toContain("CC BY-SA 3.0");
-    expect(html).not.toContain("—");
-  });
-
-  it("a target page shows the pills with tooltips and links, and the HPA rows it rests on", () => {
-    const g = graph();
-    const her2 = g.get("her2") as Target;
-    const pills = renderToStaticMarkup(createElement(TargetSpecificityPills, { target: her2 }));
-    expect(pills).toContain('data-specificity="tumour-associated"');
-    expect(pills).toContain('data-distribution="many-types"');
-    expect(pills).toContain("data-tumour-agnostic");
-    expect(pills).toMatch(/href="\/targets\/?\?specificity=Tumour-associated%20overexpression"/);
-    expect(pills).toContain("fetch-target-specificity.ts");
-    expect(pills).toContain("proteinatlas.org");
-    const where = renderToStaticMarkup(createElement(TargetWhereFound, { targetId: "her2" }));
-    expect(where).toContain("data-target-hpa");
-    expect(where).toContain("breast cancer");
-    expect(where).toContain("CC BY-SA 3.0");
-    // An unclassified target renders nothing rather than an empty block.
-    const bare = g.kind("target").find((t) => !(t as Target).specificity && !(t as Target).distribution) as Target;
-    expect(renderToStaticMarkup(createElement(TargetSpecificityPills, { target: bare }))).toBe("");
   });
 });

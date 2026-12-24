@@ -22,7 +22,7 @@ import { recordEval } from "./evals/capture";
 import { graph } from "../src/lib/graph";
 import { REL_FIELDS } from "../src/lib/kinds";
 import type { Entity } from "../src/lib/schema";
-import { splitSummary } from "../src/components/ReadMore";
+import { splitSummary } from "../src/lib/summary-split";
 import { HOVER_CAP, hoverHits } from "../src/lib/term-hover";
 
 const g = graph();

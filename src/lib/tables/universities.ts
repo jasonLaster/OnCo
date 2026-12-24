@@ -1,9 +1,9 @@
 import { rankUniversities } from "@/lib/ranking";
 import { routeFor } from "@/lib/schema";
 import { logoSrc } from "@/lib/logos";
-import type { CellObj, StaticColumn, StaticRow } from "@/components/filters/StaticTable";
-import type { RankingRow } from "@/components/ResearchRanking";
-import { outputRows, universityOutputRows } from "@/components/OutputTable";
+import type { CellObj, StaticColumn, StaticRow } from "@/lib/table-types";
+import type { RankingRow } from "@/lib/table-types";
+import { outputRows, universityOutputRows } from "@/lib/table-types";
 
 /**
  * The three tables of /universities/ (1.5 MB of HTML when every row shipped twice): the OpenAlex output per

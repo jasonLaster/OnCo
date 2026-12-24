@@ -1,7 +1,7 @@
 /** Local, append-only care history. No persistence, transport, or wall clock. */
 import { z } from "zod";
-import { ANTHRACYCLINE_CUMULATIVE_ATOMS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, MEDIASTINAL_BASIS } from "@/components/ReasoningWorkbenchSafety";
-import { DDI_LITE } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { ANTHRACYCLINE_CUMULATIVE_ATOMS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, MEDIASTINAL_BASIS } from "@/lib/reasoning/workbench-safety";
+import { DDI_LITE } from "@/lib/reasoning/workbench-safety-ddi";
 import { regimens } from "@/data/regimens";
 import type { ArgumentGraph } from "./argument";
 import { argumentGraphAsOf, asOfYear, type AsOf } from "./as-of";

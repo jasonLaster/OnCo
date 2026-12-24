@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import type { Drug } from "./schema";
 import { availabilityFor, emlListing } from "./drug-availability";
 import { siteContentCategory } from "./convex-site";
 import { REGIONS, regionalApprovals } from "@/data/regional-approvals";
 import { COUNTRY_DIVES } from "@/data/country-dives";
-import { DrugAvailability } from "@/components/DrugAvailability";
 
 /**
  * "Is this drug available in my country?" is derived from data the corpus holds. These hold it to that: it shows
@@ -80,13 +77,5 @@ describe("drug availability", () => {
       const d = drugs.find((x) => x.id === id)!;
       expect(availabilityFor(d).rows.some((r) => r.named), id).toBe(true);
     }
-  });
-
-  it("renders a short table under a fixed budget, even for the drug with the most rows", () => {
-    const most = drugs.reduce((a, b) => (availabilityFor(b).rows.length > availabilityFor(a).rows.length ? b : a));
-    const html = renderToStaticMarkup(createElement(DrugAvailability, { drug: most }));
-    expect(html).toContain("Is this drug available in my country?");
-    // The section replaced a 2 KB strip; 24 KB of markup is about five times a paragraph and well inside a drug page.
-    expect(Buffer.byteLength(html, "utf8"), most.id).toBeLessThan(24 * 1024);
   });
 });

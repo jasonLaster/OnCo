@@ -1,4 +1,4 @@
-import type { StaticColumn, StaticRow, CellObj } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow, CellObj } from "@/lib/table-types";
 import { engine, type Cell, type DrugState, type Evidence, type FormatIndex } from "@/lib/modular";
 import { COMPONENT_LABEL, engineStoppedTableId, engineTableId, STATE_META, type CellState } from "@/lib/modular-formats";
 import { graph } from "@/lib/graph";

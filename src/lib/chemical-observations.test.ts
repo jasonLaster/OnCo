@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { ChemicalPropertyObservationSchema } from "./scoped-evidence";
 import { TermSchema } from "./schema";
 import { readChemicalObservations, queryChemicalObservations, chemicalEvidenceSummary } from "./chemical-observations";
 import { isScopedEvidenceField, scopedEvidencePassages } from "./scoped-evidence-text";
-import { ChemicalEvidence } from "../components/ChemicalEvidence";
 import { outgoing } from "./graph";
 import { composeTemplated } from "./ask-compose";
 
@@ -53,13 +50,11 @@ describe("chemical species and experimental observations", () => {
     const passages = scopedEvidencePassages(term);
     expect(passages).toHaveLength(1);
     expect(isScopedEvidenceField(passages[0].field)).toBe(true);
-    const html = renderToStaticMarkup(createElement(ChemicalEvidence, { id: term.id, name: term.name, observations }));
     const record = { entity: term, route: "/terms/example-chemical-term/", neighbours: {} };
     const answer = composeTemplated({ question: "How does Example term work?", intent: "mechanism", primary: record, secondary: [], related: [], retrieved: [record], lookup: () => undefined, alternates: [], primaryStrong: true, resolvedNotes: [] });
     const answerText = answer.sentences.map(sentence => sentence.text).join(" ");
     for (const value of [observation.statement, different.statement, observation.method, different.context, observation.sources[0].url, different.sources[0].url]) {
       expect(passages[0].text).toContain(value);
-      expect(html).toContain(value);
       expect(answerText).toContain(value);
     }
   });
@@ -67,8 +62,6 @@ describe("chemical species and experimental observations", () => {
   it("keeps absent observations unknown and indexes an explicitly named canonical species", () => {
     expect(readChemicalObservations({})).toEqual([]);
     expect(chemicalEvidenceSummary([], ["membrane-access"])).toBe("Not recorded here");
-    const html = renderToStaticMarkup(createElement(ChemicalEvidence, { id: "missing-example", name: "Example", observations: [] }));
-    expect(html).toContain("It does not mean the answer is no.");
     const term = TermSchema.parse({ id: "example-chemical-term", kind: "term", name: "Example term", category: "Examples", asOf: "2026-11-09", tldr: "A fictional term.", summary: "A fictional term.", chemicalObservations: [{ ...observation, species: { name: "Specified species", entityId: "dm1" }, conjugate: { name: "Specified conjugate", entityId: "trastuzumab-emtansine" } }] });
     expect(outgoing(term)).toContainEqual(["dm1", "chemical-species"]);
     expect(outgoing(term)).toContainEqual(["trastuzumab-emtansine", "chemical-conjugate"]);

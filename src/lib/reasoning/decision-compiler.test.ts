@@ -1181,8 +1181,8 @@ describe("decision compiler: what reaches the browser", () => {
     }
   }, 120_000);
 
-  it("keeps the registry and the graph out of the interactive view", () => {
-    for (const f of ["src/components/DecisionToolView.tsx", "src/components/CardEvidenceProvenance.tsx", "src/lib/decision-tool-core.ts"]) {
+  it("keeps the registry and the graph out of the interactive core", () => {
+    for (const f of ["src/lib/decision-tool-core.ts"]) {
       const src = readFileSync(f, "utf8");
       const imports = [...src.matchAll(/^\s*import\s+(?!type\b)[^;]*?from\s+["']([^"']+)["']/gm)].map((m) => m[1]);
       expect(imports.filter((i) => /decision-tools$|data\/reasoning|lib\/graph|paper-results|reasoning\//.test(i)), f).toEqual([]);

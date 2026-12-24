@@ -1,12 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { FEEDS, ageInDays, feedStatus, feedStatuses, readPublicJson } from "./feed-meta";
-import * as feedMeta from "./feed-meta";
-import StatusPage from "../app/status/page";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 
 describe("feed-meta", () => {
   it("defines a unique id and a public path for every feed", () => {
@@ -51,12 +47,6 @@ describe("feed-meta", () => {
       }));
       const status = feedStatus(FEEDS.find((f) => f.id === "trials")!, new Date("2026-10-06"), root);
       expect(status).toMatchObject({ fetched: "2026-09-01", fetchedThrough: "2026-10-06", ageDays: 35, stale: true, count: 2 });
-      const spy = vi.spyOn(feedMeta, "feedStatuses").mockReturnValue([status]);
-      try {
-        const html = renderToStaticMarkup(createElement(StatusPage));
-        expect(html).toContain("2026-10-06, with the oldest from 2026-09-01");
-        expect(html).toContain("1 is stale");
-      } finally { spy.mockRestore(); }
     } finally { rmSync(root, { recursive: true, force: true }); }
   });
 

@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import { REL_FIELDS } from "./kinds";
-import { peopleWithAuthoredTrials, trialsAuthoredBy, unconfirmedTrialCount } from "./person-trials";
+import { peopleWithAuthoredTrials, trialsAuthoredBy } from "./person-trials";
 import { withAuthoredTrials } from "@/data/cross-links-derived";
 import generated from "@/data/person-trial-links";
 import type { EntityInput } from "./schema";
-import { PersonTrialReports } from "@/components/PersonTrialReports";
 
 /**
  * A person reaches the trials they wrote up through the author lists of the trial reports. These hold the page and
@@ -65,19 +62,4 @@ describe("person to trial, derived from authorship", () => {
     expect(by["p-b"].trials ?? []).toEqual([]);
     expect(by["t-1"].trials ?? []).toEqual([]);
   });
-
-  it("says on the page how many matching names were left out", () => {
-    const id = people.find((p) => unconfirmedTrialCount(p) > 1)!;
-    const html = renderToStaticMarkup(createElement(PersonTrialReports, { id, name: "This person" }));
-    expect(html).toContain(`${unconfirmedTrialCount(id)} more trials have a report with a matching name that could not be confirmed`);
-    expect(html).toContain("Being an author of a report is not the same as leading the trial.");
-  });
-
-  it("stays inside its markup budget on every person page", () => {
-    const kb = (id: string) => Buffer.byteLength(renderToStaticMarkup(createElement(PersonTrialReports, { id, name: id })), "utf8") / 1024;
-    const sizes = people.map((id) => [id, kb(id)] as const).sort((a, b) => b[1] - a[1]);
-    // Measured 16 Nov 2026: 19.2 KB at the heaviest (fifteen rows, each with its report's title); the budget is
-    // that plus the 15 per cent margin src/app/heavy-pages.test.ts uses.
-    expect(sizes[0][1], `${sizes[0][0]} is the heaviest at ${sizes[0][1].toFixed(1)} KB`).toBeLessThan(22);
-  }, SLOW);
 });

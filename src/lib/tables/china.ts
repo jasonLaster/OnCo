@@ -2,7 +2,7 @@ import { graph } from "@/lib/graph";
 import type { Company, Trial } from "@/lib/schema";
 import { phaseLabel, routeFor } from "@/lib/kinds";
 import { STATUS_LABEL, statusClass } from "@/lib/text";
-import type { StaticColumn, StaticRow } from "@/components/filters/StaticTable";
+import type { StaticColumn, StaticRow } from "@/lib/table-types";
 
 /** The /countries/cn/ key-trials table (851 rows when written): the page carries the first page, the file the rest. */
 export const CHINA_TRIALS_TABLE = "china-trials";

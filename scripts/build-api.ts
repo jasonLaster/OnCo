@@ -40,7 +40,7 @@ import { UK_PATHWAYS, ukPathwayJson } from "../src/lib/uk-pathway";
 import { CANCER_GEOGRAPHIES, geographyJson } from "../src/lib/cancer-geography";
 import { sectionsJson } from "../src/lib/record-sections";
 import { roadmapEraFile } from "../src/lib/roadmap-eras";
-import { dossierJson } from "../src/components/Dossier";
+import { dossierJson } from "../src/lib/dossier";
 import { autoCountryCodes, autoCountryJson, countryIndexJson } from "../src/lib/country-pages";
 
 const out = join(process.cwd(), "public", "api", "v1");

@@ -17,7 +17,7 @@ The root [package scripts](../package.json) define the wider gates.
 | `npm run lint` | `eslint` checks the source. |
 | `npm test` | `vitest run` runs the configured suite. Agents name the files instead: `npx vitest run <files>`. See [Targeted tests only](#targeted-tests-only). |
 | `npm run freshness:check` | `tsx scripts/freshness.ts --check` writes the review report and checks the critical overdue limit. `npm run freshness` only produces the report. |
-| `npm run build` | `npm run build:api` generates the API, indexes and reports before `next build` exports the site. |
+| `npm run build:api` | Generates the static JSON API, reasoning/lineage exports, Ask indexes, RDF triples and reports under `public/api/v1/`. (The old static Next.js site and `npm run build` were removed on 24 December 2026.) |
 | `bun test packages/convex-mirror/src/` | Runs the Bun test suite for the Convex mirror, ops, evidence, shadow-sync, explorer-sync and edition-cutover CLIs (`bun run test` inside `packages/convex-mirror/`). |
 | `bun run test` (in `packages/convex-explorer/`) | Runs the standalone Convex Explorer Vitest suite (`packages/convex-explorer/package.json`). |
 
@@ -26,18 +26,19 @@ The root [package scripts](../package.json) define the wider gates.
 
 ## GitHub Actions
 
-[ci.yml](../.github/workflows/ci.yml) runs on pull requests and pushes to `main`. The `gates` and
-`build` jobs run independently on Ubuntu with Node 22 and `npm ci`. The final `check` runs even if a
-dependency fails or is cancelled. Both jobs must succeed.
+[ci.yml](../.github/workflows/ci.yml) runs on pull requests and pushes to `main`. The `materialize`, `gates`,
+`mirror`, `build-eval` and 16 `tests` shards run on Ubuntu with Node 22 and `npm ci`. The final `check` job runs
+even if a dependency fails or is cancelled and requires `materialize`, `gates`, `mirror` and `tests` to succeed.
+(The old static Next.js `build` job and `a11y.yml` workflow were removed on 24 December 2026.)
 
-The gates job runs validation, type checking and lint in order, then runs these checks.
+The `gates` job runs validation, type checking, lint and freshness checks, while `tests` runs the sharded Vitest suite:
 
 ```sh
 SLOW_TEST_MS=600000 npx vitest run --maxWorkers=2 --testTimeout=600000 --hookTimeout=600000
 FRESHNESS_LIMIT=25 npx tsx scripts/freshness.ts --check
 ```
 
-The build job runs `npm run build`. The freshness limit counts critical overdue records and calendar
+The freshness limit counts critical overdue records and calendar
 events. The [trial prose ratchet](../scripts/reasoning/check-freshness-ratchet.ts) separately compares
 trial wording with later results. A deadline check cannot detect that mismatch.
 
@@ -78,26 +79,12 @@ untracked files. Keep private material out of the worktree. Check the job log an
 the trace before interpreting a difference. `--dry-run` prints the planned jobs without starting
 anything. The runner does not run the separate CI build or freshness command.
 
-## When a render test times out
+## Heavy corpus tests
 
-Five whole-page render tests are sensitive to machine load.
-
-- `src/app/nested-anchors.test.ts`
-- `src/app/mechanics/mechanics.test.ts`
-- `src/app/record-fold.test.ts`
-- `src/app/record-top.test.ts`
-- `src/components/EntityDetail.test.ts`
-
-Rerun the failing file alone before reporting a timeout. Four of these files read `SLOW_TEST_MS`
-and default to 120 seconds. The mechanics file uses the runner timeout. Set both allowances when
-reproducing CI. For example, with the runner variable above, use the following command.
-
-```sh
-uv run --script "$R" run --worktree "$PWD" --cmd "render=SLOW_TEST_MS=600000 npx vitest run src/app/record-fold.test.ts --testTimeout=600000 --hookTimeout=600000"
-```
-
-If the isolated run still fails, compare the same test on the base commit and inspect the rendered
-page. Fix a failed assertion at its source. Never lower a floor or raise a budget to make a test pass.
+`src/lib/reasoning/gates.test.ts` loads the full corpus and reasoning graph (~6-8 GB RSS) and is guarded
+by [vitest-local-guard](../scripts/vitest-local-guard.ts) to run on Modal rather than on a laptop.
+(The five legacy Next.js whole-page render tests — `nested-anchors`, `mechanics`, `record-fold`, `record-top`
+and `EntityDetail` — were removed with the old static site on 24 December 2026.)
 
 ## What a release does
 

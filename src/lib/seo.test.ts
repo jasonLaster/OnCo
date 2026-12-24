@@ -1,6 +1,6 @@
 import { describe as suite, it, expect } from "vitest";
 import { describe, pageMeta, shortTitle, TITLE_MAX } from "./seo";
-import { sitemapUrls, chunkUrls, SITEMAP_CHUNK, routeExists } from "./sitemap-urls";
+import { sitemapUrls, chunkUrls, SITEMAP_CHUNK } from "./sitemap-urls";
 
 suite("describe", () => {
   it("returns short text unchanged", () => {
@@ -57,12 +57,6 @@ suite("sitemapUrls", () => {
       expect(u.url.endsWith("/")).toBe(true);
       expect(u.url).not.toContain("/embed/");
     }
-  });
-  it("guards optional routes by checking the app directory for a literal page", () => {
-    expect(routeExists("/about/")).toBe(true);
-    expect(routeExists("/regulatory/regions/")).toBe(true);
-    expect(routeExists("/cancers/")).toBe(false); // served by [kind], not a literal page
-    expect(routeExists("/definitely-not-a-route/")).toBe(false);
   });
   it("chunks at the sitemap size limit", () => {
     expect(chunkUrls(urls).length).toBe(Math.ceil(urls.length / SITEMAP_CHUNK));

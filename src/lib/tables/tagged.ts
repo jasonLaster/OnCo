@@ -1,5 +1,5 @@
-import type { BrowserRow, ColDef, FacetCounts, FacetDef, LinkItem } from "@/components/EntityBrowser";
-import type { SortState } from "@/components/filters/ResultsTable";
+import type { BrowserRow, ColDef, FacetCounts, FacetDef, LinkItem } from "@/lib/table-types";
+import type { SortState } from "@/lib/table-types";
 import { graph } from "@/lib/graph";
 import { buildBrowser } from "@/lib/kind-browser";
 import { sortBrowserRows } from "@/lib/browser-sort";

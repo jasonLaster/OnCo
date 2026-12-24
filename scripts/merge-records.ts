@@ -25,7 +25,7 @@
  * Afterwards run, in order: `npx tsx scripts/build-redirect-stubs.ts`, `npm run -s validate`, `npm run -s typecheck`,
  * `npm run -s lint`, `npx vitest run`. See docs/DUPLICATE-RECORDS.md.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { graph } from "@/lib/graph";
 import { KIND_META, REL_FIELDS } from "@/lib/kinds";
@@ -216,14 +216,16 @@ for (const f of SOURCES) {
 
 type Vercel = { redirects: Array<{ source: string; destination: string; permanent: boolean; has?: unknown[] }> } & Record<string, unknown>;
 const vercelPath = join(ROOT, "vercel.json");
-const vercel = JSON.parse(read(vercelPath)) as Vercel;
-for (const { survivor, retired } of pairs) {
-  const route = KIND_META[g.must(survivor).kind].route;
-  const source = `/${route}/${retired}/:path*`;
-  if (vercel.redirects.some((r) => r.source === source)) continue;
-  vercel.redirects.push({ source, destination: `/${route}/${survivor}/:path*`, permanent: true });
+if (existsSync(vercelPath)) {
+  const vercel = JSON.parse(read(vercelPath)) as Vercel;
+  for (const { survivor, retired } of pairs) {
+    const route = KIND_META[g.must(survivor).kind].route;
+    const source = `/${route}/${retired}/:path*`;
+    if (vercel.redirects.some((r) => r.source === source)) continue;
+    vercel.redirects.push({ source, destination: `/${route}/${survivor}/:path*`, permanent: true });
+  }
+  write(vercelPath, `${JSON.stringify(vercel, null, 2)}\n`);
 }
-write(vercelPath, `${JSON.stringify(vercel, null, 2)}\n`);
 
 /* ---------------------------------------------------------------- 5. src/data/merged-records.ts */
 

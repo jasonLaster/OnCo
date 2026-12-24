@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { graph } from "./graph";
 import { filedUnder, institutionsSponsoring, namesInstitution, splitSponsorText, sponsoredBy, sponsorInstitution } from "./trials-sponsored";
 import { INSTITUTION_SPONSORED_PAGE, institutionSponsoredRows } from "./tables/institution-sponsored";
-import { InstitutionTrialsSponsored } from "@/components/TrialsSponsored";
 
 /**
  * "Trials it sponsors or funds" is derived from the sponsor fields of the trial records, so these hold the
@@ -82,13 +79,5 @@ describe("the derived rows", () => {
     expect(rows.length).toBeGreaterThan(INSTITUTION_SPONSORED_PAGE);
     expect(rows[0].phase).toMatch(/3/);
     for (const r of rows) { expect(r.role).toBeTruthy(); expect(String(r.namedAs)).toMatch(/\((ClinicalTrials\.gov|ISRCTN|OnCo trial record)/); }
-  });
-
-  it("stays inside its markup budget on every institution page", () => {
-    const kb = (id: string) => Buffer.byteLength(renderToStaticMarkup(createElement(InstitutionTrialsSponsored, { id, name: id })), "utf8") / 1024;
-    const sizes = ids.map((id) => [id, kb(id)] as const).sort((a, b) => b[1] - a[1]);
-    // Measured 16 Nov 2026: 17.2 KB at the heaviest (fifteen rows of long trial names); the budget is that plus the
-    // 15 per cent margin src/app/heavy-pages.test.ts uses. The hydration payload adds the same rows as JSON.
-    expect(sizes[0][1], `${sizes[0][0]} is the heaviest at ${sizes[0][1].toFixed(1)} KB`).toBeLessThan(20);
   });
 });

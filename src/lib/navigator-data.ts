@@ -9,9 +9,21 @@ import type { Graph } from "./graph";
 import { routeFor, type Cancer } from "./schema";
 import type { MatchRow } from "./biomarker-match";
 import { questionsFor } from "./questions";
-import type { NavCancer, NavigatorCancerFile, SocRef } from "@/components/Navigator";
-import type { CareDetail } from "@/components/CaregiverPanel";
-import type { ProfileLine } from "@/components/ProfileBar";
+export type ProfileCancer = { id: string; name: string; group: string };
+export type ProfileLine = { id: string; name: string; kind: "drug" | "technology"; cancers: string[] };
+export type ToxRow = { event: string; anyGradePct?: number; grade3PlusPct?: number; note?: string };
+export type CareDetail = { id: string; name: string; route: string; kind: "drug" | "technology"; modality?: string; toxicity: ToxRow[]; limitations: string[]; monitoring?: string };
+export type SupportItem = { id: string; name: string; tldr: string; route: string };
+export type QuestionItem = { setting: string; question: string; why: string };
+export type SocRef = { id: string; name: string; route: string; status?: string; kind: string; technologies: string[] };
+export type SocRow = { setting: string; approach: string; refs: SocRef[] };
+export type NavCancer = ProfileCancer & { route: string; tldr: string; stateOfArt: string[]; soc: SocRow[]; pipeline: string[] };
+export type NavigatorCancerFile = {
+  cancer: NavCancer;
+  rows: MatchRow[];
+  details: Record<string, CareDetail>;
+  questions: QuestionItem[];
+};
 
 /** Products and technologies offered as "already tried", with the cancers each is relevant to. */
 export function navigatorLines(rows: MatchRow[]): ProfileLine[] {

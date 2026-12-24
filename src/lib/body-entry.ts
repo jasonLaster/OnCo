@@ -1,7 +1,7 @@
 import type { Graph } from "./graph";
 import { routeFor } from "./kinds";
 import type { BodyRegion } from "@/data/body-regions";
-import type { BodyCancer, BodyFamily } from "@/components/BodyMap";
+import type { BodyCancer, BodyFamily } from "@/lib/table-types";
 
 /**
  * The phone entry point on the home page reuses the body map (src/components/BodyMap.tsx) with, per region, the

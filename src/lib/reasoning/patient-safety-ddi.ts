@@ -1,6 +1,6 @@
 import { agents } from "@/data/interactions";
 import { graph } from "@/lib/graph";
-import { ddiWarnings, type DdiIndex } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { ddiWarnings, type DdiIndex } from "@/lib/reasoning/workbench-safety-ddi";
 import type { ArgumentGraph } from "./argument";
 import type { AtomicValues, Situation } from "./situation";
 

@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { build } from "esbuild";
-import { renderToStaticMarkup } from "react-dom/server";
 import type { FdaSnapshot } from "./fetch-fda";
 
 const fixture = vi.hoisted(() => ({ root: "", entity: { id: "fixturemed", kind: "drug", name: "Fixturemed", aka: [], regulatoryEvents: [] } }));
@@ -58,15 +57,10 @@ beforeEach(async () => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); rmSync(fixture.root, { recursive: true, force: true }); });
 
 describe("complete FDA snapshot replacement", () => {
-  it("retains prior bytes, rendered notices and date/status when both sources fail", async () => {
+  it("retains prior bytes and date/status when both sources fail", async () => {
     network(() => new Response("blocked", { status: 503 }), () => new Response("blocked", { status: 503 }));
     expect((await run()).error).toBeDefined();
     expect(readFileSync(output, "utf8")).toBe(before);
-    const { FdaFeed } = await import("../src/components/FdaFeed");
-    const markup = renderToStaticMarkup(FdaFeed());
-    expect(markup).toContain("Synthetic retained notice");
-    expect(markup).toContain("2026-09-01");
-    expect(markup).not.toContain("Every FDA oncology notice in the window matched");
     const { FEEDS, feedStatus } = await import("../src/lib/feed-meta");
     expect(feedStatus(FEEDS.find((f) => f.id === "fda")!, new Date(), fixture.root)).toMatchObject({ fetched: "2026-09-01", stale: true, count: 1 });
   });

@@ -2,7 +2,7 @@ import { agents } from "@/data/interactions";
 import { graph } from "@/lib/graph";
 import {
   makeOrganScreen, type OrganRules, type RenalRule, type LiverRule, type CountRule,
-} from "@/components/ReasoningWorkbenchSafetyOrgan";
+} from "@/lib/reasoning/workbench-safety-organ";
 
 // Compile only the named label instructions. A formula, toxicity rate or monitoring
 // reminder alone is not a threshold. Leave dose selection to the treating team.

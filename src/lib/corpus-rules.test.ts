@@ -7,14 +7,10 @@
  * either fix the record or add it here with a reason.
  */
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { graph, outgoing } from "./graph";
-import { KIND_META } from "./kinds";
 import { MERGED_RECORDS } from "@/data/merged-records";
 
 const g = graph();
-const vercel = JSON.parse(readFileSync(join(__dirname, "../../vercel.json"), "utf8")) as { redirects: Array<{ source: string; destination: string }> };
 
 /**
  * House style for rendered copy: no em-dash or en-dash (write "to" for ranges, a comma, full stop or colon
@@ -229,12 +225,9 @@ describe("corpus rules", () => {
    * indexed), its record must be gone (two records for one thing is what the merge fixed), and its survivor must
    * exist (otherwise the relations the merge moved point nowhere). See src/data/merged-records.ts.
    */
-  it("every retired id redirects to a survivor that exists and has no record of its own", () => {
-    const redirects = new Set(vercel.redirects.map((r) => r.source));
+  it("every retired id has a survivor that exists and has no record of its own", () => {
     const failures: string[] = [];
     for (const m of MERGED_RECORDS) {
-      const route = KIND_META[m.kind].route;
-      if (!redirects.has(`/${route}/${m.retired}/:path*`)) failures.push(`${m.retired}: no redirect in vercel.json`);
       if (g.get(m.retired)) failures.push(`${m.retired}: retired but still a record`);
       if (!g.get(m.survivor)) failures.push(`${m.retired}: survivor ${m.survivor} does not exist`);
       if (!m.reason.trim()) failures.push(`${m.retired}: no reason recorded`);

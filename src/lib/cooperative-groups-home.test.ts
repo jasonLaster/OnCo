@@ -68,15 +68,6 @@ describe("cooperative groups have one home", () => {
     }
   });
 
-  it("the old /institutions/<id>/ routes redirect to /companies/<id>/ in vercel.json and as static stubs", () => {
-    const cfg = JSON.parse(readFileSync(join(process.cwd(), "vercel.json"), "utf8")) as { redirects: Array<{ source: string; destination: string }> };
-    for (const id of MIGRATED) {
-      const r = cfg.redirects.find((x) => x.source === `/institutions/${id}/:path*`);
-      expect(r?.destination, id).toBe(`/companies/${id}/:path*`);
-      expect(existsSync(join(process.cwd(), "public", "institutions", id, "index.html")), `stub for ${id}`).toBe(true);
-    }
-  });
-
   it("the research output that the institution records had stays readable under the same id", () => {
     const withSnapshot = MIGRATED.filter((id) => existsSync(join(process.cwd(), "public", "openalex", "research", `${id}.json`)));
     expect(withSnapshot.length).toBeGreaterThanOrEqual(20);

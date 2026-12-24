@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safetyRegimensLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyRegimensLite } from "@/lib/reasoning/workbench-safety";
 import { decisionModels } from "@/data/reasoning";
 import { interventionKey } from "./intervention";
 import { LABEL_SPECIFIC_SAFETY_RULES, labelSpecificSafetyAlerts, type LabelSpecificSafetyRule } from "./label-specific-safety";

@@ -3,7 +3,7 @@
  * Pin the witnesses before running the auditors. A missing fixture or a no-op edit
  * is a broken evaluation, never a caught mutation or an acceptable known gap.
  */
-import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
+import { safetyAlertsLite } from "@/lib/reasoning/workbench-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";

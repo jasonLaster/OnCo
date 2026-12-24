@@ -1,13 +1,3 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
 # Working in OnCo
 
 OnCo is a public oncology reference for patients and carers. Every claim needs a source.
@@ -25,7 +15,7 @@ and [architecture](docs/ARCHITECTURE.md).
 - Fix failures within scope and rerun the affected checks. If blocked, finish independent work and
   report the precise blocker, last verified state and outstanding work. Never bypass permissions.
 - Work in your own Git worktree. Leave other checkouts untouched. Use `cp -cR` on macOS APFS for
-  `node_modules` if needed. A full copy fills the disk and Turbopack rejects external symlinks.
+  `node_modules` if needed. A full copy fills the disk.
   See [merge procedures](docs/ops/AGENT-WORKFLOWS.md#merging) before resolving conflicts.
 - Remove your own worktrees. Once its commits are pushed, remove any checkout you made with
   `git worktree add` (`git worktree remove`, without `--force`). Keep it if it holds uncommitted
@@ -44,8 +34,7 @@ and [architecture](docs/ARCHITECTURE.md).
   and this repository.
 - Lower a floor or raise a budget to pass a test. Fix the cause. If a measurement is wrong,
   explain the correction in the code.
-- Run `vercel link` or edit `.vercel/`. Use the existing project. During a static ship, leave
-  the main checkout alone and run no competing gates, build or upload.
+- Run `vercel link` or edit `.vercel/`. Use the existing project.
 
 ## Check the result
 
@@ -65,7 +54,8 @@ and [architecture](docs/ARCHITECTURE.md).
   [deployment](docs/ops/DEPLOY.md) and the [release guide](docs/PRODUCT-APPROVAL.md). Explorer
   content syncs by hand after a wave's audit lands. Publish only the
   [reviewed public selection](docs/convex/RESEARCH.md#publish-a-reviewed-selection).
-- The static export (`onco.cc`) is upstream's. Never push to `origin` or deploy it from the fork.
+- The old static Next.js site (`src/app/`, `src/components/`, CI `build` job) was removed on 24 December 2026;
+  `onco.cc` is upstream's only. Never push to `origin` or deploy it from the fork.
 - Check the deployment, exact live commit, HTTP 200 and the changed behaviour before claiming
   success. Report what shipped, where, and how you verified it.
 

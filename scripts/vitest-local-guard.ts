@@ -22,14 +22,9 @@ import { acquireLocalWorkerSlots, effectiveGlobalMaxWorkers, GLOBAL_MAX_WORKERS,
 export const MAX_LOCAL_FILES = 6;
 export { GLOBAL_MAX_WORKERS };
 
-/** Test files that load the entire corpus or render every page (~6-8 GB per run) and belong on Modal. */
+/** Test files that load the entire corpus (~6-8 GB per run) and belong on Modal. */
 export const HEAVY_LOCAL_TESTS = new Set([
   "src/lib/reasoning/gates.test.ts",
-  "src/app/nested-anchors.test.ts",
-  "src/app/mechanics/mechanics.test.ts",
-  "src/app/record-fold.test.ts",
-  "src/app/record-top.test.ts",
-  "src/components/EntityDetail.test.ts",
 ]);
 
 /** Options that take their value as the next argument when written without `=`. */

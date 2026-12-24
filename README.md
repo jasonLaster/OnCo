@@ -18,15 +18,11 @@ OnCo is a public, cited knowledge graph of oncology, aiming at total information
    the same status page.
 2. **Git holds the software and one pin.** Code, Zod schemas, tests, the interface, documentation and
    `convex-edition.lock.json`, which names the edition a build reads.
-3. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
-   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
-   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
-   that is how the live site is built.
-4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app. It reads only public
-   Convex queries and two public actions (an article reader and a query parser), and it ships no corpus.
-5. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
-   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
-6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
+3. **The Explorer** (`packages/convex-explorer/`) is the live Vite + React app served at `onco.jlast.io`.
+   It reads only public Convex queries and two public actions (an article reader and a query parser), and it
+   ships no corpus. (The old static Next.js site in `src/app/` and `src/components/` was removed from this
+   fork on 24 December 2026; `onco.cc` remains upstream's.)
+4. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
    (`ops.ts`, `mirror.ts`, `evidence-cli.ts`, `shadow-sync.ts`, `explorer-sync.ts`, `edition-cutover.ts`) and
    the Explorer in `packages/convex-explorer/` run on Bun and TypeScript.
 

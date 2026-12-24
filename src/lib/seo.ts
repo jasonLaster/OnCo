@@ -1,7 +1,15 @@
-import type { Metadata } from "next";
 import { KIND_META, routeFor, type Kind } from "./kinds";
 import type { Entity } from "./schema";
 import { productLabel } from "./product-class";
+
+export type PageMetadata = {
+  title?: string | { absolute: string };
+  description?: string;
+  alternates?: { canonical?: string; types?: Record<string, unknown>; languages?: unknown };
+  openGraph?: Record<string, unknown>;
+  twitter?: Record<string, unknown>;
+  robots?: Record<string, unknown>;
+};
 
 /** Canonical origin. Every canonical URL, sitemap entry and JSON-LD `url` is built from this. */
 export const SITE = "https://onco.cc";
@@ -43,7 +51,7 @@ export function describe(text: string, max = 155): string {
  */
 export const FEED_TYPES = { "application/atom+xml": [ { url: "/edge/feed.xml", title: "OnCo Edge" }, { url: "/feeds/changelog.xml", title: "OnCo changelog" }, { url: "/feeds/regulatory.xml", title: "OnCo regulatory events" }, { url: "/feeds/calendar.xml", title: "OnCo readout calendar" }, { url: "/feeds/pulse.xml", title: "OnCo research pulse" } ] };
 
-export function pageMeta({ title, description, path, absoluteTitle, noindex }: { title: string; description: string; path: string; absoluteTitle?: string; noindex?: boolean }): Metadata {
+export function pageMeta({ title, description, path, absoluteTitle, noindex }: { title: string; description: string; path: string; absoluteTitle?: string; noindex?: boolean }): PageMetadata {
   const fullTitle = absoluteTitle ?? `${title} · ${SITE_NAME}`;
   const url = absoluteUrl(path);
   const desc = describe(description);
@@ -112,7 +120,7 @@ export const MACHINE = {
 } as const;
 
 /** Metadata for an entity page. */
-export function entityMeta(e: Entity): Metadata {
+export function entityMeta(e: Entity): PageMetadata {
   const m = pageMeta({ title: entityTitle(e), description: e.tldr, path: routeFor(e) });
   // Machine-readable twins of the page, so agents and crawlers find the Markdown context, the JSON record and the Turtle triples from the HTML.
   const { json, markdown, turtle } = machineRoutes(e);

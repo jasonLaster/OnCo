@@ -67,8 +67,8 @@ jobs:
           gh label create needs-review --color D93F0B --description "A person must check this before it lands" --force || true
           gh pr edit "${{ steps.cpr.outputs.pull-request-number }}" --add-label needs-review
           gh pr comment "${{ steps.cpr.outputs.pull-request-number }}" --body "Not merged: ${{ steps.gates.outputs.failed }} failed in [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). The changes are on this branch for a person to read."
-      - name: Tell search engines which pages changed this week
-        run: npm run provenance && npm run indexnow -- --since=$(date -u -d '8 days ago' +%F)
+      - name: Refresh provenance snapshot
+        run: npm run provenance
 
   monthly-identifiers:
     if: github.event.schedule == '17 8 1 * *' || github.event_name == 'workflow_dispatch'

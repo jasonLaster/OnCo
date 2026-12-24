@@ -231,8 +231,6 @@ describe("scores, evidence and deliberate omissions", () => {
     expect(pilot.rows).toEqual([]);
     const comparison = records.find(r => r.run.suite === "measure-term-hovers")!;
     expect(comparison.run.metrics.map(m => [m.value, m.total])).toEqual([[193659, 194872], [173165, 194872]]);
-    const legacy = records.find(r => r.run.suite === "perf-tti")!;
-    expect(legacy.rows[2]).toMatchObject({ id: "/cancers/gallbladder/", detail: "Warm chunks" });
   });
 });
 

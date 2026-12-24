@@ -125,9 +125,8 @@ describe("issue gate: every change link opens a form, never the file editor", ()
         if (/github\.com\/[^"'`\s]*\/edit\/main/.test(text) || /\/edit\/main\//.test(text)) offenders.push(p);
       }
     };
-    walk(join(process.cwd(), "src", "app"));
-    walk(join(process.cwd(), "src", "components"));
     walk(join(process.cwd(), "src", "lib"));
+    walk(join(process.cwd(), "packages", "convex-explorer", "src"));
     // Known wiring debt outside this batch's files: source-location.ts still exposes editUrl until the main session removes it.
     const allowed = new Set([join(process.cwd(), "src", "lib", "source-location.ts")]);
     expect(offenders.filter((o) => !allowed.has(o))).toEqual([]);

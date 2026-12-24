@@ -238,18 +238,20 @@ export function* studies(): Generator<Bundle> {
   }
 
   const legacyPath = "scripts/perf-tti.ts";
-  const legacy = read(legacyPath);
-  const times = legacy.match(/measured live at 1.6 Mbps on 24 September 2026 \(interactive: (\d+), (\d+), (\d+) \(warm chunks\), (\d+), (\d+)\)/);
-  const paths = legacy.match(/const DEFAULT_PAGES = (\[.*\]);/)?.[1];
-  if (times && paths) {
-    const pages = JSON.parse(paths) as string[];
-    if (pages.length !== times.length - 1) throw Error("Check interactive timing source");
-    const score = empty();
-    score.metrics.push(metric("Pages", pages.length));
-    score.cases = pages.map((id, i) => ({ id, state: "measured", metrics: [metric("Interactive", +times[i + 1], "ms")],
-      detail: i === 2 ? "Warm chunks" : undefined }));
-    yield historical("perf-tti", "2026-09-24", "study", legacyPath, score,
-      { measurements: times[0], paths: pages }, "Legacy timing · reported values");
+  if (existsSync(join(root, legacyPath))) {
+    const legacy = read(legacyPath);
+    const times = legacy.match(/measured live at 1.6 Mbps on 24 September 2026 \(interactive: (\d+), (\d+), (\d+) \(warm chunks\), (\d+), (\d+)\)/);
+    const paths = legacy.match(/const DEFAULT_PAGES = (\[.*\]);/)?.[1];
+    if (times && paths) {
+      const pages = JSON.parse(paths) as string[];
+      if (pages.length !== times.length - 1) throw Error("Check interactive timing source");
+      const score = empty();
+      score.metrics.push(metric("Pages", pages.length));
+      score.cases = pages.map((id, i) => ({ id, state: "measured", metrics: [metric("Interactive", +times[i + 1], "ms")],
+        detail: i === 2 ? "Warm chunks" : undefined }));
+      yield historical("perf-tti", "2026-09-24", "study", legacyPath, score,
+        { measurements: times[0], paths: pages }, "Legacy timing · reported values");
+    }
   }
 }
 

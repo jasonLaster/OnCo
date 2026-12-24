@@ -28,7 +28,7 @@ export interface BlogPost {
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
     slug: "checked-trial-rules-safety-profiles-and-edition-73",
-    title: "Building a Semi-Formal Reasoning Engine, Part 3: Checked Trial Rules, Safety Profiles, and the 2% Bar",
+    title: "Toward formal oncology, part 3: initial signs of life",
     summary:
       "A follow-up to Part 2 on semi-formal reasoning: closing Schema v3 backfill across 7,287 trials, scaling answerable checked trial rules from 460 to 3,935, separating safety profiles from clinical benefit, growing to Edition 73, running over one million Lean-vs-TypeScript eligibility checks, and showing every class that missed the 2% serious-error bar.",
     source: "OnCo",
@@ -39,7 +39,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: "schema-v3-backfill-and-lean-certificates",
-    title: "Building a Semi-Formal Reasoning Engine, Part 2: Schema v3 and Advisory Lean Certificates",
+    title: "Toward formal oncology, part 2: unifying the corpus under Schema v3",
     summary:
       "A follow-up to our Claude Conjecture 01 post: unifying Schema v3, backfilling 1,718 papers, checking all 77 decision models with advisory Lean 4 certificates, and testing a cheaper refutation search pipeline, plus the misses, limits, and how we track parallel workstreams.",
     source: "OnCo",
@@ -61,7 +61,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: "claude-conjecture-lean-refutation-audit",
-    title: "Building a Semi-Formal Reasoning Engine, Part 1: Refutation Audits and Claude Conjecture 01",
+    title: "Toward formal oncology, part 1: learning from the formalisation of Claude Conjecture 01",
     summary:
       "A deep dive into Tuomo Kiiskinen's zero-axiom Lean 4 refutation audit, what applying it to OnCo exposed (83% of assertable effect claims unchallenged), the deterministic refutation audit we shipped, how it connects to Schema V3, and what a next-gen Lean-backed OnCo could verify.",
     source: "OnCo",

@@ -200,6 +200,34 @@ export function readTestReports(root: string) {
 // Repository-relative test paths are public (they are in the repository). Anything else is dropped.
 export const TEST_PATH = /^(?:src|scripts|tests|packages\/[a-z0-9-]+\/src)\/[A-Za-z0-9._/[\]-]+\.test\.tsx?$/;
 
+export type SlowestTiming = { file: string; seconds: number; updatedDay?: string; ageDays?: number };
+
+/** Top N slowest test timings from ~/.onco-modal/test-timings.json, preserving backward compatibility with flat numbers
+ * while surfacing per-file timing age when `_updated_at` (or per-entry `updated_at`/`updatedAt`) is present. */
+export function readSlowestTimings(timings: Dict, n = 10, nowMs = Date.now()): SlowestTiming[] {
+  const updatedMap = timings._updated_at && typeof timings._updated_at === "object" && !Array.isArray(timings._updated_at)
+    ? (timings._updated_at as Record<string, unknown>) : {};
+  const entries: SlowestTiming[] = [];
+  for (const [file, raw] of Object.entries(timings)) {
+    if (!TEST_PATH.test(file)) continue;
+    let secs: number | null = null;
+    let ts: unknown = updatedMap[file];
+    if (typeof raw === "number" && Number.isFinite(raw)) {
+      secs = raw;
+    } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      const obj = raw as Dict;
+      if (typeof obj.seconds === "number" && Number.isFinite(obj.seconds)) secs = obj.seconds;
+      if (ts === undefined) ts = obj.updated_at ?? obj.updatedAt;
+    }
+    if (secs === null) continue;
+    const ms = typeof ts === "string" ? Date.parse(ts) : Number.NaN;
+    const updatedDay = Number.isFinite(ms) ? dayOf(ms) : undefined;
+    const ageDays = Number.isFinite(ms) ? Math.max(0, round((nowMs - ms) / DAY_MS, 1)) : undefined;
+    entries.push({ file, seconds: round(secs, 1), ...(updatedDay ? { updatedDay, ageDays } : {}) });
+  }
+  return entries.sort((a, b) => b.seconds - a.seconds).slice(0, n);
+}
+
 // ---------------------------------------------------------------- billing and ledger
 
 export type BillingRow = { day: string; resource: string; usd: number };
@@ -820,8 +848,11 @@ async function main() {
   const verdicts = check(days, Number(values.margin));
   let timings: Dict = {};
   try { timings = readJson(join(homedir(), ".onco-modal/test-timings.json")); } catch { /* none yet */ }
-  const slowestNow = Object.entries(timings).filter(([f, s]) => TEST_PATH.test(f) && typeof s === "number")
-    .sort((a, b) => (b[1] as number) - (a[1] as number)).slice(0, 10).map(([file, s]) => ({ file, seconds: round(s as number, 1) }));
+  const slowestNow = readSlowestTimings(timings, 10);
+  const staleSlowest = slowestNow.filter(t => t.ageDays !== undefined && t.ageDays > 7);
+  if (staleSlowest.length) {
+    notes.push(`${staleSlowest.length} of the ${slowestNow.length} slowest test timings are over 7 days old (oldest ${Math.max(...staleSlowest.map(t => t.ageDays!))} days)`);
+  }
   let commit: string | undefined;
   try { commit = execFileSync("git", ["rev-parse", "--short=9", "HEAD"], { cwd: REPO, encoding: "utf8" }).trim(); } catch { /* not a checkout */ }
   const run = { atMs: Date.now(), ...(commit ? { commit } : {}), since, through, windowDays: windowDays.map(d => d.day), billing: billing !== null,
@@ -839,6 +870,13 @@ async function main() {
   else if (values.markdown) console.log(markdown(days, opps));
   else {
     console.log(markdown(days, opps));
+    if (slowestNow.length) {
+      console.log("\nSlowest tests (test-timings.json):");
+      for (const t of slowestNow) {
+        const age = t.updatedDay ? ` (updated ${t.updatedDay}, ${t.ageDays}d ago)` : " (age unknown)";
+        console.log(`  ${t.seconds.toFixed(1).padStart(6)}s  ${t.file}${age}`);
+      }
+    }
     console.log("\nGaps:\n" + notes.map(n => "- " + humanDays(n)).join("\n"));
     console.log("\nCheck (trailing 3 days against the 7-day median, margin " + values.margin + "%):");
     for (const v of verdicts) console.log(`  ${v.status.padEnd(12)} ${v.label}: ${v.recent ?? "—"} against ${v.median7 ?? "—"}`);

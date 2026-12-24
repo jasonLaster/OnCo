@@ -5,7 +5,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import policy from "../packages/convex-mirror/convex/opsPrivacy.json";
 import {
   assertPublic, branchIds, chart, check, checkHours, computeHours, hourlyChart, ptLabel, computeDays, computeWaves, CPU_USD_S, gaps, MEM_USD_S, mergeSeries, opportunities,
-  readModal, readTestReports, type Day, type Inputs,
+  readModal, readSlowestTimings, readTestReports, type Day, type Inputs,
 } from "./ops-trends";
 
 // The same rule as clean() in packages/convex-mirror/src/ops.ts, which imports Bun-only modules.
@@ -150,6 +150,29 @@ describe("ops trends", () => {
     const svg = chart(next.days, next.waves);
     expect(svg.match(/class="t"/g)).toHaveLength(6);
     expect(svg).not.toContain("NaN");
+  });
+
+  it("reads slowest test timings with backward compatibility and timing age", () => {
+    const nowMs = Date.parse("2026-12-24T12:00:00Z");
+    const timings = {
+      "src/app/nested-anchors.test.ts": 101.44,
+      "scripts/search-health.test.ts": 277.12,
+      "src/lib/legacy.test.ts": 42.0,
+      "src/lib/object-entry.test.ts": { seconds: 55.5, updated_at: "2026-12-23T12:00:00Z" },
+      "/private/ignored.test.ts": 999,
+      _updated_at: {
+        "src/app/nested-anchors.test.ts": "2026-12-22T12:00:00Z",
+        "scripts/search-health.test.ts": "2026-12-17T12:00:00Z",
+      },
+    };
+    const slowest = readSlowestTimings(timings, 10, nowMs);
+    expect(slowest).toEqual([
+      { file: "scripts/search-health.test.ts", seconds: 277.1, updatedDay: "2026-12-17", ageDays: 7 },
+      { file: "src/app/nested-anchors.test.ts", seconds: 101.4, updatedDay: "2026-12-22", ageDays: 2 },
+      { file: "src/lib/object-entry.test.ts", seconds: 55.5, updatedDay: "2026-12-23", ageDays: 1 },
+      { file: "src/lib/legacy.test.ts", seconds: 42 },
+    ]);
+    expect(() => assertPublic({ slowestTestsNow: slowest }, clean)).not.toThrow();
   });
 });
 

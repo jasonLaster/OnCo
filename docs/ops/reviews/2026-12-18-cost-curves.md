@@ -2472,3 +2472,21 @@ search fallbacks. The last completed CI runs on main failed.
 - fork/main is 11 commits ahead of local main (`fcbbc8bac` to `b19a52db2`), none behind.
 - CI on `main` still has no passing run among the latest. The manager has a build-speed worker on the 30-minute limit, which is the largest open opportunity.
 - The manager reports a much lower Convex read rate after the search read cut and the crawler pause. The loop has not verified that figure.
+
+## Delta, Wed 23 Dec 8:55 PM PT
+
+| Curve, last full hour (7 PM PT) | Value | Median, previous 24 hours (10 active) | 1 PM PT run |
+| --- | ---: | ---: | ---: |
+| Estimated Modal $ | 0.015 | 0.101 | 0.061 |
+| Failed jobs $ | 0.000 | 0.020 | 0.018 |
+| CPU used % | 149 | 112 | 116 |
+| Jobs over memory request % | 0 | 0 | 0 |
+| Mean job wall seconds | 31 | 59 | 57 |
+| Full-suite runs | 0 | 0 | 0 |
+
+- Daily view, rising two reviews running: uncached tokens per verified result 5,968 against 3,450, output tokens 1,570 against 870, validate p90 113 s against 34 s. Failed-job share of dollars is 42% against 30%.
+- Search health passed (0 records unfindable, 0 below the top three; 1 and 36 before). `415dc0788` landed the exact-name lookup.
+- The latest finished CI run (`63fba9755`, 8:07 PM PT) has 36 failing tests in 24 files. Newer runs were still in progress.
+- Live site: 200, build `8f2aac5ec` (fork/main head), overview ok, AI search 0 of 5 fallbacks.
+- Local main is 12 commits behind fork/main, none ahead.
+- Largest opportunity is Convex spend. The manager reported $60 of $70 at 8:40 PM PT, with the Edition 68 cut and a crawler burst still in the window; the loop has not verified it.

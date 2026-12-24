@@ -6,8 +6,8 @@ the graph already holds. Nothing here is on a page and nothing here ranks one tr
 
 ## 1. Can a standard error be rebuilt from a printed interval?
 
-The graph cites 6,475 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
-rebuilt from 6,186 of them and refused for 289.
+The graph cites 6,480 hazard ratios with a two-sided confidence interval. A standard error on the log scale is
+rebuilt from 6,191 of them and refused for 289.
 
 | Refused because | Intervals |
 | --- | --- |
@@ -26,7 +26,7 @@ the print, the less rounding can hide an interval that was not built as estimate
 | --- | --- | --- |
 | 0 | 2 | 0 |
 | 1 | 145 | 7 |
-| 2 | 5661 | 184 |
+| 2 | 5666 | 184 |
 | 3 | 639 | 59 |
 | 4 | 22 | 1 |
 | 5 | 2 | 0 |
@@ -78,8 +78,8 @@ None. The graph holds no direct randomised contrast whose two arms were each als
 common third arm with every arm named and matching treatment phases. The cross-trial case cannot yet be
 back-tested on this graph.
 
-Part of the reason is how results are bound. Of 2,345 cited whole-population randomised hazard ratios with an interval,
-567 name no comparator and 1,749 name both arms. An empty comparator can be a placebo, an observation arm or a
+Part of the reason is how results are bound. Of 2,346 cited whole-population randomised hazard ratios with an interval,
+568 name no comparator and 1,749 name both arms. An empty comparator can be a placebo, an observation arm or a
 backbone both arms received, and nothing here may treat two of them as the same control.
 
 ## 3. The comparisons the proposal names

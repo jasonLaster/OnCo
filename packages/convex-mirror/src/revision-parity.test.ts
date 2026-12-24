@@ -247,7 +247,10 @@ test.skipIf(!process.versions.bun)("the write commands refuse to start under Bun
 const haveCorpus = havePinned && existsSync(join(REPO_ROOT, ".convex-edition", "client", "manifest.json"));
 
 test.skipIf(!haveCorpus)("the corpus the sync writes carries the edition writer's slice rows in both outputs", async () => {
-  const slices = loadEdition(pinnedDir!, lock!).graph.slices;
+  // Both edition-cutover.ts (gitCorpus) and explorer-sync.ts (buildCorpusInMemory) read reasoning.namedSlices,
+  // which applies registered translation waves and revisions on top of the pinned edition's raw slices.
+  const { namedSlices } = await import("../../../src/data/reasoning/index");
+  const slices = namedSlices as unknown as Array<[string, Record<string, unknown[]>]>;
   const writer = rowsFromGit({ entities: [], paperResults: {}, cohortProtocols: [], reasoning: { namedSlices: slices } } as unknown as Corpus)
     .filter(r => r.kind === "slice");
   expect(writer.length).toBe(slices.length);

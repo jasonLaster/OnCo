@@ -2,11 +2,6 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 export const defeaters: Defeater[] = [
   {
-    id: "bcc-failure-is-not-retreatment", target: { claim: "bcc-retreatment", assumption: "clinical-failure-stands-for-further-treatment" }, kind: "undercutting", status: "open",
-    statement: "The card and the SINS trial summary turn failure into a need for another treatment. The reported endpoint counts initial failures and recurrences without measuring that need.",
-    basis: { result: "bcc-sins-success-5y" },
-  },
-  {
     id: "bcc-sins-margin-crossed", target: { claim: "bcc-sins-control" }, kind: "undermining", status: "residual",
     statement: "The corpus SINS summary says the entire interval lies below the non-inferiority margin. The interval from 0.78 to 0.91 crosses 0.87. It excludes equal success but does not lie wholly below the margin.",
     basis: { result: "bcc-sins-rr-3y" },
@@ -15,16 +10,6 @@ export const defeaters: Defeater[] = [
     id: "bcc-failure-timing", target: { claim: "bcc-sins-control" }, kind: "undercutting", status: "residual",
     statement: "The five-year abstract says most imiquimod failures occurred in the first year. The cream card says nearly all without giving the count.",
     basis: { result: "bcc-sins-rr-5y" },
-  },
-  {
-    id: "bcc-schedule-omission", target: { claim: "bcc-cream-schedule", assumption: "sins-course-applies-to-superficial-creams" }, kind: "undercutting", status: "open",
-    statement: "The superficial card omits the two weekly days off imiquimod in the Dutch study. The time card also generalises the SINS course to creams despite the shorter fluorouracil course.",
-    basis: { result: "bcc-dutch-1y" },
-  },
-  {
-    id: "bcc-ranking-uncertain", target: { claim: "bcc-dutch-ranking", assumption: "ordered-estimates-read-as-ranking" }, kind: "undercutting", status: "open",
-    statement: "The superficial card calls the order clear. The point estimates are ordered, but the comparison of fluorouracil with light treatment includes no difference.",
-    basis: { result: "bcc-dutch-fu-pdt" },
   },
   {
     id: "bcc-risk-routing", target: { claim: "bcc-alternatives" }, kind: "undercutting", status: "open",

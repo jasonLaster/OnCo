@@ -6,17 +6,17 @@ import { defeaters } from "./defeaters";
 import { inputs } from "./inputs";
 
 const cards: Record<string, string[]> = {
-  "surgery-highest": ["sins-control", "retreatment", "excision"],
-  "superficial-choice": ["alternatives", "dutch-control", "dutch-ranking", "imi-pdt", "imi-fu", "fu-pdt", "dutch-schedule", "cream-schedule", "short-course-clearance"],
+  "surgery-highest": ["sins-control", "excision"],
+  "superficial-choice": ["alternatives", "dutch-control", "imi-pdt", "imi-fu", "fu-pdt", "dutch-schedule", "short-course-clearance"],
   "nodular-not-superficial": ["pdt-nodular", "sins-control", "alternatives"],
   "high-risk-surgery": ["risk", "margin", "avoid-topicals", "review-scope"],
   "mohs-site": ["mohs-selection", "mohs-primary", "mohs-recurrent"],
   "mohs-day": ["mohs-time"],
   curettage: ["curettage", "risk", "community", "avoid-topicals"],
   "cure-priority": ["sins-control", "mohs-primary", "mohs-recurrent"],
-  "cream-what-it-costs": ["sins-harms", "sins-control", "dutch-schedule", "cream-schedule"],
+  "cream-what-it-costs": ["sins-harms", "sins-control", "dutch-schedule"],
   cosmetic: ["imi-appearance", "pdt-appearance", "surgical-appearance"],
-  "time-cost": ["sins-control", "mohs-time", "stitches", "dutch-schedule", "cream-schedule", "curettage"],
+  "time-cost": ["sins-control", "mohs-time", "stitches", "dutch-schedule", "curettage"],
   radiotherapy: ["rt-recurrence", "rt-appearance", "rt-exclusions"],
   "no-treatment": ["observation", "watch-satisfaction"],
   immunosuppressed: ["immune", "transplant", "avoid-topicals"],

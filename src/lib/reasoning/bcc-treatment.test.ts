@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bccLowRiskTreatmentTool as tool } from "@/data/decision-tools/bcc-low-risk-treatment";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { bccTreatment } from "@/data/reasoning/bcc-treatment";
 import { evaluateDecision } from "./decision";
 import type { Situation } from "./situation";
 
@@ -35,7 +34,7 @@ describe("local BCC treatment", () => {
 
   it("maps every card and accounts for all figures in its text, including confidence bounds and p-values", () => {
     for (const card of tool.cards) {
-      const consumer = bccTreatment.consumers.find(c => c.card === card.id)!;
+      const consumer = g.consumers.find(c => c.tool === tool.id && c.card === card.id)!;
       const inputs = g.inputs.filter(i => i.use === tool.id + "#" + card.id);
       expect(consumer, card.id).toBeDefined();
       expect(inputs.length, card.id).toBeGreaterThan(0);

@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import RootLayout from "../layout";
 import TaggedIndex from "./page";
-import TaggedPage, { generateMetadata, generateStaticParams } from "./[tag]/page";
+import TaggedPage, { generateMetadata, generateStaticParams } from "../(f-export)/tagged/[tag]/page";
 import { allTags, tagIndex } from "@/lib/tags";
 import { KIND_PAGE } from "@/lib/static-tables";
 

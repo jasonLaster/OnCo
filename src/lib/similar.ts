@@ -40,8 +40,11 @@ function exportSimilarTable(): Record<string, Similar[]> | null {
     precomputedExport = null;
     return null;
   }
-  const file = join(process.cwd(), "public", "api", "v1", "similar.json");
-  if (!existsSync(file)) {
+  const candidates = process.env.ONCO_STAGE_API_OUT === "1"
+    ? [join(process.cwd(), ".next-api-stage", "v1", "similar.json"), join(process.cwd(), "public", "api", "v1", "similar.json")]
+    : [join(process.cwd(), "public", "api", "v1", "similar.json")];
+  const file = candidates.find((p) => existsSync(p));
+  if (!file) {
     precomputedExport = null;
     return null;
   }

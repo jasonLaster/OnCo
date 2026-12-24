@@ -123,6 +123,8 @@ export function paperResultsV3Reader(cohorts: CohortIds, sources?: ReaderSources
   return reader;
 }
 
+const PaperResultArraySchema = z.array(PaperResultSchema);
+
 function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV3Reader {
   const docs = new Map<string, PaperResultsV3>();
   const ruled = new Map<string, string[]>();
@@ -142,7 +144,7 @@ function createReader(cohorts: CohortIds, sources: ReaderSources): PaperResultsV
     const input = sources.results(pmid);
     if (!input) return;
     // The same parse and default ids as scripts/migrate-paper-results-v3.ts.
-    const results = z.array(PaperResultSchema).parse(input);
+    const results = PaperResultArraySchema.parse(input);
     const context = sources.context(pmid), inventory = sources.inventory(pmid);
     let fills: string[] = [];
     const run = (ctx: PaperContext | undefined) => {

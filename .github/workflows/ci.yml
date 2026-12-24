@@ -186,12 +186,16 @@ jobs:
       - run: npm run build
         # `gates` already runs `npm run typecheck`, so skip Next's duplicate TypeScript pass here:
         # it saves ~1.5 min and avoids holding ~6 GiB of TS AST memory in the parent process before
-        # static export workers fork. With parent heap small and Worker 1 serving lightweight /embed/[id]
-        # pages (~0.7 GiB RSS), 4 workers fit comfortably in the 16 GiB runner and cut the heavy tail in half.
+        # static export workers fork. With `NEXT_BUILD_WORKERS: 6`, Workers 0-1 absorb the 28.9k
+        # lightweight `/embed/[id]` pages (~0.7 GiB RSS each) while Workers 2-5 split the heavy routes
+        # evenly across all 4 runner vCPUs (balanced by the `(f-export)` route group). `ONCO_STAGE_API_OUT=1`
+        # stages `public/api/v1` (150k+ files) out of `public/` during `next build` and renames it into
+        # `out/api/v1` in O(1), avoiding copying 150k+ files during `Finalizing page optimization`.
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-          NEXT_BUILD_WORKERS: 4
+          NEXT_BUILD_WORKERS: 6
           NEXT_SKIP_TYPECHECK: "1"
+          ONCO_STAGE_API_OUT: "1"
       - uses: ./.github/actions/eval-receipts
         if: always()
         continue-on-error: true

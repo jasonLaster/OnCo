@@ -115,8 +115,9 @@ async function main() {
   mkdirSync(apiOut, { recursive: true });
 
   // 3. Heavy + light generators in one bounded-memory scheduler:
-  //    Each heavy task counts as 2 memory units (3–5 GiB RSS), each light task as 1 unit (1.5–2.5 GiB RSS).
-  //    Budget = 4 units => at most 2 heavy tasks at once (~7.5 GiB peak), or 1 heavy + 2 light (~7 GiB), or 3–4 light (~6 GiB).
+  //    Each heavy task counts as 2 memory units (~3–4 GiB RSS), each light task as 1 unit (~1.5–2 GiB RSS).
+  //    Budget = 5 units, max 4 concurrent => up to 2 heavy + 1 light (~9.5 GiB), 1 heavy + 3 light (~9.5 GiB),
+  //    or 4 light (~7.5 GiB), keeping all 4 CI vCPUs busy without exceeding the 16 GiB runner.
   interface WeightedTask extends Task {
     weight: number;
   }
@@ -126,15 +127,15 @@ async function main() {
     { name: "build-lineage-api", script: "build-lineage-api.ts", weight: 2 },
     { name: "build-ask-reasoning", script: "build-ask-reasoning.ts", weight: 1 },
     { name: "build-context", script: "build-context.ts", weight: 1 },
-    { name: "embed", script: "embed.ts", weight: 1 },
     { name: "build-similar", script: "build-similar.ts", weight: 1 },
+    { name: "embed", script: "embed.ts", weight: 1 },
     { name: "build-ask", script: "build-ask.ts", weight: 1 },
     { name: "build-triples", script: "build-triples.ts", weight: 1 },
     { name: "freshness", script: "freshness.ts", weight: 1 },
     { name: "build-openapi", script: "build-openapi.ts", weight: 1 },
     { name: "newsletter", script: "newsletter.ts", weight: 1 },
   ];
-  await runWeightedPool(tasks, 4, 3);
+  await runWeightedPool(tasks, 5, 4);
 
   console.log(`build:api: all generators finished in ${((performance.now() - totalStart) / 1000).toFixed(1)}s`);
 }

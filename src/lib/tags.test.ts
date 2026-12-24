@@ -4,7 +4,7 @@ import { allTags, NO_DESCRIPTION, publicTags, relatedTags, TAG_DESCRIPTIONS, tag
 import { entityYear, TAG_COLUMNS, TAG_FACETS, taggedRows, tagTables } from "./tables/tagged";
 import { hasVisual } from "./row-visual";
 import { KIND_PAGE } from "./static-tables";
-import { generateStaticParams } from "@/app/tagged/[tag]/page";
+import { generateStaticParams } from "@/app/(f-export)/tagged/[tag]/page";
 
 /**
  * Every reader-facing tag has a page at /tagged/<slug>/ (src/app/tagged/[tag]/page.tsx). The slug is the URL-safe

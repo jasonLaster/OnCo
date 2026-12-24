@@ -41,7 +41,7 @@
     "mirror:verify": "bun run packages/convex-mirror/src/mirror.ts verify",
     "convex:materialize": "tsx packages/convex-mirror/src/edition-cutover.ts materialize && tsx packages/convex-mirror/src/site-materialize.ts materialize",
     "dev": "npm run convex:materialize && npm run build:api && next dev",
-    "build": "npm run convex:materialize && npm run build:api && tsx scripts/write-build-id.ts && next build",
+    "build": "npm run convex:materialize && npm run build:api && tsx scripts/write-build-id.ts && tsx scripts/stage-api-out.ts pre && next build && tsx scripts/stage-api-out.ts post",
     "build:api": "npm run convex:materialize && tsx scripts/build-api-all.ts",
     "validate": "npm run convex:materialize && tsx scripts/validate.ts",
     "test": "vitest run",

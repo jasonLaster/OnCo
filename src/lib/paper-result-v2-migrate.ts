@@ -561,7 +561,7 @@ export function canonicalEndpoint(label: string): Canonical | undefined {
 // One result
 
 type Clinical = V1<"observed-proportion"> | V1<"reported-percentage"> | V1<"model-estimated-proportion"> | V1<"landmark-rate">
-  | V1<"median-time-to-event"> | V1<"relative-effect"> | V1<"comparison-test"> | V1<"interaction-test"> | V1<"continuous-summary">
+  | V1<"median-time-to-event"> | V1<"relative-effect"> | V1<"risk-difference"> | V1<"comparison-test"> | V1<"interaction-test"> | V1<"continuous-summary">
   | V1<"categorical-distribution"> | V1<"dose-escalation"> | V1<"score-difference"> | V1<"duration-bound"> | V1<"event-count">
   | V1<"relative-change"> | V1<"stated-comparison"> | V1<"effect-modification-claim"> | V1<"restricted-mean-time"> | V1<"standardised-ratio">
   | V1<"incidence-rate"> | V1<"number-needed">;
@@ -619,6 +619,7 @@ function common(r: PaperResult, reg: Registries) {
     source: anchor(r.source),
     context: "context" in r && r.context ? anchor(r.context) : undefined,
     contextHeader: r.contextHeader && { table: r.contextHeader.location, text: r.contextHeader.text },
+    trust: r.trust,
     conflict,
   };
 }
@@ -831,6 +832,14 @@ export function convertResult(r: PaperResult, reg: Registries): ResultBody {
           posterior: r.posteriorProbability && { statement: r.posteriorProbability.statement, probability: probabilityQ(r.posteriorProbability.probability)! },
           hazards: r.hazards,
           effectTime: r.effectTime && ("at" in r.effectTime ? { at: durationQ(r.effectTime.at)! } : { from: durationQ(r.effectTime.from), until: durationQ(r.effectTime.until) }),
+        };
+      case "risk-difference":
+        return {
+          kind: "contrast", statistic: "risk-difference", ...c, endpoint: clinicalEndpoint(r),
+          group: g(r.group), reference: g(r.referenceGroup),
+          statedDirection: r.direction, adjustment: adjustment(r.adjustment, r.model, ccAdjustment),
+          estimate: { scale: "percentage-points", value: r.percentagePoints, intervals: intervals(ci(r.confidenceInterval), oneSided(r.confidenceBound), ci(r.credibleInterval, "credible")) },
+          posterior: r.posteriorProbability && { statement: r.posteriorProbability.statement, probability: probabilityQ(r.posteriorProbability.probability)! },
         };
       case "score-difference":
         return {

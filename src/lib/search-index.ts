@@ -64,7 +64,7 @@ function pageDocs(): SearchDoc[] {
 function brandNames(e: object): string[] {
   const brand = (e as { brand?: unknown }).brand;
   if (typeof brand !== "string" || !brand.trim()) return [];
-  return brand.split(/\s*[/,;]\s*/).map((b) => b.replace(/\s*\([^)]*\)\s*/g, " ").trim()).filter(Boolean);
+  return brand.replace(/\s*\([^)]*\)\s*/g, " ").split(/\s*[/,;]\s*/).map((b) => b.trim()).filter(Boolean);
 }
 
 const nonEmpty = (list: string[]): string[] | undefined => (list.length ? list : undefined);

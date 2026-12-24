@@ -412,7 +412,7 @@ export function asksForFigure(question: string): boolean {
  * comparison of survival or mortality; how often something happens, or how common it is, is a rate or a proportion.
  * Other questions prefer no kind.
  */
-const EFFECT_KINDS = ["relative-effect", "median-time-to-event", "landmark-rate", "restricted-mean-time", "comparison-test", "relative-change", "score-difference", "stated-comparison"];
+const EFFECT_KINDS = ["relative-effect", "risk-difference", "median-time-to-event", "landmark-rate", "restricted-mean-time", "comparison-test", "relative-change", "score-difference", "stated-comparison"];
 const RATE_KINDS = ["incidence-rate", "observed-proportion", "reported-percentage", "landmark-rate", "standardised-ratio", "model-estimated-proportion", "event-count"];
 export function resultKindsAsked(question: string): string[] {
   if (asksForSafety(question)) return ["observed-proportion", "reported-percentage", "event-count", "adverse-event-table"];

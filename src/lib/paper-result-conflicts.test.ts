@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { reviewResultNumbers } from "./paper-result";
+import { PaperResultSchema, reviewResultNumbers } from "./paper-result";
+import { migratePaper, uncovered } from "./paper-result-v2-migrate";
 
 const conflicts = (over: Record<string, unknown>) => reviewResultNumbers({
   kind: "observed-proportion", id: "x", cohort: "c", endpoint: "Response", endpointType: "clinical", population: "p",
@@ -26,5 +27,36 @@ describe("paper result conflict rules", () => {
       source: { section: "full-text", url: "https://example.org", location: "Results", text: "No grade 4/5 events occurred." } });
     expect(row(3, 3)).toEqual([]);
     expect(row(4, 5)).toContain("adverseEventGrade: expected grade 3");
+  });
+
+  it("does not demand a single row-level grade when groups separate multiple grade bands", () => {
+    expect(conflicts({
+      endpointType: "safety",
+      endpoint: "Haematological adverse events - Anaemia (Grade 1–2 and Grade 3–4)",
+      groups: [
+        { group: "Drug / Grade 1–2", numerator: 5, denominator: 10 },
+        { group: "Drug / Grade 3–4", numerator: 2, denominator: 10 },
+      ],
+      source: { section: "full-text", url: "https://example.org", location: "Table 2", text: "Anaemia Grade 1–2 5/10, Grade 3–4 2/10." },
+    })).toEqual([]);
+  });
+
+  it("supports standalone risk-difference results and carries trust through v2 migration", () => {
+    const rd = PaperResultSchema.parse({
+      kind: "risk-difference",
+      id: "rd-test",
+      endpoint: "Deaths at 5 years",
+      population: "ITT",
+      groupBasis: "assigned-treatment",
+      group: "Arm A",
+      referenceGroup: "Arm B",
+      percentagePoints: -5.1,
+      confidenceInterval: { levelPercent: 95, lower: -10, upper: -0.2 },
+      trust: "quoted",
+      source: { section: "full-text", text: "Absolute risk difference -5.1 (-10 to -0.2)." },
+    });
+    const doc = migratePaper([rd]);
+    expect(doc.results[0]).toMatchObject({ kind: "contrast", statistic: "risk-difference", trust: "quoted" });
+    expect(uncovered(rd, doc.results[0]!, doc)).toEqual([]);
   });
 });

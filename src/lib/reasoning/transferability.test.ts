@@ -103,10 +103,13 @@ describe("advisory transferability on both sides of the decision", () => {
       { claim: CARRIES, assumption: "dfs-benefit-points-to-survival", status: "unchallenged", failsTo: "source-does-not-apply" },
     ] });
     expect(cap.transferability.against).toContainEqual({ claim: "capecitabine-plus-pembrolizumab-toxicity", kind: "direct" });
-    expect(cap).toMatchObject({ verdict: "contested", dominatedBy: [] });
+    // Owner 23 Dec 2026 side-effect verdict rule + Edition 70 burden-limiting safetyProfile on
+    // capecitabine-plus-pembrolizumab-toxicity: discomfort/burden-limiting toxicity stays advisory rather than
+    // contesting benefit, so the option's verdict is "uncertain" (from the open extrapolation defeater).
+    expect(cap).toMatchObject({ verdict: "uncertain", dominatedBy: [] });
     expect(comparison.ranking.slice(0, 2)).toEqual(["opt-tnbc-adjuvant-pembrolizumab", option]);
     const board = compareOptionsForBoard(g, model, RESIDUAL_AFTER_IO_NO_BRCA);
-    expect(board.options.find(o => o.id === option)).toMatchObject({ transferability: cap.transferability, verdict: "contested", dominatedBy: [] });
+    expect(board.options.find(o => o.id === option)).toMatchObject({ transferability: cap.transferability, verdict: "uncertain", dominatedBy: [] });
     expect(board.strata[0]).toContain(option);
   });
 

@@ -162,7 +162,7 @@ export const RESULT_ENUMS: readonly SchemaEnumGroup[] = [
     title: "PaperResult kinds",
     source: "src/lib/paper-result.ts",
     description: "Statistical shapes a quoted paper result can take.",
-    values: ["observed-proportion","reported-percentage","model-estimated-proportion","landmark-rate","median-time-to-event","restricted-mean-time","relative-effect","standardised-ratio","comparison-test","interaction-test","continuous-summary","correlation","diagnostic-accuracy","model-discrimination","model-calibration","adverse-event-table","categorical-distribution","dose-response","analytical-detection","qualitative-assay","dose-escalation","score-difference","duration-bound","event-count","incidence-rate","number-needed","feature-importance","differential-expression","pathway-enrichment","relative-change","pharmacokinetics","stated-comparison","effect-modification-claim"],
+    values: ["observed-proportion","reported-percentage","model-estimated-proportion","landmark-rate","median-time-to-event","restricted-mean-time","relative-effect","risk-difference","standardised-ratio","comparison-test","interaction-test","continuous-summary","correlation","diagnostic-accuracy","model-discrimination","model-calibration","adverse-event-table","categorical-distribution","dose-response","analytical-detection","qualitative-assay","dose-escalation","score-difference","duration-bound","event-count","incidence-rate","number-needed","feature-importance","differential-expression","pathway-enrichment","relative-change","pharmacokinetics","stated-comparison","effect-modification-claim"],
   },
   {
     id: "time-origins",

@@ -346,6 +346,9 @@ export function formatResult(r: PaperResult): string | undefined {
   } else if (r.kind === "relative-change") {
     const bound = r.relation && r.relation !== "equal" ? operators[r.relation] + " " : "";
     values = [`${r.group} versus ${r.comparator}, ${bound}${printed(r.value)}${r.scale === "percent-change" ? "%" : "-fold"} ${r.direction}${interval(r.confidenceInterval)}`];
+  } else if (r.kind === "risk-difference") {
+    const delta = [printed(r.percentagePoints) + " percentage points", r.direction].filter(Boolean).join(" ");
+    values = [`${r.group} versus ${r.referenceGroup}, risk difference ${delta}${interval(r.confidenceInterval)}`];
   } else if (r.kind === "score-difference") {
     endpoint += ", " + [r.instrument, r.timepoint].filter(Boolean).join(", ");
     const delta = [printed(r.difference), r.measureUnit, r.direction].filter(Boolean).join(" ");

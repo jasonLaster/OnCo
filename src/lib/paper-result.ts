@@ -784,6 +784,33 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => r.effectTime === undefined || r.hazards !== "proportional", "Under proportional hazards one ratio holds throughout follow-up, so it has no time of its own")
     .refine(r => r.effectTime !== undefined || r.measure !== "hazard-ratio" || !timeVaryingRatioModel(r.model?.name),
       "A hazard ratio from a model whose ratio changes over time needs the time or period it belongs to (effectTime)"),
+  /**
+   * An absolute risk difference or absolute risk reduction between two groups, printed in percentage points without
+   * per-group proportions (or reported separately from them). Kept apart from `relative-effect`, which holds ratios
+   * centered at 1 and cannot represent signed absolute differences.
+   */
+  z.strictObject({
+    kind: z.literal("risk-difference"),
+    ...clinical,
+    hypothesisTest: intervalHypothesisTest.optional(),
+    group: label,
+    referenceGroup: label,
+    /** Which group fared better or how the difference was subtracted ("SWETZ minus LLETZ-cone"), as printed. */
+    direction: label.optional(),
+    adjustment: z.enum(["adjusted", "unadjusted"]).optional(),
+    model: regressionModel.optional(),
+    /** Absolute difference in percentage points (signed: negative, zero, or positive as printed). */
+    percentagePoints: z.number(),
+    confidenceInterval: numericInterval.optional(),
+    confidenceBound: confidenceBound.optional(),
+    credibleInterval: numericInterval.optional(),
+    posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
+  })
+    .refine(r => r.groupBasis !== "single-group", "A risk difference compares two groups")
+    .refine(r => r.confidenceInterval || r.confidenceBound || r.credibleInterval || r.hypothesisTest,
+      "A risk difference needs a confidence or credible interval, a one-sided bound, or a hypothesis test")
+    .refine(r => !(r.confidenceInterval && r.confidenceBound), "Give a two-sided interval or a one-sided bound, not both")
+    .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted risk difference has no covariates"),
   /** A cohort's observed deaths or diagnoses divided by the expected count from a standard population. */
   z.strictObject({
     kind: z.literal("standardised-ratio"),
@@ -1613,13 +1640,22 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
     if (single && (result.adverseEventGrade?.minimum !== Number(single[1]) || result.adverseEventGrade?.maximum !== Number(single[1]))) {
       conflicts.push("adverseEventGrade: expected grade " + single[1]);
     }
-    const stated = single ? null : range.exec(result.source.text);
-    const named = range.exec(result.endpoint);
-    const direct = /^(?:treatment-related )?adverse events?$/i.test(result.endpoint) &&
-      /^(?:maximum )?grades?\s*[1-5]\s*(?:or|to|[-–/])\s*[1-5]\s+(?:treatment-related )?adverse events?\b/i.test(result.source.text);
-    if (stated && (direct || (named && named[1] === stated[1] && named[2] === stated[2])) &&
-      (result.adverseEventGrade?.minimum !== Number(stated[1]) || (result.adverseEventGrade?.maximum ?? 5) !== Number(stated[2]))) {
-      conflicts.push("adverseEventGrade: expected " + stated[0]);
+    // Rows that report separate grade bands across their groups (e.g., Grade 1–2 and Grade 3–4 columns) have no
+    // single row-level adverseEventGrade.
+    const groupGradeLabels = new Set(
+      ("groups" in result && Array.isArray(result.groups) ? result.groups : [])
+        .map(g => (g.group.match(/\b(?:all\s+grades|grades?\s*[1-5](?:\s*(?:or|to|[-–/])\s*[1-5])?)\b/i) ?? [""])[0].toLowerCase())
+        .filter(Boolean),
+    );
+    if (!single && groupGradeLabels.size < 2) {
+      const stated = range.exec(result.source.text);
+      const named = range.exec(result.endpoint);
+      const direct = /^(?:treatment-related )?adverse events?$/i.test(result.endpoint) &&
+        /^(?:maximum )?grades?\s*[1-5]\s*(?:or|to|[-–/])\s*[1-5]\s+(?:treatment-related )?adverse events?\b/i.test(result.source.text);
+      if (stated && (direct || (named && named[1] === stated[1] && named[2] === stated[2])) &&
+        (result.adverseEventGrade?.minimum !== Number(stated[1]) || (result.adverseEventGrade?.maximum ?? 5) !== Number(stated[2]))) {
+        conflicts.push("adverseEventGrade: expected " + stated[0]);
+      }
     }
   }
   if ("analysisSet" in result && result.analysisSet && "population" in result) {

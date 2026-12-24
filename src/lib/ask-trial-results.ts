@@ -72,14 +72,14 @@ function clinicalFigures(question: string, reports: AskEntityRecord[], trialName
     const titleTime = duration(e.name);
     const rows: readonly PaperResult[] = e.reportedResults ?? [];
     return rows.flatMap(r => {
-      if (r.kind !== "event-count" && r.kind !== "continuous-summary" && r.kind !== "score-difference" && r.kind !== "observed-proportion" && r.kind !== "reported-percentage" && r.kind !== "median-time-to-event" && r.kind !== "landmark-rate" && r.kind !== "relative-effect") return [];
+      if (r.kind !== "event-count" && r.kind !== "continuous-summary" && r.kind !== "score-difference" && r.kind !== "risk-difference" && r.kind !== "observed-proportion" && r.kind !== "reported-percentage" && r.kind !== "median-time-to-event" && r.kind !== "landmark-rate" && r.kind !== "relative-effect") return [];
       if (!endpointMatches(question, r.endpoint)) return [];
       // Count and proportion rows about adverse events are selected above, with
       // grade and attribution checks. Other measures (including time to decline)
       // still compete on their own endpoint, even in a safety analysis set.
       const safetyRow = r.endpointType === "safety" || r.analysisSet === "safety";
       if (isSafetyCount(r)) return [];
-      const groups = r.kind === "relative-effect" || r.kind === "score-difference" ? [r.group, r.referenceGroup] : r.groups?.map(g => g.group) ?? [];
+      const groups = r.kind === "relative-effect" || r.kind === "score-difference" || r.kind === "risk-difference" ? [r.group, r.referenceGroup] : r.groups?.map(g => g.group) ?? [];
       const labels = new Set(tokenize(groups.join(" ")));
       if ((safety || safetyRow) && !specificEndpointHits(tokens, r.endpoint).some(w => !labels.has(w)) &&
           !match(r.endpoint).some(w => /^(?:response|survival|preservation)$/.test(w))) return [];

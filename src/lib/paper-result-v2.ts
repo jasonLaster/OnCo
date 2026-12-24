@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  ANALYSIS_UNITS, ASSESSMENT_READERS, GROUP_BASES, INTERVAL_SCALES, SPATIAL_COMPARTMENTS, TIME_ORIGINS, numericText,
+  ANALYSIS_UNITS, ASSESSMENT_READERS, GROUP_BASES, INTERVAL_SCALES, ResultTrustSchema, SPATIAL_COMPARTMENTS, TIME_ORIGINS, numericText,
 } from "./paper-result";
 
 /**
@@ -425,6 +425,8 @@ const core = {
   /** A second verbatim span for numbers that describe the analysis: follow-up, doses, how many tests were run. */
   context: AnchorSchema.optional(),
   contextHeader: contextHeader.optional(),
+  /** Optional trust tier carried from version 1 (`checked`, `quoted`, `inferred`, `rejected`). */
+  trust: ResultTrustSchema.optional(),
   /** Where the same publication prints a different value for this result. Its numbers are not checked. */
   conflict: z.strictObject({ anchor: AnchorSchema, note: label }).optional(),
 };
@@ -460,7 +462,7 @@ export const STATISTICS = {
     "pharmacokinetic-time-course", "absorbed-dose", "restricted-mean-time", "incidence-rate",
   ],
   contrast: [
-    "hazard-ratio", "odds-ratio", "risk-ratio", "rate-ratio", "standardised-mortality-ratio", "standardised-incidence-ratio",
+    "hazard-ratio", "odds-ratio", "risk-ratio", "rate-ratio", "risk-difference", "standardised-mortality-ratio", "standardised-incidence-ratio",
     "score-difference", "fold-change", "percent-change", "difference", "number-needed",
   ],
   test: ["comparison", "interaction"],
@@ -550,6 +552,7 @@ const ContrastSchema = z.strictObject({
   method: label.optional(),
   eventsPrevented: count.optional(),
 }).refine(r => r.statistic !== "score-difference" || r.basis !== "single-group", "A score difference compares groups")
+  .refine(r => r.statistic !== "risk-difference" || (r.basis !== "single-group" && r.group !== undefined && r.reference !== undefined), "A risk difference compares two groups")
   .refine(r => !RATIO_STATISTICS.has(r.statistic) || r.estimate.intervals !== undefined || r.test !== undefined, "A ratio needs an interval or a test")
   .refine(r => !RATIO_STATISTICS.has(r.statistic) || (r.perUnit === undefined) === (r.group !== undefined && r.reference !== undefined),
     "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")

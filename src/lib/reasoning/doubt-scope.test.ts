@@ -190,8 +190,21 @@ describe("Q3 doubt-scope (appliesWhen)", () => {
     const model = decisionModels.find(m => m.id === "pleural-mesothelioma-decision");
     expect(model).toBeDefined();
 
-    // Baseline (Edition 64 without appliesWhen): uncertain, blocked by meso-confirm-prior
-    const baselineGraph = argumentGraph();
+    // Baseline without appliesWhen on meso-confirm-prior: uncertain, blocked by meso-confirm-prior
+    const liveGraph = argumentGraph();
+    const baselineData: ArgumentData = {
+      claims: [...liveGraph.claims.values()],
+      defeaters: liveGraph.defeaters.map(d => {
+        if (d.id !== "meso-confirm-prior") return d;
+        const { appliesWhen: _stripped, ...rest } = d;
+        return rest;
+      }),
+      bindings: [...liveGraph.bindings.values()],
+      cohorts: [...liveGraph.cohorts.values()],
+      consumers: liveGraph.consumers,
+      inputs: liveGraph.inputs,
+    };
+    const baselineGraph = new ArgumentGraph(baselineData, liveGraph.results, { cancerParents: liveGraph.cancerParents });
     const mesoSalvage = model!.options.find(o => o.id === "meso-salvage")!;
     const branch = Array.isArray(mesoSalvage.appliesTo) ? mesoSalvage.appliesTo[0]! : mesoSalvage.appliesTo;
     const naivePatient = { ...branch, mesoCheckpointHistory: ["naive"] as const };
@@ -199,6 +212,11 @@ describe("Q3 doubt-scope (appliesWhen)", () => {
     const baselineOpt = compareOptions(baselineGraph, model!, naivePatient).options.find(o => o.id === "meso-salvage")!;
     expect(baselineOpt.verdict).toBe("uncertain");
     expect(baselineOpt.openDefeaters).toEqual(["meso-confirm-prior"]);
+
+    // Live graph (Edition 65+) already carries checked appliesWhen on meso-confirm-prior:
+    const liveNaiveOpt = compareOptions(liveGraph, model!, naivePatient).options.find(o => o.id === "meso-salvage")!;
+    expect(liveNaiveOpt.verdict).toBe("supported");
+    expect(liveNaiveOpt.setAsideDoubts.map(d => d.id)).toContain("meso-confirm-prior");
 
     // With checked appliesWhen attached to meso-confirm-prior: flips uncertain -> supported
     const overlaidData: ArgumentData = {
@@ -255,9 +273,13 @@ describe("Q3 doubt-scope (appliesWhen)", () => {
       cllPriorTargeted: ["targeted-therapy-naive"],
     }).options.find(o => o.id === "cll-zanubrutinib-relapsed")!;
     expect(naiveOpt.openDefeaters).not.toContain("cll-alpine-venetoclax-exposed");
-    expect(naiveOpt.setAsideDoubts.map(d => d.id)).toEqual(["cll-alpine-venetoclax-exposed"]);
-    expect(naiveOpt.setAsideDoubts[0]!.reason).toContain("prior targeted therapy");
-    expect(naiveOpt.setAsideDoubts[0]!.reason).toContain("targeted therapy naive");
+    expect(naiveOpt.setAsideDoubts.map(d => d.id)).toEqual([
+      "cll-alpine-venetoclax-exposed",
+      "cll-alpine-cardiac-venetoclax-exposed",
+    ]);
+    const venDoubt = naiveOpt.setAsideDoubts.find(d => d.id === "cll-alpine-venetoclax-exposed")!;
+    expect(venDoubt.reason).toContain("prior targeted therapy");
+    expect(venDoubt.reason).toContain("targeted therapy naive");
 
     // When cllPriorTargeted is omitted (unknown), cll-alpine-venetoclax-exposed still blocks
     const unknownOpt = compareOptions(q3Graph, model!, {

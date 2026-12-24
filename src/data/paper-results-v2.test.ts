@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { PaperResultSchema, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { isReasoningEligibleResult, PaperResultSchema, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import { isContentId, resultNumbersV2 } from "@/lib/paper-result-v2";
 import { misplaced, resultIds, uncovered } from "@/lib/paper-result-v2-migrate";
 import { readReviews } from "../../scripts/migrate-paper-results-v2";
@@ -16,10 +16,11 @@ const { paperResults } = await import("@/data/paper-results");
 const v2 = paperResultsV2();
 const cited = citableResults();
 
-/** The version 1 rule `citableResults()` followed before it read version 2: every result with a name, by name. */
+/** The version 1 rule `citableResults()` followed before it read version 2: every reasoning-eligible result with a name, by name. */
 function citableV1() {
   const out = new Map<string, { pmid: string; result: PaperResult }>();
   for (const [pmid, results] of Object.entries(paperResults)) for (const result of results) {
+    if (!isReasoningEligibleResult(result)) continue;
     const rid = "id" in result ? result.id : undefined;
     if (!rid) continue;
     if (out.has(rid)) throw new Error(`Result id ${rid} is used by ${out.get(rid)!.pmid} and ${pmid}`);

@@ -227,7 +227,15 @@ export type Rankable = { kind: string; name: string; aka?: string | string[]; sc
  * paper whose whole title is "Breast cancer" (see ALLOWED_AMBIGUOUS in scripts/search-health-lib.ts).
  */
 export function rankHits<T extends Rankable>(hits: readonly T[], query: string): T[] {
-  const scored = hits.map((h, i) => { const b = nameBoost(query, h.name, h.aka); return { h: { ...h, score: h.score * tierWeightFor(h.kind, b) * b }, i, exact: b === NAME_BOOST.exact && normaliseName(h.name) === normaliseName(query) }; });
+  const scored = hits.map((h, i) => {
+    const b = nameBoost(query, h.name, h.aka);
+    // A reader typing a drug's exact brand name ("herceptin", "keytruda") means that drug, not a trial whose
+    // title mentions the brand name in parentheses. Restrict alias-exact lifting to drugs so tier-5 journal
+    // aliases ("Breast" for The Breast) stay governed by kind tier.
+    const exact = (b === NAME_BOOST.exact && normaliseName(h.name) === normaliseName(query))
+      || (h.kind === "drug" && b === NAME_BOOST.aliasExact);
+    return { h: { ...h, score: h.score * tierWeightFor(h.kind, b) * b }, i, exact };
+  });
   if (scored.some((x) => x.exact)) {
     let best = 0, bestNotCancer = 0;
     for (const x of scored) if (!x.exact) { best = Math.max(best, x.h.score); if (tierOf(x.h.kind) !== 1) bestNotCancer = Math.max(bestNotCancer, x.h.score); }

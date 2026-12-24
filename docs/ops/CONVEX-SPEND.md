@@ -99,8 +99,9 @@ and 16.8 MB of `explorer:getEntity` in 22 minutes (about 1.16 GB an hour). The s
 ExaSearchBot with 429 before reading Convex, and `robots.txt` disallows both. Later on 23 December (2:00 to 4:52 PM PT),
 ExaSearchBot bypassed the user-agent block by rotating proxies on EGIHosting (`172.120.120.0/24`) and Leaseweb USA
 (`45.81.149.0/24`) with spoofed Chrome user agents (initially matching its `t13d1011h2_61a7ad8aa9b6_f9531d972513` JA4
-fingerprint, then falling back to macOS/Linux Chrome on 403). Vercel WAF (active v10) denies `GPTBot` and `ExaSearchBot`
-user agents, Exa's `t13d1011h2_61a7ad8aa9b6_f9531d972513` JA4 fingerprint, and both proxy `/24` subnets on `onco-explorer`,
-while keeping managed Bot Protection in `log` mode so plain non-browser clients (`/`, `/skill.md`, `/trials`, `/entities/*`,
-`/mcp`) receive HTTP 200 without interstitial challenges. To check who is crawling:
+fingerprint, then falling back to macOS/Linux Chrome on 403). Vercel WAF (active v11) denies `GPTBot` and `ExaSearchBot`
+user agents, Exa's `t13d1011h2_61a7ad8aa9b6_f9531d972513` JA4 fingerprint, proxy `/24` subnets (`172.120.120.0/24`,
+`166.88.58.0/24`, `45.81.149.0/24`), and both abusive proxy ASNs (`AS18779` EGIHosting and `AS395954` Leaseweb USA) on
+`onco-explorer`, while keeping managed Bot Protection in `log` mode so plain non-browser clients (`/`, `/skill.md`,
+`/trials`, `/entities/*`, `/mcp`) receive HTTP 200 without interstitial challenges. To check who is crawling:
 `vercel --scope jlasters-projects logs requests --project onco-explorer --since 20m --limit 2000 --json`.

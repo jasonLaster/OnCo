@@ -1,214 +1,160 @@
-export const REASONING_FOUNDATIONS_EDITIONS_73_BODY = `In [Part 1](/blog/claude-conjecture-lean-refutation-audit), we borrowed the refutation structure of \`claude-conjecture-01\` to add a deterministic contradiction audit to OnCo's reasoning kernel. In [Part 2](/blog/schema-v3-backfill-and-lean-certificates), we unified the corpus under Schema v3, ran the first paper backfills and scripted trial specs, and shipped advisory Lean 4 argument certificates across all 77 decision models.
+export const REASONING_FOUNDATIONS_EDITIONS_73_BODY = `In [Part 1](/blog/claude-conjecture-lean-refutation-audit), we asked whether a clinical claim had ever been challenged. In [Part 2](/blog/schema-v3-backfill-and-lean-certificates), we gave OnCo's evidence one typed shape under Schema v3 and shipped advisory Lean 4 certificates.
 
-Over the next two days (from Edition 59 to Edition 73), we pushed that architecture from isolated prototypes into live clinical reasoning and full-text ingestion, while enforcing a hard **2% serious-error (P1) stop rule** on every extracted class. When a class passed independent blind audit at or below 2% serious errors, it earned \`checked\` status and could enter live eligibility, tolerability, or Lean verification. When a class missed 2%, it stayed \`quoted\` (display-only, with audited errors removed) and never drove a verdict.
+Part 3 asks a harder question: **given a patient's notes, can the engine notice the one line that changes what a trial can tell them?**
 
-Here is what changed since Part 2, what passed, and what missed the bar:
+Sometimes, yes. Here are the catches, and the misses beside them.
 
-1. **Schema v3 backfill closed:** all 7,287 trials read and audited (7,113 specs live), a rendering audit caught 144 contradictory section chips, and refutation search waves stopped after failing the 2% bar (8.3% serious errors).
-2. **Reasoning foundations live:** answerable \`checked\` trial entry rules jumped from 460 to 3,935 of 4,355, checked exclusions now appear on Explorer option cards, five in-situ/precursor diagnoses explicitly exclude invasive and metastatic options, and orthogonal safety profiles cut \`unmeasured\` tolerability branches from 858 to 533.
-3. **Translation claims core finish line met:** 1,144 translation claims across all 72 slices with zero unbridged absences, zero open enrolment-envelope hotspots, and zero open competing option pairs through the Edition 73 census.
-4. **Editions 60 to 73:** full-text ingestion grew the corpus from 93,804 to 121,099 paper results, deterministic trial-link audits repaired wrong and missed registry links across both new and older papers, and image-only \`<graphic>\` tables reached 0.00% serious errors on fresh tables.
-5. **What missed the 2% bar:** overnight full-text result batches (4.33%, 2.21%, and 5.10% serious errors, published as \`quoted\`), option-limit source attribution (3.50% to 18.18% across all three classes, 0 promoted to \`checked\`), free-text trial entry rules (3.56% and 2.61%), and refutation search rows (8.3%).
-6. **Schema v4 and Lean 4 checks:** Edition 59 advisory argument certificates (R1 to R11) completed their planned exploration, and a standalone Lean 4.37.1 patient-eligibility checker graduated from Part 2's 16,896-case scratch probe to over one million zero-mismatch differential checks against TypeScript.
+Two disclosures belong at the top:
 
----
+- **Fictional patients, real trials, real registry sentences.** All 21 development charts used to test the engine are fictional clinical scenarios written to stress-test edge cases, evaluated against real published trials and verbatim ClinicalTrials.gov eligibility rules.
+- **Engine vs. public site.** Chart-note parsing currently runs only in our evaluation and certificate code. On the public Explorer, caveats come from "Tailor to situation" answers and static trial exclusions rather than uploaded notes. Where this post says "the engine caught," that is what ran.
 
-## 1. The Trust Boundary: \`checked\` vs. \`quoted\`
+Every new extraction class in this cycle faced a hard **2% serious-error (P1) stop rule**. Classes that passed independent blind audit at or below 2% earned \`checked\` status and could enter live eligibility, tolerability, or Lean checks. Classes above 2% stayed \`quoted\` (display-only, never driving a verdict).
 
-Every new pipeline in this cycle followed one operational rule: **a model extraction is not trusted just because its quote appears verbatim in the source.**
+Measured across the 21 fictional charts (re-run on Edition 76 after our latest engine fixes):
 
-We separate four trust states across paper results, trial rules, safety profiles, and sidecar fields:
+- **Caveats raised on active or undetermined options:** rose from **7 to 14** unique \`chart x rule\` catches (16 \`chart x option x rule\` instances).
+- **Chart facts that change an answer:** **82 of 245** live facts on active/undetermined options (**128 of 245** including newly surfaced ruled-out reasons).
+- **The blunt scorecard (Edition 73 full read):** **42 faults** across the 21 charts (**6 wrong**, **17 missing**, **19 confusing**), with no option clearly applying on 8 of the 21 charts.
 
-- **\`checked\`:** every value is backed by a verbatim source quote (with SHA-256 hash) and its class passed an independent blind audit (Claude Sonnet 5.6 at medium effort) at or below **2.0% serious errors (P1)**. Only \`checked\` records can drive live eligibility, doubt scoping, tolerability verdicts, or Lean checks.
-- **\`quoted\`:** the verbatim quote exists in the source, and any audited P1 rows have been removed, but the class missed the 2% bar (or a stored quote omitted a material clause). \`quoted\` records may be shown on the Explorer with explicit labels for transparency and feedback, and **never feed grades, verdicts, eligibility, or Lean certificates**.
-- **\`inferred\`:** derived without a verbatim source statement (kept hidden or display-only, never applied to live reasoning).
-- **\`rejected\`:** flagged as a serious error by audit and excluded from live outputs.
-
-Keeping that boundary strict is why several large runs below shipped as \`quoted\` rather than \`checked\`.
+\`\`\`diagram:note-to-caveat
+\`\`\`
 
 ---
 
-## 2. Schema v3 Backfill: Closed Across All 7,287 Trials, With Three Held Classes
+## 1. One Line in a Scan Report: Liver Cancer (REFLECT and HIMALAYA)
 
-In Part 2, scripted trial protocol specs had paused partway through Wave 3 (1,130 of 7,287 trials read) and none were served to readers. Since then, we completed Waves 3, 4, and 5 across all **7,287 ordered trials** and closed the Schema v3 backfill workstream.
+In our lead fictional scenario, a patient with unresectable hepatocellular carcinoma had bleeding oesophageal varices four months ago. A CT addendum upgrades a branch clot to **main portal vein tumour thrombosis (VP4)**. Because of the prior bleed, the clinic proposes skipping bevacizumab and using tremelimumab plus durvalumab (STRIDE, from HIMALAYA) instead.
 
-| Wave | Trials inspected | Releasable specs | Code-copied P1 | Registry model P1 | Paper-quoted model P1 | Status |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| Wave 1 | 250 | 232 | 24/3,429 (0.70%) | 52/1,491 (3.49%, combined model pre-gate) | Held | Live (registry + code) |
-| Wave 2 | 500 | 464 | 70/6,775 (1.03%) | 68/2,644 (2.57%, combined model pre-gate) | Held | Live (registry + code) |
-| Wave 3 | 1,000 | 966 | 83/13,631 (0.61%) | 53/4,588 (1.16%) | 20/696 (2.87%) | Live (paper-quoted held) |
-| Wave 4 | 2,000 | 1,964 | 204/28,289 (0.72%) | 128/10,027 (1.28%) | None (no linked papers) | Live |
-| Wave 5 | 3,537 | 3,487 | 375/50,731 (0.74%) | 205/17,797 (1.15%) | None (no linked papers) | Live |
-| **Total** | **7,287** | **7,113** | **102,029 values** | **30,496 values** | **1,272 held** | **135 no source, 39 unlandable** |
+- **Before:** lenvatinib read \`supported\` with no caveat, and the proposed HIMALAYA option simply vanished from the output with no explanation.
+- **Now (Edition 76):** lenvatinib stays visible, with REFLECT's \`checked\` exclusion attached verbatim: *"Portal vein invasion at the main portal branch (Vp4)"* (\`reflect-reg-20\`, \`NCT01761266\`). Meanwhile, HIMALAYA (\`hcc-stride\`) no longer disappears silently: the engine surfaces **three traceable ruled-out reasons** (the recent GI bleeding mismatch, plus HIMALAYA's own \`checked\` exclusions for *"Main portal vein tumor thrombosis"*, \`himalaya-reg-8\`, and GI bleeding *"within 12 months"*, \`himalaya-reg-9\`, \`NCT03298451\`).
 
-All **7,113 releasable trial specs** are now live on Convex and browsable in the Explorer alongside 100 static paper-backfill shards (1,492 papers, 25,294 quoted entries, and 44,058 display-only inferred entries, served with zero extra Convex browse reads). Since Part 2, the committed sidecar directory in [\`src/data/v3-backfill\`](https://github.com/jasonLaster/OnCo/tree/main/src/data/v3-backfill) has also grown from 1,718 to **2,020 files** after adding 23 checked sidecars from the 25-paper pilot, 194 checked sidecars from Scale ingestion, and 85 checked sidecars from Overnight Batches 8 and 9. Ninety-two \`quoted\` sidecar files (45 from Scale Batch 4 and 47 from Overnight Batch 7) remain held outside that directory until the sidecar loader enforces a trust guard.
+![HIMALAYA checked exclusions on the live Explorer option card](/docs-diagrams/blog-part-3/himalaya-exclusions.png "HIMALAYA's own checked exclusions on the live Explorer card (Edition 76), quoted from NCT03298451. This describes who was studied, not who should be treated.")
 
-### What audits caught after extraction
+Why it matters: avoiding the bleeding drug does not mean the alternative trial studied someone with main portal vein invasion or a recent variceal bleed. Showing both the exclusion and the registry sentence lets a clinician and family see the gap immediately.
 
-Even when extracted fields pass audit, the renderer can still invert their meaning. A 150-item seeded rendering audit (\`render-audit-3\`) across Waves 2 to 5 initially **failed** at 4/150 serious errors (3/30 in the biomarker stratum). Two of those four errors came from [\`V3Facets.tsx\`](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-explorer/src/evidence/V3Facets.tsx) printing a contradictory \`[exclusion]\` section chip beside \`required positive\` biomarker gates. Fixing the chip logic removed **144 contradictory chips** across the corpus (57 biomarker gates and 87 therapy rules) and brought the audit to **2/150 (1.33% P1, pass)**.
-
-### What stayed held as display-only preview
-
-Two classes from the Schema v3 backfill track failed the 2% bar and were stopped rather than promoted:
-
-- **Paper-quoted trial-spec values (2.87% P1 in Wave 3):** corpus-wide re-gating stopped once Reasoning Foundations introduced a cleaner trial-entry rule format. The surviving **1,125 values across 625 trials** (with 30 audit-rejected P1s removed) are shown in the Explorer strictly as a labelled \`quoted\` research preview.
-- **Refutation search queue (8.3% P1 in Audit 3):** after running the 437-claim queue and repairing non-inferiority negations and own-trial pooling, a third independent 60-row audit still found **5/60 serious errors (8.3%)** against a bar allowing at most 1 in 60: three studies that did not actually test the claim's comparison, one factual error on the chemotherapy regimen, and one borderline row citing an interim overall-survival analysis superseded by mature data. Search waves were closed; the **738 surviving rows across 262 claims** (all audited P1s removed) appear on the Claims inspector only as a labelled research preview.
+**What it still misses:** VP4 reaches the rule through one hand-audited structured mapping rather than general radiology-report parsing.
 
 ---
 
-## 3. Reasoning Foundations: Answerable Rules, Checked Exclusions, and Safety Profiles
+## 2. Five More Signs of Life (and What Each Still Misses)
 
-The largest clinical reasoning shift since Part 2 came from the Reasoning Foundations workstream: moving from free-text caveats to one shared, typed criterion format ([src/lib/reasoning/criterion.ts](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/criterion.ts)) that both TypeScript and Lean evaluate with three-valued semantics (\`met\`, \`not-met\`, \`unknown\`).
+Every catch below uses a \`checked\` rule verified against its primary registry or trial source.
 
-### 3.1 Answerable trial entry rules (460 to 3,935 of 4,355)
+### Kidney cancer: relapse five months after adjuvant pembrolizumab
 
-We extracted whole entry rules across **446 decision-linked trials** (444 of 456 in-scope trials plus 2 extra; 12 in-scope trials had no registry record), yielding **8,922 rules**: **4,355 \`checked\`**, **4,454 \`quoted\`**, and **113 \`rejected\`**.
+Before these changes, all four first-line metastatic clear-cell renal options applied with zero caveats. After plumbing prior-treatment projection and fixing a drug-name mismatch on CLEAR (\`clear-reg-9\`, \`NCT02811861\` Exclusion 1), the engine catches **3 of 4**:
 
-| Scope | Total rules | \`checked\` | \`quoted\` | \`rejected\` | Classes passing 2% bar | Class held at \`quoted\` |
-| :--- | ---: | ---: | ---: | ---: | :--- | :--- |
-| Ring 1 (92 chart-linked trials) | 2,006 | 1,284 | 702 | 20 | 6 of 7 (0.00% serious after repair) | \`text\`: 20/562 (3.56%) |
-| Ring 2 (354 registry trials) | 6,916 | 3,071 | 3,752 | 93 | 6 of 7 (0.00% serious after repair) | \`text\`: 93/3,568 (2.61%) |
-| **Combined (446 trials)** | **8,922** | **4,355** | **4,454** | **113** | **compound, finding, number, treatment, dimension, window** | **\`text\` (remains display-only)** |
-
-Having 4,355 \`checked\` rules on disk did not automatically make them answerable: initially only **460 of 4,355** could fire against a patient situation, because numeric measurements, time windows, prior treatments, and clinical findings were not plumbed into evaluation and equivalent names did not match across trials.
-
-We solved this in two code steps ([src/lib/reasoning/canonical-vocab.ts](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/canonical-vocab.ts), [src/lib/reasoning/trial-eligibility.ts](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/trial-eligibility.ts)) while leaving every trial's original source words untouched:
-
-1. **Plumbing numbers, windows, and treatments:** lifted live-answerable \`checked\` rules from **460 to 2,026 of 4,355** (328 to 411 trials).
-2. **Audited canonical vocabulary:** deterministic unit normalisation cut distinct number keys from 624 to 385 (-38.3%) without conflating distinct scales (such as \`mg/dL\` vs. \`xULN\`). A blind audit of 581 proposed true-synonym aliases passed both classes (\`finding\` 4/372 = 1.08% serious; \`treatment\` 3/209 = 1.44% serious); all 7 flagged aliases were unmapped, leaving **368 finding aliases** and **206 treatment aliases** active. That lifted answerable \`checked\` rules to **3,935 of 4,355** across **422 trials**.
-
-Tested across **21 evaluable development charts** (of 22 audited charts; 1 excluded because no note confirmed invasive or in-situ cancer), rules answered rose from **29 to 53 of 3,554**, and failed-rule caveats rose from **7 to 13** (13 of 13 backed by \`checked\` rules and verbatim quotes). Crucially, under our caveat rule, **a failed trial entry criterion surfaces as a provenance-backed caveat and never removes the option**: across 662 checked chart-option evaluations, **0 options were removed** and **0 verdicts flipped**.
-
-### 3.2 Checked exclusions on Explorer cards and five in-situ diagnoses
-
-Two reader-facing exclusion upgrades landed directly from this work:
-
-- **Explorer option cards ("Would this trial have included you?"):** [\`DecisionReport.tsx\`](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-explorer/src/evidence/DecisionReport.tsx) now surfaces \`checked\` deciding exclusions from the supporting trials directly on decision option cards, with their verbatim registry quotes and provenance.
-- **In-situ and precursor subtype exclusions:** [\`excludesSubtype\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/eligibility.ts) (shared across server, browser, and Lean export) now blocks invasive and metastatic parent-cancer branches for five non-invasive or precursor diagnoses while keeping appropriate local management branches open:
-
-| Diagnosis | Parent cancer | Open branches before | Open branches after | Invasive/metastatic open after |
-| :--- | :--- | ---: | ---: | ---: |
-| Ductal carcinoma in situ (DCIS) | Breast cancer | 109 | 4 | 0 |
-| Lobular carcinoma in situ (LCIS) | Breast cancer | 109 | 0 | 0 |
-| Lung adenocarcinoma in situ / minimally invasive | NSCLC | 39 | 4 | 0 |
-| Pancreatic IPMN cystic precursors | Pancreatic | 18 | 0 | 0 |
-| Gallbladder carcinoma in situ and dysplasia | Gallbladder | 11 | 6 | 0 |
-
-### 3.3 Orthogonal safety profiles (tolerability separated from clinical benefit)
-
-Previously, an option backed by strong survival evidence could be marked \`contested\` solely because it also carried an adverse-event claim on \`argumentsAgainst\`. Readers could not tell whether experts disagreed about whether the treatment worked or were flagging side-effect burden.
-
-We separated **tolerability** from **clinical benefit** in [\`reasoner.ts\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/reasoner.ts) and Explorer cards, driven exclusively by \`checked\` safety profiles (four severity categories and four \`pricedInBenefit\` classes, plus verbatim discontinuation and dose-reduction rates and typed \`elevatedRiskWhen\` rules):
-
-- **Phase 1 (Edition 65, 119 safety claims on safety-only contested branches):** initial blind audit found **8/119 serious errors (6.72%)**. One targeted repair round and blind re-audit brought serious errors to **0/119 (0.00%)** across all four category classes and all four \`pricedInBenefit\` classes (**118 \`checked\`**, **1 held at \`quoted\`** because its stored quote omitted a fatal-toxicity sentence). Separating those 118 \`checked\` safety claims moved benefit verdicts across the 1,010 branches from **182 supported / 369 uncertain / 459 contested** to **197 supported / 465 uncertain / 348 contested**, while displaying tolerability side by side (including \`severe-organ-risk\` badges on newly benefit-supported options such as trastuzumab deruxtecan).
-- **Phase 2 (Edition 70, remaining 305 unprofiled safety claims):** initial blind audit found **9/305 serious errors (2.95%)**; one repair round and blind re-audit took all classes to **0/305 (0.00%)** (**301 \`checked\`**, **4 held at \`quoted\`** for material quote gaps). Promoting those 301 profiles cut \`unmeasured\` tolerability branches from **858 to 533** (-325; and among \`supported\` branches from 179 to 79), with **0 benefit verdict flips** and **0 ranking or dominance changes**.
-
-### 3.4 Typed open doubts (\`appliesWhen\`) and what missed the bar in option limits
-
-Two additional Foundations audits completed the picture:
-
-- **645 open doubts typed (passed):** auditing all 645 open claim-targeted doubts across 7 axes found **2/645 serious errors (0.31%)** before repair and **0/645 (0.00%)** after one repair round (7/7 classes passed). Thirty-one population doubts received \`checked\` \`appliesWhen\` rules: a doubt stops blocking only when checked patient facts positively contradict its scope, while \`unknown\` continues to block.
-- **974 option limits source-attributed (failed 2% bar, 0 promoted):** auditing 2,510 witness records covering all 974 distinct option limits found serious errors above 2% in every audited class: **\`stated\` 46/1,315 (3.50%)**, **\`narrower\` 16/307 (5.21%)**, and **\`wider\` 8/44 (18.18%)**. Under the stop rule, **0** records were promoted to \`checked\` (1,607 stay \`quoted\`, 833 \`inferred\`, 70 \`rejected\`).
-
----
-
-## 4. Translation Claims: Core Finish Line Met Through Edition 73
-
-In Part 1, translation waves were still working through enrolment-envelope hotspots (326 down to 160 open) and competing option pairs (657 down to 440 open). That workstream reached its core finish line at Edition 59 and stayed clean through the Edition 73 census:
-
-- **1,144 translation claims** live across all **72 slices** (1,142 typed).
-- **0 unbridged absences**, **0 open enrolment-envelope hotspots** (581 envelope claims, 165 triaged as non-exclusion stage flags, 15 written skips), and **0 open competing option pairs** (375 closed by claim, 254 written skips with reasons).
-- **Quality audit:** all 581 envelope quotes were checked (0 no-match, 0 wrong axis; 20 wording refinements published in Edition 45, plus verified protocol/control corrections for TROPiCS-02 and ARIEL4).
-
-Two optional backlogs sat outside that core finish line: 371 anchored indirect comparison pairs (optional waves on the compatible subset are now underway, not yet shipped) and 511 randomised hazard ratios with an empty comparator (a schema/ingestion normalisation task rather than translation authoring).
-
----
-
-## 5. Editions 60 to 73: Full-Text Ingestion, Trial-Link Audits, and Image Tables
-
-Between Edition 59 (at Part 2) and Edition 73, the pinned corpus in [\`convex-edition.lock.json\`](https://github.com/jasonLaster/OnCo/blob/main/convex-edition.lock.json) grew from **248,450 rows** (93,804 paper results, 28,197 entities) to **276,415 rows** (**121,099 paper results**, **28,858 entities**, 39,167 claims, 38,501 defeaters, 77 decision models, and 74 slices).
-
-| Editions | What shipped live | Key verification result |
+| First-line option | Engine result (Edition 76) | What the trial says |
 | :--- | :--- | :--- |
-| **60 to 64** | MPN platelet units, 92 stale-record approval rechecks, CI record corrections, conditional trial age rules | Freshness and reasoning regressions cleared |
-| **65** | Reasoning Foundations Increments 2 to 4 (Q2 trial caveats, Q3 doubt scope, Q4 tolerability) | 118 \`checked\` safety profiles live; side-by-side benefit and tolerability cards |
-| **66 to 67** | New-flow full-text ingestion: 25-paper pilot + 256 audited Scale papers (Batches 1 to 6, 44 protocol-only excluded) + 194 \`checked\` v3 sidecars | Outlier re-read with monotone row-by-row merge cut Scale result P1s from **5.97% to 2.34%** (0 prior OK rows lost); Batches 1, 3, and 6 reached \`checked\` (1.45%, 1.42%, 0.95%), while Batches 2, 4, and 5 stayed \`quoted\` (3.02%, 2.93%, 3.21%) |
-| **68 to 69** | Deterministic trial-link audits and repairs across 281 new-flow papers (Ed 68) and 5,455 older papers (Ed 69), plus a standing packager gate | 7 wrong + 19 missed links fixed in new papers; 9 confirmed wrong + 137 missed links fixed in older papers (plus 3 Nordic GBM cohorts); 0 clinical verdicts or Lean certificates affected |
-| **70 to 71** | 305 remaining safety profiles + 12 HR-to-risk-difference repairs (Ed 70); CI paper-result and regulatory repairs (Ed 71) | \`unmeasured\` tolerability branches 858 to 533; 0 verdict flips |
-| **72** | Overnight continual-learning Batches 7 to 9 (142 audited papers + 11 exclusions, 8,452 \`quoted\` results, 85 \`checked\` v3 sidecars; Pool 867 closed) | v3 fields and entry rules passed \`checked\` in B8 and B9; all results published \`quoted\` (missed 2% bar) |
-| **73** | Image-only \`<graphic>\` JATS tables (OV5 + OV5B): 1,627 \`checked\` paper results across 27 existing papers | OV5 1.77% P1 -> OV5B **0.00% P1 (0/550)** across 38 fresh tables |
+| Nivolumab + ipilimumab | **Caught** (\`checked\`) | CheckMate 214 excluded prior anti-PD-1 (\`checkmate-214-reg-7\`) |
+| Pembrolizumab + axitinib | **Caught** (\`checked\`) | KEYNOTE-426 excluded prior anti-PD-1 (\`keynote-426-reg-13\`) |
+| Lenvatinib + pembrolizumab | **Caught** (\`checked\`) | CLEAR excluded prior systemic anticancer therapy for RCC (\`clear-reg-9\`) |
+| Nivolumab + cabozantinib | **Silent** (\`quoted\`) | CheckMate 9ER required recurrence at least 6 months after adjuvant therapy, but that rule is only \`quoted\` |
 
-### 5.1 Overnight Batches 7 to 9: where continual learning worked, and where results missed 2%
+**What it still misses:** CheckMate 9ER stays silent because of the 2% trust boundary. A \`quoted\` rule never fires as a live caveat until its class passes audit.
 
-Across three fresh overnight batches (142 audited open-access papers plus 11 protocol/review exclusions), deterministic gates that were **replayed against already-audited \`OK\` items before deployment** delivered clean out-of-sample gains on v3 fields and entry rules, while full-text **result tables still missed the 2% serious-error bar in all three batches**:
+### Leukaemia: the late lab result
 
-| Overnight batch | Papers (excl.) | Results P1 (excl. top 3 papers) | v3 Fields P1 | Entry Rules P1 | Real XML table coverage | Published trust |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Batch 7** | 50 (3) | **4.33%** (164/3,785; 1.77% excl. top 3) | **2.97%** (98/3,305) | **2.67%** (11/412) | 78/78 (100.0%) | Results \`quoted\`; rules \`quoted\`; 47 v3 sidecars held back |
-| **Batch 8 (OOS)** | 50 (0) | **2.21%** (80/3,618; 0.96% excl. top 3) | **0.10%** (3/3,048) | **1.21%** (5/412) | 74/77 (96.1%) | Results \`quoted\`; rules \`checked\`; 47 v3 sidecars \`checked\` |
-| **Batch 9 (OOS)** | 42 (8) | **5.10%** (136/2,665; 1.67% excl. top 3) | **1.26%** (23/1,832) | **0.85%** (3/351) | 65/65 (100.0%) | Results \`quoted\`; rules \`checked\`; 38 v3 sidecars \`checked\` |
+In a fictional chronic lymphocytic leukaemia chart, the intake summary says "standard risk." A later FISH and sequencing report arrives showing **deletion 17p and a TP53 mutation**.
 
-Two operational lessons stood out:
+- **Before:** one-year venetoclax plus obinutuzumab carried no caveat.
+- **Now:** the engine attaches CLL13/GAIA's \`checked\` exclusion: *"Detected del(17p) or TP53 mutation"* (\`cll13-gaia-reg-13\`, \`NCT02950051\`).
 
-1. **Errors cluster sharply in a few hard papers, so headline rates stay volatile.** Excluding the top three outlier papers in each batch drops overnight result P1 rates to **1.77%**, **0.96%**, and **1.67%** (in Batch 9, two papers accounted for 62.5% of all result P1s). Because the stop rule applies to the unedited batch total, all **8,452 mapped results** from Batches 7 to 9 shipped as \`quoted\` (with all 380 audited P1 rows removed), never \`checked\`.
-2. **Always replay a deterministic gate on audited \`OK\` rows before shipping it.** During Scale Batch 2, an over-eager deterministic gate treating \`%\` units as counts caused 68 of 169 result errors before it was reversed. Once we enforced OK-replay first, targeted fixes eliminated whole error classes out of sample with zero regressions: wrong-row quotes dropped from 35 to 0 in Batch 8, and parent carry-forward (12 to 0) and swapped reference groups (18 to 0) dropped to zero in Batch 9, taking Entry Rules P1 to an all-time low of **0.85%**.
+**What it still misses:** CLL13 also enrolled only fit patients (so CLL14 must still be read alongside it), and the live Explorer card currently surfaces 5 of 43 static exclusions and omits this one.
 
-### 5.2 Trial-link bugs and image-only \`<graphic>\` tables
+### DCIS: removing treatments meant for invasive cancer
 
-Two structural ingestion blind spots turned up during Scale and Overnight audits:
+Ductal carcinoma in situ (stage 0) should not inherit metastatic drug options from its parent \`breast-cancer\` category. Adding a shared subtype guard ([\`excludesSubtype\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/eligibility.ts)) across server, browser, and Lean export cut open breast-cancer branches for DCIS from **109 to 4** (all local surgery or radiotherapy, **0** invasive or metastatic). Across all five guarded in-situ and precursor diagnoses (DCIS, LCIS, lung AIS/MIA, pancreatic IPMN, and gallbladder CIS/dysplasia), **0** invasive or metastatic options remain open.
 
-- **First-NCT XML linking picks the wrong trial.** Every extracted figure in a paper can pass audit while the paper itself is linked to a background trial mentioned in the introduction. A deterministic cross-check against PubMed \`<DataBankList>\` and JATS registration text found **7 wrong and 19 missed links** across the 281 new-flow papers (Edition 68, moving 38 wrongly attached entry rules cleanly) and **9 confirmed wrong links and 137 double-verified missed links** across 5,455 older papers (Edition 69, fixing 3 Nordic glioblastoma cohorts). A standing packager gate now blocks wrong or missed trial links before publication.
-- **Image-only \`<graphic>\` tables (OV5 to OV5B):** 73 result-classified tables across Scale and Overnight papers were embedded as raster images rather than XML \`<tr>\` rows. Vision extraction with Mistral 5 Flash and 100% precision audit with Claude Sonnet 5.6 medium started at **1.77% P1 (20/1,131 rows)** on 35 Scale tables (OV5), driven by OCR digit misreads (7) and denominator attribution errors (9). Adding **2x Lanczos upscaling** on narrow (\`<800px\`) images and a denominator-attribution rule before extraction cut serious errors on 38 fresh Overnight tables (OV5B) to **0.00% (0/550 rows across 38/38 tables)**. **1,627 \`checked\` rows** across 27 existing papers shipped in Edition 73. One clear limit: this audit measured precision only, not recall.
+**What it still misses:** "not ruled out" never meant "recommended," and on the fictional DCIS close-margin chart the engine still has no surgical re-excision option.
 
----
+### T-DXd: benefit and harm shown separately
 
-## 6. Schema v4 and Lean 4 Checks: Advisory Certificates Plus Patient Eligibility
+For HER2-positive metastatic breast cancer progressing after trastuzumab and paclitaxel, trastuzumab deruxtecan (T-DXd) previously read \`contested\` solely because an interstitial lung disease (ILD) safety claim sat on \`argumentsAgainst\`. Readers could not tell whether experts disagreed about survival benefit or were flagging organ risk.
 
-In Part 2, Schema v4 had two tracks: advisory edition argument certificates (R1 to R11) and a one-day scratch probe checking normalised eligibility on 16,896 synthetic cases.
+- **Now (Edition 65 onward):** benefit reads \`supported\` with \`severe-organ-risk\` (\`checked\`, 16.7% vs. 3.4% adjudicated drug-related ILD/pneumonitis in DESTINY-Breast03) displayed side by side.
+- **Single-study fragility:** the card also notes that the verdict **rests on one study** (DESTINY-Breast03, 524 patients). Without it, the verdict drops from \`supported\` to \`uncertain\`.
 
-### What finished in Schema v4
+![Metastatic HER2 T-DXd card showing separate benefit, severe-organ-risk tolerability, and single-study fragility](/docs-diagrams/blog-part-3/tdxd-benefit-tolerability.png "Metastatic HER2 T-DXd card on the live Explorer (Edition 76). Benefit and tolerability are separate, and the card states when a verdict rests on one study.")
 
-The planned Schema v4 exploration (steps 4.1 to 4.3) finished on 22 December:
+**What it still misses:** this separation covers the two metastatic T-DXd branches; the adjuvant T-DXd card still reads \`uncertain\`.
 
-- **Edition 59 advisory argument certificate (v2, R1 to R11):** certified all **77/77 decision models** (2,153 distinct claims, 1,010 branches, 180 dominance instances, and 582 supersession edges) in 91.60 seconds, with full agreement from the independent Python checker.
-- **Status:** the certificate remains **advisory** (it does not block releases yet; promotion to a required gate is undecided).
+### Lung cancer: declining to guess when testing failed
 
-### What graduated in Reasoning Foundations: \`Patient.lean\`
+In a fictional metastatic NSCLC transfer packet, the summary says "drivers negative," but the plasma ctDNA assay failed quality control, tissue EGFR is pending, ECOG has moved from 0 to 2, and a scan shows two untreated brain metastases.
 
-Building directly on Part 2's eligibility probe, we landed a standalone Lean 4.37.1 patient and trial-rule checker at [\`scripts/certificate/patient/Patient.lean\`](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/patient/Patient.lean) (237 lines, zero \`sorry\`, standard axioms only). It proves **five theorems**:
+- **Now (Edition 76):** all 9 metastatic options stay \`undetermined\` rather than guessing before driver testing is complete. ECOG 2 raises caveats across five trials, and \`checked\` brain-metastasis exclusions fire on CheckMate 227 (\`checkmate-227-reg-5\`) plus the newly split KEYNOTE-024 (\`keynote-024-reg-19\`, \`NCT02142738\`, "untreated" CNS metastases) and KEYNOTE-189 (\`keynote-189-reg-20\`, \`NCT02578680\`, "known active" CNS metastases).
 
-- **\`independent\`:** varying unusable or untrusted facts leaves the entire verdict unchanged.
-- **\`stableSets\` and \`stable\`:** nonempty subset refinements of admitted sets preserve both \`applies\` and \`ineligible\` across arbitrary logical combinations and negation.
-- **\`failingRule\`:** every negative answer carries a named failing-rule witness.
-- **\`trusted\`:** every witness input is usable, not replaced, and comes from a \`checked\` or \`authored-judgement\` source.
-
-Six negative controls (flipped polarity, dropped exception, strict vs. inclusive bound, unknown treated as met, unverified fact, replaced fact) are injected on every run, and **6 of 6** must disagree with their faulty counterparts.
-
-| Differential parity suite (Lean 4.37.1 vs. TypeScript) | Evaluated checks | Mismatches |
-| :--- | ---: | ---: |
-| Edition 64 branch + fixture grid (77 aids, 837 options, 1,010 branches, 144 fixtures) | 494,955 | **0** |
-| P4 chart-situation grid (21 evaluable charts x 837 options + branch perturbations) | 520,557 | **0** |
-| Real P1 trial entry rules (21 charts x 135 linked/referenced trials) | 3,772 | **0** |
-| Real P5 \`appliesWhen\` doubt-scope rules (21 charts x 31 checked population doubts) | 651 | **0** |
-| **Combined Edition 64 differential parity** | **1,019,935** | **0** |
-| **Edition 69 parity after canonical vocabulary & chart-fact plumbing** (core + 2,733 P1 chart rules) | **497,688** | **0** |
-
-### Exact limits of what Lean certifies
-
-The boundary from Part 2 has not moved, and stating it plainly matters:
-
-- **Lean does not check clinical truth or extraction accuracy.** It proves that eligibility and derivation answers follow from the exported normalised records under the formalised rules. If a paper extraction is wrong or a registry quote is misread, Lean will faithfully certify the wrong input.
-- **The TypeScript exporter and interval reduction remain outside Lean.** Decimal bounds (such as \`1.5 mm\`) are scaled to integers and numeric intervals are reduced to possible truth values before Lean's stability theorems apply.
-- **Explicit kernel exceptions stay outside subset-refinement monotonicity.** Low-risk gestational trophoblastic neoplasia (GTN) omitted-stage handling (12 branches) remains an explicit non-refinement exception documented in [\`scripts/certificate/patient/README.md\`](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/patient/README.md).
-- **Both Lean suites are advisory.** Neither blocks releases today, and a separate Reasoning and Lean planning track is currently underway to decide what formal checks to build next; none of those future plans are shipped yet.
+**What it still misses:** the engine does not yet tell the family in plain language that the failed plasma test is why every option stayed \`undetermined\`.
 
 ---
 
-## Where This Leaves OnCo
+## 3. What Had to Change First
 
-Compared with Part 2, the biggest change is not just scale (Edition 59 to Edition 73, 7,113 live trial specs, 121,099 paper results, and 3,935 live-answerable \`checked\` trial rules). It is that the **2% serious-error bar and the \`checked\` vs. \`quoted\` boundary actually held under pressure**:
+Four underlying changes made those catches possible:
 
-- **What earned \`checked\` and went live:** 4,355 structured trial entry rules (6 of 7 classes at 0.00% serious after repair), 574 canonical vocabulary aliases, 419 safety profiles across two waves (cutting \`unmeasured\` tolerability branches from 858 to 533 with 0 benefit flips), 645 typed open doubts, 1,627 image-only table rows (0.00% P1 on fresh tables), and v3 fields plus entry rules in Overnight Batches 8 and 9.
-- **What missed 2% and stayed \`quoted\` or preview-only:** all 8,452 overnight full-text results (4.33%, 2.21%, 5.10%), Scale Batches 2, 4, and 5 results, all 974 option-limit attributions (3.50% to 18.18%), free-text trial entry rules (3.56% / 2.61%), 1,125 paper-quoted trial-spec values (2.87%), and 738 refutation-search rows (8.3%).
-- **Still open:** adding a trust guard to \`SidecarSchema\` so the 92 held \`quoted\` v3 sidecars can be stored safely without entering verdicts; solving the outlier-paper concentration that keeps full-text result tables above 2%; measuring recall alongside precision on vision-extracted tables; and deciding which next-stage Lean checks earn promotion from advisory to release-gating.
+- **One shared rule format and canonical vocabulary:** [\`criterion.ts\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/criterion.ts) and [\`canonical-vocab.ts\`](https://github.com/jasonLaster/OnCo/blob/main/src/lib/reasoning/canonical-vocab.ts) evaluate typed trial rules in three-valued logic (\`met\`, \`not-met\`, \`unknown\`) while leaving original trial wording untouched. Extracting 8,922 rules across 446 decision-linked trials yielded **4,355 \`checked\`** (6 of 7 rule classes at 0.00% serious after one repair round), 4,454 \`quoted\`, and 113 \`rejected\`. Plumbing numbers, windows, treatments, and 574 audited synonym aliases (368 finding aliases, 1.08% serious before dropping 4; 206 treatment aliases, 1.44% before dropping 3) lifted the **answerability ceiling** from **460 to 3,935 of 4,355** rules. On the 21 fictional charts, **rules actually answered** rose from **29 to 53 of 3,554**.
+- **Separate safety profiles:** profiling 119 safety claims in Edition 65 (118 \`checked\`, 1 \`quoted\`; 6.72% to 0.00% serious after repair) moved benefit verdicts across 1,010 branches from 182 supported / 369 uncertain / 459 contested to **197 supported / 465 uncertain / 348 contested**. Profiling the remaining 305 safety claims in Edition 70 (301 \`checked\`, 4 \`quoted\`; 2.95% to 0.00% after repair) cut \`unmeasured\` tolerability branches from **858 to 533** with **0 benefit verdict flips**.
+- **Catching renderer polarity bugs:** a 150-item seeded rendering audit (\`render-audit-3\`) caught [\`V3Facets.tsx\`](https://github.com/jasonLaster/OnCo/blob/main/packages/convex-explorer/src/evidence/V3Facets.tsx) printing a contradictory \`[exclusion]\` chip beside \`required positive\` biomarker gates (such as required \`BRAF V600E\` positivity in trial \`BRF113928\`). Fixing the chip logic removed **144 contradictory chips** and took the audit from 4/150 to **2/150 (1.33% P1, pass)**.
+- **Fixing false catches when we audited our own showcase:** reviewing these examples exposed a combined KEYNOTE-024/189 rule attributing KEYNOTE-024's sentence to KEYNOTE-189, a missed CLEAR drug-name match, silent HIMALAYA removal, and a false APHINITY node-negative caveat on post-neoadjuvant \`ypN0\` when baseline disease was node-positive. All four were fixed before this post was written (Edition 76).
+
+---
+
+## 4. What the 2% Bar Refused
+
+A verbatim quote in a source is not enough to trust an extracted rule or number. We enforce four states across pipelines: **\`checked\`** (verbatim quote + SHA-256 hash + class audit at or below 2.0% P1), **\`quoted\`** (verbatim quote with audited P1s removed, display-only, never driving verdicts or Lean), **\`inferred\`** (hidden or display-only), and **\`rejected\`** (excluded).
+
+\`\`\`diagram:two-percent-bar
+\`\`\`
+
+Several large runs missed 2% and stayed \`quoted\` or preview-only:
+
+- **Overnight full-text results (Batches 7 to 9, 142 audited papers):** all three batches missed 2% on result tables, driven by heavy clustering in a few hard papers. All **8,452 mapped results** shipped as \`quoted\` (with 380 audited P1 rows removed), never \`checked\`:
+
+| Overnight batch | Papers (excl.) | Results P1 (excl. top 3 papers) | v3 Fields P1 | Entry Rules P1 | Published trust |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| **Batch 7** | 50 (3) | **4.33%** (164/3,785; 1.77% excl. top 3) | 2.97% (98/3,305) | 2.67% (11/412) | Results \`quoted\`; rules \`quoted\`; 47 v3 sidecars held |
+| **Batch 8 (OOS)** | 50 (0) | **2.21%** (80/3,618; 0.96% excl. top 3) | **0.10%** (3/3,048) | **1.21%** (5/412) | Results \`quoted\`; rules \`checked\`; 47 v3 sidecars \`checked\` |
+| **Batch 9 (OOS)** | 42 (8) | **5.10%** (136/2,665; 1.67% excl. top 3) | **1.26%** (23/1,832) | **0.85%** (3/351) | Results \`quoted\`; rules \`checked\`; 38 v3 sidecars \`checked\` |
+
+- **Refutation search set (33% serious errors in fresh audit):** after an earlier 8.3% (5/60) audit, a fresh stratified audit of 100 primary-study rows found **33 of 100 (33.0%)** seriously wrong (31 non-probative \`does-not-count\` contrasts and 2 \`wrong-direction\` errors; 0 misquoted figures). The Claims preview remains up as a labelled experimental surface for reader feedback while refutation quality work continues, and never feeds verdicts.
+- **Option limits (0 of 974 promoted):** all three audited attribution classes missed 2% (\`stated\` 46/1,315 = 3.50%, \`narrower\` 16/307 = 5.21%, \`wider\` 8/44 = 18.18%).
+- **Free-text trial entry rules:** stayed above 2% in both rings (3.56% in Ring 1, 2.61% in Ring 2) and remain \`quoted\`.
+- **What did pass (with one honest caveat):** 2x Lanczos upscaling on narrow (\`<800px\`) image-only \`<graphic>\` JATS tables plus a denominator-attribution rule cut serious errors from 1.77% (20/1,131 in OV5) to **0.00% (0/550 across 38 fresh tables in OV5B)**, shipping **1,627 \`checked\` rows** in Edition 73. That audit measured **precision only, not recall**.
+
+---
+
+## 5. What Lean Checks, and What It Cannot
+
+Part 2's 16,896-case eligibility scratch probe graduated into a standalone Lean 4.37.1 checker at [\`scripts/certificate/patient/Patient.lean\`](https://github.com/jasonLaster/OnCo/blob/main/scripts/certificate/patient/Patient.lean) (237 lines, zero \`sorry\`, standard axioms only). It proves five theorems (\`independent\`, \`stableSets\`, \`stable\`, \`failingRule\`, \`trusted\`) and runs six injected negative controls (6/6 caught).
+
+- **Differential parity:** **0 mismatches across 1,019,935 checks** on Edition 64 (branch/fixture grid, 21 fictional charts, real P1 trial rules, and 31 \`checked\` P5 \`appliesWhen\` doubt-scope rules), and **0 mismatches across 497,689 checks** on Edition 76 after the latest engine fixes.
+- **Argument certificates and fragility:** Schema v4's Edition 59 advisory certificate certified all 77/77 decision models (R1 to R11), and a leave-one-study-out fragility check now backs the "rests on one study" cards.
+
+**Exact limits:** Lean proves that eligibility and derivation verdicts follow from the exported normalised records under the formalised rules. It **does not** verify clinical truth, paper extraction, or the TypeScript exporter and interval scaling. Low-risk GTN omitted-stage handling (12 branches) stays an explicit non-refinement exception, and both Lean suites remain advisory rather than release-blocking.
+
+---
+
+## 6. Where It Still Fails: The 42-Fault Scorecard
+
+Reading all 21 fictional charts as a patient would see them on Edition 73 surfaced **42 faults** (**6 wrong**, **17 missing**, **19 confusing**). Three failures show what still has to be built:
+
+1. **A conflicting scan was dropped:** on a metastatic prostate chart with an intensely FDG-avid, PSMA-negative liver lesion under investigation, the engine projected \`psmaPet\` as \`positive\` alone and marked Lu-PSMA-617 \`supported\` with zero caveats.
+2. **Silent option removal (partially fixed in Edition 76):** on the liver chart, HIMALAYA originally vanished without explanation. Edition 76 now surfaces all three ruled-out reasons across all 17,151 ineligible evaluations, though free-text radiology addenda still need structured mapping.
+3. **Surgery offered after surgery was done:** on post-lumpectomy and post-neoadjuvant breast charts where surgery was already complete, \`mastectomy-type-decision\` still marked skin-sparing mastectomy as \`applies\`.
+
+---
+
+## 7. Appendix: The Build Log (Editions 60 to 76)
+
+Between Edition 59 (Part 2) and Edition 76, [\`convex-edition.lock.json\`](https://github.com/jasonLaster/OnCo/blob/main/convex-edition.lock.json) grew from 248,450 rows (93,804 paper results) to **276,444 rows** (**121,099 paper results**, 28,858 entities, 39,167 claims, 38,501 defeaters, 77 decision models, 74 slices). The showcase examples above were re-run on Edition 76; the build log below summarises what shipped along the way.
+
+| Track | What shipped | Key verified numbers |
+| :--- | :--- | :--- |
+| **Schema v3 trial specs** | Waves 1 to 5 across all 7,287 ordered trials (workstream closed) | **7,113 releasable specs** live (102,029 code-copied + 30,496 registry-model values; 1,272 paper-quoted held; 135 no source, 39 unlandable); committed \`v3-backfill\` sidecars grew 1,718 to **2,020** (+23 pilot, +194 Scale, +85 Overnight; 92 \`quoted\` held back) |
+| **Full-text ingestion (Ed 66, 67, 72, 73)** | 25-paper pilot + 256 Scale papers + 142 Overnight papers + 73 image tables | Outlier re-read with monotone row-by-row merge cut Scale result P1s **5.97% to 2.34%** (0 OK rows lost; Batches 1, 3, 6 \`checked\`, Batches 2, 4, 5 \`quoted\`); Overnight results \`quoted\`; OV5B image tables **0.00% P1** (1,627 \`checked\` rows) |
+| **Trial-link audits (Ed 68, 69)** | Deterministic PubMed \`DataBankList\` + JATS check + standing packager gate | **7 wrong + 19 missed** links fixed in 281 new papers; **9 confirmed wrong + 137 missed** links fixed in 5,455 older papers (plus 3 Nordic GBM cohorts); 0 clinical verdicts or Lean certificates affected |
+| **Translation claims** | Core finish line met at Ed 59, clean through Ed 73 + Waves 8A to 8D | **1,144 core claims** across 72 slices (0 unbridged absences, 0 open hotspots, 0 open option pairs), plus **189 audited anchored indirect comparison claims** merged in Waves 8A to 8D |
+| **Open doubts (P5)** | 645 claim-targeted open doubts typed across 7 axes | 2/645 (0.31%) to **0/645 (0.00%)** after repair; 31 population doubts carry \`checked\` \`appliesWhen\` rules (unknown still blocks) |
 `;

@@ -30,7 +30,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "checked-trial-rules-safety-profiles-and-edition-73",
     title: "Toward formal oncology, part 3: initial signs of life",
     summary:
-      "A follow-up to Part 2 on semi-formal reasoning: closing Schema v3 backfill across 7,287 trials, scaling answerable checked trial rules from 460 to 3,935, separating safety profiles from clinical benefit, growing to Edition 73, running over one million Lean-vs-TypeScript eligibility checks, and showing every class that missed the 2% serious-error bar.",
+      "Given a fictional patient's notes, can the reasoning engine notice the one line that changes what a real trial can tell them? Six concrete catches, the misses beside them, the 2% audit bar, over one million Lean-vs-TypeScript checks, and a 42-fault scorecard across 21 fictional charts.",
     source: "OnCo",
     date: "2026-12-24",
     href: "/blog/checked-trial-rules-safety-profiles-and-edition-73",

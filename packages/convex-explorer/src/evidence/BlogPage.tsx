@@ -217,6 +217,118 @@ function LeanCertPipelineDiagram() {
   );
 }
 
+function NoteToCaveatDiagram() {
+  return (
+    <figure className="blog-diagram">
+      <svg
+        viewBox="0 0 760 156"
+        role="img"
+        aria-label="Flow from a fictional clinical note to a typed patient fact, evaluated against a checked trial rule to attach a provenance-backed caveat while keeping the treatment option visible"
+      >
+        <defs>
+          <marker id="blog-arrow-4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+          </marker>
+        </defs>
+        <g className="bd-node">
+          <rect x="12" y="24" width="156" height="72" rx="8" />
+          <text x="90" y="52" className="bd-title">1. Clinical note</text>
+          <text x="90" y="70" className="bd-sub">CT addendum:</text>
+          <text x="90" y="84" className="bd-sub">main portal vein (VP4)</text>
+        </g>
+        <g className="bd-node">
+          <rect x="204" y="24" width="156" height="72" rx="8" />
+          <text x="282" y="52" className="bd-title">2. Typed fact</text>
+          <text x="282" y="70" className="bd-sub">Canonical vocab +</text>
+          <text x="282" y="84" className="bd-sub">verbatim quote</text>
+        </g>
+        <g className="bd-node bd-accent">
+          <rect x="396" y="24" width="156" height="72" rx="8" />
+          <text x="474" y="52" className="bd-title">3. Checked rule</text>
+          <text x="474" y="70" className="bd-sub">REFLECT (NCT01761266)</text>
+          <text x="474" y="84" className="bd-sub">audited &le; 2% P1</text>
+        </g>
+        <g className="bd-node bd-accent">
+          <rect x="588" y="24" width="160" height="72" rx="8" />
+          <text x="668" y="52" className="bd-title">4. Caveat attached</text>
+          <text x="668" y="70" className="bd-sub">Option stays visible;</text>
+          <text x="668" y="84" className="bd-sub">mismatch is shown</text>
+        </g>
+        <g className="bd-edge">
+          <path d="M 168 60 L 200 60" markerEnd="url(#blog-arrow-4)" />
+          <path d="M 360 60 L 392 60" markerEnd="url(#blog-arrow-4)" />
+          <path d="M 552 60 L 584 60" markerEnd="url(#blog-arrow-4)" />
+        </g>
+        <text x="380" y="132" className="bd-sub">
+          Quoted rules (&gt; 2% P1) never fire here: they stay display-only and evaluate to unknown.
+        </text>
+      </svg>
+      <figcaption>
+        One line in a fictional chart meets one sentence from a real trial. The option stays; the mismatch is shown with its registry quote.
+      </figcaption>
+    </figure>
+  );
+}
+
+function TwoPercentBarDiagram() {
+  const rows: ReadonlyArray<{ label: string; value: string; pct: number; pass: boolean }> = [
+    { label: "Refutation rows (fresh audit)", value: "33.0% (33/100)", pct: 33.0, pass: false },
+    { label: "Option limits: wider (3.50% to 18.18%)", value: "18.18% (8/44)", pct: 18.18, pass: false },
+    { label: "Overnight results (B7 / B8 / B9)", value: "5.10% peak (4.33 / 2.21 / 5.10%)", pct: 5.1, pass: false },
+    { label: "Free-text trial rules (R1 / R2)", value: "3.56% (R2: 2.61%)", pct: 3.56, pass: false },
+    { label: "Overnight B9 entry rules", value: "0.85% (3/351) · checked", pct: 0.85, pass: true },
+    { label: "Image-only tables (OV5B, precision)", value: "0.00% (0/550) · checked", pct: 0.0, pass: true },
+  ];
+  const barX = 258;
+  const maxBarW = 310;
+  const maxPct = 35;
+  const thresholdX = barX + (2 / maxPct) * maxBarW;
+
+  return (
+    <figure className="blog-diagram">
+      <svg
+        viewBox="0 0 760 250"
+        role="img"
+        aria-label="Horizontal bar chart comparing serious error rates against the 2 percent stop rule: refutation rows at 33 percent, option limits up to 18.18 percent, overnight results up to 5.10 percent, and free-text trial rules at 3.56 percent sit above the 2 percent bar; overnight Batch 9 entry rules at 0.85 percent and OV5B image-only tables at 0.00 percent pass below it"
+      >
+        <line x1={barX} y1="22" x2={barX} y2="210" className="bd-axis" />
+        <line x1={thresholdX} y1="22" x2={thresholdX} y2="210" className="bd-threshold" />
+        <text x={thresholdX + 6} y="16" className="bd-threshold-label">
+          2% serious-error bar
+        </text>
+        {rows.map((row, idx) => {
+          const y = 34 + idx * 30;
+          const w = Math.max(row.pct === 0 ? 3 : 6, (row.pct / maxPct) * maxBarW);
+          return (
+            <g key={row.label}>
+              <text x={barX - 10} y={y + 13} className="bd-bar-label">
+                {row.label}
+              </text>
+              <rect
+                x={barX}
+                y={y}
+                width={w}
+                height="18"
+                rx="3"
+                className={row.pass ? "bd-bar-pass" : "bd-bar-fail"}
+              />
+              <text x={barX + w + 8} y={y + 13} className="bd-bar-val">
+                {row.value}
+              </text>
+            </g>
+          );
+        })}
+        <text x={barX} y="234" className="bd-bar-note">
+          Scale: 0% to 35% serious errors (P1)
+        </text>
+      </svg>
+      <figcaption>
+        Classes above the 2% line stay quoted or unpublished. They never drive a verdict, eligibility decision, or Lean check.
+      </figcaption>
+    </figure>
+  );
+}
+
 interface OutlineItem {
   id: string;
   level: 2 | 3;
@@ -400,6 +512,12 @@ function BlogArticle({ post }: { post: BlogPost }) {
                   ) : (
                     <a href={href}>{children}</a>
                   ),
+                img: ({ src, alt, title }) => (
+                  <span className="blog-figure">
+                    <img src={src} alt={alt ?? ""} loading="lazy" />
+                    {title && <span className="blog-figcaption">{title}</span>}
+                  </span>
+                ),
                 pre: ({ children }) => {
                   const child = Array.isArray(children) ? children[0] : children;
                   if (
@@ -412,6 +530,8 @@ function BlogArticle({ post }: { post: BlogPost }) {
                     if (cls === "language-diagram:onco-kernel") return <OncoKernelDiagram />;
                     if (cls === "language-diagram:schema-v3-loop") return <SchemaV3LoopDiagram />;
                     if (cls === "language-diagram:lean-cert-pipeline") return <LeanCertPipelineDiagram />;
+                    if (cls === "language-diagram:note-to-caveat") return <NoteToCaveatDiagram />;
+                    if (cls === "language-diagram:two-percent-bar") return <TwoPercentBarDiagram />;
                   }
                   return <pre>{children}</pre>;
                 },

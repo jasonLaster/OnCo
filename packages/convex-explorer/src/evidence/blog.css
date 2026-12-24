@@ -432,3 +432,76 @@
   font: 400 13.5px/1.5 var(--sans);
   color: var(--dim);
 }
+
+.blog-diagram .bd-axis {
+  stroke: var(--hair);
+  stroke-width: 1.25;
+}
+
+.blog-diagram .bd-threshold {
+  stroke: #b91c1c;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.blog-diagram .bd-threshold-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 650;
+  fill: #b91c1c;
+}
+
+.blog-diagram .bd-bar-label {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  fill: var(--ink);
+  text-anchor: end;
+}
+
+.blog-diagram .bd-bar-val {
+  font-family: var(--sans);
+  font-size: 11px;
+  fill: var(--dim);
+}
+
+.blog-diagram .bd-bar-note {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  fill: var(--dim);
+}
+
+.blog-diagram .bd-bar-fail {
+  fill: #dc2626;
+  fill-opacity: 0.78;
+}
+
+.blog-diagram .bd-bar-pass {
+  fill: #15803d;
+  fill-opacity: 0.82;
+}
+
+/* Captioned screenshots / figures inside blog posts */
+.blog-figure {
+  display: block;
+  margin: 26px 0;
+  padding: 14px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.blog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+  background: #ffffff;
+}
+
+.blog-figcaption {
+  display: block;
+  margin-top: 10px;
+  font: 400 13.5px/1.5 var(--sans);
+  color: var(--dim);
+}

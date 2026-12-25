@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerText, recordFromEntity, type EntityLike } from "./ask";
+import { answerText, recordFromEntity } from "./ask";
 import { composeTemplated, type AskEntityRecord } from "./ask-compose";
 import { approvalStanding, approvalText, regulatoryCautions, type ApprovalRow } from "./approval-standing";
 import type { Intent } from "./ask-intent";
@@ -9,7 +9,7 @@ import type { Intent } from "./ask-intent";
  * (audit 07, S1). The row wording below is the corpus's own, copied from Edition 79; the ids are not real records, so
  * no row of the regional table answers for them.
  */
-const drug = (over: Partial<EntityLike>): AskEntityRecord => ({
+const drug = (over: Partial<AskEntityRecord["entity"]>): AskEntityRecord => ({
   entity: { id: "fixture-drug", kind: "drug", name: "Fixturinib", tldr: "A fixture medicine.", summary: "A fixture medicine used in tests.", status: "approved", ...over } as AskEntityRecord["entity"],
   route: "/products/fixture-drug/",
   neighbours: {},

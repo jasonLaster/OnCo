@@ -54,4 +54,6 @@ export function boxedFor(drugs, factors = [], draft = "") {
 }
 /** Drugs whose current label has not been read for boxed warnings. Never treat these as having none. */
 export const boxedNotRead = drugs => drugs.filter(d => !READ.has(d));
+/** True when any drug in `drugs` has a boxed warning on `topic` (e.g. "skin"). */
+export const hasBoxedTopic = (drugs, topic) => drugs.some(d => BOXED_WARNINGS[d]?.warnings.some(w => w.topic === topic));
 export const BOXED_TOPICS = TOPICS;

@@ -8,7 +8,7 @@
 // DB: findTrials(text) -> trials; trial(id) -> trial|null; trialByNct(nct) -> trial|null; paper(pmid) -> paper|null;
 //     papersOfTrial(trial) -> papers; findPapers({text, drug, cancer}) -> papers; results(pmid) -> rows;
 //     objections(pmids, rows) -> [{id, claim, statement, result}]
-import { boxedFor, boxedNotRead } from "./boxed.js";
+import { boxedFor, boxedNotRead, hasBoxedTopic } from "./boxed.js";
 import { chartFactCoverage } from "./chartFacts.js";
 import { classifyTrialMatch, normalizeEntityName, TRIAL_MATCH_TIER } from "./entitySearch.js";
 import { LABEL_RULE_GATES } from "./labelRuleGates.js";
@@ -402,6 +402,81 @@ function mixedDeathRows(text) {
 // Rows about harm, where a later report can add deaths and events the earlier one had not seen.
 const HARM = /adverse|side effects?|toxic|\bfatal|\bdeaths?\b|\bdied\b|occlusive|heart|cardi|stroke|pneumonitis|lung inflammation|neuropath|bleed|infection|severe/i;
 
+// Severe skin reactions (SJS/TEN): the emergency advice must name blistering, peeling and painful mouth or eye sores.
+const BLISTERING = /\bblister(?:s|ed|ing)?\b/i;
+const PEELING = /\bpeel(?:s|ed|ing)?\b/i;
+const MUCOSAL_SORES = /\b(?:mouth|oral|eyes?|ocular|mucosal?)\b[^.]{0,50}\b(?:sores?|ulcers?|blisters?|erosions?|pain)\b|\b(?:painful|sores?|ulcers?)\b[^.]{0,30}\b(?:mouth|eyes?)\b/i;
+// "TEN" only in capitals: "ten months" is a number.
+const SJS_MENTION = /\b(?:[Ss]tevens[- ][Jj]ohnson|SJS|TEN|[Tt]oxic [Ee]pidermal [Nn]ecrolysis|[Mm]ucocutaneous)\b/;
+const SKIN_MENTION = /\b(?:rash(?:es)?|skin (?:reactions?|toxic\w*|problems?))\b/i;
+// Blisters on the palms and soles are hand-foot syndrome, a different problem with different advice.
+const HAND_FOOT = /\b(?:hands?|feet|foot|palms?|soles?)\b/i;
+function incompleteSkinWarnings(draft, drugs) {
+  const skinDrug = hasBoxedTopic(drugs, "skin");
+  const units = adviceUnits(draft).filter(u => !HAND_FOOT.test(u) || SJS_MENTION.test(u) || SKIN_MENTION.test(u));
+  const relevant = units.filter(u => BLISTERING.test(u) || SJS_MENTION.test(u) || (skinDrug && SKIN_MENTION.test(u)));
+  if (!relevant.length) return [];
+  // The signs may be spread over the bullets under a 911 heading. `emergencyWording` catches those left on the team line.
+  const named = units.filter(u => EMERGENCY_CALL.test(u) || !TEAM_CALL.test(u)).join("\n");
+  if (EMERGENCY_CALL.test(draft) && [BLISTERING, PEELING, MUCOSAL_SORES].every(re => re.test(named))) return [];
+  return relevant.slice(0, 4).map(s => clip(s, 300));
+}
+
+// Trials usually count severe adverse events whatever caused them. "Severe side effects affected 77%" says the drug did it.
+const GRADE_HIGH = /\bgrades?\s*(?:3\s*(?:[-–—/]|to|or|and)\s*[45]\b|3\s*(?:or (?:higher|above|worse)|and above)\b|(?:≥|>=)\s*3\b|3\s*\+)/gi;
+const SEVERE_EFFECTS = /\b(?:severe|serious|high-grade|life-threatening)(?:,? (?:or|and) [\w-]+)? side effects?\b|\bside effects? (?:that )?(?:were|was) (?:severe|serious)\b/i;
+const ATTRIBUTION = /\b(?:all|any)[- ]causes?\b|\b(?:regardless of|whatever the|whatever their) (?:cause|attribution)\b|\bwhether or not\b|\bfor any reason\b|\b(?:treatment|drug|therapy)[- ](?:related|emergent|linked)\b|\b(?:linked|attributed|related) to\b|\bcaused by\b/i;
+const RATE = /\d(?:\.\d+)?\s*%|\b\d+\s*(?:of|\/|out of)\s*\d+\b/;
+/** Lines giving a rate of severe events as "side effects", or of high-grade adverse events, without saying which kind was counted. */
+function looseAdverseEventWording(draft) {
+  const hits = [];
+  let header = "";
+  for (const line of String(draft).split("\n").map(l => l.trim())) {
+    const row = /^\|.*\|.*\|/.test(line);
+    if (!row) header = ""; else if (!header) header = line;
+    if (ATTRIBUTION.test(line) || ATTRIBUTION.test(header)) continue;
+    for (const s of row ? [line] : sentences(line)) {
+      const plain = s.replace(GRADE_HIGH, "HIGHGRADE "); // so "grade 3/4" is not read as a rate
+      const high = plain.includes("HIGHGRADE");
+      if (!(row ? /\d/ : RATE).test(plain)) continue;
+      if (SEVERE_EFFECTS.test(plain) || (high && /\b(?:side effects?|adverse events?)\b/i.test(plain))) hits.push(s);
+    }
+  }
+  return uniq(hits).slice(0, 4).map(s => clip(s, 300));
+}
+
+// News and summary pages. A recent one may be the only account of a meeting talk; an older or undated one should have a paper behind it.
+const SECONDARY_DOMAIN = /\b(?:onclive|targetedonc|cancernetwork|ascopost|medscape|medpagetoday|healio|fiercepharma|statnews|reuters|businesswire|prnewswire|globenewswire|pharmacytimes|cancertherapyadvisor|clinicaloptions|lymphomahub|oncodaily|uptodate|wikipedia)\.(?:com|org)\b/i;
+const SECONDARY_PHRASE = /\b(?:(?:press|media) releases?|news (?:article|report|coverage)s?|investors? updates?)\b/i;
+const SECONDARY_CAVEAT = /\bnot (?:yet )?(?:been )?(?:peer[- ]reviewed|published)\b|\bno (?:primary |full |peer[- ]reviewed )?(?:paper|publication)\b|\bprimary paper (?:is )?not yet\b|\bnot (?:from )?(?:the |their )?full (?:papers?|text)\b|\bonly\b[^.]{0,30}\b(?:press|news|media)\b/i;
+const LINK = /\[[^\]]*\]\([^\s)]*(?:\([^\s)]*\)[^\s)]*)*\)|https?:\/\/\S+/g;
+function secondarySources(draft, thisYear) {
+  const hits = [];
+  for (const line of sentences(draft)) {
+    if (SECONDARY_CAVEAT.test(line.replace(LINK, " "))) continue;
+    for (const link of line.match(LINK) ?? []) {
+      const years = (link.match(/(?<!\d)20\d\d(?!\d)/g) ?? []).map(Number).filter(y => y <= thisYear);
+      if (SECONDARY_DOMAIN.test(link) && !(years.length && Math.max(...years) >= thisYear - 1)) hits.push(link);
+    }
+    const rest = line.replace(LINK, " ");
+    if (SECONDARY_DOMAIN.test(rest) || SECONDARY_PHRASE.test(rest)) hits.push(line);
+  }
+  return uniq(hits).slice(0, 4).map(s => clip(s, 240));
+}
+
+// A comparison inside a subgroup, given without saying how far it can be trusted.
+const SUBGROUP_TERM = /\b(?:subgroups?|cell[- ]of[- ]origin)\b/i;
+const CELL_TYPE = /\b(?:ABC|GCB)\b(?![- ]?\d)/; // not the ABC-02 trial
+const LYMPHOMA = /\bGCB\b|\blymphoma\b|\bDLBCL\b|\bcell[- ]of[- ]origin\b/i;
+const COMPARISON = /\bHR\b|\bhazard ratio\b|\d\s*(?:%|months?|years?)?\s*(?:\([^)]*\)\s*)?(?:vs\.?|versus|compared (?:with|to))\s+\d/i;
+const SUBGROUP_QUALIFIER = /\b(?:exploratory|post[- ]hoc|hypothes[ie]s[- ]generating|(?:not|\w+n['’]t) (?:\w+ )?(?:powered|designed|planned)|under-?powered|unpowered|pre-?\s?(?:specified|planned)|stratif(?:ied|ication)|primary (?:endpoint|analysis|population)|too small)\b/i;
+function unqualifiedSubgroupResults(draft) {
+  const cellTypes = LYMPHOMA.test(draft);
+  return String(draft).split("\n").filter(line => !SUBGROUP_QUALIFIER.test(line)).flatMap(sentences)
+    .filter(s => { const t = s.replace(LINK, " "); return (SUBGROUP_TERM.test(t) || (cellTypes && CELL_TYPE.test(t))) && COMPARISON.test(t); })
+    .slice(0, 4).map(s => clip(s, 240));
+}
+
 /** Is this figure printed in anything OnCo extracted from the paper? Returns the rows, so the reader can check the arm and population. */
 function findFigure(rows, value) {
   const text = String(value).replace(/[·‧]/g, ".").trim();
@@ -488,8 +563,12 @@ export async function verifyArgument(db, args, today) {
   const commands = lines.filter(s => COMMAND.test(s.replace(/^[\W\d]+/, "")) && !SAFE_COMMAND.test(s)).slice(0, 4).map(s => clip(s, 240));
   const preference = lines.filter(s => PREFERENCE.test(s)).slice(0, 4).map(s => clip(s, 240));
   const emergency = adviceUnits(draft).filter(tooSlow).slice(0, 4).map(s => clip(s, 300));
+  const skinReactionWording = incompleteSkinWarnings(draft, uniq([...drugs, ...mentioned]));
   const deathWording = lines.filter(s => DEATH_CAUSE.test(s)).slice(0, 4).map(s => clip(s, 240));
   const mixedDeaths = mixedDeathRows(draft).slice(0, 4).map(s => clip(s, 300));
+  const adverseEventWording = looseAdverseEventWording(draft);
+  const secondaryCitations = secondarySources(draft, thisYear);
+  const unqualifiedSubgroups = unqualifiedSubgroupResults(draft);
   const missingLocalNumber = /\b911\b/.test(draft) && !LOCAL_NUMBER.test(draft);
   const wordCount = draft.trim().split(/\s+/).length;
   const stale = fresh.filter(f => f.checkWebForUpdates);
@@ -499,8 +578,12 @@ export async function verifyArgument(db, args, today) {
   const maxWords = args.max_words ?? 550;
   const toResolve = [
     ...(emergency.length ? ["emergencyWording: these lines give a slower response than a sign on them needs. Say to call 911 or the local emergency number for stroke signs, sudden trouble speaking, chest pain, severe breathlessness, a seizure, fainting, new confusion, heavy bleeding, throat or face swelling, or a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores. Keep \"call the team right away, day or night\" for the rest, such as a mild new rash or gradual speech changes."] : []),
+    ...(skinReactionWording.length ? ["skinReactionWording: name blistering, peeling skin and painful mouth or eye sores together on the line that says to call 911 or the local emergency number."] : []),
     ...(missingLocalNumber ? ["localEmergencyNumber: write \"call 911 or your local emergency number\". 911 does not work in every country."] : []),
     ...(mixedDeaths.length ? ["mixedDeathRows: take the shared deaths row out of the table. Unless every column counts the same kind of death, report each source on its own line with its endpoint, who it counted and how long they were followed."] : []),
+    ...(adverseEventWording.length ? ["adverseEventWording: open the source. Give the exact grade range, and say whether it counted events \"whether or not attributed to treatment\" or only treatment-related ones. Do not call events of any cause \"side effects\"."] : []),
+    ...(secondaryCitations.length ? ["secondaryCitations: replace news articles, press releases or secondary summaries with the primary peer-reviewed paper, conference abstract or FDA label when one exists, or state plainly that no primary paper is available yet."] : []),
+    ...(unqualifiedSubgroups.length ? ["unqualifiedSubgroups: check how the paper describes each subgroup result. Say \"exploratory\" if it was exploratory or post hoc, or \"prespecified\" if it was planned."] : []),
     ...(olderSafetyFigures.length ? ["olderSafetyFigures: these harm figures come from earlier reports. Search the web for a final or longer follow-up of each and use its counts, including deaths. If you find none, give the report's year beside the figure."] : []),
     ...(deathWording.length ? ["deathWording: open the source and use its own category, either \"died of any cause while on treatment\" or \"deaths the investigators linked to treatment\". Give the comparison group's figure. Never put the two kinds in one row."] : []),
     ...(coverage.uncovered.length ? [coverage.uncovered.length + " uncoveredChartFacts: say what each means for this person's choice, with the matching result if there is one, or say plainly that it was not studied or you could not find it."] : []),
@@ -525,7 +608,7 @@ export async function verifyArgument(db, args, today) {
     ...(coverage.notCheckable.length ? { chartFactsNotCheckable: coverage.notCheckable } : {}),
     omittedBoxedWarnings: omittedBoxed,
     // For reference only. Pushing these into every answer made it dense and buried the decision.
-    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, emergencyWording: emergency, missingLocalNumber, deathWording, mixedDeathRows: mixedDeaths, olderSafetyFigures, preferenceWording: preference,
+    omittedRoutineSteps: omittedRoutine, treatmentCommands: commands, emergencyWording: emergency, skinReactionWording, missingLocalNumber, deathWording, mixedDeathRows: mixedDeaths, adverseEventWording, secondaryCitations, unqualifiedSubgroups, olderSafetyFigures, preferenceWording: preference,
     omittedSafetyGates: omitted, addressedSafetyGates: covered.map(c => c.gate),
     unverifiedIds, verifiedIds, ...(webVerified.length ? { seenOnWebOnly: webVerified } : {}),
     omittedTrialRules, negativeClaims: negative, categoricalWording: categorical, figureChecks,

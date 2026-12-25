@@ -404,6 +404,12 @@ export const SAFETY_GATES = [
         "quote": "PADCEV can cause severe and fatal cutaneous adverse reactions, including Stevens-Johnson syndrome (SJS) and Toxic Epidermal Necrolysis (TEN).",
         "setid": "b5631d3e-4604-4363-8f20-11dfc5a4a8ed",
         "effective": "2026-08-04"
+      },
+      "rituximab": {
+        "section": "boxed warning",
+        "quote": "Severe, including fatal, mucocutaneous reactions can occur in patients receiving RITUXAN",
+        "setid": "b172773b-3905-4a1c-ad95-bab4b6126563",
+        "effective": "2026-11-13"
       }
     }
   },

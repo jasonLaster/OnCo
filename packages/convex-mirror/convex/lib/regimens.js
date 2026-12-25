@@ -50,7 +50,8 @@ const REGIMENS = [
   ["CAPTEM", ["capecitabine", "temozolomide"]],
   ["FLOT", [...FU, "oxaliplatin", "docetaxel"]],
   ["fluoropyrimidine(?:-based)?|chemoradiation with 5-?FU", ["fluorouracil", "capecitabine"]],
-  ["Pola-?R-?CHP|polatuzumab[- ]R-?CHP", ["polatuzumab-vedotin", ...RCHP]],
+  ["Pola(?:tuzumab)?(?:[- ]vedotin)?(?:[- +]*| plus | with | and )R-?CHP", ["polatuzumab-vedotin", ...RCHP]],
+  ["R-?CHP", RCHP],
   ["Pola-?BR", ["polatuzumab-vedotin", "bendamustine", "rituximab"]],
   ["(?:DA-)?(?:EPOCH-R|R-EPOCH)", [...RCHP, "vincristine", "etoposide"]],
   ["R-?(?:mini-?)?CHOP(?:-?(?:14|21))?", [...RCHP, "vincristine"]],
@@ -60,7 +61,7 @@ const REGIMENS = [
   ["N(?:ivo)?[+ -]?AVD", ["nivolumab", "doxorubicin", "vinblastine", "dacarbazine"]],
   ["ABVD", ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"]],
   ["FCR", ["fludarabine", "cyclophosphamide", "rituximab"]],
-  ["VenO|Ven[+ -]?Obi|venetoclax[- ]obinutuzumab", ["venetoclax", "obinutuzumab"]],
+  ["Ven(?:[- +]?| \\+ )O(?:bi)?(?![- ]?occlu)|venetoclax[- ]obinutuzumab", ["venetoclax", "obinutuzumab"]],
   ["D-?VRd", ["daratumumab", "bortezomib", "lenalidomide", "dexamethasone"]],
   ["VRd|RVd", ["bortezomib", "lenalidomide", "dexamethasone"]],
   ["KRd", ["carfilzomib", "lenalidomide", "dexamethasone"]],
@@ -69,7 +70,7 @@ const REGIMENS = [
   ["gem(?:citabine)?[ /+-]?cis(?:platin)?", ["gemcitabine", "cisplatin"]],
   ["TCHP", ["docetaxel", "carboplatin", "trastuzumab", "pertuzumab"]],
   ["(?:dd)?AC[- ]?T", ["doxorubicin", "cyclophosphamide", "paclitaxel"]],
-  ["EV[- +/]?P(?:embro)?", ["enfortumab-vedotin", "pembrolizumab"]],
+  ["EV(?:[- +/]*| plus | with | and )P(?:embro(?:lizumab)?)?", ["enfortumab-vedotin", "pembrolizumab"]],
   ["ipi(?:limumab)?[ /+-]{1,3}nivo(?:lumab)?|nivo(?:lumab)?[ /+-]{1,3}ipi(?:limumab)?", ["ipilimumab", "nivolumab"]],
 ];
 

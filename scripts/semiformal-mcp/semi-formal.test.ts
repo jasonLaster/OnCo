@@ -81,6 +81,14 @@ describe("regimen-wide safety", () => {
     for (const name of ["mFOLFIRINOX", "FOLFOX", "mFOLFOX6", "FOLFIRI", "FLOT", "NALIRIFOX", "5-FU"]) expect(drugsInText(name)).toContain("fluorouracil");
     for (const name of ["CAPOX", "XELOX", "Xeloda"]) expect(drugsInText(name)).toContain("capecitabine");
     expect(expandRegimen(["pola-R-CHP"]).drugs).toEqual(expect.arrayContaining(["polatuzumab-vedotin", "rituximab", "doxorubicin"]));
+    expect(expandRegimen(["polatuzumab plus R-CHP"]).drugs).toEqual(expect.arrayContaining(["polatuzumab-vedotin", "rituximab", "doxorubicin"]));
+    expect(expandRegimen(["EV + pembrolizumab"]).drugs).toEqual(expect.arrayContaining(["enfortumab-vedotin", "pembrolizumab"]));
+    expect(expandRegimen(["EV plus pembro"]).drugs).toEqual(expect.arrayContaining(["enfortumab-vedotin", "pembrolizumab"]));
+    expect(drugsInText("EVP")).toEqual(["enfortumab-vedotin", "pembrolizumab"]);
+    expect(drugsInText("EV and pembrolizumab")).toContain("enfortumab-vedotin");
+    expect(drugsInText("Pola + R-CHP")).toContain("polatuzumab-vedotin");
+    expect(drugsInText("a history of veno-occlusive disease")).toEqual([]);
+    expect(expandRegimen(["Ven-O"]).drugs).toEqual(expect.arrayContaining(["venetoclax", "obinutuzumab"]));
     expect(drugsInText("trastuzumab deruxtecan")).toEqual(["trastuzumab-deruxtecan"]);
     expect(expandRegimen(["mystery drug"]).unrecognised).toEqual(["mystery drug"]);
   });
@@ -266,6 +274,93 @@ describe("urgent advice and deaths", () => {
     expect(skill).not.toContain("same-day care");
     expect(skill).toContain("died of any cause while on treatment");
     expect(skill).toContain("deaths the investigators linked to treatment");
+    expect(skill).toContain("Label high-grade adverse events accurately");
+    expect(skill).toContain("Cite primary peer-reviewed papers, conference abstracts or FDA labels rather than news articles");
+    expect(skill).toContain("label exploratory or post-hoc subgroup results as exploratory");
+  });
+  it("requires peeling skin and painful mouth or eye sores alongside blistering rash for SJS/TEN", async () => {
+    const ev = (draft_answer: string) => verify({ regimen: ["enfortumab vedotin"], draft_answer });
+    const ritux = (draft_answer: string) => verify({ regimen: ["rituximab"], draft_answer });
+    for (const out of [
+      await ritux("Call 911 or your local emergency number for a blistering rash."),
+      await ev("Call 911 or your local emergency number for a blistering or peeling rash."),
+      await ritux("Report a severe rash right away."),
+    ]) {
+      expect(out.skinReactionWording.length).toBeGreaterThan(0);
+      expect(out.toResolve.join(" ")).toContain("name blistering, peeling skin and painful mouth or eye sores together");
+    }
+    const ok = "Call 911 or your local emergency number for a severe, spreading, blistering or peeling rash, especially with painful mouth or eye sores. Call the team right away, day or night, for a mild new rash.";
+    expect((await ritux(ok)).skinReactionWording).toEqual([]);
+    expect((await ev(ok)).skinReactionWording).toEqual([]);
+    expect((await verify({ regimen: ["osimertinib"], draft_answer: "Call the team right away for a mild new rash." })).skinReactionWording).toEqual([]);
+    // Bullets under a heading count; the word "ten" and hand-foot blisters do not.
+    for (const draft of [
+      "## Call 911 or your local emergency number\n- a blistering or peeling rash\n- painful sores in your mouth or eyes",
+      "Median survival was ten months.", "Capecitabine can make the palms and soles red, sore or blistered.",
+    ]) expect((await check(draft)).skinReactionWording, draft).toEqual([]);
+    // Signs that only reach the team line do not count.
+    expect((await ritux("Call 911 or your local emergency number for chest pain. Call the team right away for blistering, peeling or painful mouth sores.")).skinReactionWording).toHaveLength(1);
+    const fit = await checkTrialFitAndSafety(db, { regimen: ["rituximab"], patient_factors: ["new rash"], trials: [] });
+    expect(gates(fit.safetyChecks)).toContain("severe-skin-boxed");
+  });
+  it("flags severe-event rates that do not say what was counted", async () => {
+    for (const draft of [
+      "About 58% in each group had grade 3–5 side effects.",
+      "Grade 3–4 adverse events occurred in 77% vs 57%.",
+      "| Severe side effects | 77% | 57% |",
+      "- Severe side effects affected 77%, vs 57% on crizotinib.",
+      "- Severe or fatal side effects affected about 58% in both groups.",
+      "Grade 3+ side effects affected 40%.",
+    ]) {
+      const out = await check(draft);
+      expect(out.adverseEventWording, draft).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("adverseEventWording");
+    }
+    for (const draft of [
+      "About 58% in each group experienced a grade 3–5 adverse event, whether or not attributed to treatment.",
+      "CROWN reported all-cause grade 3–4 adverse events in 77% vs 57%.",
+      "Treatment-related grade 3–4 side effects occurred in 32% vs 18%.",
+      "| High-grade adverse events | 77% (grade 3–4, all-cause) | 58% (grade 3–5, all-cause) |",
+      "| Events of any cause | A | B |\n|---|---|---|\n| Grade 3–4 adverse events | 77% | 57% |",
+      "Severe side effects linked to treatment affected 12%.", "If you get grade 3/4 side effects, the dose is paused.",
+      "26% stopped because of side effects, versus 18%.", "The label lists grade 3–4 adverse reactions in 45%.",
+    ]) expect((await check(draft)).adverseEventWording, draft).toEqual([]);
+  });
+  it("flags news/press-release citations and unqualified exploratory subgroups", async () => {
+    for (const draft of [
+      "See https://www.onclive.com/view/polarix-update for GCB results.",
+      "[GCB analysis (news report)](https://ascopost.com/news/september-2023/dlbcl-benefit).",
+      "According to the company press release, 7-year OS was 77.8%.",
+    ]) {
+      const out = await check(draft);
+      expect(out.secondaryCitations, draft).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("secondaryCitations");
+    }
+    for (const draft of [
+      "See the NEJM correspondence (https://www.nejm.org/doi/full/10.1056/NEJMc2306105).",
+      "Per the sponsor press release (not yet peer-reviewed), 7-year OS was 77.8%.",
+      "I took these figures from news reports, not the full papers.",
+      "The 7-year result is available only as a press release.",
+      "[2026 update](https://www.onclive.com/view/updated-data-at-asco-2026)",
+    ]) expect((await check(draft)).secondaryCitations, draft).toEqual([]);
+
+    for (const draft of [
+      "In the ABC subgroup, OS HR was 0.49.",
+      "GCB PFS HR was 1.18 (0.75–1.84).",
+      "In lymphoma, the clear gain was in the ABC type, where 7-year survival was 78.8% versus 63.2%.",
+    ]) {
+      const out = await check(draft);
+      expect(out.unqualifiedSubgroups, draft).toHaveLength(1);
+      expect(out.toResolve.join(" ")).toContain("unqualifiedSubgroups");
+    }
+    for (const draft of [
+      "In the exploratory ABC subgroup, OS HR was 0.49.",
+      "In the prespecified visceral metastases subgroup, median OS was 25.6 vs 13.6 months.",
+      "About 40% of lymphomas are the ABC type, and 50% are GCB.",
+      "ABC-02 showed a median of 11.7 versus 8.1 months.",
+      "The trial wasn't designed to prove subgroup effects: ABC 78.8% versus 63.2%.",
+      "People with an IPI score of 2 and the GCB type saw little gain.",
+    ]) expect((await check(draft)).unqualifiedSubgroups, draft).toEqual([]);
   });
   it("takes cisplatin's boxed warning from a current label", () => {
     const { effective, warnings } = BOXED_WARNINGS.cisplatin;

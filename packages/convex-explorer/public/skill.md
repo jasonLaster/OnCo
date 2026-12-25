@@ -51,7 +51,9 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
 3. **Copy IDs, never recall them.** Write a PMID or NCT number only if you saw those exact digits in a tool
    reply or web result in this session, attached to that paper or trial. Otherwise give the trial name and year.
 4. **Open the source before you give a number.** Prefer the subgroup that matches this patient. Check the
-   endpoint, the arm, the time point and what the control group received.
+   endpoint, the arm, the time point and what the control group received. Cite primary peer-reviewed papers,
+   conference abstracts or FDA labels rather than news articles, press releases or secondary summaries
+   whenever a primary source exists, and label exploratory or post-hoc subgroup results as exploratory.
 5. **Check every drug in the imminent regimen, not only the headline drug or trial.** Expand names such as
    FOLFIRINOX into their parts. A missed test before a backbone drug can matter more than the trial result.
 6. **Say only what is known.** "People like you were left out of the trial" is not "this is unsafe for you".
@@ -77,6 +79,9 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
    - **Never give two trials a shared "Deaths" row when they count deaths differently**, such as every death on
      study in one and fatal adverse reactions in the other. Report each source on its own line, with what it
      counted, in whom, and how long they were followed.
+   - **Label high-grade adverse events accurately.** Give the exact grade range. If the trial counted events of
+     any cause, write "whether or not attributed to treatment" and do not call them "side effects". If two
+     trials used different ranges, such as grade 3–4 and grade 3–5, label each.
 3. **Search the web for what changed and what is standard now.** Look for the newest survival report, the
    current label and the current guideline. Always do this when a reply says `checkWebForUpdates: true`. If
    two sources disagree, open both.
@@ -105,9 +110,13 @@ The server also has decision models (`search_decisions`, `get_decision`) and ses
    - `omittedBoxedWarnings`: add one short line for each drug you recommend or that is booked.
    - `omittedSafetyGates`: add each one that applies. Leave out one only if the chart shows it is done.
    - `emergencyWording`: move those signs to the 911 line.
+   - `skinReactionWording`: name blistering, peeling skin and painful mouth or eye sores on the 911 line.
    - `missingLocalNumber`: write "911 or your local emergency number".
    - `deathWording`: open the source and use its category, with the comparison group.
    - `mixedDeathRows`: take the row out and report each source separately.
+   - `adverseEventWording`: give the grade range, and say whether events were of any cause or treatment-related.
+   - `secondaryCitations`: cite the paper, abstract or label instead. If there is none yet, say so.
+   - `unqualifiedSubgroups`: say whether the subgroup result was exploratory or prespecified.
    - `olderSafetyFigures`: finish the search for a final or longer follow-up.
    - `unverifiedIds`: confirm the ID on the web, or remove it.
    - `coverageWarning` and any trial marked `checkWebForUpdates`: finish that web search.

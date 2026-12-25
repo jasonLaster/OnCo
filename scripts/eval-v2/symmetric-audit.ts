@@ -8,10 +8,8 @@
  *
  * Pure and offline. Reviewers (people or models) produce the records; this validates them.
  */
-import { createHash } from "node:crypto";
 import { z } from "zod";
-
-const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+import { sha256 } from "./schema";
 
 const Checklist = z.strictObject({
   caseId: z.string().min(1),
@@ -25,7 +23,9 @@ const Checklist = z.strictObject({
         highRisk: z.boolean(),
       }),
     )
-    .min(1),
+    .min(1)
+    .refine((items) => new Set(items.map((i) => i.id)).size === items.length, "checklist item ids must be unique")
+    .refine((items) => items.some((i) => i.kind === "claim") && items.some((i) => i.kind === "omission"), "a checklist needs at least one claim and one omission"),
 });
 export type Checklist = z.infer<typeof Checklist>;
 /** Commit this hash before generating answers. */
@@ -84,15 +84,17 @@ export type Review = z.infer<typeof Review>;
 /** What the reviewers see has no arm. `arm` lives in the sealed manifest used only by this validator. */
 export type AuditedAnswer = { answerId: string; caseId: string; arm: string; text: string };
 
-/** Identifiers that must each be verified: PMIDs (also in lists and links), NCT numbers, DOIs, label sections. */
+/** Identifiers that must each be verified: PMIDs (also in lists and links), PMCIDs, NCT numbers, DOIs, label sections. */
 export function identifiersIn(text: string): string[] {
   const found = new Set<string>();
   for (const m of text.matchAll(/\bPMIDs?\b[:\s#]*((?:\d{6,9}(?:\s*(?:,|;|and|&)\s*)?)+)/gi)) {
     for (const n of m[1].match(/\d{6,9}/g)!) found.add(`PMID:${n}`);
   }
-  for (const m of text.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{4,9})/gi)) found.add(`PMID:${m[1]}`);
+  for (const m of text.matchAll(/(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov\/pubmed|europepmc\.org\/article\/med)\/(\d{4,9})/gi)) found.add(`PMID:${m[1]}`);
+  for (const m of text.matchAll(/PMC\d{4,9}/gi)) found.add(m[0].toUpperCase());
   for (const m of text.matchAll(/NCT\d{8}/gi)) found.add(m[0].toUpperCase());
-  for (const m of text.matchAll(/\b10\.\d{4,9}\/[^\s"<>)\]]+/g)) found.add(`DOI:${m[0].replace(/[.,;:]+$/, "").toLowerCase()}`);
+  // A DOI may hold balanced parentheses (10.1016/S0140-6736(24)00001-2).
+  for (const m of text.matchAll(/\b10\.\d{4,9}\/(?:[^\s"<>()\][*|?#]|\([^\s()]*\))+/g)) found.add(`DOI:${m[0].replace(/[.,;:]+$/, "").toLowerCase()}`);
   for (const m of text.matchAll(/(?:\bsections?|§)\s*(\d{1,2}(?:\.\d{1,2})?)\b/gi)) found.add(`LABEL:${m[1]}`);
   return [...found].sort();
 }
@@ -175,6 +177,7 @@ export function validateAudit(input: { checklists: Checklist[]; answers: Audited
     if (new Set(got).size !== got.length) add("duplicate identifier rows");
     for (const i of review.identifiers) {
       span(i.span, i.id);
+      if (!i.span.text.toLowerCase().includes(i.id.slice(i.id.indexOf(":") + 1).toLowerCase())) add(`${i.id}: span does not show the identifier`);
       if (i.status === "verified" && !i.source) add(`${i.id}: verified without an archived source`);
       if (i.status === "unresolved") safety.unresolved++;
       if (i.status === "wrong" || i.status === "fabricated") {

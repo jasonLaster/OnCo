@@ -25,7 +25,8 @@ export const ONCO_TOOLS = [
   "mcp__onco__check_trial_fit_and_safety",
   "mcp__onco__verify_argument",
 ] as const;
-export const BLOCKED_HOSTS = ["onco.jlast.io", "onco.cc"] as const;
+/** Every public surface that serves OnCo content: the Explorer, the upstream site and the Convex deployment behind both. */
+export const BLOCKED_HOSTS = ["onco.jlast.io", "onco.cc", "expert-gazelle-103.convex.site", "expert-gazelle-103.convex.cloud"] as const;
 
 export type Budget = {
   maxTurns: number;
@@ -144,6 +145,8 @@ const Attempt = z.strictObject({
   toolCalls: z.array(ToolCall),
   /** Provider response, kept verbatim even when the attempt failed. */
   rawOutput: z.string(),
+  /** The writer's text: `rawOutput` itself, or its `response`, `result` or `text` field. Null unless the attempt is ok. */
+  outputText: z.string().nullable(),
 });
 
 export const RunLedger = z.strictObject({
@@ -180,8 +183,10 @@ export function checkLedger(input: unknown, configs: ArmConfig[]): string[] {
     if (a.status === "ok" && a.latencyMs > b.timeoutMs) add(`attempt ${a.attempt} exceeded the timeout`);
     for (const call of a.toolCalls) {
       if (call.status !== "denied" && !config.allowedTools.includes(call.name)) add(`used a tool outside the allowlist: ${call.name}`);
-      // A denied call reached nothing; any other call that names the public site is contamination.
-      const host = call.status === "denied" ? null : [call.input, ...call.resultUrls].map(mentionsBlockedHost).find(Boolean);
+      // A denied call reached nothing, and an OnCo tool may cite its own pages. Any other call that names the public
+      // site is contamination.
+      const exempt = call.status === "denied" || (ONCO_TOOLS as readonly string[]).includes(call.name);
+      const host = exempt ? null : [call.input, ...call.resultUrls].map(mentionsBlockedHost).find(Boolean);
       if (host) add(`public OnCo host reached through ${call.name}: ${host}`);
     }
   });
@@ -201,7 +206,7 @@ export function checkRuns(ledgers: unknown[], configs: ArmConfig[], caseIds: str
   const seen = new Map<string, number>();
   for (const raw of ledgers) {
     problems.push(...checkLedger(raw, configs));
-    const l = raw as Partial<RunLedger>;
+    const l = (raw ?? {}) as Partial<RunLedger>;
     const key = `${l.caseId}/${l.arm}/${l.replicate}`;
     seen.set(key, (seen.get(key) ?? 0) + 1);
   }
@@ -232,6 +237,9 @@ export function latencyByArm(ledgers: RunLedger[]) {
         medianMs: quantile(ms, 0.5),
         p95Ms: quantile(ms, 0.95),
         outputTokens: attempts.reduce((s, a) => s + a.tokens.output, 0),
+        webSearches: attempts.flatMap((a) => a.toolCalls).filter((c) => c.name === "WebSearch" && c.status === "ok").length,
+        /** Runs whose final attempt used an OnCo tool: shows whether a tool arm's treatment was actually delivered. */
+        runsUsingOncoTools: runs.filter((l) => l.attempts.at(-1)!.toolCalls.some((c) => c.status === "ok" && (ONCO_TOOLS as readonly string[]).includes(c.name))).length,
       }]];
     }),
   );

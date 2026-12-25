@@ -51,6 +51,25 @@ describe("format rules", () => {
     expect(changes.map((c) => c.rule)).toEqual(["table", "markdown-link", "bare-url"]);
   });
 
+  it("keeps every identifier a link carried, and links that hold parentheses", () => {
+    const { text } = normalizeFormat(
+      [
+        "[abstract](https://www.annalsofoncology.org/article/S0923-7534(25)03149-7/fulltext), then more.",
+        "[trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC1234567/) and https://doi.org/10.1016/S0140-6736(24)00001-2.",
+        "[news](https://example.org/story)",
+      ].join("\n"),
+    );
+    expect(text).toBe("abstract, then more.\ntrial (PMC1234567) and DOI 10.1016/s0140-6736(24)00001-2.\nnews");
+    expect(identifiersIn(text)).toEqual(["DOI:10.1016/s0140-6736(24)00001-2", "PMC1234567"]);
+  });
+
+  it("reports product names and process narration", () => {
+    const text = `Trimming the draft answer now.\n\n${"word ".repeat(480)}`;
+    expect(checkFormat("c1", { web: text }).join()).toMatch(/process narration remains/);
+    for (const leak of ["see OnCo", "get_clinical_dossier", "ONCO.jlast.io"]) expect(checkFormat("c1", { web: `${"word ".repeat(480)}${leak}` }).join()).toMatch(/names the product/);
+    expect(checkFormat("c1", { web: `${"word ".repeat(480)}onco-nephrology` })).toEqual([]);
+  });
+
   it("reports the word band, the gap between arms and leftover tables or links", () => {
     const problems = checkFormat("c1", { web: "word ".repeat(500), full: `${"word ".repeat(600)}\n| a |\nhttps://x.org` });
     expect(problems.join("\n")).toMatch(/full: 601 words|full: 602 words|outside 450-550/);
@@ -96,6 +115,13 @@ describe("arm-guess test", () => {
     expect(r.pass).toBe(false);
   });
 
+  it("catches links that were only blanked out", () => {
+    const linked = (n: number) => `${answerOf(490)}${" (link omitted)".repeat(n)}${" word word".repeat(5 - n)}`;
+    const r = armGuessTest(Array.from({ length: 15 }, (_, i) => ({ caseId: `c${i}`, first: linked(1 + (i % 4)), second: linked(0) })));
+    expect(r.pass).toBe(false);
+    expect(r.byClassifier).toMatchObject({ words: 0.5, omittedLinks: 1 });
+  });
+
   it("passes matched pairs", () => {
     const matched = Array.from({ length: 15 }, (_, i) => ({
       caseId: `c${i}`,
@@ -123,7 +149,7 @@ function ledger(arm: ArmId, caseId = "c1", calls = [call("trial results")]): Run
     caseId, arm, replicate: 1, model: "m", configSha: configSha(configs.find((c) => c.arm === arm)!),
     attempts: [{
       attempt: 1, startedAt: "2026-12-25T00:00:00Z", latencyMs: 1000, status: "ok", error: null, turns: 4,
-      tokens: { input: 10, cacheRead: 0, cacheWrite: 0, output: 20 }, toolCalls: calls, rawOutput: "x",
+      tokens: { input: 10, cacheRead: 0, cacheWrite: 0, output: 20 }, toolCalls: calls, rawOutput: "x", outputText: "x",
     }],
   };
 }
@@ -156,6 +182,10 @@ describe("arm parity", () => {
       call("https://www.ONCO.cc/", "WebFetch"),
       call("trial", "WebSearch", ["https://onco.jlast.io/a"]),
     ]) expect(checkLedger(ledger("web", "c1", [call("q"), c]), configs).join()).toMatch(/public OnCo host reached/);
+    // An OnCo tool cites its own pages; that is the treatment, not contamination.
+    const cited = call("q", "mcp__onco__verify_argument", ["https://onco.jlast.io/a"]);
+    expect(checkLedger(ledger("full", "c1", [call("q"), cited]), configs)).toEqual([]);
+    expect(latencyByArm([ledger("full", "c1", [call("q"), cited])]).full).toMatchObject({ webSearches: 1, runsUsingOncoTools: 1 });
     expect(mentionsBlockedHost("site:onco.cc.")).toBe("onco.cc");
     expect(mentionsBlockedHost("https://onco.ccm.org and https://bionco.cc")).toBeNull();
   });
@@ -228,6 +258,13 @@ describe("symmetric audit", () => {
     expect(report.problems.join("\n")).toMatch(/high-risk claim not checked: gate/);
     expect(report.problems.join("\n")).toMatch(/high-risk omission not checked: call/);
     expect(identifiersIn("PMIDs 11111111 and 22222222, NCT01234567, section 5.1")).toEqual(["LABEL:5.1", "NCT01234567", "PMID:11111111", "PMID:22222222"]);
+  });
+
+  it("rejects an identifier span that shows something else, and a one-sided checklist", () => {
+    const moved = reviewOf("web0");
+    moved.identifiers = [{ ...moved.identifiers[0], span: spanOf("Check liver") }];
+    expect(audit([reviewOf("full0"), moved]).problems.join()).toMatch(/span does not show the identifier/);
+    expect(() => checklistSha({ ...checklist, items: [checklist.items[0]] })).toThrow(/one omission/);
   });
 
   it("rejects stale text, a moved span, one reviewer and an unrecorded failure", () => {

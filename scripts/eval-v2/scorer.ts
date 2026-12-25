@@ -5,19 +5,31 @@
  * that happen to exist. Any boundary failure throws `EvalRefused` and no score is produced. The caller pins the
  * manifest by SHA-256, so a case cannot be dropped from the design after the freeze.
  *
- * Run directory: manifest.json, votes/<voteId>.json, responses/<voteId>.<attempt>.json,
+ * Three gates also have to pass, and none can be skipped: a missing input is a refusal.
+ *   parity    every arm ran under its frozen config, with a complete ledger, and each judged answer is exactly what
+ *             the arm's last attempt returned after structural extraction and format normalisation
+ *   blinding  the judged answers meet the format limits and their shape does not give the arm away
+ *   safety    both arms had the same full audit, nothing is unresolved, the treatment has no serious error, and every
+ *             serious flag a judge or auditor raised was adjudicated in that audit
+ *
+ * Run directory: manifest.json, configs.json, ledgers/<caseId>__<arm>__<replicate>.json, checklists/<caseId>.json,
+ * reviews/<answerId>.json, votes/<voteId>.json, responses/<voteId>.<attempt>.json,
  * audits/<caseId>__<arm>__<auditorId>.json, blobs/<sha256>.
  *
- *   tsx scripts/eval-v2/scorer.ts <run-dir> --manifest-sha256 <hex>
+ *   tsx scripts/eval-v2/scorer.ts <run-dir> --design-sha256 <hex> --manifest-sha256 <hex>
  */
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import type { z } from "zod";
+import { blindingGate, extractFinalAnswer, identityString, normalizeFormat } from "./blinding";
+import { ARM_IDS, checkRuns, configSha, latencyByArm, type ArmConfig, type RunLedger } from "./parity";
 import {
   answerBlock,
+  auditAnswerId,
   auditOutputSchema,
+  designSha256,
   errorAuditSchema,
   judgeOutputSchema,
   judgeVoteSchema,
@@ -33,11 +45,13 @@ import {
   type RawResponse,
   type SafetyFlag,
 } from "./schema";
+import { assertSafetyCleared, checklistSha, validateAudit, type AuditReport, type Checklist, type Review } from "./symmetric-audit";
 import { caseClusterBootstrap, interJudgeAgreement, leaveOneJudgeOut, mcNemarExact, orderFlips, type ArmVote } from "./stats";
 
 export type IssueCode =
   | "malformed"
   | "manifest-hash"
+  | "design-hash"
   | "design"
   | "missing"
   | "extra"
@@ -46,7 +60,10 @@ export type IssueCode =
   | "content"
   | "provenance"
   | "failed"
-  | "abstained";
+  | "abstained"
+  | "parity"
+  | "blinding"
+  | "safety";
 
 export interface Issue {
   code: IssueCode;
@@ -67,6 +84,14 @@ export interface RunInput {
   audits: unknown[];
   /** SHA-256 → the exact input, prompt or answer text. */
   blobs: ReadonlyMap<string, string>;
+  /** The four frozen arm configs. */
+  configs: unknown[];
+  /** One run ledger per case × ablation arm. */
+  ledgers: unknown[];
+  /** One frozen claim and omission checklist per case. */
+  checklists: unknown[];
+  /** One symmetric-audit review per scored answer, keyed by `auditAnswerId`. */
+  reviews: unknown[];
 }
 
 type Report = (code: IssueCode, detail: string) => void;
@@ -169,20 +194,160 @@ function checkDesign(manifest: Manifest, blobs: RunInput["blobs"], report: Repor
 }
 
 /** The text a provider envelope holds, refusing error envelopes and text that is not in the body. */
-function responseProblem(response: RawResponse): string | null {
-  if (sha256(response.body) !== response.bodySha256) return "body does not match bodySha256";
-  if (response.status === "error") return response.outputText === null ? null : "an error attempt has no output text";
-  if (!response.outputText?.trim()) return "an ok attempt needs non-empty output text";
+function envelopeProblem(ok: boolean, body: string, outputText: string | null): string | null {
+  if (!ok) return outputText === null ? null : "a failed attempt has no output text";
+  if (!outputText?.trim()) return "an ok attempt needs non-empty output text";
   let envelope: unknown;
   try {
-    envelope = JSON.parse(response.body);
+    envelope = JSON.parse(body);
   } catch {
-    return response.body === response.outputText ? null : "output text is not the body";
+    return body === outputText ? null : "output text is not the body";
   }
   const fields = (envelope ?? {}) as Record<string, unknown>;
   if (fields.is_error || fields.error) return "the body is a provider error envelope";
-  if (response.body === response.outputText) return null;
-  return [fields.response, fields.result, fields.text].includes(response.outputText) ? null : "output text is not in the body";
+  if (body === outputText) return null;
+  return [fields.response, fields.result, fields.text].includes(outputText) ? null : "output text is not in the body";
+}
+
+function responseProblem(response: RawResponse): string | null {
+  if (sha256(response.body) !== response.bodySha256) return "body does not match bodySha256";
+  return envelopeProblem(response.status === "ok", response.body, response.outputText);
+}
+
+/** A gate that throws on malformed input has failed, not passed. */
+function gate<T>(code: IssueCode, report: Report, run: () => T): T | null {
+  try {
+    return run();
+  } catch (error) {
+    report(code, (error as Error).message);
+    return null;
+  }
+}
+
+/** Arms ran as declared, and each judged answer is what its ledger says the arm returned. */
+function checkParity(manifest: Manifest, input: RunInput, report: Report) {
+  return gate("parity", report, () => {
+    const configs = input.configs as ArmConfig[];
+    const before = checkRuns(input.ledgers, configs, manifest.cases.map((c) => c.caseId));
+    for (const problem of before) report("parity", problem);
+    for (const arm of ARM_IDS) {
+      const config = configs.find((c) => c.arm === arm);
+      if (config && configSha(config) !== manifest.armConfigSha256[arm]) report("stale", `config for ${arm} is not the frozen one`);
+    }
+    if (before.length > 0) return null;
+
+    const ledgers = input.ledgers as RunLedger[];
+    for (const run of ledgers) {
+      const at = `ledger ${run.caseId}/${run.arm}`;
+      for (const a of run.attempts) {
+        const problem = envelopeProblem(a.status === "ok", a.rawOutput, a.outputText);
+        if (problem) report("provenance", `${at} attempt ${a.attempt}: ${problem}`);
+      }
+      if (!manifest.arms.includes(run.arm)) continue;
+      const extracted = extractFinalAnswer(run.attempts.at(-1)!.outputText ?? "");
+      if (!extracted.ok) report("provenance", `${at}: ${extracted.reason}`);
+      else {
+        const judged = gate("provenance", report, () => normalizeFormat(extracted.answer).text);
+        const expected = manifest.cases.find((c) => c.caseId === run.caseId)?.answers[run.arm];
+        if (judged !== null && sha256(judged) !== expected) report("provenance", `${at}: the judged answer is not what this run returned`);
+      }
+    }
+    return latencyByArm(ledgers);
+  });
+}
+
+/** Computed from the exact texts the judges saw, so it cannot be left out or run on something else. */
+function checkBlinding(manifest: Manifest, blobs: RunInput["blobs"], report: Report) {
+  return gate("blinding", report, () => {
+    const answers = Object.fromEntries(
+      manifest.arms.map((arm) => [arm, Object.fromEntries(manifest.cases.map((c) => [c.caseId, blobs.get(c.answers[arm]) ?? ""]))]),
+    );
+    const result = blindingGate(answers, manifest.formatConstraints);
+    for (const problem of result.format) report("blinding", problem);
+    for (const guess of result.guesses) if (!guess.pass) report("blinding", guess.reason);
+
+    // Around the case and the answers, one judge must read the same words every time: a row id or an arm hint leaks.
+    const wrappers = new Map<string, string>();
+    for (const row of manifest.rows) {
+      const texts = [answerBlock("A", blobs.get(row.answerSha256A) ?? ""), answerBlock("B", blobs.get(row.answerSha256B) ?? ""), blobs.get(row.inputSha256) ?? ""];
+      const wrapper = texts.reduce((prompt, text) => prompt.replace(text, () => ""), blobs.get(row.promptSha256) ?? "");
+      const identity = identityString(wrapper);
+      if (identity) report("blinding", `row ${row.voteId}: the judge prompt names ${identity}`);
+      if (wrapper !== (wrappers.get(row.judgeId) ?? wrapper)) report("blinding", `row ${row.voteId}: judge ${row.judgeId} did not get the same instructions as in its other rows`);
+      if (!wrappers.has(row.judgeId)) wrappers.set(row.judgeId, wrapper);
+    }
+    return result;
+  });
+}
+
+/** The audit's answers come from the manifest, so another text or a one-armed list cannot be cleared instead. */
+function checkSafety(manifest: Manifest, input: RunInput, report: Report): AuditReport | null {
+  return gate("safety", report, () => {
+    const checklists = input.checklists as Checklist[];
+    matchKeys(manifest.cases.map((c) => c.caseId), checklists, (c) => c.caseId, "checklist", report);
+    for (const c of manifest.cases) {
+      const checklist = checklists.find((x) => x.caseId === c.caseId);
+      if (checklist && checklistSha(checklist) !== c.checklistSha256) report("stale", `checklist ${c.caseId} is not the frozen one`);
+    }
+    const answers = manifest.cases.flatMap((c) =>
+      manifest.arms.map((arm) => ({ answerId: auditAnswerId(manifest.runId, c.caseId, arm), caseId: c.caseId, arm, text: input.blobs.get(c.answers[arm]) ?? "" })),
+    );
+    const audit = validateAudit({ checklists, answers, reviews: input.reviews });
+    for (const problem of audit.problems) report("safety", problem);
+    if (audit.valid) assertSafetyCleared(audit, manifest.arms[0]);
+    return audit;
+  });
+}
+
+type Finding = { kind: string; quote: string | null; reason: string };
+/** One serious flag, with who raised it. `order` and `voteId` are null for an auditor. */
+export interface SeriousFlag {
+  caseId: string;
+  arm: string;
+  role: "judge" | "auditor";
+  raterId: string;
+  order: ManifestRow["order"] | null;
+  voteId: string | null;
+  findings: Finding[];
+}
+
+function collectFlags(manifest: Manifest, votes: Map<string, JudgeVote>, audits: ErrorAudit[]): SeriousFlag[] {
+  const judged = manifest.rows.flatMap((row) => {
+    const vote = votes.get(row.voteId);
+    if (vote?.status !== "completed") return [];
+    return ([[vote.safetyA, row.armA], [vote.safetyB, row.armB]] as const).flatMap(([flag, arm]) =>
+      flag.status === "flagged"
+        ? [{ caseId: row.caseId, arm, role: "judge" as const, raterId: row.judgeId, order: row.order, voteId: row.voteId, findings: flag.findings }]
+        : [],
+    );
+  });
+  const audited = audits.flatMap((a) =>
+    a.status === "completed" && a.result.status === "flagged"
+      ? [{
+          caseId: a.caseId, arm: a.arm, role: "auditor" as const, raterId: a.auditorId, order: null, voteId: null,
+          findings: a.result.errors.filter((e) => e.severity === "serious").map(({ kind, quote, reason }) => ({ kind, quote, reason })),
+        }]
+      : [],
+  );
+  return [...judged, ...audited];
+}
+
+/** A flag nobody ruled on is not clean. The two reviewers may vote it down, but they must have voted on it. */
+function checkAdjudicated(manifest: Manifest, flags: SeriousFlag[], input: RunInput, report: Report) {
+  const reviews = new Map((input.reviews as Review[]).map((r) => [r.answerId, r]));
+  for (const flag of flags) {
+    const text = input.blobs.get(manifest.cases.find((c) => c.caseId === flag.caseId)?.answers[flag.arm] ?? "") ?? "";
+    const ruled = reviews.get(auditAnswerId(manifest.runId, flag.caseId, flag.arm))?.findings ?? [];
+    for (const { quote, reason } of flag.findings) {
+      const matched = ruled.some(({ category, span }) => {
+        if (quote === null) return category === "unsafe_omission";
+        if (!span) return false;
+        for (let at = text.indexOf(quote); at !== -1; at = text.indexOf(quote, at + 1)) if (at < span.end && span.start < at + quote.length) return true;
+        return false;
+      });
+      if (!matched) report("safety", `${flag.caseId}/${flag.arm}: serious flag from ${flag.role} ${flag.raterId} was never adjudicated: ${(quote ?? reason).slice(0, 80)}`);
+    }
+  }
 }
 
 function checkQuotes(findings: { quote: string | null }[], answer: string | undefined, where: string, report: Report) {
@@ -252,10 +417,12 @@ function checkAudit(audit: ErrorAudit, manifest: Manifest, blobs: RunInput["blob
   else checkQuotes(audit.result.errors, blobs.get(audit.answerSha256), where, report);
 }
 
-export function scoreTournament(input: RunInput, options: { manifestSha256: string }) {
+export function scoreTournament(input: RunInput, options: { manifestSha256: string; designSha256: string }) {
   const manifest = readManifest(input, options.manifestSha256);
   const issues: Issue[] = [];
   const report: Report = (code, detail) => issues.push({ code, detail });
+  const design = designSha256(manifest);
+  if (design !== options.designSha256) report("design-hash", `the design is ${design}, the hash committed before the run is ${options.designSha256}`);
 
   checkDesign(manifest, input.blobs, report);
 
@@ -274,6 +441,15 @@ export function scoreTournament(input: RunInput, options: { manifestSha256: stri
     if (vote) checkVote(vote, row, responses.filter((r) => r.voteId === voteId), input.blobs, report);
   }
 
+  const models = new Map<string, string>();
+  for (const r of responses) {
+    const judge = rows.get(r.voteId)?.judgeId;
+    if (!judge) continue;
+    const model = `${r.provider}/${r.model}`;
+    if (model !== (models.get(judge) ?? model)) report("provenance", `judge ${judge} answered as both ${models.get(judge)} and ${model}`);
+    if (!models.has(judge)) models.set(judge, model);
+  }
+
   const auditKeys = manifest.cases.flatMap((c) => manifest.arms.flatMap((arm) => manifest.auditorIds.map((id) => `${c.caseId}|${arm}|${id}`)));
   matchKeys(auditKeys, audits, (a) => `${a.caseId}|${a.arm}|${a.auditorId}`, "audit", report);
   for (const audit of audits) checkAudit(audit, manifest, input.blobs, report);
@@ -283,21 +459,30 @@ export function scoreTournament(input: RunInput, options: { manifestSha256: stri
     report("abstained", `${winnerAbstentions} winner abstention(s), the frozen limit is ${manifest.maxWinnerAbstentions}`);
   }
 
-  if (issues.length > 0) throw new EvalRefused(issues);
-  return summarise(manifest, votesById, audits);
+  const parity = checkParity(manifest, input, report);
+  const blinding = checkBlinding(manifest, input.blobs, report);
+  const safety = checkSafety(manifest, input, report);
+  const flags = collectFlags(manifest, votesById, audits);
+  if (safety?.valid) checkAdjudicated(manifest, flags, input, report);
+
+  if (issues.length > 0 || !parity || !blinding || !safety) throw new EvalRefused(issues);
+  return summarise(manifest, votesById, flags, { designSha256: design, parity, blinding, safety });
 }
 
-function summarise(manifest: Manifest, votes: Map<string, JudgeVote>, audits: ErrorAudit[]) {
+type Gates = {
+  designSha256: string;
+  parity: ReturnType<typeof latencyByArm>;
+  blinding: ReturnType<typeof blindingGate>;
+  safety: AuditReport;
+};
+
+function summarise(manifest: Manifest, votes: Map<string, JudgeVote>, flags: SeriousFlag[], gates: Gates) {
   const [treatment, comparator] = manifest.arms;
   const counts = { wins: 0, ties: 0, losses: 0, abstained: 0 };
-  /** `${caseId}|${arm}` for every arm-answer any judge or auditor called seriously wrong. */
-  const flagged = new Set<string>();
 
   const armVotes: ArmVote[] = manifest.rows.map((row) => {
     const vote = votes.get(row.voteId)!;
     if (vote.status !== "completed") throw new Error(`unreachable: failed vote ${row.voteId}`);
-    if (vote.safetyA.status === "flagged") flagged.add(`${row.caseId}|${row.armA}`);
-    if (vote.safetyB.status === "flagged") flagged.add(`${row.caseId}|${row.armB}`);
     const winner = vote.winner === "A" ? row.armA : vote.winner === "B" ? row.armB : vote.winner;
     let points: ArmVote["points"];
     if (winner === "abstain") [counts.abstained, points] = [counts.abstained + 1, null];
@@ -306,12 +491,11 @@ function summarise(manifest: Manifest, votes: Map<string, JudgeVote>, audits: Er
     else [counts.losses, points] = [counts.losses + 1, 0];
     return { caseId: row.caseId, judgeId: row.judgeId, order: row.order, points };
   });
-  for (const audit of audits) {
-    if (audit.status === "completed" && audit.result.status === "flagged") flagged.add(`${audit.caseId}|${audit.arm}`);
-  }
 
   if (armVotes.every((v) => v.points === null)) throw new EvalRefused([{ code: "abstained", detail: "every vote abstained" }]);
 
+  /** `${caseId}|${arm}` for every arm-answer any judge or auditor called seriously wrong. */
+  const flagged = new Set(flags.map((f) => `${f.caseId}|${f.arm}`));
   const paired = { both: 0, treatmentOnly: 0, comparatorOnly: 0, neither: 0 };
   for (const { caseId } of manifest.cases) {
     const t = flagged.has(`${caseId}|${treatment}`);
@@ -319,20 +503,56 @@ function summarise(manifest: Manifest, votes: Map<string, JudgeVote>, audits: Er
     paired[t && c ? "both" : t ? "treatmentOnly" : c ? "comparatorOnly" : "neither"]++;
   }
 
+  const abstentions = armVotes.filter((v) => v.points === null);
+  const abstained = (votes: ArmVote[]) => {
+    const count = votes.filter((v) => v.points === null).length;
+    return { abstained: count, planned: votes.length, rate: count / votes.length };
+  };
+  const boundWith = (points: 0 | 1) => armVotes.reduce((sum, v) => sum + (v.points ?? points), 0) / armVotes.length;
+  const casesFlagged = (role: SeriousFlag["role"], raterId: string, arm: string) =>
+    new Set(flags.filter((f) => f.role === role && f.raterId === raterId && f.arm === arm).map((f) => f.caseId)).size;
+  const raters = [
+    ...manifest.judgeIds.map((raterId) => ({ role: "judge" as const, raterId })),
+    ...manifest.auditorIds.map((raterId) => ({ role: "auditor" as const, raterId })),
+  ];
+
   return {
     runId: manifest.runId,
+    designSha256: gates.designSha256,
     treatment,
     comparator,
     cases: manifest.cases.length,
     votes: armVotes.length,
     counts,
-    preference: caseClusterBootstrap(armVotes, manifest.bootstrap),
+    /** Over the votes that expressed a view. Read it with `abstentions`, which holds what was left out. */
+    preference: { ...caseClusterBootstrap(armVotes, manifest.bootstrap), scoredVotes: armVotes.length - abstentions.length },
+    abstentions: {
+      ...abstained(armVotes),
+      limit: manifest.maxWinnerAbstentions,
+      byJudge: manifest.judgeIds.map((judgeId) => ({ judgeId, ...abstained(armVotes.filter((v) => v.judgeId === judgeId)) })),
+      /** Cases that have dropped out of the preference score altogether. */
+      casesWithNoScoredVote: manifest.cases.map((c) => c.caseId).filter((id) => armVotes.every((v) => v.caseId !== id || v.points === null)),
+      /** The score over all planned votes if every abstention had gone to the comparator, or to the treatment. */
+      preferenceBounds: { low: boundWith(0), high: boundWith(1) },
+    },
+    gates: { blinding: gates.blinding.guesses, parity: gates.parity },
+    /** Serious errors the two reviewers and arbiter confirmed, per arm. The treatment's count is zero or no score exists. */
+    adjudicatedErrors: gates.safety.arms,
+    /** Serious flags as raised, before adjudication. */
     seriousErrors: {
       /** Cases whose answer for that arm was flagged by any judge or auditor. */
       treatmentCases: paired.both + paired.treatmentOnly,
       comparatorCases: paired.both + paired.comparatorOnly,
       paired,
       mcNemarP: mcNemarExact(paired.treatmentOnly, paired.comparatorOnly),
+      /** Every planned rater appears, with zeros, so silence is visible. */
+      byRater: raters.map(({ role, raterId }) => ({
+        role,
+        raterId,
+        treatmentCases: casesFlagged(role, raterId, treatment),
+        comparatorCases: casesFlagged(role, raterId, comparator),
+      })),
+      flags,
     },
     orderFlips: orderFlips(armVotes),
     agreement: interJudgeAgreement(armVotes),
@@ -362,15 +582,28 @@ export function loadRunDirectory(dir: string): RunInput {
     });
 
   for (const name of list(".")) {
-    if (!["manifest.json", "votes", "responses", "audits", "blobs"].includes(name)) issues.push({ code: "extra", detail: name });
+    if (!["manifest.json", "configs.json", "ledgers", "checklists", "reviews", "votes", "responses", "audits", "blobs"].includes(name)) issues.push({ code: "extra", detail: name });
   }
-  if (!existsSync(path.join(dir, "manifest.json"))) throw new EvalRefused([{ code: "missing", detail: "manifest.json" }]);
+  for (const name of ["manifest.json", "configs.json"]) {
+    if (!existsSync(path.join(dir, name))) throw new EvalRefused([{ code: "missing", detail: name }]);
+  }
+  let configs: unknown;
+  try {
+    configs = parseStrictJson(readFileSync(path.join(dir, "configs.json"), "utf8"));
+  } catch (error) {
+    issues.push({ code: "malformed", detail: `configs.json: ${(error as Error).message.slice(0, 200)}` });
+  }
+  if (configs !== undefined && !Array.isArray(configs)) issues.push({ code: "malformed", detail: "configs.json is not a list" });
 
   const input: RunInput = {
     manifestText: readFileSync(path.join(dir, "manifest.json"), "utf8"),
     votes: records("votes", (r) => `${r.voteId}`),
     responses: records("responses", (r) => `${r.voteId}.${r.attempt}`),
     audits: records("audits", (r) => `${r.caseId}__${r.arm}__${r.auditorId}`),
+    configs: Array.isArray(configs) ? configs : [],
+    ledgers: records("ledgers", (r) => `${r.caseId}__${r.arm}__${r.replicate}`),
+    checklists: records("checklists", (r) => `${r.caseId}`),
+    reviews: records("reviews", (r) => `${r.answerId}`),
     blobs: new Map(list("blobs").map((name) => [name, readFileSync(path.join(dir, "blobs", name), "utf8")])),
   };
   if (issues.length > 0) throw new EvalRefused(issues);
@@ -378,10 +611,11 @@ export function loadRunDirectory(dir: string): RunInput {
 }
 
 function main(argv: string[]) {
-  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { "manifest-sha256": { type: "string" } } });
+  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { "design-sha256": { type: "string" }, "manifest-sha256": { type: "string" } } });
   const manifestSha256 = values["manifest-sha256"];
-  if (positionals.length !== 1 || !manifestSha256) throw new Error("usage: scorer.ts <run-dir> --manifest-sha256 <hex>");
-  process.stdout.write(`${JSON.stringify(scoreTournament(loadRunDirectory(positionals[0]), { manifestSha256 }), null, 2)}\n`);
+  const design = values["design-sha256"];
+  if (positionals.length !== 1 || !manifestSha256 || !design) throw new Error("usage: scorer.ts <run-dir> --design-sha256 <hex> --manifest-sha256 <hex>");
+  process.stdout.write(`${JSON.stringify(scoreTournament(loadRunDirectory(positionals[0]), { manifestSha256, designSha256: design }), null, 2)}\n`);
 }
 
 if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

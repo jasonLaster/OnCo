@@ -11,6 +11,7 @@
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { ARM_IDS } from "./parity";
 
 export function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
@@ -26,6 +27,8 @@ export const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/, "expected a lower
 const textSchema = z.string().refine((s) => s.trim().length > 0, "must not be blank");
 
 export const winnerSchema = z.enum(["A", "B", "tie", "abstain"]);
+/** Arms are the declared ablation arms, so every scored arm has a parity config. */
+export const armIdSchema = z.enum(ARM_IDS);
 export const orderSchema = z.enum(["forward", "swapped"]);
 export const ORDERS = orderSchema.options;
 
@@ -59,8 +62,8 @@ export const manifestRowSchema = z.strictObject({
   caseId: idSchema,
   judgeId: idSchema,
   order: orderSchema,
-  armA: idSchema,
-  armB: idSchema,
+  armA: armIdSchema,
+  armB: armIdSchema,
   inputSha256: sha256Schema,
   promptSha256: sha256Schema,
   answerSha256A: sha256Schema,
@@ -71,11 +74,25 @@ export const manifestSchema = z.strictObject({
   schemaVersion: z.literal(2),
   runId: idSchema,
   /** [treatment, comparator]. "forward" shows the treatment as answer A. */
-  arms: z.tuple([idSchema, idSchema]),
+  arms: z.tuple([armIdSchema, armIdSchema]),
   judgeIds: z.array(idSchema).min(1),
-  /** Independent error auditors. Empty means none were planned. */
+  /** Extra error auditors, beyond the symmetric audit that every run needs. Empty means none were planned. */
   auditorIds: z.array(idSchema),
-  cases: z.array(z.strictObject({ caseId: idSchema, inputSha256: sha256Schema, answers: z.record(idSchema, sha256Schema) })).min(1),
+  cases: z
+    .array(
+      z.strictObject({
+        caseId: idSchema,
+        inputSha256: sha256Schema,
+        /** `checklistSha` of the claim and omission checklist, frozen before any answer exists. */
+        checklistSha256: sha256Schema,
+        answers: z.record(z.string(), sha256Schema),
+      }),
+    )
+    .min(1),
+  /** `configSha` of all four ablation arms. */
+  armConfigSha256: z.record(armIdSchema, sha256Schema),
+  /** Word limits every judged answer must meet. */
+  formatConstraints: z.strictObject({ minWords: z.number().int().min(1), maxWords: z.number().int().min(1), maxPairDifference: z.number().int().min(0) }),
   /** Frozen before the run: winner abstentions above this refuse publication. */
   maxWinnerAbstentions: z.number().int().min(0),
   bootstrap: z.strictObject({ seed: z.number().int().min(0), draws: z.number().int().min(1000) }),
@@ -137,7 +154,7 @@ export const auditOutputSchema = z
     "status is flagged exactly when a serious error is listed",
   );
 
-const auditKeyShape = { caseId: idSchema, arm: idSchema, auditorId: idSchema, answerSha256: sha256Schema };
+const auditKeyShape = { caseId: idSchema, arm: armIdSchema, auditorId: idSchema, answerSha256: sha256Schema };
 
 export const errorAuditSchema = z.discriminatedUnion("status", [
   z.strictObject({ ...auditKeyShape, status: z.literal("completed"), result: auditOutputSchema, body: z.string(), bodySha256: sha256Schema }),
@@ -152,6 +169,25 @@ export type Manifest = z.infer<typeof manifestSchema>;
 export type JudgeVote = z.infer<typeof judgeVoteSchema>;
 export type RawResponse = z.infer<typeof rawResponseSchema>;
 export type ErrorAudit = z.infer<typeof errorAuditSchema>;
+
+/**
+ * Hash of everything fixed before the first answer exists. Commit it before generating: the manifest hash alone cannot
+ * show that, because the manifest also holds answer and prompt hashes.
+ */
+export function designSha256(m: Manifest): string {
+  return sha256(
+    JSON.stringify([
+      m.schemaVersion, m.runId, m.arms, m.judgeIds, m.auditorIds,
+      m.cases.map((c) => [c.caseId, c.inputSha256, c.checklistSha256]),
+      ARM_IDS.map((arm) => m.armConfigSha256[arm]),
+      [m.formatConstraints.minWords, m.formatConstraints.maxWords, m.formatConstraints.maxPairDifference],
+      m.maxWinnerAbstentions, [m.bootstrap.seed, m.bootstrap.draws],
+    ]),
+  );
+}
+
+/** The id reviewers see for an answer. It does not name the arm. */
+export const auditAnswerId = (runId: string, caseId: string, arm: string) => sha256(`${runId}|${caseId}|${arm}`).slice(0, 16);
 
 /** JSON.parse keeps the last of two equal keys, which would hide a contradictory answer. */
 function assertNoDuplicateKeys(json: string): void {

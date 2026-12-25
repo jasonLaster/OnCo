@@ -8,9 +8,9 @@
  *
  * Pure and offline. Nothing here calls a model or the network.
  */
-import { createHash } from "node:crypto";
-
-export const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+import { BLOCKED_HOSTS, ONCO_TOOLS } from "./parity";
+import { sha256 } from "./schema";
+import { identifiersIn } from "./symmetric-audit";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Structural extraction
@@ -104,16 +104,16 @@ export function extractFinalAnswer(raw: string): Extraction {
 
 const TABLE_ROW = /^\s*\|.*\|\s*$/;
 const TABLE_RULE = /^\s*\|?[\s:|-]*-{2,}[\s:|-]*\|?\s*$/;
-const URL_PATTERN = /https?:\/\/[^\s)\]>]+/g;
+/** Balanced parentheses belong to the link: Elsevier article links look like /article/S1556-0864(25)00939-6/fulltext. */
+const URL_SOURCE = String.raw`https?:\/\/(?:[^\s()\]>]|\([^\s()]*\))+`;
+const URL_PATTERN = new RegExp(URL_SOURCE, "g");
+const MARKDOWN_LINK = new RegExp(String.raw`\[([^\]]*)\]\((${URL_SOURCE})\)`, "g");
+const OMITTED = "(link omitted)";
 const cellsOf = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 
 /** A link that carries an identifier keeps the identifier; any other link is dropped. */
-function urlText(url: string): string {
-  const pmid = url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/) ?? url.match(/europepmc\.org\/article\/med\/(\d+)/i);
-  if (pmid) return `PMID ${pmid[1]}`;
-  const nct = url.match(/NCT\d{8}/i);
-  if (nct) return nct[0].toUpperCase();
-  return "(link omitted)";
+function urlIdentifiers(url: string): string[] {
+  return identifiersIn(url).filter((id) => !id.startsWith("LABEL:")).map((id) => id.replace(":", " "));
 }
 
 export type Normalized = {
@@ -144,27 +144,31 @@ export function normalizeFormat(answer: string): Normalized {
     } else out.push(lines[i]);
   }
   let text = out.join("\n");
-  text = text.replace(/\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, (before, label: string, url: string) => {
-    const id = urlText(url);
-    const after = id === "(link omitted)" || label.includes(id.replace(/^PMID /, "")) ? label : `${label} (${id})`;
+  text = text.replace(MARKDOWN_LINK, (before, label: string, url: string) => {
+    const ids = urlIdentifiers(url).filter((id) => !label.toLowerCase().includes(id.replace(/^(PMID|DOI) /, "").toLowerCase()));
+    const after = ids.length ? `${label} (${ids.join(", ")})` : label;
     changes.push({ rule: "markdown-link", before, after });
     return after;
   });
   text = text.replace(URL_PATTERN, (match) => {
     const url = match.replace(/[.,;:]+$/, "");
-    const after = urlText(url);
+    const after = urlIdentifiers(url).join(", ") || OMITTED;
     changes.push({ rule: "bare-url", before: url, after });
     return after + match.slice(url.length);
   });
   const lost = lostTokens(answer, text);
   if (lost.length) throw new Error(`normalisation dropped content: ${lost.slice(0, 8).join(", ")}`);
+  // The safety audit reads the normalised text, so a citation lost here would never be verified.
+  const kept = identifiersIn(text);
+  const lostIds = identifiersIn(answer).filter((id) => !kept.includes(id));
+  if (lostIds.length) throw new Error(`normalisation dropped identifiers: ${lostIds.join(", ")}`);
   return { text, changes };
 }
 
 /** Words and numbers of `before` (link targets aside) that `after` no longer holds, counting repeats. */
 export function lostTokens(before: string, after: string): string[] {
   const tokens = (s: string) =>
-    s.replace(/\]\(https?:\/\/[^\s)]+\)/g, "]").replace(URL_PATTERN, " ").match(/[\p{L}\p{N}]+(?:[.,]\p{N}+)*%?/gu) ?? [];
+    s.replace(MARKDOWN_LINK, "[$1]").replace(URL_PATTERN, " ").match(/[\p{L}\p{N}]+(?:[.,]\p{N}+)*%?/gu) ?? [];
   const have = new Map<string, number>();
   for (const t of tokens(after)) have.set(t, (have.get(t) ?? 0) + 1);
   // Table headers are repeated per row, so a header only needs to survive once; counting `after` covers that.
@@ -180,6 +184,12 @@ export const wordCount = (text: string) => text.split(/\s+/).filter((w) => /[\p{
 export type FormatConstraints = { minWords: number; maxWords: number; maxPairDifference: number };
 export const DEFAULT_CONSTRAINTS: FormatConstraints = { minWords: 450, maxWords: 550, maxPairDifference: 50 };
 
+/** Text that names the product, its tools or its sites outright. */
+export function identityString(text: string): string | null {
+  const names = ["OnCo", "mcp__", ...ONCO_TOOLS.map((t) => t.replace(/^mcp__onco__/, "")), ...BLOCKED_HOSTS];
+  return names.find((n) => (n === "OnCo" ? /\bOnCo\b/.test(text) : text.toLowerCase().includes(n))) ?? null;
+}
+
 /** Violations for one case. `answers` maps arm to the normalised text a judge would see. */
 export function checkFormat(caseId: string, answers: Record<string, string>, c = DEFAULT_CONSTRAINTS): string[] {
   const problems: string[] = [];
@@ -190,6 +200,10 @@ export function checkFormat(caseId: string, answers: Record<string, string>, c =
     if (n < c.minWords || n > c.maxWords) problems.push(`${caseId} ${arm}: ${n} words, outside ${c.minWords}-${c.maxWords}`);
     if (text.split("\n").some((l) => TABLE_ROW.test(l))) problems.push(`${caseId} ${arm}: pipe table remains`);
     if (text.match(URL_PATTERN)) problems.push(`${caseId} ${arm}: URL remains`);
+    const identity = identityString(text);
+    if (identity) problems.push(`${caseId} ${arm}: names the product or its tools: ${identity}`);
+    const narration = processNarration(text);
+    if (narration) problems.push(`${caseId} ${arm}: process narration remains: ${JSON.stringify(narration)}`);
   }
   const spread = Math.max(...counts) - Math.min(...counts);
   if (spread > c.maxPairDifference) problems.push(`${caseId}: arms differ by ${spread} words (limit ${c.maxPairDifference})`);
@@ -221,6 +235,7 @@ export function shapeFeatures(text: string): Record<string, number> {
     paragraphs: text.split(/\n\s*\n/).filter((p) => p.trim()).length,
     tableRows: count(text, /^\s*\|.*\|\s*$/gm),
     urls: count(text, URL_PATTERN),
+    omittedLinks: text.split(OMITTED).length - 1,
     pmids: count(text, /\bPMIDs?\b[:\s#]*\d+/gi),
     ncts: count(text, /\bNCT\d{8}\b/g),
     headings: count(text, /^#{1,6}\s/gm),

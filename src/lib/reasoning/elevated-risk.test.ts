@@ -29,9 +29,9 @@ function evaluateClaimElevatedRisk(claimId: string, situation: Situation, contex
  * Audit 10 S3 regression & corpus audit for checked `elevatedRiskWhen` rules.
  *
  * Every checked `elevatedRiskWhen` rule in the pinned edition falls into exactly one bucket:
- * 1. `STATABLE_WITNESSES` (14 rules): fire from a statable `Situation` (and/or `context.priorLines` / `context.atoms`).
- * 2. `CHART_FINDING_ONLY` (2 rules): use a `finding` atom with no corresponding `Situation` dimension; fire via `patientFacts`.
- * 3. `CONVEX_TEXT_ATOM_QUEUED` (7 rules): use pure `atom: "text"` in hosted Convex; queued for Edition 80 rewrite.
+ * 1. `STATABLE_WITNESSES` (17 rules): fire from a statable `Situation` (and/or `context.priorLines` / `context.atoms`).
+ * 2. `CHART_FINDING_ONLY` (6 rules): use a `finding` or `number` atom with no corresponding `Situation` dimension; fire via `patientFacts`.
+ * 3. `CONVEX_TEXT_ATOM_QUEUED` (0 rules): all Edition 80 text-atom rewrites (A14–A22) landed.
  */
 const STATABLE_WITNESSES: ReadonlyArray<{
   claimId: string;
@@ -114,22 +114,33 @@ const STATABLE_WITNESSES: ReadonlyArray<{
     control: { cancer: "adrenocortical" },
     controlContext: { priorLines: [{ drugClass: "cyp3a-substrates", outcome: "completed" }] },
   },
+  {
+    claimId: "mpn-pacritinib-bleeding",
+    situation: { cancer: "primary-myelofibrosis", mfPlatelets: ["below-50"] },
+    control: { cancer: "primary-myelofibrosis", mfPlatelets: ["50-to-99"] },
+  },
+  {
+    claimId: "ks-sirolimus-graft",
+    situation: { cancer: "kaposi-sarcoma", ksGraft: ["liver"] },
+    control: { cancer: "kaposi-sarcoma", ksGraft: ["kidney"] },
+  },
+  {
+    claimId: "ks-paclitaxel-neutrophil",
+    situation: { cancer: "kaposi-sarcoma", anc: ["below-1000"] },
+    control: { cancer: "kaposi-sarcoma", anc: ["1500-or-higher"] },
+  },
 ];
 
-const CHART_FINDING_ONLY: Readonly<Record<string, string>> = {
-  "mpn-fedratinib-encephalopathy": "thiamine-deficiency",
-  "acc-label-adrenal": "pre-existing-adrenal-insufficiency",
+const CHART_FINDING_ONLY: Readonly<Record<string, NonNullable<EvaluationContext["patientFacts"]>>> = {
+  "mpn-fedratinib-encephalopathy": { facts: { "finding:thiamine-deficiency": { values: ["yes"] } } },
+  "acc-label-adrenal": { facts: { "finding:pre-existing-adrenal-insufficiency": { values: ["yes"] } } },
+  "thy-vandetanib-boxed-qt": { facts: { "finding:hypokalemia": { values: ["yes"] } } },
+  "mst-explant": { facts: { "finding:postoperative-radiotherapy": { values: ["yes"] } } },
+  "all-inovate-vod-hsct": { facts: { "finding:planned-allogeneic-hsct": { values: ["yes"] } } },
+  "acc-label-levels": { facts: { [JSON.stringify(["mitotaneLevel", "mg/L"])]: { min: 25, max: 25 } } },
 };
 
-const CONVEX_TEXT_ATOM_QUEUED: readonly string[] = [
-  "all-inovate-vod-hsct",
-  "acc-label-levels",
-  "ks-paclitaxel-neutrophil",
-  "ks-sirolimus-graft",
-  "mpn-pacritinib-bleeding",
-  "mst-explant",
-  "thy-vandetanib-boxed-qt",
-];
+const CONVEX_TEXT_ATOM_QUEUED: readonly string[] = [];
 
 describe("Audit 10 S3: elevatedRiskWhen projection and entailment", () => {
   it.each(STATABLE_WITNESSES)(
@@ -190,17 +201,23 @@ describe("Audit 10 S3: elevatedRiskWhen projection and entailment", () => {
     const allAccounted = [...statableIds, ...findingOnlyIds, ...CONVEX_TEXT_ATOM_QUEUED].sort();
 
     expect(checkedIds).toEqual(allAccounted);
-    expect(statableIds).toHaveLength(14);
-    expect(findingOnlyIds).toHaveLength(2);
-    expect(CONVEX_TEXT_ATOM_QUEUED).toHaveLength(7);
+    expect(statableIds).toHaveLength(17);
+    expect(findingOnlyIds).toHaveLength(6);
+    expect(CONVEX_TEXT_ATOM_QUEUED).toHaveLength(0);
 
-    // Chart-finding-only rules still fire when the finding is supplied via patientFacts.
-    for (const [claimId, finding] of Object.entries(CHART_FINDING_ONLY)) {
+    // Chart-fact-only rules fire when the structured finding or number is supplied via patientFacts.
+    for (const [claimId, patientFacts] of Object.entries(CHART_FINDING_ONLY)) {
       expect(
-        evaluateClaimElevatedRisk(claimId, { cancer: "primary-myelofibrosis" }, {
-          patientFacts: { facts: { [`finding:${finding}`]: { values: ["yes"] } } },
-        }),
+        evaluateClaimElevatedRisk(claimId, { cancer: "primary-myelofibrosis" }, { patientFacts }),
+        claimId,
       ).toBe("met");
     }
+    // Verify secondary structured branches added in A14, A17, and A22.
+    expect(evaluateClaimElevatedRisk("mpn-pacritinib-bleeding", { cancer: "primary-myelofibrosis", platelets: ["below-50000"] })).toBe("met");
+    expect(evaluateClaimElevatedRisk("tgct-bleomycin-lung", { cancer: "testicular-germ-cell", renalFunction: ["crcl-30-to-59"] })).toBe("met");
+    expect(evaluateClaimElevatedRisk("tgct-bleomycin-lung", { cancer: "testicular-germ-cell" }, { atoms: { creatinineClearanceMlMin: 70 } })).toBe("met");
+    expect(evaluateClaimElevatedRisk("acc-label-adrenal", { cancer: "adrenocortical" }, {
+      patientFacts: { facts: { "finding:shock-severe-trauma-or-infection": { values: ["yes"] } } },
+    })).toBe("met");
   });
 });

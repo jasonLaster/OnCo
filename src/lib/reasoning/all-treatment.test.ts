@@ -45,7 +45,9 @@ describe("Acute lymphoblastic leukaemia trial reasoning", () => {
 
   it("keeps Philadelphia status, residual disease and age limits distinct", () => {
     expect(options(e1910).get("all-blina-consolidation")?.eligibility).toBe("applies");
+    expect(options(e1910).get("all-blina-mrd-positive")?.eligibility).toBe("ineligible");
     expect(options({ ...e1910, allMrd: ["positive"] }).get("all-blina-consolidation")?.eligibility).toBe("ineligible");
+    expect(options({ ...e1910, allMrd: ["positive"] }).get("all-blina-mrd-positive")?.eligibility).toBe("applies");
     expect(options({ ...relapsedPhNegative, allAge: ["32-to-65"] }).get("all-tisa")?.eligibility).toBe("ineligible");
     expect(options({ ...eliana, allAge: ["3-to-17"] }).get("all-tisa")?.eligibility).toBe("applies");
     expect(options({ ...relapsed, allAge: ["32-to-65"] }).get("all-blina-relapse"))

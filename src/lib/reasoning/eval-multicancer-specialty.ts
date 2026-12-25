@@ -725,11 +725,10 @@ export const specialtyCases: Scenario[] = [
   breast("B3", "Early breast", "Do four or more nodes put the HR-positive case in the abemaciclib population?",
     yes("opt-hrpos-abemaciclib", patient("breast-cancer", { phase: adjuvant, receptorStatus: hr, axillaryNodes: "4-or-more" }), "axillaryNodes",
       // With node count withheld, 1–3 nodes remain possible. The model also reads grade 3
-      // (monarchE cohort 1) and lower grade with high Ki-67 (cohort 2, outside the FDA
-      // indication). These are trial branches, not a Ki-67 requirement for four or more nodes.
+      // (monarchE cohort 1); the cohort 2 Ki-67-only branch was removed to match the FDA indication.
       // https://www.fda.gov/drugs/cancer-approvals/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy
-      { additionalMissing: ["histologicGrade", "ki67"], challenge: warning(ild, "ild-labelled") }),
-    // Rule out both modelled 1–3-node routes. Only node count can now change eligibility.
+      { additionalMissing: ["histologicGrade"], challenge: warning(ild, "ild-labelled") }),
+    // Rule out the modelled 1–3-node grade 3 route. Only node count can now change eligibility.
     yes("opt-hrpos-abemaciclib", patient("breast-cancer", { phase: adjuvant, receptorStatus: hr,
       axillaryNodes: "4-or-more", histologicGrade: "2", ki67: "below-20-percent" }), "axillaryNodes")),
   breast("B4", "Metastatic breast", "After endocrine therapy, does prior pneumonitis hold the HER2-low ADC option?",

@@ -6,7 +6,7 @@ import { compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { toolById } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
-import { compileDecisionModelToTool, situationFor } from "./decision-compiler";
+import { situationFor } from "./decision-compiler";
 import { compareOptions } from "./reasoner";
 import type { Situation } from "./situation";
 
@@ -121,53 +121,22 @@ const OVARIAN_RECURRENT_PAPER_IDS = [
     });
     expect(situationFor(model, config.questions, { ...baseAnswers, response: "unknown" })).not.toHaveProperty("platinumResponse");
 
-    // Current Edition 79 aid compiles and evaluates cleanly with the new question.
+    // Edition 80 aid compiles and evaluates BRCA-split PARP maintenance gated on platinumResponse.
     const liveTool = toolById("ovarian-recurrent-decision")!;
     expect(liveTool.decide(baseAnswers)).toContain("ovrec-parp-maintenance");
-
-    // Synthetic Edition 80 model: BRCA-mutated + BRCA-wild-type PARP maintenance gated on platinumResponse.
-    const parpOpt = model.options.find(o => o.id === "ovrec-parp-maintenance")!;
-    const ed80Model = {
-      ...model,
-      options: [
-        ...model.options.filter(o => o.id !== "ovrec-parp-maintenance"),
-        {
-          ...parpOpt,
-          appliesTo: {
-            cancer: "platinum-sensitive-ovarian-cancer",
-            priorParpInhibitor: ["naive" as const],
-            platinumResponse: ["complete-or-partial" as const],
-            tumourBrca: ["mutated" as const],
-          },
-        },
-        {
-          ...parpOpt,
-          id: "ovrec-parp-maintenance-brca-wild-type",
-          label: "PARP inhibitor maintenance after platinum response, no BRCA mutation, no earlier PARP inhibitor",
-          appliesTo: {
-            cancer: "platinum-sensitive-ovarian-cancer",
-            priorParpInhibitor: ["naive" as const],
-            platinumResponse: ["complete-or-partial" as const],
-            tumourBrca: ["wild-type" as const],
-          },
-        },
-      ],
-    };
-    const ed80Tool = compileDecisionModelToTool(g, ed80Model, config);
-    expect(ed80Tool.decide(baseAnswers)).toContain("ovrec-parp-maintenance");
-    expect(ed80Tool.decide(baseAnswers)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
-    expect(ed80Tool.compiled!.status(baseAnswers)["ovrec-parp-maintenance"]?.eligibility).toBe("applies");
-    expect(ed80Tool.compiled!.status(baseAnswers)["ovrec-parp-maintenance-brca-wild-type"]).toBeUndefined();
+    expect(liveTool.decide(baseAnswers)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
+    expect(liveTool.compiled!.status(baseAnswers)["ovrec-parp-maintenance"]?.eligibility).toBe("applies");
+    expect(liveTool.compiled!.status(baseAnswers)["ovrec-parp-maintenance-brca-wild-type"]).toBeUndefined();
     const wt = { ...baseAnswers, brca: "wild-type" };
-    expect(ed80Tool.decide(wt)).toContain("ovrec-parp-maintenance-brca-wild-type");
-    expect(ed80Tool.decide(wt)).not.toContain("ovrec-parp-maintenance");
-    expect(ed80Tool.compiled!.status(wt)["ovrec-parp-maintenance-brca-wild-type"]?.eligibility).toBe("applies");
-    expect(ed80Tool.compiled!.status(wt)["ovrec-parp-maintenance"]).toBeUndefined();
+    expect(liveTool.decide(wt)).toContain("ovrec-parp-maintenance-brca-wild-type");
+    expect(liveTool.decide(wt)).not.toContain("ovrec-parp-maintenance");
+    expect(liveTool.compiled!.status(wt)["ovrec-parp-maintenance-brca-wild-type"]?.eligibility).toBe("applies");
+    expect(liveTool.compiled!.status(wt)["ovrec-parp-maintenance"]).toBeUndefined();
     const progressed = { ...baseAnswers, response: "progressed" };
-    expect(ed80Tool.decide(progressed)).not.toContain("ovrec-parp-maintenance");
-    expect(ed80Tool.decide(progressed)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
+    expect(liveTool.decide(progressed)).not.toContain("ovrec-parp-maintenance");
+    expect(liveTool.decide(progressed)).not.toContain("ovrec-parp-maintenance-brca-wild-type");
     const unknownResponse = { ...baseAnswers, response: "unknown" };
-    expect(ed80Tool.compiled!.status(unknownResponse)["ovrec-parp-maintenance"]).toMatchObject({
+    expect(liveTool.compiled!.status(unknownResponse)["ovrec-parp-maintenance"]).toMatchObject({
       eligibility: "undetermined",
       dependsOn: ["Response to platinum chemotherapy"],
     });

@@ -30,7 +30,7 @@ describe("head and neck squamous cell carcinoma", () => {
   it("keeps first-line, post-platinum, definitive-radiotherapy and perioperative populations apart", () => {
     expect(options(afterPlatinum)).toEqual(["hn-nivolumab-after-platinum", "hn-pembrolizumab-after-platinum"]);
     expect(options(hpv)).toEqual(["hn-radiotherapy-cisplatin", "hn-radiotherapy-cetuximab"]);
-    expect(options({ ...hpv, hnsccCisplatinFitness: ["ineligible"] })).toEqual([]);
+    expect(options({ ...hpv, hnsccCisplatinFitness: ["ineligible"] })).toEqual(["hn-radiotherapy-cetuximab-cisplatin-ineligible"]);
     expect(options({ ...hpv, hnsccPathway: ["surgery-based"] })).toEqual([]);
     // The US and EU approvals cover only tumours with a combined positive score of 1 or more, so the option needs the score.
     expect(options({ ...surgery, hnsccCps: ["1-to-9"] })).toEqual(["hn-perioperative-pembrolizumab"]);

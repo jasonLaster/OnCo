@@ -188,6 +188,8 @@ describe("arm parity", () => {
     expect(latencyByArm([ledger("full", "c1", [call("q"), cited])]).full).toMatchObject({ webSearches: 1, runsUsingOncoTools: 1 });
     expect(mentionsBlockedHost("site:onco.cc.")).toBe("onco.cc");
     expect(mentionsBlockedHost("https://onco.ccm.org and https://bionco.cc")).toBeNull();
+    for (const url of ["https://github.com/judegomila/OnCo", "https://raw.githubusercontent.com/jasonLaster/OnCo/main/x", "https://cdn.example.org/gh/judegomila%2Fonco@1"]) expect(mentionsBlockedHost(url), url).toMatch(/\/onco$/);
+    expect(mentionsBlockedHost("https://github.com/judegomila/oncology-tools")).toBeNull();
   });
 
   it("rejects missing, gapped or unexplained retry ledgers", () => {

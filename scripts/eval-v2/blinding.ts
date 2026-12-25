@@ -246,6 +246,9 @@ export function shapeFeatures(text: string): Record<string, number> {
   };
 }
 
+/** Fewer cases than this cannot show whether the shape of an answer gives its arm away. */
+export const MIN_CASES = 8;
+
 export type ArmPair = { caseId: string; first: string; second: string };
 
 /**
@@ -293,7 +296,7 @@ export type ArmGuess = {
  * within cases and takes the same maximum, so trying many features does not inflate false alarms. Passing means no
  * leak was detected at this sample size, not that none exists.
  */
-export function armGuessTest(pairs: ArmPair[], { alpha = 0.05, permutations = 2000, seed = 15, minCases = 8 } = {}): ArmGuess {
+export function armGuessTest(pairs: ArmPair[], { alpha = 0.05, permutations = 2000, seed = 15, minCases = MIN_CASES } = {}): ArmGuess {
   if (new Set(pairs.map((p) => p.caseId)).size !== pairs.length) throw new Error("arm-guess test needs one pair per case");
   if (pairs.length < minCases) {
     return { pass: false, cases: pairs.length, accuracy: NaN, bestClassifier: "", byClassifier: {}, pValue: NaN, reason: `only ${pairs.length} cases; need ${minCases} to detect a leak` };

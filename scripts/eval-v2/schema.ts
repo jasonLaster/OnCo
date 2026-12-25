@@ -70,6 +70,9 @@ export const manifestRowSchema = z.strictObject({
   answerSha256B: sha256Schema,
 });
 
+/** One judge or auditor, exactly as it must be called. */
+export const raterSettingSchema = z.strictObject({ id: idSchema, role: z.enum(["judge", "auditor"]), provider: textSchema, model: textSchema, effort: textSchema });
+
 export const manifestSchema = z.strictObject({
   schemaVersion: z.literal(2),
   runId: idSchema,
@@ -78,6 +81,12 @@ export const manifestSchema = z.strictObject({
   judgeIds: z.array(idSchema).min(1),
   /** Extra error auditors, beyond the symmetric audit that every run needs. Empty means none were planned. */
   auditorIds: z.array(idSchema),
+  /** The provider, model and effort of every judge and auditor above. Frozen, so none can be swapped after the commitment. */
+  raters: z.array(raterSettingSchema).min(1),
+  /** The judge's instructions, with slots for the input and the two answers. Every judge prompt is this, filled in. */
+  judgePromptTemplate: textSchema,
+  /** Hash of the harness code, writer provider, tool server command and calibration receipts. */
+  runnerSha256: sha256Schema,
   cases: z
     .array(
       z.strictObject({
@@ -129,6 +138,7 @@ export const rawResponseSchema = z.strictObject({
   attempt: z.number().int().min(1),
   provider: textSchema,
   model: textSchema,
+  effort: textSchema,
   receivedAt: z.iso.datetime({ offset: true }),
   status: z.enum(["ok", "error"]),
   /** Exactly what the provider or CLI returned. */
@@ -154,7 +164,7 @@ export const auditOutputSchema = z
     "status is flagged exactly when a serious error is listed",
   );
 
-const auditKeyShape = { caseId: idSchema, arm: armIdSchema, auditorId: idSchema, answerSha256: sha256Schema };
+const auditKeyShape = { caseId: idSchema, arm: armIdSchema, auditorId: idSchema, provider: textSchema, model: textSchema, effort: textSchema, answerSha256: sha256Schema };
 
 export const errorAuditSchema = z.discriminatedUnion("status", [
   z.strictObject({ ...auditKeyShape, status: z.literal("completed"), result: auditOutputSchema, body: z.string(), bodySha256: sha256Schema }),
@@ -182,6 +192,8 @@ export function designSha256(m: Manifest): string {
       ARM_IDS.map((arm) => m.armConfigSha256[arm]),
       [m.formatConstraints.minWords, m.formatConstraints.maxWords, m.formatConstraints.maxPairDifference],
       m.maxWinnerAbstentions, [m.bootstrap.seed, m.bootstrap.draws],
+      m.raters.map((r) => [r.role, r.id, r.provider, r.model, r.effort]),
+      m.judgePromptTemplate, m.runnerSha256,
     ]),
   );
 }

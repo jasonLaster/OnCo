@@ -9,10 +9,11 @@
  * call per provider and read its ledger before trusting a scored run.
  */
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { BLOCKED_HOSTS, ONCO_TOOLS, type ArmId, type Budget, type RunLedger } from "./parity";
+import { verifyProxy } from "./proxy";
 
 export type Attempt = RunLedger["attempts"][number];
 export type ToolCall = Attempt["toolCalls"][number];
@@ -43,6 +44,8 @@ export interface Reply {
   latencyMs: number;
   /** The full event stream when `rawOutput` is only its last message. Archived beside the run directory. */
   transcript?: string;
+  /** The models the provider says it used, when it says. */
+  servedModels?: string[];
 }
 
 export interface Adapter {
@@ -122,6 +125,10 @@ function toolLog() {
       calls.push(call);
       open.set(id, { call, at });
     },
+    input(id: string, input: unknown) {
+      const found = open.get(id);
+      if (found) found.call.input = asInput(input);
+    },
     end(id: string, status: ToolCall["status"], result: unknown, at: number) {
       const found = open.get(id);
       if (!found) return;
@@ -145,7 +152,7 @@ export function parseClaude(lines: Line[]): Parsed {
     const { event, line } = item;
     const content: Json[] = Array.isArray(event.message?.content) ? event.message.content : [];
     for (const block of content) {
-      if (event.type === "assistant" && block.type === "tool_use") tools.start(block.id, block.name, block.input, line.at);
+      if (event.type === "assistant" && (block.type === "tool_use" || block.type === "server_tool_use")) tools.start(block.id, block.name, block.input, line.at);
       if (event.type === "user" && block.type === "tool_result") {
         const denied = block.is_error && /permission|not allowed|denied/i.test(asInput(block.content));
         tools.end(block.tool_use_id, denied ? "denied" : block.is_error ? "error" : "ok", block.content, line.at);
@@ -168,6 +175,7 @@ export function parseClaude(lines: Line[]): Parsed {
     rawOutput: line.text,
     outputText: event.result,
     transcript,
+    servedModels: Object.keys(event.modelUsage ?? {}),
   };
 }
 
@@ -214,6 +222,9 @@ export function parseGemini(lines: Line[]): Parsed {
   };
 }
 
+/** Items that are the model's own words or notices. Any other kind is an action, and goes in the ledger under a name. */
+const CODEX_WORDS = ["agent_message", "reasoning", "todo_list", "error"];
+
 /** `codex exec --json` */
 export function parseCodex(lines: Line[]): Parsed {
   const transcript = lines.map((l) => l.text).join("\n");
@@ -222,6 +233,7 @@ export function parseCodex(lines: Line[]): Parsed {
   let turns = 0;
   let error: string | null = null;
   let usage: Json | undefined;
+  const started = new Set<string>();
   for (const { event, line } of events(lines)) {
     const item: Json = event.item ?? {};
     const name =
@@ -229,12 +241,16 @@ export function parseCodex(lines: Line[]): Parsed {
       : item.type === "mcp_tool_call" ? `mcp__${item.server}__${item.tool}`
       : item.type === "command_execution" ? "Bash"
       : item.type === "file_change" ? "Edit"
+      : item.type && !CODEX_WORDS.includes(item.type) ? `codex:${item.type}`
       : null;
-    if (name && event.type === "item.started") tools.start(item.id, name, item.query ?? item.arguments ?? item.command ?? item, line.at);
+    // Paired by item id: two searches with the same words are two calls.
+    if (name && (event.type === "item.started" || event.type === "item.completed") && !started.has(item.id)) {
+      started.add(item.id);
+      tools.start(item.id, name, item.query || item.arguments || item.command || item, line.at);
+    }
     if (name && event.type === "item.completed") {
-      if (!tools.calls.some((c) => c.input === asInput(item.query ?? item.arguments ?? item.command ?? item))) {
-        tools.start(item.id, name, item.query ?? item.arguments ?? item.command ?? item, line.at);
-      }
+      // A search is announced before its words are known.
+      if (item.query) tools.input(item.id, item.query);
       tools.end(item.id, item.status === "failed" || item.error ? "error" : "ok", item, line.at);
     }
     if (event.type === "item.completed" && item.type === "agent_message") {
@@ -272,11 +288,71 @@ export interface CliOptions {
   /** How to start the OnCo MCP server as `onco`. Tool arms refuse to run without it. */
   oncoMcp?: { command: string; args: string[]; env?: Record<string, string> };
   /**
-   * A prepared home directory holding only the CLI's login. Required for Gemini and Codex, which otherwise load
-   * user-level instructions and extensions from the real one. Claude is isolated by flags instead.
+   * A directory holding the login of the Gemini or Codex CLI, laid out like a home directory. Required for both, which
+   * otherwise load user-level instructions, memories and extensions. Only the login files are taken from it: each call
+   * gets its own new home (`callHome`), so nothing else in it, and nothing an earlier call wrote, reaches the model.
+   * Claude is isolated by flags instead.
    */
   cleanHome?: string;
 }
+
+/** The first file is the login itself and must exist. */
+export const LOGIN_FILES = {
+  gemini: [".gemini/oauth_creds.json", ".gemini/google_accounts.json"],
+  codex: [".codex/auth.json"],
+} as const;
+
+/** A new private home holding only login files. `close` saves a login the CLI refreshed, then deletes the home. */
+export function callHome(cli: "gemini" | "codex", cleanHome: string | undefined) {
+  if (!cleanHome) throw new Error(`refusing to run ${cli} without a clean home directory`);
+  if (!existsSync(cleanHome)) throw new Error(`clean home ${cleanHome} does not exist`);
+  if (realpathSync(cleanHome) === realpathSync(homedir())) throw new Error("the clean home is your real home directory; make a separate one and log in there");
+  const [login] = LOGIN_FILES[cli];
+  if (!existsSync(path.join(cleanHome, login))) throw new Error(`no ${cli} login in the clean home: ${login} is missing`);
+  const files = LOGIN_FILES[cli].filter((f) => existsSync(path.join(cleanHome, f)));
+  for (const f of files) if (!lstatSync(path.join(cleanHome, f)).isFile()) throw new Error(`${f} in the clean home must be a plain file`);
+
+  const dir = mkdtempSync(path.join(tmpdir(), "eval-v2-home-"));
+  const copied = new Map<string, string>();
+  for (const f of files) {
+    mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+    copyFileSync(path.join(cleanHome, f), path.join(dir, f));
+    chmodSync(path.join(dir, f), 0o600);
+    copied.set(f, readFileSync(path.join(dir, f), "utf8"));
+  }
+  return {
+    dir,
+    close() {
+      try {
+        for (const [f, before] of copied) {
+          const [from, to] = [path.join(dir, f), path.join(cleanHome, f)];
+          if (!existsSync(from) || !existsSync(to)) continue;
+          const after = readFileSync(from, "utf8");
+          // Not when another call has already saved a newer one.
+          if (after === before || readFileSync(to, "utf8") !== before) continue;
+          const temporary = `${to}.${path.basename(dir)}`;
+          writeFileSync(temporary, after, { mode: 0o600 });
+          renameSync(temporary, to);
+        }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  };
+}
+
+/** Levels each CLI takes. Claude and Gemini fall back to a default on an unknown one, which would be silent drift. */
+export const EFFORTS: Record<CliName, readonly string[]> = {
+  claude: ["low", "medium", "high", "xhigh", "max"],
+  gemini: ["minimal", "low", "medium", "high"],
+  codex: ["minimal", "low", "medium", "high", "xhigh", "max"],
+};
+
+/** Codex surfaces a writer or judge must not have. A name Codex does not know makes it exit, so a rename is noticed. */
+const CODEX_OFF = [
+  "shell_tool", "unified_exec", "apps", "plugins", "remote_plugin", "multi_agent", "hooks", "memories", "goals", "view_image",
+  "image_generation", "browser_use", "browser_use_external", "computer_use", "in_app_browser", "tool_suggest", "skill_mcp_dependency_install",
+];
 
 export interface Invocation {
   command: string;
@@ -294,7 +370,9 @@ export function invocation(cli: CliName, call: Call, options: CliOptions): Invoc
   if (oncoTools.length && !options.oncoMcp) throw new Error("this arm needs the OnCo MCP server and none is configured");
   const mcp = oncoTools.length ? options.oncoMcp : undefined;
   if (cli !== "claude" && !options.cleanHome) throw new Error(`refusing to run ${cli} without a clean home directory`);
-  const env: Record<string, string> = { HTTPS_PROXY: options.proxyUrl, HTTP_PROXY: options.proxyUrl, NO_PROXY: "" };
+  if (!EFFORTS[cli].includes(call.effort)) throw new Error(`${cli} has no effort level ${call.effort}`);
+  const proxied = ["HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY"].flatMap((k) => [k, k.toLowerCase()]);
+  const env: Record<string, string> = { ...Object.fromEntries(proxied.map((k) => [k, options.proxyUrl])), NO_PROXY: "", no_proxy: "", NODE_USE_ENV_PROXY: "1" };
   const prompt = call.skill ? `${call.skill}\n\n${call.prompt}` : call.prompt;
 
   if (cli === "claude") {
@@ -310,7 +388,10 @@ export function invocation(cli: CliName, call: Call, options: CliOptions): Invoc
         ...(call.allowedTools.length ? ["--allowedTools", call.allowedTools.join(",")] : []),
         "--disallowedTools", BLOCKED_HOSTS.map((h) => `WebFetch(domain:${h})`).join(","),
       ],
-      env: { ...env, CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(call.budget.maxOutputTokens) },
+      env: {
+        ...env, CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(call.budget.maxOutputTokens),
+        CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", ENABLE_CLAUDEAI_MCP_SERVERS: "false",
+      },
       stdin: prompt,
       files: { "mcp.json": JSON.stringify({ mcpServers: mcp ? { onco: mcp } : {} }) },
     };
@@ -322,14 +403,18 @@ export function invocation(cli: CliName, call: Call, options: CliOptions): Invoc
     return {
       command: "gemini",
       args: [
-        "--model", call.model, "--output-format", "stream-json", "--extensions", "none",
+        "--model", call.model, "--output-format", "stream-json", "--extensions", "none", "--skip-trust",
         "--admin-policy", "policy.toml", "--allowed-mcp-server-names", mcp ? "onco" : "none",
       ],
-      env: { ...env, HOME: options.cleanHome! },
+      env: { ...env, HOME: options.cleanHome!, GEMINI_CLI_HOME: options.cleanHome! },
       stdin: prompt,
       files: {
         "policy.toml": [rule("*", "deny", 1), ...names.map((n) => rule(n, "allow", 2))].join("\n"),
-        ".gemini/settings.json": JSON.stringify({ mcpServers: mcp ? { onco: mcp } : {}, context: { fileName: "NONE.md" } }),
+        ".gemini/settings.json": JSON.stringify({
+          mcpServers: mcp ? { onco: mcp } : {}, context: { fileName: "NONE.md" },
+          security: { auth: { selectedType: "oauth-personal" } }, skills: { enabled: false }, advanced: { ignoreLocalEnv: true },
+          modelConfigs: { customOverrides: [{ match: { model: call.model }, modelConfig: { generateContentConfig: { thinkingConfig: { thinkingLevel: call.effort.toUpperCase() } } } }] },
+        }),
       },
     };
   }
@@ -342,8 +427,13 @@ export function invocation(cli: CliName, call: Call, options: CliOptions): Invoc
       "--ephemeral", "--ignore-user-config", "--ignore-rules",
       ...set("model_reasoning_effort", call.effort),
       ...set("web_search", call.allowedTools.includes("WebSearch") ? "live" : "disabled"),
-      ...set("features.shell_tool", false),
-      ...(mcp ? [...set("mcp_servers.onco.command", mcp.command), ...set("mcp_servers.onco.args", mcp.args)] : []),
+      ...CODEX_OFF.flatMap((feature) => ["--disable", feature]),
+      ...(mcp
+        ? [
+            ...set("mcp_servers.onco.command", mcp.command), ...set("mcp_servers.onco.args", mcp.args),
+            ...Object.entries(mcp.env ?? {}).flatMap(([k, v]) => set(`mcp_servers.onco.env.${k}`, v)),
+          ]
+        : []),
       "-",
     ],
     env: { ...env, HOME: options.cleanHome!, CODEX_HOME: path.join(options.cleanHome!, ".codex") },
@@ -354,13 +444,20 @@ export function invocation(cli: CliName, call: Call, options: CliOptions): Invoc
 
 const PARSERS: Record<CliName, (lines: Line[]) => Parsed> = { claude: parseClaude, gemini: parseGemini, codex: parseCodex };
 
+export const providerOf = (cli: CliName | undefined) => (cli ? `${cli}-cli` : "mock");
+
 export function cliAdapter(cli: CliName, options: CliOptions): Adapter {
+  let proxyChecked: Promise<void> | undefined;
+  // A missing login stops the step here, before anything has been written or paid for.
+  if (cli !== "claude") callHome(cli, options.cleanHome).close();
   return {
-    provider: `${cli}-cli`,
+    provider: providerOf(cli),
     async run(call) {
+      await (proxyChecked ??= verifyProxy(options.proxyUrl));
+      const home = cli === "claude" ? null : callHome(cli, options.cleanHome);
       const dir = mkdtempSync(path.join(tmpdir(), "eval-v2-call-"));
       try {
-        const spec = invocation(cli, call, options);
+        const spec = invocation(cli, call, home ? { ...options, cleanHome: home.dir } : options);
         for (const [name, text] of Object.entries(spec.files)) {
           const file = path.join(dir, name);
           mkdirSync(path.dirname(file), { recursive: true });
@@ -372,8 +469,13 @@ export function cliAdapter(cli: CliName, options: CliOptions): Adapter {
         const latencyMs = Date.now() - started;
         if (timedOut) return { ...parsed, status: "timeout", error: `timed out after ${call.budget.timeoutMs} ms`, outputText: null, latencyMs };
         if (code !== 0) return { ...parsed, status: "error", error: `exit ${code}: ${stderr.slice(-500)}`, outputText: null, latencyMs };
+        // Claude can fall back to another model under load; helpers also show up here, so the named one must be present.
+        if (cli === "claude" && parsed.status === "ok" && !parsed.servedModels?.some((m) => m.startsWith(call.model))) {
+          return { ...parsed, status: "error", error: `asked for ${call.model}, served by ${parsed.servedModels?.join(", ") || "an unnamed model"}`, outputText: null, latencyMs };
+        }
         return { ...parsed, latencyMs };
       } finally {
+        home?.close();
         rmSync(dir, { recursive: true, force: true });
       }
     },

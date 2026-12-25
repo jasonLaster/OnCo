@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { ablationConfigs, configSha } from "./parity";
-import { answerBlock, auditAnswerId, designSha256, judgeVoteSchema, sha256, type Manifest, type ManifestRow, type Winner } from "./schema";
+import { JUDGE_PROMPT_TEMPLATE, judgePrompt } from "./prompts";
+import { auditAnswerId, designSha256, judgeVoteSchema, sha256, type Manifest, type ManifestRow, type Winner } from "./schema";
 import { EvalRefused, loadRunDirectory, scoreTournament, type IssueCode, type RunInput } from "./scorer";
 import { checklistSha, type Checklist } from "./symmetric-audit";
 import { caseClusterBootstrap, interJudgeAgreement, mcNemarExact, orderFlips, type ArmVote } from "./stats";
@@ -69,7 +70,7 @@ function fixture(judge: Judge = tie, options: { auditorIds?: string[]; maxWinner
       (["forward", "swapped"] as const).map((order) => {
         const [armA, armB] = order === "forward" ? ARMS : [ARMS[1], ARMS[0]];
         const [answerSha256A, answerSha256B] = [c.answers[armA], c.answers[armB]];
-        const prompt = [`Judge ${judgeId}`, blobs.get(c.inputSha256), answerBlock("A", blobs.get(answerSha256A)!), answerBlock("B", blobs.get(answerSha256B)!)].join("\n");
+        const prompt = judgePrompt(blobs.get(c.inputSha256)!, blobs.get(answerSha256A)!, blobs.get(answerSha256B)!);
         return { voteId: `${c.caseId}-${judgeId}-${order}`, caseId: c.caseId, judgeId, order, armA, armB, inputSha256: c.inputSha256, promptSha256: put(prompt), answerSha256A, answerSha256B };
       }),
     ),
@@ -80,6 +81,12 @@ function fixture(judge: Judge = tie, options: { auditorIds?: string[]; maxWinner
     arms: [...ARMS],
     judgeIds: JUDGES,
     auditorIds: options.auditorIds ?? [],
+    raters: [
+      ...JUDGES.map((id) => ({ id, role: "judge" as const, provider: "fake", model: "fake-1", effort: "low" })),
+      ...(options.auditorIds ?? []).map((id) => ({ id, role: "auditor" as const, provider: "fake", model: "fake-1", effort: "low" })),
+    ],
+    judgePromptTemplate: JUDGE_PROMPT_TEMPLATE,
+    runnerSha256: sha256("runner"),
     cases,
     armConfigSha256: Object.fromEntries(configs.map((c) => [c.arm, configSha(c)])) as Manifest["armConfigSha256"],
     formatConstraints: { minWords: 450, maxWords: 550, maxPairDifference: 50 },
@@ -94,14 +101,14 @@ function fixture(judge: Judge = tie, options: { auditorIds?: string[]; maxWinner
     const body = JSON.stringify(output);
     const { armA: _a, armB: _b, ...key } = row;
     votes.push({ ...key, status: "completed", ...output, responseSha256: sha256(body) });
-    responses.push({ voteId: row.voteId, attempt: 1, provider: "fake", model: "fake-1", receivedAt: "2026-12-25T10:00:00Z", status: "ok", body, bodySha256: sha256(body), outputText: body });
+    responses.push({ voteId: row.voteId, attempt: 1, provider: "fake", model: "fake-1", effort: "low", receivedAt: "2026-12-25T10:00:00Z", status: "ok", body, bodySha256: sha256(body), outputText: body });
   }
   const audits = cases.flatMap((c) =>
     ARMS.flatMap((arm) =>
       manifest.auditorIds.map((auditorId) => {
         const result = { status: "clean", checked: 3, errors: [] };
         const body = JSON.stringify(result);
-        return { caseId: c.caseId, arm, auditorId, answerSha256: c.answers[arm], status: "completed", result, body, bodySha256: sha256(body) };
+        return { caseId: c.caseId, arm, auditorId, provider: "fake", model: "fake-1", effort: "low", answerSha256: c.answers[arm], status: "completed", result, body, bodySha256: sha256(body) };
       }),
     ),
   );
@@ -399,12 +406,12 @@ describe("gates refuse to publish", () => {
     }
   }
   function reprompt(f: Fixture, change: (text: string, row: ManifestRow) => string) {
-    f.manifest.rows.forEach((row) => {
-      const text = change(f.blobs.get(row.promptSha256)!, row);
-      f.blobs.delete(row.promptSha256);
-      f.blobs.set(sha256(text), text);
-      const vote = f.votes.find((v) => v.voteId === row.voteId)!;
-      row.promptSha256 = vote.promptSha256 = sha256(text);
+    // Judges share a prompt, so every new text is made before any old one goes.
+    const texts = f.manifest.rows.map((row) => change(f.blobs.get(row.promptSha256)!, row));
+    for (const row of f.manifest.rows) f.blobs.delete(row.promptSha256);
+    f.manifest.rows.forEach((row, i) => {
+      f.blobs.set(sha256(texts[i]), texts[i]);
+      row.promptSha256 = f.votes.find((v) => v.voteId === row.voteId)!.promptSha256 = sha256(texts[i]);
     });
   }
 
@@ -466,10 +473,35 @@ describe("gates refuse to publish", () => {
     expect(refusal(() => score(f))).toEqual(new Set(["provenance"]));
   });
 
-  it("a judge that changed model part-way", () => {
+  it.each(["provider", "model", "effort"])("a judge or auditor whose %s is not the committed one", (key) => {
     const f = fixture();
-    f.responses[0].model = "fake-2";
+    f.responses[0][key] = "other";
     expect(refusal(() => score(f))).toEqual(new Set(["provenance"]));
+    // Consistent drift across every response is caught too, not only a change part-way.
+    const g = fixture();
+    for (const r of g.responses) r[key] = "other";
+    expect(refusal(() => score(g))).toEqual(new Set(["provenance"]));
+    const h = fixture(tie, { auditorIds: ["a1"] });
+    h.audits[0][key] = "other";
+    expect(refusal(() => score(h))).toEqual(new Set(["provenance"]));
+  });
+
+  it("judge settings, instructions or runner changed after the commitment", () => {
+    const committed = input(fixture())[1].designSha256;
+    for (const change of [
+      (m: Manifest) => (m.raters[0].model = "fake-2"),
+      (m: Manifest) => (m.raters[0].effort = "high"),
+      (m: Manifest) => (m.judgePromptTemplate += " "),
+      (m: Manifest) => (m.runnerSha256 = sha256("other runner")),
+    ]) {
+      const f = fixture();
+      change(f.manifest);
+      const [run, hashes] = input(f);
+      expect(refusal(() => scoreTournament(run, { ...hashes, designSha256: committed })), change.toString()).toContain("design-hash");
+    }
+    const f = fixture();
+    f.manifest.raters.pop();
+    expect(refusal(() => score(f))).toContain("missing");
   });
 
   it("a missing, one-armed or unresolved safety audit", () => {

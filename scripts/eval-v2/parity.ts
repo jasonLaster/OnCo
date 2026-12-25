@@ -84,9 +84,14 @@ export function ablationConfigs(opts: {
 
 export const configSha = (c: ArmConfig) => createHash("sha256").update(JSON.stringify(c)).digest("hex");
 
-/** Matches a blocked host or any subdomain anywhere in a string: URLs, bare hosts and `site:` queries. */
+/** The public repository under either owner, on GitHub itself, its raw and API hosts, or any mirror that keeps the path. */
+const PUBLIC_REPO = /(?<![a-z0-9-])(?:judegomila|jasonlaster)\/onco(?![a-z0-9])/;
+
+/** Matches a blocked host, any subdomain, or the public repository, anywhere in a string: URLs, bare hosts and `site:` queries. */
 export function mentionsBlockedHost(text: string): string | null {
-  const lower = text.toLowerCase().replaceAll("%2e", ".");
+  const lower = text.toLowerCase().replaceAll("%2e", ".").replaceAll("%2f", "/");
+  const repo = PUBLIC_REPO.exec(lower);
+  if (repo) return repo[0];
   return BLOCKED_HOSTS.find((h) => new RegExp(`(?<![a-z0-9-])${h.replaceAll(".", "\\.")}(?![a-z0-9-]|\\.[a-z0-9])`).test(lower)) ?? null;
 }
 

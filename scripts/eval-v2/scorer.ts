@@ -24,6 +24,7 @@ import { isDeepStrictEqual, parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import type { z } from "zod";
 import { blindingGate, extractFinalAnswer, identityString, normalizeFormat } from "./blinding";
+import { fillJudgePrompt } from "./prompts";
 import { ARM_IDS, checkRuns, configSha, latencyByArm, type ArmConfig, type RunLedger } from "./parity";
 import {
   answerBlock,
@@ -147,10 +148,11 @@ function readManifest(input: RunInput, manifestSha256: string): Manifest {
 
 /** Rebuild case × arm × judge × order from the declared design and hold the manifest rows to it. */
 function checkDesign(manifest: Manifest, blobs: RunInput["blobs"], report: Report): void {
-  const { arms, cases, judgeIds, auditorIds, rows } = manifest;
+  const { arms, cases, judgeIds, auditorIds, raters, rows } = manifest;
   if (arms[0] === arms[1]) report("design", "the two arms have the same id");
   requireUnique(judgeIds, "judge", report);
   requireUnique(auditorIds, "auditor", report);
+  matchKeys([...judgeIds.map((id) => `judge|${id}`), ...auditorIds.map((id) => `auditor|${id}`)], raters, (r) => `${r.role}|${r.id}`, "rater setting", report);
   requireUnique(cases.map((c) => c.caseId), "case", report);
   requireUnique(rows.map((r) => r.voteId), "manifest voteId", report);
 
@@ -266,15 +268,12 @@ function checkBlinding(manifest: Manifest, blobs: RunInput["blobs"], report: Rep
     for (const problem of result.format) report("blinding", problem);
     for (const guess of result.guesses) if (!guess.pass) report("blinding", guess.reason);
 
-    // Around the case and the answers, one judge must read the same words every time: a row id or an arm hint leaks.
-    const wrappers = new Map<string, string>();
+    // Every judge reads the committed instructions and nothing else around the case: a row id or an arm hint leaks.
+    const identity = identityString(manifest.judgePromptTemplate);
+    if (identity) report("blinding", `the judge instructions name ${identity}`);
     for (const row of manifest.rows) {
-      const texts = [answerBlock("A", blobs.get(row.answerSha256A) ?? ""), answerBlock("B", blobs.get(row.answerSha256B) ?? ""), blobs.get(row.inputSha256) ?? ""];
-      const wrapper = texts.reduce((prompt, text) => prompt.replace(text, () => ""), blobs.get(row.promptSha256) ?? "");
-      const identity = identityString(wrapper);
-      if (identity) report("blinding", `row ${row.voteId}: the judge prompt names ${identity}`);
-      if (wrapper !== (wrappers.get(row.judgeId) ?? wrapper)) report("blinding", `row ${row.voteId}: judge ${row.judgeId} did not get the same instructions as in its other rows`);
-      if (!wrappers.has(row.judgeId)) wrappers.set(row.judgeId, wrapper);
+      const [input, a, b] = [row.inputSha256, row.answerSha256A, row.answerSha256B].map((h) => blobs.get(h) ?? "");
+      if (blobs.get(row.promptSha256) !== fillJudgePrompt(manifest.judgePromptTemplate, input, a, b)) report("blinding", `row ${row.voteId}: the judge prompt is not the committed instructions`);
     }
     return result;
   });
@@ -401,6 +400,16 @@ function checkVote(vote: JudgeVote, row: ManifestRow, attempts: RawResponse[], b
   }
 }
 
+type RaterSetting = Manifest["raters"][number];
+
+/** The call must have used the provider, model and effort committed for that judge or auditor. */
+function checkRater(manifest: Manifest, role: RaterSetting["role"], id: string, used: Pick<RaterSetting, "provider" | "model" | "effort">, where: string, report: Report) {
+  const setting = manifest.raters.find((r) => r.role === role && r.id === id);
+  for (const key of ["provider", "model", "effort"] as const) {
+    if (setting && used[key] !== setting[key]) report("provenance", `${where}: ${role} ${id} ran with ${key} ${used[key]}, the committed one is ${setting[key]}`);
+  }
+}
+
 function checkAudit(audit: ErrorAudit, manifest: Manifest, blobs: RunInput["blobs"], report: Report) {
   const where = `audit ${audit.caseId}/${audit.arm}/${audit.auditorId}`;
   const expected = manifest.cases.find((c) => c.caseId === audit.caseId)?.answers[audit.arm];
@@ -441,18 +450,17 @@ export function scoreTournament(input: RunInput, options: { manifestSha256: stri
     if (vote) checkVote(vote, row, responses.filter((r) => r.voteId === voteId), input.blobs, report);
   }
 
-  const models = new Map<string, string>();
   for (const r of responses) {
     const judge = rows.get(r.voteId)?.judgeId;
-    if (!judge) continue;
-    const model = `${r.provider}/${r.model}`;
-    if (model !== (models.get(judge) ?? model)) report("provenance", `judge ${judge} answered as both ${models.get(judge)} and ${model}`);
-    if (!models.has(judge)) models.set(judge, model);
+    if (judge) checkRater(manifest, "judge", judge, r, `response ${r.voteId}.${r.attempt}`, report);
   }
 
   const auditKeys = manifest.cases.flatMap((c) => manifest.arms.flatMap((arm) => manifest.auditorIds.map((id) => `${c.caseId}|${arm}|${id}`)));
   matchKeys(auditKeys, audits, (a) => `${a.caseId}|${a.arm}|${a.auditorId}`, "audit", report);
-  for (const audit of audits) checkAudit(audit, manifest, input.blobs, report);
+  for (const audit of audits) {
+    checkRater(manifest, "auditor", audit.auditorId, audit, `audit ${audit.caseId}/${audit.arm}/${audit.auditorId}`, report);
+    checkAudit(audit, manifest, input.blobs, report);
+  }
 
   const winnerAbstentions = votes.filter((v) => v.status === "completed" && v.winner === "abstain").length;
   if (winnerAbstentions > manifest.maxWinnerAbstentions) {

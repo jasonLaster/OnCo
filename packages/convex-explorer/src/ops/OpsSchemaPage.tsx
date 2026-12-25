@@ -19,7 +19,7 @@ function evidenceExplorerHref(kind: string): { href: string; label: string } {
   if (kind === "slice" || kind === "binding" || kind === "cohort" || kind === "model-input" || kind === "consumer")
     return { href: "/graph", label: "Graph" };
   if (kind === "defeater") return { href: "/claims?focus=contested", label: "Contested" };
-  return { href: "/editions", label: "Editions" };
+  return { href: "/claims", label: "Claims" };
 }
 
 export function OpsSchemaPage({ overview }: { overview?: OverviewData }) {
@@ -218,8 +218,7 @@ export function OpsSchemaPage({ overview }: { overview?: OverviewData }) {
           <div style={{ display: "grid", gap: 6, fontSize: 13 }}>
             <div>
               <strong>Promotion #{tip.seq}</strong>
-              {tip.inFlight ? ` · In flight ${tip.inFlight}` : ""} ·{" "}
-              <a href="/editions">Open editions audit trail →</a>
+              {tip.inFlight ? ` · In flight ${tip.inFlight}` : ""}
             </div>
             {stats.editionManifestSha256 && (
               <div>

@@ -1320,8 +1320,8 @@ export function LandingPage({
                 {publishedSeq != null ? `Published edition #${publishedSeq}` : "Synced"} ·{" "}
                 <code>{stats.commit.slice(0, 9)}</code>
               </span>
-              <a href="/editions">
-                Edition audit trail <ArrowRight size={13} aria-hidden="true" />
+              <a href="/docs/schema#edition">
+                Edition schema <ArrowRight size={13} aria-hidden="true" />
               </a>
             </div>
           )}

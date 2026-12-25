@@ -51,6 +51,7 @@ describe("Explorer build id", () => {
       expect(existsSync(join(outDir, "app.html"))).toBe(true);
       expect(existsSync(join(outDir, "evals.html"))).toBe(true);
       expect(existsSync(join(outDir, "ops.html"))).toBe(true);
+      expect(existsSync(join(outDir, "legacy.html"))).toBe(false);
       expect(existsSync(join(outDir, "index.html"))).toBe(false);
       const report = "reports/targets.html";
       expect(readFileSync(join(outDir, report), "utf8")).toBe(readFileSync(join(root, "public", report), "utf8"));
@@ -91,6 +92,10 @@ describe("Explorer build id", () => {
     expect(vercel.redirects.find(r => r.source === "/catalog")?.destination).toBe("/entities");
     expect(vercel.redirects.find(r => r.source === "/ask")?.destination).toBe("/#getting-started");
     expect(vercel.redirects.find(r => r.source === "/ask/:path*")?.destination).toBe("/#getting-started");
+    expect(vercel.redirects.find(r => r.source === "/research")?.destination).toBe("/claims");
+    expect(vercel.redirects.find(r => r.source === "/research/:path*")?.destination).toBe("/claims");
+    expect(vercel.redirects.find(r => r.source === "/editions")?.destination).toBe("/ops/schema");
+    expect(vercel.redirects.find(r => r.source === "/design")?.destination).toBe("/");
     const headers = vercel.headers.find(h => h.source === "/build-id.txt")!.headers;
     expect(headers).toContainEqual({ key: "Cache-Control", value: "no-store" });
     expect(headers.find(h => h.key === "Content-Type")?.value).toMatch(/^text\/plain/);
@@ -119,7 +124,6 @@ describe("Explorer public reports", () => {
     expect(matches("/evals/reports")[0]?.destination).toBe("/evals.html");
     expect(matches("/evals/reports/complex-charts-graph-skill")[0]?.destination).toBe("/evals.html");
     expect(matches("/evals/runs")[0]?.destination).toBe("/evals.html");
-    expect(matches("/research")[0]?.destination).toBe("/legacy.html");
     expect(matches("/ops")[0]?.destination).toBe("/ops.html");
     expect(matches("/ops/compute")[0]?.destination).toBe("/ops.html");
     expect(matches("/ops/feedback")[0]?.destination).toBe("/ops.html");

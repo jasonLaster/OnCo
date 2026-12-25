@@ -81,7 +81,6 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Ideas", href: entitiesHref("idea") },
       { label: "Bottlenecks", href: entitiesHref("bottleneck") },
       { label: "Year by year", href: entitiesHref("year") },
-      { label: "Editions audit trail", href: "/editions" },
       { label: "Technical docs", href: "/docs" },
       { label: "GitHub", href: "https://github.com/judegomila/OnCo", external: true },
       { label: "onco.cc", href: "https://onco.cc", external: true },

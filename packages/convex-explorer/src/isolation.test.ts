@@ -126,11 +126,6 @@ describe("Convex isolation", () => {
                   expect(source).toContain('("ingestQueue:summary")');
                   expect(node.arguments[1]?.getText(file)).toBe('needsIngestSummary ? {} : "skip"');
                 }
-              } else if (name === "Research.tsx") {
-                expect(fn).toBe("useQuery");
-                expect(ref).toBe("researchBoard");
-                expect(source).toContain('("researchBoard:current")');
-                expect(node.arguments[1]?.getText(file)).toBe("{}");
               } else if (name === "review/main.tsx") {
                 expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs", "evals.history"] : ["evals.history"]).toContain(ref);
               } else if (name === "Evals.tsx") {

@@ -15,11 +15,14 @@ const LEGACY_REDIRECTS: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^\/slices(?:\/(.*))?$/, m => `/graph${m[1] ? "/" + m[1] : ""}`],
   [/^\/conflicts\/?$/, () => "/claims?focus=contested"],
   [/^\/ask(?:\/.*)?$/, () => "/#getting-started"],
+  [/^\/research(?:\/.*)?$/, () => "/claims"],
+  [/^\/editions\/?$/, () => "/ops/schema"],
+  [/^\/design\/?$/, () => "/"],
 ];
 
 export default defineConfig({
   base: "/",
-  build: { rollupOptions: { input: ["app.html", "evals.html", "ops.html", "legacy.html"] } },
+  build: { rollupOptions: { input: ["app.html", "evals.html", "ops.html"] } },
   plugins: [
     react(),
     buildIdPlugin(),
@@ -59,11 +62,6 @@ export default defineConfig({
 
           if (/^\/(?:ops|admin|ingest)(?:[/?]|$)/.test(url)) {
             req.url = "/ops.html";
-            return next();
-          }
-
-          if (/^\/(?:research|editions|design)(?:[/?]|$)/.test(url)) {
-            req.url = "/legacy.html";
             return next();
           }
 

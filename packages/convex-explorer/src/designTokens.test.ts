@@ -116,7 +116,7 @@ describe("editorial stylesheets avoid hardcoded hex colors outside token declara
 });
 
 describe("HTML entrypoints initialize persisted theme before render", () => {
-  it.each(["../app.html", "../evals.html", "../ops.html", "../legacy.html"])("%s sets dataset.theme", (rel) => {
+  it.each(["../app.html", "../evals.html", "../ops.html"])("%s sets dataset.theme", (rel) => {
     const html = readRel(rel);
     expect(html).toContain('localStorage.getItem("theme")');
     expect(html).toContain("document.documentElement.dataset.theme");

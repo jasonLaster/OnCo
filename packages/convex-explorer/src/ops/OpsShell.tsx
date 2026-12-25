@@ -206,8 +206,8 @@ export function OpsShell({
       <footer className="ops-site-footer">
         <strong>OnCo · Operations</strong>
         <span>Live Convex telemetry &amp; corpus health · Research only</span>
-        <a href="/editions" style={{ marginLeft: "auto" }}>
-          Editions audit trail
+        <a href="/ops/schema" style={{ marginLeft: "auto" }}>
+          Schema &amp; editions
         </a>
       </footer>
     </div>

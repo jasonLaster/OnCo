@@ -21,7 +21,11 @@
     { "source": "/slices/:path*", "destination": "/graph/:path*", "permanent": true },
     { "source": "/conflicts", "destination": "/claims?focus=contested", "permanent": true },
     { "source": "/ask", "destination": "/#getting-started", "permanent": true },
-    { "source": "/ask/:path*", "destination": "/#getting-started", "permanent": true }
+    { "source": "/ask/:path*", "destination": "/#getting-started", "permanent": true },
+    { "source": "/research", "destination": "/claims", "permanent": true },
+    { "source": "/research/:path*", "destination": "/claims", "permanent": true },
+    { "source": "/editions", "destination": "/ops/schema", "permanent": true },
+    { "source": "/design", "destination": "/", "permanent": true }
   ],
   "rewrites": [
     {
@@ -70,17 +74,13 @@
       "source": "/reports/targets/",
       "destination": "/reports/targets.html"
     },
-    { "source": "/research", "destination": "/legacy.html" },
-    { "source": "/research/:path*", "destination": "/legacy.html" },
     { "source": "/ops", "destination": "/ops.html" },
     { "source": "/ops/:path*", "destination": "/ops.html" },
     { "source": "/admin", "destination": "/ops.html" },
     { "source": "/admin/:path*", "destination": "/ops.html" },
     { "source": "/ingest", "destination": "/ops.html" },
-    { "source": "/editions", "destination": "/legacy.html" },
-    { "source": "/design", "destination": "/legacy.html" },
     {
-      "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|legacy\\.html$|assets/|data/|docs-diagrams/|favicon\\.ico|robots\\.txt|build-id\\.txt|skill\\.md|mcp$|reports/fonts/|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
+      "source": "/((?!api/|app\\.html$|evals\\.html$|ops\\.html$|assets/|data/|docs-diagrams/|favicon\\.ico|robots\\.txt|build-id\\.txt|skill\\.md|mcp$|reports/fonts/|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
       "destination": "/app.html"
     }
   ],

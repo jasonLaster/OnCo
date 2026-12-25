@@ -389,10 +389,10 @@ describe("SSR handler & renderer", () => {
     expect(blog.html).toContain('href="/blog/schema-v3-backfill-and-lean-certificates"');
     expect(blog.html).toContain('href="/blog/novogaia-gaia-id-benchmarking-calibration-lessons"');
     expect(blog.html).toContain('href="/blog/claude-conjecture-lean-refutation-audit"');
-    expect(blog.html).toContain("From Refutation Audit to Advisory Lean 4 Certificates");
+    expect(blog.html).toContain("Toward formal oncology, part 2: unifying the corpus under Schema v3");
     expect(blog.html).toContain("Does better ADC target design lead to better clinical outcomes?");
     expect(blog.html).toContain("What Novogaia&#x27;s Gaia-ID &amp; CASMI 2026 Process Taught Us");
-    expect(blog.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us");
+    expect(blog.html).toContain("Toward formal oncology, part 1: learning from the formalisation of Claude Conjecture 01");
     // Blog sits after Ops, set off by the same middle dot as the other groups, and is the current page here.
     expect(blog.html).toMatch(/href="\/ops">Ops<\/a><span class="nav-sep" aria-hidden="true">·<\/span><a href="\/blog" aria-current="page">Blog<\/a>/);
 
@@ -404,7 +404,7 @@ describe("SSR handler & renderer", () => {
     });
     expect(blogPost.status).toBe(200);
     expect(blogPost.ssrHit).toBe(true);
-    expect(blogPost.html).toContain("What a Lean 4 Proof of Claude Conjecture 01 Taught Us About OnCo");
+    expect(blogPost.html).toContain("Toward formal oncology, part 1: learning from the formalisation of Claude Conjecture 01");
     expect(blogPost.html).toContain(
       'rel="canonical" href="https://onco.jlast.io/blog/claude-conjecture-lean-refutation-audit"',
     );
@@ -445,7 +445,7 @@ describe("SSR handler & renderer", () => {
     });
     expect(followupPost.status).toBe(200);
     expect(followupPost.ssrHit).toBe(true);
-    expect(followupPost.html).toContain("From Refutation Audit to Advisory Lean 4 Certificates");
+    expect(followupPost.html).toContain("Toward formal oncology, part 2: unifying the corpus under Schema v3");
     expect(followupPost.html).toContain(
       'rel="canonical" href="https://onco.jlast.io/blog/schema-v3-backfill-and-lean-certificates"',
     );

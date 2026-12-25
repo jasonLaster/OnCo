@@ -1092,7 +1092,15 @@ export function AtlasGraphView({
     if (!hasFilter) return undefined;
     const kept = new Set<string>();
     for (const c of decisionReport.cards) {
-      if (evaluateCardAgainstFilters(c, decisionReport.questions, situationAnswers) !== "ineligible") {
+      if (
+        evaluateCardAgainstFilters(
+          c,
+          decisionReport.questions,
+          situationAnswers,
+          decisionReport.situation,
+          decisionReport.cancerParents,
+        ) !== "ineligible"
+      ) {
         kept.add(c.optionId);
       }
     }

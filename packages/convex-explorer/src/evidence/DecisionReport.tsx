@@ -963,10 +963,13 @@ export function DecisionReport({
   const eligibilityByOption = useMemo(() => {
     const out = new Map<string, "applies" | "undetermined" | "ineligible">();
     for (const card of report.cards) {
-      out.set(card.optionId, evaluateCardAgainstFilters(card, report.questions, answers));
+      out.set(
+        card.optionId,
+        evaluateCardAgainstFilters(card, report.questions, answers, report.situation, report.cancerParents),
+      );
     }
     return out;
-  }, [report.cards, report.questions, answers]);
+  }, [report.cards, report.questions, report.situation, report.cancerParents, answers]);
 
   const doubtsByOption = useMemo(() => {
     const out = new Map<string, ReturnType<typeof evaluateCardDoubts>>();
@@ -1011,9 +1014,9 @@ export function DecisionReport({
       .filter(c => eligibilityByOption.get(c.optionId) === "ineligible")
       .map(card => ({
         card,
-        reasons: explainCardIneligibility(card, report.questions, answers, report.situation),
+        reasons: explainCardIneligibility(card, report.questions, answers, report.situation, report.cancerParents),
       }));
-  }, [report.cards, report.questions, report.situation, answers, activeFilterCount, eligibilityByOption]);
+  }, [report.cards, report.questions, report.situation, report.cancerParents, answers, activeFilterCount, eligibilityByOption]);
 
   const activeOptionSet = useMemo(() => new Set(activeCards.map(c => c.optionId)), [activeCards]);
   const selectedCard = selectedOptionId ? cardById.get(selectedOptionId) ?? null : null;

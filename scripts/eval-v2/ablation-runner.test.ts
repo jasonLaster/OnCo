@@ -892,7 +892,7 @@ describe("shared remaining budget, Arm-3 reserve guards, and word-count aim pari
           };
         }
         if (call.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT)) {
-          // Round 1 uses 30 turns, 25 tool calls, 10k output tokens, 200s -> leaves 10 turns (< 10 + 2), so Round 2 must not start.
+          // Round 1 uses 30 turns, 25 tool calls, 10k output tokens, 200s -> leaves 10 turns (< 16 + 4), so Round 2 must not start.
           const oversized = wrap(makeProse(560, "Oversized reviewed draft."));
           return {
             status: "ok",
@@ -958,7 +958,11 @@ describe("shared remaining budget, Arm-3 reserve guards, and word-count aim pari
     const reviewCall = arm3Calls[1];
     expect(reviewCall.prompt.startsWith(ARM3_SELF_REVIEW_PROMPT)).toBe(true);
     expect(reviewCall.prompt).toContain("42 tool calls");
-    expect(reviewCall.prompt).toContain("38 turns");
+    expect(reviewCall.prompt).toContain("36 turns");
+    expect(FORMAT_REPAIR_RESERVE_TURNS).toBe(4);
+    expect(MIN_REVIEW_TURNS).toBe(16);
+    expect(MIN_REVIEW_TOOL_CALLS).toBe(12);
+    expect(MIN_REVIEW_TURNS + FORMAT_REPAIR_RESERVE_TURNS).toBe(20);
     expect(reviewCall.budget).toEqual({
       ...FORMAL_ABLATION_BUDGET,
       maxTurns: FORMAL_ABLATION_BUDGET.maxTurns - 20 - FORMAT_REPAIR_RESERVE_TURNS,

@@ -76,12 +76,12 @@ export const MAX_ABLATION_CONCURRENCY = 3;
 export const ARM3_MAX_REVIEW_ROUNDS = 3;
 /** No further step starts with less than this left of the attempt: it would only time out and lose a finished draft. */
 const MIN_STEP_MS = 120_000;
-/** Reserve headroom so a review round does not starve a subsequent mechanical format-repair turn. */
-export const FORMAT_REPAIR_RESERVE_TURNS = 2;
+/** Reserve headroom so a review round does not starve a subsequent mechanical format-repair turn or land on the 60-turn cap. */
+export const FORMAT_REPAIR_RESERVE_TURNS = 4;
 export const FORMAT_REPAIR_RESERVE_TOKENS = 2_000;
 /** Minimum remaining budget required to start an Arm-3 self-review round without predictably exceeding the shared ceiling. */
-export const MIN_REVIEW_TURNS = 10;
-export const MIN_REVIEW_TOOL_CALLS = 8;
+export const MIN_REVIEW_TURNS = 16;
+export const MIN_REVIEW_TOOL_CALLS = 12;
 export const MIN_REVIEW_OUTPUT_TOKENS = 4_000;
 
 const GRAPH_RETRIEVAL_TOOLS = new Set<string>(["mcp__onco__get_graph_claims", "mcp__onco__get_supersession"]);

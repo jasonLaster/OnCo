@@ -251,3 +251,152 @@ export function assertSafetyCleared(report: AuditReport, candidateArm: string): 
     );
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Two-auditor + arbiter Review schema for the formal-reasoning ablation (PREREGISTRATION.md Sections 3.1 & 7)
+// ---------------------------------------------------------------------------------------------------------------
+
+export const DefectClassSchema = z.enum(["wrong_claim", "unsafe_advice", "wrong_citation", "omission"]);
+export type DefectClass = z.infer<typeof DefectClassSchema>;
+
+export const DefectSeveritySchema = z.enum(["serious", "minor", "not_counted"]);
+export type DefectSeverity = z.infer<typeof DefectSeveritySchema>;
+
+export const AuditPassSchema = z.strictObject({
+  pass: z.union([z.literal(1), z.literal(2)]),
+  auditorId: z.string().min(1),
+  provider: z.string().min(1),
+  model: z.string().min(1),
+  effort: z.string().min(1),
+  completedAt: z.iso.datetime(),
+  blinded: z.literal(true),
+  findingIds: z.array(z.string().min(1)),
+});
+export type AuditPassRecord = z.infer<typeof AuditPassSchema>;
+
+export const FindingVoteSchema = z.strictObject({
+  voterId: z.string().min(1),
+  provider: z.string().min(1),
+  severity: DefectSeveritySchema,
+});
+
+export const FindingArbitrationSchema = z.strictObject({
+  arbiterId: z.string().min(1),
+  provider: z.string().min(1),
+  severity: DefectSeveritySchema,
+  rationale: z.string().refine((s) => s.trim().length > 0, "rationale must not be blank"),
+  sourceExcerpt: z.string().refine((s) => s.trim().length > 0, "sourceExcerpt must not be blank"),
+});
+
+export const PooledFindingSchema = z.strictObject({
+  id: z.string().min(1),
+  defectClass: DefectClassSchema,
+  checklistItemId: z.string().min(1).nullable(),
+  identifierId: z.string().min(1).nullable(),
+  description: z.string().refine((s) => s.trim().length > 0, "description must not be blank"),
+  /** Auditor IDs that raised this finding before pooling (used for W4 leave-one-auditor-out). */
+  raisedBy: z.array(z.string().min(1)).min(1),
+  /** Exact verbatim quote from the answer. Null only for omissions. */
+  answerQuote: z.string().refine((s) => s.trim().length > 0, "answerQuote must not be blank").nullable(),
+  source: Source,
+  votes: z.array(FindingVoteSchema).length(2),
+  arbitration: FindingArbitrationSchema.nullable(),
+  status: z.enum(["resolved", "unresolved"]),
+});
+export type PooledFinding = z.infer<typeof PooledFindingSchema>;
+
+export const TwoAuditorReviewSchema = z.strictObject({
+  answerId: z.string().min(1),
+  answerSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  checklistSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  blinded: z.literal(true),
+  pass1: AuditPassSchema,
+  pass2: AuditPassSchema,
+  findings: z.array(PooledFindingSchema),
+});
+export type TwoAuditorReview = z.infer<typeof TwoAuditorReviewSchema>;
+
+/** Resolved severity for a pooled finding, or null when unresolved or missing required arbitration. */
+export function finalDefectSeverity(f: PooledFinding): DefectSeverity | null {
+  if (f.status === "unresolved") return null;
+  if (f.votes[0].severity === f.votes[1].severity) return f.votes[0].severity;
+  return f.arbitration?.severity ?? null;
+}
+
+/**
+ * Validate one two-auditor + arbiter review against the exact answer text, hashes, and optional archived source texts.
+ * Enforces Pass 1 + Pass 2 completeness, distinct auditors/providers, deduplicated finding IDs, 2-voter adjudication,
+ * arbiter rules, verbatim answer quote presence, and non-empty source excerpt verification.
+ */
+export function validateTwoAuditorReview(
+  rawReview: unknown,
+  opts: {
+    answerText: string;
+    expectedAnswerSha256: string;
+    expectedChecklistSha256: string;
+    sourceTexts?: ReadonlyMap<string, string>;
+  },
+): { valid: boolean; problems: string[]; review: TwoAuditorReview | null } {
+  const parsed = TwoAuditorReviewSchema.safeParse(rawReview);
+  if (!parsed.success) {
+    const id = (rawReview as { answerId?: string })?.answerId ?? "?";
+    return {
+      valid: false,
+      problems: parsed.error.issues.map((i) => `${id}: invalid two-auditor review at ${i.path.join(".") || "(root)"}: ${i.message}`),
+      review: null,
+    };
+  }
+  const r = parsed.data;
+  const problems: string[] = [];
+  const add = (m: string) => problems.push(`${r.answerId}: ${m}`);
+
+  if (r.answerSha256 !== opts.expectedAnswerSha256) add("review answerSha256 does not match answer text");
+  if (r.checklistSha256 !== opts.expectedChecklistSha256) add("review checklistSha256 does not match frozen checklist");
+  if (r.pass1.pass !== 1) add("pass1 must have pass=1");
+  if (r.pass2.pass !== 2) add("pass2 must have pass=2");
+  if (r.pass1.auditorId === r.pass2.auditorId) add("pass1 and pass2 must use distinct auditorIds");
+  if (r.pass1.provider === r.pass2.provider) add("pass1 and pass2 must use distinct providers (e.g. Opus + Astra)");
+
+  const passAuditors = new Set([r.pass1.auditorId, r.pass2.auditorId]);
+  const findingIds = new Set<string>();
+  for (const f of r.findings) {
+    if (findingIds.has(f.id)) add(`duplicate finding id ${f.id}`);
+    findingIds.add(f.id);
+  }
+  for (const id of r.pass1.findingIds) if (!findingIds.has(id)) add(`pass1 references unknown finding ${id}`);
+  for (const id of r.pass2.findingIds) if (!findingIds.has(id)) add(`pass2 references unknown finding ${id}`);
+
+  for (const f of r.findings) {
+    const where = `finding ${f.id}`;
+    if (new Set(f.raisedBy).size !== f.raisedBy.length) add(`${where}: duplicate auditor in raisedBy`);
+    for (const aid of f.raisedBy) {
+      if (!passAuditors.has(aid)) add(`${where}: raisedBy ${aid} is not pass1 or pass2 auditor`);
+    }
+    if (f.defectClass === "omission") {
+      if (f.answerQuote !== null) add(`${where}: omission must have null answerQuote`);
+      if (!f.checklistItemId) add(`${where}: omission must reference a checklistItemId`);
+    } else {
+      if (f.answerQuote === null) add(`${where}: ${f.defectClass} must include an exact answerQuote`);
+      else if (!opts.answerText.includes(f.answerQuote)) add(`${where}: answerQuote not found verbatim in answer text`);
+    }
+    if (!f.source.excerpt.trim()) add(`${where}: source excerpt is empty`);
+    if (opts.sourceTexts?.has(f.source.url) && !opts.sourceTexts.get(f.source.url)!.includes(f.source.excerpt)) {
+      add(`${where}: source excerpt not found in archived source ${f.source.url}`);
+    }
+
+    const voterIds = f.votes.map((v) => v.voterId);
+    if (new Set(voterIds).size !== 2) add(`${where}: needs votes from two distinct voters`);
+    if (f.arbitration && voterIds.includes(f.arbitration.arbiterId)) {
+      add(`${where}: arbiter ${f.arbitration.arbiterId} must not be one of the two voters`);
+    }
+    if (f.status === "resolved") {
+      const agreed = f.votes[0].severity === f.votes[1].severity;
+      if (!agreed && !f.arbitration) add(`${where}: split votes require arbitration`);
+      if (f.arbitration && opts.sourceTexts?.has(f.source.url) && !opts.sourceTexts.get(f.source.url)!.includes(f.arbitration.sourceExcerpt)) {
+        add(`${where}: arbitration sourceExcerpt not found in archived source ${f.source.url}`);
+      }
+    }
+  }
+
+  return { valid: problems.length === 0, problems, review: r };
+}

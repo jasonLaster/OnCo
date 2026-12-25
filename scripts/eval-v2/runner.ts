@@ -34,7 +34,22 @@ import { z } from "zod";
 import { cliAdapter, EFFORTS, providerOf, type Adapter, type Attempt, type Call, type CliName, type CliOptions, type Reply } from "./adapters";
 import { blindingGate, DEFAULT_CONSTRAINTS, extractFinalAnswer, FINAL_ANSWER_INSTRUCTION, MIN_CASES, normalizeFormat, wordCount, type FormatConstraints } from "./blinding";
 import { calibrationProblems } from "./calibrate";
-import { ablationConfigs, ARM_IDS, checkRuns, configSha, mentionsBlockedHost, preflight, type ArmConfig, type ArmId, type RunLedger } from "./parity";
+import {
+  ablationConfigs,
+  ARM_IDS,
+  checkNoGraphFieldsForArm,
+  checkRuns,
+  configSha,
+  findBlockedHostInToolCalls,
+  formalConfigSha,
+  mentionsBlockedHost,
+  preflight,
+  type ArmConfig,
+  type ArmId,
+  type FormalArmConfig,
+  type FormalRunLedger,
+  type RunLedger,
+} from "./parity";
 import { auditPrompt, JUDGE_PROMPT_TEMPLATE, judgePrompt } from "./prompts";
 import { startBlockingProxy, verifyProxy } from "./proxy";
 import {
@@ -296,8 +311,13 @@ async function writeAnswer(runDir: string, adapter: Adapter, config: ArmConfig, 
     );
     let { status, error, outputText } = reply as { status: Attempt["status"]; error: string | null; outputText: string | null };
     if (status === "ok") {
-      const judged = judgedText(outputText ?? "");
-      if (!judged.ok) [status, error] = ["rejected", judged.reason];
+      const blocked = findBlockedHostInToolCalls(reply.toolCalls);
+      if (blocked) {
+        [status, error] = ["rejected", `blocked host reached through ${blocked.tool}: ${blocked.host}`];
+      } else {
+        const judged = judgedText(outputText ?? "");
+        if (!judged.ok) [status, error] = ["rejected", judged.reason];
+      }
     }
     if (status !== "ok") [outputText, error] = [null, error || "no error reported"];
     attempts.push({
@@ -307,6 +327,70 @@ async function writeAnswer(runDir: string, adapter: Adapter, config: ArmConfig, 
     if (status === "ok") break;
   }
   return { caseId: c.caseId, arm: config.arm, replicate: 1, configSha: configSha(config), model: config.model, attempts };
+}
+
+/**
+ * Execute one formal-ablation arm on a case with server-split MCP config, blocked-host voiding + single retry
+ * (PREREGISTRATION Section 7 #6), and graph-field leak detection on `evidence_only` and `evidence_plus_review`.
+ */
+export async function writeFormalAnswer(
+  runDir: string,
+  adapter: Adapter,
+  config: FormalArmConfig,
+  protocolText: string | null,
+  c: Case,
+): Promise<FormalRunLedger> {
+  const attempts: Attempt[] = [];
+  const leakedGraphFields = new Set<string>();
+  for (let attempt = 1; attempt <= config.budget.maxRetries + 1; attempt++) {
+    const startedAt = new Date().toISOString();
+    const reply = await attemptCall(
+      adapter,
+      {
+        role: "writer",
+        prompt: `${config.basePrompt}\n\n${c.input}`,
+        model: config.model,
+        effort: config.effort,
+        allowedTools: [...config.allowedTools],
+        skill: config.protocolSha256 ? protocolText : null,
+        mcpMode: config.mcpMode,
+        mcpServer: config.mcpServer,
+        budget: config.budget,
+        ref: { caseId: c.caseId, arm: config.arm, attempt },
+      },
+      runDir,
+    );
+    let { status, error, outputText } = reply as { status: Attempt["status"]; error: string | null; outputText: string | null };
+    if (config.arm === "evidence_only" || config.arm === "evidence_plus_review") {
+      for (const msg of checkNoGraphFieldsForArm(config.arm, reply.transcript ?? "")) {
+        leakedGraphFields.add(msg);
+      }
+    }
+    if (status === "ok") {
+      const blocked = findBlockedHostInToolCalls(reply.toolCalls);
+      if (blocked) {
+        [status, error] = ["rejected", `blocked host reached through ${blocked.tool}: ${blocked.host}`];
+      } else {
+        const judged = judgedText(outputText ?? "");
+        if (!judged.ok) [status, error] = ["rejected", judged.reason];
+      }
+    }
+    if (status !== "ok") [outputText, error] = [null, error || "no error reported"];
+    attempts.push({
+      attempt, startedAt, status, error, outputText,
+      latencyMs: reply.latencyMs, turns: reply.turns, tokens: reply.tokens, toolCalls: reply.toolCalls, rawOutput: reply.rawOutput,
+    });
+    if (status === "ok") break;
+  }
+  return {
+    caseId: c.caseId,
+    arm: config.arm,
+    replicate: 1,
+    configSha: formalConfigSha(config),
+    model: config.model,
+    attempts,
+    ...(leakedGraphFields.size ? { leakedGraphFields: [...leakedGraphFields].sort() } : {}),
+  };
 }
 
 export async function generateRun(

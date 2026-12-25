@@ -12,7 +12,15 @@ import { spawn } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
-import { BLOCKED_HOSTS, ONCO_TOOLS, type ArmId, type Budget, type RunLedger } from "./parity";
+import {
+  ALL_ONCO_TOOLS,
+  BLOCKED_HOSTS,
+  type AnyArmId,
+  type Budget,
+  type McpServerCommand,
+  type McpServerMode,
+  type RunLedger,
+} from "./parity";
 import { verifyProxy } from "./proxy";
 
 export type Attempt = RunLedger["attempts"][number];
@@ -28,8 +36,11 @@ export interface Call {
   /** The skill text, for skill arms only. */
   skill: string | null;
   budget: Budget;
+  /** Optional MCP server mode or explicit command override for server-split runs (evidence-only vs formal). */
+  mcpMode?: McpServerMode;
+  mcpServer?: McpServerCommand | null;
   /** What this call is, for the record and for the mock. A CLI adapter never shows it to the model. */
-  ref: { caseId: string; arm?: ArmId; voteId?: string; attempt: number };
+  ref: { caseId: string; arm?: AnyArmId; voteId?: string; attempt: number };
 }
 
 export interface Reply {
@@ -182,7 +193,7 @@ export function parseClaude(lines: Line[]): Parsed {
 const GEMINI_NAMES: Record<string, string> = {
   google_web_search: "WebSearch",
   web_fetch: "WebFetch",
-  ...Object.fromEntries(ONCO_TOOLS.map((t) => [t.replace("mcp__onco__", "mcp_onco_"), t])),
+  ...Object.fromEntries(ALL_ONCO_TOOLS.map((t) => [t.replace("mcp__onco__", "mcp_onco_"), t])),
 };
 
 /** `gemini --output-format stream-json` */
@@ -286,7 +297,11 @@ export interface CliOptions {
    */
   proxyUrl: string;
   /** How to start the OnCo MCP server as `onco`. Tool arms refuse to run without it. */
-  oncoMcp?: { command: string; args: string[]; env?: Record<string, string> };
+  oncoMcp?: McpServerCommand;
+  /** Per-arm stdio MCP server overrides for server-split runs (`evidence_only`/`evidence_plus_review` vs `evidence_plus_formal`). */
+  oncoMcpByArm?: Partial<Record<AnyArmId, McpServerCommand | null>>;
+  /** Per-mode stdio MCP server overrides (`evidence-only` vs `formal`). */
+  oncoMcpByMode?: Partial<Record<Exclude<McpServerMode, "none">, McpServerCommand>>;
   /**
    * A directory holding the login of the Gemini or Codex CLI, laid out like a home directory. Required for both, which
    * otherwise load user-level instructions, memories and extensions. Only the login files are taken from it: each call
@@ -366,9 +381,14 @@ export interface Invocation {
 /** The exact command for one call. It runs in a fresh empty directory, so no project settings or memory load. */
 export function invocation(cli: CliName, call: Call, options: CliOptions): Invocation {
   if (!options.proxyUrl) throw new Error("refusing a live call with no blocking proxy");
-  const oncoTools = call.allowedTools.filter((t) => (ONCO_TOOLS as readonly string[]).includes(t));
-  if (oncoTools.length && !options.oncoMcp) throw new Error("this arm needs the OnCo MCP server and none is configured");
-  const mcp = oncoTools.length ? options.oncoMcp : undefined;
+  const oncoTools = call.allowedTools.filter((t) => (ALL_ONCO_TOOLS as readonly string[]).includes(t));
+  const resolvedMcp =
+    call.mcpServer !== undefined ? (call.mcpServer ?? undefined)
+    : call.ref.arm && options.oncoMcpByArm && call.ref.arm in options.oncoMcpByArm ? (options.oncoMcpByArm[call.ref.arm] ?? undefined)
+    : call.mcpMode && call.mcpMode !== "none" && options.oncoMcpByMode?.[call.mcpMode] ? options.oncoMcpByMode[call.mcpMode]
+    : options.oncoMcp;
+  if (oncoTools.length && !resolvedMcp) throw new Error("this arm needs the OnCo MCP server and none is configured");
+  const mcp = oncoTools.length ? resolvedMcp : undefined;
   if (cli !== "claude" && !options.cleanHome) throw new Error(`refusing to run ${cli} without a clean home directory`);
   if (!EFFORTS[cli].includes(call.effort)) throw new Error(`${cli} has no effort level ${call.effort}`);
   const proxied = ["HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY"].flatMap((k) => [k, k.toLowerCase()]);

@@ -1096,6 +1096,21 @@ describe("Wave 16A: pregnancy and CYP2D6 reach the board", () => {
       expect(boardRow(boardFixture(id, { fertilityGoal: ["not-applicable"] })).counselling, id).toEqual([]);
     }
   });
+
+  it("prompts fertility counselling for co-administered backbones and transplant conditioning drugs (Audit 10 S1)", () => {
+    for (const [id, expectedDrugs] of [
+      ["mcl-triangle-transplant-control", ["cyclophosphamide", "doxorubicin", "vincristine", "cisplatin"]],
+      ["tcl-nlg", ["cyclophosphamide", "doxorubicin", "vincristine"]],
+      ["bone-sarcoma-bumel", ["busulfan", "melphalan"]],
+      ["fl-obinutuzumab-chemo", ["bendamustine", "cyclophosphamide", "doxorubicin", "vincristine"]],
+    ] as const) {
+      const prompt = boardRow(boardFixture(id)).counselling;
+      expect(prompt, id).toHaveLength(1);
+      expect(prompt[0].drugs, id).toEqual(expect.arrayContaining([...expectedDrugs]));
+      expect(prompt[0].detail, id).toMatch(/fertility preservation/);
+      expect(boardRow(boardFixture(id, { fertilityGoal: ["not-applicable"] })).counselling, id).toEqual([]);
+    }
+  });
 });
 
 describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {

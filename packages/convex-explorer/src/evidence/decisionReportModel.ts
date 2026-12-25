@@ -1071,7 +1071,17 @@ function formatNumericRangeText(
 ): string {
   const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
   if (bounds.min !== undefined && bounds.max !== undefined) {
-    return bounds.min === bounds.max ? `${bounds.min}${unitSuffix}` : `${bounds.min} to ${bounds.max}${unitSuffix}`;
+    if (bounds.min === bounds.max) return `${bounds.min}${unitSuffix}`;
+    if (bounds.minExclusive && bounds.maxExclusive) {
+      return `above ${bounds.min} to below ${bounds.max}${unitSuffix}`;
+    }
+    if (bounds.minExclusive) {
+      return `above ${bounds.min} up to ${bounds.max}${unitSuffix}`;
+    }
+    if (bounds.maxExclusive) {
+      return `${bounds.min} to below ${bounds.max}${unitSuffix}`;
+    }
+    return `${bounds.min} to ${bounds.max}${unitSuffix}`;
   }
   if (bounds.min !== undefined) {
     return `${bounds.minExclusive ? "above" : "at least"} ${bounds.min}${unitSuffix}`;

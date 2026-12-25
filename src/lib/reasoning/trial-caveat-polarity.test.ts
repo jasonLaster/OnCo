@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { convexEditionBase } from "@/lib/convex-edition";
 import { trialRulesFrom } from "./argument";
-import { factKey, trusted, type Atom, type Criterion, type Fact, type Patient, type Rule } from "./criterion";
+import { factKey, hasNegatedUnless, trusted, type Atom, type Criterion, type Fact, type Patient, type Rule } from "./criterion";
 import { describeTrialCaveatReason, evaluateTrialRules, situationToPatient } from "./trial-eligibility";
 
 const trials = convexEditionBase()!.entities.filter(e => e.kind === "trial");
@@ -119,6 +119,13 @@ describe("trial caveat polarity", () => {
       "Trial excluded patients when prior malignancy is yes; the stated finding is yes. "
       + "Trial made an exception when treated skin cancer is yes; the stated finding is no.",
     ]);
+  });
+
+  it("has no checked rule with an unless wrapped under an odd number of nots", () => {
+    const invertedUnless = corpus
+      .filter(r => trusted(r) && hasNegatedUnless(r.criterion))
+      .map(r => r.id);
+    expect(invertedUnless).toEqual([]);
   });
 
   it("inverts no checked rule in the corpus", () => {

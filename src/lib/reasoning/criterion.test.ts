@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "vitest";
-import { evaluateRule, factKey, loadRules, RuleSchema, type Atom, type Criterion, type Patient, type Rule } from "./criterion";
+import { evaluateRule, factKey, hasNegatedUnless, loadRules, RuleSchema, type Atom, type Criterion, type Patient, type Rule } from "./criterion";
 import { registryRules, tps } from "./criterion.fixtures";
 
 const n = { atom: "number", quantity: "x", unit: "mm", min: 2 } satisfies Atom;
@@ -57,4 +57,44 @@ test("a permission neither requires nor excludes", () => {
     const r = evaluateRule({ ...base, statedAs: "permitted", criterion: { ...n, min } },point);
     expect(r).toEqual({ verdict:"unknown", missing:["permitted-not-a-constraint"], witness:{ ruleIds:[], atoms:[] } });
   }
+});
+
+test("hasNegatedUnless forbids unless under an odd number of nots and unless{not X, except Y} permits the exception", () => {
+  const prevMalig: Atom = { atom: "finding", finding: "previous-malignancy", values: ["present"] };
+  const skinCancer: Atom = { atom: "finding", finding: "previous-malignancy-type", values: ["non-melanoma-skin-cancer"] };
+  const correct: Criterion = { unless: { rule: { not: prevMalig }, except: skinCancer } };
+  const inverted: Criterion = { not: { unless: { rule: prevMalig, except: skinCancer } } };
+
+  expect(hasNegatedUnless(correct)).toBe(false);
+  expect(hasNegatedUnless(inverted)).toBe(true);
+  expect(hasNegatedUnless({ all: [n, inverted] })).toBe(true);
+  expect(hasNegatedUnless({ not: { all: [n, { unless: { rule: prevMalig, except: skinCancer } }] } })).toBe(true);
+  expect(hasNegatedUnless({ not: { not: { unless: { rule: prevMalig, except: skinCancer } } } })).toBe(false);
+
+  const onlyException: Patient = { facts: { [factKey(skinCancer)]: { values: ["non-melanoma-skin-cancer"] } } };
+  const excludedAndExcepted: Patient = {
+    facts: {
+      [factKey(prevMalig)]: { values: ["present"] },
+      [factKey(skinCancer)]: { values: ["non-melanoma-skin-cancer"] },
+    },
+  };
+  const excludedNotExcepted: Patient = {
+    facts: {
+      [factKey(prevMalig)]: { values: ["present"] },
+      [factKey(skinCancer)]: { values: ["melanoma"] },
+    },
+  };
+  const neither: Patient = {
+    facts: {
+      [factKey(prevMalig)]: { values: ["absent"] },
+      [factKey(skinCancer)]: { values: ["melanoma"] },
+    },
+  };
+
+  expect(run(correct, onlyException)).toBe("met");
+  expect(run(correct, excludedAndExcepted)).toBe("met");
+  expect(run(correct, excludedNotExcepted)).toBe("not-met");
+  expect(run(correct, neither)).toBe("met");
+  // Demonstrate the bug hasNegatedUnless guards against: not{unless} turns the exception into an exclusion.
+  expect(run(inverted, onlyException)).toBe("not-met");
 });

@@ -16,10 +16,12 @@ import {
 import {
   evaluateAtom,
   evaluateRule,
+  hasNegatedUnless,
   loadRules,
   lookupPatientFact,
   lookupPatientFactQuote,
   type Atom,
+  type Criterion,
   type Fact,
   type Patient,
   type Reach,
@@ -240,10 +242,56 @@ function isSimpleAphinityNodeNegCriterion(criterion: Rule["criterion"]): boolean
 }
 
 /**
- * Normalize legacy persisted trial rules whose corpus encoding conflated distinct trials or
- * clinical time points:
+ * Registry rules on the legacy combined `keynote-024-189` entity that come from
+ * KEYNOTE-024 (NCT02142738) and do not apply to KEYNOTE-189 (NCT02578680), which
+ * enrolled any PD-L1 level:
+ * - `keynote-024-189-reg-7`: newly obtained tumor tissue biopsy requirement (NCT02142738)
+ * - `keynote-024-189-reg-8`: PD-L1 strong expressing tumor (TPS >= 50%) requirement
+ * - `keynote-024-189-reg-14`: central-lab PD-L1 evaluability exclusion (NCT02142738)
+ */
+const KEYNOTE_024_ONLY_RULE_IDS = new Set([
+  "keynote-024-189-reg-7",
+  "keynote-024-189-reg-8",
+  "keynote-024-189-reg-14",
+]);
+
+/**
+ * Rewrite `not{unless{X, except Y}}` to `unless{rule: {not: X}, except: Y}` so an
+ * exclusion's permitted exception is never inverted into a second exclusion.
+ */
+function normalizeNegatedUnless(c: Criterion): Criterion {
+  if ("atom" in c) return c;
+  if ("not" in c) {
+    if ("unless" in c.not) {
+      return {
+        unless: {
+          rule: normalizeNegatedUnless({ not: c.not.unless.rule }),
+          except: normalizeNegatedUnless(c.not.unless.except),
+        },
+      };
+    }
+    const inner = normalizeNegatedUnless(c.not);
+    return inner === c.not ? c : { not: inner };
+  }
+  if ("unless" in c) {
+    const rule = normalizeNegatedUnless(c.unless.rule);
+    const except = normalizeNegatedUnless(c.unless.except);
+    return rule === c.unless.rule && except === c.unless.except ? c : { unless: { rule, except } };
+  }
+  if ("all" in c) {
+    const next = c.all.map(normalizeNegatedUnless);
+    return next.every((n, i) => n === c.all[i]) ? c : { all: next };
+  }
+  const next = c.any.map(normalizeNegatedUnless);
+  return next.every((n, i) => n === c.any[i]) ? c : { any: next };
+}
+
+/**
+ * Normalize legacy persisted trial rules whose corpus encoding conflated distinct trials,
+ * clinical time points, or negated-unless polarity:
  * 1. Split combined `keynote-024-189-reg-19` into separate verified KEYNOTE-024 (NCT02142738,
- *    "untreated") and KEYNOTE-189 (NCT02578680, "known active") rules.
+ *    "untreated") and KEYNOTE-189 (NCT02578680, "known active") rules, and scope
+ *    KEYNOTE-024-only PD-L1/tissue rules (`reg-7`, `reg-8`, `reg-14`) to `keynote-024`.
  * 2. Guard APHINITY `aphinity-reg-12` ("* Any node-negative tumor", NCT01358877, primary-surgery
  *    adjuvant trial) so post-neoadjuvant `ypN0` (after neoadjuvant therapy for baseline cN1/cN2-3
  *    disease) does not trigger a false node-negative-at-diagnosis caveat, while still catching
@@ -251,6 +299,7 @@ function isSimpleAphinityNodeNegCriterion(criterion: Rule["criterion"]): boolean
  * 3. Normalize TheraP `therap-reg-17` (NCT03392428: FDG-positive sites with minimal PSMA
  *    expression) so audited FDG/PSMA-discordant disease findings trigger a checked caveat instead
  *    of staying unknown on its unparsed text sub-atoms.
+ * 4. Re-encode `not{unless{X, except Y}}` exclusions as `unless{rule: {not: X}, except: Y}`.
  */
 export function normalizeTrialRule(rule: Rule): Rule[] {
   if (
@@ -261,6 +310,13 @@ export function normalizeTrialRule(rule: Rule): Rule[] {
     !rule.lost.length
   ) {
     return [KEYNOTE_024_CNS_RULE, KEYNOTE_189_CNS_RULE];
+  }
+  if (
+    rule.subject.kind === "trial" &&
+    rule.subject.id === "keynote-024-189" &&
+    KEYNOTE_024_ONLY_RULE_IDS.has(rule.id)
+  ) {
+    return [{ ...rule, subject: { kind: "trial", id: "keynote-024" } }];
   }
   if (
     rule.id === "therap-reg-17" &&
@@ -308,6 +364,9 @@ export function normalizeTrialRule(rule: Rule): Rule[] {
         },
       },
     ];
+  }
+  if (hasNegatedUnless(rule.criterion)) {
+    return [{ ...rule, criterion: normalizeNegatedUnless(rule.criterion) }];
   }
   return [rule];
 }
@@ -906,6 +965,15 @@ function formatNumericRange(
   const unitSuffix = unit && unit !== "score" ? ` ${unit}` : "";
   if (bounds.min !== undefined && bounds.max !== undefined) {
     if (bounds.min === bounds.max) return `${bounds.min}${unitSuffix}`;
+    if (bounds.minExclusive && bounds.maxExclusive) {
+      return `above ${bounds.min} to below ${bounds.max}${unitSuffix}`;
+    }
+    if (bounds.minExclusive) {
+      return `above ${bounds.min} up to ${bounds.max}${unitSuffix}`;
+    }
+    if (bounds.maxExclusive) {
+      return `${bounds.min} to below ${bounds.max}${unitSuffix}`;
+    }
     return `${bounds.min} to ${bounds.max}${unitSuffix}`;
   }
   if (bounds.min !== undefined) {

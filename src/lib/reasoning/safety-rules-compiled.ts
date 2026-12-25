@@ -1410,7 +1410,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     const cut = crclCut(r);
     gate({
       ruleId: `${drug}-renal:label`, gate: `${drug}-renal`, family: "organ-renal", drugs: [drug], severity: drug === "brentuximab-vedotin" ? "hold" : "warning",
-      condition: { kind: "stated", dimension: "renalFunction", when: compare(59, cut.comparator, cut.cutoff) ? RENAL : ["crcl-under-30"], measured: cut },
+      condition: { kind: "stated", dimension: "renalFunction", when: compare(30, cut.comparator, cut.cutoff) ? RENAL : ["crcl-under-30"], measured: cut },
       requiredCheck: "creatinine clearance (Cockcroft-Gault)",
     });
   }

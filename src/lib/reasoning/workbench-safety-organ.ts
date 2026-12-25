@@ -189,10 +189,26 @@ function renalBandGates(renal: OrganRules["renal"]) {
   return Object.entries(renal).flatMap(([id, rule]) => {
     if (rule.kind === "egfr" || ["cisplatin", "capecitabine", "bleomycin", "pemetrexed"].includes(id)) return [];
     const avoid = id === "brentuximab-vedotin";
+    // Fire on 30 to 59 whenever the rule's cut overlaps that band (30 mL/min is affected); if the band straddles
+    // the cut (59 is not affected), warn that the cut may apply and to measure the clearance before starting.
+    const overlapsModerate = affected(rule, 30);
+    const straddles = overlapsModerate && !affected(rule, 59);
+    const cutText = rule.kind !== "severe"
+      ? ("below" in rule ? `below ${rule.below} mL/min` : `${rule.through} mL/min or lower`)
+      : undefined;
     return [{
       id: `${id}-renal` as const, kind: "contraindication" as const, dimension: "renalFunction" as const,
-      when: affected(rule, 59) ? ["crcl-30-to-59", "crcl-under-30"] : ["crcl-under-30"],
-      match: (drugs: readonly string[]) => drugs.includes(id) ? { drugs: [id], severity: avoid ? "hold" as const : "warning" as const } : undefined,
+      when: overlapsModerate ? ["crcl-30-to-59", "crcl-under-30"] : ["crcl-under-30"],
+      match: (drugs: readonly string[], arg?: readonly string[] | { values?: readonly string[]; clearance?: number }) => {
+        if (!drugs.includes(id)) return undefined;
+        const setting = arg && !Array.isArray(arg) ? arg as { values?: readonly string[]; clearance?: number } : undefined;
+        const values = setting ? setting.values : (arg as readonly string[] | undefined);
+        const clearance = setting?.clearance;
+        const note = straddles && cutText && clearance === undefined && values?.includes("crcl-30-to-59")
+          ? `the label's kidney dosing cut (${cutText}) may apply within 30 to 59 mL/min: measure the clearance before starting`
+          : undefined;
+        return { drugs: [id], severity: avoid ? "hold" as const : "warning" as const, ...(note ? { note } : {}) };
+      },
       basis: avoid ? `Avoid brentuximab vedotin when creatinine clearance is below 30 mL/min (${ADCETRIS}, section 8.6).` : kidneyBasis(rule),
     }];
   });

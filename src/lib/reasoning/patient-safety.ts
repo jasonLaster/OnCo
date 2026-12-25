@@ -1670,12 +1670,13 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
 }
 
 /**
- * A prompt to discuss fertility preservation before an option whose own drugs include one whose US label reports
- * impaired fertility in treated people (reproductive-safety.ts `fertilityCounselling`, NICE NG257 1.53.1). Silent when
- * the patient has said fertility does not apply. A side channel: it changes no verdict and no ranking.
+ * A prompt to discuss fertility preservation before an option whose own drugs or co-administered backbones
+ * (`safetyRegimens`) include one whose US label reports impaired fertility in treated people (reproductive-safety.ts
+ * `fertilityCounselling`, NICE NG257 1.53.1). Silent when the patient has said fertility does not apply. A side channel:
+ * it changes no verdict and no ranking.
  */
 export function fertilityCounsellingFor(o: DecisionOption, patient: Situation): FertilityPrompt[] {
-  const prompt = fertilityCounselling(optionDrugs(o), patient);
+  const prompt = fertilityCounselling([...new Set(safetyRegimens(o).flat())], patient, { optionId: o.id });
   return prompt ? [prompt] : [];
 }
 

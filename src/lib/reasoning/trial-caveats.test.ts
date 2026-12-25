@@ -218,6 +218,40 @@ describe("Q2 trial entry-rule caveats", () => {
     expect(card189.trialRules?.some(r => r.id === "keynote-024-reg-19" || r.id === "keynote-024-189-reg-19")).toBe(false);
   });
 
+  it("scopes KEYNOTE-024 PD-L1 >=50% and tissue rules (reg-7, reg-8, reg-14) away from KEYNOTE-189 cohorts", () => {
+    const model = decisionModels.find(m => m.id === "metastatic-nsclc-1l-decision")!;
+    const g = argumentGraph();
+
+    const pdl1Mid: Situation = {
+      ...model.situation,
+      phase: ["metastatic-first-line"],
+      driverAlteration: ["no-egfr-alk"],
+      pdl1TumourCells: ["1-to-49"],
+    };
+    const res = g.compareOptions(model, pdl1Mid);
+    const kn024Opt = res.options.find(o => o.id === "opt-mnsclc-pembrolizumab")!;
+    const kn189Opt = res.options.find(o => o.id === "opt-mnsclc-keynote-189")!;
+
+    // KEYNOTE-189 enrolled any PD-L1 level and must NOT get KEYNOTE-024's PD-L1 >=50% caveat
+    expect(kn189Opt.trialCaveats.some(c => c.ruleId === "keynote-024-189-reg-8")).toBe(false);
+    expect(kn189Opt.trialCaveats.some(c => /pdl1 tumour cells to be 50 or more/i.test(c.reason))).toBe(false);
+
+    // KEYNOTE-024 monotherapy still gets its PD-L1 >=50% caveat scoped to keynote-024
+    const kn024Pdl1 = kn024Opt.trialCaveats.find(c => c.ruleId === "keynote-024-189-reg-8");
+    expect(kn024Pdl1).toBeDefined();
+    expect(kn024Pdl1!.trialId).toBe("keynote-024");
+    expect(kn024Pdl1!.trialLabel).toBe("KEYNOTE-024");
+
+    // Compiled cards carry reg-7, reg-8, reg-14 on KEYNOTE-024 only
+    const compiled = compileDecisionReport(g, model, "metastatic-nsclc");
+    const card024 = compiled.cards.find(c => c.optionId === "opt-mnsclc-pembrolizumab")!;
+    const card189 = compiled.cards.find(c => c.optionId === "opt-mnsclc-keynote-189")!;
+    for (const id of ["keynote-024-189-reg-7", "keynote-024-189-reg-8", "keynote-024-189-reg-14"]) {
+      expect(card024.trialRules?.some(r => r.id === id), `card024 should have ${id}`).toBe(true);
+      expect(card189.trialRules?.some(r => r.id === id), `card189 must not have ${id}`).toBe(false);
+    }
+  });
+
   it("surfaces traceable ruledOutReasons on HIMALAYA (hcc-stride) for recent variceal bleed and VP4 thrombosis", async () => {
     const { projectChartToPatient } = await import("./trial-eligibility");
     const model = decisionModels.find(m => m.id === "hcc-treatment-decision")!;
